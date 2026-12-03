@@ -6,6 +6,8 @@ RecordArray, a card EF, a signature, padding), built by
 bytes and shows the records; the *Bytes* switch of the table shows the same
 unit as a hex dump.
 """
+from hashlib import sha256
+
 from app.gui_base import (  # noqa: F401
     HIDDEN_KEYS,
     _,
@@ -100,21 +102,22 @@ def _first_cells(record, limit=3):
     return "  ·  ".join(out)
 
 
-def _activity_line(changes, one_driver):
-    totals = compute_activity_totals(changes, one_driver=one_driver)
+def _activity_line(changes, one_driver, recorded_until=None):
+    totals = compute_activity_totals(changes, recorded_until, one_driver=one_driver)
     parts = [f"{ui_text.label(name.title())} {_hm(totals.get(name, 0))}"
              for name in ("DRIVE", "WORK", "AVAILABLE", "REST", "UNKNOWN")
              if totals.get(name)]
     return "  ·  ".join(parts)
 
 
-def _days_line(days, one_driver):
+def _days_line(days, one_driver, cuts=None):
     """One day: its odometer and hours; several: how many and which period."""
     if len(days) == 1:
         day = days[0]
         odometer = day.get("odometer_km") or day.get("odometer_midnight")
         parts = [f"{fmt_val(odometer, key='odometer_km')} km"] if isinstance(odometer, (int, float)) else []
-        parts.append(_activity_line(day.get("changes") or [], one_driver))
+        cut = (cuts or {}).get(day.get("date"), recorded_until_seconds(day))
+        parts.append(_activity_line(day.get("changes") or [], one_driver, cut))
         return "  \u00b7  ".join(part for part in parts if part)
     dates = sorted((str(d.get("date")) for d in days if d.get("date")),
                    key=lambda text: text[6:10] + text[3:5] + text[0:2])
@@ -133,7 +136,7 @@ def _card_session(record):
     return f"{name}  {times}".strip()
 
 
-def group_summary(value, key=None, one_driver=True):
+def group_summary(value, key=None, one_driver=True, cuts=None):
     """One line that says what a content group holds, in words."""
     if isinstance(value, set):
         value = sorted(value, key=str)
@@ -143,7 +146,7 @@ def group_summary(value, key=None, one_driver=True):
         return _("None")
     records = [item for item in value if isinstance(item, dict)]
     if key == "activities" and records:
-        return _days_line(records, one_driver)
+        return _days_line(records, one_driver, cuts)
     if key in ("card_iw_records", "VuCardIWRecord") and records:
         return ";  ".join(_card_session(r) for r in records[:3]) + (
             "  …" if len(records) > 3 else "")
@@ -152,7 +155,7 @@ def group_summary(value, key=None, one_driver=True):
     return _("{count} records").format(count=len(value))
 
 
-def array_summary(array, signature=None, one_driver=False):
+def array_summary(array, signature=None, one_driver=False, recorded_until=None):
     """What one RecordArray of a vehicle-unit section says, in one line."""
     rt = int(array.tag.rsplit("0x", 1)[-1], 16) if "0x" in array.tag else -1
     if rt == 0x08:
@@ -162,7 +165,7 @@ def array_summary(array, signature=None, one_driver=False):
         return _("None")
     if rt in (0x01, 0x29):
         changes = [r.get("activity") for r in records if isinstance(r.get("activity"), dict)]
-        return f"{len(records)}  ·  {_activity_line(changes, one_driver)}"
+        return f"{len(records)}  ·  {_activity_line(changes, one_driver, recorded_until)}"
     if rt == 0x0D:
         return group_summary(records, "card_iw_records")
     special = _ARRAY_LINES.get(rt)
@@ -347,21 +350,23 @@ class StructureMixin:
     def _file_layout(self, data):
         """The units of the open file, or ``[]`` when its bytes are not at hand.
 
-        The file is read again (the parse result keeps no bytes) and must be the
-        size the parser saw, so a file changed on disk since is never shown as
-        the structure of the result on screen.
+        Only use bytes that match the parse result's fingerprint. The file
+        may have been replaced between parsing and rendering without changing
+        its size.
         """
         self._layout_bytes = b""
+        self._layout_units = []
         path = getattr(self, "current_file", None)
-        if not path:
+        meta = data.get("metadata") or {}
+        size, fingerprint = meta.get("file_size_bytes"), meta.get("file_sha256")
+        if not path or not isinstance(size, int) or size <= 0 or not fingerprint:
             return []
         try:
             with open(path, "rb") as handle:
-                raw = handle.read()
+                raw = handle.read(size + 1)
         except OSError:
             return []
-        size = (data.get("metadata") or {}).get("file_size_bytes")
-        if isinstance(size, int) and size and size != len(raw):
+        if len(raw) != size or sha256(raw).hexdigest() != fingerprint:
             return []
         with load_trace.span("build_layout", size=len(raw)):
             units = build_layout(raw, data)
@@ -454,9 +459,9 @@ class StructureMixin:
         if key is None and is_signature(unit):
             cols, rows = [_("Field"), _("Value")], self._signature_rows(unit)
         elif key is None and unit.children and all(c.kind == "array" for c in unit.children):
-            cols, rows = self._section_overview(unit)
+            cols, rows = self._section_overview(unit, cuts)
         elif key is None and unit.kind == "group":
-            cols, rows = self._group_overview(unit, one_driver)
+            cols, rows = self._group_overview(unit, one_driver, cuts)
         elif key is not None and key in groups:
             title = f"{title} — {ui_text.label(content_title(key))}"
             cols, rows = content_rows(groups[key], key, cuts, one_driver)
@@ -465,7 +470,7 @@ class StructureMixin:
             cols, rows = content_rows(groups[only], only, cuts, one_driver)
         elif groups:
             cols = [_("Content"), _("Value")]
-            rows = [[ui_text.label(content_title(k)), group_summary(v, k, one_driver)]
+            rows = [[ui_text.label(content_title(k)), group_summary(v, k, one_driver, cuts)]
                     for k, v in groups.items()]
         elif unit.empty in _EMPTY_WORDS:
             # One sentence per row, so a long explanation is never cut off.
@@ -492,7 +497,7 @@ class StructureMixin:
                          _("{count} units · {length} bytes").format(
                              count=len(units), length=total))
 
-    def _section_overview(self, section):
+    def _section_overview(self, section, cuts=None):
         """A vehicle-unit section in words: one row per RecordArray.
 
         *Content* names what the array holds and *Value* says it (the day, the
@@ -505,12 +510,13 @@ class StructureMixin:
         rows = []
         for array in section.children:
             rows.append([ui_text.label(array.title),
-                         array_summary(array, section.signature),
+                         array_summary(array, section.signature,
+                                       recorded_until=(cuts or {}).get(section.detail)),
                          array.spec, array.detail,
                          f"0x{array.offset:08X}", array.length])
         return cols, rows
 
-    def _group_overview(self, group, one_driver):
+    def _group_overview(self, group, one_driver, cuts=None):
         """A card application in words: one row per elementary file."""
         tech = [_("Tag"), _("Offset"), _("Length")]
         cols = Columns([_("Content"), _("Value"), _("Signature")] + tech, technical=tech)
@@ -519,10 +525,10 @@ class StructureMixin:
             content = ef.content() if ef.decoder is not None else {}
             if len(content) == 1:
                 key, value = next(iter(content.items()))
-                value_text = group_summary(value, key, one_driver)
+                value_text = group_summary(value, key, one_driver, cuts)
             elif content:
                 value_text = "  \u00b7  ".join(
-                    f"{ui_text.label(content_title(k))}: {group_summary(v, k, one_driver)}"
+                    f"{ui_text.label(content_title(k))}: {group_summary(v, k, one_driver, cuts)}"
                     for k, v in content.items())
             else:
                 value_text = _("None")
