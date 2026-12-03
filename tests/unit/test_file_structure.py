@@ -398,3 +398,72 @@ def test_a_card_downloaded_through_a_vu_starts_with_its_marker(tmp_path):
     # not a standard card file: flagged, since other programs may refuse it
     from app.gui_explorer_structure import StructureMixin
     assert StructureMixin._unit_icon_name(units[0]) == "status-warning"
+
+
+@pytest.mark.parametrize("name", ["g1_card", "g2_card"])
+def test_card_activity_overview_respects_end_of_recording(mocks, name):
+    from unittest.mock import Mock
+    from app.gui_explorer_structure import StructureMixin
+
+    path = mocks[name]
+    data = TachoParser(str(path)).parse()
+    assert data["activities"][0]["recorded_until"] == "17:00"
+    view = StructureMixin()
+    view._opened_data = data
+    view._show_table = Mock()
+    group = next(
+        part for part in build_layout(path.read_bytes(), data)
+        if part.kind == "group"
+        and any("activities" in ef.content() for ef in part.children)
+    )
+    view._show_unit(group)
+    overview_rows = view._show_table.call_args.args[2]
+    activity = next(value for title, value, *_ in overview_rows if title == "Driver Activity Data")
+    assert "Rest 8:45" in activity
+    assert "Unknown 7:00" in activity
+
+
+def test_vu_activity_overview_respects_end_of_recording():
+    from unittest.mock import Mock
+    from app.gui_explorer_structure import StructureMixin
+    from core.structure.layout import Unit
+
+    changes = [
+        {"time": "00:00", "activity": "REST", "slot": "First"},
+        {"time": "17:00", "activity": "DRIVE", "slot": "First"},
+    ]
+    array = Unit("array", "Activity changes", 2, 9, tag="RecordArray 0x01",
+                 decoder=lambda: {"records": [{"activity": c} for c in changes]})
+    section = Unit("section", "Activities", 0, 11, detail="01/05/2025",
+                   children=[array])
+    view = StructureMixin()
+    view._opened_data = {
+        "metadata": {"is_vu": True},
+        "activities": [{"date": section.detail, "recorded_until": "18:00"}],
+    }
+    view._show_table = Mock()
+    view._show_unit(section)
+    assert "Drive 1:00" in view._show_table.call_args.args[2][0][1]
+    assert "Unknown 6:00" in view._show_table.call_args.args[2][0][1]
+
+
+def test_file_layout_rejects_replaced_file_of_same_size(tmp_path):
+    from app.gui_explorer_structure import StructureMixin
+
+    path = tmp_path / "card.ddd"
+    original = _card_stream()
+    replacement = original.replace(b"DOE ", b"ROE ")
+    assert len(original) == len(replacement) and original != replacement
+    path.write_bytes(original)
+    data = TachoParser(str(path)).parse()
+    assert data["driver"]["surname"] == "DOE"
+
+    view = StructureMixin()
+    view.current_file = str(path)
+    assert view._file_layout(data)
+    other = tmp_path / "replacement.ddd"
+    other.write_bytes(replacement)
+    other.replace(path)
+
+    assert view._file_layout(data) == []
+    assert view._layout_bytes == b""
