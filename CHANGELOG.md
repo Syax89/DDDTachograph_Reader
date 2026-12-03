@@ -1,4 +1,4 @@
-## [2.11.0] - 2026-11-13
+## [2.11.0] - Unreleased
 
 <!-- release-notes:start -->
 **See the file as it is stored**
@@ -13,6 +13,8 @@
 **Fixes**
 - A driver-card day on which the card moved to the other slot no longer adds up to more than 24 hours.
 - The card chip identification (EF_ICC) is read at the right offsets.
+- In File Structure, the last vehicle-unit day stops at the recorded end of the download instead of counting time through midnight.
+- If a file is replaced during loading, File Structure no longer mixes the original summary with bytes from the replacement.
 
 [Full changelog](https://github.com/Syax89/DDDTachograph_Reader/blob/v2.11.0/CHANGELOG.md).
 <!-- release-notes:end -->
@@ -58,6 +60,15 @@
   Exports and the JSON are unchanged.
 
 ### Fixed
+
+- **Partial vehicle-unit days in File Structure.** The daily overview now
+  uses the same recorded cutoff as Daily Activities, instead of counting
+  activity past the end of the last recorded day.
+
+- **Files replaced during loading.** File Structure checks that its bytes
+  match the download that was parsed, even if a replacement file has the
+  same size. If they differ, the parsed summary remains available without
+  showing a mismatched file tree or byte view.
 
 - **EF_ICC (card chip identification) was read one octet off.** Its
   embedderIcAssemblerId has five octets (country code, module embedder,
