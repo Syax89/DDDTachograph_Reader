@@ -4,6 +4,7 @@ import json
 import mmap
 import warnings
 import logging
+from hashlib import sha256
 from datetime import datetime, timezone
 
 from core.crypto.signature import SignatureValidator
@@ -237,6 +238,7 @@ class TachoParser:
                 return self.results
             # Structural pass: this is the foundation. If it fails there is no
             # data to show, so it stays a fatal parse_error below.
+            file_sha256 = sha256(self.raw_data).hexdigest()
             self._run_structural_parse()
             self._log_unhandled_tags()
 
@@ -268,6 +270,10 @@ class TachoParser:
                 "generations_tree",
                 lambda: self.results.__setitem__(
                     "generations", build_generations_tree(self.results, self.TAGS)))
+            # Publish the fingerprint only if the mapped bytes stayed stable
+            # while parsing. File Structure checks it before using a new read.
+            if sha256(self.raw_data).hexdigest() == file_sha256:
+                self.results["metadata"]["file_sha256"] = file_sha256
 
         except KeyboardInterrupt:
             raise
