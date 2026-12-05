@@ -1,0 +1,162 @@
+"""Cause codes of the Regulation (EC) No 561/2006 findings (``reasons``).
+
+The ``reasons`` field is an addition: it names, as stable codes, the causes the
+English ``explanation`` already gives, so a user interface can translate them.
+Everything else must stay as it was. ``regulation_561_golden.json`` holds the
+``analyse_result`` output of master before the field existed (dc2a568), for
+synthetic scenarios that reach every cause and for the generated mock cards;
+the test compares the current output with it, ``reasons`` left out.
+
+Regenerate only after an intended change of the analysis::
+
+    UPDATE_561_GOLDEN=1 python -m pytest tests/unit/test_regulation_561_reasons.py
+"""
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+from core.analysis import regulation_561 as r561
+from core.analysis.regulation_561 import STATUS_INDETERMINATE, STATUS_INFRINGEMENT, analyse_result
+from tests.unit.test_regulation_561 import (
+    CROSSING_BEGIN, CROSSING_END, LEAD, MONDAY_2024_1258, OUT_END, SUNDAY_BEFORE, condition, cycle,
+    day_cycle, duty, length, make_days,
+)
+
+GOLDEN = Path(__file__).with_name("regulation_561_golden.json")
+MOCK_DIR = Path(__file__).resolve().parents[1] / "mock_data"
+
+
+def _card(days, conditions=(), generation="G2 (Smart)"):
+    return {"metadata": {"is_vu": False, "generation": generation}, "activities": days,
+            "specific_conditions": list(conditions)}
+
+
+def _weekly_interval():
+    last = duty(540)
+    last = last + [("WORK", 1440 - length(last) + 1)]
+    return make_days(LEAD + day_cycle(540) * 5 + last + [("REST", 45 * 60), ("WORK", 60)])
+
+
+def _two_reduced():
+    blocks = day_cycle(540) * 5 + duty(540) + [("REST", 24 * 60)] \
+        + day_cycle(540) * 5 + duty(540) + [("REST", 24 * 60)] \
+        + day_cycle(540) * 3 + duty(240)
+    return make_days(blocks, start=SUNDAY_BEFORE, pad="WORK")
+
+
+FERRY = LEAD + duty(540) + [("REST", 330), ("DRIVE", 30), ("REST", 360)] + duty(540) + [("REST", 3000)]
+CROSSING = [condition(16 * 60, CROSSING_BEGIN), condition(21 * 60 + 10, CROSSING_END)]
+OUT_DAY = LEAD + [("DRIVE", 270), ("REST", 45), ("DRIVE", 270), ("REST", 45), ("DRIVE", 120)]
+
+#: name -> (parsed result, transport, cause codes expected on its indeterminate findings)
+SCENARIOS = {
+    "unrecorded": (_card(make_days(LEAD + [("DRIVE", 135), ("UNKNOWN", 60), ("DRIVE", 136)])), None,
+                   {r561.REASON_UNRECORDED}),
+    "mixed": (_card(make_days(LEAD + [("DRIVE", 300), ("REST", 60)] + day_cycle(601)
+                              + [("UNKNOWN", 600)] + duty(300))), None, {r561.REASON_UNRECORDED}),
+    # Read as rest, the 9h30 gap is a fourth reduced daily rest; read as not rest, it is none.
+    "favourable_only": (_card(make_days(LEAD + cycle(540, 540) * 3 + duty(540) + [("UNKNOWN", 570)]
+                                        + duty(240) + [("REST", 3000)])), None,
+                        {r561.REASON_UNRECORDED, r561.REASON_FAVOURABLE_ONLY}),
+    "crew": (_card(make_days(LEAD + [("DRIVE", 300, True)])), None, {r561.REASON_CREW}),
+    "out_of_scope": (_card(make_days(OUT_DAY), [condition(18 * 60 + 30, OUT_END)]), None,
+                     {r561.REASON_OUT_OF_SCOPE}),
+    "crossing": (_card(make_days(FERRY), CROSSING), None, {r561.REASON_CROSSING}),
+    "passenger_break": (_card(make_days(LEAD + [("DRIVE", 120), ("REST", 30), ("DRIVE", 120), ("REST", 15),
+                                                ("DRIVE", 31)], start=MONDAY_2024_1258)), None,
+                        {r561.REASON_PASSENGER_BREAK}),
+    "passenger_daily_rest": (_card(make_days(LEAD + duty(420) + [("WORK", 495), ("REST", 660)] + duty(240)
+                                             + [("REST", 3000)], start=MONDAY_2024_1258)), None,
+                             {r561.REASON_PASSENGER_DAILY_REST}),
+    "two_reduced": (_card(_two_reduced()), None, {r561.REASON_TWO_REDUCED}),
+    "twelve_days": (_card(_weekly_interval()), None, {r561.REASON_TWELVE_DAYS}),
+    "infringements_only": (_card(make_days(LEAD + [("DRIVE", 271)])), None, set()),
+    "goods_transport": (_card(_weekly_interval()), "goods", set()),
+    "passenger_transport": (_card(_two_reduced()), "passenger", set()),
+    "five_crossing_interruptions": (
+        _card(make_days(LEAD + duty(540) + [("REST", 220), ("DRIVE", 20)] * 5 + [("REST", 220)] + duty(540)
+                        + [("REST", 3000)]),
+              [condition(15 * 60 + 45, CROSSING_BEGIN), condition(15 * 60 + 45 + 1420, CROSSING_END)]),
+        "goods", {r561.REASON_CROSSING}),
+}
+
+
+def _reports():
+    out = {name: analyse_result(result, transport=transport)
+           for name, (result, transport, _) in SCENARIOS.items()}
+    if MOCK_DIR.is_dir():
+        from app.engine import TachoParser
+        for path in sorted(MOCK_DIR.glob("*.ddd")):
+            out[f"mock:{path.name}"] = analyse_result(TachoParser(str(path)).parse())
+    return out
+
+
+def _without_additions(report):
+    """The report as it was before ``reasons``; disclaimer and list are checked apart."""
+    report = json.loads(json.dumps(report))
+    for key in ("disclaimer", "not_modelled"):
+        report.pop(key, None)
+    for finding in report.get("findings", []):
+        finding.pop("reasons", None)
+    return report
+
+
+def test_output_is_unchanged_apart_from_the_reasons():
+    reports = {name: _without_additions(report) for name, report in _reports().items()}
+    if os.environ.get("UPDATE_561_GOLDEN") == "1":
+        GOLDEN.write_text(json.dumps(reports, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
+    for name in golden:
+        if name.startswith("mock:") and name not in reports:
+            continue                     # mocks not generated (TACHO_NO_MOCK_GENERATION=1)
+        assert reports[name] == golden[name], name
+    assert set(reports) - set(golden) == set()
+
+
+def test_the_scenarios_hold_findings():
+    reports = _reports()
+    for name in SCENARIOS:
+        assert reports[name]["findings"], name
+
+
+@pytest.mark.parametrize("name", list(SCENARIOS))
+def test_each_cause_has_its_code(name):
+    result, transport, expected = SCENARIOS[name]
+    report = analyse_result(result, transport=transport)
+    codes = set()
+    for finding in report["findings"]:
+        if finding["status"] == STATUS_INFRINGEMENT:
+            assert finding["reasons"] == []
+            continue
+        assert finding["status"] == STATUS_INDETERMINATE and finding["reasons"]
+        for code in finding["reasons"]:
+            assert r561.REASONS[code] in finding["explanation"]
+        codes.update(finding["reasons"])
+    assert codes == expected
+
+
+def test_every_cause_is_reached():
+    reached = set().union(*(expected for _, _, expected in SCENARIOS.values()))
+    assert reached == set(r561.REASONS)
+
+
+def test_cause_texts_are_distinct_and_do_not_contain_one_another():
+    texts = list(r561.REASONS.values())
+    for a in texts:
+        assert sum(a in b for b in texts) == 1
+
+
+def test_codes_follow_the_order_of_the_explanation():
+    why = f"{r561._WHY_CROSSING} {r561._WHY_UNRECORDED} {r561._WHY_OUT_OF_SCOPE}"
+    assert r561._reason_codes(why) == [r561.REASON_CROSSING, r561.REASON_UNRECORDED, r561.REASON_OUT_OF_SCOPE]
+    assert r561._reason_codes("") == []
+
+
+def test_disclaimer_and_not_assessed_list():
+    report = analyse_result(SCENARIOS["crew"][0])
+    assert "are not assessed" in report["disclaimer"] and "modelled" not in report["disclaimer"]
+    items = report["not_modelled"]
+    assert any(item.startswith("Art. 4(i) week") and "UTC" in item for item in items)
+    assert any("2016/403" in item for item in items)

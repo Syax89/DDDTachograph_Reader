@@ -138,7 +138,7 @@ REGULATION = "Regulation (EC) No 561/2006"
 DISCLAIMER = (
     "Indicative analysis of the recorded tachograph data only; not a legal "
     "determination. Several provisions of Regulation (EC) No 561/2006 are not "
-    "modelled, and recording gaps can make a result indeterminate."
+    "assessed, and recording gaps can make a result indeterminate."
 )
 
 #: Appended to every finding's explanation.
@@ -279,6 +279,11 @@ NOT_MODELLED = (
     "never inferred; such periods only make results indeterminate.",
     "Vehicle-unit downloads: the timeline there belongs to a vehicle and its "
     "card slots, not to one driver, so they are not analysed.",
+    "Art. 4(i) week: weeks run from Monday 00:00 to Sunday 24:00 in UTC, the "
+    "time the tachograph records; the Regulation states no time zone, so "
+    "results near the start or end of a week may differ in local time.",
+    "Seriousness of infringements (Regulation (EU) 2016/403) and penalties: "
+    "findings are not classified and no penalty is indicated.",
 )
 
 
@@ -1134,6 +1139,38 @@ _WHY_TWELVE_DAYS = (
     "24-hour periods after a regular weekly rest (art. 8(6a), as amended by Regulation (EU) 2024/1258); "
     "the card does not record the kind of service.")
 
+#: Cause codes of an indeterminate finding, in its ``reasons`` field: stable
+#: names for the causes its English ``explanation`` gives, so a user interface
+#: can show them in its own language.
+REASON_UNRECORDED = "unrecorded"
+REASON_FAVOURABLE_ONLY = "favourable_only"
+REASON_CREW = "crew"
+REASON_OUT_OF_SCOPE = "out_of_scope"
+REASON_CROSSING = "crossing"
+REASON_PASSENGER_BREAK = "passenger_break"
+REASON_PASSENGER_DAILY_REST = "passenger_daily_rest"
+REASON_TWO_REDUCED = "two_reduced"
+REASON_TWELVE_DAYS = "twelve_days"
+
+#: ``cause code -> English text`` the explanation carries for it.
+REASONS = {
+    REASON_UNRECORDED: _WHY_UNRECORDED,
+    REASON_FAVOURABLE_ONLY: _WHY_FAVOURABLE_ONLY,
+    REASON_CREW: _WHY_CREW,
+    REASON_OUT_OF_SCOPE: _WHY_OUT_OF_SCOPE,
+    REASON_CROSSING: _WHY_CROSSING,
+    REASON_PASSENGER_BREAK: _WHY_PASSENGER_BREAK,
+    REASON_PASSENGER_DAILY_REST: _WHY_PASSENGER_DAILY_REST,
+    REASON_TWO_REDUCED: _WHY_TWO_REDUCED,
+    REASON_TWELVE_DAYS: _WHY_TWELVE_DAYS,
+}
+
+
+def _reason_codes(why):
+    """The cause codes of ``why`` (one cause text, or several joined), in their order there."""
+    found = [(why.find(text), code) for code, text in REASONS.items() if text in why]
+    return [code for _, code in sorted(found)]
+
 
 def _why_uncertain(raw, timeline, default):
     """Why one reading alone produced ``raw``: the record's gaps, OUT driving, crossings."""
@@ -1163,6 +1200,7 @@ def _finding(raw, status, why, timeline):
         "unit": raw.unit,
         "unrecorded_min": unknown_s // 60,
         "explanation": f"{explanation} {FINDING_NOTICE}",
+        "reasons": _reason_codes(why),
         "indicative": True,
     }
 
