@@ -22,7 +22,7 @@ import app.gui as gui  # noqa: E402
 import app.gui_explorer_shell as shell  # noqa: E402
 import app.theme as theme  # noqa: E402
 from app.engine import TachoParser  # noqa: E402
-from app.gui_keys import ACTIVATE_KEYS, shortcut_sequences  # noqa: E402
+from app.gui_keys import ACTIVATE_KEYS, FOCUS_RING, shortcut_sequences  # noqa: E402
 from tests.unit.test_gui_summary_default import close, new_explorer  # noqa: E402
 from tests.unit.test_theme_contrast import contrast_ratio  # noqa: E402
 
@@ -150,13 +150,42 @@ def test_ctrl_e_opens_the_export_menu_only_while_export_is_enabled(explorer, mon
     assert explorer.tk.call("bind", "TMenubutton", "<<Invoke>>")
 
 
-def test_ctrl_f_focuses_the_filter(explorer, monkeypatch):
+@pytest.mark.parametrize("sequence", ["<Control-f>", "<Control-F>"])
+def test_ctrl_f_focuses_the_filter(explorer, monkeypatch, sequence):
+    """Ctrl+F as the user presses it (lowercase), and with Caps Lock on."""
     calls = []
     monkeypatch.setattr(explorer, "_focus_filter", lambda: calls.append("filter"))
     _focus(explorer, explorer.tree)
-    explorer.tree.event_generate("<Control-F>")
+    explorer.tree.event_generate(sequence)
     explorer.update()
     assert calls == ["filter"]
+
+
+@pytest.mark.parametrize("platform, modifier", [
+    ("linux", "Control"), ("win32", "Control"), ("darwin", "Command"), ("darwin", "Control")])
+def test_the_shortcuts_answer_the_lowercase_key_on_each_platform(monkeypatch, platform, modifier):
+    """The keys a user presses: Ctrl+o/e/f, and Cmd+o/e/f on macOS.
+
+    On X11 Tk reads "Command" as Mod1, so the macOS bindings are simulated by
+    building the window with the macOS sequences.
+    """
+    if not os.environ.get("DISPLAY"):
+        pytest.skip("needs a display")
+    real = shortcut_sequences
+    monkeypatch.setattr(shell, "shortcut_sequences", lambda key: real(key, platform))
+    pressed = []
+    for name in ("_shortcut_open", "_shortcut_export", "_shortcut_find"):
+        monkeypatch.setattr(shell.ShellMixin, name,
+                            lambda _self, _event=None, name=name: pressed.append(name) or "break")
+    app = new_explorer(monkeypatch)
+    try:
+        _focus(app, app.tree)
+        for key in "oef":
+            app.tree.event_generate(f"<{modifier}-{key}>")
+            app.update()
+        assert pressed == ["_shortcut_open", "_shortcut_export", "_shortcut_find"]
+    finally:
+        close(app)
 
 
 def _type_in_filter(app, text):
@@ -225,8 +254,17 @@ def test_a_recent_file_row_is_a_keyboard_button(explorer, monkeypatch, tmp_path)
 
     opened = []
     monkeypatch.setattr(explorer, "_start_parse", opened.append)
+    _focus(explorer, explorer.tree)
+    before = _geometry(row, name, directory)
     _focus(explorer, row)
-    # The focused row is tinted, and both texts stay readable on the tint.
+    # The focused row shows the accent ring of the other keyboard buttons:
+    # always drawn, in the page colour without focus, so nothing moves.
+    assert int(row.cget("highlightthickness")) == FOCUS_RING
+    assert str(row.cget("highlightcolor")) == theme.ACCENT
+    assert str(row.cget("highlightbackground")) == theme.SURFACE
+    assert contrast_ratio(theme.ACCENT, theme.SURFACE) >= 3      # WCAG 1.4.11
+    assert _geometry(row, name, directory) == before
+    # It is tinted too, and both texts stay readable on the tint.
     assert str(name.cget("background")) == theme.ACTIVE_BG
     assert contrast_ratio(theme.TEXT_SECONDARY, theme.ACTIVE_BG) >= 4.5
     assert str(directory.cget("foreground")) == theme.TEXT_SECONDARY
@@ -236,8 +274,13 @@ def test_a_recent_file_row_is_a_keyboard_button(explorer, monkeypatch, tmp_path)
     assert opened == [str(recent)] * len(ACTIVATE_KEYS)
 
     _focus(explorer, explorer.tree)
-    assert str(name.cget("background")) == ""
+    assert str(name.cget("background")) == theme.SURFACE
     assert str(directory.cget("foreground")) == theme.SLATE
+    assert _geometry(row, name, directory) == before
+
+
+def _geometry(*widgets):
+    return [(w.winfo_x(), w.winfo_y(), w.winfo_width(), w.winfo_height()) for w in widgets]
 
 
 # ── the "?" of the activity chart ─────────────────────────────────────────
