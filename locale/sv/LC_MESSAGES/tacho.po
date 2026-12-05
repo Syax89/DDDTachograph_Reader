@@ -2624,3 +2624,18 @@ msgstr "Filen kändes inte igen"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nInga färdskrivardata hittades i den här filen. Öppna en .ddd-fil som hämtats från ett förarkort eller en fordonsenhet. Om det är en sådan fil kan den vara skadad."
+
+msgid "Technical details:"
+msgstr "Tekniska detaljer:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "En del av filen kunde inte läsas eller saknas. De data som visas kan vara ofullständiga."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Vissa data stämmer inte med sin digitala signatur: de kan ha ändrats eller skadats efter nedladdningen, eller så hanterar det här programmet dem kanske inte korrekt. Lita inte på dem utan att kontrollera den ursprungliga nedladdningen."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Vissa digitala signaturer kunde inte kontrolleras, så det här programmet kan inte bekräfta att data är äkta."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Detta är en teknisk kontroll som görs av det här programmet, inte en officiell eller rättslig verifiering. Återkallelse av certifikat kontrolleras inte."

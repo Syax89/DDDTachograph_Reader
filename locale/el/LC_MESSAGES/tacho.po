@@ -2624,3 +2624,18 @@ msgstr "Το αρχείο δεν αναγνωρίστηκε"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nΔεν βρέθηκαν δεδομένα ταχογράφου σε αυτό το αρχείο. Ανοίξτε ένα αρχείο .ddd που έχει ληφθεί από κάρτα οδηγού ή από μονάδα οχήματος. Αν πρόκειται για τέτοιο αρχείο, μπορεί να είναι κατεστραμμένο."
+
+msgid "Technical details:"
+msgstr "Τεχνικές λεπτομέρειες:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "Μέρος του αρχείου δεν ήταν δυνατό να διαβαστεί ή λείπει. Τα δεδομένα που εμφανίζονται μπορεί να είναι ελλιπή."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Ορισμένα δεδομένα δεν αντιστοιχούν στην ψηφιακή τους υπογραφή: μπορεί να αλλοιώθηκαν ή να καταστράφηκαν μετά τη λήψη ή αυτό το πρόγραμμα να μην τα χειρίζεται σωστά. Μην βασίζεστε σε αυτά χωρίς να ελέγξετε την αρχική λήψη."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Ορισμένες ψηφιακές υπογραφές δεν ήταν δυνατό να ελεγχθούν, επομένως αυτό το πρόγραμμα δεν μπορεί να επιβεβαιώσει ότι τα δεδομένα είναι γνήσια."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Πρόκειται για τεχνικό έλεγχο από αυτό το πρόγραμμα, όχι για επίσημη ή νομική επαλήθευση. Η ανάκληση πιστοποιητικών δεν ελέγχεται."

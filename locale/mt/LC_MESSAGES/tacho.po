@@ -2624,3 +2624,18 @@ msgstr "Il-fajl ma ntgħarafx"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nMa nstabet l-ebda data tat-takografu f'dan il-fajl. Iftaħ fajl .ddd imniżżel minn karta tas-sewwieq jew minn unità tal-vettura. Jekk dan huwa fajl bħal dak, jista' jkun bil-ħsara."
+
+msgid "Technical details:"
+msgstr "Dettalji tekniċi:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "Parti mill-fajl ma setgħetx tinqara jew nieqsa. Id-data murija tista' tkun mhux kompluta."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Xi data ma taqbilx mal-firma diġitali tagħha: setgħet inbidlet jew saritilha l-ħsara wara t-tniżżil, jew dan il-programm jista' ma jittrattahiex sew. Tistrieħx fuqha mingħajr ma tiċċekkja t-tniżżil oriġinali."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Xi firem diġitali ma setgħux jiġu ċċekkjati, għalhekk dan il-programm ma jistax jikkonferma li d-data hija awtentika."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Dan huwa kontroll tekniku magħmul minn dan il-programm, mhux verifika uffiċjali jew legali. Ir-revoka taċ-ċertifikati mhix iċċekkjata."
