@@ -2639,3 +2639,42 @@ msgstr "Mõnda digiallkirja ei õnnestunud kontrollida, seega ei saa see program
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "See on selle programmi tehtud tehniline kontroll, mitte ametlik ega õiguslik kontroll. Sertifikaatide tühistamist ei kontrollita."
+
+msgid "Technical detail: {detail}"
+msgstr "Tehniline üksikasi: {detail}"
+
+msgid "The file could not be read."
+msgstr "Faili ei õnnestunud lugeda."
+
+msgid "The export could not be saved."
+msgstr "Eksporti ei õnnestunud salvestada."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Fail loeti, kuid seda ei õnnestunud täielikult kuvada."
+
+msgid "You do not have permission to open this file."
+msgstr "Teil puudub õigus seda faili avada."
+
+msgid "There is not enough free space on the disk."
+msgstr "Kettal pole piisavalt vaba ruumi."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Fail on sõidumeerikust allalaadimise jaoks liiga suur."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Fail on kahjustatud või see ei ole sõidumeerikust allalaadimine."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "{kind}-eksport ei kuulu selle programmiversiooni koosseisu."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Selle faili jaoks pole piisavalt mälu. Sulgege teised programmid ja proovige uuesti."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Fail on avatud teises programmis või sellesse kausta ei saa kirjutada. Sulgege fail (näiteks Excelis) või valige teine kaust ja proovige uuesti."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Faili või kausta ei leitud. Kui see asub USB-mälupulgal või võrgukettal, kontrollige, kas see on endiselt ühendatud."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Fail on tühi. Allalaadimine ei pruukinud lõpuni jõuda: laadige see uuesti alla kaardilt või sõidukiüksusest."

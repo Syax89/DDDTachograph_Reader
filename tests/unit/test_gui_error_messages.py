@@ -1,0 +1,221 @@
+"""GUI-PLAIN-ERRORS: dialogs say what went wrong in words, never a traceback.
+
+Before: the render-error dialog showed a full Python traceback, a parse or
+export failure showed ``str(exc)`` (``[Errno 13] Permission denied: …`` when the
+Excel file was still open), and a packaged build told the user to run
+``pip install reportlab``. Each dialog now has a plain sentence first, what to
+do when the cause is known, and one technical line last.
+"""
+import errno
+import sys
+
+import pytest
+
+from app import gui_errors
+from app.gui_errors import (
+    export_error_message,
+    missing_export_message,
+    read_error_message,
+    render_error_message,
+    technical_detail,
+)
+
+
+def _boom():
+    try:
+        raise ValueError("bad\nrecord   at 0x40")
+    except ValueError as exc:
+        return exc
+
+
+# ── the message builders ──────────────────────────────────────────────────
+
+def test_excel_still_open_says_close_it():
+    exc = PermissionError(errno.EACCES, "Permission denied", "/tmp/report.xlsx")
+    text = export_error_message(exc, "report.xlsx")
+    lines = text.split("\n\n")
+    assert lines[0] == "report.xlsx"
+    assert lines[1] == "The export could not be saved."
+    assert "open in another program" in lines[2]
+    assert "Excel" in lines[2]
+    assert lines[-1].startswith("Technical detail: PermissionError: [Errno 13]")
+    assert not text.startswith("[Errno")
+
+
+@pytest.mark.parametrize("exc, words", [
+    (FileNotFoundError(errno.ENOENT, "No such file"), "could not be found"),
+    (OSError(errno.ENOSPC, "No space left on device"), "not enough free space"),
+    (OSError(errno.EROFS, "Read-only file system"), "cannot be written to"),
+    (MemoryError(), "not enough memory"),
+])
+def test_known_export_causes_get_a_reason(exc, words):
+    assert words in export_error_message(exc, "x.pdf")
+
+
+def test_unknown_export_cause_keeps_headline_and_detail_only():
+    text = export_error_message(RuntimeError("reportlab exploded"), "x.pdf")
+    assert text.split("\n\n") == [
+        "x.pdf", "The export could not be saved.",
+        "Technical detail: RuntimeError: reportlab exploded"]
+
+
+@pytest.mark.parametrize("parse_error, words", [
+    ({"code": "file_not_found", "message": "File not found"}, "could not be found"),
+    ({"code": "empty_file", "message": "File is empty"}, "download it again"),
+    ({"code": "file_too_large", "message": "File is too large (9 bytes)"},
+     "too large to be a tachograph download"),
+    ({"code": "too_many_sections", "message": "more than 512 sections"},
+     "damaged or is not a tachograph download"),
+    ({"code": "parse_exception", "message": "[Errno 13] Permission denied",
+      "exception_type": "PermissionError"}, "permission to open this file"),
+])
+def test_engine_parse_errors_read_as_words(parse_error, words):
+    text = read_error_message(parse_error, "card.ddd")
+    assert text.startswith("card.ddd\n\nThe file could not be read.")
+    assert words in text
+    assert text.endswith("Technical detail: " + parse_error["message"])
+
+
+def test_unexpected_parse_failure_has_no_invented_reason():
+    text = read_error_message({"code": "parse_exception", "message": "broken parser",
+                               "exception_type": "RuntimeError"})
+    assert text == ("The file could not be read.\n\n"
+                    "Technical detail: broken parser")
+
+
+def test_a_worker_exception_is_turned_into_words():
+    text = read_error_message(PermissionError(errno.EACCES, "Permission denied"), "a.ddd")
+    assert "You do not have permission to open this file." in text
+
+
+def test_render_error_has_no_traceback():
+    text = render_error_message(_boom(), "vu.ddd")
+    assert "Traceback" not in text and 'File "' not in text
+    assert "could not be displayed" in text
+    assert text.endswith("Technical detail: ValueError: bad record at 0x40")
+
+
+def test_technical_detail_is_one_short_line():
+    detail = technical_detail(RuntimeError("x" * 1000 + "\nsecond line"))
+    assert "\n" not in detail
+    assert len(detail) <= 300
+    assert technical_detail(KeyError()) == "KeyError"
+
+
+def test_packaged_build_never_suggests_pip(monkeypatch):
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    text = missing_export_message("PDF", ImportError("No module named 'reportlab'"),
+                                  "pip install reportlab")
+    assert "pip" not in text
+    assert "PDF export is not included in this version of the program." in text
+
+
+def test_flatpak_counts_as_packaged(monkeypatch):
+    monkeypatch.delattr(sys, "frozen", raising=False)
+    monkeypatch.setenv("FLATPAK_ID", "io.github.Syax89.TachoReader")
+    assert gui_errors.is_packaged()
+
+
+def test_source_checkout_still_names_the_package(monkeypatch):
+    monkeypatch.delattr(sys, "frozen", raising=False)
+    monkeypatch.delenv("FLATPAK_ID", raising=False)
+    text = missing_export_message("PDF", ImportError("reportlab"),
+                                  "pip install reportlab")
+    assert "pip install reportlab" in text
+
+
+def test_messages_follow_the_installed_language():
+    import app.i18n as i18n
+    assert i18n.install("it") == "it"
+    text = export_error_message(PermissionError(errno.EACCES, "x"), "r.xlsx")
+    assert "The export could not be saved." not in text
+    assert "Technical detail" not in text
+
+
+# ── the window ────────────────────────────────────────────────────────────
+
+class _Dialogs:
+    def __init__(self):
+        self.calls = []
+
+    def __getattr__(self, name):
+        return lambda *args, **kwargs: self.calls.append((name, args))
+
+
+@pytest.fixture
+def explorer(monkeypatch):
+    tkinter = pytest.importorskip("tkinter")
+    import app.gui as gui
+    dialogs = _Dialogs()
+    monkeypatch.setattr(gui, "messagebox", dialogs)
+    try:
+        app = gui.TachoExplorer()
+    except tkinter.TclError:
+        pytest.skip("no display available")
+    app._test_dialogs = dialogs
+    try:
+        yield app
+    finally:
+        try:
+            for after_id in app.tk.call("after", "info"):
+                app.tk.call("after", "cancel", after_id)
+        except gui.tk.TclError:
+            pass
+        try:
+            app.destroy()
+        except gui.tk.TclError:
+            pass
+
+
+def _wait_for(app, predicate, timeout=5.0):
+    import time
+    end = time.monotonic() + timeout
+    while time.monotonic() < end and not predicate():
+        app.update()
+        time.sleep(0.01)
+    assert predicate()
+
+
+def test_export_to_an_open_excel_file_reads_as_words(explorer, monkeypatch, tmp_path):
+    import app.gui as gui
+    target = tmp_path / "report.xlsx"
+    explorer.current_data = {"metadata": {}}
+    explorer.current_file = str(tmp_path / "card.ddd")
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename", lambda **_k: str(target))
+
+    def locked(_data, path):
+        raise PermissionError(errno.EACCES, "Permission denied", path)
+
+    explorer._run_export("Excel", ".xlsx", [], locked)
+    _wait_for(explorer, lambda: explorer._test_dialogs.calls)
+
+    name, (title, message) = explorer._test_dialogs.calls[-1]
+    assert (name, title) == ("showerror", "Export Error")
+    assert message.startswith("report.xlsx\n\nThe export could not be saved.")
+    assert "Excel" in message
+
+
+def test_parse_exception_reaches_the_dialog_as_words(explorer):
+    explorer._parsing = True
+    explorer._parse_queue.put(
+        ("/x/card.ddd", None, PermissionError(errno.EACCES, "Permission denied")))
+    explorer._poll_parse_queue()
+
+    name, (title, message) = explorer._test_dialogs.calls[-1]
+    assert (name, title) == ("showerror", "Parsing Error")
+    assert message.startswith("card.ddd\n\nThe file could not be read.")
+    assert "permission" in message
+
+
+def test_render_failure_dialog_has_no_traceback(explorer, monkeypatch):
+    def broken(_data):
+        raise ValueError("unexpected record")
+
+    monkeypatch.setattr(explorer, "_populate_tree", broken)
+    explorer._parse_done({"metadata": {}, "raw_tags": {}}, "/x/vu.ddd")
+    _wait_for(explorer, lambda: explorer._test_dialogs.calls)
+
+    name, (title, message) = explorer._test_dialogs.calls[-1]
+    assert (name, title) == ("showerror", "Rendering Error")
+    assert "Traceback" not in message
+    assert message.endswith("Technical detail: ValueError: unexpected record")

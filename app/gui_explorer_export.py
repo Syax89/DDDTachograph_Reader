@@ -15,6 +15,7 @@ from app.gui_base import (  # noqa: F401
     threading,
     tk,
 )
+from app.gui_errors import export_error_message, missing_export_message
 
 
 class ExportMixin:
@@ -44,9 +45,8 @@ class ExportMixin:
         if not self.current_data:
             return
         if ExportManager is None:
-            _live.messagebox.showwarning(_("Export Unavailable"),
-                                   _("{kind} export is unavailable. {requirement}").format(
-                                       kind=kind, requirement=requirement).strip())
+            _live.messagebox.showwarning(
+                _("Export Unavailable"), missing_export_message(kind, "", requirement))
             return
         # The busy flag is taken before the picker, not after it: the picker
         # and update_idletasks() both run the event loop, and a second export
@@ -104,13 +104,14 @@ class ExportMixin:
             if exc is not None:
                 if isinstance(exc, ImportError):
                     self.status.config(text=_("Export failed"))
-                    _live.messagebox.showwarning(_("Export Unavailable"),
-                                           _("{kind} export requires an extra package:\n"
-                                             "{error}\n{requirement}").format(
-                                               kind=kind_err, error=exc, requirement=req))
+                    _live.messagebox.showwarning(
+                        _("Export Unavailable"),
+                        missing_export_message(kind_err, exc, req))
                 else:
                     self.status.config(text=_("Export failed"))
-                    _live.messagebox.showerror(_("Export Error"), str(exc))
+                    _live.messagebox.showerror(
+                        _("Export Error"),
+                        export_error_message(exc, os.path.basename(export_path)))
             else:
                 self.status.config(text=_("Exported: {filename}").format(
                     filename=os.path.basename(export_path)))

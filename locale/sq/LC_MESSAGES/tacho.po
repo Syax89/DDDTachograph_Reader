@@ -2639,3 +2639,42 @@ msgstr "Disa nënshkrime dixhitale nuk mund të kontrolloheshin, prandaj ky prog
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Ky është një kontroll teknik i bërë nga ky program, jo një verifikim zyrtar ose ligjor. Revokimi i certifikatave nuk kontrollohet."
+
+msgid "Technical detail: {detail}"
+msgstr "Hollësi teknike: {detail}"
+
+msgid "The file could not be read."
+msgstr "Skedari nuk mund të lexohej."
+
+msgid "The export could not be saved."
+msgstr "Eksporti nuk mund të ruhej."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Skedari u lexua, por nuk mund të shfaqej plotësisht."
+
+msgid "You do not have permission to open this file."
+msgstr "Nuk keni leje për të hapur këtë skedar."
+
+msgid "There is not enough free space on the disk."
+msgstr "Nuk ka hapësirë të mjaftueshme të lirë në disk."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Skedari është shumë i madh për të qenë një shkarkim takografi."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Skedari është i dëmtuar ose nuk është shkarkim takografi."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "Eksporti {kind} nuk përfshihet në këtë version të programit."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Nuk ka memorie të mjaftueshme për këtë skedar. Mbyllni programet e tjera dhe provoni përsëri."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Skedari është i hapur në një program tjetër, ose në këtë dosje nuk mund të shkruhet. Mbyllni skedarin (për shembull në Excel) ose zgjidhni një dosje tjetër, pastaj provoni përsëri."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Skedari ose dosja nuk u gjet. Nëse ndodhet në një USB ose në një disk rrjeti, kontrolloni që të jetë ende i lidhur."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Skedari është bosh. Shkarkimi mund të mos ketë përfunduar: shkarkojeni përsëri nga karta ose nga njësia e automjetit."

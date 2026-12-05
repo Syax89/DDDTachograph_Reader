@@ -67,7 +67,12 @@ def test_gui_rejects_structured_parse_error_before_rendering():
 
     app._parse_done({"metadata": {"parse_error": {"message": "Empty file"}}}, "empty.ddd")
 
-    app._parse_error.assert_called_once_with("Empty file")
+    # The engine's message reaches the dialog as the technical line, under a
+    # plain sentence (GUI-PLAIN-ERRORS), never as the whole message.
+    app._parse_error.assert_called_once()
+    message = app._parse_error.call_args.args[0]
+    assert message.startswith("empty.ddd\n\nThe file could not be read.")
+    assert message.endswith("Technical detail: Empty file")
     app._populate_tree.assert_not_called()
 
 
