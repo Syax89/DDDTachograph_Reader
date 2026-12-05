@@ -41,9 +41,9 @@ The main exception is `.ESM`: some tools wrap or compress the payload (for examp
 
 These are the three generations of digital tachographs:
 
-- **G1 (Generation 1)**: The original digital tachograph standard (Annex 1B of Reg. 3821/85). Uses STAP encoding.
+- **G1 (Generation 1)**: The original digital tachograph standard (Annex IB of Reg. (EEC) No 3821/85, since replaced by Reg. (EU) No 165/2014). Uses STAP encoding.
 - **G2 (Generation 2)**: First-generation Smart Tachograph (Annex 1C, Reg. EU 2016/799). Uses BER-TLV encoding. Adds GNSS recording and remote communication.
-- **G2.2 (Generation 2.2)**: Second-generation Smart Tachograph (Reg. EU 2023/980). Adds new fields (border crossings, load/unload operations, trailer registrations) and enhanced security.
+- **G2.2 (Generation 2.2)**: Smart Tachograph version 2 (Annex IC as amended by Reg. (EU) 2021/1228; Reg. (EU) 2023/980 added a transitional version for Galileo OSNMA). Adds new fields (border crossings, load/unload operations, trailer registrations) and enhanced security.
 
 The application detects the generation of a vehicle-unit download from its file header (`0x7631` = G2.2, `0x7621`/`0x7622` = G2, other leading TREP markers = G1). Driver cards carry no such header: their generation is decided from generation-specific evidence in the decoded card data.
 
@@ -69,7 +69,7 @@ The parser is deterministic-first and resilient: it decodes according to the EU 
 
 ### Does the tool check driving-time rules (EU 561/2006)?
 
-No. The tool is a **parser and integrity validator**: it decodes the recorded activities and verifies the digital signatures, but it does not report driving-time or rest-period compliance and does not estimate fines. You can export the activity data to JSON or Excel and run your own compliance analysis on it.
+Only as an option, and only indicatively. The tool is first a **parser and integrity validator**. The command line adds an indicative analysis of a driver card against the driving-time, break and rest rules of Regulation (EC) No 561/2006 (`--rules`, and the monthly `--period-report`): see the [CLI guide](cli_guide.md). Results the card cannot decide — for example periods it did not record, or driving in crew (multi-manning) mode — are reported as *indeterminate*, never as infringements; the report lists the provisions it does not model. It is not type-approved control software, its results have no legal value, and it does not estimate fines. The window does not show this analysis.
 
 ---
 
@@ -91,9 +91,12 @@ Open an issue on the [GitHub repository](https://github.com/Syax89/DDDTachograph
 
 ### What regulations are supported?
 
-- **Reg. 3821/85 (Annex 1B)**: Original digital tachograph specification
-- **EU 2016/799 (Annex 1C)**: Smart Tachograph data specification
-- **EU 2021/1228** and **EU 2023/980**: Smart Tachograph V2 data specification
+- **Reg. (EU) No 165/2014**: the tachograph regulation (it repealed Reg. (EEC) No 3821/85)
+- **Reg. (EEC) No 3821/85, Annex IB**: first-generation (G1) specification
+- **Implementing Reg. (EU) 2016/799, Annex IC**: Smart Tachograph specification
+- **Implementing Reg. (EU) 2021/1228**: Smart Tachograph version 2 (amends Annex IC)
+- **Implementing Reg. (EU) 2023/980**: transitional version 2 tachograph and Galileo OSNMA (amends Annex IC and 2021/1228)
+- **Reg. (EC) No 561/2006**: driving and rest times, for the indicative `--rules` analysis only
 
 ---
 

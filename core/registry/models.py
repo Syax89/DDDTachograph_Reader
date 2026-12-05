@@ -469,7 +469,7 @@ def _build_gen2(results: Dict[str, Any], driver: Dict[str, Any],
 
 def _build_gen22(results: Dict[str, Any], driver: Dict[str, Any],
                  vehicle: Dict[str, Any], tags: Dict[int, str]) -> Dict[str, Any]:
-    """Generation 2.2 (Reg. 2023/980) — Smart Tacho V2 fields only."""
+    """Generation 2.2 (Annex 1C as amended by Reg. 2021/1228) — Smart Tacho V2 fields only."""
     g: Dict[str, Any] = {}
 
     # The border-crossing / load-unload / GNSS result keys are produced by both
