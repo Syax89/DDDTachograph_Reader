@@ -71,6 +71,28 @@ class TestDownloadInterval:
         data["card_downloads"].append({"download_time": "2025-03-20T00:00:00+00:00"})
         assert download_interval_notes(data) == []
 
+    def test_interval_uses_utc_dates_not_elapsed_hours(self):
+        # Previous download 1 Mar 23:00, activity on every day from 2 to 30 Mar: 29 activity
+        # days, although under 29 x 24 hours have passed.
+        data = {"metadata": {"is_vu": False},
+                "activities": _days("2025-03-01", 1) + [
+                    dict(day, recorded_until="01:00") if day["date"] == "30/03/2025" else day
+                    for day in _days("2025-03-02", 29)],
+                "card_downloads": [{"download_time": "2025-03-01T23:00:00+00:00"}]}
+        (note,) = download_interval_notes(data)
+        assert note.startswith("29 days with a recorded activity")
+
+    def test_vu_reports_last_activity_and_downloadable_end_separately(self):
+        data = {"metadata": {"is_vu": True}, "activities": _days("2025-01-01", 89),
+                "download_activities": [{"downloading_time": "2025-01-01T00:00:00+00:00"}],
+                "downloadable_periods": [{"max_downloadable_time": "2025-07-01T00:00:00+00:00"}]}
+        # 88 activity days after the download: within 90, whatever the downloadable period says.
+        assert download_interval_notes(data) == []
+        data["activities"] = _days("2025-01-01", 95)
+        (note,) = download_interval_notes(data)
+        assert "last recorded activity is on 2025-04-05" in note
+        assert "downloadable period ends on 2025-07-01" in note
+
     def test_vu_beyond_90_days(self):
         data = {"metadata": {"is_vu": True}, "activities": _days("2024-12-31", 105),
                 "download_activities": [{"downloading_time": "2025-01-01T00:00:00+00:00"}],
