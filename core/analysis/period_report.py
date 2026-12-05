@@ -106,8 +106,11 @@ def merge_days(results: list[tuple[str, dict]]) -> dict:
         slot["generation"] = slot["generation"] or generation
         for record in result.get("specific_conditions") or []:
             if isinstance(record, dict):
-                slot["conditions"][(record.get("timestamp"), record.get("type_code"))] = {
-                    "generation": generation, **record}
+                record = {"generation": generation, **record}
+                # 0x03 is a whole crossing in generation 1, a crossing's start from
+                # generation 2: the same code and time from two generations differ.
+                g1 = str(record.get("generation") or "").strip().upper().startswith("G1")
+                slot["conditions"][(record.get("timestamp"), record.get("type_code"), g1)] = record
         for day in result.get("activities") or []:
             if not isinstance(day, dict):
                 continue

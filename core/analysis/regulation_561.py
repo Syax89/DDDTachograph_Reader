@@ -76,8 +76,10 @@ out the derogations of the other sector; left ``None``, every one is possible.
 * **Ferry / train (art. 9(1)).** A regular daily or reduced weekly rest taken
   while the vehicle is on a ferry or train may be interrupted at most twice by
   other activities of at most 1 h in total. Around a recorded crossing the
-  favourable reading joins such interruptions to the rest, but only when the
-  rest without them still reaches 11 h (a regular daily rest). Generation 1 records
+  favourable reading joins such interruptions into one rest (at most two, 1 h
+  in total, per rest, over any number of crossings), only when the rest
+  without them reaches 11 h; the interruptions never count as rest, also inside
+  the 24-hour window. Generation 1 records
   only the crossing time, not its end: the crossing is then assumed to last at
   most :data:`G1_CROSSING_SPAN_S` (an assumption, not a rule of the Regulation).
 * **Two consecutive reduced weekly rests (art. 8(6) third subparagraph).**
@@ -97,8 +99,8 @@ out the derogations of the other sector; left ``None``, every one is possible.
   15 min each, 45 min in total (recital 8), in either order; art. 8(2a) allows
   the daily rest within 25 h once (twice in a service of eight days or more)
   when the day's driving is at most 7 h. A break or daily rest finding these
-  would lift is indeterminate; before 22 May 2024, and for the 25-hour rest
-  beyond two uses between weekly rests, it stays an infringement.
+  would lift is indeterminate (the card records neither the kind of service
+  nor where one starts or ends); before 22 May 2024 it stays an infringement.
 
 Unrecorded time and the edges of the data
 -----------------------------------------
@@ -190,10 +192,14 @@ BREAK_PASSENGER_SECOND_MIN = 15
 #: after publication: art. 7 third paragraph and art. 8(2a) apply from 22 May
 #: 2024 00:00 (read as UTC; the Regulation gives no time of day or zone).
 PASSENGER_RULES_FROM = int(datetime(2024, 5, 22, tzinfo=timezone.utc).timestamp())
-#: Art. 8(2a): at most twice in one service (eight days or more); the card does
-#: not record where a service starts or ends, so at most this many 25-hour
-#: rests are allowed between two weekly rests (an assumption).
-PASSENGER_LATE_RESTS_MAX = 2
+#: Art. 8(2a) may be used once in a single occasional passenger service of at
+#: least six consecutive 24-hour periods, twice in one of at least eight. The
+#: limit is per service, not per period between weekly rests: a service may span
+#: a weekly rest, so between two weekly rests the end of one 8-day service (two
+#: uses) and the start of another of six days or more (one use) give three
+#: lawful uses. The card records neither the kind of service nor where one
+#: starts or ends, so no count is ever certain: every 25-hour rest is
+#: indeterminate, never an infringement for its number.
 #: Art. 8(2a): daily rest within 25 h when the day's driving is at most 7 h.
 PASSENGER_DAILY_REST_WINDOW_MIN = 25 * 60
 PASSENGER_DAILY_DRIVING_MIN = 7 * 60
@@ -298,16 +304,27 @@ class Timeline(NamedTuple):
 
 
 class _Run(NamedTuple):
-    """A maximal REST run; ``open_*`` marks a run cut by an edge of the data."""
+    """A maximal REST run; ``open_*`` marks a run cut by an edge of the data.
+
+    ``bridges`` are art. 9(1) interruptions joined inside the run: they are
+    not rest, so every length below leaves them out.
+    """
 
     start: int
     end: int
     open_start: bool
     open_end: bool
+    bridges: tuple[tuple[int, int], ...] = ()
 
     @property
     def length(self):
-        return self.end - self.start
+        """Rest time of the run, interruptions excluded."""
+        return self.end - self.start - sum(e - s for s, e in self.bridges)
+
+    def net_until(self, t):
+        """Rest time from the run's start up to ``t``, interruptions excluded."""
+        end = min(self.end, t)
+        return end - self.start - sum(_overlap(s, e, self.start, end) for s, e in self.bridges)
 
 
 class _Raw(NamedTuple):
@@ -556,23 +573,25 @@ def _relabel(segments, intervals, kind, new_kind):
     return _merge(out)
 
 
-def _bridge_crossings(segments, crossings):
-    """Art. 9(1): join to the rest up to two interruptions (1 h in total) per crossing.
+def _crossing_interruptions(segments, crossings):
+    """Art. 9(1): the interruptions the favourable reading joins into a rest.
 
-    An interruption is a run of non-REST time with REST on both sides that
-    overlaps the crossing, or lies within an hour of it (boarding and leaving
-    the ferry or train often fall just outside the recorded crossing).
+    An interruption is a run of non-REST time of at most 1 h, with REST on both
+    sides, that overlaps a crossing or lies within an hour of one (boarding and
+    leaving often fall just outside the recorded crossing). The derogation
+    covers a *regular* daily rest or a reduced weekly rest, interrupted at most
+    twice and for 1 h in total, whatever the number of crossings: one joined
+    rest holds at most two interruptions, and is joined only when its rest
+    time *without* them reaches 11 h. The interruptions stay what they were
+    (driving stays driving); :func:`_rest_runs` leaves them out of every rest
+    length, including the part of a rest inside a 24-hour window.
 
-    The derogation covers a *regular* daily rest or a reduced weekly rest, and
-    the interruptions are not rest: the rest around them must add up to at
-    least 11 h without them. Joining is also refused when counting the
-    interruptions would lift the rest over 24 h or 45 h, so the joined rest is
-    never classed higher than its rest time allows.
+    Returns the chosen interruptions as ``(start, end)`` intervals.
     """
     if not crossings:
-        return segments
+        return []
     segs = list(segments)
-    runs = []                                   # (first index, last index) of non-REST runs
+    gaps = []                       # (start, end, REST index before, REST index after)
     i = 0
     while i < len(segs):
         if segs[i][2] == REST:
@@ -582,60 +601,94 @@ def _bridge_crossings(segments, crossings):
         while j + 1 < len(segs) and segs[j + 1][2] != REST:
             j += 1
         if i > 0 and j < len(segs) - 1:
-            runs.append((i, j))
+            start, end = segs[i][0], segs[j][1]
+            near = any(end > c_start - _HOUR and start < c_end + _HOUR for c_start, c_end in crossings)
+            if near and end - start <= CROSSING_INTERRUPTION_MIN * 60:
+                gaps.append((start, end, i - 1, j + 1))
         i = j + 1
+    chains: list[list[tuple[int, int, int, int]]] = []
+    for gap in gaps:                # gaps sharing a REST segment could join one rest
+        if chains and chains[-1][-1][3] == gap[2]:
+            chains[-1].append(gap)
+        else:
+            chains.append([gap])
 
-    def acceptable(group):
-        first, last = group[0][0], group[-1][1]
-        gross = segs[last + 1][1] - segs[first - 1][0]
-        interrupted = sum(segs[j][1] - segs[i][0] for i, j in group)
-        net = gross - interrupted
-        if len(group) > CROSSING_INTERRUPTIONS or interrupted > CROSSING_INTERRUPTION_MIN * 60:
-            return False
-        if net < REGULAR_DAILY_REST_MIN * 60:
-            return False
-        return all((net >= limit * 60) == (gross >= limit * 60)
-                   for limit in (REDUCED_WEEKLY_REST_MIN, REGULAR_WEEKLY_REST_MIN))
+    chosen: list[tuple[int, int]] = []
 
-    bridged: set[tuple[int, int]] = set()
-    for c_start, c_end in crossings:
-        lo, hi = c_start - _HOUR, c_end + _HOUR
-        near = [(i, j) for i, j in runs
-                if segs[j][1] > lo and segs[i][0] < hi and (i, j) not in bridged]
-        # Two consecutive interruptions of one rest first, then one alone.
-        groups = [[a, b] for a, b in zip(near, near[1:], strict=False) if b[0] == a[1] + 2] + [[a] for a in near]
-        for group in groups:
-            if acceptable(group):
-                bridged.update(group)
-                break
-    for i, j in bridged:
-        for k in range(i, j + 1):
-            segs[k] = (segs[k][0], segs[k][1], REST)
-    return _merge(segs)
+    def pick(chain):
+        best = None
+        for a in range(len(chain)):
+            for b in range(a, min(a + CROSSING_INTERRUPTIONS, len(chain))):
+                group = chain[a:b + 1]
+                interrupted = sum(end - start for start, end, _, _ in group)
+                if interrupted > CROSSING_INTERRUPTION_MIN * 60:
+                    break
+                net = segs[group[-1][3]][1] - segs[group[0][2]][0] - interrupted
+                if net >= REGULAR_DAILY_REST_MIN * 60 and (best is None or net > best[0]):
+                    best = (net, a, b)
+        if best is None:
+            return
+        _, a, b = best
+        chosen.extend((start, end) for start, end, _, _ in chain[a:b + 1])
+        # The gaps next to the chosen rest would join the same rest: skip them.
+        pick(chain[:max(a - 1, 0)])
+        pick(chain[b + 2:])
+
+    for chain in chains:
+        pick(chain)
+    return sorted(chosen)
+
+
+def _rest_runs(segments, bridges, t0, t1):
+    """REST runs, joining two REST segments across a chosen art. 9(1) interruption."""
+    bridge_set = set(bridges)
+    runs: list[tuple[int, int, list]] = []
+    current = None
+    i, n = 0, len(segments)
+    while i < n:
+        start, end, kind = segments[i]
+        if kind == REST:
+            if current is None:
+                current = [start, end, []]
+            else:
+                current[1] = end
+            i += 1
+            continue
+        j = i
+        while j + 1 < n and segments[j + 1][2] != REST:
+            j += 1
+        gap = (start, segments[j][1])
+        if current is not None and gap in bridge_set and j + 1 < n:
+            current[2].append(gap)
+        elif current is not None:
+            runs.append(current)
+            current = None
+        i = j + 1
+    if current is not None:
+        runs.append(current)
+    return [_Run(s, e, s == t0, e == t1, tuple(b)) for s, e, b in runs]
 
 
 def _interpret(timeline, favourable):
-    """One reading of the timeline: ``(segments, driving segments)``.
+    """One reading of the timeline: ``(segments, driving segments, art. 9(1) interruptions)``.
 
     Both readings take driving inside a recorded out-of-scope pair out of the
     driving time. The favourable reading reads UNKNOWN and out-of-scope driving
     as REST and joins art. 9(1) interruptions around a crossing to the rest;
     the other keeps UNKNOWN as non-rest, reads out-of-scope driving as other
     work, and keeps driving whose out-of-scope pair is incomplete as driving.
-    Driving totals come from the segments before the art. 9(1) joining, so
-    driving on and off a ferry still counts as driving time.
+    The interruptions keep their activity: driving on and off a ferry still
+    counts as driving time, and the rest around them is measured without them.
     """
     segments = list(timeline.segments)
     certain = [(s, e) for s, e, ok in timeline.out_of_scope if ok]
     uncertain = [(s, e) for s, e, ok in timeline.out_of_scope if not ok]
     if favourable:
         segments = _relabel(segments, certain + uncertain, DRIVE, REST)
-        drive_segments = segments
         segments = _merge((s, e, REST if k == UNKNOWN else k) for s, e, k in segments)
-        segments = _bridge_crossings(segments, timeline.crossings)
-        return segments, drive_segments
+        return segments, segments, _crossing_interruptions(segments, timeline.crossings)
     segments = _relabel(segments, certain, DRIVE, WORK)
-    return segments, segments
+    return segments, segments, []
 
 
 class _DriveIndex:
@@ -746,7 +799,7 @@ def _passenger_late_rest(runs, i, ref, drive):
     j = i
     while j < len(runs) and runs[j].start < window_end:
         run = runs[j]
-        if (min(run.end, window_end) - run.start >= REDUCED_DAILY_REST_MIN * 60
+        if (run.net_until(window_end) >= REDUCED_DAILY_REST_MIN * 60
                 and drive.between(ref, run.start) <= PASSENGER_DAILY_DRIVING_MIN * 60):
             return True
         j += 1
@@ -760,7 +813,6 @@ def _daily(runs, t0, t1, drive=None, transport=None):
     assessed_rest = 0
     assessed_reduced = 0
     ref, ref_open, i, reduced = t0, True, 0, 0
-    late_rests = 0                      # art. 8(2a) uses since the last weekly rest
     if runs and runs[0].open_start:
         # The data opens inside a rest of unknown length: read it as a weekly rest.
         if runs[0].open_end:
@@ -775,7 +827,7 @@ def _daily(runs, t0, t1, drive=None, transport=None):
         j = i
         while j < len(runs) and runs[j].start < window_end:
             run = runs[j]
-            inside = min(run.end, window_end) - run.start
+            inside = run.net_until(window_end)
             longest = max(longest, inside)
             if inside >= REDUCED_DAILY_REST_MIN * 60:
                 chosen = j
@@ -791,10 +843,8 @@ def _daily(runs, t0, t1, drive=None, transport=None):
             assessed_rest += 1
             why = ""
             if (transport != TRANSPORT_GOODS and drive is not None and not ref_open
-                    and ref >= PASSENGER_RULES_FROM and late_rests < PASSENGER_LATE_RESTS_MAX
-                    and _passenger_late_rest(runs, i, ref, drive)):
+                    and ref >= PASSENGER_RULES_FROM and _passenger_late_rest(runs, i, ref, drive)):
                 why = _WHY_PASSENGER_DAILY_REST
-                late_rests += 1
             found.append(_Raw(
                 RULE_DAILY_REST, ref, window_end, longest // 60, REDUCED_DAILY_REST_MIN, "minutes",
                 f"No daily rest of at least 9h within the 24 hours after the previous rest ended; "
@@ -810,10 +860,9 @@ def _daily(runs, t0, t1, drive=None, transport=None):
             assessed_rest += 1
         run = runs[chosen]
         periods.append(_Period(ref, run.start, ref_open))
-        inside = min(run.end, window_end) - run.start
+        inside = run.net_until(window_end)
         if run.length >= REDUCED_WEEKLY_REST_MIN * 60 or run.open_end:
             reduced = 0
-            late_rests = 0
         elif not late and not ref_open and inside < REGULAR_DAILY_REST_MIN * 60 and not split:
             reduced += 1
             assessed_reduced += 1
@@ -1022,9 +1071,9 @@ def _weekly_rest(runs, t0, t1, transport=None):
 
 def _evaluate(timeline, favourable, transport=None):
     """Every rule failure of one reading, and how many units each rule judged."""
-    segments, drive_segments = _interpret(timeline, favourable)
+    segments, drive_segments, bridges = _interpret(timeline, favourable)
     t0, t1 = timeline.start, timeline.end
-    runs = [_Run(s, e, s == t0, e == t1) for s, e, k in segments if k == REST]
+    runs = _rest_runs(segments, bridges, t0, t1)
     drive = _DriveIndex(drive_segments)
     found: list[_Raw] = []
     assessed: dict[str, int] = {}
