@@ -206,8 +206,8 @@ DDDTachograph_Reader/
 
 - [Regulation (EU) No 165/2014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0165) on tachographs (repealed Reg. (EEC) No 3821/85)
 - [Implementing Regulation (EU) 2016/799](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0799), Annex IC — technical specification, amended by [2021/1228](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1228) (version 2) and [2023/980](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0980) (transitional version, OSNMA)
-- [Regulation (EC) No 561/2006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006R0561-20240522) — driving times, breaks and rest periods (used by the indicative `--rules` analysis)
-- [Regulation (EU) No 581/2010](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0581) — data must be downloaded at least every 28 days (driver card) and 90 days (vehicle unit)
+- [Regulation (EC) No 561/2006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006R0561-20241231) — driving times, breaks and rest periods (used by the indicative `--rules` analysis)
+- [Regulation (EU) No 581/2010](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0581) — data must be downloaded within 28 days (driver card) and 90 days (vehicle unit), counting only days with a recorded activity (recital 3)
 
 This program is not type-approved control or analysis software. Its output is
 informative and has no legal value; check legal questions against the
