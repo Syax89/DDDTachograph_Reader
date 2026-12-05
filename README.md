@@ -16,7 +16,7 @@
 ## Features
 
 ### File Decoding
-- **Multi-generation**: G1 (Annex 1B), G2 Smart (Annex 1C), **Gen 2.2 Smart V2** (Reg. EU 2023/980)
+- **Multi-generation**: G1 (Annex IB), G2 Smart (Annex IC), **Gen 2.2 Smart V2** (Annex IC as amended by Reg. (EU) 2021/1228)
 - **Driver data**: Surname, first name, date of birth, card number, expiry, issuing nation
 - **Daily activities**: Driving, work, availability, rest/break
 - **Vehicle data**: VIN, plate, registration nation, odometer
@@ -32,8 +32,10 @@
 - TREP completeness inventory and origin detection (driver card vs VU download)
 - Plausibility gating and best-effort salvage of partial/corrupted downloads
 - Tree structure for data exploration
-- Reports what it can verify and what it cannot: the reader is not a driving-time
-  or rest-period compliance tool and does not estimate penalties
+- Reports what it can verify and what it cannot. The CLI offers an optional,
+  **indicative** driving/rest-time analysis (Reg. (EC) No 561/2006, `--rules`,
+  `--period-report`); it is not type-approved control software, its results have
+  no legal value, and it does not estimate penalties
 
 ### Interface
 - Regedit-style section tree beside an Excel-style table or an interactive chart
@@ -196,9 +198,20 @@ DDDTachograph_Reader/
 
 | Generation | Standard | Header | Notes |
 |------------|----------|--------|-------|
-| G1 Digital | Annex 1B (Reg. 3821/85) | variable | Legacy tachographs |
-| G2 Smart | Annex 1C (Reg. 2016/799) | `0x7621` | Smart Tachograph V1 |
-| **G2.2 Smart V2** | Annex 1C (Reg. 2023/980) | `0x7631` | Smart Tachograph V2 |
+| G1 Digital | Annex IB (Reg. 3821/85) | variable | Legacy tachographs |
+| G2 Smart | Annex IC (Reg. 2016/799) | `0x7621` | Smart Tachograph V1 |
+| **G2.2 Smart V2** | Annex IC as amended by Reg. 2021/1228 | `0x7631` | Smart Tachograph V2 (Reg. 2023/980: transitional version, Galileo OSNMA) |
+
+### Legal framework
+
+- [Regulation (EU) No 165/2014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0165) on tachographs (repealed Reg. (EEC) No 3821/85)
+- [Implementing Regulation (EU) 2016/799](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0799), Annex IC — technical specification, amended by [2021/1228](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1228) (version 2) and [2023/980](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0980) (transitional version, OSNMA)
+- [Regulation (EC) No 561/2006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006R0561-20240522) — driving times, breaks and rest periods (used by the indicative `--rules` analysis)
+- [Regulation (EU) No 581/2010](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0581) — data must be downloaded at least every 28 days (driver card) and 90 days (vehicle unit)
+
+This program is not type-approved control or analysis software. Its output is
+informative and has no legal value; check legal questions against the
+official texts on EUR-Lex.
 
 ---
 

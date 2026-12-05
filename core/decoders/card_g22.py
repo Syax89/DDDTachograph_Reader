@@ -1,4 +1,4 @@
-"""Gen 2.2 (Smart Tachograph V2, Reg. EU 2023/980) card decoders: GNSS accumulated driving, load/unload, trailers, enhanced places, load sensor, border crossings."""
+"""Gen 2.2 (Smart Tachograph V2, Annex 1C as amended by Reg. EU 2021/1228) card decoders: GNSS accumulated driving, load/unload, trailers, enhanced places, load sensor, border crossings."""
 
 import struct
 from datetime import datetime, timezone

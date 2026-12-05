@@ -1,7 +1,7 @@
 # DDD Tachograph — Complete Specification Reference
 
 > Generated: 2026-06-09  
-> Source: Reg. 2016/799 Annex 1C (consolidated), Reg. 2021/1228, Reg. 2023/980, ASN.1
+> Source: Reg. 2016/799 Annex 1C (consolidated), as amended by Reg. 2021/1228 (version 2) and Reg. 2023/980 (transitional version, OSNMA), ASN.1
 
 ## Legend
 
@@ -27,7 +27,7 @@
 | 0x0104 | G2_MemberStateCertificate | 194 | Annex 1C §2.31 | ✅ SPEC | `parse_g1_certificate` |
 | 0x0201 | DriverCardHolderIdentification | 78 | Annex 1B §2.17 | ✅ SPEC | `parse_driver_card_holder_identification` |
 | 0x0206 | VU_ActivityDailyRecord | var | Annex 1C | ✅ SPEC | `parse_cyclic_buffer_activities` |
-| 0x0420 | G22_CertificateProfileId | var | Reg. EU 2023/980 | ⚠️ ESTIMATED | `parse_g22_certificate_profile` |
+| 0x0420 | G22_CertificateProfileId | var | Annex 1C (Reg. EU 2021/1228) | ⚠️ ESTIMATED | `parse_g22_certificate_profile` |
 
 ### DriverCardApplicationIdentification — G1 vs G2
 
@@ -129,8 +129,8 @@ Note: G2 cards may contain mixed G1 and G2 segments. Detection is per-segment vi
 | 0xC108 | G1_CA_Certificate | 194 | Annex 1B §2.30 | ✅ SPEC |
 | 0xC101 | G2_CardCertificate | var | Annex 1C §2.30 | ✅ SPEC |
 | 0xC109 | G2_CA_Certificate | var | Annex 1C §2.31 | ✅ SPEC |
-| 0xC102 | G22_CardCertificate | var | Reg. EU 2023/980 | ✅ SPEC |
-| 0xC10A | G22_CA_Certificate | var | Reg. EU 2023/980 | ✅ SPEC |
+| 0xC102 | G22_CardCertificate | var | Annex 1C (Reg. EU 2021/1228) | ✅ SPEC |
+| 0xC10A | G22_CA_Certificate | var | Annex 1C (Reg. EU 2021/1228) | ✅ SPEC |
 
 ## BER-TLV Sub-tags (Certificate containers)
 
@@ -164,14 +164,14 @@ Note: G2 cards may contain mixed G1 and G2 segments. Detection is per-segment vi
 | 0x7622 | G2_VU_Activities | Annex 1C §4.5.3.2.3 |
 | 0x7623 | G2_VU_EventsFaults | Annex 1C §4.5.3.2.4 |
 | 0x7624 | G2_VU_Speed | Annex 1C §4.5.3.2.5 |
-| 0x7631 | G22_ApplicationContainer | Reg. EU 2023/980 |
-| 0x7632 | G22_VU_Activities | Reg. EU 2023/980 |
-| 0x7633 | G22_VU_EventsFaults | Reg. EU 2023/980 |
-| 0x7634 | G22_VU_Speed | Reg. EU 2023/980 |
+| 0x7631 | G22_ApplicationContainer | Annex 1C (Reg. EU 2021/1228) |
+| 0x7632 | G22_VU_Activities | Annex 1C (Reg. EU 2021/1228) |
+| 0x7633 | G22_VU_EventsFaults | Annex 1C (Reg. EU 2021/1228) |
+| 0x7634 | G22_VU_Speed | Annex 1C (Reg. EU 2021/1228) |
 | 0x7D21 | G2_SecurityContainer | Annex 1C §4.5.3.2.7 |
 | 0xAD21 | G2_SecurityContainer (alt) | Annex 1C §4.5.3.2.7 |
-| 0x7F21 | G22_CardCertificateContainer | Reg. EU 2023/980 |
-| 0x7F4E | G22_SecurityContainer | Reg. EU 2023/980 |
+| 0x7F21 | G22_CardCertificateContainer | Annex 1C (Reg. EU 2021/1228) |
+| 0x7F4E | G22_SecurityContainer | Annex 1C (Reg. EU 2021/1228) |
 
 ## Confirmed Data Type Sizes (§2.x)
 

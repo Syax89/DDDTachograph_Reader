@@ -5,7 +5,7 @@
 > **Normative References**:
 > - Reg. EU 2016/799 — Annex 1C (G2 data dictionary, RecordArray, BER-TLV)
 > - Reg. EU 2021/1228 — Annex 1C amendments (G2.2 new data elements)
-> - Reg. EU 2023/980 — Smart Tachograph V2 full spec
+> - Reg. EU 2023/980 — transitional version 2 tachograph and Galileo OSNMA (amends Annex 1C and 2021/1228; not the V2 specification)
 > - Appendix 7 (RecordArray format), Appendix 11 (security)
 
 ---
@@ -199,7 +199,7 @@ Bit 5 del primo byte di tag = 1 indica tag costruito (CONSTRUCTED / container).
 
 ---
 
-## 5. G2.2 Containers (Reg. 2021/1228 + 2023/980)
+## 5. G2.2 Containers (Annex 1C as amended by Reg. 2021/1228)
 
 | Tag | Nome | TREP | Note |
 |-----|------|------|------|
@@ -306,7 +306,7 @@ Il wrapper e la dimensione sono verificati: Annex 1C §2.166a definisce `recordT
 
 ### Tag 0x0529 — G22_LoadSensorData
 - **Nome**: LoadSensorData
-- **Annex reference**: Annex 1C (amended 2023/980) — LoadType, axle weights
+- **Annex reference**: Annex 1C (amended by 2021/1228) — LoadType, axle weights
 - **Encoding**: payload EF piatto
 - **Contiene**: timestamp + pesi per asse (2 byte ciascuno)
 - **Decoder**: `parse_g22_load_sensor_data` in `core/decoders/card_g22.py`
@@ -318,7 +318,7 @@ Il wrapper e la dimensione sono verificati: Annex 1C §2.166a definisce `recordT
 | 0 | 4 | timeStamp | TimeReal | |
 | 4+ | 2*n | axleWeights | UInt16[] | 2 byte per asse, 0xFFFF = non valido |
 
-**Certezza**: LOW — la specifica 2023/980 definisce LoadType e pesi ma senza struttura byte-level pubblica.
+**Certezza**: LOW — Annex 1C (modificato dal 2021/1228) definisce LoadType e pesi ma senza struttura byte-level pubblica.
 
 ---
 
