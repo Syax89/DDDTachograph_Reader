@@ -221,10 +221,30 @@ class StatusMixin:
                 # ``failed`` also counts EFs whose data or signature record is
                 # missing or duplicated ("incomplete"): those could not be
                 # checked, they did not fail a check. Only a signature that was
-                # computed and did not match is a mismatch.
-                kinds.add(_KIND_MISMATCH if _ef_crypto_failures(efv)
-                          else _KIND_UNCHECKED)
-                warnings.append(f"\u2022 EF data signatures: {ef_failed} failed verification")
+                # computed and did not match is a mismatch, and each group gets
+                # its own technical line (the incomplete one names the cause).
+                crypto_failed = _ef_crypto_failures(efv)
+                incomplete = [r for r in efv.get("ef_results") or []
+                              if r.get("status") == "incomplete"]
+                if crypto_failed:
+                    kinds.add(_KIND_MISMATCH)
+                    warnings.append(
+                        f"\u2022 EF data signatures: {crypto_failed} failed verification")
+                if incomplete:
+                    kinds.add(_KIND_UNCHECKED)
+                    causes = ", ".join(sorted({str(r.get("reason") or "incomplete")
+                                               for r in incomplete}))
+                    warnings.append(
+                        f"\u2022 EF data signatures: {len(incomplete)} not checked "
+                        f"({causes})")
+                unexplained = ef_failed - crypto_failed - len(incomplete)
+                if unexplained > 0:
+                    # A counter without per-EF results: report the number as
+                    # the verifier gave it, without claiming a mismatch.
+                    kinds.add(_KIND_UNCHECKED)
+                    warnings.append(
+                        f"\u2022 EF data signatures: {unexplained} failed or "
+                        f"incomplete (no per-EF details)")
             ef_skipped = efv.get("skipped", 0)
             if ef_skipped:
                 kinds.add(_KIND_UNCHECKED)
