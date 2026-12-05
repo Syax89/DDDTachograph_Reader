@@ -262,9 +262,10 @@ class StatusMixin:
             if sv.get("available") and not sv.get("root_anchored"):
                 kinds.add(_KIND_UNCHECKED)
                 warnings.append("\u2022 VU signature: root ERCA key absent (not anchored)")
-            # A TREP verdict of False with a ``reason`` is structural (signature
-            # record missing, duplicated or not last: nothing was verified); one
-            # without a reason is an ECDSA/RSA check that really failed.
+            # A TREP verdict of False with a ``reason`` was not checked (signature
+            # record missing, duplicated or not last, VU key not available,
+            # signature not usable); one without a reason is an ECDSA/RSA check
+            # that really failed.
             trep_false = [t for t in (sv.get("treps") or [])
                           if t.get("signature_valid") is False]
             trep_failed = sum(1 for t in trep_false if not t.get("reason"))
@@ -277,7 +278,7 @@ class StatusMixin:
                 reasons = ", ".join(sorted({str(t["reason"]) for t in trep_structural}))
                 warnings.append(
                     f"\u2022 VU signatures: {len(trep_structural)} TREP section(s) "
-                    f"without a usable signature record ({reasons})")
+                    f"not checked ({reasons})")
 
             # A card image relayed through the vehicle unit gets ONE informational
             # bullet: it is the standard card plus the transfer header, not damage.
