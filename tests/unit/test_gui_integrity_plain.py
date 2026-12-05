@@ -164,7 +164,7 @@ def test_real_and_structural_trep_failures_are_both_reported(monkeypatch):
     kinds, message = _kinds_and_message(data, monkeypatch)
     assert {_KIND_MISMATCH, _KIND_UNCHECKED} <= kinds
     assert "VU signatures: 1 TREP section(s) failed" in message
-    assert "1 TREP section(s) without a usable signature record" in message
+    assert "VU signatures: 1 TREP section(s) not checked (signature record missing)" in message
 
 
 def test_incomplete_ef_pair_is_unchecked_not_mismatch(monkeypatch):
@@ -225,4 +225,7 @@ def test_vu_key_unavailable_reason_is_unchecked(monkeypatch):
                            "reason": "VU public key not available"}]}}
     kinds, message = _kinds_and_message(data, monkeypatch)
     assert _KIND_MISMATCH not in kinds
-    assert "VU public key not available" in message
+    assert MISMATCH not in message
+    assert ("VU signatures: 1 TREP section(s) not checked "
+            "(VU public key not available)") in message
+    assert "signature record" not in message, "a missing key is not a missing record"
