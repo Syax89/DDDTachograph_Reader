@@ -6,6 +6,7 @@ through ``_live`` (see ``app.gui_base._LiveGuiNames``).
 """
 from app.gui_base import (  # noqa: F401
     ACCENT,
+    ACTIVE_BG,
     ActivityTimelineChart,
     DataTable,
     DetailedSpeedChart,
@@ -20,6 +21,7 @@ from app.gui_base import (  # noqa: F401
     SLATE,
     TEXT_MUTED,
     TEXT_PRIMARY,
+    TEXT_SECONDARY,
     WHITE,
     _,
     _RenderAbandoned,
@@ -42,6 +44,7 @@ from app.gui_base import (  # noqa: F401
     ttk,
     ui_text,
 )
+from app.gui_keys import ACTIVATE_KEYS, shortcut_sequences
 
 
 class ShellMixin:
@@ -309,7 +312,14 @@ class ShellMixin:
         self.activity_chart = ActivityTimelineChart(right)
         self.empty_state = self._build_empty_state(right)
 
-        self.bind("<Control-f>", lambda e: self._focus_filter())
+        # Keyboard shortcuts: Ctrl+O open, Ctrl+E export, Ctrl+F find (Cmd on
+        # macOS too). Bound on the root, so they work from any widget of the
+        # main window; the day-detail window is a separate toplevel.
+        for key, action in (("o", self._shortcut_open),
+                             ("e", self._shortcut_export),
+                             ("f", self._shortcut_find)):
+            for sequence in shortcut_sequences(key):
+                self.bind(sequence, action)
 
         status_bar = ttk.Frame(self, relief=tk.SUNKEN)
         status_bar.pack(side=tk.BOTTOM, fill=tk.X)
@@ -600,6 +610,26 @@ class ShellMixin:
         for widget in (row, name, directory):
             widget.bind("<Button-1>",
                         lambda _event, target=path: self._open_recent(target))
+        # The row is a button for the keyboard too: Tab reaches it, Enter or
+        # Space opens the file, and the focused row is tinted with the
+        # palette's active background (the directory takes the darker
+        # secondary text there: SLATE reads at 4.1:1 on the tint).
+        row.configure(takefocus=1)
+
+        def _activate(_event=None, target=path):
+            self._open_recent(target)
+            return "break"
+
+        def _focus(focused):
+            background = ACTIVE_BG if focused else ""
+            name.configure(background=background)
+            directory.configure(background=background,
+                                foreground=TEXT_SECONDARY if focused else SLATE)
+
+        for sequence in ACTIVATE_KEYS:
+            row.bind(sequence, _activate)
+        row.bind("<FocusIn>", lambda _event: _focus(True))
+        row.bind("<FocusOut>", lambda _event: _focus(False))
 
     def _open_recent(self, path):
         """Open a recent file through the very same route as the file picker.
@@ -804,6 +834,30 @@ class ShellMixin:
             self._language_var.set(self._language)
         except tk.TclError:
             pass
+
+    def _shortcut_open(self, _event=None):
+        """Ctrl/Cmd+O: the same picker as the Open button (and its guards)."""
+        self._open_file()
+        return "break"
+
+    def _shortcut_export(self, _event=None):
+        """Ctrl/Cmd+E: open the Export menu, as a click on the button would.
+
+        Only while the button is enabled: with no file, during a parse or a
+        running export it is disabled, and the shortcut does nothing either.
+        The menu opens with the keyboard in it, so the arrows and Enter pick
+        the format.
+        """
+        if str(self.btn_export.cget("state")) == tk.DISABLED:
+            return "break"
+        self.btn_export.focus_set()
+        self.btn_export.event_generate("<<Invoke>>")
+        return "break"
+
+    def _shortcut_find(self, _event=None):
+        """Ctrl/Cmd+F: focus the table filter when the view has one."""
+        self._focus_filter()
+        return "break"
 
     def _focus_filter(self):
         """Focus the table filter box only when it is actually visible
