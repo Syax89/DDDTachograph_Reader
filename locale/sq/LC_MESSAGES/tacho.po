@@ -2678,3 +2678,9 @@ msgstr "Skedari ose dosja nuk u gjet. Nëse ndodhet në një USB ose në një di
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Skedari është bosh. Shkarkimi mund të mos ketë përfunduar: shkarkojeni përsëri nga karta ose nga njësia e automjetit."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Seksioni «{section}» përmban {exported} rreshtat e parë nga {available} (kufiri i programit për {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Tekstet në skedarin e eksportuar janë në anglisht."

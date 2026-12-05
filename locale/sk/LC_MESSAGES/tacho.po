@@ -2678,3 +2678,9 @@ msgstr "Súbor alebo priečinok sa nepodarilo nájsť. Ak je na USB kľúči ale
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Súbor je prázdny. Sťahovanie možno nebolo dokončené: stiahnite ho znova z karty alebo z palubnej jednotky."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Sekcia „{section}“ obsahuje prvých {exported} z {available} riadkov (limit programu pre {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Texty v exportovanom súbore sú v angličtine."

@@ -17,6 +17,33 @@ from app.gui_base import (  # noqa: F401
 )
 from app.gui_errors import export_error_message, missing_export_message
 
+#: Exports whose own text (headings, notes, column names) is written in
+#: English whatever the window's language: the dialog says so.
+ENGLISH_EXPORTS = frozenset({"PDF", "Excel", "CSV"})
+
+
+def _count(number):
+    """``63412`` → ``63 412`` (a no-break space keeps the number on one line)."""
+    return f"{number:,}".replace(",", "\u00a0")
+
+
+def export_done_message(kind, path, row_limits=None):
+    """Text of the "Export Complete" dialog.
+
+    *row_limits* is what the export returned: one ``RowLimit`` per section it
+    cut at the program's row limit (Excel 50 000, PDF 1 500 rows). Each one is
+    named with its counts, so a cut table is not taken for the whole record.
+    """
+    parts = [_("{kind} saved to:\n{path}").format(kind=kind, path=path)]
+    for limit in row_limits or ():
+        parts.append(_("The section \u201c{section}\u201d contains the first {exported} "
+                       "of {available} rows (the program's limit for {kind}).").format(
+                           section=_(limit.section), exported=_count(limit.exported),
+                           available=_count(limit.available), kind=kind))
+    if kind in ENGLISH_EXPORTS:
+        parts.append(_("The texts in the exported file are in English."))
+    return "\n\n".join(parts)
+
 
 class ExportMixin:
     """The Export menu: PDF, Excel, CSV, JSON, GPX and KML."""
@@ -87,16 +114,17 @@ class ExportMixin:
 
         def _worker():
             try:
-                write(data)
-                results.put((kind, requirement, None, path))
+                # PDF and Excel return the sections they cut (RowLimit list).
+                outcome = write(data)
+                results.put((kind, requirement, None, path, outcome))
             except Exception as exc:
-                results.put((kind, requirement, exc, path))
+                results.put((kind, requirement, exc, path, None))
 
         def _poll():
             if self._destroyed:
                 return
             try:
-                kind_err, req, exc, export_path = results.get_nowait()
+                kind_err, req, exc, export_path, outcome = results.get_nowait()
             except queue.Empty:
                 self.after(50, _poll)
                 return
@@ -115,9 +143,10 @@ class ExportMixin:
             else:
                 self.status.config(text=_("Exported: {filename}").format(
                     filename=os.path.basename(export_path)))
-                _live.messagebox.showinfo(_("Export Complete"),
-                                    _("{kind} saved to:\n{path}").format(
-                                        kind=kind_err, path=export_path))
+                _live.messagebox.showinfo(
+                    _("Export Complete"),
+                    export_done_message(kind_err, export_path,
+                                        outcome if isinstance(outcome, list) else None))
 
         # Build the worker first, then arm the result poll, then start: if the
         # Thread cannot be built or the timer cannot be registered, nothing is

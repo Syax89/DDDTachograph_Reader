@@ -2678,3 +2678,9 @@ msgstr "Le fichier ou le dossier est introuvable. S'il se trouve sur une clé US
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Le fichier est vide. Le téléchargement n'est peut-être pas terminé : téléchargez-le à nouveau depuis la carte ou l'unité embarquée."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "La section « {section} » contient les {exported} premières lignes sur {available} (limite du programme pour {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Les textes du fichier exporté sont en anglais."

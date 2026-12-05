@@ -2678,3 +2678,9 @@ msgstr "A fájl vagy a mappa nem található. Ha USB-kulcson vagy hálózati meg
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "A fájl üres. Lehet, hogy a letöltés nem fejeződött be: töltse le újra a kártyáról vagy a járműegységről."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "A(z) „{section}” szakasz a(z) {available} sorból az első {exported} sort tartalmazza (a program korlátja: {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Az exportált fájl szövegei angol nyelvűek."

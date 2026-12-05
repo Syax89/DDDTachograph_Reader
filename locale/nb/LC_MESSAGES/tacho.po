@@ -2678,3 +2678,9 @@ msgstr "Filen eller mappen ble ikke funnet. Hvis den ligger på en USB-pinne ell
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Filen er tom. Nedlastingen ble kanskje ikke fullført: last den ned på nytt fra kortet eller kjøretøyenheten."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Delen «{section}» inneholder de første {exported} av {available} radene (programmets grense for {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Tekstene i den eksporterte filen er på engelsk."

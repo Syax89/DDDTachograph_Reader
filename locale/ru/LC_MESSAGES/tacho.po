@@ -2678,3 +2678,9 @@ msgstr "Не удалось найти файл или папку. Если он
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Файл пуст. Возможно, выгрузка не завершилась: выгрузите его заново с карты или из бортового блока."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Раздел «{section}» содержит первые {exported} из {available} строк (ограничение программы для {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Тексты в экспортированном файле на английском языке."

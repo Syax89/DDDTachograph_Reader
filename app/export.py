@@ -13,6 +13,7 @@ import os
 import re
 import sys
 from datetime import date, datetime, timedelta
+from typing import NamedTuple
 from xml.sax.saxutils import escape
 
 from core.utils.report_format import (
@@ -26,6 +27,18 @@ _log = logging.getLogger("export")
 
 _EXCEL_MAX_ROWS = 50000
 _PDF_MAX_ROWS = 1500
+
+
+class RowLimit(NamedTuple):
+    """One section an export cut at its row limit (returned to the caller).
+
+    ``section`` is the export label (English, as in the file), ``exported``
+    the rows written and ``available`` the rows the section has. The GUI
+    tells the user, so a cut table is never mistaken for the whole record.
+    """
+    section: str
+    exported: int
+    available: int
 
 #: Record sections with more visible columns than this are printed as one
 #: field/value card per record (a 20-column calibration table squeezed into A4
@@ -1020,6 +1033,8 @@ class ExportManager:
             row += 1
 
         wb.save(filepath)
+        return [RowLimit(label, exported, available)
+                for label, exported, available in limited]
 
     # ── CSV ──────────────────────────────────────────────────────────────
 
@@ -1079,6 +1094,9 @@ class ExportManager:
 
             if not wrote_any:
                 _write_row(["No data found"])
+        # The CSV has no row limit (section_tables is called without max_rows):
+        # nothing was cut.
+        return []
 
     # ── PDF ──────────────────────────────────────────────────────────────
 
@@ -1607,13 +1625,20 @@ class ExportManager:
 
         # ═══════ SECTIONS ═══════
         operational, appendix = [], []
-        for label, desc, headers, rows, truncated in section_tables(
-                data, max_rows=_PDF_MAX_ROWS):
+        limited = []
+        # The sections are cut here rather than by section_tables(max_rows=…):
+        # the same first _PDF_MAX_ROWS rows, but the full count stays known
+        # and is returned to the caller (see RowLimit).
+        for label, desc, headers, all_rows, _uncut in section_tables(data):
+            truncated = len(all_rows) > _PDF_MAX_ROWS
+            rows = all_rows[:_PDF_MAX_ROWS] if truncated else all_rows
             if not headers or not rows or (not _has_content(rows) and not truncated):
                 # A blank *uncapped* section has nothing to report and is skipped.
                 # A blank *capped* section still has to disclose the cap (below).
                 _log.warning("PDF: skipping '%s' (no displayable content)", label)
                 continue
+            if truncated:
+                limited.append(RowLimit(label, len(rows), len(all_rows)))
             entry = (label, desc, headers, rows, truncated)
             (appendix if label in _PDF_APPENDIX_SECTIONS else operational).append(entry)
 
@@ -1744,3 +1769,4 @@ class ExportManager:
             canvas.restoreState()
 
         doc.build(story, onFirstPage=_footer, onLaterPages=_footer)
+        return limited

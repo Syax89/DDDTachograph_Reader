@@ -2678,3 +2678,9 @@ msgstr "Failo ar aplanko rasti nepavyko. Jei jis yra USB atmintinėje ar tinklo 
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Failas tuščias. Atsisiuntimas galėjo būti nebaigtas: atsisiųskite jį dar kartą iš kortelės arba transporto priemonės bloko."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Skyriuje „{section}“ yra pirmosios {exported} iš {available} eilučių (programos riba formatui {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Eksportuoto failo tekstai yra anglų kalba."
