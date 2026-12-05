@@ -2624,3 +2624,18 @@ msgstr "Tiedostoa ei tunnistettu"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nTästä tiedostosta ei löytynyt ajopiirturin tietoja. Avaa .ddd-tiedosto, joka on ladattu kuljettajakortilta tai ajoneuvoyksiköstä. Jos tämä on sellainen tiedosto, se voi olla vioittunut."
+
+msgid "Technical details:"
+msgstr "Tekniset tiedot:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "Osaa tiedostosta ei voitu lukea tai se puuttuu. Näytetyt tiedot voivat olla puutteellisia."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Osa tiedoista ei vastaa digitaalista allekirjoitustaan: niitä on voitu muuttaa tai ne ovat voineet vioittua latauksen jälkeen, tai tämä ohjelma ei ehkä käsittele niitä oikein. Älä luota niihin tarkistamatta alkuperäistä latausta."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Joitakin digitaalisia allekirjoituksia ei voitu tarkistaa, joten tämä ohjelma ei voi vahvistaa tietojen aitoutta."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Tämä on tämän ohjelman tekemä tekninen tarkistus, ei virallinen tai oikeudellinen todentaminen. Varmenteiden peruutusta ei tarkisteta."
