@@ -274,6 +274,8 @@ class TachoExplorer(ShellMixin, LoadMixin, ExportMixin, StatusMixin, TreeMixin,
 
     _parsing = False
 
+    _exporting = False          # an export worker is writing (E04)
+
     _gc_was_enabled = None      # None: the GC is not paused by a parse
 
     _pump_due = 0.0
@@ -447,7 +449,7 @@ class TachoExplorer(ShellMixin, LoadMixin, ExportMixin, StatusMixin, TreeMixin,
         self._pump_due = 0.0
         self._exporting = False
         self._parse_queue = queue.Queue()
-        self._export_queue = queue.Queue()
+        # Each export has its own result queue (see ExportMixin._run_export).
 
         # Optional feature, registered before the UI is built: the empty state
         # only advertises a drop target when the registration really happened.
