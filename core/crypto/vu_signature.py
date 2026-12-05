@@ -52,6 +52,11 @@ _CURVES = {
 _CERT_RECORD_TYPES = (0x04, 0x0F)
 _SIGNATURE_RECORD = 0x08
 
+# ``reason`` of a TREP entry whose signature could not be checked at all
+# (signature_valid stays False, so the download is never verified).
+VU_KEY_UNAVAILABLE = "VU public key not available"
+SIGNATURE_NOT_USABLE = "signature not usable"
+
 
 def _parse_tlvs(data):
     """Parse one definite-length BER-TLV level with encoded element offsets.
@@ -474,13 +479,25 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
                 # A certificate-only Overview has no payload to verify, but it
                 # still had a structurally present SignatureRecord.
                 continue
-            valid = _verify_ecdsa(vu_pub, vu_hash, sig, data[start:sig_pos])
+            # A check that cannot run is reported with its reason, so it is
+            # never shown like a signature that was checked and did not match
+            # (an entry with signature_valid False and no reason).
+            unchecked = None
+            if vu_pub is None:
+                unchecked = VU_KEY_UNAVAILABLE
+            elif not sig or len(sig) % 2:
+                unchecked = SIGNATURE_NOT_USABLE
+            valid = False if unchecked else _verify_ecdsa(
+                vu_pub, vu_hash, sig, data[start:sig_pos])
             all_valid = all_valid and valid
-            report["treps"].append({
+            entry = {
                 "trep": f"0x{sec['trep']:02X}",
                 "section": TREP_SECTIONS.get(sec["trep"], f"TREP 0x{sec['trep']:02X}"),
                 "signature_valid": valid,
-            })
+            }
+            if unchecked:
+                entry["reason"] = unchecked
+            report["treps"].append(entry)
 
         report["all_treps_valid"] = bool(report["treps"]) and all_valid
 
