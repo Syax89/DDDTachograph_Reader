@@ -223,9 +223,13 @@ def integrity_verdict(result):
 
     # Driver cards: require a verified chain *and* a complete EF check whose
     # signing key is trusted for every generation present.
+    efv = result.get("ef_signature_verification") or {}
+    if efv.get("unsigned_records"):
+        # A record decoded into the results that no EF signature covers: never
+        # better than unverified, whatever the chain verdict string says.
+        return VERDICT_UNVERIFIED
     if not integrity.startswith("Verified"):
         return VERDICT_PARTIAL if integrity.startswith("Partial") else VERDICT_UNVERIFIED
-    efv = result.get("ef_signature_verification") or {}
     if efv.get("missing_core_efs"):
         # A mandatory per-download EF was removed outright for an application
         # generation present in the file: fail closed regardless of the string.
@@ -236,6 +240,9 @@ def integrity_verdict(result):
         return VERDICT_UNVERIFIED
     if (efv.get("failed", 0) == 0 and efv.get("skipped", 0) == 0
             and efv.get("verified", 0) > 0):
+        if efv.get("unsigned_bytes"):
+            # Bytes outside every signed EF: authenticated only in part.
+            return VERDICT_PARTIAL
         return VERDICT_VERIFIED
     return VERDICT_UNVERIFIED
 

@@ -7,6 +7,7 @@ Strategy:
 4. Any remaining bytes: classify as Padding (all 0x00/0xFF/0x55) or mark as Unknown
 """
 
+import hashlib
 import struct
 import inspect
 import heapq
@@ -78,6 +79,13 @@ def _fill_run_end(data: bytes, pos: int, end: int, fill: int) -> int:
 
 
 _FILL_BYTES = {value: bytes([value]) for value in KNOWN_PADDING_BYTES}
+
+#: Card record type bytes (STAP dtype) that carry EF data covered by an EF
+#: signature: 0x00 is the generation-1 data appendix (signed by 0x01), 0x02 the
+#: generation-2 one (signed by 0x03).
+_CARD_DATA_DTYPES = frozenset({0x00, 0x02})
+#: Type bytes the walk treats as signature blocks (never decoded as data).
+_CARD_SIGNATURE_DTYPES = frozenset({0x01, 0x03, 0x0B, 0x0F})
 
 
 #: Upper bound on the intervals one tracker keeps. A real download has thousands at
@@ -300,6 +308,8 @@ class DeterministicParser:
         self.generation: str = "Unknown"
         self._ef_data: List[Tuple[int, int, bytes]] = []
         self._ef_signatures: List[Tuple[int, int, bytes]] = []
+        self._card_records: List[Dict[str, Any]] = []
+        self._card_unsigned_dtype_records: List[Dict[str, Any]] = []
 
     def parse(self, raw_data: bytes, is_vu: bool) -> Dict[str, Any]:
         """Structural pass: walk the whole file and account for every byte.
@@ -311,6 +321,8 @@ class DeterministicParser:
         self.coverage = CoverageTracker(len(raw_data))
         self._ef_data = []
         self._ef_signatures = []
+        self._card_records = []
+        self._card_unsigned_dtype_records = []
 
         from core.registry.models import TachoResult
         self.results = TachoResult().to_dict()
@@ -360,7 +372,13 @@ class DeterministicParser:
                 self._record_tag(tag, length, payload, pos, hdr_size, depth=0, parent_path="", dtype=dtype)
                 self._dispatch_decoder(tag, payload, dtype=dtype, offset=pos)
 
-                if self.registry.is_container(tag, generation=self.generation, is_vu=self.is_vu, dtype=dtype):
+                if self.registry.is_container(tag, generation=self.generation, is_vu=self.is_vu, dtype=dtype) \
+                        and self._may_walk_container(dtype):
+                    if not is_vu and self._card_records and \
+                            self._card_records[-1]["offset"] == pos:
+                        # Its inner records are decoded: the container counts
+                        # as decoded data for the signature-coverage check.
+                        self._card_records[-1]["decoded"] = True
                     self._parse_container(tag, payload, pos + hdr_size, depth=1,
                                           parent_path=self._get_tag_path(tag, "", dtype=dtype))
 
@@ -381,6 +399,13 @@ class DeterministicParser:
         if not is_vu and (self._ef_data or self._ef_signatures):
             self.results["_ef_data"] = self._ef_data
             self.results["_ef_signatures"] = self._ef_signatures
+        if not is_vu:
+            # Inputs of the card signature-coverage check (engine): the
+            # top-level records, records whose type byte no EF signature covers,
+            # and bytes the walk could not frame as a record at all.
+            self.results["_card_records"] = self._card_records
+            self.results["_card_unsigned_dtype_records"] = self._card_unsigned_dtype_records
+            self.results["_card_unframed_ranges"] = self._card_unframed_ranges()
 
         # Collect unknown ranges and add to raw_tags
         for s, e, data in self.coverage.unknown_ranges:
@@ -424,6 +449,25 @@ class DeterministicParser:
         self.results["sections"] = self.coverage.get_section_report(file_size)
 
         return self.results
+
+    def _may_walk_container(self, dtype: Optional[int]) -> bool:
+        """False for a card container whose type byte no EF signature covers.
+
+        Its inner records would otherwise be decoded although nothing
+        authenticates them (the container itself is reported as unsigned).
+        """
+        return self.is_vu or dtype is None or dtype in _CARD_DATA_DTYPES
+
+    def _card_unframed_ranges(self) -> List[Tuple[int, int]]:
+        """Card bytes that are neither a framed record nor known padding.
+
+        These bytes sit outside every EF, so no EF signature covers them
+        (unknown bytes, or bytes the walk never reached).
+        """
+        from core.utils.coverage import merge_intervals
+        ranges = [(start, end) for start, end, _sample in self.coverage.unknown_ranges]
+        ranges.extend(self.coverage.get_uncovered_ranges())
+        return [(start, end) for start, end in merge_intervals(ranges) if start < end]
 
     def _finalize_specific_conditions(self):
         """Apply generation-1 semantics to SpecificConditions records.
@@ -817,7 +861,10 @@ class DeterministicParser:
         }
         self.results.setdefault("raw_tags", {}).setdefault(full_key, []).append(entry)
 
-        if self.parser:
+        if self.parser and (self.is_vu or dtype is None or dtype <= 0x03):
+            # A card record whose type byte is not a known data/signature
+            # appendix (0x00-0x03) is unsigned: it must never supply a
+            # certificate to the chain validator.
             # The generation-1 certificate form: the 194-byte ISO 9796-2 block
             # carried with the generation-1 appendix dtype. Valid generation-2
             # certificates may also be 194 bytes (core/crypto/signature.py), so
@@ -888,6 +935,29 @@ class DeterministicParser:
             elif dtype in (0x01, 0x03):
                 self._ef_signatures.append((tag, dtype, payload))
 
+        card_record = None
+        if not self.is_vu and parent_tag is None:
+            # Every top-level card record, so the engine can require each
+            # decoded record to be covered by a verified EF signature.
+            card_record = {"tag": tag, "dtype": dtype, "offset": offset,
+                           "length": len(payload), "decoded": False,
+                           # Lets the coverage check recognise a second copy
+                           # of the same common card file.
+                           "digest": hashlib.sha256(payload).hexdigest()}
+            self._card_records.append(card_record)
+
+        if not self.is_vu and dtype is not None and dtype not in _CARD_DATA_DTYPES:
+            # Only the data appendices 0x00 (generation 1) and 0x02
+            # (generation 2) are covered by an EF signature (pairs 0x00/0x01
+            # and 0x02/0x03). Any other type byte is not authenticated by
+            # anything, so it is never decoded into results; it is reported
+            # as unsigned bytes instead.
+            if dtype not in _CARD_SIGNATURE_DTYPES:
+                self._card_unsigned_dtype_records.append({
+                    "tag": tag, "dtype": dtype, "offset": offset,
+                    "length": len(payload)})
+            return
+
         if dtype in (1, 3, 11, 15):
             return
 
@@ -900,6 +970,8 @@ class DeterministicParser:
                     validation_warning
                 )
                 return
+            if card_record is not None:
+                card_record["decoded"] = True
             try:
                 if _decoder_arity(dec.decoder_fn) == 3:
                     dec.decoder_fn(payload, self.results, tag)
@@ -1029,7 +1101,8 @@ class DeterministicParser:
                                    parent_tag=tag, offset=abs_start)
 
             if self.registry.is_container(inner_tag, generation=self.generation, is_vu=self.is_vu,
-                                          dtype=inner_dtype, parent_tag=tag):
+                                          dtype=inner_dtype, parent_tag=tag) \
+                    and self._may_walk_container(inner_dtype):
                 inner_path = self._get_tag_path(inner_tag, parent_path,
                                                 dtype=inner_dtype, parent_tag=tag)
                 self._parse_container(inner_tag, inner_payload, abs_start + hdr_size, depth + 1, inner_path)
