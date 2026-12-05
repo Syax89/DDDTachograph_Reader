@@ -2618,3 +2618,9 @@ msgstr "Bölümün başındaki sertifikalar imzalı değildir: anahtarı doğrul
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Bkz. Güvenlik ve sertifikalar: EF imzalarının denetimi sertifika zincirini denetlemez."
+
+msgid "File not recognised"
+msgstr "Dosya tanınmadı"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nBu dosyada takograf verisi bulunamadı. Sürücü kartından veya araç ünitesinden indirilmiş bir .ddd dosyası açın. Bu böyle bir dosyaysa hasarlı olabilir."

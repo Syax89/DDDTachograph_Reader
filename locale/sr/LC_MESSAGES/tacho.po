@@ -2618,3 +2618,9 @@ msgstr "Сертификати на почетку одељка нису пот�
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Видети Безбедност и сертификати: провера потписа EF не проверава ланац сертификата."
+
+msgid "File not recognised"
+msgstr "Датотека није препозната"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nУ овој датотеци нису пронађени подаци тахографа. Отворите .ddd датотеку преузету са картице возача или са јединице у возилу. Ако је ово таква датотека, можда је оштећена."

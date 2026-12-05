@@ -2618,3 +2618,9 @@ msgstr "Certifikaterne i begyndelsen af afsnittet er ikke signeret: de autentifi
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Se Sikkerhed og certifikater: kontrollen af EF-signaturerne kontrollerer ikke certifikatkæden."
+
+msgid "File not recognised"
+msgstr "Filen blev ikke genkendt"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nDer blev ikke fundet fartskriverdata i denne fil. Åbn en .ddd-fil, der er hentet fra et førerkort eller en køretøjsenhed. Hvis det er sådan en fil, kan den være beskadiget."

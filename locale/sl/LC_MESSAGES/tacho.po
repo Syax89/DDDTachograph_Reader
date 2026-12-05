@@ -2618,3 +2618,9 @@ msgstr "Potrdila na začetku razdelka niso podpisana: overjajo ključ."
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Glejte Varnost in potrdila: preverjanje podpisov EF ne preverja verige potrdil."
+
+msgid "File not recognised"
+msgstr "Datoteka ni prepoznana"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nV tej datoteki ni bilo najdenih podatkov tahografa. Odprite datoteko .ddd, preneseno s kartice voznika ali z enote v vozilu. Če gre za takšno datoteko, je morda poškodovana."

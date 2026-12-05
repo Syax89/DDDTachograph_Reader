@@ -2618,3 +2618,9 @@ msgstr "Certifikatat në fillim të seksionit nuk janë të nënshkruara: ato v�
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Shih Siguria dhe certifikatat: kontrolli i nënshkrimeve EF nuk kontrollon zinxhirin e certifikatave."
+
+msgid "File not recognised"
+msgstr "Skedari nuk u njoh"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nNë këtë skedar nuk u gjetën të dhëna takografi. Hapni një skedar .ddd të shkarkuar nga një kartë drejtuesi ose nga një njësi e automjetit. Nëse është një skedar i tillë, mund të jetë i dëmtuar."
