@@ -457,8 +457,10 @@ class SignatureValidator:
             133 (NIST P-521).
 
         For parsed keys and raw points the real CAR (the JRC-published KID)
-        is unknown, so a synthetic key is used: anchoring then relies on the
-        try-all fallback in :func:`core.crypto.vu_signature.verify_vu_download`.
+        is unknown, so a synthetic reference ``<sha256 prefix>:<curve name>``
+        is used (:func:`core.crypto.vu_signature.is_synthetic_car`). Only
+        these keys are tried one by one, and only when no key carries the
+        MSCA's CAR (:func:`core.crypto.vu_signature.anchor_msca`).
         """
         import hashlib
 
@@ -488,8 +490,10 @@ class SignatureValidator:
                     serialization.Encoding.X962,
                     serialization.PublicFormat.UncompressedPoint)
                 car = hashlib.sha256(encoded).hexdigest()[:16]
-                result[car] = (material, _hash_for(material.curve.key_size))
-                self.logger.info("Registered G2 ERCA-2 key (synthetic CAR=%s)", car)
+                result[f"{car}:{material.curve.name}"] = (
+                    material, _hash_for(material.curve.key_size))
+                self.logger.info("Registered G2 ERCA-2 key (synthetic CAR=%s, curve=%s)",
+                                 car, material.curve.name)
                 continue
             if isinstance(material, (bytes, bytearray)):
                 if material[0] == 0x7F and len(material) >= 100:
@@ -686,12 +690,16 @@ class SignatureValidator:
         ``(True, card_pub)``.  Unanchored chains return an explicit non-verified
         status and ``None``:
           ``"Partial — MSCA→Card verified (no ERCA root)"``    — no root key loaded,
-          ``"Partial — MSCA→Card verified (ERCA anchor FAILED)"`` — root(s) present but none signs the MSCA,
+          ``"Partial — MSCA→Card verified (ERCA anchor FAILED)"`` — root(s) present but the MSCA is not
+            anchored: the key under its CAR does not verify it (logged as a
+            possible wrong trust-store key), or no key carries its CAR and no
+            key without a real CAR verifies it,
           ``"Partial — MSCA→Card FAILED"``                     — card not signed by MSCA,
           or ``False`` on parse/curve failure.
         """
         from core.crypto.vu_signature import (
-            cvc_public_key, cvc_temporal_status, parse_cvc, verify_cvc_chain_link)
+            anchor_msca, cvc_public_key, cvc_temporal_status, parse_cvc,
+            verify_cvc_chain_link)
 
         try:
             card_cvc = parse_cvc(card_cert_raw)
@@ -726,23 +734,23 @@ class SignatureValidator:
             self.logger.warning("G2 CVC chain has temporally invalid certificates")
             return False, None
 
-        # Anchor the MSCA certificate to the ERCA-2 root trust store. Prefer the
-        # key whose CAR matches the MSCA's, then try every registered root (raw
-        # points carry a synthetic CAR that can never match a real KID), exactly
-        # as the VU download verifier does.
+        # Anchor the MSCA certificate to the ERCA-2 root trust store, exactly as
+        # the VU download verifier does: the key registered under the MSCA's
+        # CAR decides; keys without a real CAR are tried only when no key
+        # carries it (core.crypto.vu_signature.anchor_msca).
         erca_keys = self._g2_erca_keys() or {}
-        matched = erca_keys.get(msca_cvc.get("car"))
-        candidates = [matched] if matched else list(erca_keys.values())
-        for erca_pub, erca_hash in candidates:
-            if erca_pub is not None and verify_cvc_chain_link(msca_cvc, erca_pub, erca_hash):
-                self.logger.info("G2 CVC chain VERIFIED (ERCA→MSCA→Card)")
-                return True, card_pub
-
         if not erca_keys:
             self.logger.warning("G2 CVC chain unanchored: no ERCA root key available")
             return "Partial — MSCA→Card verified (no ERCA root)", None
 
-        self.logger.warning("G2 CVC chain unanchored: MSCA not signed by any ERCA root")
+        anchored, warning = anchor_msca(msca_cvc, erca_keys)
+        if anchored:
+            self.logger.info("G2 CVC chain VERIFIED (ERCA→MSCA→Card)")
+            return True, card_pub
+        if warning:
+            self.logger.warning("G2 CVC chain unanchored: %s", warning)
+        else:
+            self.logger.warning("G2 CVC chain unanchored: MSCA not signed by any ERCA root")
         return "Partial — MSCA→Card verified (ERCA anchor FAILED)", None
 
     def validate_block(self, data, signature, public_key, algorithm='RSA'):
