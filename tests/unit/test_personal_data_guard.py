@@ -1,0 +1,75 @@
+"""Tests for the personal-data guard (scripts/check_personal_data.py).
+
+The guard must catch real-shaped card numbers and VINs on added lines and
+must accept the documented synthetic markers. Values here are invented.
+"""
+import importlib.util
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SPEC = importlib.util.spec_from_file_location(
+    "check_personal_data", ROOT / "scripts" / "check_personal_data.py"
+)
+guard = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = guard
+SPEC.loader.exec_module(guard)
+
+
+def test_synthetic_card_prefix_is_allowed():
+    assert guard.line_findings('card = "I999000000000001"', set()) == []
+
+
+def test_real_looking_card_number_is_flagged_and_masked():
+    token = "I" + "100000123456789"
+    found = guard.line_findings(f'card = "{token}"', set())
+    assert found == [("card-number", guard.mask(token))]
+    assert token not in str(found)
+
+
+def test_plain_16_digit_card_number_is_flagged():
+    token = "12345678" + "90123456"
+    found = guard.line_findings(f"number = {token}", set())
+    assert found == [("card-number", guard.mask(token))]
+
+
+def test_vin_is_flagged_but_testvin_is_allowed():
+    vin = "WVWZZZ1JZ3W" + "386752"
+    assert guard.line_findings(f'vin = "{vin}"', set()) == [("VIN", guard.mask(vin))]
+    assert guard.line_findings('vin = "TESTVIN0000000000"', set()) == []
+
+
+def test_exact_allowlist_suppresses_known_fixture():
+    token = "I" + "100000123456789"
+    assert guard.line_findings(f'"{token}"', {token}) == []
+
+
+def test_added_lines_parses_unified_diff():
+    diff = (
+        "diff --git a/x.py b/x.py\n"
+        "--- a/x.py\n"
+        "+++ b/x.py\n"
+        "@@ -1,0 +1,2 @@\n"
+        "+one\n"
+        "+two\n"
+    )
+    assert guard.added_lines(diff) == [("x.py", 1, "one"), ("x.py", 2, "two")]
+
+
+def test_scan_all_rejects_a_tracked_ddd_and_a_real_shaped_number(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.email", "qa@example.invalid"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.name", "QA"], cwd=repo, check=True)
+    (repo / "sample.ddd").write_bytes(b"not a real download")
+    fake = "I" + "100000123456789"
+    (repo / "notes.txt").write_text(f'card = "{fake}"', encoding="utf-8")
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "add"], cwd=repo, check=True)
+
+    monkeypatch.setattr(guard, "ROOT", repo)
+    problems = guard.scan_all(set())
+    assert "real download file tracked: sample.ddd" in problems
+    assert any("notes.txt:1: card-number-like identifier" in p for p in problems)

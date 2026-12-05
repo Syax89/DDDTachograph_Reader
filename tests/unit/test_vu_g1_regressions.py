@@ -92,7 +92,7 @@ def _g1_trep02_body(odometer):
     iw[36:41] = b"JOHN\x00"
     iw[72] = 0x01
     iw[73] = 0x1A
-    iw[74:90] = b"I100000114613001"
+    iw[74:90] = b"I999000000000002"
     iw[90:94] = struct.pack(">I", 1600000000)
     iw[94:98] = struct.pack(">I", 1600000000)
     out += bytes(iw)
@@ -161,7 +161,7 @@ def test_malformed_trep02_driver_survives_in_fallback(name):
 
     drivers = results.get("inserted_drivers") or []
     assert drivers, f"fallback recovered no driver for {name} (sniff stole the body)"
-    assert drivers[0]["card_number"].startswith("I100000114613001")
+    assert drivers[0]["card_number"].startswith("I999000000000002")
 
 
 def _g1_overview_body(first_byte):

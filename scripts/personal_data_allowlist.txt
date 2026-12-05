@@ -1,0 +1,5 @@
+# Exact synthetic identifiers allowed by scripts/check_personal_data.py.
+# One token per line; blank lines and # comments are ignored.
+#
+# Keep this list empty when possible: the I999 (card) and TESTVIN (VIN)
+# prefixes are already accepted and make the synthetic origin obvious.
