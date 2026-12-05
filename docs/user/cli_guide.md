@@ -145,7 +145,7 @@ periods running over midnight are measured as a whole:
 
 | Rule | Article | Limit |
 |------|---------|-------|
-| Break after driving | 7 | 4 h 30 driving, then 45 min — or 15 min followed by 30 min — of rest (15 + 15 min in occasional passenger services) |
+| Break after driving | 7 | 4 h 30 driving, then 45 min — or 15 min followed by 30 min — of rest (occasional passenger services, from 22 May 2024: two breaks of at least 15 min each, 45 min in total, in either order) |
 | Daily driving | 6(1) | 9 h between two daily rests, 10 h at most twice per fixed week |
 | Weekly / fortnightly driving | 6(2), 6(3) | 56 h per Monday–Sunday week, 90 h in two consecutive weeks |
 | Daily rest | 8(1)–(2) | 11 h (or 3 h + 9 h, or reduced 9 h) within 24 h of the previous rest |
@@ -163,11 +163,13 @@ exemptions (the report lists them under *Not modelled*).
 
 Driving the card records as **out of scope** (OUT) is not driving time. Around
 a recorded **ferry/train crossing** a rest may be interrupted twice, for 1 h in
-total (art. 9(1)). Some derogations depend on facts the card does not record,
-so a finding they could lift is **indeterminate**: two consecutive reduced
-weekly rests in international goods transport (art. 8(6)), and for occasional
-passenger services the 15 + 15 min break (art. 7), the daily rest within 25 h
-(art. 8(2a)) and the weekly rest postponed up to twelve days (art. 8(6a)).
+total (art. 9(1)), provided the rest without the interruptions still reaches
+11 h. Some derogations depend on facts the card does not record, so a finding
+they could lift is **indeterminate**: two consecutive reduced weekly rests in
+international goods transport (art. 8(6)), and for occasional passenger
+services the split break (art. 7, from 22 May 2024), the daily rest within
+25 h at most twice between weekly rests (art. 8(2a), from 22 May 2024) and the
+weekly rest postponed up to twelve days (art. 8(6a)).
 `--transport goods` or `--transport passenger` rules out the other sector's
 derogations.
 
