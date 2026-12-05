@@ -1,0 +1,1914 @@
+{
+ "crew": {
+  "findings": [
+   {
+    "article": "Art. 7",
+    "end": "2024-01-01T11:00Z",
+    "explanation": "5h00 of driving without a qualifying break (45 min, or 15 min then 30 min); limit 4h30. Crew (multi-manning) driving was recorded in this period, and the multi-manning provisions (art. 7 fourth paragraph, art. 8(5)) are not modelled. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 270,
+    "measured": 300,
+    "rule": "break_after_driving",
+    "start": "2024-01-01T06:00Z",
+    "status": "indeterminate",
+    "title": "Break after 4h30 of driving",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 1,
+   "end": "2024-01-02T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-01-01T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 1,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 1,
+   "infringements": 0
+  },
+  "transport": null
+ },
+ "crossing": {
+  "findings": [
+   {
+    "article": "Art. 6(1)",
+    "end": "2024-01-02T13:30Z",
+    "explanation": "18h30 of driving between two daily rests; limit 10h00 (9h00, extendable to 10h00 twice a week). A ferry/train crossing was recorded here; a rest taken on board may be interrupted at most twice, for 1 h in total (art. 9(1)), and the conditions (sleeper cabin) are not recorded. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 600,
+    "measured": 1110,
+    "rule": "daily_driving",
+    "start": "2024-01-01T06:00Z",
+    "status": "indeterminate",
+    "title": "Daily driving time",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 8(1)-(2)",
+    "end": "2024-01-02T06:00Z",
+    "explanation": "No daily rest of at least 9h within the 24 hours after the previous rest ended; the longest rest inside that window is 6h00. A ferry/train crossing was recorded here; a rest taken on board may be interrupted at most twice, for 1 h in total (art. 9(1)), and the conditions (sleeper cabin) are not recorded. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 540,
+    "measured": 360,
+    "rule": "daily_rest",
+    "start": "2024-01-01T06:00Z",
+    "status": "indeterminate",
+    "title": "Daily rest within 24 hours",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 1,
+   "days_missing": 0,
+   "days_recorded": 4,
+   "end": "2024-01-05T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-01-01T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 5,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 2,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 2,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 2,
+   "infringements": 0
+  },
+  "transport": null
+ },
+ "favourable_only": {
+  "findings": [
+   {
+    "article": "Art. 6(1)",
+    "end": "2024-01-04T13:30Z",
+    "explanation": "13h00 of driving between two daily rests; limit 10h00 (9h00, extendable to 10h00 twice a week). Reached only when the unrecorded periods (card not inserted, missing days) are read as not rest; the record cannot tell, so no infringement is claimed. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 600,
+    "measured": 780,
+    "rule": "daily_driving",
+    "start": "2024-01-03T14:15Z",
+    "status": "indeterminate",
+    "title": "Daily driving time",
+    "unit": "minutes",
+    "unrecorded_min": 570
+   },
+   {
+    "article": "Art. 8(1)-(2)",
+    "end": "2024-01-04T14:15Z",
+    "explanation": "No daily rest of at least 9h within the 24 hours after the previous rest ended; the longest rest inside that window is 0h45. Reached only when the unrecorded periods (card not inserted, missing days) are read as not rest; the record cannot tell, so no infringement is claimed. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 540,
+    "measured": 45,
+    "rule": "daily_rest",
+    "start": "2024-01-03T14:15Z",
+    "status": "indeterminate",
+    "title": "Daily rest within 24 hours",
+    "unit": "minutes",
+    "unrecorded_min": 570
+   },
+   {
+    "article": "Art. 7",
+    "end": "2024-01-04T13:30Z",
+    "explanation": "8h30 of driving without a qualifying break (45 min, or 15 min then 30 min); limit 4h30. Reached only when the unrecorded periods (card not inserted, missing days) are read as not rest; the record cannot tell, so no infringement is claimed. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 270,
+    "measured": 510,
+    "rule": "break_after_driving",
+    "start": "2024-01-03T19:30Z",
+    "status": "indeterminate",
+    "title": "Break after 4h30 of driving",
+    "unit": "minutes",
+    "unrecorded_min": 570
+   },
+   {
+    "article": "Art. 8(4)",
+    "end": "2024-01-04T09:30Z",
+    "explanation": "Reduced daily rest (9h30 inside its 24-hour window) is number 4 since the last weekly rest; at most 3 are allowed. Reached only when the unrecorded periods are read as rest; read as not rest, the periods line up differently and this result is not reproduced, so it is left undecided. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 3,
+    "measured": 4,
+    "rule": "reduced_daily_rest_count",
+    "start": "2024-01-04T00:00Z",
+    "status": "indeterminate",
+    "title": "Reduced daily rests between weekly rests",
+    "unit": "count",
+    "unrecorded_min": 570
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 6,
+   "end": "2024-01-07T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-01-01T00:00Z",
+   "unrecorded_min": 570
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 9,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 5,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 5,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 4,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 4,
+   "infringements": 0
+  },
+  "transport": null
+ },
+ "five_crossing_interruptions": {
+  "findings": [
+   {
+    "article": "Art. 6(1)",
+    "end": "2024-01-03T01:10Z",
+    "explanation": "19h40 of driving between two daily rests; limit 10h00 (9h00, extendable to 10h00 twice a week). A ferry/train crossing was recorded here; a rest taken on board may be interrupted at most twice, for 1 h in total (art. 9(1)), and the conditions (sleeper cabin) are not recorded. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 600,
+    "measured": 1180,
+    "rule": "daily_driving",
+    "start": "2024-01-01T06:00Z",
+    "status": "indeterminate",
+    "title": "Daily driving time",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 8(1)-(2)",
+    "end": "2024-01-03T03:25Z",
+    "explanation": "No daily rest of at least 9h within the 24 hours after the previous rest ended; the longest rest inside that window is 3h40. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 540,
+    "measured": 220,
+    "rule": "daily_rest",
+    "start": "2024-01-02T03:25Z",
+    "status": "infringement",
+    "title": "Daily rest within 24 hours",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 1,
+   "days_missing": 0,
+   "days_recorded": 5,
+   "end": "2024-01-06T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-01-01T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 9,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 2,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 1,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 1,
+   "infringements": 1
+  },
+  "transport": "goods"
+ },
+ "goods_transport": {
+  "findings": [
+   {
+    "article": "Art. 8(6)",
+    "end": "2024-01-07T06:01Z",
+    "explanation": "Weekly rest started 144h01 after the end of the previous weekly rest; it must start within six 24-hour periods (144h00). Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 8640,
+    "measured": 8641,
+    "rule": "weekly_rest_interval",
+    "start": "2024-01-01T06:00Z",
+    "status": "infringement",
+    "title": "Weekly rest within six 24-hour periods",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 8(1)-(2)",
+    "end": "2024-01-07T06:00Z",
+    "explanation": "No daily rest of at least 9h within the 24 hours after the previous rest ended; the longest rest inside that window is 0h45. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 540,
+    "measured": 45,
+    "rule": "daily_rest",
+    "start": "2024-01-06T06:00Z",
+    "status": "infringement",
+    "title": "Daily rest within 24 hours",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 9,
+   "end": "2024-01-10T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-01-01T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 12,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 7,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 7,
+     "indeterminate": 0,
+     "infringement": 1,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 1,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 0,
+   "infringements": 2
+  },
+  "transport": "goods"
+ },
+ "infringements_only": {
+  "findings": [
+   {
+    "article": "Art. 7",
+    "end": "2024-01-01T10:31Z",
+    "explanation": "4h31 of driving without a qualifying break (45 min, or 15 min then 30 min); limit 4h30. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 270,
+    "measured": 271,
+    "rule": "break_after_driving",
+    "start": "2024-01-01T06:00Z",
+    "status": "infringement",
+    "title": "Break after 4h30 of driving",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 1,
+   "end": "2024-01-02T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-01-01T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 1,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 0,
+   "infringements": 1
+  },
+  "transport": null
+ },
+ "mixed": {
+  "findings": [
+   {
+    "article": "Art. 7",
+    "end": "2024-01-01T11:00Z",
+    "explanation": "5h00 of driving without a qualifying break (45 min, or 15 min then 30 min); limit 4h30. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 270,
+    "measured": 300,
+    "rule": "break_after_driving",
+    "start": "2024-01-01T06:00Z",
+    "status": "infringement",
+    "title": "Break after 4h30 of driving",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 6(1)",
+    "end": "2024-01-01T23:31Z",
+    "explanation": "15h01 of driving between two daily rests; limit 10h00 (9h00, extendable to 10h00 twice a week). Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 600,
+    "measured": 901,
+    "rule": "daily_driving",
+    "start": "2024-01-01T06:00Z",
+    "status": "infringement",
+    "title": "Daily driving time",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 8(1)-(2)",
+    "end": "2024-01-02T06:00Z",
+    "explanation": "No daily rest of at least 9h within the 24 hours after the previous rest ended; the longest rest inside that window is 6h29. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 540,
+    "measured": 389,
+    "rule": "daily_rest",
+    "start": "2024-01-01T06:00Z",
+    "status": "infringement",
+    "title": "Daily rest within 24 hours",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 8(1)-(2)",
+    "end": "2024-01-03T12:00Z",
+    "explanation": "No daily rest of at least 9h within the 24 hours after the previous rest ended; the longest rest inside that window is 8h15. Reached only when the unrecorded periods (card not inserted, missing days) are read as not rest; the record cannot tell, so no infringement is claimed. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 540,
+    "measured": 495,
+    "rule": "daily_rest",
+    "start": "2024-01-02T12:00Z",
+    "status": "indeterminate",
+    "title": "Daily rest within 24 hours",
+    "unit": "minutes",
+    "unrecorded_min": 600
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 3,
+   "end": "2024-01-04T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-01-01T00:00Z",
+   "unrecorded_min": 600
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 6,
+     "indeterminate": 0,
+     "infringement": 1,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 1,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 2,
+     "indeterminate": 1,
+     "infringement": 1,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 1,
+   "infringements": 3
+  },
+  "transport": null
+ },
+ "mock:mock_g1_card.ddd": {
+  "findings": [],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 1,
+   "end": "2025-05-01T17:00Z",
+   "out_of_scope_min": 0,
+   "start": "2025-05-01T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 0,
+   "infringements": 0
+  },
+  "transport": null
+ },
+ "mock:mock_g1_vu.ddd": {
+  "findings": [],
+  "message": "Vehicle-unit download: activity is recorded per vehicle and card slot, not per driver, so no driving/rest-time analysis is made. Analyse the driver card download instead.",
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "not_applicable",
+  "summary": {
+   "by_rule": {},
+   "indeterminate": 0,
+   "infringements": 0
+  }
+ },
+ "mock:mock_g22_card.ddd": {
+  "findings": [],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 1,
+   "end": "2025-05-01T17:00Z",
+   "out_of_scope_min": 0,
+   "start": "2025-05-01T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 0,
+   "infringements": 0
+  },
+  "transport": null
+ },
+ "mock:mock_g22_vu.ddd": {
+  "findings": [],
+  "message": "Vehicle-unit download: activity is recorded per vehicle and card slot, not per driver, so no driving/rest-time analysis is made. Analyse the driver card download instead.",
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "not_applicable",
+  "summary": {
+   "by_rule": {},
+   "indeterminate": 0,
+   "infringements": 0
+  }
+ },
+ "mock:mock_g2_card.ddd": {
+  "findings": [],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 1,
+   "end": "2025-05-01T17:00Z",
+   "out_of_scope_min": 0,
+   "start": "2025-05-01T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 0,
+   "infringements": 0
+  },
+  "transport": null
+ },
+ "mock:mock_g2_vu.ddd": {
+  "findings": [],
+  "message": "Vehicle-unit download: activity is recorded per vehicle and card slot, not per driver, so no driving/rest-time analysis is made. Analyse the driver card download instead.",
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "not_applicable",
+  "summary": {
+   "by_rule": {},
+   "indeterminate": 0,
+   "infringements": 0
+  }
+ },
+ "out_of_scope": {
+  "findings": [
+   {
+    "article": "Art. 6(1)",
+    "end": "2024-01-02T00:00Z",
+    "explanation": "11h00 of driving between two daily rests; limit 10h00 (9h00, extendable to 10h00 twice a week). Out-of-scope (OUT) driving recorded in this period is not driving time; whether it was other work (art. 6(5), 9(3)) or free time is not recorded, so no infringement is claimed. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 600,
+    "measured": 660,
+    "rule": "daily_driving",
+    "start": "2024-01-01T06:00Z",
+    "status": "indeterminate",
+    "title": "Daily driving time",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 1,
+   "end": "2024-01-02T00:00Z",
+   "out_of_scope_min": 1110,
+   "start": "2024-01-01T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 0,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 1,
+   "infringements": 0
+  },
+  "transport": null
+ },
+ "passenger_break": {
+  "findings": [
+   {
+    "article": "Art. 7",
+    "end": "2024-06-03T11:16Z",
+    "explanation": "4h31 of driving without a qualifying break (45 min, or 15 min then 30 min); limit 4h30. In an occasional passenger service the 45 min break may be split into two breaks of at least 15 min each, 45 min in total, in either order (art. 7 third paragraph, added by Regulation (EU) 2024/1258, from 22 May 2024); the card does not record the kind of service. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 270,
+    "measured": 271,
+    "rule": "break_after_driving",
+    "start": "2024-06-03T06:00Z",
+    "status": "indeterminate",
+    "title": "Break after 4h30 of driving",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 1,
+   "end": "2024-06-04T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-06-03T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 1,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 1,
+   "infringements": 0
+  },
+  "transport": null
+ },
+ "passenger_daily_rest": {
+  "findings": [
+   {
+    "article": "Art. 8(1)-(2)",
+    "end": "2024-06-04T06:00Z",
+    "explanation": "No daily rest of at least 9h within the 24 hours after the previous rest ended; the longest rest inside that window is 8h00. In a single occasional passenger service of at least six 24-hour periods the daily rest may be taken once (twice in a service of at least eight) within 25 hours when the day's driving is at most 7 h (art. 8(2a), added by Regulation (EU) 2024/1258, from 22 May 2024); the card does not record the kind of service or its length. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 540,
+    "measured": 480,
+    "rule": "daily_rest",
+    "start": "2024-06-03T06:00Z",
+    "status": "indeterminate",
+    "title": "Daily rest within 24 hours",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 4,
+   "end": "2024-06-07T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-06-03T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 3,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 2,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 1,
+   "infringements": 0
+  },
+  "transport": null
+ },
+ "passenger_transport": {
+  "findings": [
+   {
+    "article": "Art. 6(2)",
+    "end": "2024-01-08T00:00Z",
+    "explanation": "63h00 of driving in the fixed week starting 2024-01-01; limit 56h00. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 3360,
+    "measured": 3780,
+    "rule": "weekly_driving",
+    "start": "2024-01-01T00:00Z",
+    "status": "infringement",
+    "title": "Weekly driving time",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 6(3)",
+    "end": "2024-01-15T00:00Z",
+    "explanation": "121h30 of driving in the two consecutive weeks starting 2024-01-01; limit 90h00. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 5400,
+    "measured": 7290,
+    "rule": "fortnightly_driving",
+    "start": "2024-01-01T00:00Z",
+    "status": "infringement",
+    "title": "Driving time in two consecutive weeks",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 8(6), 8(9)",
+    "end": "2024-01-15T00:00Z",
+    "explanation": "2 weekly rest(s), 0 of them regular (45h), in the two weeks starting 2024-01-01; at least two are required, one of them regular. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 2,
+    "measured": 2,
+    "rule": "weekly_rests_two_weeks",
+    "start": "2024-01-01T00:00Z",
+    "status": "infringement",
+    "title": "Weekly rests in two consecutive weeks",
+    "unit": "count",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 6(2)",
+    "end": "2024-01-15T00:00Z",
+    "explanation": "58h30 of driving in the fixed week starting 2024-01-08; limit 56h00. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 3360,
+    "measured": 3510,
+    "rule": "weekly_driving",
+    "start": "2024-01-08T00:00Z",
+    "status": "infringement",
+    "title": "Weekly driving time",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 16,
+   "end": "2024-01-16T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2023-12-31T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 31,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 16,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 3,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 15,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 1,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 2,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 1,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 0,
+   "infringements": 4
+  },
+  "transport": "passenger"
+ },
+ "twelve_days": {
+  "findings": [
+   {
+    "article": "Art. 8(6)",
+    "end": "2024-01-07T06:01Z",
+    "explanation": "Weekly rest started 144h01 after the end of the previous weekly rest; it must start within six 24-hour periods (144h00). In a single occasional passenger service the weekly rest may be postponed for up to twelve 24-hour periods after a regular weekly rest (art. 8(6a), as amended by Regulation (EU) 2024/1258); the card does not record the kind of service. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 8640,
+    "measured": 8641,
+    "rule": "weekly_rest_interval",
+    "start": "2024-01-01T06:00Z",
+    "status": "indeterminate",
+    "title": "Weekly rest within six 24-hour periods",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 8(1)-(2)",
+    "end": "2024-01-07T06:00Z",
+    "explanation": "No daily rest of at least 9h within the 24 hours after the previous rest ended; the longest rest inside that window is 0h45. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 540,
+    "measured": 45,
+    "rule": "daily_rest",
+    "start": "2024-01-06T06:00Z",
+    "status": "infringement",
+    "title": "Daily rest within 24 hours",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 9,
+   "end": "2024-01-10T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-01-01T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 12,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 7,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 7,
+     "indeterminate": 0,
+     "infringement": 1,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 2,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 1,
+   "infringements": 1
+  },
+  "transport": null
+ },
+ "two_reduced": {
+  "findings": [
+   {
+    "article": "Art. 6(2)",
+    "end": "2024-01-08T00:00Z",
+    "explanation": "63h00 of driving in the fixed week starting 2024-01-01; limit 56h00. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 3360,
+    "measured": 3780,
+    "rule": "weekly_driving",
+    "start": "2024-01-01T00:00Z",
+    "status": "infringement",
+    "title": "Weekly driving time",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 6(3)",
+    "end": "2024-01-15T00:00Z",
+    "explanation": "121h30 of driving in the two consecutive weeks starting 2024-01-01; limit 90h00. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 5400,
+    "measured": 7290,
+    "rule": "fortnightly_driving",
+    "start": "2024-01-01T00:00Z",
+    "status": "infringement",
+    "title": "Driving time in two consecutive weeks",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 8(6), 8(9)",
+    "end": "2024-01-15T00:00Z",
+    "explanation": "2 weekly rest(s), 0 of them regular (45h), in the two weeks starting 2024-01-01; at least two are required, one of them regular. In international transport of goods two consecutive reduced weekly rests may be taken outside the Member State of establishment, with four weekly rests, two of them regular, in any four consecutive weeks (art. 8(6) third subparagraph); the card does not record that context. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 2,
+    "measured": 2,
+    "rule": "weekly_rests_two_weeks",
+    "start": "2024-01-01T00:00Z",
+    "status": "indeterminate",
+    "title": "Weekly rests in two consecutive weeks",
+    "unit": "count",
+    "unrecorded_min": 0
+   },
+   {
+    "article": "Art. 6(2)",
+    "end": "2024-01-15T00:00Z",
+    "explanation": "58h30 of driving in the fixed week starting 2024-01-08; limit 56h00. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 3360,
+    "measured": 3510,
+    "rule": "weekly_driving",
+    "start": "2024-01-08T00:00Z",
+    "status": "infringement",
+    "title": "Weekly driving time",
+    "unit": "minutes",
+    "unrecorded_min": 0
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 16,
+   "end": "2024-01-16T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2023-12-31T00:00Z",
+   "unrecorded_min": 0
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 31,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 16,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 3,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 15,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 1,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 2,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 2,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 1,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 1,
+   "infringements": 3
+  },
+  "transport": null
+ },
+ "unrecorded": {
+  "findings": [
+   {
+    "article": "Art. 7",
+    "end": "2024-01-01T11:31Z",
+    "explanation": "4h31 of driving without a qualifying break (45 min, or 15 min then 30 min); limit 4h30. Reached only when the unrecorded periods (card not inserted, missing days) are read as not rest; the record cannot tell, so no infringement is claimed. Indicative only; not a legal determination.",
+    "indicative": true,
+    "limit": 270,
+    "measured": 271,
+    "rule": "break_after_driving",
+    "start": "2024-01-01T06:00Z",
+    "status": "indeterminate",
+    "title": "Break after 4h30 of driving",
+    "unit": "minutes",
+    "unrecorded_min": 60
+   }
+  ],
+  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
+  "period": {
+   "crossings": 0,
+   "days_missing": 0,
+   "days_recorded": 1,
+   "end": "2024-01-02T00:00Z",
+   "out_of_scope_min": 0,
+   "start": "2024-01-01T00:00Z",
+   "unrecorded_min": 60
+  },
+  "regulation": "Regulation (EC) No 561/2006",
+  "status": "analysed",
+  "summary": {
+   "by_rule": {
+    "break_after_driving": {
+     "article": "Art. 7",
+     "assessed": 2,
+     "indeterminate": 1,
+     "infringement": 0,
+     "title": "Break after 4h30 of driving"
+    },
+    "daily_driving": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily driving time"
+    },
+    "daily_driving_extensions": {
+     "article": "Art. 6(1)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Extended (10 h) driving days per week"
+    },
+    "daily_rest": {
+     "article": "Art. 8(1)-(2)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Daily rest within 24 hours"
+    },
+    "fortnightly_driving": {
+     "article": "Art. 6(3)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Driving time in two consecutive weeks"
+    },
+    "reduced_daily_rest_count": {
+     "article": "Art. 8(4)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Reduced daily rests between weekly rests"
+    },
+    "weekly_driving": {
+     "article": "Art. 6(2)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly driving time"
+    },
+    "weekly_rest_interval": {
+     "article": "Art. 8(6)",
+     "assessed": 1,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rest within six 24-hour periods"
+    },
+    "weekly_rests_two_weeks": {
+     "article": "Art. 8(6), 8(9)",
+     "assessed": 0,
+     "indeterminate": 0,
+     "infringement": 0,
+     "title": "Weekly rests in two consecutive weeks"
+    }
+   },
+   "indeterminate": 1,
+   "infringements": 0
+  },
+  "transport": null
+ }
+}
