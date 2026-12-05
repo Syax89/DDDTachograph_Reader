@@ -2684,3 +2684,102 @@ msgstr "La sección «{section}» contiene las primeras {exported} de {available
 
 msgid "The texts in the exported file are in English."
 msgstr "Los textos del archivo exportado están en inglés."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "No es un software de control oficial: lo que se muestra aquí no tiene valor legal. La referencia es la descarga .ddd original."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Análisis orientativo solo de los datos registrados por el tacógrafo; no es una determinación legal ni un software de control oficial. Algunas disposiciones del Reglamento (CE) n.º 561/2006 no se evalúan, y los períodos no registrados pueden hacer que un resultado sea indeterminado."
+
+msgid "Two drivers (crew mode)."
+msgstr "Dos conductores (conducción en equipo)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "No se evalúan el período de descanso diario de 9 h dentro de las 30 h ni las pausas tomadas mientras conduce el otro conductor; en los períodos de conducción en equipo, los resultados de pausa, tiempo de conducción diario y período de descanso diario son «Por verificar»."
+
+msgid "Occasional passenger services."
+msgstr "Servicios discrecionales de transporte de viajeros."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "La pausa dividida en dos pausas de al menos 15 min cada una (45 min en total), el período de descanso diario dentro de las 25 h y el período de descanso semanal aplazado hasta 12 períodos consecutivos de 24 horas dependen del tipo de servicio, que la tarjeta no registra."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Dos períodos de descanso semanal reducidos consecutivos (transporte internacional de mercancías)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Permitidos cuando comienzan fuera tanto del Estado miembro de establecimiento del empresario como del país de residencia del conductor; la tarjeta no registra ese contexto. Se comprueba la condición de las cuatro semanas (cuatro períodos de descanso semanal, dos de ellos normales)."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Compensación de los períodos de descanso semanal reducidos."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "No se comprueba si cada reducción se compensó en una sola vez antes del final de la tercera semana siguiente y si se unió a un descanso de al menos 9 h."
+
+msgid "Where the rest is taken."
+msgstr "Dónde se toma el descanso."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "La tarjeta no registra dónde se tomó un descanso: si un período de descanso semanal normal, o uno de más de 45 h tomado como compensación, se pasó fuera del vehículo, y si el conductor pudo regresar cada cuatro semanas al centro de operaciones del empresario o a su domicilio."
+
+msgid "Ferry and train."
+msgstr "Transbordador y tren."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "El acceso a una cabina para dormir, cama o litera, y las condiciones para un período de descanso semanal normal a bordo, no se registran. Los descansos en torno a un cruce registrado se evalúan tanto con como sin las interrupciones permitidas (como máximo dos, 1 h en total)."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Desplazamientos para hacerse cargo de un vehículo."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "No se evalúa el tiempo empleado en desplazarse hacia o desde un vehículo que no se encuentra en el domicilio ni en el centro de operaciones."
+
+msgid "Exceptional departures."
+msgstr "Excepciones (artículo 12)."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Superar los límites para llegar a un punto de parada adecuado, o hasta 1 h / 2 h para llegar al domicilio o al centro de operaciones, requiere un motivo anotado a mano; la tarjeta no lo contiene."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Excepciones y conducción fuera de alcance (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "No se evalúan las excepciones nacionales ni las excepciones de los arts. 13–14. La conducción registrada como OUT nunca se cuenta como tiempo de conducción; no se sabe si fue otro trabajo o tiempo libre."
+
+msgid "Working time."
+msgstr "Tiempo de trabajo."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "No se evalúan los límites del tiempo de trabajo semanal ni el registro de otros trabajos."
+
+msgid "Unrecorded periods."
+msgstr "Períodos no registrados."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Cuando la tarjeta no estaba insertada, o faltan días, el programa nunca supone conducción: esos períodos solo pueden dejar un resultado como «Por verificar»."
+
+msgid "Vehicle-unit downloads."
+msgstr "Descargas de la unidad intravehicular."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "No se analizan: sus datos pertenecen a un vehículo y a sus ranuras de tarjeta, no a un conductor."
+
+msgid "Week and time zone."
+msgstr "Semana y zona horaria."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Las semanas van del lunes a las 00:00 al domingo a las 24:00 en UTC, la hora que registra el tacógrafo; el Reglamento no indica una zona horaria, por lo que los resultados cercanos al inicio o al final de una semana pueden variar."
+
+msgid "Severity and penalties."
+msgstr "Gravedad y sanciones."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Las infracciones no se clasifican por gravedad y no se indica ninguna sanción."
+
+msgid "What this analysis does not assess"
+msgstr "Lo que este análisis no evalúa"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "El programa comprueba los límites de conducción y descanso del Reglamento (CE) n.º 561/2006 en los datos registrados en la tarjeta de conductor. No evalúa los puntos siguientes. Cuando uno de ellos podría cambiar un resultado, el resultado se muestra como «Por verificar», no como infracción."
+
+msgid "What is not assessed ›"
+msgstr "Qué no se evalúa ›"
