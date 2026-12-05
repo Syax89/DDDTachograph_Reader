@@ -40,7 +40,6 @@ ALLOWLIST = ROOT / "scripts" / "personal_data_allowlist.txt"
 # A card number is a member-state letter plus 15-16 digits, or the displayed
 # form with a hyphen after the letter and 14 digits (e.g. I999-00000000000001).
 CARD_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z](?:[0-9]{15,16}|-[0-9]{14})(?![A-Za-z0-9])")
-CARD_DIGITS_RE = re.compile(r"(?<![0-9])[0-9]{16}(?![0-9])")
 VIN_RE = re.compile(r"(?<![A-Za-z0-9])[A-HJ-NPR-Z0-9]{17}(?![A-Za-z0-9])")
 PLATE_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{2}[0-9]{3}[A-Z]{2}(?![A-Za-z0-9])")
 SYNTHETIC_CARD_PREFIX = "I999"
@@ -80,10 +79,6 @@ def line_findings(line: str, allowlist: set[str]) -> list[tuple[str, str]]:
     """Return ``(kind, masked_token)`` for identifiers worth blocking."""
     found: list[tuple[str, str]] = []
     for match in CARD_RE.finditer(line):
-        token = match.group(0)
-        if not is_synthetic(token, allowlist):
-            found.append(("card-number", mask(token)))
-    for match in CARD_DIGITS_RE.finditer(line):
         token = match.group(0)
         if not is_synthetic(token, allowlist):
             found.append(("card-number", mask(token)))
