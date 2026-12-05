@@ -1,20 +1,19 @@
 name: Tests
 
 on:
-  # Every branch push (version tags are owned by release.yml), every pull
-  # request regardless of base branch, and manual runs.
-  push:
-    branches: [ "**" ]
-  pull_request:
+  # build.yml owns the branch/push and pull-request triggers and calls this
+  # workflow, so every run of the platform gate also runs the checks below.
+  # release.yml calls it for a version tag. Manual runs stay available.
+  workflow_call:
   workflow_dispatch:
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
     - name: Set up Python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: '3.12'
         cache: 'pip'
@@ -30,12 +29,12 @@ jobs:
   privacy:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         # The guard compares the change with its base, so it needs the history.
         fetch-depth: 0
     - name: Set up Python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: '3.12'
     - name: Block real downloads and personal identifiers in added lines
@@ -55,10 +54,10 @@ jobs:
         python-version: ['3.10', '3.12', '3.13']
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: ${{ matrix.python-version }}
         cache: 'pip'
@@ -95,47 +94,26 @@ jobs:
       continue-on-error: true
       run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
 
-    - name: Run test suite
+    - name: Run test suite (headless, Python 3.10 and 3.13)
+      # The headless run keeps the two non-default interpreters cheap. Every
+      # test that needs a real Tk widget skips here; Python 3.12 runs the whole
+      # suite under Xvfb below so no GUI module is left out.
+      if: matrix.python-version != '3.12'
       run: pytest -q
 
-    - name: Real GUI render tests (Xvfb, Python 3.12 only)
-      # The suite above runs headless, where every test that needs a real Tk
-      # widget skips. This single leg re-runs those modules with a virtual
-      # display so the row render, the tint tag, the hover tooltips, the
-      # toolbar's labels and icons, the file overview a parse lands on (and the
-      # all-catalog fit sweep of its rows), the progress bar's re-entrancy
-      # guards, the pane layout, the hidden-infraction switch, the formatted cells, the integrity
-      # badge, the batch-18 GUI cases and the accessibility batch (the tree
-      # width, the monospace font, the elided verdict, the keyboard paths into
-      # the day detail / integrity banner / clipboard, the heading anchors and
-      # the two icons) are exercised in CI too. Every module here is one this
-      # work stream added or changed and each of them skips without a display,
-      # so leaving one out means it never runs at all.
-      # xvfb-run ships with the ubuntu-latest image.
+    - name: Run full test suite (Xvfb, Python 3.12)
+      # Not a hand-picked list: every test runs with a virtual display, so a
+      # new GUI test cannot be added and silently skipped. xvfb-run ships with
+      # the ubuntu-latest image and the font step above pins DejaVu Sans.
       if: matrix.python-version == '3.12'
-      run: >
-        xvfb-run -a python -m pytest
-        tests/unit/test_gui_driving_rules.py
-        tests/unit/test_gui_toolbar_buttons.py
-        tests/unit/test_gui_summary_default.py
-        tests/unit/test_gui_layout.py
-        tests/unit/test_gui_icons.py
-        tests/unit/test_gui_icon_scale.py
-        tests/unit/test_gui_busy_bar.py
-        tests/unit/test_gui_infractions_hidden.py
-        tests/unit/test_gui_formatting.py
-        tests/unit/test_gui_integrity_badge.py
-        tests/unit/test_batch18_gui.py
-        tests/unit/test_gui_accessibility.py
-        tests/unit/test_ui_text.py
-        -q
+      run: xvfb-run -a python -m pytest -q
 
   coverage:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
     - name: Set up Python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: '3.12'
         cache: 'pip'

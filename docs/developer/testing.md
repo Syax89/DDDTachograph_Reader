@@ -53,15 +53,15 @@ Read the files themselves for step-level detail:
 | Event | What runs |
 |---|---|
 | Local commit (`git commit`) | Nothing — no remote CI runs on a local commit |
-| Push to any branch | `build.yml` + `test.yml` |
-| Pull request (any base branch) | `build.yml` + `test.yml` |
+| Push to any branch | `build.yml`, which calls `test.yml` as its `tests` job |
+| Pull request (any base branch) | `build.yml`, which calls `test.yml` as its `tests` job |
 | Manual run (*Run workflow*) | `build.yml` and/or `test.yml` |
 | Push of a `v*` tag | `release.yml` only |
 
-Tag pushes do not run the branch workflows: their `push` trigger lists branches
-only, so `release.yml` owns lint, tests, builds and publication for a release
-tag. Merging a pull request is just a branch push, so it re-runs both branch
-workflows on the target branch.
+Tag pushes do not run the branch workflow: its `push` trigger lists branches
+only, so `release.yml` owns tests, builds and publication for a release tag.
+Merging a pull request is just a branch push, so it re-runs the checks on the
+target branch.
 
 ### Branch builds (`build.yml`)
 
@@ -72,31 +72,31 @@ Each platform build freezes the app with `build.spec` and smoke-tests the result
 |---|---|---|
 | `build` (matrix) | `windows-latest`, `macos-latest` | frozen bundle starts natively (`TachoReader.exe` / `TachoReader.app`) and answers the version and parser smoke commands |
 | `build-linux-flatpak` | `ubuntu-24.04` | frozen bundle packaged as a Flatpak, the exported `.flatpak` installed, version + parser smoke inside the sandbox, then a GUI smoke under Xvfb (real X11 window mapped, app terminates cleanly) |
-| `all-platforms-verified` | `ubuntu-latest` | aggregate gate over the two jobs above |
+| `all-platforms-verified` | `ubuntu-latest` | aggregate gate over `tests` and the two platform jobs above |
 
 The Windows/macOS matrix uses `fail-fast: false`, so one platform failing never
 cancels the other. `all-platforms-verified` runs with `if: always()` and
-`needs: [build, build-linux-flatpak]`, and fails unless both results are exactly
-`success` — a failed, cancelled or skipped build never passes the gate.
+`needs: [tests, build, build-linux-flatpak]`, and fails unless all three results
+are exactly `success` — a failed, cancelled or skipped job never passes the gate.
 
-That gate covers the platform builds only: the `test.yml` jobs are not in its
-`needs`, so a green **All platforms verified** does not by itself mean lint,
-tests or the coverage audit passed.
+The `tests` job is `test.yml` called as a reusable workflow, so a green
+**All platforms verified** now also means lint, the three-version test matrix,
+the full Xvfb suite, the translation check and the semantic-coverage audit
+passed.
 
 ### Automated checks (`test.yml`)
 
 | Job | What it checks |
 |---|---|
 | `lint` | `ruff check .` and `mypy .` on Python 3.12 |
-| `test` (Python 3.10, 3.12, 3.13) | compiled translation catalogs still match their `.po` sources (`compile_translations.py --check`), then `pytest -q` |
+| `test` (Python 3.10, 3.12, 3.13) | compiled translation catalogs still match their `.po` sources (`compile_translations.py --check`), then the suite |
 | `coverage` | semantic coverage audit against the committed mock baseline, failing on regression |
 
-Most GUI tests skip in the headless `test` job. On Python 3.12 a final leg installs
-the `fonts-dejavu-core` family and re-runs the GUI modules under `xvfb-run`, so the
-summary-fit sweep, the toolbar icons, the busy bar, the pane layout, the day-detail
-keyboard paths and the integrity badge are exercised with a real display. The font
-step is `continue-on-error`: a missing family is reported by the fit sweep itself
-rather than by an unrelated apt failure.
+Python 3.10 and 3.13 run the suite headless; Python 3.12 installs the
+`fonts-dejavu-core` family and runs **the whole suite** under `xvfb-run`, so
+every GUI test — not a hand-maintained list — is exercised with a real display.
+The font step is `continue-on-error`: a missing family is reported by the
+summary-fit sweep itself rather than by an unrelated apt failure.
 
 ### Build artifacts vs release assets
 
@@ -120,10 +120,12 @@ channel. For installers use the Releases page.
 A `v*` tag runs, in order:
 
 1. `check-version` — the tag without its leading `v` must equal `__version__` in
-   [`core/utils/version.py`](../../core/utils/version.py).
-2. `lint`, then `test` — Ruff, Mypy and pytest on Python 3.12. Unlike the branch
-   test workflow, this path does not run the three-version matrix, a separate
-   translation-catalog check or the semantic coverage audit.
+   [`core/utils/version.py`](../../core/utils/version.py), and the tagged commit
+   must be an ancestor of `master`.
+2. `tests` — `test.yml` called as a reusable workflow, so the tag runs exactly
+   the branch checks: Ruff, Mypy, the 3.10/3.13 headless runs, the full 3.12
+   suite under Xvfb, the translation-catalog check and the semantic-coverage
+   audit.
 3. `build-windows`, `build-macos`, `build-linux-flatpak` — each builds, smoke
    tests and packages its own artifact; none of them publishes.
 4. `Publish release` — the only job with `contents: write`. It starts only after
