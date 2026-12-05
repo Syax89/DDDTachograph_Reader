@@ -83,17 +83,27 @@ def _completeness(day: dict) -> tuple[bool, int]:
 
 
 def merge_days(results: list[tuple[str, dict]]) -> dict:
-    """``{(type, id): {"name", "sources", "days": {date: day_record}}}`` over all inputs."""
+    """``{(type, id): {"name", "sources", "days", "conditions", "generation"}}`` over all inputs.
+
+    ``days`` maps each date to its day record; ``conditions`` holds the
+    SpecificConditions records (out of scope, ferry/train) of every input,
+    deduplicated, which the 561 analysis needs alongside the days.
+    """
     entities: dict = {}
     for source, result in results:
         entity = _entity(result or {})
         if entity is None:
             continue
         kind, ident, name = entity
-        slot = entities.setdefault((kind, ident), {"name": name, "sources": [], "days": {}})
+        slot = entities.setdefault((kind, ident), {"name": name, "sources": [], "days": {},
+                                                   "conditions": {}, "generation": None})
         if name and not slot["name"]:
             slot["name"] = name
         slot["sources"].append(source)
+        slot["generation"] = slot["generation"] or (result.get("metadata") or {}).get("generation")
+        for record in result.get("specific_conditions") or []:
+            if isinstance(record, dict):
+                slot["conditions"][(record.get("timestamp"), record.get("type_code"))] = record
         for day in result.get("activities") or []:
             if not isinstance(day, dict):
                 continue
@@ -157,14 +167,15 @@ def build_period_report(results: list[tuple[str, dict]]) -> list[dict]:
                 row[key] += totals[activity]
             row["distance_km"] += distances[when]
         if kind == "driver" and days:
-            _add_561_counts(months, [days[when] for when in sorted(days)])
+            _add_561_counts(months, [days[when] for when in sorted(days)],
+                            list(slot["conditions"].values()), slot["generation"])
         rows.extend(months[month] for month in sorted(months))
     return rows
 
 
-def _add_561_counts(months: dict, days: list[dict]) -> None:
+def _add_561_counts(months: dict, days: list[dict], conditions=None, generation=None) -> None:
     from core.analysis.regulation_561 import analyse_days
-    report = analyse_days(days)
+    report = analyse_days(days, conditions, generation=generation)
     for row in months.values():
         row["infringements_561"] = 0
         row["indeterminate_561"] = 0
