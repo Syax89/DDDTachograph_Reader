@@ -587,6 +587,12 @@ def _crossing_interruptions(segments, crossings):
     (driving stays driving); :func:`_rest_runs` leaves them out of every rest
     length, including the part of a rest inside a 24-hour window.
 
+    Known limit: two separate rests on close crossings whose activity in
+    between lasts at most 1 h (e.g. 11 h, 30 min, 5 h, 30 min, 6 h) form one
+    chain too, so only one group of interruptions is joined, the one with the
+    most rest time. Reading the chain as one rest is an inference: art. 9(1)
+    does not say where one interrupted rest ends and the next begins.
+
     Returns the chosen interruptions as ``(start, end)`` intervals.
     """
     if not crossings:
