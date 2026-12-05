@@ -2624,3 +2624,18 @@ msgstr "Filen blev ikke genkendt"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nDer blev ikke fundet fartskriverdata i denne fil. Åbn en .ddd-fil, der er hentet fra et førerkort eller en køretøjsenhed. Hvis det er sådan en fil, kan den være beskadiget."
+
+msgid "Technical details:"
+msgstr "Tekniske detaljer:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "En del af filen kunne ikke læses eller mangler. De viste data kan være ufuldstændige."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Nogle data stemmer ikke overens med deres digitale signatur: de kan være ændret eller beskadiget efter overførslen, eller dette program håndterer dem muligvis ikke korrekt. Stol ikke på dem uden at kontrollere den oprindelige overførsel."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Nogle digitale signaturer kunne ikke kontrolleres, så dette program kan ikke bekræfte, at dataene er ægte."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Dette er en teknisk kontrol udført af dette program, ikke en officiel eller juridisk verifikation. Tilbagekaldelse af certifikater kontrolleres ikke."
