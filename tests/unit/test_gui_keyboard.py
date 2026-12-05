@@ -159,6 +159,58 @@ def test_ctrl_f_focuses_the_filter(explorer, monkeypatch):
     assert calls == ["filter"]
 
 
+def _type_in_filter(app, text):
+    """Show the table view and put *text* in its filter box, cursor at 0."""
+    _open_mock(app, "mock_g2_card.ddd")
+    entry = app.table.filter_entry
+    for iid in _nodes(app.tree):
+        if entry.winfo_ismapped():
+            break
+        app.tree.see(iid)
+        app.tree.selection_set(iid)
+        app.update()
+    if not entry.winfo_ismapped():
+        pytest.skip("no table view in the mock")
+    app.table.filter_var.set(text)
+    entry.icursor(0)
+    _focus(app, entry)
+    assert app.focus_get() is entry
+    return entry
+
+
+def test_ctrl_e_and_ctrl_f_stay_with_the_filter_box(explorer, monkeypatch):
+    """In a text field, Ctrl+E and Ctrl+F are the field's (end of line, next
+    character on Linux): they must not open the Export menu or refocus."""
+    entry = _type_in_filter(explorer, "abc")
+    posted, refocused = [], []
+    monkeypatch.setattr(explorer.btn_export, "event_generate",
+                        lambda sequence, **_kw: posted.append(sequence))
+    monkeypatch.setattr(explorer, "_focus_filter", lambda: refocused.append(1))
+    explorer.btn_export.config(state=gui.tk.NORMAL)
+
+    entry.event_generate("<Control-e>")
+    entry.event_generate("<Control-F>")
+    explorer.update()
+
+    assert posted == [] and refocused == []
+    assert explorer.focus_get() is entry
+    # The handlers return no "break": whatever the field binds to those keys
+    # (end of line and next character with Tk's X11 bindings) still runs.
+    event = type("Event", (), {"widget": entry})()
+    assert explorer._shortcut_export(event) is None
+    assert explorer._shortcut_find(event) is None
+
+
+def test_ctrl_o_still_opens_a_file_from_the_filter_box(explorer, monkeypatch):
+    entry = _type_in_filter(explorer, "abc")
+    calls = []
+    monkeypatch.setattr(gui.filedialog, "askopenfilename",
+                        lambda **kwargs: calls.append(kwargs) or "")
+    entry.event_generate("<Control-o>")
+    explorer.update()
+    assert len(calls) == 1
+
+
 # ── recent files on the start page ────────────────────────────────────────
 
 def test_a_recent_file_row_is_a_keyboard_button(explorer, monkeypatch, tmp_path):
