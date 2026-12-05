@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ALLOWLIST = ROOT / "scripts" / "personal_data_allowlist.txt"
 
 # A card number is a member-state letter plus 15-16 digits, or the displayed
-# form with a hyphen after the letter and 14 digits (e.g. SYNTHETIC_TOKEN_02).
+# form with a hyphen after the letter and 14 digits (e.g. I999-00000000000001).
 CARD_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z](?:[0-9]{15,16}|-[0-9]{14})(?![A-Za-z0-9])")
 CARD_DIGITS_RE = re.compile(r"(?<![0-9])[0-9]{16}(?![0-9])")
 VIN_RE = re.compile(r"(?<![A-Za-z0-9])[A-HJ-NPR-Z0-9]{17}(?![A-Za-z0-9])")
