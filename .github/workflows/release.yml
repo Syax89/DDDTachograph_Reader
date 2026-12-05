@@ -14,7 +14,7 @@ jobs:
   check-version:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         # merge-base needs the history of the tagged commit and master.
         fetch-depth: 0
@@ -47,10 +47,10 @@ jobs:
     runs-on: windows-latest
     needs: [check-version, tests]
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     - name: Set up Python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: '3.12'
         cache: 'pip'
@@ -103,7 +103,7 @@ jobs:
     - name: Upload Windows package
       # Nothing reaches the release here: publish-release owns publication, so a
       # failing sibling platform cannot leave a half-published release behind.
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: release-windows
         path: TachoReader-${{ github.ref_name }}-windows-x64.zip
@@ -113,10 +113,10 @@ jobs:
     runs-on: macos-latest
     needs: [check-version, tests]
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     - name: Set up Python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: '3.12'
         cache: 'pip'
@@ -142,7 +142,7 @@ jobs:
         hdiutil create -volname "TachoReader" -srcfolder dist/TachoReader.app -ov -format UDZO TachoReader-${{ github.ref_name }}-macos.dmg
 
     - name: Upload macOS package
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: release-macos
         path: TachoReader-${{ github.ref_name }}-macos.dmg
@@ -153,7 +153,7 @@ jobs:
     needs: [check-version, tests]
     timeout-minutes: 60
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     - name: Build, install and smoke-test Flatpak
       uses: ./.github/actions/build-flatpak
@@ -161,7 +161,7 @@ jobs:
         bundle-name: TachoReader-${{ github.ref_name }}-linux-x86_64.flatpak
 
     - name: Upload Linux package
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: release-linux
         path: TachoReader-${{ github.ref_name }}-linux-x86_64.flatpak
@@ -176,10 +176,10 @@ jobs:
     permissions:
       contents: write
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     - name: Download all three platform packages
-      uses: actions/download-artifact@v8
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
       with:
         pattern: release-*
         merge-multiple: true
@@ -226,7 +226,7 @@ jobs:
         test -s release_notes.md || echo "Release $GITHUB_REF_NAME" > release_notes.md
 
     - name: Publish GitHub release
-      uses: softprops/action-gh-release@v3
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
       with:
         files: |
           release-assets/TachoReader-${{ github.ref_name }}-windows-x64.zip
