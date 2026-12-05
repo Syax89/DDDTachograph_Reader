@@ -640,7 +640,7 @@ def test_card_identifier_columns_are_never_time_typed(tmp_path):
         ],
         "faults": [
             {"description": "F1", "begin": "2026-06-01T10:30:00+00:00",
-             "card_driver_begin": "Z000000000000003",
+             "card_driver_begin": "I999000000000004",
              "card_driver_end": "2026-03-04",
              "card_codriver_begin": "04/03/2026",
              "card_codriver_end": "2026-03-04"},

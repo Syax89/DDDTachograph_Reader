@@ -109,7 +109,7 @@ Decodifica reale di un record da `SYNTHETIC_SAMPLE_07.ddd` (offset 0x5AF):
 
 ```
 cardNumberAndGenDriverSlot    19 byte  FullCardNumberAndGeneration
-                                       (type=0x01, nation=0x1A, num="Z000000000000002", gen=0x02)
+                                       (type=0x01, nation=0x1A, num="I999000000000002", gen=0x02)
 cardNumberAndGenCodriverSlot  19 byte  tutto 0xFF (nessun secondo conducente)
 countryLeft                    1 byte  NationNumeric (0x0F)
 countryEntered                 1 byte  NationNumeric (0x11)

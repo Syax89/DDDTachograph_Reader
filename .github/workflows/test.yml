@@ -27,6 +27,25 @@ jobs:
         pip install -r requirements-dev.txt
         mypy .
 
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        # The guard compares the change with its base, so it needs the history.
+        fetch-depth: 0
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - name: Block real downloads and personal identifiers in added lines
+      # Card numbers, VINs and .ddd downloads contain personal data. The guard
+      # prints a masked token, never the value; I999... and TESTVIN... are the
+      # documented synthetic markers (see scripts/personal_data_allowlist.txt).
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      run: python scripts/check_personal_data.py --base "$BASE_SHA"
+
   test:
     runs-on: ubuntu-latest
     strategy:
