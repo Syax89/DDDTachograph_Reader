@@ -272,3 +272,24 @@ def test_failed_thread_start_cancels_the_poll(explorer, monkeypatch, tmp_path):
         explorer._run_export("PDF", ".pdf", [], lambda _d, _p: None)
     assert len(cancelled) == 1
     assert not explorer._exporting
+
+
+
+def test_failed_thread_construction_leaves_no_timer(explorer, monkeypatch, tmp_path):
+    """Third review of #69: a failing Thread constructor must not leave a poll
+    timer re-arming itself with no worker behind it."""
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename",
+                        lambda **_k: str(tmp_path / "a.pdf"))
+    before = set(explorer.tk.call("after", "info"))
+
+    class NoThread:
+        def __init__(self, *_args, **_kwargs):
+            raise RuntimeError("cannot create thread")
+
+    import app.gui_explorer_export as export_mixin
+    monkeypatch.setattr(export_mixin.threading, "Thread", NoThread)
+    with pytest.raises(RuntimeError):
+        explorer._run_export("PDF", ".pdf", [], lambda _d, _p: None)
+    assert set(explorer.tk.call("after", "info")) <= before
+    assert not explorer._exporting
+    assert _menu_state(explorer) == "normal"

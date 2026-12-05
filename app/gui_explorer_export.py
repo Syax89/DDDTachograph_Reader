@@ -118,11 +118,12 @@ class ExportMixin:
                                     _("{kind} saved to:\n{path}").format(
                                         kind=kind_err, path=export_path))
 
-        # Arm the result poll before the worker exists: if the timer cannot be
-        # registered, no worker writes and the caller releases the flag; if
-        # the worker cannot start, the timer is cancelled (review of #69).
-        poll_id = self.after(50, _poll)
+        # Build the worker first, then arm the result poll, then start: if the
+        # Thread cannot be built or the timer cannot be registered, nothing is
+        # writing and no timer is left; if the worker cannot start, the timer
+        # is cancelled. The caller releases the flag (review of #69).
         worker = threading.Thread(target=_worker, daemon=True)
+        poll_id = self.after(50, _poll)
         try:
             worker.start()
         except BaseException:
