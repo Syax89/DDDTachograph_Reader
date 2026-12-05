@@ -74,7 +74,9 @@ def test_matching_root_key_still_reads_root_anchored():
     car = b"\x11" * 8
     report = verify_vu_download(
         _download(msca, vu, msca_car=car),
-        erca_keys={car: (msca.public_key(), hashes.SHA256)},
+        # Registered under the CAR as parse_cvc reads it (hex): the key under
+        # the MSCA's CAR decides the anchor.
+        erca_keys={car.hex(): (msca.public_key(), hashes.SHA256)},
     )
     assert report["root_anchored"] is True
     assert "root-anchored" in report["summary"]
