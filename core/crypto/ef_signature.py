@@ -5,8 +5,10 @@ copy (dtype 0x00 for G1, 0x02 for G2) and a signature copy (dtype 0x01 for
 G1, 0x03 for G2). The signature covers the entire EF data payload and is
 verified with the card public key extracted from the certificate chain.
 
-- G1: RSA PKCS#1 v1.5 with SHA-256 (128-byte signature)
-- G2: ECDSA with SHA-256 (64-byte signature for P-256)
+- G1: RSA PKCS#1 v1.5 with SHA-1 (128-byte signature), as checked first by
+  ``SignatureValidator.verify_g1_data_signature``
+- G2: ECDSA with the hash that matches the CVC curve (SHA-256 for P-256,
+  64-byte raw r||s signature)
 
 This module is called after certificate processing. A G2 CVC public key may be
 used for data-integrity verification even when that certificate chain could not
@@ -22,7 +24,7 @@ _log = logging.getLogger("ddd_tacho")
 # Shared epoch bounds for data size sanity checks.
 
 # Minimum lengths for known EF types (used to reject obviously-corrupt data).
-# Names follow the decoder registry (core/decoder_registry.py).
+# Names follow the decoder registry (core/registry/registry.py).
 _EF_MIN_LENGTHS = {
     0x0501: 10,    # DriverCardApplicationIdentification (G1 10B / G2 17B)
     0x0502: 30,    # EventsData
