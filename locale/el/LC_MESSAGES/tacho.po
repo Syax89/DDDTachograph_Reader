@@ -2639,3 +2639,42 @@ msgstr "Ορισμένες ψηφιακές υπογραφές δεν ήταν �
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Πρόκειται για τεχνικό έλεγχο από αυτό το πρόγραμμα, όχι για επίσημη ή νομική επαλήθευση. Η ανάκληση πιστοποιητικών δεν ελέγχεται."
+
+msgid "Technical detail: {detail}"
+msgstr "Τεχνική λεπτομέρεια: {detail}"
+
+msgid "The file could not be read."
+msgstr "Δεν ήταν δυνατή η ανάγνωση του αρχείου."
+
+msgid "The export could not be saved."
+msgstr "Δεν ήταν δυνατή η αποθήκευση της εξαγωγής."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Το αρχείο διαβάστηκε, αλλά δεν ήταν δυνατή η πλήρης εμφάνισή του."
+
+msgid "You do not have permission to open this file."
+msgstr "Δεν έχετε άδεια να ανοίξετε αυτό το αρχείο."
+
+msgid "There is not enough free space on the disk."
+msgstr "Δεν υπάρχει αρκετός ελεύθερος χώρος στον δίσκο."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Το αρχείο είναι πολύ μεγάλο για να είναι λήψη ταχογράφου."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Το αρχείο είναι κατεστραμμένο ή δεν είναι λήψη ταχογράφου."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "Η εξαγωγή {kind} δεν περιλαμβάνεται σε αυτή την έκδοση του προγράμματος."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Δεν υπάρχει αρκετή μνήμη για αυτό το αρχείο. Κλείστε άλλα προγράμματα και δοκιμάστε ξανά."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Το αρχείο είναι ανοιχτό σε άλλο πρόγραμμα ή δεν είναι δυνατή η εγγραφή σε αυτόν τον φάκελο. Κλείστε το αρχείο (για παράδειγμα στο Excel) ή επιλέξτε άλλον φάκελο και δοκιμάστε ξανά."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Δεν βρέθηκε το αρχείο ή ο φάκελος. Αν βρίσκεται σε USB στικ ή σε μονάδα δικτύου, ελέγξτε ότι είναι ακόμη συνδεδεμένο."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Το αρχείο είναι κενό. Η λήψη μπορεί να μην ολοκληρώθηκε: κάντε ξανά λήψη από την κάρτα ή από τη μονάδα οχήματος."

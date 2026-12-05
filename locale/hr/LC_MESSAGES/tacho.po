@@ -2639,3 +2639,42 @@ msgstr "Neke digitalne potpise nije bilo moguće provjeriti, pa ovaj program ne 
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Ovo je tehnička provjera koju obavlja ovaj program, a ne službena ili pravna provjera. Opoziv certifikata ne provjerava se."
+
+msgid "Technical detail: {detail}"
+msgstr "Tehnički detalj: {detail}"
+
+msgid "The file could not be read."
+msgstr "Datoteku nije moguće pročitati."
+
+msgid "The export could not be saved."
+msgstr "Izvoz nije moguće spremiti."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Datoteka je pročitana, ali nije ju moguće u potpunosti prikazati."
+
+msgid "You do not have permission to open this file."
+msgstr "Nemate dopuštenje za otvaranje ove datoteke."
+
+msgid "There is not enough free space on the disk."
+msgstr "Na disku nema dovoljno slobodnog prostora."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Datoteka je prevelika da bi bila preuzimanje s tahografa."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Datoteka je oštećena ili nije preuzimanje s tahografa."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "Izvoz u {kind} nije uključen u ovu verziju programa."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Nema dovoljno memorije za ovu datoteku. Zatvorite druge programe i pokušajte ponovno."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Datoteka je otvorena u drugom programu ili se u ovu mapu ne može pisati. Zatvorite datoteku (na primjer u Excelu) ili odaberite drugu mapu, zatim pokušajte ponovno."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Datoteka ili mapa nije pronađena. Ako je na USB ključiću ili mrežnom pogonu, provjerite je li još spojen."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Datoteka je prazna. Preuzimanje možda nije dovršeno: ponovno je preuzmite s kartice ili s jedinice u vozilu."

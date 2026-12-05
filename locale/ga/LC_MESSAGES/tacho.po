@@ -2639,3 +2639,42 @@ msgstr "Níorbh fhéidir roinnt sínithe digiteacha a sheiceáil, mar sin ní f�
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Is seiceáil theicniúil é seo a dhéanann an ríomhchlár seo, ní fíorú oifigiúil ná dlíthiúil. Ní sheiceáiltear cúlghairm teastas."
+
+msgid "Technical detail: {detail}"
+msgstr "Sonra teicniúil: {detail}"
+
+msgid "The file could not be read."
+msgstr "Níorbh fhéidir an comhad a léamh."
+
+msgid "The export could not be saved."
+msgstr "Níorbh fhéidir an t-easpórtáil a shábháil."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Léadh an comhad, ach níorbh fhéidir é a thaispeáint go hiomlán."
+
+msgid "You do not have permission to open this file."
+msgstr "Níl cead agat an comhad seo a oscailt."
+
+msgid "There is not enough free space on the disk."
+msgstr "Níl go leor spáis saor ar an diosca."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Tá an comhad rómhór le bheith ina íoslódáil tacagraif."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Tá an comhad damáistithe nó ní íoslódáil tacagraif é."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "Níl easpórtáil {kind} san áireamh sa leagan seo den ríomhchlár."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Níl go leor cuimhne ann don chomhad seo. Dún ríomhchláir eile agus bain triail eile as."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Tá an comhad oscailte i ríomhchlár eile, nó ní féidir scríobh san fhillteán seo. Dún an comhad (in Excel, mar shampla) nó roghnaigh fillteán eile, agus bain triail eile as."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Níorbh fhéidir an comhad nó an fillteán a aimsiú. Má tá sé ar eochair USB nó ar thiomántán líonra, seiceáil go bhfuil sé ceangailte fós."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Tá an comhad folamh. B'fhéidir nár críochnaíodh an íoslódáil: íoslódáil arís é ón gcárta nó ón aonad feithicle."

@@ -2639,3 +2639,42 @@ msgstr "Xi firem diġitali ma setgħux jiġu ċċekkjati, għalhekk dan il-progr
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Dan huwa kontroll tekniku magħmul minn dan il-programm, mhux verifika uffiċjali jew legali. Ir-revoka taċ-ċertifikati mhix iċċekkjata."
+
+msgid "Technical detail: {detail}"
+msgstr "Dettall tekniku: {detail}"
+
+msgid "The file could not be read."
+msgstr "Il-fajl ma setax jinqara."
+
+msgid "The export could not be saved."
+msgstr "L-esportazzjoni ma setgħetx tiġi ssejvjata."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Il-fajl inqara, iżda ma setax jintwera kollu."
+
+msgid "You do not have permission to open this file."
+msgstr "M'għandekx permess tiftaħ dan il-fajl."
+
+msgid "There is not enough free space on the disk."
+msgstr "M'hemmx biżżejjed spazju ħieles fuq id-diska."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Il-fajl huwa kbir wisq biex ikun tniżżil tat-takografu."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Il-fajl għandu ħsara jew mhuwiex tniżżil tat-takografu."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "L-esportazzjoni {kind} mhijiex inkluża f'din il-verżjoni tal-programm."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "M'hemmx biżżejjed memorja għal dan il-fajl. Agħlaq programmi oħra u erġa' pprova."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Il-fajl huwa miftuħ fi programm ieħor, jew ma jistax jinkiteb f'dan il-folder. Agħlaq il-fajl (pereżempju f'Excel) jew agħżel folder ieħor, imbagħad erġa' pprova."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Il-fajl jew il-folder ma nstabx. Jekk jinsab fuq USB jew fuq drajv tan-netwerk, iċċekkja li għadu mqabbad."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Il-fajl huwa vojt. It-tniżżil jista' ma tlestiex: erġa' niżżlu mill-karta jew mill-unità tal-vettura."
