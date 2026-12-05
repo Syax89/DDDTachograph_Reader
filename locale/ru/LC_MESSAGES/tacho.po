@@ -2624,3 +2624,18 @@ msgstr "Файл не распознан"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nВ этом файле не найдено данных тахографа. Откройте файл .ddd, выгруженный с карты водителя или из бортового блока. Если это такой файл, возможно, он повреждён."
+
+msgid "Technical details:"
+msgstr "Технические сведения:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "Часть файла не удалось прочитать или она отсутствует. Показанные данные могут быть неполными."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Некоторые данные не соответствуют своей цифровой подписи: возможно, они были изменены или повреждены после выгрузки, или эта программа обрабатывает их неправильно. Не полагайтесь на них, не проверив исходную выгрузку."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Некоторые цифровые подписи не удалось проверить, поэтому программа не может подтвердить подлинность данных."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Это техническая проверка, выполненная этой программой, а не официальная или юридическая проверка. Отзыв сертификатов не проверяется."

@@ -2624,3 +2624,18 @@ msgstr "Dosya tanınmadı"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nBu dosyada takograf verisi bulunamadı. Sürücü kartından veya araç ünitesinden indirilmiş bir .ddd dosyası açın. Bu böyle bir dosyaysa hasarlı olabilir."
+
+msgid "Technical details:"
+msgstr "Teknik ayrıntılar:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "Dosyanın bir kısmı okunamadı veya eksik. Gösterilen veriler eksik olabilir."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Bazı veriler dijital imzalarıyla eşleşmiyor: indirildikten sonra değiştirilmiş veya hasar görmüş olabilir ya da bu program onları doğru işlemiyor olabilir. Orijinal indirmeyi kontrol etmeden bu verilere güvenmeyin."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Bazı dijital imzalar kontrol edilemedi; bu nedenle bu program verilerin gerçek olduğunu doğrulayamıyor."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Bu, bu programın yaptığı teknik bir kontroldür; resmî veya hukuki bir doğrulama değildir. Sertifika iptali kontrol edilmez."

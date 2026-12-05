@@ -2624,3 +2624,18 @@ msgstr "Bestand niet herkend"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nIn dit bestand zijn geen tachograafgegevens gevonden. Open een .ddd-bestand dat is gedownload van een bestuurderskaart of een voertuigunit. Als dit zo'n bestand is, is het mogelijk beschadigd."
+
+msgid "Technical details:"
+msgstr "Technische details:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "Een deel van het bestand kon niet worden gelezen of ontbreekt. De getoonde gegevens zijn mogelijk onvolledig."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Sommige gegevens komen niet overeen met hun digitale handtekening: ze zijn mogelijk na het downloaden gewijzigd of beschadigd, of dit programma verwerkt ze mogelijk niet correct. Vertrouw er niet op zonder de oorspronkelijke download te controleren."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Sommige digitale handtekeningen konden niet worden gecontroleerd, dus dit programma kan niet bevestigen dat de gegevens authentiek zijn."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Dit is een technische controle door dit programma, geen officiële of juridische verificatie. De intrekking van certificaten wordt niet gecontroleerd."

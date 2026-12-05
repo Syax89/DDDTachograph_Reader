@@ -41,6 +41,54 @@ from app.gui_base import (  # noqa: F401
 )
 
 
+_KIND_INCOMPLETE = "incomplete"
+_KIND_MISMATCH = "mismatch"
+_KIND_UNCHECKED = "unchecked"
+
+
+def _integrity_message(header, kinds, bullets):
+    """The integrity warning: plain sentences first, the technical list last.
+
+    One sentence per kind of problem found, in a fixed order, then the scope
+    note (a technical check, not an official one), then the technical bullets
+    under their own label. The bullets keep their English diagnostic wording
+    (sections, EFs, TREPs), as every catalog header states for parser
+    diagnostics; the sentences above them are what a fleet manager reads.
+    The wording of the signature sentences and of the note was agreed with
+    the compliance review: a certificate chain that does not validate is
+    "could not be checked", never "altered".
+    """
+    plain = []
+    if _KIND_INCOMPLETE in kinds:
+        plain.append(_("Part of the file could not be read or is missing. "
+                       "The data shown may be incomplete."))
+    if _KIND_MISMATCH in kinds:
+        plain.append(_("Some data does not match its digital signature: it may "
+                       "have been altered or damaged after it was downloaded, "
+                       "or this reader may not handle it correctly. Do not rely "
+                       "on it without checking the original download."))
+    if _KIND_UNCHECKED in kinds:
+        plain.append(_("Some digital signatures could not be checked, so this "
+                       "reader cannot confirm that the data is authentic."))
+    parts = plain + [
+        _("This is a technical check made by this program, not an official or "
+          "legal verification. Certificate revocation is not checked."),
+        _("Technical details:") + "\n" + "\n".join(bullets),
+    ]
+    return header + "\n\n".join(parts)
+
+
+def _ef_crypto_failures(efv):
+    """EF signatures that were computed and did not match.
+
+    The verifier's ``failed`` counter also includes "incomplete" pairs (data or
+    signature record missing or duplicated). Without per-EF results the count
+    cannot be split, so nothing is claimed to be a mismatch.
+    """
+    return sum(1 for result in efv.get("ef_results") or []
+               if result.get("status") == "failed")
+
+
 class StatusMixin:
     """Integrity verdict, warning banner and the status bar."""
 
@@ -48,9 +96,13 @@ class StatusMixin:
             """Warn the user when a file shows signs of corruption or data loss."""
             meta = data.get("metadata", {})
             warnings = []
+            # What kind of problem each bullet is, for the plain sentences put
+            # above the technical list (see _integrity_message).
+            kinds = set()
 
             trep = meta.get("trep_report") or {}
             if trep and trep.get("is_partial"):
+                kinds.add(_KIND_INCOMPLETE)
                 warnings.append(
                     f"\u2022 Download completeness: "
                     f"{trep.get('mandatory_ok', 0)}/{trep.get('mandatory_total', 0)} "
@@ -82,12 +134,14 @@ class StatusMixin:
 
             salvaged = meta.get("salvage_recovered")
             if salvaged:
+                kinds.add(_KIND_INCOMPLETE)
                 warnings.append(
                     "\u2022 Data recovered from damaged regions (low confidence): "
                     + ", ".join(salvaged))
 
             for pw in meta.get("parse_warnings") or []:
                 if isinstance(pw, dict):
+                    kinds.add(_KIND_INCOMPLETE)
                     warnings.append(
                         f"\u2022 Parsing phase '{pw.get('phase', '?')}' failed: "
                         f"{pw.get('message', 'unknown error')} "
@@ -95,6 +149,7 @@ class StatusMixin:
 
             heuristic = meta.get("heuristic_fields") or {}
             if heuristic:
+                kinds.add(_KIND_INCOMPLETE)
                 sections = ", ".join(sorted(heuristic.keys()))
                 warnings.append(
                     f"\u2022 Some values were recovered heuristically (low "
@@ -113,10 +168,12 @@ class StatusMixin:
                 # and must not be recounted over len(treps): doing so produced a
                 # spurious warning on a fully verified G1 VU download.
                 if not sv.get("all_treps_valid"):
+                    kinds.add(_KIND_UNCHECKED)
                     warnings.append(
                         f"\u2022 VU sections validated: "
                         f"{sv.get('summary') or 'not all sections were validated'}")
             elif sv.get("available") is False:
+                kinds.add(_KIND_UNCHECKED)
                 warnings.append(
                     "\u2022 VU sections validated: 0 \u2014 signatures could not be "
                     "verified (VU public key unavailable)")
@@ -127,51 +184,101 @@ class StatusMixin:
                 ef_ok = sum(1 for e in ef_results if e.get("status") == "verified")
                 ef_total = len(ef_results)
                 if ef_ok < ef_total:
+                    kinds.add(_KIND_UNCHECKED)
                     warnings.append(
                         f"\u2022 Card data validated: {ef_ok}/{ef_total} EF "
                         f"signature(s) verified; {ef_total - ef_ok} NOT validated")
 
             unknown = cov_report.get("classifications", {}).get("Unknown", 0)
             if unknown > 0:
+                kinds.add(_KIND_INCOMPLETE)
                 warnings.append(
                     f"\u2022 {unknown:,} bytes classified as Unknown (unparseable)")
 
             uncovered = cov_report.get("uncovered_ranges") or []
             if uncovered:
+                kinds.add(_KIND_INCOMPLETE)
                 warnings.append(
                     f"\u2022 {len(uncovered)} uncovered byte range(s) in the file")
 
             decoder_failures = meta.get("decoder_failure_count", 0)
             if decoder_failures > 0:
+                kinds.add(_KIND_INCOMPLETE)
                 warnings.append(
                     f"\u2022 {decoder_failures} decoder(s) failed during parsing")
 
             integrity = meta.get("integrity_check", "")
             if "Error" in integrity:
+                kinds.add(_KIND_UNCHECKED)
                 warnings.append(f"\u2022 Integrity check: {integrity}")
             elif "Incomplete" in integrity:
+                kinds.add(_KIND_UNCHECKED)
                 warnings.append(f"\u2022 Certificate chain: {integrity}")
 
             efv = data.get("ef_signature_verification") or {}
             ef_failed = efv.get("failed", 0)
             if ef_failed:
-                warnings.append(f"\u2022 EF data signatures: {ef_failed} failed verification")
+                # ``failed`` also counts EFs whose data or signature record is
+                # missing or duplicated ("incomplete"): those could not be
+                # checked, they did not fail a check. Only a signature that was
+                # computed and did not match is a mismatch, and each group gets
+                # its own technical line (the incomplete one names the cause).
+                crypto_failed = _ef_crypto_failures(efv)
+                incomplete = [r for r in efv.get("ef_results") or []
+                              if r.get("status") == "incomplete"]
+                if crypto_failed:
+                    kinds.add(_KIND_MISMATCH)
+                    warnings.append(
+                        f"\u2022 EF data signatures: {crypto_failed} failed verification")
+                if incomplete:
+                    kinds.add(_KIND_UNCHECKED)
+                    causes = ", ".join(sorted({str(r.get("reason") or "incomplete")
+                                               for r in incomplete}))
+                    warnings.append(
+                        f"\u2022 EF data signatures: {len(incomplete)} not checked "
+                        f"({causes})")
+                unexplained = ef_failed - crypto_failed - len(incomplete)
+                if unexplained > 0:
+                    # A counter without per-EF results: report the number as
+                    # the verifier gave it, without claiming a mismatch.
+                    kinds.add(_KIND_UNCHECKED)
+                    warnings.append(
+                        f"\u2022 EF data signatures: {unexplained} failed or "
+                        f"incomplete (no per-EF details)")
             ef_skipped = efv.get("skipped", 0)
             if ef_skipped:
+                kinds.add(_KIND_UNCHECKED)
                 warnings.append(
                     f"\u2022 Card data signatures: {ef_skipped} EF signature(s) not checked")
             if (meta.get("is_vu") is not True and integrity_verdict(data) != VERDICT_VERIFIED
                     and not ef_failed and not ef_skipped):
+                kinds.add(_KIND_UNCHECKED)
                 warnings.append(f"\u2022 Card integrity: {self._integrity_label(data)}")
 
             sv = data.get("signature_verification") or {}
             if sv.get("available") and not sv.get("msca_to_vu"):
+                kinds.add(_KIND_UNCHECKED)
                 warnings.append("\u2022 VU signature: MSCA\u2192VU chain NOT verified")
             if sv.get("available") and not sv.get("root_anchored"):
+                kinds.add(_KIND_UNCHECKED)
                 warnings.append("\u2022 VU signature: root ERCA key absent (not anchored)")
-            trep_failed = sum(1 for t in (sv.get("treps") or []) if t.get("signature_valid") is False)
+            # A TREP verdict of False with a ``reason`` was not checked (signature
+            # record missing, duplicated or not last, VU key not available,
+            # signature not usable); one without a reason is an ECDSA/RSA check
+            # that really failed.
+            trep_false = [t for t in (sv.get("treps") or [])
+                          if t.get("signature_valid") is False]
+            trep_failed = sum(1 for t in trep_false if not t.get("reason"))
+            trep_structural = [t for t in trep_false if t.get("reason")]
             if trep_failed:
+                kinds.add(_KIND_MISMATCH)
                 warnings.append(f"\u2022 VU signatures: {trep_failed} TREP section(s) failed")
+            if trep_structural:
+                kinds.add(_KIND_UNCHECKED)
+                reasons = ", ".join(sorted({str(t["reason"]) for t in trep_structural}))
+                warnings.append(
+                    f"\u2022 VU signatures: {len(trep_structural)} TREP section(s) "
+                    f"not checked ({reasons})")
 
             # A card image relayed through the vehicle unit gets ONE informational
             # bullet: it is the standard card plus the transfer header, not damage.
@@ -183,6 +290,7 @@ class StatusMixin:
 
             self._integrity_warnings = bullets
             self._integrity_notices = notices
+            self._integrity_kinds = kinds
             self._integrity_file = os.path.basename(path)
             if warnings:
                 self.integrity_banner.config(
@@ -193,7 +301,7 @@ class StatusMixin:
                 header = _("The file may be incomplete or corrupted.\n\n{filename}\n\n").format(
                     filename=os.path.basename(path))
                 self._warn_when_idle(_("File Integrity Warning"),
-                                     header + "\n".join(bullets))
+                                     _integrity_message(header, kinds, bullets))
             elif notices:
                 # Nothing is wrong with the file: it is a card image relayed
                 # through the vehicle unit, which other tools report as corrupt.
@@ -305,8 +413,10 @@ class StatusMixin:
             return
         header = _("The file may be incomplete or corrupted.\n\n{filename}\n\n").format(
             filename=getattr(self, "_integrity_file", ""))
-        _live.messagebox.showwarning(_("File Integrity Warning"),
-                               header + "\n".join(bullets))
+        _live.messagebox.showwarning(
+            _("File Integrity Warning"),
+            _integrity_message(header, getattr(self, "_integrity_kinds", None) or set(),
+                               bullets))
 
     def _update_top_bar(self, data):
         """Refresh filename, generation badge and status badge."""

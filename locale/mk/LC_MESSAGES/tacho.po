@@ -2624,3 +2624,18 @@ msgstr "Датотеката не е препознаена"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nВо оваа датотека не се пронајдени податоци од тахограф. Отворете .ddd датотека преземена од картичка на возач или од единица во возилото. Ако ова е таква датотека, можеби е оштетена."
+
+msgid "Technical details:"
+msgstr "Технички детали:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "Дел од датотеката не може да се прочита или недостасува. Прикажаните податоци можеби не се целосни."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Некои податоци не се совпаѓаат со својот дигитален потпис: можеби биле изменети или оштетени по преземањето, или оваа програма можеби не ги обработува правилно. Не потпирајте се на нив без да го проверите оригиналното преземање."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Некои дигитални потписи не можеа да се проверат, па оваа програма не може да потврди дека податоците се автентични."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Ова е техничка проверка направена од оваа програма, а не службена или правна проверка. Отповикувањето на сертификати не се проверува."
