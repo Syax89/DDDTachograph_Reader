@@ -98,11 +98,10 @@ class SummaryMixin:
         wrapping it — so a value longer than the column was cut off with no way
         to read the rest. That is not a wording problem to shorten away: the
         values belong to the code that owns them, and they are long in ways the
-        panel cannot bound. The translated integrity verdicts are the worst case
-        — 11 of the 15 ``_integrity_label`` verdicts exceed the 187 px value
-        column in at least one of the 34 catalogs at the minimum window, and 5
-        of them in all 34 — and a period with no activity days, the VU origin
-        and the translated block headers can be just as wide.
+        panel cannot bound. The translated integrity verdicts were the worst
+        case until they became four short signature categories (P-1); a period
+        with no activity days, the VU origin and the translated block headers
+        can still be wider than the column.
 
         So the value keeps its wording and the panel gains a reveal: hovering a
         cell whose text does not fit shows the whole of it. This is the pattern

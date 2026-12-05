@@ -2783,3 +2783,16 @@ msgstr "Program sprawdza limity czasu prowadzenia pojazdu i odpoczynku określon
 
 msgid "What is not assessed ›"
 msgstr "Co nie jest oceniane ›"
+
+msgid "Data incomplete"
+msgstr "Dane niekompletne"
+
+msgid "Not all signatures checked"
+msgstr "Nie wszystkie podpisy sprawdzone"
+
+msgid "Signatures verified"
+msgstr "Podpisy zweryfikowane"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Kontrola techniczna, nie oficjalna weryfikacja; unieważnienie certyfikatów nie jest sprawdzane."

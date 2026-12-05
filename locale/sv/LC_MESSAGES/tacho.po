@@ -2783,3 +2783,16 @@ msgstr "Programmet kontrollerar gränserna för kör- och vilotid i förordning 
 
 msgid "What is not assessed ›"
 msgstr "Vad som inte bedöms ›"
+
+msgid "Data incomplete"
+msgstr "Ofullständiga data"
+
+msgid "Not all signatures checked"
+msgstr "Inte alla signaturer kontrollerade"
+
+msgid "Signatures verified"
+msgstr "Signaturer verifierade"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Teknisk kontroll, inte en officiell verifiering; återkallelse av certifikat kontrolleras inte."

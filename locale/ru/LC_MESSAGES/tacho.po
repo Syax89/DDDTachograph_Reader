@@ -2783,3 +2783,16 @@ msgstr "Программа проверяет пределы вождения и
 
 msgid "What is not assessed ›"
 msgstr "Что не оценивается ›"
+
+msgid "Data incomplete"
+msgstr "Неполные данные"
+
+msgid "Not all signatures checked"
+msgstr "Проверены не все подписи"
+
+msgid "Signatures verified"
+msgstr "Подписи проверены"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Техническая проверка, а не официальная; отзыв сертификатов не проверяется."

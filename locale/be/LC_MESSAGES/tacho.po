@@ -2783,3 +2783,16 @@ msgstr "Праграма правярае межы кіравання і адп�
 
 msgid "What is not assessed ›"
 msgstr "Што не ацэньваецца ›"
+
+msgid "Data incomplete"
+msgstr "Няпоўныя даныя"
+
+msgid "Not all signatures checked"
+msgstr "Правераны не ўсе подпісы"
+
+msgid "Signatures verified"
+msgstr "Подпісы правераны"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Тэхнічная праверка, а не афіцыйная; адкліканне сертыфікатаў не правяраецца."

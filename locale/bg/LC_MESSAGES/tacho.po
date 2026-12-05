@@ -2783,3 +2783,16 @@ msgstr "Програмата проверява ограниченията за 
 
 msgid "What is not assessed ›"
 msgstr "Какво не се оценява ›"
+
+msgid "Data incomplete"
+msgstr "Непълни данни"
+
+msgid "Not all signatures checked"
+msgstr "Не всички подписи са проверени"
+
+msgid "Signatures verified"
+msgstr "Подписите са проверени"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Техническа проверка, не официална проверка; отменянето на сертификати не се проверява."

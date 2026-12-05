@@ -392,9 +392,12 @@ def test_status_label_is_never_better_than_the_core_verdict():
 
     assert integrity_verdict(data) == VERDICT_UNVERIFIED
     label = _status_label(data)
-    assert label != _status_label({**data, "ef_signature_verification": {
-        **data["ef_signature_verification"], "unsigned_records": []}})
-    assert "Partial" not in label and "verified" not in label.lower()
+    assert label == "Not all signatures checked"
+    assert "Partial" not in label
+    # The reason is named in the integrity window's technical bullet.
+    from app.integrity_findings import integrity_findings
+    _kinds, warnings, _notices = integrity_findings(data)
+    assert "\u2022 Card integrity: EF signatures incomplete" in warnings
 
 
 def test_status_label_for_a_verified_text_with_unsigned_bytes_is_partial():
@@ -405,9 +408,7 @@ def test_status_label_for_a_verified_text_with_unsigned_bytes_is_partial():
                 "unsigned_records": [], "unsigned_bytes": 7}}
 
     assert integrity_verdict(data) == VERDICT_PARTIAL
-    assert _status_label(data) == _status_label({"metadata": {
-        "is_vu": False, "integrity_check": "Partial (chain ok)"},
-        "ef_signature_verification": {"ef_results": [{"ok": True}]}})
+    assert _status_label(data) == "Not all signatures checked"
 
 
 @pytest.mark.parametrize("extra, expected", [
@@ -429,5 +430,10 @@ def test_status_label_never_shows_a_verified_text_the_core_rejects(extra, expect
 
     assert integrity_verdict(data) == VERDICT_UNVERIFIED
     label = _status_label(data)
-    assert label == expected
-    assert label != "Verified"
+    assert label == "Not all signatures checked"
+    # The window's label is one of four words; the reason is the technical
+    # bullet of the integrity window.
+    from app.integrity_findings import integrity_findings, technical_reason
+    assert technical_reason(data) == expected
+    _kinds, warnings, _notices = integrity_findings(data)
+    assert f"\u2022 Card integrity: {expected}" in warnings

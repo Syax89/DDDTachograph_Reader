@@ -2783,3 +2783,16 @@ msgstr "Програма перевіряє межі керування та в�
 
 msgid "What is not assessed ›"
 msgstr "Що не оцінюється ›"
+
+msgid "Data incomplete"
+msgstr "Неповні дані"
+
+msgid "Not all signatures checked"
+msgstr "Перевірено не всі підписи"
+
+msgid "Signatures verified"
+msgstr "Підписи перевірено"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Технічна перевірка, а не офіційна; відкликання сертифікатів не перевіряється."

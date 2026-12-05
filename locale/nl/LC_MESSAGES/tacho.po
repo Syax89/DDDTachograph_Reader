@@ -2783,3 +2783,16 @@ msgstr "Het programma controleert de rij- en rusttijdgrenzen van Verordening (EG
 
 msgid "What is not assessed ›"
 msgstr "Wat niet wordt beoordeeld ›"
+
+msgid "Data incomplete"
+msgstr "Gegevens onvolledig"
+
+msgid "Not all signatures checked"
+msgstr "Niet alle handtekeningen gecontroleerd"
+
+msgid "Signatures verified"
+msgstr "Handtekeningen geverifieerd"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Technische controle, geen officiële verificatie; intrekking van certificaten niet gecontroleerd."
