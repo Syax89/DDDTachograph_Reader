@@ -31,6 +31,7 @@ from app.theme import (
     TEXT_SUBTLE,
     WHITE,
 )
+from app.gui_keys import make_keyboard_button
 from core.decoders.common import get_nation, nation_full_name
 from datetime import datetime, timezone
 from tkinter import ttk
@@ -174,6 +175,8 @@ class DayDetailWindow(tk.Toplevel):
             self._slot_btn.bind("<Enter>", lambda e: e.widget.configure(bg=HOVER_BG))
             self._slot_btn.bind("<Leave>", lambda e: e.widget.configure(bg=LINK_BUTTON_BG))
             self._slot_btn.bind("<Button-1>", lambda e: self._toggle_slot())
+            make_keyboard_button(self._slot_btn, self._toggle_slot,
+                                 ring_background=SURFACE_ALT)
         else:
             self._slot_btn = None
         tk.Label(hdr, text=_("{day} (UTC)").format(day=day),
