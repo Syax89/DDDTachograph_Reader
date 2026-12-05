@@ -15,6 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
+      with:
+        # merge-base needs the history of the tagged commit and master.
+        fetch-depth: 0
     - name: Tag must match core/version.py
       run: |
         APP_VERSION=$(python3 -c "from core.utils.version import __version__; print(__version__)")
@@ -23,48 +26,26 @@ jobs:
           echo "::error::Tag $GITHUB_REF_NAME does not match core/utils/version.py ($APP_VERSION)"
           exit 1
         fi
+    - name: Tag commit must be on master
+      run: |
+        set -euo pipefail
+        git fetch --no-tags origin +refs/heads/master:refs/remotes/origin/master
+        if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
+          echo "::error::Tag $GITHUB_REF_NAME points to a commit that is not on master"
+          exit 1
+        fi
 
-  lint:
-    runs-on: ubuntu-latest
+  tests:
+    # Reuse the branch/PR workflow instead of a reduced copy: lint, mypy,
+    # 3.10/3.13 headless, the full 3.12 suite under Xvfb, the translation
+    # check, the privacy guard and the semantic-coverage audit all run on the
+    # tagged commit before any platform build starts.
     needs: check-version
-    steps:
-    - uses: actions/checkout@v7
-    - name: Set up Python
-      uses: actions/setup-python@v7
-      with:
-        python-version: '3.12'
-        cache: 'pip'
-    - name: Ruff (correctness rules)
-      run: |
-        pip install -r requirements-dev.txt
-        ruff check .
-    - name: Mypy
-      run: |
-        pip install -r requirements-dev.txt
-        mypy .
-
-  test:
-    runs-on: ubuntu-latest
-    needs: [check-version, lint]
-    steps:
-    - uses: actions/checkout@v7
-    - name: Set up Python
-      uses: actions/setup-python@v7
-      with:
-        python-version: '3.12'
-        cache: 'pip'
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-    - name: Generate synthetic mock data
-      run: python tests/integration/generate_mock_ddd.py
-    - name: Run test suite
-      run: python -m pytest -q
+    uses: ./.github/workflows/test.yml
 
   build-windows:
     runs-on: windows-latest
-    needs: test
+    needs: [check-version, tests]
     steps:
     - uses: actions/checkout@v7
 
@@ -130,7 +111,7 @@ jobs:
 
   build-macos:
     runs-on: macos-latest
-    needs: test
+    needs: [check-version, tests]
     steps:
     - uses: actions/checkout@v7
 
@@ -169,7 +150,7 @@ jobs:
 
   build-linux-flatpak:
     runs-on: ubuntu-24.04
-    needs: test
+    needs: [check-version, tests]
     timeout-minutes: 60
     steps:
     - uses: actions/checkout@v7
