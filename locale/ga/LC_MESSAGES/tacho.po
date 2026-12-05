@@ -2678,3 +2678,9 @@ msgstr "Níorbh fhéidir an comhad nó an fillteán a aimsiú. Má tá sé ar eo
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Tá an comhad folamh. B'fhéidir nár críochnaíodh an íoslódáil: íoslódáil arís é ón gcárta nó ón aonad feithicle."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Tá na chéad {exported} as {available} ró sa rannán “{section}” (teorainn an ríomhchláir do {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Tá na téacsanna sa chomhad easpórtáilte i mBéarla."

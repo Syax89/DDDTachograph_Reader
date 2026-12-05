@@ -2678,3 +2678,9 @@ msgstr "Fișierul sau dosarul nu a fost găsit. Dacă se află pe un stick USB s
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Fișierul este gol. Descărcarea poate să nu se fi încheiat: descărcați-l din nou de pe card sau de pe unitatea de bord."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Secțiunea „{section}” conține primele {exported} din {available} rânduri (limita programului pentru {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Textele din fișierul exportat sunt în limba engleză."

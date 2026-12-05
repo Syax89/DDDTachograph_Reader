@@ -2678,3 +2678,9 @@ msgstr "Nie znaleziono pliku ani folderu. Jeśli znajduje się na pendrivie lub 
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Plik jest pusty. Pobieranie mogło się nie zakończyć: pobierz go ponownie z karty lub z urządzenia pojazdu."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Sekcja „{section}” zawiera pierwsze {exported} z {available} wierszy (limit programu dla {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Teksty w wyeksportowanym pliku są w języku angielskim."

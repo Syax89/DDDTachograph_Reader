@@ -2678,3 +2678,9 @@ msgstr "Impossibile trovare il file o la cartella. Se si trova su una chiavetta 
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Il file è vuoto. Lo scarico potrebbe non essere stato completato: scaricalo di nuovo dalla carta o dall'unità di bordo."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "La sezione «{section}» contiene le prime {exported} righe su {available} (limite del programma per {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "I testi del file esportato sono in inglese."

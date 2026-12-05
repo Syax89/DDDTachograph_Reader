@@ -2678,3 +2678,9 @@ msgstr "No se encuentra el archivo o la carpeta. Si está en una memoria USB o e
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "El archivo está vacío. Es posible que la descarga no haya terminado: vuelva a descargarlo de la tarjeta o de la unidad intravehicular."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "La sección «{section}» contiene las primeras {exported} de {available} filas (límite del programa para {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Los textos del archivo exportado están en inglés."

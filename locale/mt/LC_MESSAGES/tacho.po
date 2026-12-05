@@ -2678,3 +2678,9 @@ msgstr "Il-fajl jew il-folder ma nstabx. Jekk jinsab fuq USB jew fuq drajv tan-n
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Il-fajl huwa vojt. It-tniżżil jista' ma tlestiex: erġa' niżżlu mill-karta jew mill-unità tal-vettura."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Is-sezzjoni “{section}” fiha l-ewwel {exported} minn {available} ringiela (il-limitu tal-programm għal {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "It-testi fil-fajl esportat huma bl-Ingliż."

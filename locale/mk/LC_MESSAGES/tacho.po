@@ -2678,3 +2678,9 @@ msgstr "Датотеката или папката не е пронајдена.
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Датотеката е празна. Преземањето можеби не завршило: преземете ја повторно од картичката или од единицата во возилото."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Делот „{section}“ ги содржи првите {exported} од {available} редови (ограничување на програмата за {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Текстовите во извезената датотека се на англиски."
