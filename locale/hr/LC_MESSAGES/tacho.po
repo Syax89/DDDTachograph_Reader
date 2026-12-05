@@ -2678,3 +2678,9 @@ msgstr "Datoteka ili mapa nije pronađena. Ako je na USB ključiću ili mrežnom
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Datoteka je prazna. Preuzimanje možda nije dovršeno: ponovno je preuzmite s kartice ili s jedinice u vozilu."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Odjeljak „{section}” sadrži prvih {exported} od {available} redaka (ograničenje programa za {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Tekstovi u izvezenoj datoteci su na engleskom."

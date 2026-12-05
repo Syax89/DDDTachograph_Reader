@@ -2678,3 +2678,9 @@ msgstr "Failu vai mapi neizdevās atrast. Ja tā atrodas USB zibatmiņā vai tī
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Fails ir tukšs. Lejupielāde, iespējams, netika pabeigta: lejupielādējiet to vēlreiz no kartes vai transportlīdzekļa bloka."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Sadaļā “{section}” ir pirmās {exported} no {available} rindām (programmas ierobežojums formātam {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Eksportētā faila teksti ir angļu valodā."

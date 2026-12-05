@@ -2678,3 +2678,9 @@ msgstr "Tiedostoa tai kansiota ei löytynyt. Jos se on USB-muistilla tai verkkoa
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Tiedosto on tyhjä. Lataus ei ehkä valmistunut: lataa se uudelleen kortilta tai ajoneuvoyksiköstä."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Osio ”{section}” sisältää ensimmäiset {exported}/{available} riviä (ohjelman raja muodolle {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Viedyn tiedoston tekstit ovat englanniksi."

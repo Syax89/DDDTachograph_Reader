@@ -2678,3 +2678,9 @@ msgstr "Skráin eða mappan fannst ekki. Ef hún er á USB-lykli eða netdrifi s
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Skráin er tóm. Niðurhalinu lauk hugsanlega ekki: sæktu hana aftur af kortinu eða ökutækiseiningunni."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Hlutinn „{section}“ inniheldur fyrstu {exported} af {available} línum (takmörk forritsins fyrir {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Textarnir í útflutta skránni eru á ensku."
