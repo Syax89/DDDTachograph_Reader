@@ -580,8 +580,9 @@ def _crossing_interruptions(segments, crossings):
     sides, that overlaps a crossing or lies within an hour of one (boarding and
     leaving often fall just outside the recorded crossing). The derogation
     covers a *regular* daily rest or a reduced weekly rest, interrupted at most
-    twice and for 1 h in total, whatever the number of crossings: one joined
-    rest holds at most two interruptions, and is joined only when its rest
+    twice and for 1 h in total, whatever the number of crossings. REST
+    segments linked by such interruptions form one rest, which gets at most
+    two of them in all (never two groups of two), and is joined only when its rest
     time *without* them reaches 11 h. The interruptions stay what they were
     (driving stays driving); :func:`_rest_runs` leaves them out of every rest
     length, including the part of a rest inside a 24-hour window.
@@ -630,9 +631,10 @@ def _crossing_interruptions(segments, crossings):
             return
         _, a, b = best
         chosen.extend((start, end) for start, end, _, _ in chain[a:b + 1])
-        # The gaps next to the chosen rest would join the same rest: skip them.
-        pick(chain[:max(a - 1, 0)])
-        pick(chain[b + 2:])
+        # A chain is one rest broken by short interruptions: it gets at most
+        # two of them in all. Splitting it into several rests of two
+        # interruptions each would turn a rest interrupted more often than
+        # art. 9(1) allows into several lawful ones.
 
     for chain in chains:
         pick(chain)
