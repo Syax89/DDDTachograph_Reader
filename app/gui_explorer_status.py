@@ -78,6 +78,17 @@ def _integrity_message(header, kinds, bullets):
     return header + "\n\n".join(parts)
 
 
+def _ef_crypto_failures(efv):
+    """EF signatures that were computed and did not match.
+
+    The verifier's ``failed`` counter also includes "incomplete" pairs (data or
+    signature record missing or duplicated). Without per-EF results the count
+    cannot be split, so nothing is claimed to be a mismatch.
+    """
+    return sum(1 for result in efv.get("ef_results") or []
+               if result.get("status") == "failed")
+
+
 class StatusMixin:
     """Integrity verdict, warning banner and the status bar."""
 
@@ -207,7 +218,12 @@ class StatusMixin:
             efv = data.get("ef_signature_verification") or {}
             ef_failed = efv.get("failed", 0)
             if ef_failed:
-                kinds.add(_KIND_MISMATCH)
+                # ``failed`` also counts EFs whose data or signature record is
+                # missing or duplicated ("incomplete"): those could not be
+                # checked, they did not fail a check. Only a signature that was
+                # computed and did not match is a mismatch.
+                kinds.add(_KIND_MISMATCH if _ef_crypto_failures(efv)
+                          else _KIND_UNCHECKED)
                 warnings.append(f"\u2022 EF data signatures: {ef_failed} failed verification")
             ef_skipped = efv.get("skipped", 0)
             if ef_skipped:
@@ -226,10 +242,22 @@ class StatusMixin:
             if sv.get("available") and not sv.get("root_anchored"):
                 kinds.add(_KIND_UNCHECKED)
                 warnings.append("\u2022 VU signature: root ERCA key absent (not anchored)")
-            trep_failed = sum(1 for t in (sv.get("treps") or []) if t.get("signature_valid") is False)
+            # A TREP verdict of False with a ``reason`` is structural (signature
+            # record missing, duplicated or not last: nothing was verified); one
+            # without a reason is an ECDSA/RSA check that really failed.
+            trep_false = [t for t in (sv.get("treps") or [])
+                          if t.get("signature_valid") is False]
+            trep_failed = sum(1 for t in trep_false if not t.get("reason"))
+            trep_structural = [t for t in trep_false if t.get("reason")]
             if trep_failed:
                 kinds.add(_KIND_MISMATCH)
                 warnings.append(f"\u2022 VU signatures: {trep_failed} TREP section(s) failed")
+            if trep_structural:
+                kinds.add(_KIND_UNCHECKED)
+                reasons = ", ".join(sorted({str(t["reason"]) for t in trep_structural}))
+                warnings.append(
+                    f"\u2022 VU signatures: {len(trep_structural)} TREP section(s) "
+                    f"without a usable signature record ({reasons})")
 
             # A card image relayed through the vehicle unit gets ONE informational
             # bullet: it is the standard card plus the transfer header, not damage.

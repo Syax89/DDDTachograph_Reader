@@ -58,7 +58,9 @@ def _kinds_and_message(data, monkeypatch):
 
 def test_failed_card_signature_is_a_mismatch(monkeypatch):
     data = {"metadata": {"is_vu": False, "integrity_check": "EF Signature Verification Failed"},
-            "ef_signature_verification": {"failed": 1, "total": 9}}
+            "ef_signature_verification": {
+                "failed": 1, "total": 9,
+                "ef_results": [{"tag": "0x0501", "status": "failed"}]}}
     kinds, message = _kinds_and_message(data, monkeypatch)
     assert _KIND_MISMATCH in kinds
     assert MISMATCH in message
@@ -127,3 +129,59 @@ def test_plain_layer_is_translated(code):
                                       _KIND_UNCHECKED}, ["• x"])
     for english in (INCOMPLETE, MISMATCH, UNCHECKED, NOTE, "Technical details:"):
         assert english not in message, (code, english)
+
+
+# ── structural signature problems are "could not be checked" (review #60) ──
+
+@pytest.mark.parametrize("reason", [
+    "signature missing",                 # G1 VU (app/engine.py)
+    "signature record missing",          # G2 VU (core/crypto/vu_signature.py)
+    "multiple signature records",
+    "signature record is not final",
+])
+def test_structural_trep_problem_is_unchecked_not_mismatch(monkeypatch, reason):
+    data = {"metadata": {"is_vu": True},
+            "signature_verification": {
+                "available": True, "msca_to_vu": True, "root_anchored": True,
+                "all_treps_valid": False,
+                "treps": [{"trep": "0x02", "signature_valid": True},
+                          {"trep": "0x03", "signature_valid": False, "reason": reason}]}}
+    kinds, message = _kinds_and_message(data, monkeypatch)
+    assert _KIND_MISMATCH not in kinds
+    assert _KIND_UNCHECKED in kinds
+    assert MISMATCH not in message
+    assert reason in message, "the technical line names the structural reason"
+
+
+def test_real_and_structural_trep_failures_are_both_reported(monkeypatch):
+    data = {"metadata": {"is_vu": True},
+            "signature_verification": {
+                "available": True, "msca_to_vu": True, "root_anchored": True,
+                "all_treps_valid": False,
+                "treps": [{"trep": "0x02", "signature_valid": False},
+                          {"trep": "0x03", "signature_valid": False,
+                           "reason": "signature record missing"}]}}
+    kinds, message = _kinds_and_message(data, monkeypatch)
+    assert {_KIND_MISMATCH, _KIND_UNCHECKED} <= kinds
+    assert "VU signatures: 1 TREP section(s) failed" in message
+    assert "1 TREP section(s) without a usable signature record" in message
+
+
+def test_incomplete_ef_pair_is_unchecked_not_mismatch(monkeypatch):
+    """The verifier counts a missing EF signature record under ``failed``."""
+    data = {"metadata": {"is_vu": False, "integrity_check": "EF Signature Verification Failed"},
+            "ef_signature_verification": {
+                "failed": 1, "total": 9,
+                "ef_results": [{"tag": "0x0502", "status": "incomplete",
+                                "reason": "missing signature"}]}}
+    kinds, message = _kinds_and_message(data, monkeypatch)
+    assert _KIND_MISMATCH not in kinds
+    assert UNCHECKED in message and MISMATCH not in message
+
+
+def test_failed_count_without_details_claims_no_mismatch(monkeypatch):
+    data = {"metadata": {"is_vu": False, "integrity_check": "EF Signature Verification Failed"},
+            "ef_signature_verification": {"failed": 2, "total": 9}}
+    kinds, _message = _kinds_and_message(data, monkeypatch)
+    assert _KIND_MISMATCH not in kinds
+    assert _KIND_UNCHECKED in kinds
