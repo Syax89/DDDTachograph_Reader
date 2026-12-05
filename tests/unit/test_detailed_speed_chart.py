@@ -398,7 +398,9 @@ def test_horizontal_gridlines_are_labelled_and_sit_behind_the_trace(root):
               for item in items if canvas.type(item) == "text"}
 
     assert labels["20"] == "#536273" and labels["40"] == "#536273"   # TEXT_MUTED
-    assert labels["0"] == "#d9e1ea" and labels["100"] == "#d9e1ea"   # CHART_GRID_MAJOR
+    # The 0 and top labels used to be drawn in CHART_GRID_MAJOR, a rule colour
+    # that reads at 1.3:1 as text; they now read like every other tick (P-3a).
+    assert labels["0"] == "#536273" and labels["100"] == "#536273"   # TEXT_MUTED
     assert labels["90 km/h"] == "#d32f2f"                            # DANGER_STRONG
     horizontal = [item for item in items
                   if canvas.type(item) == "line"
