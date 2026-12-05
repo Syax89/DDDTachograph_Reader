@@ -54,6 +54,20 @@ def mask(token: str) -> str:
     return token[0] + "*" * (len(token) - 3) + token[-2:]
 
 
+def mask_path(path: str) -> str:
+    """Hide a file name that may itself contain a person's identifiers.
+
+    The directory is kept (it identifies the project area) and the suffix is
+    kept (``.ddd`` says why the file was rejected); the stem is masked.
+    """
+    p = Path(path)
+    stem = p.stem
+    hidden = "*" * len(stem) if len(stem) <= 2 else stem[0] + "*" * (len(stem) - 2) + stem[-1]
+    name = f"{hidden}{p.suffix}"
+    parent = p.parent.as_posix()
+    return name if parent in ("", ".") else f"{parent}/{name}"
+
+
 def load_allowlist(path: Path = ALLOWLIST) -> set[str]:
     """Read exact synthetic identifiers, ignoring blanks and ``#`` comments."""
     if not path.exists():
@@ -188,7 +202,7 @@ def scan_all(allowlist: set[str]) -> list[str]:
     problems: list[str] = []
     for rel in (name for name in git("ls-files", "-z").split("\0") if name):
         if rel.lower().endswith(DOWNLOAD_SUFFIXES):
-            problems.append(f"real download file tracked: {rel}")
+            problems.append(f"real download file tracked: {mask_path(rel)}")
             continue
         try:
             data = (ROOT / rel).read_bytes()
@@ -223,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             for path in changed_paths(base, args.staged):
                 if path.lower().endswith(DOWNLOAD_SUFFIXES):
-                    problems.append(f"real download file added: {path}")
+                    problems.append(f"real download file added: {mask_path(path)}")
             for path, number, text in added_lines(diff_text(base, args.staged)):
                 for kind, token in line_findings(text, allowlist):
                     problems.append(f"{path}:{number}: {kind}-like identifier {token}")
