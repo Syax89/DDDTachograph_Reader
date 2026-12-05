@@ -26,7 +26,7 @@ finding: it is measured on the data, not on the actual download dates.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 #: One sentence for page footers.
 SHORT_NOTICE = "Not official control software · no legal value"
@@ -72,24 +72,6 @@ def _records(data, key):
     return [item for item in value if isinstance(item, dict)] if isinstance(value, list) else []
 
 
-def _latest_activity(data):
-    """End of the newest dated activity day (its ``recorded_until`` cut, else 24:00)."""
-    latest = None
-    for day in _records(data, "activities"):
-        try:
-            when = datetime.strptime(str(day.get("date")), "%d/%m/%Y").replace(tzinfo=timezone.utc)
-        except ValueError:
-            continue
-        cut = str(day.get("recorded_until") or "")
-        try:
-            hours, minutes = (int(part) for part in cut.split(":"))
-            end = when + timedelta(hours=hours, minutes=minutes)
-        except ValueError:
-            end = when + timedelta(days=1)
-        latest = end if latest is None or end > latest else latest
-    return latest
-
-
 def _newest(times):
     times = [t for t in times if t is not None]
     return max(times) if times else None
@@ -104,14 +86,12 @@ def _previous_download(data, is_vu):
     return _newest([_time(r.get("download_time")) for r in _records(data, "card_downloads")])
 
 
-def _newest_data(data, is_vu):
-    times = [_latest_activity(data)]
-    if is_vu:
-        overview = data.get("vu_overview") if isinstance(data.get("vu_overview"), dict) else {}
-        period = overview.get("downloadable_period") if isinstance(overview.get("downloadable_period"), dict) else {}
-        times.append(_time(period.get("max")))
-        times += [_time(r.get("max_downloadable_time")) for r in _records(data, "downloadable_periods")]
-    return _newest(times)
+def _vu_downloadable_end(data):
+    """End of the vehicle unit's downloadable period (VuDownloadablePeriod maxDownloadableTime)."""
+    overview = data.get("vu_overview") if isinstance(data.get("vu_overview"), dict) else {}
+    period = overview.get("downloadable_period") if isinstance(overview.get("downloadable_period"), dict) else {}
+    return _newest([_time(period.get("max"))]
+                   + [_time(r.get("max_downloadable_time")) for r in _records(data, "downloadable_periods")])
 
 
 def _activity_dates(data):
@@ -151,38 +131,48 @@ def download_interval_notes(data) -> list[str]:
     Regulation (EU) No 581/2010 counts only days with a recorded activity
     (recital 3). They are counted when the file's day records reach back to
     the previous download, so every day since then is in the file; otherwise
-    only the calendar interval is reported, without a conclusion.
+    only the calendar interval is reported, without a conclusion. Intervals
+    are differences between UTC dates. The last recorded activity and, for a
+    vehicle unit, the end of its downloadable period are reported separately:
+    the downloadable period can run past the last day with activity.
     """
     if not isinstance(data, dict):
         return []
     meta = data.get("metadata")
     is_vu = bool(meta.get("is_vu")) if isinstance(meta, dict) else False
     previous = _previous_download(data, is_vu)
-    newest = _newest_data(data, is_vu)
-    if previous is None or newest is None or newest <= previous:
+    recorded = _all_dates(data)
+    active_all = _activity_dates(data)
+    last_activity = max(active_all) if active_all else None
+    vu_end = _vu_downloadable_end(data) if is_vu else None
+    ends = [d for d in (last_activity, vu_end.date() if vu_end else None) if d is not None]
+    if previous is None or not ends:
         return []
+    end = max(ends)
+    calendar_days = (end - previous.date()).days
     limit, what, point = ((VU_MAX_DAYS, "vehicle unit", "(a)") if is_vu
                           else (CARD_MAX_DAYS, "driver card", "(b)"))
-    calendar_days = (newest - previous).days
     if calendar_days <= limit:
         return []                       # activity days can never exceed calendar days
-    recorded = _all_dates(data)
+    reach = (f"Its last recorded activity is on {last_activity:%Y-%m-%d}" if last_activity
+             else "It holds no day with a recorded activity")
+    if vu_end is not None:
+        reach += f"; the vehicle unit's downloadable period ends on {vu_end:%Y-%m-%d}"
+    reach += "."
     if not recorded or min(recorded) > previous.date():
         return [
-            f"The data in this file run to {newest:%Y-%m-%d}, {calendar_days} calendar days after the "
-            f"previous download recorded in it ({previous:%Y-%m-%d}). Regulation (EU) No 581/2010 "
-            f"counts only days with a recorded activity (recital 3; maximum {limit} for a {what}, "
-            f"art. 1(3){point}), and this file does not reach back to that download, so those days "
-            f"cannot be counted here. No conclusion is drawn."]
-    active = sorted(d for d in _activity_dates(data) if previous.date() < d <= newest.date())
+            f"The previous download recorded in this file was on {previous:%Y-%m-%d}. {reach} That is "
+            f"{calendar_days} calendar days. Regulation (EU) No 581/2010 counts only days with a recorded "
+            f"activity (recital 3; maximum {limit} for a {what}, art. 1(3){point}), and this file does not "
+            f"reach back to that download, so those days cannot be counted here. No conclusion is drawn."]
+    active = [d for d in active_all if d > previous.date()]
     if len(active) <= limit:
         return []
     return [
-        f"{len(active)} days with a recorded activity lie between the previous download recorded in "
-        f"this file ({previous:%Y-%m-%d}) and the end of its data ({newest:%Y-%m-%d}). The maximum for "
-        f"a {what} is {limit} days with a recorded activity (Regulation (EU) No 581/2010, art. 1(3){point} "
-        f"and recital 3). This is measured on the recorded data, not on the actual download dates: "
-        f"check the company's download records."]
+        f"{len(active)} days with a recorded activity follow the previous download recorded in this file "
+        f"({previous:%Y-%m-%d}). {reach} The maximum for a {what} is {limit} days with a recorded activity "
+        f"(Regulation (EU) No 581/2010, art. 1(3){point} and recital 3). This is measured on the recorded "
+        f"data, not on the actual download dates: check the company's download records."]
 
 
 def legal_notice_rows(data) -> list[tuple[str, str]]:
