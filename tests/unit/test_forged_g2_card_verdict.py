@@ -66,7 +66,6 @@ def _build_card(identity, activity, licence, *, tamper_activity=False,
 
     signed = {tag: value for tag, value in payloads.items() if tag != 0x0504}
     records = [
-        _stap(0x0201, 0x02, b"GENERIC DRIVER".ljust(64, b" ")),
         _stap(0x0103, 0x03, identity["card_cert"]),
         _stap(0x0104, 0x03, identity["msca_cert"]),
         signed_pairs(signed, identity["card_key"], 2),
@@ -204,10 +203,11 @@ def _mixed_card(g2_identity, g1_ids, *, drop_g1=(), drop_g2=()):
     g1_cert = g1_ids["card_cert"]
     g1_msca = g1_ids["msca_cert"]
     return b"".join([
-        _stap(0x0201, 0x02, b"GENERIC DRIVER".ljust(64, b" ")),
-        # Genuine G1 (194-byte) certificate copies first...
-        _stap(0x0103, 0x00, g1_cert),
-        _stap(0x0104, 0x00, g1_msca),
+        # Genuine G1 (194-byte) certificate copies first, under the normative
+        # G1 certificate FIDs (an unsigned data copy under any other tag is an
+        # extra record no signature covers)...
+        _stap(0xC100, 0x00, g1_cert),
+        _stap(0xC108, 0x00, g1_msca),
         # ...then the G2 CVC chain, whose copies win the "raw" pair.
         _stap(0xC101, 0x02, g2_identity["card_cert"]),
         _stap(0xC108, 0x02, g2_identity["msca_cert"]),

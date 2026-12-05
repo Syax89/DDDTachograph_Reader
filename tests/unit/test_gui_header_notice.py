@@ -33,6 +33,8 @@ pytest.importorskip("tkinter")
 import app.gui as gui  # noqa: E402
 from app.engine import TachoParser  # noqa: E402
 from core.registry.registry import DecoderRegistry  # noqa: E402
+from core.utils.report_format import (  # noqa: E402
+    VERDICT_PARTIAL, VERDICT_VERIFIED, integrity_verdict)
 from tests.unit.card_crypto import (  # noqa: E402
     g1_cert_records,
     g1_core_payloads,
@@ -104,17 +106,22 @@ def test_a_standard_card_header_produces_no_notice(g1_card):
     assert notices == []
 
 
-def test_the_two_byte_edit_leaves_the_verdict_untouched(g1_card):
-    """Why the app said nothing: the two files are identical to every check."""
+def test_the_two_byte_edit_keeps_every_signature_but_not_the_full_verdict(g1_card):
+    """Every signed EF still verifies, but the renamed first record is no longer
+    the unsigned EF_ICC the norm allows: its bytes sit outside every signed EF,
+    so the card is authenticated only in part."""
     clean = _parse_card(g1_card, tamper=False)
     tampered = _parse_card(g1_card, tamper=True)
 
     for result in (clean, tampered):
-        assert result["metadata"]["integrity_check"] == "Verified"
         efv = result["ef_signature_verification"]
         assert (efv["verified"], efv["failed"], efv["total"]) == (9, 0, 9)
         assert efv["missing_core_efs"] == []
-    # …so the only difference is the form fact, and it is the note channel.
+    assert clean["metadata"]["integrity_check"] == "Verified"
+    assert integrity_verdict(clean) == VERDICT_VERIFIED
+    assert tampered["metadata"]["integrity_check"] == "Partial (30 byte(s) outside signed EFs)"
+    assert integrity_verdict(tampered) == VERDICT_PARTIAL
+    # The form fact is still published for the header note.
     assert "header_form" in tampered["metadata"]
     assert "header_form" not in clean["metadata"]
 
@@ -205,16 +212,18 @@ def _render(app, result, path):
     app.update()
 
 
-def test_the_tampered_header_shows_the_note_banner_and_dialog(
+def test_the_header_edit_shows_the_warning_with_the_header_note(
         explorer, monkeypatch, g1_card, tmp_path):
-    """No warning colour, no warning words: one neutral note, as for envelopes."""
+    """The renamed first record leaves bytes outside every signed EF, so the
+    card reads as partially verified: one warning, which still carries the
+    header note so the customer learns what differs."""
     identity, card = g1_card
     path = os.path.join(str(tmp_path), "tampered_header.ddd")
     with open(path, "wb") as handle:
         handle.write(b"\x00\x03" + card[2:])
     with trust_store(g1_erca_key=identity["erca_key"]) as certs_dir:
         result = _parse_path(path, certs_dir)
-    assert result["metadata"]["integrity_check"] == "Verified"
+    assert result["metadata"]["integrity_check"] == "Partial (30 byte(s) outside signed EFs)"
 
     shown = []
     monkeypatch.setattr(explorer, "_warn_when_idle",
@@ -222,20 +231,13 @@ def test_the_tampered_header_shows_the_note_banner_and_dialog(
                             (kind, title, message)))
     _render(explorer, result, path)
 
-    text, image, takefocus = (explorer.integrity_banner.cget("text"),
-                              str(explorer.integrity_banner.cget("image")).strip("(),' "),
-                              str(explorer.integrity_banner.cget("takefocus")))
-    assert text == gui._(NOTE_TEXT).format(count=1), text
-    assert "warning" not in text.lower()
-    assert str(explorer.integrity_banner.cget("foreground")) != str(gui.WARNING)
-    assert image != str(gui._icon("status-warning", 16, explorer.integrity_banner)
-                        ).strip("(),' ")
-    assert takefocus
+    text = explorer.integrity_banner.cget("text")
+    assert "warning" in text.lower(), text
+    assert str(explorer.integrity_banner.cget("foreground")) == str(gui.WARNING)
 
     assert len(shown) == 1, shown
-    kind, title, message = shown[0]
-    assert kind == "showinfo"
-    assert title == gui._("File Note")
+    kind, _title, message = shown[0]
+    assert kind == "showwarning"
     assert gui._header_notice(result) in message
 
 
