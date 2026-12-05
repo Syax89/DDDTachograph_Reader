@@ -238,8 +238,8 @@ msgstr "Anexa 1B"
 msgid "Annex 1C"
 msgstr "Anexa 1C"
 
-msgid "Annex 1C · 2023/980"
-msgstr "Anexa 1C · 2023/980"
+msgid "Annex 1C · 2021/1228"
+msgstr "Anexa 1C · 2021/1228"
 
 msgid "App version"
 msgstr "Versiune aplicație"
@@ -269,8 +269,8 @@ msgstr "Viteză medie"
 msgid "Avg {speed} km/h"
 msgstr "Medie {speed} km/h"
 
-msgid "BER-TLV walk · spec Appendix 11 not public"
-msgstr "Parcurgere BER-TLV · specificația Appendix 11 nu este publică"
+msgid "BER-TLV walk · format not decoded"
+msgstr "Parcurgere BER-TLV · formatul nu este decodat"
 
 msgid "Border crossing"
 msgstr "Traversare de frontieră"
@@ -2365,8 +2365,8 @@ msgstr "Oferă-mi o cafea"
 msgid "Close"
 msgstr "Închide"
 
-msgid "Credits: the field layouts and the cryptographic checks follow Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Mulțumiri: dispunerile câmpurilor și verificările criptografice urmează Regulamentul (UE) 2016/799 (anexa 1C), Regulamentul (CEE) 3821/85 (anexa 1B) și Regulamentele (UE) 2021/1228 și 2023/980."
+msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
+msgstr "Mulțumiri: dispunerile câmpurilor și verificările criptografice urmează Regulamentul (UE) nr. 165/2014, Regulamentul (UE) 2016/799 (anexa 1C), Regulamentul (CEE) 3821/85 (anexa 1B) și Regulamentele (UE) 2021/1228 și 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader pe GitHub"
