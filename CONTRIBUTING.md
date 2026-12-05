@@ -14,7 +14,7 @@ python3 -m pytest tests/ -v
 - `app/export.py` — PDF / Excel / CSV report writers
 - `app/i18n.py`, `app/ui_text.py` — gettext setup, settings file and the single display-text layer
 - `app/theme.py`, `app/icons.py` — palette/font source and the shipped icon set
-- `locale/<code>/LC_MESSAGES/` — translation catalogs and their compiled `.mo`
+- `locale/<code>/LC_MESSAGES/` — translation catalogs (`.po`; the compiled `.mo` is build output, not committed)
 - `tests/` — Test suite
 - `scripts/` — Tag specifications, audits and catalog tooling
 - `docs/` — User, developer and API documentation
@@ -48,16 +48,20 @@ Belarusian, Turkish, Serbian, Bosnian, Albanian and Macedonian (34 in total).
    UI uses (singular messages only: no `msgctxt`, no `msgid_plural`), keep the
    `{placeholders}` and their format specs unchanged (`{percent:.2f}` stays
    `{percent:.2f}`), and leave no empty `msgstr`.
-3. Compile and commit the binary catalog:
+3. Validate the catalog. Commit only the `.po`: the binary `.mo` files are
+   build output and ignored by git (a binary file cannot be merged, so every
+   pull request that touched a string used to conflict on all of them).
 
    ```bash
+   python3 scripts/compile_translations.py --check  # validates, writes nothing
    python3 scripts/compile_translations.py          # writes tacho.mo next to each .po
-   python3 scripts/compile_translations.py --check  # what CI runs
    ```
 
-   `--check` fails when a `.mo` does not match its `.po`, when a language is
-   missing a catalog, or when an entry is invalid. The compiled `.mo` files are
-   what PyInstaller bundles.
+   `--check` fails when a language is missing a catalog or an entry is
+   invalid. `build.spec` compiles every catalog into the PyInstaller bundle
+   and stops the build on the same errors; the test suite compiles them at
+   start; and `python -m app.gui` compiles a `.po` in memory when its `.mo` is
+   missing or older, so a source checkout needs no step.
 
 ### Translation rules
 

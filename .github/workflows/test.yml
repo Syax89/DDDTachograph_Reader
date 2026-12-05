@@ -72,10 +72,12 @@ jobs:
       # them skip on their own. Synthetic mocks exercise the decoders.
       run: python tests/integration/generate_mock_ddd.py
 
-    - name: Check translation catalogs are compiled
-      # A stale locale/<lang>/LC_MESSAGES/tacho.mo silently keeps the old
-      # strings in the bundle, so the .mo files must match their .po sources.
-      run: python scripts/compile_translations.py --check
+    - name: Compile and validate the translation catalogs
+      # The .mo files are not committed: this writes locale/<lang>/LC_MESSAGES/
+      # tacho.mo for the tests, and fails on an invalid entry, a placeholder
+      # mismatch or a language without a catalog. build.spec compiles them
+      # again, from the same .po files, into the bundle.
+      run: python scripts/compile_translations.py
 
     - name: Install the fonts the GUI fit sweep measures against
       # tests/unit/test_gui_summary_default.py measures every row of the summary

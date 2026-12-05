@@ -40,6 +40,12 @@ tests/golden/
 tests/mock_data/
 tests/certs/
 
+# Compiled translation catalogs: build output, never committed (a binary file
+# cannot be merged). build.spec compiles them into the bundle; a source
+# checkout compiles them in memory (app/i18n.py) or with
+# scripts/compile_translations.py.
+locale/*/LC_MESSAGES/*.mo
+
 # Generated outputs
 *.pdf
 *.csv
