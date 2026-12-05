@@ -2783,3 +2783,16 @@ msgstr "Program, sürücü kartına kaydedilen veriler üzerinde (AT) 561/2006 s
 
 msgid "What is not assessed ›"
 msgstr "Değerlendirilmeyenler ›"
+
+msgid "Data incomplete"
+msgstr "Eksik veri"
+
+msgid "Not all signatures checked"
+msgstr "Tüm imzalar kontrol edilmedi"
+
+msgid "Signatures verified"
+msgstr "İmzalar doğrulandı"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Teknik kontrol, resmî doğrulama değildir; sertifika iptali kontrol edilmez."

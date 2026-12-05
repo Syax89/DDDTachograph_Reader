@@ -2783,3 +2783,16 @@ msgstr "Le programme vérifie les limites de conduite et de repos du règlement 
 
 msgid "What is not assessed ›"
 msgstr "Ce qui n'est pas évalué ›"
+
+msgid "Data incomplete"
+msgstr "Données incomplètes"
+
+msgid "Not all signatures checked"
+msgstr "Signatures pas toutes vérifiées"
+
+msgid "Signatures verified"
+msgstr "Signatures vérifiées"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Contrôle technique, pas une vérification officielle ; révocation des certificats non contrôlée."

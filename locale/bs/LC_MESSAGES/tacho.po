@@ -2783,3 +2783,16 @@ msgstr "Program provjerava ograničenja vožnje i odmora iz Uredbe (EZ) br. 561/
 
 msgid "What is not assessed ›"
 msgstr "Šta se ne ocjenjuje ›"
+
+msgid "Data incomplete"
+msgstr "Nepotpuni podaci"
+
+msgid "Not all signatures checked"
+msgstr "Nisu provjereni svi potpisi"
+
+msgid "Signatures verified"
+msgstr "Potpisi provjereni"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Tehnička provjera, a ne službena; opoziv certifikata se ne provjerava."

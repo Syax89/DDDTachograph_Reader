@@ -376,9 +376,12 @@ def test_the_integrity_banner_and_badge_keep_their_triangle(explorer):
         icons.icon("status-warning", 16, master=explorer.integrity_banner))
 
     _open_file(explorer, data, "/tmp/flagged.ddd")
+    # The badge wears the mark of its verdict: signatures that could not all
+    # be checked are the question mark (P-1), never no mark at all.
+    assert explorer.lbl_status.cget("text") == _("Not all signatures checked")
     assert _widget_image(explorer.lbl_status) == str(
-        icons.icon("status-warning", 16, master=explorer)), \
-        "the status badge lost its warning triangle"
+        icons.icon("status-unknown", 16, master=explorer)), \
+        "the status badge lost its warning mark"
     assert gui.SHOW_DRIVING_INFRACTIONS is False
 
 

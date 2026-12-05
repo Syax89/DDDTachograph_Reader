@@ -432,6 +432,7 @@ class TachoExplorer(ShellMixin, LoadMixin, ExportMixin, StatusMixin, TreeMixin,
         self.current_data = None
         self.current_file = None
         self._payloads = {}  # iid -> (title, columns, rows, meta)
+        self._section_notes = {}  # iid -> fixed note shown under its title
         # Reveal label for a summary cell wider than its column, and its
         # <Motion>/<Leave> bindings (see _bind_summary_reveal).
         self._summary_tip_lbl = None

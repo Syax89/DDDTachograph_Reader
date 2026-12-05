@@ -351,7 +351,7 @@ def test_forged_card_gui_and_rename_fail_closed():
     with _trust_store(g2_erca_cert=erca_cert) as certs_dir:
         result = _parse(data, certs_dir)
 
-    assert TachoExplorer._integrity_label(None, result) != "All signatures verified"
+    assert TachoExplorer._integrity_label(None, result) != "Signatures verified"
     assert _badge(result)["text"] != ""
     assert _integrity_status(result) == "UNVERIFIED"
 
@@ -376,7 +376,7 @@ def test_anchored_clean_card_gui_and_rename_verified():
     with _trust_store(g2_erca_cert=erca_cert) as certs_dir:
         result = _parse(data, certs_dir)
 
-    assert TachoExplorer._integrity_label(None, result) == "All signatures verified"
+    assert TachoExplorer._integrity_label(None, result) == "Signatures verified"
     assert _badge(result)["text"] == ""
     assert _integrity_status(result) == "VERIFIED"
 

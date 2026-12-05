@@ -2783,3 +2783,16 @@ msgstr "Programa tikrina Reglamento (EB) Nr. 561/2006 vairavimo ir poilsio ribas
 
 msgid "What is not assessed ›"
 msgstr "Kas nevertinama ›"
+
+msgid "Data incomplete"
+msgstr "Neišsamūs duomenys"
+
+msgid "Not all signatures checked"
+msgstr "Patikrinti ne visi parašai"
+
+msgid "Signatures verified"
+msgstr "Parašai patikrinti"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Techninis patikrinimas, o ne oficialus patvirtinimas; sertifikatų atšaukimas netikrinamas."

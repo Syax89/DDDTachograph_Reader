@@ -2783,3 +2783,16 @@ msgstr "Програм проверава ограничења вожње и о�
 
 msgid "What is not assessed ›"
 msgstr "Шта се не оцењује ›"
+
+msgid "Data incomplete"
+msgstr "Непотпуни подаци"
+
+msgid "Not all signatures checked"
+msgstr "Нису проверени сви потписи"
+
+msgid "Signatures verified"
+msgstr "Потписи проверени"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Техничка провера, а не службена; опозив сертификата се не проверава."

@@ -2783,3 +2783,16 @@ msgstr "Seiceálann an ríomhchlár teorainneacha tiomána agus scíthe Rialach�
 
 msgid "What is not assessed ›"
 msgstr "An méid nach ndéantar measúnú air ›"
+
+msgid "Data incomplete"
+msgstr "Sonraí neamhiomlána"
+
+msgid "Not all signatures checked"
+msgstr "Níor seiceáladh gach síniú"
+
+msgid "Signatures verified"
+msgstr "Fíoraíodh na sínithe"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Seiceáil theicniúil, ní fíorú oifigiúil; ní sheiceáiltear cúlghairm teastas."
