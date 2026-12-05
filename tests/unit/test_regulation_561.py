@@ -700,6 +700,30 @@ class TestFerryTrain:
         assert [(r.start, r.end, r.length) for r in runs] == [
             (0, 12 * h, 11 * h + 10 * m), (12 * h + 25 * m, 16 * h, 3 * h + 35 * m)]
 
+    def test_a_rest_interrupted_five_times_is_not_split_into_two_rests(self):
+        # Six pieces of 3h40 of rest with five 20 min interruptions on one crossing: two groups
+        # of two interruptions would make two 11 h rests; the rest holds at most two in all.
+        h, m = 3600, 60
+        segs, t = [], 0
+        for k in range(6):
+            segs.append((t, t + 220 * m, "REST"))
+            t += 220 * m
+            if k < 5:
+                segs.append((t, t + 20 * m, "DRIVE"))
+                t += 20 * m
+        segs.append((t, t + h, "DRIVE"))
+        bridges = r561._crossing_interruptions(segs, [(0, t)])
+        assert len(bridges) == 2
+        runs = r561._rest_runs(segs, bridges, 0, t + h)
+        assert [r.length for r in runs].count(11 * h) == 1
+
+    def test_five_interruptions_keep_the_infringement(self):
+        blocks = LEAD + duty(540) + [("REST", 220), ("DRIVE", 20)] * 5 + [("REST", 220)] \
+            + duty(540) + [("REST", 3000)]
+        conditions = [condition(15 * 60 + 45, CROSSING_BEGIN), condition(15 * 60 + 45 + 1420, CROSSING_END)]
+        report = analyse_days(make_days(blocks), conditions, generation="G2 (Smart)", transport="goods")
+        assert STATUS_INFRINGEMENT in statuses(report, RULE_DAILY_REST)
+
     def test_interruptions_never_count_as_rest(self):
         # 23h45 of rest around a 30 min interruption: the joined run is still under 24 h.
         h, m = 3600, 60
