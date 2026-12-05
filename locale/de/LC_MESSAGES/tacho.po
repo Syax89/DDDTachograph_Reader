@@ -2684,3 +2684,102 @@ msgstr "Der Abschnitt „{section}“ enthält die ersten {exported} von {availa
 
 msgid "The texts in the exported file are in English."
 msgstr "Die Texte in der exportierten Datei sind auf Englisch."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Keine amtliche Kontrollsoftware: Das hier Angezeigte hat keinen rechtlichen Wert. Maßgeblich ist der originale .ddd-Download."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Orientierende Auswertung ausschließlich der aufgezeichneten Fahrtenschreiberdaten; keine rechtliche Feststellung und keine amtliche Kontrollsoftware. Einige Bestimmungen der Verordnung (EG) Nr. 561/2006 werden nicht bewertet, und nicht aufgezeichnete Zeiträume können ein Ergebnis unbestimmt machen."
+
+msgid "Two drivers (crew mode)."
+msgstr "Zwei Fahrer (Mehrfahrerbetrieb)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "Die tägliche Ruhezeit von 9 h innerhalb von 30 h und Fahrtunterbrechungen, die eingelegt werden, während der andere Fahrer lenkt, werden nicht bewertet; in Zeiträumen mit Mehrfahrerbetrieb sind die Ergebnisse zu Fahrtunterbrechung, täglicher Lenkzeit und täglicher Ruhezeit „Zu prüfen“."
+
+msgid "Occasional passenger services."
+msgstr "Personengelegenheitsverkehr."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Die in zwei Fahrtunterbrechungen von jeweils mindestens 15 min (insgesamt 45 min) aufgeteilte Fahrtunterbrechung, die tägliche Ruhezeit innerhalb von 25 h und die um bis zu 12 aufeinanderfolgende 24-Stunden-Zeiträume aufgeschobene wöchentliche Ruhezeit hängen von der Art des Verkehrs ab, die die Karte nicht aufzeichnet."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Zwei aufeinanderfolgende reduzierte wöchentliche Ruhezeiten (grenzüberschreitender Güterverkehr)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Zulässig, wenn sie außerhalb des Mitgliedstaats der Niederlassung des Arbeitgebers und außerhalb des Landes des Wohnsitzes des Fahrers beginnen; die Karte zeichnet diesen Zusammenhang nicht auf. Die Vierwochenbedingung (vier wöchentliche Ruhezeiten, davon zwei regelmäßige) wird geprüft."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Ausgleich reduzierter wöchentlicher Ruhezeiten."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Ob jede Reduzierung bis zum Ende der dritten darauffolgenden Woche ohne Unterbrechung ausgeglichen und an eine Ruhezeit von mindestens 9 h angehängt wurde, wird nicht geprüft."
+
+msgid "Where the rest is taken."
+msgstr "Wo die Ruhezeit verbracht wird."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Die Karte zeichnet nicht auf, wo eine Ruhezeit verbracht wurde: ob eine regelmäßige wöchentliche Ruhezeit oder eine als Ausgleich genommene Ruhezeit von mehr als 45 h außerhalb des Fahrzeugs verbracht wurde und ob der Fahrer alle vier Wochen zur Betriebsstätte des Arbeitgebers oder nach Hause zurückkehren konnte."
+
+msgid "Ferry and train."
+msgstr "Fähre und Zug."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "Der Zugang zu einer Schlafkabine, einer Schlafkoje oder einem Liegeplatz und die Bedingungen für eine regelmäßige wöchentliche Ruhezeit an Bord werden nicht aufgezeichnet. Ruhezeiten im Umfeld einer aufgezeichneten Überfahrt werden sowohl mit als auch ohne die zulässigen Unterbrechungen (höchstens zwei, insgesamt 1 h) bewertet."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Fahrten zur Übernahme eines Fahrzeugs."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Die Zeit für Fahrten zu oder von einem Fahrzeug, das sich weder am Wohnsitz noch an der Betriebsstätte befindet, wird nicht bewertet."
+
+msgid "Exceptional departures."
+msgstr "Abweichungen in Ausnahmefällen."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Eine Überschreitung der Grenzwerte, um einen geeigneten Halteplatz zu erreichen, oder um bis zu 1 h / 2 h, um den Wohnsitz oder die Betriebsstätte zu erreichen, erfordert eine handschriftlich vermerkte Begründung; die Karte enthält sie nicht."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Ausnahmen und Fahrten außerhalb des Geltungsbereichs (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "Nationale Ausnahmen und Ausnahmen nach Art. 13–14 werden nicht bewertet. Als OUT aufgezeichnete Fahrten werden nie als Lenkzeit gezählt; ob es sich um andere Arbeiten oder um Freizeit handelte, ist nicht bekannt."
+
+msgid "Working time."
+msgstr "Arbeitszeit."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Die Grenzen der wöchentlichen Arbeitszeit und die Aufzeichnung anderer Arbeiten werden nicht bewertet."
+
+msgid "Unrecorded periods."
+msgstr "Nicht aufgezeichnete Zeiträume."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Wenn die Karte nicht eingesteckt war oder Tage fehlen, geht das Programm nie von Lenkzeit aus: Diese Zeiträume können ein Ergebnis nur auf „Zu prüfen“ setzen."
+
+msgid "Vehicle-unit downloads."
+msgstr "Downloads der Fahrzeugeinheit."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Sie werden nicht ausgewertet: Ihre Daten gehören zu einem Fahrzeug und seinen Kartensteckplätzen, nicht zu einem einzelnen Fahrer."
+
+msgid "Week and time zone."
+msgstr "Woche und Zeitzone."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Wochen reichen von Montag 00:00 bis Sonntag 24:00 in UTC, der Zeit, die der Fahrtenschreiber aufzeichnet; die Verordnung legt keine Zeitzone fest, daher können Ergebnisse nahe am Anfang oder Ende einer Woche abweichen."
+
+msgid "Severity and penalties."
+msgstr "Schwere und Sanktionen."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Verstöße werden nicht nach Schwere eingestuft, und es wird keine Sanktion angegeben."
+
+msgid "What this analysis does not assess"
+msgstr "Was diese Auswertung nicht bewertet"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Das Programm prüft die Lenk- und Ruhezeitgrenzen der Verordnung (EG) Nr. 561/2006 anhand der auf der Fahrerkarte aufgezeichneten Daten. Die folgenden Punkte bewertet es nicht. Wenn einer davon ein Ergebnis ändern könnte, wird das Ergebnis als „Zu prüfen“ angezeigt, nicht als Verstoß."
+
+msgid "What is not assessed ›"
+msgstr "Was nicht bewertet wird ›"

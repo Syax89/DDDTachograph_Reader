@@ -46,6 +46,7 @@ from app.gui_base import (  # noqa: F401
     ui_text,
 )
 from app.gui_keys import ACTIVATE_KEYS, FOCUS_RING, in_text_field, shortcut_sequences
+from app.gui_notice import LegalNoticeBar, show_not_assessed
 
 
 class ShellMixin:
@@ -151,6 +152,19 @@ class ShellMixin:
         # "About" item; `standardAboutPanel` alone is not what it calls.
         self.createcommand("tkAboutDialog", lambda: show_help(self))
         self.createcommand("tk::mac::ShowHelp", lambda: show_help(self))
+
+    def _show_not_assessed(self):
+        """The bar's link: what the 561 analysis does not assess."""
+        show_not_assessed(self)
+
+    def _show_analysis_notice(self, shown):
+        """Switch the notice to its 561 variant while 561 results are shown.
+
+        Nothing calls it with ``True`` yet: the 561 results come back to the
+        window with P-5, which calls it when it shows them and with ``False``
+        for a vehicle-unit file or a new file.
+        """
+        self.notice_bar.show_analysis(shown)
 
     def _show_help(self):
         """Open the Help / About dialog (the Windows and Linux entry point)."""
@@ -269,6 +283,13 @@ class ShellMixin:
         self.lbl_status.bind("<Leave>", lambda _e: self._hide_status_tip())
         self.lbl_gen = ttk.Label(top, text="")
         self.lbl_gen.pack(side=tk.RIGHT, padx=8)
+
+        # The legal notice (A05), always shown: the program is not official
+        # control software, whatever file is open. Its text grows to the
+        # Regulation 561/2006 variant while 561 results are on screen
+        # (_show_analysis_notice). Texts agreed with DDD Normativa.
+        self.notice_bar = LegalNoticeBar(self, self._show_not_assessed)
+        self.notice_bar.pack(fill=tk.X, padx=8, pady=(0, 8))
 
         pw = ttk.PanedWindow(self, orient=tk.HORIZONTAL)
         pw.pack(fill=tk.BOTH, expand=True, padx=8, pady=(0, 8))

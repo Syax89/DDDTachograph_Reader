@@ -2684,3 +2684,102 @@ msgstr "Раздзел «{section}» змяшчае першыя {exported} з {
 
 msgid "The texts in the exported file are in English."
 msgstr "Тэксты ў экспартаваным файле на англійскай мове."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Не з'яўляецца афіцыйным праграмным забеспячэннем для кантролю: паказанае тут не мае юрыдычнай сілы. Эталонам з'яўляецца зыходная выгрузка .ddd."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Арыенцировачны аналіз толькі запісаных даных тахографа; не з'яўляецца юрыдычным заключэннем і не з'яўляецца афіцыйным праграмным забеспячэннем для кантролю. Некаторыя палажэнні Рэгламенту (ЕС) № 561/2006 не ацэньваюцца, а незапісаныя перыяды могуць зрабіць вынік нявызначаным."
+
+msgid "Two drivers (crew mode)."
+msgstr "Два кіроўцы (рэжым экіпажа)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "Штодзённы адпачынак 9 г на працягу 30 г і перапынкі, выкарыстаныя, пакуль кіруе іншы кіроўца, не ацэньваюцца; у перыяды рэжыму экіпажа вынікі па перапынку, штодзённым кіраванні і штодзённым адпачынку — «Патрабуе праверкі»."
+
+msgid "Occasional passenger services."
+msgstr "Нерэгулярныя пасажырскія перавозкі."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Перапынак, падзелены на два перапынкі працягласцю не менш за 15 хв кожны (усяго 45 хв), штодзённы адпачынак на працягу 25 г і штотыднёвы адпачынак, адкладзены на тэрмін да 12 паслядоўных 24-гадзінных перыядаў, залежаць ад віду перавозкі, які картка не запісвае."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Два скарочаныя штотыднёвыя адпачынкі запар (міжнародныя грузавыя перавозкі)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Дазваляюцца, калі яны пачынаюцца за межамі як дзяржавы-члена, у якой заснаваны працадаўца, так і краіны пражывання кіроўцы; картка не запісвае гэты кантэкст. Умова чатырох тыдняў (чатыры штотыднёвыя адпачынкі, з іх два рэгулярныя) правяраецца."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Кампенсацыя скарочаных штотыднёвых адпачынкаў."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Не правяраецца, ці кожнае скарачэнне было кампенсавана адным блокам да канца трэцяга наступнага тыдня і далучана да адпачынку працягласцю не менш за 9 г."
+
+msgid "Where the rest is taken."
+msgstr "Дзе праводзіцца адпачынак."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Картка не запісвае, дзе быў праведзены адпачынак: ці быў рэгулярны штотыднёвы адпачынак або адпачынак звыш 45 г, узяты ў якасці кампенсацыі, праведзены па-за транспартным сродкам і ці мог кіроўца кожныя чатыры тыдні вярнуцца ў аперацыйны цэнтр працадаўцы або дадому."
+
+msgid "Ferry and train."
+msgstr "Паром і цягнік."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "Доступ да спальнай каюты, спальнага месца ці кушэткі, а таксама ўмовы для рэгулярнага штотыднёвага адпачынку на борце не запісваюцца. Перыяды адпачынку, прылеглыя да запісанага перасячэння, ацэньваюцца як з дазволенымі перапыненнямі (не больш за два, усяго 1 г), так і без іх."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Праезд для прыёму транспартнага сродку."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Час, затрачаны на праезд да транспартнага сродку або ад яго, калі ён знаходзіцца не па месцы жыхарства і не ў аперацыйным цэнтры, не ацэньваецца."
+
+msgid "Exceptional departures."
+msgstr "Выключныя адступленні."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Перавышэнне межаў, каб дабрацца да прыдатнага месца стаянкі, або да 1 г / 2 г, каб вярнуцца дадому ці ў аперацыйны цэнтр, патрабуе прычыны, запісанай ад рукі; картка яе не змяшчае."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Выключэнні і кіраванне па-за сферай дзеяння (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "Нацыянальныя выключэнні і выключэнні паводле арт. 13–14 не ацэньваюцца. Кіраванне, запісанае як OUT, ніколі не залічваецца як час кіравання; невядома, ці была гэта іншая праца, ці вольны час."
+
+msgid "Working time."
+msgstr "Рабочы час."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Тыднёвыя межы рабочага часу і запіс іншай працы не ацэньваюцца."
+
+msgid "Unrecorded periods."
+msgstr "Незапісаныя перыяды."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Калі картка не была ўстаўлена або адсутнічаюць дні, праграма ніколі не мяркуе, што было кіраванне: такія перыяды могуць толькі даць вынік «Патрабуе праверкі»."
+
+msgid "Vehicle-unit downloads."
+msgstr "Выгрузкі бартавой прылады."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Яны не аналізуюцца: іх даныя належаць транспартнаму сродку і яго слотам для картак, а не аднаму кіроўцу."
+
+msgid "Week and time zone."
+msgstr "Тыдзень і часавы пояс."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Тыдні доўжацца з панядзелка 00:00 да нядзелі 24:00 па UTC — часе, які запісвае тахограф; Рэгламент не вызначае часавага пояса, таму вынікі каля пачатку або канца тыдня могуць адрознівацца."
+
+msgid "Severity and penalties."
+msgstr "Цяжкасць і санкцыі."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Парушэнні не класіфікуюцца па цяжкасці, і ніякія санкцыі не ўказваюцца."
+
+msgid "What this analysis does not assess"
+msgstr "Што гэты аналіз не ацэньвае"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Праграма правярае межы кіравання і адпачынку паводле Рэгламенту (ЕС) № 561/2006 на аснове даных, запісаных на картцы кіроўцы. Яна не ацэньвае пералічаныя ніжэй пункты. Калі адзін з іх можа змяніць вынік, вынік паказваецца як «Патрабуе праверкі», а не як парушэнне."
+
+msgid "What is not assessed ›"
+msgstr "Што не ацэньваецца ›"

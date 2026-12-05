@@ -2684,3 +2684,102 @@ msgstr "Tá na chéad {exported} as {available} ró sa rannán “{section}” (
 
 msgid "The texts in the exported file are in English."
 msgstr "Tá na téacsanna sa chomhad easpórtáilte i mBéarla."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Ní bogearraí rialaithe oifigiúla iad seo: níl aon bhailíocht dhlíthiúil ag a bhfuil ar taispeáint anseo. Is í an íoslódáil bhunaidh .ddd an tagairt."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Anailís tháscach ar shonraí taifeadta an tacagraf amháin; ní cinneadh dlíthiúil í agus ní bogearraí rialaithe oifigiúla iad. Ní dhéantar measúnú ar roinnt forálacha de Rialachán (CE) Uimh. 561/2006, agus d'fhéadfadh tréimhsí neamhthaifeadta toradh a fhágáil éiginnte."
+
+msgid "Two drivers (crew mode)."
+msgstr "Beirt tiománaithe (sealaíocht)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "Ní dhéantar measúnú ar an tréimhse scíthe laethúil 9 h laistigh de 30 h ná ar na sosanna a ghlactar fad atá an tiománaí eile ag tiomáint; i dtréimhsí sealaíochta, is “Le seiceáil” iad torthaí an tsosa, an ama tiomána laethúil agus na tréimhse scíthe laethúla."
+
+msgid "Occasional passenger services."
+msgstr "Seirbhísí ócáideacha do phaisinéirí."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Braitheann an sos arna roinnt ina dhá shos de 15 min ar a laghad an ceann (45 min san iomlán), an tréimhse scíthe laethúil laistigh de 25 h agus an tréimhse scíthe sheachtainiúil arna cur siar suas le 12 thréimhse 24 uair an chloig as a chéile ar chineál na seirbhíse, rud nach dtaifeadann an cárta."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Dhá thréimhse scíthe sheachtainiúla laghdaithe as a chéile (iompar idirnáisiúnta earraí)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Ceadaítear iad nuair a thosaíonn siad lasmuigh de Bhallstát bunaíochta an fhostóra agus lasmuigh de thír chónaithe an tiománaí araon; ní thaifeadann an cárta an comhthéacs sin. Seiceáiltear an coinníoll ceithre seachtaine (ceithre thréimhse scíthe sheachtainiúla, agus dhá cheann díobh rialta)."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Cúiteamh i dtréimhsí scíthe seachtainiúla laghdaithe."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Ní sheiceáiltear ar cúitíodh gach laghdú en bloc faoi dheireadh an tríú seachtain ina dhiaidh sin, agus ar ceanglaíodh é le tréimhse scíthe 9 h ar a laghad."
+
+msgid "Where the rest is taken."
+msgstr "An áit a nglactar an scíth."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Ní thaifeadann an cárta cá háit ar glacadh tréimhse scíthe: ar caitheadh tréimhse scíthe sheachtainiúil rialta, nó tréimhse os cionn 45 h a glacadh mar chúiteamh, lasmuigh den fheithicil, agus an raibh an tiománaí in ann filleadh gach ceithre seachtaine ar ionad oibríochtúil an fhostóra nó abhaile."
+
+msgid "Ferry and train."
+msgstr "Bád farantóireachta agus traein."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "Ní thaifeadtar rochtain ar chábán codlata, ar bhunc nó ar leaba shuíocháin, ná na coinníollacha maidir le tréimhse scíthe sheachtainiúil rialta ar bord. Déantar measúnú ar thréimhsí scíthe timpeall ar thrasnú taifeadta leis na hidirbhristeacha ceadaithe (dhá cheann ar a mhéad, 1 h san iomlán) agus gan iad araon."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Taisteal chun feithicil a ghlacadh faoi chúram."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Ní dhéantar measúnú ar an am a chaitear ag taisteal chuig feithicil nó uaithi nach bhfuil sa bhaile ná ag an ionad oibríochtúil."
+
+msgid "Exceptional departures."
+msgstr "Imeachtaí eisceachtúla."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Chun na teorainneacha a shárú d'fhonn áit stadta oiriúnach a bhaint amach, nó suas le 1 h / 2 h chun teacht abhaile nó go dtí an t-ionad oibríochtúil, teastaíonn cúis scríofa de láimh; níl sí ar an gcárta."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Díolúintí agus tiomáint lasmuigh den raon feidhme (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "Ní dhéantar measúnú ar dhíolúintí náisiúnta ná ar dhíolúintí faoi Airt. 13–14. Ní áirítear riamh tiomáint a taifeadadh mar OUT mar am tiomána; níl a fhios an obair eile nó am saor a bhí ann."
+
+msgid "Working time."
+msgstr "Am oibre."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Ní dhéantar measúnú ar theorainneacha an ama oibre seachtainiúil ná ar thaifeadadh oibre eile."
+
+msgid "Unrecorded periods."
+msgstr "Tréimhsí neamhthaifeadta."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Nuair nach raibh an cárta curtha isteach, nó nuair atá laethanta ar iarraidh, ní ghlacann an ríomhchlár leis riamh gur tiomáint a bhí ann: ní féidir leis na tréimhsí sin ach toradh a dhéanamh “Le seiceáil”."
+
+msgid "Vehicle-unit downloads."
+msgstr "Íoslódálacha aonaid feithicle."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Ní dhéantar anailís orthu: baineann a sonraí le feithicil agus lena sliotáin chárta, ní le tiománaí aonair."
+
+msgid "Week and time zone."
+msgstr "Seachtain agus crios ama."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Ritheann seachtainí ó 00:00 Dé Luain go 24:00 Dé Domhnaigh in UTC, an t-am a thaifeadann an tacagraf; ní shonraíonn an Rialachán crios ama, mar sin d'fhéadfadh torthaí gar do thús nó do dheireadh seachtaine a bheith difriúil."
+
+msgid "Severity and penalties."
+msgstr "Tromchúis agus pionóis."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Ní rangaítear sáruithe de réir tromchúise agus ní léirítear aon phionós."
+
+msgid "What this analysis does not assess"
+msgstr "An méid nach ndéanann an anailís seo measúnú air"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Seiceálann an ríomhchlár teorainneacha tiomána agus scíthe Rialachán (CE) Uimh. 561/2006 ar na sonraí a taifeadadh ar an gcárta tiománaí. Ní dhéanann sé measúnú ar na pointí thíos. I gcás go bhféadfadh ceann acu toradh a athrú, taispeántar an toradh mar “Le seiceáil”, ní mar shárú."
+
+msgid "What is not assessed ›"
+msgstr "An méid nach ndéantar measúnú air ›"

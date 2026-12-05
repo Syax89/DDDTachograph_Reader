@@ -2684,3 +2684,102 @@ msgstr "Sadaļā “{section}” ir pirmās {exported} no {available} rindām (p
 
 msgid "The texts in the exported file are in English."
 msgstr "Eksportētā faila teksti ir angļu valodā."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Nav oficiāla kontroles programmatūra: šeit attēlotajam nav juridiska spēka. Atsauces avots ir oriģinālā .ddd lejupielāde."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Tikai reģistrēto tahogrāfa datu indikatīva analīze; tas nav juridisks lēmums un nav oficiāla kontroles programmatūra. Daži Regulas (EK) Nr. 561/2006 noteikumi netiek vērtēti, un nereģistrēti laikposmi var padarīt rezultātu nenosakāmu."
+
+msgid "Two drivers (crew mode)."
+msgstr "Divi transportlīdzekļa vadītāji (pārvadājums ar vairākiem transportlīdzekļa vadītājiem)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "9 h ikdienas atpūtas laikposms 30 h laikā un pārtraukumi, kas izmantoti, kamēr otrs vadītājs vada transportlīdzekli, netiek vērtēti; pārvadājuma ar vairākiem vadītājiem laikposmos pārtraukuma, transportlīdzekļa ikdienas vadīšanas laika un ikdienas atpūtas laikposma rezultāti ir „Jāpārbauda”."
+
+msgid "Occasional passenger services."
+msgstr "Pasažieru neregulārie pārvadājumi."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Pārtraukums, kas sadalīts divos vismaz 15 min ilgos pārtraukumos (kopā 45 min), ikdienas atpūtas laikposms 25 h laikā un iknedēļas atpūtas laikposms, kas atlikts līdz 12 secīgiem 24 stundu laikposmiem, ir atkarīgi no pārvadājuma veida, ko karte nereģistrē."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Divi saīsināti iknedēļas atpūtas laikposmi pēc kārtas (starptautiskie kravu pārvadājumi)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Atļauti, ja tie sākas gan ārpus dalībvalsts, kurā darba devējs veic uzņēmējdarbību, gan ārpus vadītāja dzīvesvietas valsts; karte šo kontekstu nereģistrē. Četru nedēļu nosacījums (četri iknedēļas atpūtas laikposmi, no kuriem divi regulāri) tiek pārbaudīts."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Saīsinātu iknedēļas atpūtas laikposmu kompensēšana."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Netiek pārbaudīts, vai katrs saīsinājums ir kompensēts vienā reizē līdz trešās nākamās nedēļas beigām un pievienots vismaz 9 h atpūtas laikposmam."
+
+msgid "Where the rest is taken."
+msgstr "Kur tiek izmantots atpūtas laikposms."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Karte nereģistrē, kur atpūtas laikposms izmantots: vai regulārais iknedēļas atpūtas laikposms vai kompensācijai izmantots laikposms, kas ilgāks par 45 h, pavadīts ārpus transportlīdzekļa un vai vadītājs varēja ik pēc četrām nedēļām atgriezties darba devēja darbības centrā vai mājās."
+
+msgid "Ferry and train."
+msgstr "Prāmis un vilciens."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "Piekļuve guļamvagonam, guļasvietai vai kušetei un nosacījumi regulārajam iknedēļas atpūtas laikposmam prāmī vai vilcienā netiek reģistrēti. Atpūtas laikposmi ap reģistrētu šķērsošanu tiek vērtēti gan ņemot vērā atļautās pārtraukšanas (ne vairāk kā divas, kopā 1 h), gan neņemot tās vērā."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Brauciens, lai pārņemtu transportlīdzekli."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Laiks, kas pavadīts, braucot uz transportlīdzekli vai no tā, ja tas neatrodas mājās vai darbības centrā, netiek vērtēts."
+
+msgid "Exceptional departures."
+msgstr "Izņēmuma atkāpes."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Ierobežojumu pārsniegšanai, lai sasniegtu atbilstīgu apstāšanās vietu, vai līdz 1 h / 2 h, lai nokļūtu mājās vai darbības centrā, ir nepieciešams ar roku rakstīts iemesls; karte to nesatur."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Izņēmumi un braukšana ārpus darbības jomas (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "Valsts izņēmumi un izņēmumi saskaņā ar 13.–14. pantu netiek vērtēti. Braukšana, kas reģistrēta kā OUT, nekad netiek ieskaitīta transportlīdzekļa vadīšanas laikā; nav zināms, vai tas bija cits darbs vai brīvais laiks."
+
+msgid "Working time."
+msgstr "Darba laiks."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Iknedēļas darba laika ierobežojumi un cita darba reģistrēšana netiek vērtēti."
+
+msgid "Unrecorded periods."
+msgstr "Nereģistrēti laikposmi."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Kad karte nebija ievietota vai trūkst dienu, programma nekad nepieņem, ka notikusi braukšana: šie laikposmi var tikai padarīt rezultātu par „Jāpārbauda”."
+
+msgid "Vehicle-unit downloads."
+msgstr "Transportlīdzekļa bloka lejupielādes."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Tās netiek analizētas: to dati attiecas uz transportlīdzekli un tā karšu slotiem, nevis uz vienu vadītāju."
+
+msgid "Week and time zone."
+msgstr "Nedēļa un laika josla."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Nedēļas ilgst no pirmdienas 00:00 līdz svētdienai 24:00 pēc UTC, kas ir tahogrāfa reģistrētais laiks; regula nenosaka laika joslu, tāpēc rezultāti nedēļas sākuma vai beigu tuvumā var atšķirties."
+
+msgid "Severity and penalties."
+msgstr "Smaguma pakāpe un sankcijas."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Pārkāpumi netiek klasificēti pēc smaguma pakāpes, un netiek norādīta nekāda sankcija."
+
+msgid "What this analysis does not assess"
+msgstr "Ko šī analīze nevērtē"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Programma pārbauda Regulas (EK) Nr. 561/2006 transportlīdzekļa vadīšanas un atpūtas ierobežojumus, izmantojot vadītāja kartē reģistrētos datus. Tā nevērtē turpmāk minētos punktus. Ja kāds no tiem varētu mainīt rezultātu, rezultāts tiek parādīts kā „Jāpārbauda”, nevis kā pārkāpums."
+
+msgid "What is not assessed ›"
+msgstr "Kas netiek vērtēts ›"

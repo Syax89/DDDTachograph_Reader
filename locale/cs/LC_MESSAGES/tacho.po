@@ -2684,3 +2684,102 @@ msgstr "Oddíl „{section}“ obsahuje prvních {exported} z {available} řádk
 
 msgid "The texts in the exported file are in English."
 msgstr "Texty v exportovaném souboru jsou v angličtině."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Nejde o úřední kontrolní software: zde zobrazené údaje nemají právní hodnotu. Referenčním zdrojem je původní stažení .ddd."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Orientační analýza pouze zaznamenaných dat tachografu; nejde o právní posouzení ani o úřední kontrolní software. Některá ustanovení nařízení (ES) č. 561/2006 se neposuzují a nezaznamenaná období mohou způsobit, že výsledek bude neurčitý."
+
+msgid "Two drivers (crew mode)."
+msgstr "Dva řidiči (provoz s více řidiči)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "Denní doba odpočinku 9 h v rámci 30 h a přestávky v řízení čerpané během řízení druhého řidiče se neposuzují; v obdobích provozu s více řidiči jsou výsledky pro přestávku v řízení, denní dobu řízení a denní dobu odpočinku „K ověření“."
+
+msgid "Occasional passenger services."
+msgstr "Příležitostná osobní doprava."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Rozdělení přestávky v řízení na dvě přestávky po nejméně 15 min (celkem 45 min), denní doba odpočinku v rámci 25 h a odložení týdenní doby odpočinku až o 12 po sobě následujících 24hodinových úseků závisejí na druhu služby, který karta nezaznamenává."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Dvě po sobě následující zkrácené týdenní doby odpočinku (mezinárodní nákladní doprava)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Jsou přípustné, pokud začínají mimo členský stát usazení zaměstnavatele i mimo zemi bydliště řidiče; karta tyto okolnosti nezaznamenává. Podmínka čtyř týdnů (čtyři týdenní doby odpočinku, z toho dvě běžné) se kontroluje."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Náhrada zkrácených týdenních dob odpočinku."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Nekontroluje se, zda bylo každé zkrácení nahrazeno vcelku do konce třetího následujícího týdne a připojeno k odpočinku v délce nejméně 9 h."
+
+msgid "Where the rest is taken."
+msgstr "Kde se odpočinek čerpá."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Karta nezaznamenává, kde byl odpočinek čerpán: zda byla běžná týdenní doba odpočinku nebo doba odpočinku delší než 45 h čerpaná jako náhrada strávena mimo vozidlo a zda se řidič mohl každé čtyři týdny vrátit do provozovny zaměstnavatele nebo domů."
+
+msgid "Ferry and train."
+msgstr "Trajekt a vlak."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "Přístup ke spací kabině, lůžku nebo lehátku a podmínky pro běžnou týdenní dobu odpočinku na palubě se nezaznamenávají. Odpočinky kolem zaznamenaného přejezdu se posuzují s povolenými přerušeními (nejvýše dvě, celkem 1 h) i bez nich."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Cesta za účelem převzetí vozidla."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Doba strávená cestou k vozidlu nebo od vozidla, které se nenachází v místě bydliště ani v provozovně, se neposuzuje."
+
+msgid "Exceptional departures."
+msgstr "Výjimečné odchylky."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Překročení limitů za účelem dojetí na vhodné místo zastávky nebo až o 1 h / 2 h za účelem návratu domů nebo do provozovny vyžaduje ručně zapsaný důvod; karta jej neobsahuje."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Výjimky a jízda mimo rozsah (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "Vnitrostátní výjimky a výjimky podle čl. 13–14 se neposuzují. Jízda zaznamenaná jako OUT se nikdy nezapočítává do doby řízení; není známo, zda šlo o jinou práci, nebo o volný čas."
+
+msgid "Working time."
+msgstr "Pracovní doba."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Limity týdenní pracovní doby a zaznamenávání jiné práce se neposuzují."
+
+msgid "Unrecorded periods."
+msgstr "Nezaznamenaná období."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Pokud karta nebyla vložena nebo chybějí dny, program nikdy nepředpokládá řízení: tato období mohou pouze způsobit, že výsledek bude „K ověření“."
+
+msgid "Vehicle-unit downloads."
+msgstr "Stažení z jednotky vozidla."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Neanalyzují se: jejich data patří k vozidlu a jeho zdířkám pro karty, nikoli k jednomu řidiči."
+
+msgid "Week and time zone."
+msgstr "Týden a časové pásmo."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Týdny trvají od pondělí 00:00 do neděle 24:00 v UTC, tedy v čase, který zaznamenává tachograf; nařízení časové pásmo neuvádí, proto se výsledky blízko začátku nebo konce týdne mohou lišit."
+
+msgid "Severity and penalties."
+msgstr "Závažnost a sankce."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Porušení se neklasifikují podle závažnosti a neuvádí se žádná sankce."
+
+msgid "What this analysis does not assess"
+msgstr "Co tato analýza neposuzuje"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Program kontroluje limity doby řízení a odpočinku podle nařízení (ES) č. 561/2006 na základě dat zaznamenaných na kartě řidiče. Níže uvedené body neposuzuje. Pokud by některý z nich mohl změnit výsledek, výsledek se zobrazí jako „K ověření“, nikoli jako porušení."
+
+msgid "What is not assessed ›"
+msgstr "Co se neposuzuje ›"

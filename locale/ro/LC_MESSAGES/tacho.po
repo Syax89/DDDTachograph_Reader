@@ -2684,3 +2684,102 @@ msgstr "Secțiunea „{section}” conține primele {exported} din {available} r
 
 msgid "The texts in the exported file are in English."
 msgstr "Textele din fișierul exportat sunt în limba engleză."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Nu este un software oficial de control: ceea ce este afișat aici nu are valoare juridică. Referința este descărcarea .ddd originală."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Analiză orientativă exclusiv a datelor înregistrate de tahograf; nu este o constatare juridică și nici un software oficial de control. Unele dispoziții ale Regulamentului (CE) nr. 561/2006 nu sunt evaluate, iar perioadele neînregistrate pot face ca un rezultat să fie nedeterminat."
+
+msgid "Two drivers (crew mode)."
+msgstr "Doi conducători auto (conducere în echipaj)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "Perioada de repaus zilnic de 9 h în interval de 30 h și pauzele efectuate în timp ce conduce celălalt conducător auto nu sunt evaluate; în perioadele de conducere în echipaj, rezultatele privind pauza, durata zilnică de conducere și perioada de repaus zilnic sunt „De verificat”."
+
+msgid "Occasional passenger services."
+msgstr "Servicii ocazionale de transport de călători."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Împărțirea pauzei în două pauze de cel puțin 15 min fiecare (45 min în total), perioada de repaus zilnic în interval de 25 h și amânarea perioadei de repaus săptămânal cu cel mult 12 perioade consecutive de 24 de ore depind de tipul serviciului, pe care cardul nu îl înregistrează."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Două perioade de repaus săptămânal reduse consecutive (transport internațional de mărfuri)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Sunt permise atunci când încep în afara statului membru de stabilire al angajatorului și în afara țării de reședință a conducătorului auto; cardul nu înregistrează acest context. Condiția privind cele patru săptămâni (patru perioade de repaus săptămânal, dintre care două normale) este verificată."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Compensarea perioadelor de repaus săptămânal reduse."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Nu se verifică dacă fiecare reducere a fost compensată în bloc până la sfârșitul celei de-a treia săptămâni următoare și atașată unei perioade de repaus de cel puțin 9 h."
+
+msgid "Where the rest is taken."
+msgstr "Unde se efectuează repausul."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Cardul nu înregistrează unde a fost efectuat un repaus: dacă perioada de repaus săptămânal normală sau cea de peste 45 h luată drept compensație a fost petrecută în afara vehiculului și dacă conducătorul auto a putut să se întoarcă la fiecare patru săptămâni la centrul operațional al angajatorului sau acasă."
+
+msgid "Ferry and train."
+msgstr "Feribot și tren."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "Accesul la o cabină de dormit sau la o cușetă și condițiile pentru o perioadă de repaus săptămânal normală la bord nu sunt înregistrate. Perioadele de repaus din jurul unei traversări înregistrate sunt evaluate atât cu, cât și fără întreruperile permise (cel mult două, 1 h în total)."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Deplasarea pentru preluarea unui vehicul."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Timpul petrecut pentru deplasarea către sau de la un vehicul care nu se află acasă sau la centrul operațional nu este evaluat."
+
+msgid "Exceptional departures."
+msgstr "Derogări excepționale."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Depășirea limitelor pentru a ajunge la un loc de oprire corespunzător sau cu până la 1 h / 2 h pentru a ajunge acasă ori la centrul operațional necesită un motiv scris de mână; cardul nu îl conține."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Derogări și conducere în afara domeniului (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "Derogările naționale și derogările prevăzute la art. 13–14 nu sunt evaluate. Conducerea înregistrată ca OUT nu este niciodată socotită drept durată de conducere; nu se știe dacă a fost altă muncă sau timp liber."
+
+msgid "Working time."
+msgstr "Timpul de lucru."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Limitele săptămânale ale timpului de lucru și înregistrarea altor munci nu sunt evaluate."
+
+msgid "Unrecorded periods."
+msgstr "Perioade neînregistrate."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Atunci când cardul nu a fost introdus sau lipsesc zile, programul nu presupune niciodată conducere: acele perioade pot face doar ca un rezultat să fie „De verificat”."
+
+msgid "Vehicle-unit downloads."
+msgstr "Descărcări din unitatea de vehicul."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Nu sunt analizate: datele lor aparțin unui vehicul și sloturilor sale de card, nu unui singur conducător auto."
+
+msgid "Week and time zone."
+msgstr "Săptămâna și fusul orar."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Săptămânile durează de luni 00:00 până duminică 24:00 în UTC, ora pe care o înregistrează tahograful; Regulamentul nu precizează un fus orar, astfel încât rezultatele din apropierea începutului sau sfârșitului unei săptămâni pot diferi."
+
+msgid "Severity and penalties."
+msgstr "Gravitate și sancțiuni."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Încălcările nu sunt clasificate după gravitate și nu este indicată nicio sancțiune."
+
+msgid "What this analysis does not assess"
+msgstr "Ce nu evaluează această analiză"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Programul verifică limitele de conducere și de repaus din Regulamentul (CE) nr. 561/2006 pe baza datelor înregistrate pe cardul de conducător. Nu evaluează punctele de mai jos. Atunci când unul dintre acestea ar putea schimba un rezultat, rezultatul este afișat ca „De verificat”, nu ca încălcare."
+
+msgid "What is not assessed ›"
+msgstr "Ce nu se evaluează ›"

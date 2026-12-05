@@ -2684,3 +2684,102 @@ msgstr "“{section}” bölümü {available} satırın ilk {exported} satırın
 
 msgid "The texts in the exported file are in English."
 msgstr "Dışa aktarılan dosyadaki metinler İngilizcedir."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Resmî denetim yazılımı değildir: burada gösterilenlerin hukuki değeri yoktur. Esas alınacak olan, orijinal .ddd indirmesidir."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Yalnızca kaydedilmiş takograf verilerinin gösterge niteliğinde analizidir; hukuki bir tespit değildir ve resmî denetim yazılımı değildir. (AT) 561/2006 sayılı Tüzüğün bazı hükümleri değerlendirilmez ve kaydedilmemiş dönemler bir sonucu belirsiz kılabilir."
+
+msgid "Two drivers (crew mode)."
+msgstr "İki sürücü (ekip modu)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "30 saat içinde 9 saatlik günlük dinlenme ve diğer sürücü araç kullanırken yapılan molalar değerlendirilmez; ekip modundaki dönemlerde mola, günlük sürüş ve günlük dinlenme sonuçları “Kontrol edilmeli” durumundadır."
+
+msgid "Occasional passenger services."
+msgstr "Arızi yolcu taşıma hizmetleri."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Her biri en az 15 dk olan iki molaya bölünen mola (toplam 45 dk), 25 saat içindeki günlük dinlenme ve ardışık 12 adet 24 saatlik döneme kadar ertelenen haftalık dinlenme, kartın kaydetmediği hizmet türüne bağlıdır."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Art arda iki kısaltılmış haftalık dinlenme (uluslararası yük taşımacılığı)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "İşverenin yerleşik olduğu Üye Devletin ve sürücünün ikamet ettiği ülkenin her ikisinin de dışında başladıklarında izin verilir; kart bu bağlamı kaydetmez. Dört hafta koşulu (dört adet haftalık dinlenme, bunlardan ikisi düzenli) kontrol edilir."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Kısaltılmış haftalık dinlenmelerin telafisi."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Her bir kısaltmanın izleyen üçüncü haftanın sonuna kadar tek seferde telafi edilip edilmediği ve en az 9 saatlik bir dinlenmeye eklenip eklenmediği kontrol edilmez."
+
+msgid "Where the rest is taken."
+msgstr "Dinlenmenin nerede yapıldığı."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Kart, dinlenmenin nerede yapıldığını kaydetmez: düzenli bir haftalık dinlenmenin veya telafi olarak kullanılan 45 saati aşan bir dinlenmenin araç dışında geçirilip geçirilmediği ve sürücünün her dört haftada bir işverenin operasyon merkezine veya evine dönüp dönemediği."
+
+msgid "Ferry and train."
+msgstr "Feribot ve tren."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "Yataklı kabin, ranza veya kuşete erişim ve gemide ya da trende düzenli haftalık dinlenme koşulları kaydedilmez. Kaydedilmiş bir geçişin çevresindeki dinlenmeler, hem izin verilen kesintilerle (en fazla iki, toplam 1 saat) hem de kesintiler olmadan değerlendirilir."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Bir aracı teslim almak için yolculuk."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Evde veya operasyon merkezinde bulunmayan bir araca gidiş ya da araçtan dönüş için harcanan süre değerlendirilmez."
+
+msgid "Exceptional departures."
+msgstr "İstisnai sapmalar."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Uygun bir durma yerine ulaşmak için ya da eve veya operasyon merkezine dönmek için 1 saat / 2 saate kadar sınırların aşılması, elle yazılmış bir gerekçe gerektirir; kart bunu içermez."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Muafiyetler ve kapsam dışı sürüş (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "Ulusal muafiyetler ve 13–14. maddeler kapsamındaki muafiyetler değerlendirilmez. OUT olarak kaydedilen sürüş hiçbir zaman sürüş süresi olarak sayılmaz; bunun başka bir iş mi yoksa serbest zaman mı olduğu bilinmez."
+
+msgid "Working time."
+msgstr "Çalışma süresi."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Haftalık çalışma süresi sınırları ve diğer işlerin kaydı değerlendirilmez."
+
+msgid "Unrecorded periods."
+msgstr "Kaydedilmemiş dönemler."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Kart takılı değilken veya günler eksikken program asla sürüş varsaymaz: bu dönemler bir sonucu yalnızca “Kontrol edilmeli” durumuna getirebilir."
+
+msgid "Vehicle-unit downloads."
+msgstr "Araç ünitesi indirmeleri."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Analiz edilmezler: verileri tek bir sürücüye değil, bir araca ve onun kart yuvalarına aittir."
+
+msgid "Week and time zone."
+msgstr "Hafta ve saat dilimi."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Haftalar, takografın kaydettiği saat olan UTC'ye göre pazartesi 00:00'dan pazar 24:00'e kadar sürer; Tüzük bir saat dilimi belirtmez, bu nedenle haftanın başına veya sonuna yakın sonuçlar farklılık gösterebilir."
+
+msgid "Severity and penalties."
+msgstr "Ciddiyet ve cezalar."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "İhlaller ciddiyetine göre sınıflandırılmaz ve herhangi bir ceza belirtilmez."
+
+msgid "What this analysis does not assess"
+msgstr "Bu analizin değerlendirmedikleri"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Program, sürücü kartına kaydedilen veriler üzerinde (AT) 561/2006 sayılı Tüzüğün sürüş ve dinlenme sınırlarını kontrol eder. Aşağıdaki noktaları değerlendirmez. Bunlardan biri bir sonucu değiştirebilecekse, sonuç ihlal olarak değil, “Kontrol edilmeli” olarak gösterilir."
+
+msgid "What is not assessed ›"
+msgstr "Değerlendirilmeyenler ›"
