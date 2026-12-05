@@ -102,12 +102,46 @@ def _cut_known(text, path):
                                          whole.replace("\\", "/"))},
                            key=len, reverse=True):
         text = text.replace(repr(spelling), repr(name)).replace(spelling, name)
-    if folder and _basename(folder):
-        # The folder on its own ("cannot write to /home/rossi/AB123CD"): the
-        # file name would be wrong there, so it becomes an ellipsis.
-        for spelling in {folder, folder.replace("\\", "/"), folder.replace("/", "\\")}:
-            text = text.replace(repr(spelling), repr("\u2026")).replace(spelling, "\u2026")
+    # The folder, then each folder above it ("/home/Mario Rossi/AB123CD",
+    # "/home/Mario Rossi", "/home"), longest first:
+    # * named on its own ("cannot write to /home/rossi/AB123CD", "cannot
+    #   access /home/Mario Rossi"), it becomes an ellipsis: the file name
+    #   would be wrong there;
+    # * followed by more path ("/home/Mario Rossi/other/notes.txt"), it
+    #   becomes "/", and the patterns below cut the rest to its file name as
+    #   for any absolute path.
+    # A name that only starts with it ("/home/Mario Rossiello") is left alone.
+    for ancestor in ([folder] if _is_named_folder(folder) else []) + _ancestors(folder):
+        for spelling in sorted({ancestor, ancestor.replace("\\", "/"),
+                                ancestor.replace("/", "\\")}, key=len, reverse=True):
+            text = text.replace(repr(spelling), repr("\u2026"))
+            text = re.sub(re.escape(spelling) + r"[\\/]+", "/", text)
+            text = re.sub(re.escape(spelling) + r"(?![\w\-]|\.\w)", "\u2026", text)
     return text
+
+
+def _is_named_folder(folder):
+    """Whether *folder* names a folder that may be cut from a message.
+
+    Not ``"."`` nor ``".."`` (a caller may pass ``./card.ddd``: every dot of
+    the message would become an ellipsis), nor a bare root or drive (``/``,
+    ``C:``), which name nobody.
+    """
+    if not folder:
+        return False
+    last = _basename(folder)
+    return bool(last) and last not in (".", "..") and not re.fullmatch(r"[A-Za-z]:", last)
+
+
+def _ancestors(folder):
+    """The folders above *folder* that :func:`_is_named_folder` accepts."""
+    found = []
+    while True:
+        cut = len(folder) - len(_basename(folder))
+        folder = folder[:cut].rstrip("\\/")
+        if not _is_named_folder(folder):
+            return found
+        found.append(folder)
 
 
 def _without_folders(text, error=None, known_path=None):
