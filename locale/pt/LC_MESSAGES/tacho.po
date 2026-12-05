@@ -2678,3 +2678,9 @@ msgstr "Não foi possível encontrar o ficheiro ou a pasta. Se estiver numa pen 
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "O ficheiro está vazio. A descarga pode não ter terminado: descarregue-o novamente do cartão ou da unidade-veículo."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "A secção «{section}» contém as primeiras {exported} de {available} linhas (limite do programa para {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Os textos do ficheiro exportado estão em inglês."

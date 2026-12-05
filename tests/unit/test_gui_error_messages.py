@@ -411,6 +411,55 @@ def test_the_known_path_is_cut_whole(builder, error, path, kept):
     assert text.endswith("Technical detail: " + kept)
 
 
+@pytest.mark.parametrize("message, path, kept", [
+    # A folder above the file in use, named on its own (QA, after #59)
+    ("cannot access /home/Mario Rossi", "/home/Mario Rossi/AB123CD/card.ddd",
+     "cannot access \u2026"),
+    ("cannot access '/home/Mario Rossi'", "/home/Mario Rossi/AB123CD/card.ddd",
+     "cannot access '\u2026'"),
+    ("no access to C:\\Users\\Mario Rossi.", "C:\\Users\\Mario Rossi\\AB123CD\\r.xlsx",
+     "no access to \u2026."),
+    ("no access to C:/Users/Mario Rossi", "C:\\Users\\Mario Rossi\\AB123CD\\r.xlsx",
+     "no access to \u2026"),
+    ("Mario Rossi is locked", "Mario Rossi/AB123CD/card.ddd", "\u2026 is locked"),
+    # ... but only where the path ends: a different path that starts with it
+    # is cut to its file name by the patterns, not turned into "…/other/x".
+    ("see /home/Mario Rossi/AB123CD/notes.txt", "/home/Mario Rossi/AB123CD/card.ddd",
+     "see notes.txt"),
+    ("see /home/other/notes.txt", "/home/Mario Rossi/AB123CD/card.ddd", "see notes.txt"),
+    ("see /home/Mario Rossi/other/notes.txt", "/home/Mario Rossi/AB123CD/card.ddd",
+     "see notes.txt"),
+    ("see Mario Rossi/AB123CD/notes.txt", "Mario Rossi/AB123CD/card.ddd", "see notes.txt"),
+    ("see C:\\Users\\Mario Rossi\\x\\n", "C:\\Users\\Mario Rossi\\AB123CD\\r.xlsx",
+     "see n"),
+    # A name that only starts with it is not cut short: the same text as with
+    # no known path (the last component is cut at its space, a known limit).
+    ("see /home/Mario Rossiello", "/home/Mario Rossi/AB123CD/card.ddd",
+     "see Mario Rossiello"),
+])
+def test_a_folder_above_the_known_path_is_cut(message, path, kept):
+    text = read_error_message(RuntimeError(message), "card.ddd", path)
+    assert text.endswith("Technical detail: RuntimeError: " + kept)
+
+
+@pytest.mark.parametrize("path", ["./card.ddd", "../card.ddd", "card.ddd", "/card.ddd",
+                                  "C:\\card.ddd", "../../x/card.ddd"])
+def test_dot_folders_and_roots_are_not_cut(path):
+    """A caller may pass "./card.ddd": its folder "." must not turn every dot
+    of the message into an ellipsis (Revisore, after #59). Neither ".." nor a
+    bare root or drive is a folder to cut."""
+    text = read_error_message(
+        ValueError("record 1.2 at offset 0x40. Version 2.11.0 C: .. ."), "card.ddd", path)
+    assert text.endswith("Technical detail: ValueError: record 1.2 at offset 0x40. "
+                         "Version 2.11.0 C: .. .")
+
+
+def test_a_dot_relative_known_path_is_still_cut():
+    text = read_error_message(RuntimeError("cannot decode ./AB123CD/card.ddd v1.2"),
+                              "card.ddd", "./AB123CD/card.ddd")
+    assert text.endswith("Technical detail: RuntimeError: cannot decode card.ddd v1.2")
+
+
 def test_the_window_passes_the_path_it_opened(explorer):
     explorer._parsing = True
     explorer._parse_queue.put(

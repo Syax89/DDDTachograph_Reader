@@ -2678,3 +2678,9 @@ msgstr "Faili või kausta ei leitud. Kui see asub USB-mälupulgal või võrguket
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Fail on tühi. Allalaadimine ei pruukinud lõpuni jõuda: laadige see uuesti alla kaardilt või sõidukiüksusest."
+
+msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
+msgstr "Jaotis „{section}“ sisaldab {available} reast esimesed {exported} (programmi piirang vormingule {kind})."
+
+msgid "The texts in the exported file are in English."
+msgstr "Eksporditud faili tekstid on inglise keeles."
