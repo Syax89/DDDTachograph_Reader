@@ -125,6 +125,7 @@ from app.i18n import (  # noqa: E402
     saved_language, saved_recent_files, saved_translate_data)
 from app import icons  # noqa: E402
 from app import ui_text  # noqa: E402
+from app.gui_keys import make_keyboard_button  # noqa: E402
 from app.gui_day_detail import (  # noqa: E402,F401  (moved; re-exported)
     ACTIVITY_LABEL,
     DayDetailWindow,
@@ -1475,6 +1476,13 @@ class ActivityTimelineChart(ttk.Frame):
         self.detail_btn.pack(side=tk.RIGHT, padx=(8, 0))
         self.detail_btn.bind("<Enter>", lambda e: e.widget.configure(bg=HOVER_BG))
         self.detail_btn.bind("<Leave>", lambda e: e.widget.configure(bg=LINK_BUTTON_BG))
+        # Tab reaches it and Enter/Space opens the day detail, like a click;
+        # show() sets what it opens.
+        self._open_detail = None
+        make_keyboard_button(
+            self.detail_btn,
+            lambda: self._open_detail(None) if self._open_detail else None,
+            ring_background=SURFACE)
         # The day's facts — date, distance, driver, vehicle — each carry their
         # own icon, so they are one small label each instead of a single
         # joined string: an emoji inside one label cannot be replaced by an
@@ -1537,6 +1545,7 @@ class ActivityTimelineChart(ttk.Frame):
 
         self.detail_btn.unbind("<Button-1>")
         self.detail_btn.bind("<Button-1>", _open_detail)
+        self._open_detail = _open_detail
         self.title_lbl.config(text=_("Daily Activities - {day} (UTC)").format(day=day))
         info_parts = [("date-range", day)]
         if is_vu:

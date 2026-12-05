@@ -45,6 +45,7 @@ from app.gui_base import (  # noqa: F401
     timezone,
     tk,
 )
+from app.gui_keys import make_keyboard_button
 from app.theme import (
     ACTIVITY_AVAILABLE_TEXT,
     ACTIVITY_REST_TEXT,
@@ -855,11 +856,16 @@ class DashboardMixin:
             self._vu_slot_filter = new_slot
             self._show_daily_summary(activity_list, data, _fast_refresh=True)
 
-        tk.Button(btn_frame, text="\u21c4", font=FONT_BODY,
-                  bg=TOGGLE_BG, fg=TEXT_SECONDARY, relief=tk.FLAT,
-                  padx=8, pady=0, activebackground=ACTIVE_BG,
-                  activeforeground=ACCENT, cursor="hand2",
-                  command=_toggle).pack(side=tk.RIGHT)
+        toggle = tk.Button(btn_frame, text="\u21c4", font=FONT_BODY,
+                           bg=TOGGLE_BG, fg=TEXT_SECONDARY, relief=tk.FLAT,
+                           padx=8, pady=0, activebackground=ACTIVE_BG,
+                           activeforeground=ACCENT, cursor="hand2",
+                           command=_toggle)
+        # A Tk button answers Space only; Enter must switch the slot too, and
+        # the focus ring is the accent colour, as on the other controls.
+        make_keyboard_button(toggle, _toggle, ring_background=SURFACE)
+        self._slot_toggle_button = toggle
+        toggle.pack(side=tk.RIGHT)
 
     def _show_speed_summary(self, raw_blocks, data):
         """Dashboard for the 'Detailed Speed' parent node."""
