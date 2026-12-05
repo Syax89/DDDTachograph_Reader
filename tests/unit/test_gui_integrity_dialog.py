@@ -273,13 +273,15 @@ def test_the_box_never_opens_inside_the_pane_render(monkeypatch, tmp_path, g1_ca
 
 # ── the whole path, in the macOS pump mode ────────────────────────────────
 
-def test_idle_pump_mode_shows_the_note_after_the_render(
+def test_idle_pump_mode_shows_the_dialog_after_the_render(
         idle_mode, monkeypatch, tmp_path, g1_card):
     """The owner's case: two leading bytes altered, every signature still valid.
 
     Runs the real entry point (``_open_file`` → the picker's ``after(150)`` →
     worker parse → ``_parse_done`` → ``_check_integrity``) with the macOS idle
-    pump. The note must open by itself, once, over a finished window.
+    pump. The renamed first record sits outside every signed EF, so the card is
+    partially verified: the warning (carrying the header note) must open by
+    itself, once, over a finished window.
     """
     identity, _payloads, card = g1_card
     tampered = bytearray(card)
@@ -306,11 +308,11 @@ def test_idle_pump_mode_shows_the_note_after_the_render(
             kind, args, parsing, rendering = boxes.calls[0]
             assert (parsing, rendering) == (False, False), (
                 "the box was opened while the file was still being opened")
-            assert (kind, args[0]) == ("showinfo", gui._("File Note"))
+            assert kind == "showwarning"
             assert "0x0003" in args[1]
             # the note states the counts, never an all-clear
             assert "0 of 9 signature(s) could not be verified" in args[1]
-            assert "note(s)" in app.integrity_banner.cget("text")
+            assert "warning(s)" in app.integrity_banner.cget("text")
             _settle(app)
             assert len(boxes.calls) == 1, "the notice must arrive once"
         finally:

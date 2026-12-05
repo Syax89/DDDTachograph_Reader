@@ -1264,9 +1264,13 @@ class TachoParser:
         """Verify each EF data block against the card public key (data integrity)."""
         ef_data_raw = self.results.pop("_ef_data", None)
         ef_sig_raw = self.results.pop("_ef_signatures", None)
+        card_records = self.results.pop("_card_records", None)
+        unsigned_dtype_records = self.results.pop("_card_unsigned_dtype_records", None)
+        unframed_ranges = self.results.pop("_card_unframed_ranges", None)
         if ef_data_raw is None or ef_sig_raw is None:
             return
         from core.crypto.ef_signature import (
+            card_signature_coverage,
             missing_core_efs,
             observed_generations,
             pair_ef_records,
@@ -1304,6 +1308,19 @@ class TachoParser:
         ef_report["untrusted_generations"] = sorted(
             gen for gen in present if not chain_trust.get(gen, False))
         ef_report["missing_core_efs"] = missing_core_efs(pairs)
+        # Every decoded card record must be accounted for by an EF signature
+        # check, and every byte must belong to a signed or spec-unsigned EF.
+        # Decoded records no check covers keep the card unverified; bytes no
+        # signature covers (never decoded) make an otherwise verified card
+        # partial. See _apply_ef_verdict.
+        coverage = card_signature_coverage(
+            card_records or [], unsigned_dtype_records or [],
+            unframed_ranges or [], ef_report.get("ef_results", []))
+        ef_report["unsigned_records"] = coverage["unsigned_records"]
+        ef_report["unsigned_dtype_records"] = coverage["unsigned_dtype_records"]
+        if coverage["unsigned_bytes"]:
+            ef_report["unsigned_bytes"] = coverage["unsigned_bytes"]
+            ef_report["unsigned_ranges"] = coverage["unsigned_ranges"]
         self.results["ef_signature_verification"] = ef_report
 
     def _apply_ef_verdict(self, ef_phase_ok, chain_phase_ok=True):
@@ -1322,6 +1339,14 @@ class TachoParser:
             # The chain phase raised: never publish a stale positive verdict.
             self.validation_status = "Unverified (Certificate Chain Error)"
             return
+        unsigned_records = (self.results.get("ef_signature_verification") or {}
+                            ).get("unsigned_records") or []
+        if unsigned_records and str(self.validation_status).startswith("Partial"):
+            # Decoded data that no EF signature covers is worse than a
+            # partially authenticated file: never let it read as partial.
+            self.validation_status = "Unverified (Unsigned Data: {})".format(
+                ", ".join(sorted({r["tag"] for r in unsigned_records})))
+            return
         if not str(self.validation_status).startswith("Verified"):
             # Keep the authoritative negative/partial chain verdict.
             return
@@ -1338,6 +1363,13 @@ class TachoParser:
             self.validation_status = "Unverified (Missing EF: {})".format(
                 ", ".join(f"0x{tag:04X}" for tag in missing_core))
             return
+        unsigned_records = efv.get("unsigned_records") or []
+        if unsigned_records:
+            # Records decoded into the results that no EF signature covers:
+            # the card is not fully verified (Annex IC Appendix 7 DDP_035).
+            self.validation_status = "Unverified (Unsigned Data: {})".format(
+                ", ".join(sorted({r["tag"] for r in unsigned_records})))
+            return
         untrusted = efv.get("untrusted_generations") or []
         if untrusted:
             # EF maths may check out against an attacker key; without a trusted
@@ -1352,6 +1384,13 @@ class TachoParser:
             self.validation_status = "Unverified (EF Signature Mismatch)"
         elif efv.get("skipped", 0):
             self.validation_status = "Unverified (EF Signatures Incomplete)"
+        elif efv.get("unsigned_bytes"):
+            # Every decoded EF verified, but some bytes sit outside every
+            # signed EF (unknown bytes, or records with an unsigned type byte
+            # that were not decoded): authenticated only in part, as a VU
+            # download with bytes outside its signed sections.
+            self.validation_status = (
+                "Partial ({} byte(s) outside signed EFs)".format(efv["unsigned_bytes"]))
 
     def _verify_g1_vu_signatures(self):
         """Verify every signed G1 VU TREP after recovering the VU public key.

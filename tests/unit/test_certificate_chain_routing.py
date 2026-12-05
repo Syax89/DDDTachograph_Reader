@@ -95,8 +95,11 @@ def test_unsupported_c102_c10a_do_not_replace_normative_certificate_inputs():
     # The normative C101/C108 inputs survive: the aliases must not overwrite them.
     assert parser.card_cert_raw == identity["card_cert"]
     assert parser.msca_cert_raw == identity["msca_cert"]
-    assert result["metadata"]["integrity_check"] == "Verified"
-    assert integrity_verdict(result) == VERDICT_VERIFIED
+    # The aliases are decoded (certificate inspector) but no EF signature and
+    # no chain covers them: the card cannot read as verified.
+    assert result["metadata"]["integrity_check"] == (
+        "Unverified (Unsigned Data: 0xC102, 0xC10A)")
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
 
 
 def test_certificate_only_g2_card_does_not_verify():
@@ -156,8 +159,15 @@ def test_g2_c102_c10a_dtype0203_cannot_replace_normative_certificates(dtype):
 
     assert parser.card_cert_raw == identity["card_cert"]
     assert parser.msca_cert_raw == identity["msca_cert"]
-    assert result["metadata"]["integrity_check"] == "Verified"
-    assert integrity_verdict(result) == VERDICT_VERIFIED
+    if dtype == 0x03:
+        # Signature-appendix type byte: never decoded, nothing unsigned shown.
+        assert result["metadata"]["integrity_check"] == "Verified"
+        assert integrity_verdict(result) == VERDICT_VERIFIED
+    else:
+        # Data-appendix copies are decoded, and no signature covers them.
+        assert result["metadata"]["integrity_check"] == (
+            "Unverified (Unsigned Data: 0xC102, 0xC10A)")
+        assert integrity_verdict(result) == VERDICT_UNVERIFIED
 
 
 def _cardma_identity(identity, shape="cvc189"):
@@ -236,7 +246,12 @@ def test_g2_c100_cardma_never_replaces_cardsign(dtype, position):
     assert integrity_verdict(result) != VERDICT_VERIFIED
     # Explicit failed-signature outcome, never a silent success.
     assert result["ef_signature_verification"]["failed"] >= 1
-    assert result["metadata"]["integrity_check"] == "Unverified (EF Signature Mismatch)"
+    if dtype == 0x02:
+        # C100 is not among the unsigned files of the generation-2 DF
+        # (Annex IC Appendix 7 DDP_035): the record itself reads as unsigned.
+        assert result["metadata"]["integrity_check"] == "Unverified (Unsigned Data: 0xC100)"
+    else:
+        assert result["metadata"]["integrity_check"] == "Unverified (EF Signature Mismatch)"
 
 
 def test_unsupported_c102_c10a_aliases_are_marked_non_native():

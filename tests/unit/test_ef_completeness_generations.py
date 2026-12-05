@@ -12,7 +12,8 @@ ECDSA (G2 CVC) — nothing is mocked.
 import pytest
 
 from core.crypto.ef_signature import missing_core_efs
-from core.utils.report_format import VERDICT_UNVERIFIED, VERDICT_VERIFIED, integrity_verdict
+from core.utils.report_format import (
+    VERDICT_PARTIAL, VERDICT_UNVERIFIED, VERDICT_VERIFIED, integrity_verdict)
 from tests.unit.card_crypto import (
     application_identification,
     g1_core_payloads,
@@ -114,8 +115,10 @@ def test_label_does_not_demand_an_unobserved_g2_application():
 
     assert result["metadata"]["generation"].startswith("G1")
     assert result["ef_signature_verification"]["missing_core_efs"] == []
-    assert result["metadata"]["integrity_check"] == "Verified"
-    assert integrity_verdict(result) == VERDICT_VERIFIED
+    # The stray record sits outside every signed EF (6 bytes, never decoded):
+    # the card is authenticated only in part, not judged incomplete.
+    assert result["metadata"]["integrity_check"] == "Partial (6 byte(s) outside signed EFs)"
+    assert integrity_verdict(result) == VERDICT_PARTIAL
 
 
 def test_g1_certificates_only_stays_fail_closed():
