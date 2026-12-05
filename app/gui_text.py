@@ -320,6 +320,6 @@ def about_text():
           "vehicle-unit downloads, parsed, signature-checked and exportable."),
         _("License: MIT"),
         _("Credits: the field layouts and the cryptographic checks follow "
-          "Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) "
-          "3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."),
+          "Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), "
+          "Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."),
     ))

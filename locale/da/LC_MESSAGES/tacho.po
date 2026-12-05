@@ -238,8 +238,8 @@ msgstr "Bilag 1B"
 msgid "Annex 1C"
 msgstr "Bilag 1C"
 
-msgid "Annex 1C · 2023/980"
-msgstr "Bilag 1C · 2023/980"
+msgid "Annex 1C · 2021/1228"
+msgstr "Bilag 1C · 2021/1228"
 
 msgid "App version"
 msgstr "Appversion"
@@ -269,8 +269,8 @@ msgstr "Gns. hastighed"
 msgid "Avg {speed} km/h"
 msgstr "Gns. {speed} km/h"
 
-msgid "BER-TLV walk · spec Appendix 11 not public"
-msgstr "BER-TLV-gennemløb · spec Appendix 11 er ikke offentlig"
+msgid "BER-TLV walk · format not decoded"
+msgstr "BER-TLV-gennemløb · formatet er ikke afkodet"
 
 msgid "Border crossing"
 msgstr "Grænsepassage"
@@ -2365,8 +2365,8 @@ msgstr "Køb en kaffe til mig"
 msgid "Close"
 msgstr "Luk"
 
-msgid "Credits: the field layouts and the cryptographic checks follow Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Credits: feltlayoutene og de kryptografiske kontroller følger forordning (EU) 2016/799 (bilag 1C), forordning (EØF) 3821/85 (bilag 1B) og forordning (EU) 2021/1228 og 2023/980."
+msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
+msgstr "Credits: feltlayoutene og de kryptografiske kontroller følger forordning (EU) nr. 165/2014, forordning (EU) 2016/799 (bilag 1C), forordning (EØF) 3821/85 (bilag 1B) og forordning (EU) 2021/1228 og 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader på GitHub"

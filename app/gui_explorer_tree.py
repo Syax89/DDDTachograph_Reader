@@ -546,7 +546,7 @@ class TreeMixin:
             annex_map = {
                 "Generation 1": _("Annex 1B"),
                 "Generation 2": _("Annex 1C"),
-                "Generation 2.2": _("Annex 1C \u00b7 2023/980"),
+                "Generation 2.2": _("Annex 1C \u00b7 2021/1228"),
             }
             annex = annex_map.get(gen_name, "")
             annex_suffix = f" [{annex}]" if annex else ""
@@ -765,7 +765,7 @@ class TreeMixin:
             if auth_data:
                 cols, rows = _rows_for(auth_data, None)
                 self._add_section(gnode, _(auth_label), cols, rows,
-                                  meta=_("BER-TLV walk \u00b7 spec Appendix 11 not public"))
+                                  meta=_("BER-TLV walk \u00b7 format not decoded"))
 
     def _on_tree_double_click(self, event):
         iid = self.tree.identify_row(event.y)

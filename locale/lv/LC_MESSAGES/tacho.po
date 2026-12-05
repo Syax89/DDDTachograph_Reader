@@ -238,8 +238,8 @@ msgstr "Pielikums 1B"
 msgid "Annex 1C"
 msgstr "Pielikums 1C"
 
-msgid "Annex 1C · 2023/980"
-msgstr "Pielikums 1C · 2023/980"
+msgid "Annex 1C · 2021/1228"
+msgstr "Pielikums 1C · 2021/1228"
 
 msgid "App version"
 msgstr "Lietotnes versija"
@@ -269,8 +269,8 @@ msgstr "Vidējais ātrums"
 msgid "Avg {speed} km/h"
 msgstr "Vid. {speed} km/h"
 
-msgid "BER-TLV walk · spec Appendix 11 not public"
-msgstr "BER-TLV caurskate · spec. 11. papildinājums nav publisks"
+msgid "BER-TLV walk · format not decoded"
+msgstr "BER-TLV caurskate · formāts netiek dekodēts"
 
 msgid "Border crossing"
 msgstr "Robežas šķērsošana"
@@ -2365,8 +2365,8 @@ msgstr "Uzcel man kafiju"
 msgid "Close"
 msgstr "Aizvērt"
 
-msgid "Credits: the field layouts and the cryptographic checks follow Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Pateicības: lauku izkārtojumi un kriptogrāfiskās pārbaudes atbilst Regulai (ES) 2016/799 (1.C pielikums), Regulai (EEK) 3821/85 (1.B pielikums) un Regulām (ES) 2021/1228 un 2023/980."
+msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
+msgstr "Pateicības: lauku izkārtojumi un kriptogrāfiskās pārbaudes atbilst Regulai (ES) Nr. 165/2014, Regulai (ES) 2016/799 (1.C pielikums), Regulai (EEK) 3821/85 (1.B pielikums) un Regulām (ES) 2021/1228 un 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader vietnē GitHub"
