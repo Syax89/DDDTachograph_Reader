@@ -131,7 +131,7 @@ class LoadMixin:
             self.after(50, self._poll_parse_queue)
             return
         if error is not None:
-            self._parse_error(read_error_message(error, os.path.basename(path)))
+            self._parse_error(read_error_message(error, os.path.basename(path), path))
         elif _not_a_tachograph(data):
             self._refuse_unrecognised(path)
         else:
@@ -292,7 +292,7 @@ class LoadMixin:
         has_data = bool(data.get("raw_tags") or data.get("generations")
                         or data.get("activities"))
         if parse_error and not has_data:
-            self._parse_error(read_error_message(parse_error, os.path.basename(path)))
+            self._parse_error(read_error_message(parse_error, os.path.basename(path), path))
             return
         # Rendering's table sizing update() pumps the loop: stay busy until done.
         self._parsing = True
@@ -357,7 +357,7 @@ class LoadMixin:
             # in words, with one technical line for a bug report.
             _log.error("GUI render failed: %s", traceback.format_exc())
             self._warn_when_idle(_("Rendering Error"),
-                                 render_error_message(exc, os.path.basename(path)),
+                                 render_error_message(exc, os.path.basename(path), path),
                                  kind="showerror")
             self.status.config(text=_("Ready \u2014 open a .ddd file"))
         finally:
