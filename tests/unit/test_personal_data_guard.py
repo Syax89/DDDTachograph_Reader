@@ -94,7 +94,9 @@ def test_scan_all_finds_a_ddd_with_a_non_ascii_name(tmp_path, monkeypatch):
 
     monkeypatch.setattr(guard, "ROOT", repo)
     problems = guard.scan_all(set())
-    assert any("café.ddd" in p for p in problems), problems
+    text = "\n".join(problems)
+    assert guard.mask_path("café.ddd") in text
+    assert "café.ddd" not in text
 
 
 def test_changed_paths_follows_a_staged_rename_to_ddd(tmp_path, monkeypatch):
@@ -120,6 +122,34 @@ def test_changed_paths_follows_a_committed_rename_to_ddd(tmp_path, monkeypatch):
     assert "renamed.ddd" in guard.changed_paths("HEAD^", False)
 
 
+def test_scan_all_masks_a_sensitive_ddd_name(tmp_path, monkeypatch):
+    repo = _repo(tmp_path / "repo")
+    (repo / "DRIVER_SURNAME_123.ddd").write_bytes(b"not a real download")
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "add"], cwd=repo, check=True)
+
+    monkeypatch.setattr(guard, "ROOT", repo)
+    text = "\n".join(guard.scan_all(set()))
+    assert "DRIVER_SURNAME_123.ddd" not in text
+    assert ".ddd" in text
+
+
+def test_staged_guard_masks_a_rejected_ddd_name(tmp_path, monkeypatch, capsys):
+    repo = _repo(tmp_path / "repo")
+    (repo / "scripts").mkdir()
+    allow = repo / "scripts" / "personal_data_allowlist.txt"
+    allow.write_text("", encoding="utf-8")
+    (repo / "SECRET_DRIVER_123.ddd").write_bytes(b"not a real download")
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+
+    monkeypatch.setattr(guard, "ROOT", repo)
+    monkeypatch.setattr(guard, "ALLOWLIST", allow)
+    assert guard.main(["--staged"]) == 1
+    output = capsys.readouterr()
+    assert "SECRET_DRIVER_123" not in (output.out + output.err)
+    assert ".ddd" in output.out
+
+
 def test_scan_all_rejects_a_tracked_ddd_and_a_real_shaped_number(tmp_path, monkeypatch):
     repo = tmp_path / "repo"
     repo.mkdir()
@@ -134,5 +164,6 @@ def test_scan_all_rejects_a_tracked_ddd_and_a_real_shaped_number(tmp_path, monke
 
     monkeypatch.setattr(guard, "ROOT", repo)
     problems = guard.scan_all(set())
-    assert "real download file tracked: sample.ddd" in problems
+    assert f"real download file tracked: {guard.mask_path('sample.ddd')}" in problems
+    assert "real download file tracked: sample.ddd" not in problems
     assert any("notes.txt:1: card-number-like identifier" in p for p in problems)
