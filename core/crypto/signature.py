@@ -458,7 +458,7 @@ class SignatureValidator:
 
         For parsed keys and raw points the real CAR (the JRC-published KID)
         is unknown, so a synthetic key is used: anchoring then relies on the
-        try-all fallback in :func:`core.vu_signature_verifier.verify_vu_download`.
+        try-all fallback in :func:`core.crypto.vu_signature.verify_vu_download`.
         """
         import hashlib
 
@@ -630,7 +630,7 @@ class SignatureValidator:
         """G2 ECDSA-based chain validation (X.509 DER or CVC).
 
         When the certificates are CVC-encoded (starting with ``0x7F``), the
-        MSCA→Card link is verified via :func:`core.vu_signature_verifier.verify_cvc_chain_link`.
+        MSCA→Card link is verified via :func:`core.crypto.vu_signature.verify_cvc_chain_link`.
         Without a G2 ERCA root key the ERCA→MSCA link cannot be anchored, so
         the chain is reported as *partial* rather than full.
         """

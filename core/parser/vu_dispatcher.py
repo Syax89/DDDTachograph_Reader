@@ -1841,7 +1841,7 @@ def iter_vu_sections(data, state=None):
     """Yield sections from a VU RecordArray stream as {marker, trep, records: [(pos, rt, rs, nr, end), ...]}.
 
     This is the canonical section iterator shared by ``walk_vu_record_arrays``
-    and ``vu_signature_verifier._iter_sections``.
+    and ``core.crypto.vu_signature`` (certificate and TREP signature checks).
 
     When *state* is a dict it is updated with ``{"truncated": bool}``: True when
     a RecordArray declares more bytes (``rs * nr``) than remain before EOF. In
