@@ -25,6 +25,7 @@ from app.gui_base import (  # noqa: F401
     tk,
     traceback,
 )
+from app.gui_errors import read_error_message, render_error_message
 from core.parser.origin_detector import has_tachograph_content
 
 
@@ -115,7 +116,9 @@ class LoadMixin:
             self._parse_queue.put((path, data, None))
         except Exception as e:
             _log.error("Parse failed: %s\n%s", e, traceback.format_exc())
-            self._parse_queue.put((path, None, str(e)))
+            # The exception itself, not str(e): the main thread turns it into a
+            # plain sentence (a raw "[Errno 13] …" is not a message).
+            self._parse_queue.put((path, None, e))
 
     def _poll_parse_queue(self):
         """Main-loop poll (50 ms) for the worker result; dispatches to
@@ -128,7 +131,7 @@ class LoadMixin:
             self.after(50, self._poll_parse_queue)
             return
         if error is not None:
-            self._parse_error(error)
+            self._parse_error(read_error_message(error, os.path.basename(path), path))
         elif _not_a_tachograph(data):
             self._refuse_unrecognised(path)
         else:
@@ -289,9 +292,7 @@ class LoadMixin:
         has_data = bool(data.get("raw_tags") or data.get("generations")
                         or data.get("activities"))
         if parse_error and not has_data:
-            message = parse_error.get("message", _("Unknown parsing error")) \
-                if isinstance(parse_error, dict) else str(parse_error)
-            self._parse_error(message)
+            self._parse_error(read_error_message(parse_error, os.path.basename(path), path))
             return
         # Rendering's table sizing update() pumps the loop: stay busy until done.
         self._parsing = True
@@ -351,11 +352,13 @@ class LoadMixin:
                 self._check_integrity(data, path)
         except _RenderAbandoned:
             _log.debug("window closed during the render: nothing left to draw")
-        except Exception:
+        except Exception as exc:
+            # The traceback goes to the log only: the dialog says what happened
+            # in words, with one technical line for a bug report.
             _log.error("GUI render failed: %s", traceback.format_exc())
             self._warn_when_idle(_("Rendering Error"),
-                                 _("Failed to display file:\n{detail}").format(
-                                     detail=traceback.format_exc()), kind="showerror")
+                                 render_error_message(exc, os.path.basename(path), path),
+                                 kind="showerror")
             self.status.config(text=_("Ready \u2014 open a .ddd file"))
         finally:
             self._rendering = False

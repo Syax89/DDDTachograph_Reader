@@ -2639,3 +2639,42 @@ msgstr "Algunas firmas digitales no se han podido comprobar, por lo que este pro
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Se trata de una comprobación técnica realizada por este programa, no de una verificación oficial ni legal. No se comprueba la revocación de certificados."
+
+msgid "Technical detail: {detail}"
+msgstr "Detalle técnico: {detail}"
+
+msgid "The file could not be read."
+msgstr "No se ha podido leer el archivo."
+
+msgid "The export could not be saved."
+msgstr "No se ha podido guardar la exportación."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "El archivo se ha leído, pero no se ha podido mostrar por completo."
+
+msgid "You do not have permission to open this file."
+msgstr "No tiene permiso para abrir este archivo."
+
+msgid "There is not enough free space on the disk."
+msgstr "No hay suficiente espacio libre en el disco."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "El archivo es demasiado grande para ser una descarga de tacógrafo."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "El archivo está dañado o no es una descarga de tacógrafo."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "La exportación {kind} no está incluida en esta versión del programa."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "No hay suficiente memoria para este archivo. Cierre otros programas e inténtelo de nuevo."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "El archivo está abierto en otro programa o no se puede escribir en esta carpeta. Cierre el archivo (por ejemplo, en Excel) o elija otra carpeta y vuelva a intentarlo."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "No se encuentra el archivo o la carpeta. Si está en una memoria USB o en una unidad de red, compruebe que sigue conectada."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "El archivo está vacío. Es posible que la descarga no haya terminado: vuelva a descargarlo de la tarjeta o de la unidad intravehicular."

@@ -2639,3 +2639,42 @@ msgstr "Noen digitale signaturer kunne ikke kontrolleres, så dette programmet k
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Dette er en teknisk kontroll utført av dette programmet, ikke en offisiell eller juridisk verifisering. Tilbakekalling av sertifikater kontrolleres ikke."
+
+msgid "Technical detail: {detail}"
+msgstr "Teknisk detalj: {detail}"
+
+msgid "The file could not be read."
+msgstr "Filen kunne ikke leses."
+
+msgid "The export could not be saved."
+msgstr "Eksporten kunne ikke lagres."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Filen ble lest, men den kunne ikke vises fullstendig."
+
+msgid "You do not have permission to open this file."
+msgstr "Du har ikke tillatelse til å åpne denne filen."
+
+msgid "There is not enough free space on the disk."
+msgstr "Det er ikke nok ledig plass på disken."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Filen er for stor til å være en nedlasting fra en fartsskriver."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Filen er skadet eller er ikke en nedlasting fra en fartsskriver."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "{kind}-eksport er ikke med i denne versjonen av programmet."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Det er ikke nok minne til denne filen. Lukk andre programmer og prøv igjen."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Filen er åpen i et annet program, eller det kan ikke skrives til denne mappen. Lukk filen (for eksempel i Excel) eller velg en annen mappe, og prøv igjen."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Filen eller mappen ble ikke funnet. Hvis den ligger på en USB-pinne eller en nettverksstasjon, kontroller at den fortsatt er tilkoblet."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Filen er tom. Nedlastingen ble kanskje ikke fullført: last den ned på nytt fra kortet eller kjøretøyenheten."
