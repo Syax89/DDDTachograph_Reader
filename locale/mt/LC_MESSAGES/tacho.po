@@ -2725,7 +2725,7 @@ msgid "Ferry and train."
 msgstr "Bastiment u ferrovija."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "L-aċċess għal kabina tal-irqad, għal bunk jew għal kuccetta, u l-kundizzjonijiet għal perijodu regolari ta' mistrieħ ta' kull ġimgħa abbord, mhumiex irreġistrati. Il-perijodi ta' mistrieħ madwar qsim irreġistrat huma vvalutati kemm bl-interruzzjonijiet permessi (mhux aktar minn tnejn, 1 h b'kollox) kif ukoll mingħajrhom."
+msgstr "L-aċċess għal kabina tal-irqad, sodda jew couchette, u l-kundizzjonijiet għal perijodu regolari ta' mistrieħ ta' kull ġimgħa abbord, mhumiex irreġistrati. Il-perijodi ta' mistrieħ madwar qsim irreġistrat huma vvalutati kemm bl-interruzzjonijiet permessi (mhux aktar minn tnejn, 1 h b'kollox) kif ukoll mingħajrhom."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Vjaġġar biex wieħed jieħu f'idejh vettura."

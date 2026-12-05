@@ -2725,7 +2725,7 @@ msgid "Ferry and train."
 msgstr "Parvlaev ja rong."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Juurdepääsu magamiskajutile, magamisasemele või lamamiskohale ning pardal veedetava regulaarse iganädalase puhkeperioodi tingimusi ei salvestata. Salvestatud ületuse ümber olevaid puhkeperioode hinnatakse nii lubatud katkestustega (kõige rohkem kaks, kokku 1 h) kui ka ilma nendeta."
+msgstr "Juurdepääsu magamiskajutile või -kupeele või magamis- või lamamisasemele ning pardal veedetava regulaarse iganädalase puhkeperioodi tingimusi ei salvestata. Salvestatud ületuse ümber olevaid puhkeperioode hinnatakse nii lubatud katkestustega (kõige rohkem kaks, kokku 1 h) kui ka ilma nendeta."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Sõit sõiduki vastuvõtmiseks."

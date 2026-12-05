@@ -2734,7 +2734,7 @@ msgid "Time spent travelling to or from a vehicle that is not at home or at the 
 msgstr "No se evalúa el tiempo empleado en desplazarse hacia o desde un vehículo que no se encuentra en el domicilio ni en el centro de operaciones."
 
 msgid "Exceptional departures."
-msgstr "Desviaciones excepcionales."
+msgstr "Excepciones (artículo 12)."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
 msgstr "Superar los límites para llegar a un punto de parada adecuado, o hasta 1 h / 2 h para llegar al domicilio o al centro de operaciones, requiere un motivo anotado a mano; la tarjeta no lo contiene."

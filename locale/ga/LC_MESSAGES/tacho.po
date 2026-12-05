@@ -2725,7 +2725,7 @@ msgid "Ferry and train."
 msgstr "Bád farantóireachta agus traein."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Ní thaifeadtar rochtain ar chábán codlata, ar bhunc nó ar leaba shínte, ná na coinníollacha maidir le tréimhse scíthe sheachtainiúil rialta ar bord. Déantar measúnú ar thréimhsí scíthe timpeall ar thrasnú taifeadta leis na hidirbhristeacha ceadaithe (dhá cheann ar a mhéad, 1 h san iomlán) agus gan iad araon."
+msgstr "Ní thaifeadtar rochtain ar chábán codlata, ar bhunc nó ar leaba shuíocháin, ná na coinníollacha maidir le tréimhse scíthe sheachtainiúil rialta ar bord. Déantar measúnú ar thréimhsí scíthe timpeall ar thrasnú taifeadta leis na hidirbhristeacha ceadaithe (dhá cheann ar a mhéad, 1 h san iomlán) agus gan iad araon."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Taisteal chun feithicil a ghlacadh faoi chúram."
