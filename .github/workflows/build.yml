@@ -9,7 +9,15 @@ on:
   workflow_dispatch:
 
 jobs:
+  tests:
+    # Same reusable workflow as a release tag: lint, mypy, the 3.10/3.13
+    # headless runs, the full 3.12 suite under Xvfb, the translation check,
+    # the privacy guard and the semantic-coverage audit. The platform gate
+    # below depends on it, so "All platforms verified" also means tests passed.
+    uses: ./.github/workflows/test.yml
+
   build:
+    needs: tests
     runs-on: ${{ matrix.os }}
     strategy:
       # A Windows failure must never cancel the macOS build: the aggregate
@@ -19,12 +27,12 @@ jobs:
         os: [windows-latest, macos-latest]
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     - name: Set up Python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
-        python-version: '3.11'
+        python-version: '3.12'
         cache: 'pip'
 
     - name: Install dependencies
@@ -91,7 +99,7 @@ jobs:
         if (Test-Path smoke-console.log) { Get-Content smoke-console.log }
 
     - name: Upload Artifacts
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: TachoReader-${{ matrix.os }}
         path: |
@@ -101,13 +109,14 @@ jobs:
         if-no-files-found: error
 
   build-linux-flatpak:
+    needs: tests
     # Linux packaging: the frozen bundle from build.spec, wrapped in a Flatpak.
     # Sits outside the Windows/macOS matrix because the packaging steps (and the
     # base image, which must be a stable glibc for the bundle) are Linux-only.
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     - name: Build, install and smoke-test Flatpak
       uses: ./.github/actions/build-flatpak
@@ -115,7 +124,7 @@ jobs:
         bundle-name: TachoReader-linux-x86_64.flatpak
 
     - name: Upload Artifact
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: TachoReader-linux-x86_64
         path: TachoReader-linux-x86_64.flatpak
@@ -126,7 +135,7 @@ jobs:
     # test". The matrix job above is 'success' only when BOTH Windows and macOS
     # succeeded, so the two checks below cover all three platforms.
     name: All platforms verified
-    needs: [build, build-linux-flatpak]
+    needs: [tests, build, build-linux-flatpak]
     # always(): a failed, cancelled or skipped dependency must still reach the
     # two checks below and fail — never silently pass.
     if: always()
@@ -134,11 +143,14 @@ jobs:
     steps:
     - name: Require Windows + macOS and Linux Flatpak builds to succeed
       env:
+        TESTS_RESULT: ${{ needs.tests.result }}
         WINDOWS_MACOS_RESULT: ${{ needs.build.result }}
         LINUX_FLATPAK_RESULT: ${{ needs['build-linux-flatpak'].result }}
       run: |
         set -euo pipefail
+        echo "Tests result: $TESTS_RESULT"
         echo "Windows/macOS matrix result: $WINDOWS_MACOS_RESULT"
         echo "Linux Flatpak result: $LINUX_FLATPAK_RESULT"
+        test "$TESTS_RESULT" = "success"
         test "$WINDOWS_MACOS_RESULT" = "success"
         test "$LINUX_FLATPAK_RESULT" = "success"
