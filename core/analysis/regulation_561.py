@@ -50,13 +50,51 @@ Readings of the Regulation
   rest that ends the window too. When no such rest exists, the window is an
   infringement and the walk resumes at the end of the next REST of at least
   9 h. At most three reduced daily rests between two weekly rests.
-* **Weekly rest (art. 4(h), art. 8(6)).** Any REST of at least 24 h is a weekly
-  rest; at least 45 h is regular. It must start no later than six 24-hour
-  periods (144 h) after the end of the previous one, and any two consecutive
-  fixed weeks need two weekly rests, at least one regular. A weekly rest that
-  overlaps the two weeks counts for them (art. 8(6): "may be counted in either
-  week"), the reading most favourable to the driver; a REST that spans a whole
-  fixed week (leave) satisfies both weeks it belongs to.
+* **Weekly rest (art. 4(h), art. 8(6), 8(9)).** Any REST of at least 24 h is a
+  weekly rest; at least 45 h is regular. It must start no later than six
+  24-hour periods (144 h) after the end of the previous one, and any two
+  consecutive fixed weeks need two weekly rests, at least one regular. A weekly
+  rest that falls in two weeks "may be counted in either week, but not in both"
+  (art. 8(9)): every such rest is given to one of its two weeks, and a pair of
+  weeks fails only when no such choice satisfies every pair of weeks the data
+  covers. A REST that spans a whole fixed week (leave) satisfies both pairs of
+  weeks that week belongs to.
+
+Derogations the record cannot decide
+------------------------------------
+Where the Regulation allows a derogation whose conditions the card does not
+record, a finding the derogation could lift is **indeterminate**, never an
+infringement. The ``transport`` argument (``"goods"`` or ``"passenger"``) rules
+out the derogations of the other sector; left ``None``, every one is possible.
+
+* **Out of scope (art. 3, art. 6(5), art. 9(3)).** Driving inside an
+  OutOfScope Begin/End pair of the card's SpecificConditions (EF 0x0522) is not
+  driving time under the Regulation. It is read as other work (art. 6(5) and
+  9(3) make commercial out-of-scope driving other work) in one reading and as
+  rest in the other, since private use may be free time. An End without its
+  Begin, or a Begin without its End, leaves the driving in doubt.
+* **Ferry / train (art. 9(1)).** A regular daily or reduced weekly rest taken
+  while the vehicle is on a ferry or train may be interrupted at most twice by
+  other activities of at most 1 h in total. Around a recorded crossing the
+  favourable reading joins such interruptions to the rest. Generation 1 records
+  only the crossing time, not its end: the crossing is then assumed to last at
+  most :data:`G1_CROSSING_SPAN_S` (an assumption, not a rule of the Regulation).
+* **Two consecutive reduced weekly rests (art. 8(6) third subparagraph).**
+  Allowed in international goods transport outside the Member State of
+  establishment if any four consecutive weeks hold four weekly rests, two of
+  them regular. A pair of weeks that fails only for want of a regular rest is
+  indeterminate, unless a fully recorded four-week window around it already
+  fails that condition.
+* **Twelve-day derogation (art. 8(6a), as amended by Regulation (EU)
+  2024/1258).** In a single occasional passenger service the weekly rest may be
+  postponed for up to twelve 24-hour periods after a regular weekly rest. A
+  weekly rest that starts later than 144 h but within 288 h after a regular (or
+  unknown) weekly rest, and the pairs of weeks that gap touches, are
+  indeterminate.
+* **Occasional passenger services (Regulation (EU) 2024/1258).** Art. 7 third
+  paragraph allows two breaks of at least 15 min; art. 8(2a) allows the daily
+  rest within 25 h once when the day's driving is at most 7 h. A break or daily
+  rest finding these would lift is indeterminate.
 
 Unrecorded time and the edges of the data
 -----------------------------------------
@@ -136,6 +174,31 @@ REGULAR_WEEKLY_REST_MIN = 45 * 60
 REDUCED_WEEKLY_REST_MIN = 24 * 60
 WEEKLY_REST_INTERVAL_MIN = 6 * 24 * 60
 WEEKLY_RESTS_PER_TWO_WEEKS = 2
+#: Art. 8(6) third subparagraph: four weekly rests, two regular, in four weeks.
+WEEKLY_RESTS_PER_FOUR_WEEKS = 4
+REGULAR_WEEKLY_RESTS_PER_FOUR_WEEKS = 2
+#: Art. 8(6a): weekly rest postponed up to twelve 24-hour periods.
+POSTPONED_WEEKLY_REST_INTERVAL_MIN = 12 * 24 * 60
+#: Art. 7 third paragraph (occasional passenger services): 15 min + 15 min.
+BREAK_PASSENGER_SECOND_MIN = 15
+#: Art. 8(2a): daily rest within 25 h when the day's driving is at most 7 h.
+PASSENGER_DAILY_REST_WINDOW_MIN = 25 * 60
+PASSENGER_DAILY_DRIVING_MIN = 7 * 60
+#: Art. 9(1): a rest on a ferry or train may be interrupted twice, 1 h in total.
+CROSSING_INTERRUPTIONS = 2
+CROSSING_INTERRUPTION_MIN = 60
+#: Generation 1 records a ferry/train crossing as one time, without its end.
+#: Assumed longest crossing, in seconds (an assumption, not a legal limit).
+G1_CROSSING_SPAN_S = 24 * 3600
+
+#: SpecificConditionType (Annex IC, data dictionary SpecificConditionType).
+COND_OUT_BEGIN = 0x01
+COND_OUT_END = 0x02
+COND_CROSSING_BEGIN = 0x03          # generation 1: the crossing itself
+COND_CROSSING_END = 0x04            # generation 2 only
+
+TRANSPORT_GOODS = "goods"
+TRANSPORT_PASSENGER = "passenger"
 
 STATUS_INFRINGEMENT = "infringement"
 STATUS_INDETERMINATE = "indeterminate"
@@ -161,7 +224,7 @@ RULES = {
     RULE_DAILY_REST: ("Art. 8(1)-(2)", "Daily rest within 24 hours"),
     RULE_REDUCED_REST_COUNT: ("Art. 8(4)", "Reduced daily rests between weekly rests"),
     RULE_WEEKLY_REST_START: ("Art. 8(6)", "Weekly rest within six 24-hour periods"),
-    RULE_WEEKLY_REST_TWO_WEEKS: ("Art. 8(6)", "Weekly rests in two consecutive weeks"),
+    RULE_WEEKLY_REST_TWO_WEEKS: ("Art. 8(6), 8(9)", "Weekly rests in two consecutive weeks"),
 }
 
 #: Rules whose verdict the multi-manning provisions can change.
@@ -173,15 +236,24 @@ NOT_MODELLED = (
     "Art. 8(5) multi-manning daily rest (9 h within 30 h) and art. 7 breaks taken "
     "in a vehicle driven by another driver: crew-mode periods make the break, "
     "daily driving and daily rest results indeterminate.",
-    "Art. 8(6)-(7) compensation of reduced weekly rests, and the art. 8(6) "
-    "derogation allowing two consecutive reduced weekly rests in international "
-    "transport of goods.",
-    "Art. 8(6a) twelve-day derogation for occasional international passenger "
-    "transport; art. 8(8)-(8a) where a rest is taken (vehicle, accommodation, "
-    "return home).",
-    "Art. 9 rest interrupted by a ferry or train journey; art. 12 departures to "
-    "reach a suitable stopping place; national and art. 13-14 exemptions; "
-    "out-of-scope (OUT) driving.",
+    "Art. 8(6b)-(7) compensation of reduced weekly rests. The derogations the "
+    "card cannot prove or disprove (art. 8(6) two consecutive reduced weekly "
+    "rests in international goods transport; art. 8(6a) twelve-day derogation "
+    "and art. 7 third paragraph and 8(2a) for occasional passenger services, as "
+    "amended by Regulation (EU) 2024/1258) are not checked in full: findings "
+    "they could lift are reported as indeterminate.",
+    "Art. 8(8)-(8a) where a rest is taken (vehicle, accommodation, return home).",
+    "Art. 9(1) ferry/train rests: the sleeper-cabin condition and the 8-hour "
+    "journey for regular weekly rests are not recorded; rests around a recorded "
+    "crossing are judged both with and without the allowed interruptions. "
+    "Art. 9(2) travel to take charge of a vehicle.",
+    "Art. 12 departures to reach a suitable stopping place, or to reach home or "
+    "the operational centre by up to 1 h / 2 h (second and third paragraphs, "
+    "added by Regulation (EU) 2020/1054): the reason is written by hand, not "
+    "recorded on the card.",
+    "National and art. 13-14 exemptions. Out-of-scope (OUT) driving recorded on "
+    "the card is never counted as driving time; whether it was other work or "
+    "free time is not known.",
     "Art. 6(2) limits on weekly working time (Directive 2002/15/EC) and art. "
     "6(5) recording of other work.",
     "Driving during unrecorded periods (card not inserted, missing days) is "
@@ -205,6 +277,11 @@ class Timeline(NamedTuple):
     crew: tuple[tuple[int, int], ...]
     days: int
     missing_days: int
+    #: ``(start_s, end_s, certain)`` out-of-scope intervals; ``certain`` is
+    #: False when the Begin or the End is not on record.
+    out_of_scope: tuple[tuple[int, int, bool], ...] = ()
+    #: ``(start_s, end_s)`` ferry/train crossings.
+    crossings: tuple[tuple[int, int], ...] = ()
 
 
 class _Run(NamedTuple):
@@ -230,6 +307,8 @@ class _Raw(NamedTuple):
     limit: int
     unit: str
     detail: str
+    #: Why a derogation the record cannot decide may lift this finding.
+    why: str = ""
 
 
 # ── Small helpers ────────────────────────────────────────────────────────────
@@ -310,11 +389,80 @@ def _changes(day):
     return [ch for ch in (day.get("changes") or []) if isinstance(ch, dict)]
 
 
-def build_timeline(days: Iterable) -> Timeline | None:
+def _condition_time(record):
+    """Epoch seconds of a ``results["specific_conditions"]`` record, or ``None``."""
+    stamp = record.get("timestamp")
+    try:
+        when = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return int(when.timestamp())
+
+
+def condition_intervals(conditions, t0, t1, generation=None):
+    """Out-of-scope and ferry/train intervals from SpecificConditions records.
+
+    ``conditions`` are the parser's ``{"timestamp", "type_code"}`` records.
+    Returns ``(out_of_scope, crossings)``: ``(start, end, certain)`` and
+    ``(start, end)`` tuples clipped to ``[t0, t1]``. In generation 1 type 0x03
+    is a single crossing time; from generation 2 it opens a crossing that 0x04
+    closes. A pair whose other half is not on record (the card keeps a limited
+    number of records, the oldest are overwritten) reaches the edge of the data
+    and is marked uncertain.
+    """
+    g1 = str(generation or "").strip().upper().startswith("G1")
+    events = []
+    for record in conditions or ():
+        if not isinstance(record, dict):
+            continue
+        t = _condition_time(record)
+        code = record.get("type_code")
+        if t is not None and code in (COND_OUT_BEGIN, COND_OUT_END, COND_CROSSING_BEGIN, COND_CROSSING_END):
+            events.append((t, code))
+    events.sort()
+    out: list[tuple[int, int, bool]] = []
+    crossings: list[tuple[int, int]] = []
+    out_open = None
+    cross_open = None
+    for t, code in events:
+        if code == COND_OUT_BEGIN:
+            if out_open is None:
+                out_open = t
+        elif code == COND_OUT_END:
+            if out_open is not None:
+                out.append((out_open, t, True))
+                out_open = None
+            else:
+                out.append((t0, t, False))
+        elif code == COND_CROSSING_BEGIN:
+            if g1:
+                crossings.append((t, t + G1_CROSSING_SPAN_S))
+            elif cross_open is None:
+                cross_open = t
+        elif not g1:                                   # COND_CROSSING_END
+            if cross_open is not None:
+                crossings.append((cross_open, t))
+                cross_open = None
+            else:
+                crossings.append((max(t0, t - G1_CROSSING_SPAN_S), t))
+    if out_open is not None:
+        out.append((out_open, t1, False))
+    if cross_open is not None:
+        crossings.append((cross_open, min(t1, cross_open + G1_CROSSING_SPAN_S)))
+    out = [(max(s, t0), min(e, t1), c) for s, e, c in out if s < t1 and e > t0 and e > s]
+    crossings = [(max(s, t0), min(e, t1)) for s, e in crossings if s < t1 and e > t0 and e >= s]
+    return tuple(out), tuple(crossings)
+
+
+def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline | None:
     """Concatenate driver-card day records into one UTC timeline.
 
     Returns ``None`` when no day record carries a usable date or the data is
     empty. A date recorded twice keeps the record with more changes.
+    ``conditions`` (the card's SpecificConditions records) and the card's
+    ``generation`` add the out-of-scope and ferry/train intervals.
     """
     by_date: dict[date, dict] = {}
     for day in days or ():
@@ -360,16 +508,102 @@ def build_timeline(days: Iterable) -> Timeline | None:
     segments = [(s, min(e, t1), k) for s, e, k in segments if s < t1]
     if t1 <= t0:
         return None
+    out_of_scope, crossings = condition_intervals(conditions, t0, t1, generation)
     return Timeline(start=t0, end=t1, segments=tuple(_merge(segments)),
                     crew=tuple(_merge_intervals((s, min(e, t1)) for s, e in crew if s < t1)),
-                    days=len(ordered), missing_days=missing)
+                    days=len(ordered), missing_days=missing,
+                    out_of_scope=out_of_scope, crossings=crossings)
 
 
-def _interpret(timeline, unknown_as_rest):
-    """The timeline with UNKNOWN read as REST, or left as non-rest UNKNOWN."""
-    if not unknown_as_rest:
-        return list(timeline.segments)
-    return _merge((s, e, REST if k == UNKNOWN else k) for s, e, k in timeline.segments)
+def _relabel(segments, intervals, kind, new_kind):
+    """``segments`` with the parts of ``kind`` inside ``intervals`` made ``new_kind``."""
+    intervals = _merge_intervals(intervals)
+    if not intervals:
+        return list(segments)
+    out: list[tuple[int, int, str]] = []
+    for start, end, k in segments:
+        if k != kind:
+            out.append((start, end, k))
+            continue
+        cursor = start
+        for lo, hi in intervals:
+            if hi <= cursor or lo >= end:
+                continue
+            lo, hi = max(lo, cursor), min(hi, end)
+            if lo > cursor:
+                out.append((cursor, lo, k))
+            out.append((lo, hi, new_kind))
+            cursor = hi
+        if cursor < end:
+            out.append((cursor, end, k))
+    return _merge(out)
+
+
+def _bridge_crossings(segments, crossings):
+    """Art. 9(1): join to the rest up to two interruptions (1 h in total) per crossing.
+
+    An interruption is a run of non-REST time with REST on both sides that
+    overlaps the crossing, or lies within an hour of it (boarding and leaving
+    the ferry or train often fall just outside the recorded crossing).
+    """
+    if not crossings:
+        return segments
+    segs = list(segments)
+    runs = []                                   # (first index, last index) of non-REST runs
+    i = 0
+    while i < len(segs):
+        if segs[i][2] == REST:
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(segs) and segs[j + 1][2] != REST:
+            j += 1
+        if i > 0 and j < len(segs) - 1:
+            runs.append((i, j))
+        i = j + 1
+    bridged = set()
+    for c_start, c_end in crossings:
+        lo, hi = c_start - _HOUR, c_end + _HOUR
+        used = count = 0
+        for i, j in runs:
+            start, end = segs[i][0], segs[j][1]
+            if end <= lo or start >= hi or (i, j) in bridged:
+                continue
+            if count >= CROSSING_INTERRUPTIONS:
+                break
+            if used + end - start > CROSSING_INTERRUPTION_MIN * 60:
+                continue
+            bridged.add((i, j))
+            used += end - start
+            count += 1
+    for i, j in bridged:
+        for k in range(i, j + 1):
+            segs[k] = (segs[k][0], segs[k][1], REST)
+    return _merge(segs)
+
+
+def _interpret(timeline, favourable):
+    """One reading of the timeline: ``(segments, driving segments)``.
+
+    Both readings take driving inside a recorded out-of-scope pair out of the
+    driving time. The favourable reading reads UNKNOWN and out-of-scope driving
+    as REST and joins art. 9(1) interruptions around a crossing to the rest;
+    the other keeps UNKNOWN as non-rest, reads out-of-scope driving as other
+    work, and keeps driving whose out-of-scope pair is incomplete as driving.
+    Driving totals come from the segments before the art. 9(1) joining, so
+    driving on and off a ferry still counts as driving time.
+    """
+    segments = list(timeline.segments)
+    certain = [(s, e) for s, e, ok in timeline.out_of_scope if ok]
+    uncertain = [(s, e) for s, e, ok in timeline.out_of_scope if not ok]
+    if favourable:
+        segments = _relabel(segments, certain + uncertain, DRIVE, REST)
+        drive_segments = segments
+        segments = _merge((s, e, REST if k == UNKNOWN else k) for s, e, k in segments)
+        segments = _bridge_crossings(segments, timeline.crossings)
+        return segments, drive_segments
+    segments = _relabel(segments, certain, DRIVE, WORK)
+    return segments, segments
 
 
 class _DriveIndex:
@@ -396,8 +630,23 @@ class _DriveIndex:
 
 
 # ── One reading of the timeline ──────────────────────────────────────────────
-def _breaks(segments):
-    """Art. 7: driving accumulated between qualifying breaks."""
+def _breaks_rule(segments, transport=None):
+    """Art. 7, with the occasional-passenger 15 + 15 min split as a possible derogation."""
+    found, counts = _breaks(segments)
+    if transport == TRANSPORT_GOODS or not found:
+        return found, counts
+    passenger, _ = _breaks(segments, second_min=BREAK_PASSENGER_SECOND_MIN)
+    found = [raw if any(_periods_meet(raw, other) for other in passenger) else raw._replace(why=_WHY_PASSENGER_BREAK)
+             for raw in found]
+    return found, counts
+
+
+def _breaks(segments, second_min=BREAK_SPLIT_SECOND_MIN):
+    """Art. 7: driving accumulated between qualifying breaks.
+
+    ``second_min`` is the shortest second part of a split break: 30 min, or
+    15 min in an occasional passenger service (art. 7 third paragraph).
+    """
     found: list[_Raw] = []
     assessed = 0
     acc = 0
@@ -425,7 +674,7 @@ def _breaks(segments):
             acc += end - start
             last_drive_end = end
         elif kind == REST:
-            if length_min >= BREAK_FULL_MIN or (split_started and length_min >= BREAK_SPLIT_SECOND_MIN):
+            if length_min >= BREAK_FULL_MIN or (split_started and length_min >= second_min):
                 close()
                 acc = 0
                 stretch_start = None
@@ -444,7 +693,20 @@ class _Period(NamedTuple):
     open_start: bool
 
 
-def _daily(runs, t0, t1):
+def _passenger_late_rest(runs, i, ref, drive):
+    """Art. 8(2a): a 9 h rest inside 25 h after ``ref`` with at most 7 h of driving before it."""
+    window_end = ref + PASSENGER_DAILY_REST_WINDOW_MIN * 60
+    j = i
+    while j < len(runs) and runs[j].start < window_end:
+        run = runs[j]
+        if (min(run.end, window_end) - run.start >= REDUCED_DAILY_REST_MIN * 60
+                and drive.between(ref, run.start) <= PASSENGER_DAILY_DRIVING_MIN * 60):
+            return True
+        j += 1
+    return False
+
+
+def _daily(runs, t0, t1, drive=None, transport=None):
     """Art. 8(1)-(4): daily rests, and the daily driving periods between them."""
     found: list[_Raw] = []
     periods: list[_Period] = []
@@ -479,10 +741,14 @@ def _daily(runs, t0, t1):
                 periods.append(_Period(ref, t1, ref_open))     # window still open at the end
                 break
             assessed_rest += 1
+            why = ""
+            if (transport != TRANSPORT_GOODS and drive is not None and not ref_open
+                    and _passenger_late_rest(runs, i, ref, drive)):
+                why = _WHY_PASSENGER_DAILY_REST
             found.append(_Raw(
                 RULE_DAILY_REST, ref, window_end, longest // 60, REDUCED_DAILY_REST_MIN, "minutes",
                 f"No daily rest of at least 9h within the 24 hours after the previous rest ended; "
-                f"the longest rest inside that window is {format_minutes(longest // 60)}."))
+                f"the longest rest inside that window is {format_minutes(longest // 60)}.", why))
             j = i
             while j < len(runs) and not (runs[j].length >= REDUCED_DAILY_REST_MIN * 60 or runs[j].open_end):
                 j += 1
@@ -571,72 +837,153 @@ def _weekly_driving(t0, t1, drive):
     return found, {RULE_WEEKLY_DRIVING: sum(full), RULE_FORTNIGHTLY_DRIVING: pairs}
 
 
-def _weekly_rest(runs, t0, t1):
-    """Art. 8(6): weekly rest interval and the two-week requirement."""
+def _is_regular_weekly(run):
+    """A weekly rest of at least 45 h, or one cut by an edge of the data (length unknown)."""
+    return run.length >= REGULAR_WEEKLY_REST_MIN * 60 or run.open_start or run.open_end
+
+
+def _weekly_rest(runs, t0, t1, transport=None):
+    """Art. 8(6), 8(6a), 8(9): weekly rest interval and the two-week requirement."""
     found: list[_Raw] = []
     weekly = [r for r in runs if r.length >= REDUCED_WEEKLY_REST_MIN * 60 or r.open_start or r.open_end]
     interval = WEEKLY_REST_INTERVAL_MIN * 60
+    postponable = transport != TRANSPORT_GOODS
+    postponed: list[tuple[int, int]] = []
     assessed = 0
-    previous_end = None
+
+    def late(ref, until, previous, detail):
+        minutes = (until - ref) // 60
+        why = ""
+        # Art. 8(6a): up to twelve 24-hour periods after a regular weekly rest
+        # (an unknown previous rest may have been regular).
+        if (postponable and minutes <= POSTPONED_WEEKLY_REST_INTERVAL_MIN
+                and (previous is None or _is_regular_weekly(previous))):
+            why = _WHY_TWELVE_DAYS
+            postponed.append((ref, until))
+        found.append(_Raw(RULE_WEEKLY_REST_START, ref, until, minutes, WEEKLY_REST_INTERVAL_MIN, "minutes",
+                          detail.format(format_minutes(minutes)), why))
+
+    previous = None
     for run in weekly:
-        if previous_end is None and run.open_start:
-            previous_end = run.end
+        if previous is None and run.open_start:
+            previous = run
             continue
-        ref = t0 if previous_end is None else previous_end
+        ref = t0 if previous is None else previous.end
         assessed += 1
         if run.start - ref > interval:
-            minutes = (run.start - ref) // 60
-            since = ("the start of the data" if previous_end is None
-                     else "the end of the previous weekly rest")
-            found.append(_Raw(
-                RULE_WEEKLY_REST_START, ref, run.start, minutes, WEEKLY_REST_INTERVAL_MIN, "minutes",
-                f"Weekly rest started {format_minutes(minutes)} after {since}; it must start within "
-                f"six 24-hour periods ({format_minutes(WEEKLY_REST_INTERVAL_MIN)})."))
-        previous_end = run.end
-    ref = t0 if previous_end is None else previous_end
+            since = "the start of the data" if previous is None else "the end of the previous weekly rest"
+            late(ref, run.start, previous,
+                 f"Weekly rest started {{}} after {since}; it must start within "
+                 f"six 24-hour periods ({format_minutes(WEEKLY_REST_INTERVAL_MIN)}).")
+        previous = run
+    ref = t0 if previous is None else previous.end
     if t1 - ref > interval:
         assessed += 1
-        minutes = (t1 - ref) // 60
-        found.append(_Raw(
-            RULE_WEEKLY_REST_START, ref, t1, minutes, WEEKLY_REST_INTERVAL_MIN, "minutes",
-            f"No weekly rest started within six 24-hour periods ({format_minutes(WEEKLY_REST_INTERVAL_MIN)}); "
-            f"{format_minutes(minutes)} recorded without one."))
+        late(ref, t1, previous,
+             f"No weekly rest started within six 24-hour periods ({format_minutes(WEEKLY_REST_INTERVAL_MIN)}); "
+             f"{{}} recorded without one.")
 
     weeks = _weeks(t0, t1)
-    pairs = 0
-    for k in range(len(weeks) - 1):
-        start, end = weeks[k], weeks[k] + 2 * _WEEK
-        if start < t0 or end > t1:
+    n = len(weeks)
+    judged = [k for k in range(n - 1) if weeks[k] >= t0 and weeks[k] + 2 * _WEEK <= t1]
+    # Art. 8(9): a weekly rest that falls in two weeks counts in either, not both.
+    fixed = [[0, 0] for _ in range(n)]          # per week: rests, regular rests
+    spanning: dict[int, bool] = {}              # boundary k (weeks k | k+1) -> regular
+    whole: set[int] = set()                     # weeks a single rest covers entirely
+    for run in weekly:
+        idx = [k for k, w in enumerate(weeks) if run.start < w + _WEEK and run.end > w]
+        if not idx:
             continue
-        pairs += 1
+        regular = _is_regular_weekly(run)
+        whole.update(k for k in idx if run.start <= weeks[k] and run.end >= weeks[k] + _WEEK)
+        if len(idx) == 2:
+            spanning[idx[0]] = regular
+        else:
+            # One week; or a rest holding a whole week (leave), counted at both ends.
+            for k in {idx[0], idx[-1]}:
+                fixed[k][0] += 1
+                fixed[k][1] += regular
+    to_judge = {k for k in judged if k not in whole and k + 1 not in whole}
+
+    def options(boundary):
+        return ("L", "R") if boundary in spanning else (None,)
+
+    def pair_ok(p, before, after, need_regular):
+        count = fixed[p][0] + fixed[p + 1][0]
+        regular = fixed[p][1] + fixed[p + 1][1]
+        if before == "R":                       # the rest across weeks p-1 | p, given to week p
+            count, regular = count + 1, regular + spanning[p - 1]
+        if p in spanning:                       # across p | p+1: inside the pair either way
+            count, regular = count + 1, regular + spanning[p]
+        if after == "L":                        # across p+1 | p+2, given to week p+1
+            count, regular = count + 1, regular + spanning[p + 1]
+        return count >= WEEKLY_RESTS_PER_TWO_WEEKS and (regular >= 1 or not need_regular)
+
+    def failing_pairs(need_regular):
+        """Pairs of weeks where no assignment of the spanning rests works (first failure first)."""
+        failed = set()
+        states = {(None, here) for here in options(0)}      # (choice at p-1 | p, at p | p+1)
+        for p in range(n - 1):
+            following = options(p + 1) if p + 1 < n - 1 else (None,)
+            reachable = {(here, after) for before, here in states for after in following
+                         if p not in to_judge or pair_ok(p, before, after, need_regular)}
+            if not reachable:
+                failed.add(p)
+                reachable = {(here, after) for _, here in states for after in following}
+            states = reachable
+        return failed
+
+    def four_weeks_fail(p):
+        """Art. 8(6) third subparagraph: a fully recorded four-week window around ``p`` fails."""
+        for q in (p - 2, p - 1, p):
+            if q < 0 or q + 3 >= n or weeks[q] < t0 or weeks[q] + 4 * _WEEK > t1:
+                continue
+            start, end = weeks[q], weeks[q] + 4 * _WEEK
+            inside = [r for r in weekly if r.start < end and r.end > start]
+            if (len(inside) < WEEKLY_RESTS_PER_FOUR_WEEKS
+                    or sum(map(_is_regular_weekly, inside)) < REGULAR_WEEKLY_RESTS_PER_FOUR_WEEKS):
+                return True
+        return False
+
+    strict = failing_pairs(need_regular=True)
+    relaxed = failing_pairs(need_regular=False)
+    for p in sorted(strict | relaxed):
+        start, end = weeks[p], weeks[p] + 2 * _WEEK
         inside = [r for r in weekly if r.start < end and r.end > start]
-        regular = [r for r in inside if r.length >= REGULAR_WEEKLY_REST_MIN * 60 or r.open_start or r.open_end]
-        # A rest spanning a whole fixed week (leave, a long stop) is more than
-        # any weekly-rest requirement asks of those two weeks.
-        whole_week = any(r.start <= w and r.end >= w + _WEEK for r in inside for w in (start, start + _WEEK))
-        if not whole_week and (len(inside) < WEEKLY_RESTS_PER_TWO_WEEKS or not regular):
-            found.append(_Raw(
-                RULE_WEEKLY_REST_TWO_WEEKS, start, end, len(inside), WEEKLY_RESTS_PER_TWO_WEEKS, "count",
-                f"{len(inside)} weekly rest(s), {len(regular)} of them regular (45h), in the two weeks "
-                f"starting {_date_text(start)}; at least two are required, one of them regular."))
-    return found, {RULE_WEEKLY_REST_START: assessed, RULE_WEEKLY_REST_TWO_WEEKS: pairs}
+        regular = [r for r in inside if _is_regular_weekly(r)]
+        if len(inside) >= WEEKLY_RESTS_PER_TWO_WEEKS and regular:
+            detail = (f"{len(inside)} weekly rest(s), {len(regular)} of them regular (45h), touch the two "
+                      f"weeks starting {_date_text(start)}, but a weekly rest that falls in two weeks counts "
+                      f"in either week, not in both (art. 8(9)), and no such choice gives every pair of "
+                      f"weeks two weekly rests, one of them regular.")
+        else:
+            detail = (f"{len(inside)} weekly rest(s), {len(regular)} of them regular (45h), in the two weeks "
+                      f"starting {_date_text(start)}; at least two are required, one of them regular.")
+        why = ""
+        if p not in relaxed and transport != TRANSPORT_PASSENGER and not four_weeks_fail(p):
+            why = _WHY_TWO_REDUCED
+        elif postponable and any(_overlap(s, e, start, end) for s, e in postponed):
+            why = _WHY_TWELVE_DAYS
+        found.append(_Raw(RULE_WEEKLY_REST_TWO_WEEKS, start, end, len(inside), WEEKLY_RESTS_PER_TWO_WEEKS,
+                          "count", detail, why))
+    return found, {RULE_WEEKLY_REST_START: assessed, RULE_WEEKLY_REST_TWO_WEEKS: len(judged)}
 
 
-def _evaluate(timeline, unknown_as_rest):
+def _evaluate(timeline, favourable, transport=None):
     """Every rule failure of one reading, and how many units each rule judged."""
-    segments = _interpret(timeline, unknown_as_rest)
+    segments, drive_segments = _interpret(timeline, favourable)
     t0, t1 = timeline.start, timeline.end
     runs = [_Run(s, e, s == t0, e == t1) for s, e, k in segments if k == REST]
-    drive = _DriveIndex(segments)
+    drive = _DriveIndex(drive_segments)
     found: list[_Raw] = []
     assessed: dict[str, int] = {}
     for part, counts in (
-            _breaks(segments),
+            _breaks_rule(segments, transport),
             _weekly_driving(t0, t1, drive),
-            _weekly_rest(runs, t0, t1)):
+            _weekly_rest(runs, t0, t1, transport)):
         found.extend(part)
         assessed.update(counts)
-    daily_found, periods, counts = _daily(runs, t0, t1)
+    daily_found, periods, counts = _daily(runs, t0, t1, drive, transport)
     found.extend(daily_found)
     assessed.update(counts)
     part, counts = _daily_driving(periods, drive)
@@ -654,7 +1001,40 @@ _WHY_FAVOURABLE_ONLY = (
     "up differently and this result is not reproduced, so it is left undecided.")
 _WHY_CREW = (
     "Crew (multi-manning) driving was recorded in this period, and the multi-manning provisions "
-    "(art. 7 second paragraph, art. 8(5)) are not modelled.")
+    "(art. 7 fourth paragraph, art. 8(5)) are not modelled.")
+_WHY_OUT_OF_SCOPE = (
+    "Out-of-scope (OUT) driving recorded in this period is not driving time; whether it was other "
+    "work (art. 6(5), 9(3)) or free time is not recorded, so no infringement is claimed.")
+_WHY_CROSSING = (
+    "A ferry/train crossing was recorded here; a rest taken on board may be interrupted at most twice, "
+    "for 1 h in total (art. 9(1)), and the conditions (sleeper cabin) are not recorded.")
+_WHY_PASSENGER_BREAK = (
+    "In an occasional passenger service two breaks of at least 15 min each satisfy art. 7 (third "
+    "paragraph, added by Regulation (EU) 2024/1258); the card does not record the kind of service.")
+_WHY_PASSENGER_DAILY_REST = (
+    "In a single occasional passenger service of at least six 24-hour periods the daily rest may be "
+    "taken once within 25 hours when the day's driving is at most 7 h (art. 8(2a), added by Regulation "
+    "(EU) 2024/1258); the card does not record the kind of service.")
+_WHY_TWO_REDUCED = (
+    "In international transport of goods two consecutive reduced weekly rests may be taken outside "
+    "the Member State of establishment, with four weekly rests, two of them regular, in any four "
+    "consecutive weeks (art. 8(6) third subparagraph); the card does not record that context.")
+_WHY_TWELVE_DAYS = (
+    "In a single occasional passenger service the weekly rest may be postponed for up to twelve "
+    "24-hour periods after a regular weekly rest (art. 8(6a), as amended by Regulation (EU) 2024/1258); "
+    "the card does not record the kind of service.")
+
+
+def _why_uncertain(raw, timeline, default):
+    """Why one reading alone produced ``raw``: the record's gaps, OUT driving, crossings."""
+    reasons = []
+    if any(_overlap(s, e, raw.start, raw.end) for s, e, k in timeline.segments if k == UNKNOWN):
+        reasons.append(default)
+    if any(_overlap(s, e, raw.start, raw.end) for s, e, _ in timeline.out_of_scope):
+        reasons.append(_WHY_OUT_OF_SCOPE)
+    if any(_overlap(s - _HOUR, e + _HOUR, raw.start, raw.end) for s, e in timeline.crossings):
+        reasons.append(_WHY_CROSSING)
+    return " ".join(reasons) or default
 
 
 def _finding(raw, status, why, timeline):
@@ -684,13 +1064,16 @@ def _combine(timeline, favourable, unfavourable):
         hits = [k for k, other in enumerate(unfavourable)
                 if other.rule == raw.rule and _periods_meet(raw, other)]
         matched.update(hits)
-        if hits:
+        derogation = raw.why or next((unfavourable[k].why for k in hits if unfavourable[k].why), "")
+        if hits and derogation:
+            combined.append((raw, STATUS_INDETERMINATE, derogation))
+        elif hits:
             combined.append((raw, STATUS_INFRINGEMENT, ""))
         else:
-            combined.append((raw, STATUS_INDETERMINATE, _WHY_FAVOURABLE_ONLY))
+            combined.append((raw, STATUS_INDETERMINATE, raw.why or _why_uncertain(raw, timeline, _WHY_FAVOURABLE_ONLY)))
     for k, raw in enumerate(unfavourable):
         if k not in matched:
-            combined.append((raw, STATUS_INDETERMINATE, _WHY_UNRECORDED))
+            combined.append((raw, STATUS_INDETERMINATE, raw.why or _why_uncertain(raw, timeline, _WHY_UNRECORDED)))
     out = []
     for raw, status, why in combined:
         if status == STATUS_INFRINGEMENT and raw.rule in _CREW_SENSITIVE and any(
@@ -715,20 +1098,28 @@ def _report(status, message, **extra):
     return report
 
 
-def analyse_days(days) -> dict:
+def analyse_days(days, conditions=None, *, generation=None, transport=None) -> dict:
     """Analyse one driver's day records (``results["activities"]`` of a card).
+
+    ``conditions`` are the card's SpecificConditions records
+    (``results["specific_conditions"]``: out of scope, ferry/train) and
+    ``generation`` the card's generation (G1 records a crossing as one time).
+    ``transport`` is ``"goods"``, ``"passenger"`` or ``None`` (unknown): it
+    rules out the derogations of the other sector.
 
     ``summary["by_rule"][rule]["assessed"]`` counts what the favourable reading
     judged: driving stretches (art. 7), daily driving periods, weeks holding a
     daily driving period (extensions), fully covered weeks / pairs of weeks,
     24-hour rest windows, reduced daily rests found, and weekly-rest intervals.
     """
-    timeline = build_timeline(days)
+    if transport not in (None, TRANSPORT_GOODS, TRANSPORT_PASSENGER):
+        raise ValueError(f"transport must be None, {TRANSPORT_GOODS!r} or {TRANSPORT_PASSENGER!r}")
+    timeline = build_timeline(days, conditions, generation)
     if timeline is None:
         return _report("no_data", "No dated activity record to analyse.", findings=[], summary={
             "infringements": 0, "indeterminate": 0, "by_rule": {}})
-    favourable, assessed = _evaluate(timeline, unknown_as_rest=True)
-    unfavourable, _ = _evaluate(timeline, unknown_as_rest=False)
+    favourable, assessed = _evaluate(timeline, favourable=True, transport=transport)
+    unfavourable, _ = _evaluate(timeline, favourable=False, transport=transport)
     findings = _combine(timeline, favourable, unfavourable)
     by_rule = {}
     for rule, (article, title) in RULES.items():
@@ -749,11 +1140,14 @@ def analyse_days(days) -> dict:
         "analysed", "Driver card activity analysed as one driver's continuous UTC timeline.",
         period={"start": iso_utc(timeline.start), "end": iso_utc(timeline.end),
                 "days_recorded": timeline.days, "days_missing": timeline.missing_days,
-                "unrecorded_min": unknown_min},
-        summary=summary, findings=findings)
+                "unrecorded_min": unknown_min,
+                "out_of_scope_min": sum(e - s for s, e in _merge_intervals(
+                    (s, e) for s, e, _ in timeline.out_of_scope)) // 60,
+                "crossings": len(timeline.crossings)},
+        transport=transport, summary=summary, findings=findings)
 
 
-def analyse_result(result) -> dict:
+def analyse_result(result, *, transport=None) -> dict:
     """Analyse a parsed download (the dict :class:`app.engine.TachoParser` returns).
 
     Vehicle-unit downloads are not analysed (status ``not_applicable``): their
@@ -767,7 +1161,9 @@ def analyse_result(result) -> dict:
             "Vehicle-unit download: activity is recorded per vehicle and card slot, not per driver, "
             "so no driving/rest-time analysis is made. Analyse the driver card download instead.",
             findings=[], summary={"infringements": 0, "indeterminate": 0, "by_rule": {}})
-    return analyse_days((result or {}).get("activities") or [])
+    return analyse_days((result or {}).get("activities") or [],
+                        (result or {}).get("specific_conditions") or [],
+                        generation=meta.get("generation"), transport=transport)
 
 
 def format_report(report) -> list[str]:
@@ -782,7 +1178,10 @@ def format_report(report) -> list[str]:
         "",
         f"Period (UTC): {period['start']} to {period['end']} "
         f"({period['days_recorded']} days recorded, {period['days_missing']} missing, "
-        f"{format_minutes(period['unrecorded_min'])} unrecorded)",
+        f"{format_minutes(period['unrecorded_min'])} unrecorded, "
+        f"{format_minutes(period.get('out_of_scope_min', 0))} out of scope, "
+        f"{period.get('crossings', 0)} ferry/train crossing(s))",
+        f"Transport: {report.get('transport') or 'not stated (goods and passenger derogations both possible)'}",
         f"Infringements: {summary['infringements']}   Indeterminate: {summary['indeterminate']}",
         "",
         f"{'Rule':<56}{'Assessed':>9}{'Infr.':>7}{'Indet.':>8}",
