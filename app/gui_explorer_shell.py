@@ -44,7 +44,7 @@ from app.gui_base import (  # noqa: F401
     ttk,
     ui_text,
 )
-from app.gui_keys import ACTIVATE_KEYS, shortcut_sequences
+from app.gui_keys import ACTIVATE_KEYS, in_text_field, shortcut_sequences
 
 
 class ShellMixin:
@@ -314,7 +314,10 @@ class ShellMixin:
 
         # Keyboard shortcuts: Ctrl+O open, Ctrl+E export, Ctrl+F find (Cmd on
         # macOS too). Bound on the root, so they work from any widget of the
-        # main window; the day-detail window is a separate toplevel.
+        # main window; the day-detail window is a separate toplevel. Inside a
+        # text field (the table filter) Ctrl+E and Ctrl+F stay with the field:
+        # on Linux they move the cursor there (see in_text_field). Ctrl+O has
+        # no meaning in a field, so it opens a file from anywhere.
         for key, action in (("o", self._shortcut_open),
                              ("e", self._shortcut_export),
                              ("f", self._shortcut_find)):
@@ -848,6 +851,8 @@ class ShellMixin:
         The menu opens with the keyboard in it, so the arrows and Enter pick
         the format.
         """
+        if in_text_field(_event):
+            return None             # the field's own Ctrl+E: end of line
         if str(self.btn_export.cget("state")) == tk.DISABLED:
             return "break"
         self.btn_export.focus_set()
@@ -856,6 +861,8 @@ class ShellMixin:
 
     def _shortcut_find(self, _event=None):
         """Ctrl/Cmd+F: focus the table filter when the view has one."""
+        if in_text_field(_event):
+            return None             # the field's own Ctrl+F: next character
         self._focus_filter()
         return "break"
 
