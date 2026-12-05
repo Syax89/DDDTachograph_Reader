@@ -86,6 +86,17 @@ def _repo(path):
     return path
 
 
+def test_mask_path_reveals_no_component():
+    path = "Rossi Mario/AB123CD/secret.ddd"
+    masked = guard.mask_path(path)
+    assert masked.startswith("<file .ddd, sha256:")
+    assert masked.endswith(">")
+    assert len(masked.rsplit(":", 1)[1].rstrip(">")) == 8
+    for part in ("Rossi", "Mario", "AB123CD", "secret", "/"):
+        assert part not in masked
+    assert masked == guard.mask_path(path)
+
+
 def test_scan_all_finds_a_ddd_with_a_non_ascii_name(tmp_path, monkeypatch):
     repo = _repo(tmp_path / "repo")
     (repo / "café.ddd").write_bytes(b"not a real download")
@@ -96,7 +107,8 @@ def test_scan_all_finds_a_ddd_with_a_non_ascii_name(tmp_path, monkeypatch):
     problems = guard.scan_all(set())
     text = "\n".join(problems)
     assert guard.mask_path("café.ddd") in text
-    assert "café.ddd" not in text
+    for part in ("café", "caf", "/"):
+        assert part not in text
 
 
 def test_changed_paths_follows_a_staged_rename_to_ddd(tmp_path, monkeypatch):
@@ -124,13 +136,16 @@ def test_changed_paths_follows_a_committed_rename_to_ddd(tmp_path, monkeypatch):
 
 def test_scan_all_masks_a_sensitive_ddd_name(tmp_path, monkeypatch):
     repo = _repo(tmp_path / "repo")
-    (repo / "DRIVER_SURNAME_123.ddd").write_bytes(b"not a real download")
+    sensitive = repo / "Rossi Mario" / "AB123CD"
+    sensitive.mkdir(parents=True)
+    (sensitive / "DRIVER_SURNAME_123.ddd").write_bytes(b"not a real download")
     subprocess.run(["git", "add", "."], cwd=repo, check=True)
     subprocess.run(["git", "commit", "-qm", "add"], cwd=repo, check=True)
 
     monkeypatch.setattr(guard, "ROOT", repo)
     text = "\n".join(guard.scan_all(set()))
-    assert "DRIVER_SURNAME_123.ddd" not in text
+    for part in ("DRIVER_SURNAME", "Rossi", "AB123CD", "/"):
+        assert part not in text
     assert ".ddd" in text
 
 
@@ -139,7 +154,8 @@ def test_staged_guard_masks_a_rejected_ddd_name(tmp_path, monkeypatch, capsys):
     (repo / "scripts").mkdir()
     allow = repo / "scripts" / "personal_data_allowlist.txt"
     allow.write_text("", encoding="utf-8")
-    (repo / "SECRET_DRIVER_123.ddd").write_bytes(b"not a real download")
+    (repo / "private").mkdir()
+    (repo / "private" / "SECRET_DRIVER_123.ddd").write_bytes(b"not a real download")
     subprocess.run(["git", "add", "."], cwd=repo, check=True)
 
     monkeypatch.setattr(guard, "ROOT", repo)
@@ -147,6 +163,7 @@ def test_staged_guard_masks_a_rejected_ddd_name(tmp_path, monkeypatch, capsys):
     assert guard.main(["--staged"]) == 1
     output = capsys.readouterr()
     assert "SECRET_DRIVER_123" not in (output.out + output.err)
+    assert "private" not in (output.out + output.err)
     assert ".ddd" in output.out
 
 

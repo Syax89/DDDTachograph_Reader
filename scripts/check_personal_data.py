@@ -29,6 +29,7 @@ repeat the data they are protecting.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import subprocess
 import sys
@@ -55,17 +56,17 @@ def mask(token: str) -> str:
 
 
 def mask_path(path: str) -> str:
-    """Hide a file name that may itself contain a person's identifiers.
+    """Describe a rejected download without revealing any part of its path.
 
-    The directory is kept (it identifies the project area) and the suffix is
-    kept (``.ddd`` says why the file was rejected); the stem is masked.
+    Real downloads often sit in a folder named after the driver or the plate,
+    so the directory is as sensitive as the file name. Only the suffix and the
+    first eight hex characters of the SHA-256 of the full path are shown: two
+    lines about the same file stay linkable, and nothing about the name, the
+    folder or its length can be read from the log.
     """
-    p = Path(path)
-    stem = p.stem
-    hidden = "*" * len(stem) if len(stem) <= 2 else stem[0] + "*" * (len(stem) - 2) + stem[-1]
-    name = f"{hidden}{p.suffix}"
-    parent = p.parent.as_posix()
-    return name if parent in ("", ".") else f"{parent}/{name}"
+    suffix = Path(path).suffix or "file"
+    digest = hashlib.sha256(path.encode("utf-8", "surrogatepass")).hexdigest()[:8]
+    return f"<file {suffix}, sha256:{digest}>"
 
 
 def load_allowlist(path: Path = ALLOWLIST) -> set[str]:
