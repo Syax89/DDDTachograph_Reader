@@ -9,7 +9,15 @@ on:
   workflow_dispatch:
 
 jobs:
+  tests:
+    # Same reusable workflow as a release tag: lint, mypy, the 3.10/3.13
+    # headless runs, the full 3.12 suite under Xvfb, the translation check,
+    # the privacy guard and the semantic-coverage audit. The platform gate
+    # below depends on it, so "All platforms verified" also means tests passed.
+    uses: ./.github/workflows/test.yml
+
   build:
+    needs: tests
     runs-on: ${{ matrix.os }}
     strategy:
       # A Windows failure must never cancel the macOS build: the aggregate
@@ -24,7 +32,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
-        python-version: '3.11'
+        python-version: '3.12'
         cache: 'pip'
 
     - name: Install dependencies
@@ -101,6 +109,7 @@ jobs:
         if-no-files-found: error
 
   build-linux-flatpak:
+    needs: tests
     # Linux packaging: the frozen bundle from build.spec, wrapped in a Flatpak.
     # Sits outside the Windows/macOS matrix because the packaging steps (and the
     # base image, which must be a stable glibc for the bundle) are Linux-only.
@@ -126,7 +135,7 @@ jobs:
     # test". The matrix job above is 'success' only when BOTH Windows and macOS
     # succeeded, so the two checks below cover all three platforms.
     name: All platforms verified
-    needs: [build, build-linux-flatpak]
+    needs: [tests, build, build-linux-flatpak]
     # always(): a failed, cancelled or skipped dependency must still reach the
     # two checks below and fail — never silently pass.
     if: always()
@@ -134,11 +143,14 @@ jobs:
     steps:
     - name: Require Windows + macOS and Linux Flatpak builds to succeed
       env:
+        TESTS_RESULT: ${{ needs.tests.result }}
         WINDOWS_MACOS_RESULT: ${{ needs.build.result }}
         LINUX_FLATPAK_RESULT: ${{ needs['build-linux-flatpak'].result }}
       run: |
         set -euo pipefail
+        echo "Tests result: $TESTS_RESULT"
         echo "Windows/macOS matrix result: $WINDOWS_MACOS_RESULT"
         echo "Linux Flatpak result: $LINUX_FLATPAK_RESULT"
+        test "$TESTS_RESULT" = "success"
         test "$WINDOWS_MACOS_RESULT" = "success"
         test "$LINUX_FLATPAK_RESULT" = "success"
