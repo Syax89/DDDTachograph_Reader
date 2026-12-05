@@ -5,7 +5,8 @@ References:
   - Regulation (EU) 2016/799 Annex 1C, Appendix 1, point 2.70 (EventFaultType),
     as amended by Reg. (EU) 2018/502 Annex (29)(h) ("Generation 2, version 1")
     and Reg. (EU) 2021/1228 Annex (30)(n)(i)/(ii) ("Generation 2, version 2")
-  - Regulation (EU) 2023/980 (generation 2 version 2 amendments)
+  - Regulation (EU) 2023/980 amends Annex 1C for the transitional version 2
+    tachograph (Galileo OSNMA)
 
 The two dicts below carry the generation-2 *version 2* assignment of point 2.70,
 read from the amending acts; :data:`EVENT_TYPES_V1` / :data:`FAULT_TYPES_V1` are

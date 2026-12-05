@@ -22,7 +22,7 @@ Example entry:
 
 ### `scripts/g2_g22_complete_structures.md`
 
-Comprehensive reference for **Generation 2 and Generation 2.2** tags (Annex 1C, Reg. EU 2016/799, Reg. EU 2023/980). Contains:
+Comprehensive reference for **Generation 2 and Generation 2.2** tags (Annex 1C, Reg. EU 2016/799 as amended by Reg. EU 2021/1228). Contains:
 - Tag ID, name, and description for every G2/G2.2 tag
 - Record sizes (confirmed or estimated)
 - Field structures with byte offsets
@@ -174,7 +174,7 @@ Tags in `scripts/g22_verification_status.md` are classified into three confidenc
 
 | Level | Criteria |
 |---|---|
-| **HIGH** | Record size and field offsets confirmed in the published EU regulation (Annex 1B, Annex 1C, Reg. 2023/980). Decoder matches the specification byte-for-byte. |
+| **HIGH** | Record size and field offsets confirmed in the published EU regulation (Annex 1B, Annex 1C as amended by Reg. 2021/1228). Decoder matches the specification byte-for-byte. |
 | **MEDIUM** | Field list (campologia) is documented in the regulation, but exact byte encoding or field sizes had to be estimated from DDD file analysis. Decoder captures fields correctly but may have edge cases. |
 | **LOW** | No public specification exists for this tag. Structure was reverse-engineered from byte patterns in sample DDD files. Decoder is best-effort and may miss or misparse edge cases. |
 
@@ -186,8 +186,9 @@ The decoder registry (`core/registry/registry.py`) and spec documents use consis
 - **Annex 1B §X.Y** — EU Reg. 3821/85, Annex 1B, section X.Y
 - **Annex 1C §X.Y** — EU Reg. 2016/799, Annex 1C, section X.Y
 - **Annex 1C §4.5.3.2.N** — VU download data structure definitions
-- **Reg. EU 2023/980** — G2.2 smart tachograph V2 update
-- **Reg. EU 2021/1228** — Additional G2.2 specifications (GNSS authentication, load/unload)
+- **Reg. EU 2021/1228** — amends Annex 1C: smart tachograph version 2 (G2.2: border crossings, load/unload, GNSS authentication, new records)
+- **Reg. EU 2023/980** — amends Annex 1C and 2021/1228: transitional version 2 tachograph and Galileo OSNMA (not the V2 specification itself)
+- **Reg. EU 165/2014** — the tachograph regulation that Annex 1C implements
 - **ASN.1: TypeName** — Type definition from `scripts/tachograph.asn`
 
 ### Example: Decoding an Annex 1C Reference
@@ -208,7 +209,7 @@ This maps directly to `decode_vu_card_record()` in `core/parser/vu_dispatcher.py
 |---|---|---|
 | Reg. 3821/85 Annex 1B | G1 digital tachograph | 0x0001-0x0005, 0x0501-0x0522, 0x7601-0x7605 |
 | Reg. EU 2016/799 Annex 1C | G2 smart tachograph | 0x0101-0x0201, 0x0509-0x0524, 0x7621-0x7634 |
-| Reg. EU 2023/980 | G2.2 smart tachograph V2 | 0x0525-0x0533, 0x0222-0x0228, 0x7631-0x7634 |
+| Reg. EU 2021/1228 (Annex 1C amendment) | G2.2 smart tachograph V2 | 0x0525-0x0533, 0x0222-0x0228, 0x7631-0x7634 |
 | Reg. EU 2021/1228 | G2.2 GNSS auth, load/unload | 0x0525, 0x0526, 0x0528 |
 
 ## Additional Spec Tools

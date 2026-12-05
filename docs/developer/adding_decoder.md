@@ -8,7 +8,7 @@ Locate the tag in one of:
 - `scripts/g1_complete_structures.md` — G1 tags (Annex 1B)
 - `scripts/g2_g22_complete_structures.md` — G2/G2.2 tags (Annex 1C)
 - `scripts/tachograph.asn` — Formal ASN.1 schema
-- The relevant EU regulation: Annex 1B (Reg. 3821/85), Annex 1C (Reg. EU 2016/799), Reg. EU 2023/980 (G2.2)
+- The relevant EU regulation: Annex 1B (Reg. 3821/85), Annex 1C (Reg. EU 2016/799), Annex 1C as amended by Reg. EU 2021/1228 (G2.2)
 
 Determine:
 - **Tag ID** (hex integer, e.g., `0x0534` for a hypothetical new G2.2 tag)
@@ -115,7 +115,7 @@ Add a `TagDecoder` entry in `core/registry/registry.py`, inside the `_build()` m
 ```python
 TagDecoder(0x0534, "VuVehicleAuthorizationRecord",
            decoders.parse_g22_vehicle_authorization,
-           annex_ref="Reg. EU 2023/980", generation="G2.2",
+           annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
            vu_only=True, record_size=18),
 ```
 

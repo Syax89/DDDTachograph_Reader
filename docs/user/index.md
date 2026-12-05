@@ -36,7 +36,7 @@ The tool supports all three generations of digital tachographs:
 
 - **G1 (Generation 1)**: Classic digital tachographs, Annex 1B (Reg. 3821/85)
 - **G2 (Generation 2)**: Smart Tachograph V1, Annex 1C (Reg. EU 2016/799)
-- **G2.2 (Generation 2.2)**: Smart Tachograph V2, Reg. EU 2023/980
+- **G2.2 (Generation 2.2)**: Smart Tachograph V2, Annex IC as amended by Reg. (EU) 2021/1228
 
 ---
 

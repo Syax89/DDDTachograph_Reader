@@ -293,22 +293,22 @@ class DecoderRegistry:
 
             TagDecoder(0x0225, "G22_VU_GNSSADRecord",
                        decoders.parse_g22_gnss_accumulated_driving,
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        vu_only=True, container=True),
 
             TagDecoder(0x0226, "G22_VU_LoadUnloadRecord",
                        decoders.parse_g22_load_unload_operations,
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        vu_only=True, container=True),
 
             TagDecoder(0x0227, "G22_VU_TrailerRecord",
                        decoders.parse_g22_trailer_registrations,
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        vu_only=True, container=True),
 
             TagDecoder(0x0228, "G22_VU_BorderCrossingRecord",
                        decoders.parse_g22_border_crossings,
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        vu_only=True, container=True),
 
             TagDecoder(0x0222, "EF_GNSS_Places",
@@ -324,7 +324,7 @@ class DecoderRegistry:
             # ── G2.2 VU Record Tags ──
             TagDecoder(0x052B, "VuControllerIdentification",
                        decoders.parse_g2_vu_record,
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        vu_only=True, priority=1),
 
             TagDecoder(0x052C, "VuDetailedSpeedData",
@@ -420,15 +420,15 @@ class DecoderRegistry:
 
             # ── G2.2 Containers ──
             TagDecoder(0x7631, "G22_ApplicationContainer",
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        vu_only=True, container=True),
 
             TagDecoder(0x7632, "G22_VU_Activities",
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        vu_only=True, container=True),
 
             TagDecoder(0x7633, "G22_VU_EventsFaults",
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        vu_only=True, container=True),
 
             # Compatibility container entry only: TREP '34'H has no transfer
@@ -437,15 +437,15 @@ class DecoderRegistry:
             # alias. The name/annex reference describe the *speed container* the
             # tag was observed to carry, not a sanctioned TREP.
             TagDecoder(0x7634, "G22_VU_Speed",
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        vu_only=True, container=True),
 
             TagDecoder(0x7F21, "G22_CardCertificateContainer",
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        container=True),
 
             TagDecoder(0x7F4E, "G22_SecurityContainer",
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        container=True),
 
             # ── Certificate Tags ──
@@ -511,7 +511,7 @@ class DecoderRegistry:
 
             TagDecoder(0x4208, "G22_CertificateProfileIdentifier",
                        decoders.parse_g22_certificate_profile,
-                       annex_ref="Reg. EU 2023/980", generation="G2.2",
+                       annex_ref="Annex 1C (Reg. EU 2021/1228)", generation="G2.2",
                        min_length=2),
 
             # ── BER-TLV Sub-tags (G2.2 certificate internals) ──
@@ -546,11 +546,11 @@ class DecoderRegistry:
 
             TagDecoder(0x960F, "G22_GNSS_Auth_Data",
                        decoders.parse_g22_auth_subtag,
-                       annex_ref="Reg. EU 2023/980", generation="G2.2"),
+                       annex_ref="Not found in Annex 1C (unverified)", generation="G2.2"),
 
             TagDecoder(0x6399, "G22_Load_Unload_Auth",
                        decoders.parse_g22_auth_subtag,
-                       annex_ref="Reg. EU 2023/980", generation="G2.2"),
+                       annex_ref="Not found in Annex 1C (unverified)", generation="G2.2"),
         ]
 
         for d in definitions:
