@@ -13,6 +13,8 @@ import importlib.util
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import types
 from pathlib import Path
@@ -370,27 +372,23 @@ def test_compiler_rejects_broken_catalogs(compiler, tmp_path, body, expected):
     assert "tacho.po:" in str(excinfo.value)
 
 
-def test_check_mode_passes_for_fresh_mo_and_fails_when_stale(compiler, tmp_path,
-                                                             monkeypatch, capsys):
+def test_check_mode_validates_without_writing(compiler, tmp_path, monkeypatch):
+    """--check compiles in memory and writes nothing: the .mo files are build
+    output (not committed), so there is no file on disk to compare with."""
     locale_root = tmp_path / "locale"
     _write_po(locale_root / "it" / "LC_MESSAGES" / "tacho.po", GOOD_PO)
     monkeypatch.setattr(compiler, "ROOT", str(tmp_path))
     monkeypatch.setattr(compiler, "expected_languages", lambda: {"it"})
-
-    assert compiler.main([]) == 0
     mo_path = locale_root / "it" / "LC_MESSAGES" / "tacho.mo"
-    assert mo_path.is_file()
+
     assert compiler.main(["--check"]) == 0
-
-    mo_path.write_bytes(b"stale")
-    assert compiler.main(["--check"]) == 1
-    assert "stale catalog" in capsys.readouterr().err
-
-    mo_path.unlink()
-    assert compiler.main(["--check"]) == 1
+    assert not mo_path.exists()
 
     assert compiler.main([]) == 0
+    assert mo_path.is_file()
+    mo_path.write_bytes(b"left alone")
     assert compiler.main(["--check"]) == 0
+    assert mo_path.read_bytes() == b"left alone"
 
 
 def test_check_mode_reports_bad_catalogs(compiler, tmp_path, monkeypatch, capsys):
@@ -485,24 +483,26 @@ def test_shipped_catalog_translates_real_chrome(compiler, code, tmp_path, monkey
     assert len(translated) >= 3, f"{code}: chrome strings are not translated"
 
 
-@pytest.mark.parametrize("code", EXPECTED_CATALOG_CODES)
-def test_shipped_catalog_mo_is_up_to_date(compiler, code):
-    """The committed .mo must be exactly what the .po compiles to."""
-    po_path = CATALOG_DIR / code / "LC_MESSAGES" / "tacho.po"
-    mo_path = po_path.with_suffix(".mo")
+def test_compiled_catalogs_read_back_exactly_as_their_po(compiler, tmp_path):
+    """compile_into (what build.spec bundles) gives gettext every .po entry.
 
-    data, _count = compiler.build_catalog(str(po_path))
-
-    assert mo_path.read_bytes() == data, f"{code}: stale .mo (recompile it)"
+    The .mo files are build output, not committed: what matters is that the
+    compiled catalog says exactly what the .po says, for all 33 languages.
+    """
+    written = compiler.compile_into(str(tmp_path))
+    assert len(written) == len(EXPECTED_CATALOG_CODES)
+    for code in EXPECTED_CATALOG_CODES:
+        pairs = compiler.parse_po(str(CATALOG_DIR / code / "LC_MESSAGES" / "tacho.po"))
+        with open(tmp_path / code / "LC_MESSAGES" / "tacho.mo", "rb") as fh:
+            catalog = gettext.GNUTranslations(fh)
+        for msgid, msgstr in pairs:
+            assert catalog.gettext(msgid) == msgstr, f"{code}: {msgid!r}"
 
 
 # ── build spec ─────────────────────────────────────────────────────────────
 
-def test_build_spec_bundles_compiled_catalogs(tmp_path, monkeypatch):
-    """PyInstaller must ship locale/<code>/LC_MESSAGES/tacho.mo, not just the tree."""
-    mo = tmp_path / "locale" / "it" / "LC_MESSAGES" / "tacho.mo"
-    mo.parent.mkdir(parents=True)
-    mo.write_bytes(b"\x00")
+def _run_build_spec(base, monkeypatch):
+    """Execute build.spec with PyInstaller stubbed, from *base*; return datas."""
     recorded = {}
 
     def stub(name):
@@ -520,16 +520,80 @@ def test_build_spec_bundles_compiled_catalogs(tmp_path, monkeypatch):
     namespace = {name: stub(name) for name in ("PYZ", "EXE", "COLLECT", "BUNDLE")}
     namespace["Analysis"] = analysis
     saved_path = list(sys.path)
-    monkeypatch.chdir(tmp_path)
+    monkeypatch.chdir(base)
     sys.path.insert(0, str(REPO_ROOT))
     try:
         exec(compile((REPO_ROOT / "build.spec").read_text(encoding="utf-8"),
                      "build.spec", "exec"), namespace)
     finally:
         sys.path[:] = saved_path
+    return recorded["Analysis"]["datas"]
 
-    datas = recorded["Analysis"]["datas"]
-    assert (str(mo), os.path.join("locale", "it", "LC_MESSAGES")) in datas
+
+def _build_tree(tmp_path):
+    """A build folder with the repository's .po files and compiler, no .mo."""
+    shutil.copytree(CATALOG_DIR, tmp_path / "locale",
+                    ignore=shutil.ignore_patterns("*.mo"))
+    (tmp_path / "scripts").mkdir()
+    shutil.copy(COMPILER_PATH, tmp_path / "scripts" / COMPILER_PATH.name)
+    return tmp_path
+
+
+def test_build_spec_compiles_and_bundles_every_catalog(compiler, tmp_path, monkeypatch):
+    """PyInstaller ships locale/<code>/LC_MESSAGES/tacho.mo for all 33 languages,
+    compiled from the .po at build time (the .mo files are not committed)."""
+    base = _build_tree(tmp_path)
+    leftover = base / "build" / "locale" / "xx" / "LC_MESSAGES" / "tacho.mo"
+    leftover.parent.mkdir(parents=True)
+    leftover.write_bytes(b"old")
+
+    datas = _run_build_spec(base, monkeypatch)
+
+    for code in EXPECTED_CATALOG_CODES:
+        mo = base / "build" / "locale" / code / "LC_MESSAGES" / "tacho.mo"
+        assert (str(mo), os.path.join("locale", code, "LC_MESSAGES")) in datas
+        data, _count = compiler.build_catalog(
+            str(base / "locale" / code / "LC_MESSAGES" / "tacho.po"))
+        assert mo.read_bytes() == data, code
+    assert not leftover.exists(), "a leftover catalog would be bundled"
+    assert not any("xx" in target for _src, target in datas)
+
+
+def test_build_spec_stops_on_an_invalid_catalog(tmp_path, monkeypatch):
+    base = _build_tree(tmp_path)
+    po = base / "locale" / "it" / "LC_MESSAGES" / "tacho.po"
+    po.write_text(po.read_text(encoding="utf-8")
+                  + '\nmsgid "Broken {name}"\nmsgstr "Rotto {nome}"\n', encoding="utf-8")
+    with pytest.raises(SystemExit, match="placeholders differ"):
+        _run_build_spec(base, monkeypatch)
+
+
+def test_build_spec_stops_when_a_language_has_no_catalog(tmp_path, monkeypatch):
+    base = _build_tree(tmp_path)
+    shutil.rmtree(base / "locale" / "mt")
+    with pytest.raises(SystemExit, match="no catalog for 1 language.*mt"):
+        _run_build_spec(base, monkeypatch)
+
+
+# ── no compiled catalog in git ─────────────────────────────────────────────
+
+def test_compiled_catalogs_are_not_committed():
+    """A binary .mo cannot be merged: every PR touching a string conflicted on
+    all 33 of them. They are ignored and must not be tracked."""
+    if not (REPO_ROOT / ".git").exists():
+        pytest.skip("not a git checkout")
+    try:
+        tracked = subprocess.run(
+            ["git", "ls-files", "--", "locale"], cwd=REPO_ROOT, check=True,
+            capture_output=True, text=True).stdout.split()
+        ignored = subprocess.run(
+            ["git", "check-ignore", "-q", "--no-index", "locale/it/LC_MESSAGES/tacho.mo"],
+            cwd=REPO_ROOT).returncode
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip("git is not available")
+    assert [path for path in tracked if path.endswith(".mo")] == []
+    assert len([path for path in tracked if path.endswith(".po")]) == len(EXPECTED_CATALOG_CODES)
+    assert ignored == 0, "locale/*/LC_MESSAGES/*.mo must be in .gitignore"
 
 
 # ── GUI: language menu and in-process restart ──────────────────────────────

@@ -27,11 +27,22 @@ without one still decodes correctly through ``gettext.GNUTranslations``.
 
 Usage:
     python3 scripts/compile_translations.py          # compile every catalog
-    python3 scripts/compile_translations.py --check  # verify, no write
+    python3 scripts/compile_translations.py --check  # validate, no write
 
-``--check`` recompiles each catalog in memory and compares it byte-for-byte with
-the ``.mo`` on disk, so a stale (or missing) ``.mo`` fails CI instead of shipping
-a bundle that ignores the last translation update.
+The ``.mo`` files are build output and are not committed (``.gitignore``): a
+binary file cannot be merged, so every pull request that touched a string used
+to conflict on all 33 of them. They are compiled where they are needed:
+
+* ``build.spec`` compiles every catalog into the PyInstaller bundle (Windows,
+  macOS, and the Flatpak, which repackages the same bundle) and stops the build
+  when one is invalid or missing;
+* a source checkout needs no step: ``app.i18n`` compiles a ``.po`` in memory
+  when its ``.mo`` is missing or older;
+* the test suite and CI run this script, which writes ``tacho.mo`` next to each
+  ``.po``.
+
+``--check`` compiles every catalog in memory and writes nothing: it fails on an
+invalid entry, a placeholder mismatch or a language without a catalog.
 """
 import ast
 import glob
@@ -242,6 +253,33 @@ def expected_languages():
     return {code for code in LANGUAGES if code != DEFAULT_LANGUAGE}
 
 
+def compile_into(out_root, locale_root=None):
+    """Compile every catalog of *locale_root* into ``out_root/<lang>/LC_MESSAGES``.
+
+    *locale_root* defaults to the repository's ``locale/``. Returns the written
+    ``.mo`` paths, sorted. Raises :class:`CatalogError` when a catalog is
+    invalid or a language of the menu has none: a build must stop there, not
+    ship a language that silently shows English.
+    """
+    locale_root = locale_root or os.path.join(ROOT, "locale")
+    sources = sorted(glob.glob(os.path.join(locale_root, "*", "LC_MESSAGES", "*.po")))
+    found = {os.path.basename(os.path.dirname(os.path.dirname(path))) for path in sources}
+    missing = sorted(expected_languages() - found)
+    if missing:
+        raise CatalogError(f"no catalog for {len(missing)} language(s): {', '.join(missing)}")
+    written = []
+    for po_path in sources:
+        data, _count = build_catalog(po_path)
+        language = os.path.basename(os.path.dirname(os.path.dirname(po_path)))
+        target = os.path.join(out_root, language, "LC_MESSAGES",
+                              os.path.basename(po_path)[:-3] + ".mo")
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "wb") as fh:
+            fh.write(data)
+        written.append(target)
+    return written
+
+
 def main(argv):
     check = "--check" in argv
     unexpected = [arg for arg in argv if arg != "--check"]
@@ -275,24 +313,13 @@ def main(argv):
             failed = True
             continue
         if check:
-            try:
-                with open(mo_path, "rb") as fh:
-                    on_disk = fh.read()
-            except OSError:
-                on_disk = None
-            if on_disk != data:
-                print(f"stale catalog: {mo_path} does not match {po_path}",
-                      file=sys.stderr)
-                failed = True
-            else:
-                print(f"{po_path}: {count} entries OK")
+            print(f"{po_path}: {count} entries OK")
             continue
         with open(mo_path, "wb") as fh:
             fh.write(data)
         print(f"{po_path} -> {mo_path} ({count} entries)")
     if failed:
-        print("catalogs not up to date: run "
-              f"{os.path.relpath(__file__, ROOT)}", file=sys.stderr)
+        print("translation catalogs have errors (see above)", file=sys.stderr)
         return 1
     return 0
 

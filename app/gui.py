@@ -512,10 +512,42 @@ def _smoke_check(path):
     if not roots:
         _emit("SMOKE FAIL: ERCA root store empty (missing/broken certs/)")
         return 1
+    catalogs = _smoke_catalogs()
+    if isinstance(catalogs, str):
+        _emit(f"SMOKE FAIL: {catalogs}")
+        return 1
     _emit(f"SMOKE OK: v{__version__} gen={meta.get('generation')} "
           f"sections={len(result.get('raw_tags') or {})} "
-          f"erca_roots={len(roots)}")
+          f"erca_roots={len(roots)} catalogs={catalogs}")
     return 0
+
+
+#: A chrome string every catalog translates (tests/unit/test_i18n.py checks it).
+_SMOKE_MSGID = "Language"
+
+
+def _smoke_catalogs():
+    """Number of translation catalogs the bundle ships, or the failure text.
+
+    ``build.spec`` compiles the catalogs into the bundle (the ``.mo`` files are
+    not committed), so a build that skipped them would show every language in
+    English without any error. Each language of the menu must have its
+    ``tacho.mo``, and Italian must really translate a chrome string. English
+    is installed again afterwards.
+    """
+    from app import i18n
+    try:
+        missing = [code for code in i18n.LANGUAGES if code != i18n.DEFAULT_LANGUAGE
+                   and not os.path.isfile(os.path.join(
+                       i18n.locale_dir(), code, "LC_MESSAGES", i18n.DOMAIN + ".mo"))]
+        if missing:
+            return f"no translation catalog for {', '.join(missing)}"
+        i18n.install("it")
+        if i18n._(_SMOKE_MSGID) == _SMOKE_MSGID:
+            return "the Italian catalog does not translate"
+        return len(i18n.LANGUAGES) - 1
+    finally:
+        i18n.install(i18n.DEFAULT_LANGUAGE)
 
 
 def main():

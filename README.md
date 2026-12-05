@@ -183,7 +183,7 @@ DDDTachograph_Reader/
 │   ├── crypto/                  # Certificate and signature validation
 │   └── utils/                   # Shared helpers, constants, and version
 ├── certs/                       # ERCA root certificates
-├── locale/                      # Translation catalogs (<code>/LC_MESSAGES/tacho.po|.mo)
+├── locale/                      # Translation catalogs (<code>/LC_MESSAGES/tacho.po; .mo built)
 ├── assets/icons/                # Icon set (png/<size>/<name>.png + SVG masters)
 ├── flatpak/                     # Flatpak manifest + desktop entry (Linux bundle)
 ├── tests/                       # Test suite
