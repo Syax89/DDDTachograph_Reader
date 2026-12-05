@@ -238,8 +238,8 @@ msgstr "Παράρτημα 1B"
 msgid "Annex 1C"
 msgstr "Παράρτημα 1C"
 
-msgid "Annex 1C · 2023/980"
-msgstr "Παράρτημα 1C · 2023/980"
+msgid "Annex 1C · 2021/1228"
+msgstr "Παράρτημα 1C · 2021/1228"
 
 msgid "App version"
 msgstr "Έκδοση εφαρμογής"
@@ -269,8 +269,8 @@ msgstr "Μέση ταχύτητα"
 msgid "Avg {speed} km/h"
 msgstr "Μέση {speed} km/h"
 
-msgid "BER-TLV walk · spec Appendix 11 not public"
-msgstr "Περιήγηση BER-TLV · το Παράρτημα 11 της προδιαγραφής δεν είναι δημόσιο"
+msgid "BER-TLV walk · format not decoded"
+msgstr "Περιήγηση BER-TLV · η μορφή δεν αποκωδικοποιείται"
 
 msgid "Border crossing"
 msgstr "Διέλευση συνόρων"
@@ -2365,8 +2365,8 @@ msgstr "Κέρασέ με έναν καφέ"
 msgid "Close"
 msgstr "Κλείσιμο"
 
-msgid "Credits: the field layouts and the cryptographic checks follow Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Συντελεστές: οι διατάξεις πεδίων και οι κρυπτογραφικοί έλεγχοι ακολουθούν τον κανονισμό (ΕΕ) 2016/799 (παράρτημα 1C), τον κανονισμό (ΕΟΚ) 3821/85 (παράρτημα 1B) και τους κανονισμούς (ΕΕ) 2021/1228 και 2023/980."
+msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
+msgstr "Συντελεστές: οι διατάξεις πεδίων και οι κρυπτογραφικοί έλεγχοι ακολουθούν τον κανονισμό (ΕΕ) αριθ. 165/2014, τον κανονισμό (ΕΕ) 2016/799 (παράρτημα 1C), τον κανονισμό (ΕΟΚ) 3821/85 (παράρτημα 1B) και τους κανονισμούς (ΕΕ) 2021/1228 και 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader στο GitHub"

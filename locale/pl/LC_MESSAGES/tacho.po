@@ -238,8 +238,8 @@ msgstr "Załącznik 1B"
 msgid "Annex 1C"
 msgstr "Załącznik 1C"
 
-msgid "Annex 1C · 2023/980"
-msgstr "Załącznik 1C · 2023/980"
+msgid "Annex 1C · 2021/1228"
+msgstr "Załącznik 1C · 2021/1228"
 
 msgid "App version"
 msgstr "Wersja aplikacji"
@@ -269,8 +269,8 @@ msgstr "Śr. prędkość"
 msgid "Avg {speed} km/h"
 msgstr "Śr. {speed} km/h"
 
-msgid "BER-TLV walk · spec Appendix 11 not public"
-msgstr "Przejście BER-TLV · spec. Appendix 11 niepubliczna"
+msgid "BER-TLV walk · format not decoded"
+msgstr "Przejście BER-TLV · format nie jest dekodowany"
 
 msgid "Border crossing"
 msgstr "Przekroczenie granicy"
@@ -2365,8 +2365,8 @@ msgstr "Postaw mi kawę"
 msgid "Close"
 msgstr "Zamknij"
 
-msgid "Credits: the field layouts and the cryptographic checks follow Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Podziękowania: układy pól i kontrole kryptograficzne opierają się na rozporządzeniu (UE) 2016/799 (załącznik 1C), rozporządzeniu (EWG) 3821/85 (załącznik 1B) oraz rozporządzeniach (UE) 2021/1228 i 2023/980."
+msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
+msgstr "Podziękowania: układy pól i kontrole kryptograficzne opierają się na rozporządzeniu (UE) nr 165/2014, rozporządzeniu (UE) 2016/799 (załącznik 1C), rozporządzeniu (EWG) 3821/85 (załącznik 1B) oraz rozporządzeniach (UE) 2021/1228 i 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader w GitHubie"
