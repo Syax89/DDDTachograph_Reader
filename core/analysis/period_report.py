@@ -100,10 +100,14 @@ def merge_days(results: list[tuple[str, dict]]) -> dict:
         if name and not slot["name"]:
             slot["name"] = name
         slot["sources"].append(source)
-        slot["generation"] = slot["generation"] or (result.get("metadata") or {}).get("generation")
+        # Each record keeps the generation of the download it came from: a ferry/train
+        # code 0x03 means one thing in generation 1 and another from generation 2.
+        generation = (result.get("metadata") or {}).get("generation")
+        slot["generation"] = slot["generation"] or generation
         for record in result.get("specific_conditions") or []:
             if isinstance(record, dict):
-                slot["conditions"][(record.get("timestamp"), record.get("type_code"))] = record
+                slot["conditions"][(record.get("timestamp"), record.get("type_code"))] = {
+                    "generation": generation, **record}
         for day in result.get("activities") or []:
             if not isinstance(day, dict):
                 continue

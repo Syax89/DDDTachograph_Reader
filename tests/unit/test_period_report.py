@@ -63,6 +63,17 @@ def test_out_of_scope_conditions_of_every_download_reach_the_561_counts():
     assert len(merge_days([("a", second), ("b", second)])[("driver", "X100")]["conditions"]) == 2
 
 
+def test_conditions_keep_the_generation_of_their_download():
+    g1 = {**_card([_card_day("31/01/2025", 2, 100)]),
+          "metadata": {"is_vu": False, "generation": "G1 (Digital)"},
+          "specific_conditions": [{"timestamp": "2025-01-31T10:00:00+00:00", "type_code": 3}]}
+    g2 = {**_card([_card_day("01/02/2025", 2, 100)]),
+          "metadata": {"is_vu": False, "generation": "G2 (Smart)"},
+          "specific_conditions": [{"timestamp": "2025-02-01T10:00:00+00:00", "type_code": 3}]}
+    conditions = merge_days([("a", g1), ("b", g2)])[("driver", "X100")]["conditions"]
+    assert sorted(c["generation"] for c in conditions.values()) == ["G1 (Digital)", "G2 (Smart)"]
+
+
 def test_a_cut_day_loses_to_a_complete_copy_whatever_the_order():
     complete = _card([_card_day("31/01/2025", 8, 600)])
     cut = _card([_card_day("31/01/2025", 2, 100, cut="08:00")])
