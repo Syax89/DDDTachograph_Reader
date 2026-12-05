@@ -185,3 +185,44 @@ def test_failed_count_without_details_claims_no_mismatch(monkeypatch):
     kinds, _message = _kinds_and_message(data, monkeypatch)
     assert _KIND_MISMATCH not in kinds
     assert _KIND_UNCHECKED in kinds
+
+
+def test_incomplete_ef_shows_its_cause_and_is_not_counted_as_failed(monkeypatch):
+    """Second review of #60: an incomplete EF must not appear as a failed check."""
+    data = {"metadata": {"is_vu": False, "integrity_check": "EF Signature Verification Failed"},
+            "ef_signature_verification": {
+                "failed": 2, "total": 9,
+                "ef_results": [
+                    {"tag": "0x0501", "status": "failed"},
+                    {"tag": "0x0502", "status": "incomplete",
+                     "reason": "missing signature"}]}}
+    kinds, message = _kinds_and_message(data, monkeypatch)
+    assert {_KIND_MISMATCH, _KIND_UNCHECKED} <= kinds
+    assert "EF data signatures: 1 failed verification" in message
+    assert "EF data signatures: 1 not checked (missing signature)" in message
+    assert "2 failed verification" not in message
+
+
+def test_only_incomplete_efs_never_say_failed_verification(monkeypatch):
+    data = {"metadata": {"is_vu": False, "integrity_check": "EF Signature Verification Failed"},
+            "ef_signature_verification": {
+                "failed": 1, "total": 9,
+                "ef_results": [{"tag": "0x0502", "status": "incomplete",
+                                "reason": "duplicate data"}]}}
+    _kinds, message = _kinds_and_message(data, monkeypatch)
+    assert "failed verification" not in message
+    assert "1 not checked (duplicate data)" in message
+
+
+def test_vu_key_unavailable_reason_is_unchecked(monkeypatch):
+    """Once the core reports the missing VU key as a reason (requested from the
+    crypto owners), the GUI already treats it as "not checked"."""
+    data = {"metadata": {"is_vu": True},
+            "signature_verification": {
+                "available": True, "msca_to_vu": True, "root_anchored": True,
+                "all_treps_valid": False,
+                "treps": [{"trep": "0x02", "signature_valid": False,
+                           "reason": "VU public key not available"}]}}
+    kinds, message = _kinds_and_message(data, monkeypatch)
+    assert _KIND_MISMATCH not in kinds
+    assert "VU public key not available" in message
