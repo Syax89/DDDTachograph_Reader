@@ -4,3 +4,36 @@
 # # The I999 (card) and TESTVIN (VIN) prefixes are accepted by rule. Add an
 # exact token only for a value that cannot use one of those prefixes.
 ZZ999ZZ
+
+# Reviewed baseline (5 Dec 2026): existing synthetic fixtures. None of
+# these occurs in the golden corpus removed by 6d5712d; new values are
+# still checked against the added-lines rules above.
+A1234567890123456
+AA000BB
+AA123BB
+AB123CD
+D123456789012345
+DE456FG
+FG000JH
+FW000FB
+HI789LM
+I100000000000000
+I1234567890123456
+QQ111QQ
+QQ222QQ
+W000000000047112
+WDB9066571P123456
+WDB9634031L123456
+WVWZZZ1JZ3W386752
+WVWZZZ1JZXW000001
+WVWZZZ3CZ9E123456
+X100000000000001
+XLRTEM4300G000000
+XY321XY
+XY987ZW
+XY987ZZ
+XY999ZZ
+YV2RTY0C9HB000000
+YY654YY
+ZXCVBNMASDFGHJKL0
+ZZ987ZZ
