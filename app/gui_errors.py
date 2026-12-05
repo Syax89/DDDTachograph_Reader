@@ -24,8 +24,16 @@ _DETAIL_MAX = 300
 
 #: A quoted string that contains a path separator: ``'/home/x/a.xlsx'``,
 #: ``"C:\\Users\\x\\a.xlsx"``. Quoted first, because a quoted path may hold
-#: spaces ("My Documents") that the unquoted patterns below stop at.
+#: spaces ("My Documents") that the unquoted patterns below stop at. Only a
+#: content that :data:`_QUOTED_IS_PATH` accepts is cut: 'TCP/IP', '24/7',
+#: '0x40/0x80' and '3/4' are quoted too, and stay as they are.
 _QUOTED_PATH = re.compile(r"""(['"])([^'"\n]*[\\/][^'"\n]*)\1""")
+#: What makes a quoted string a path: an absolute start (``/``, ``~/``,
+#: ``X:\`` or ``X:/``, ``\\``), a ``./`` or ``../`` start, or at least one
+#: folder and a last component with a file extension that starts with a letter.
+_QUOTED_IS_PATH = re.compile(
+    r"""(?:~?/|[A-Za-z]:[\\/]|\\\\|\.{1,2}[\\/]).*"""
+    r"""|(?:[^\\/:]+[\\/]+)+[^\\/:]*\.[A-Za-z][A-Za-z0-9]{0,7}""", re.DOTALL)
 #: Unquoted absolute paths: POSIX (``/a/b``, ``~/a``), a Windows drive
 #: (``C:\a``, ``C:/a``) and UNC (``\\server\share``). A folder may hold
 #: spaces ("Mario Rossi/") as long as a separator follows it; the last
@@ -33,6 +41,18 @@ _QUOTED_PATH = re.compile(r"""(['"])([^'"\n]*[\\/][^'"\n]*)\1""")
 _BARE_PATH = re.compile(
     r"""(?<![\w.:/\\])(?:~?/|[A-Za-z]:[\\/]|\\\\)"""
     r"""(?:[^\s'"\\/]+(?: +[^\s'"\\/]+)*[\\/]+)*[^\s'"\\/]*""")
+#: Unquoted relative paths that start with ``./`` or ``../`` (``.\`` and
+#: ``..\`` too): the dots say it is a path, so any last component is cut.
+_DOT_RELATIVE_PATH = re.compile(
+    r"""(?<![\w.:/\\])\.{1,2}[\\/]+(?:[^\s'"\\/:]+[\\/]+)*[^\s'"\\/:]*""")
+#: Other unquoted relative paths: at least one folder and a last component
+#: with a file extension that starts with a letter (``rossi/AB123CD/c.ddd``,
+#: ``rossi\AB123CD\c.ddd``). Without the extension "0x40/0x80" and "3/4" would
+#: be paths too; a URL is left alone because its parts follow ``:`` or ``/``.
+#: A relative folder with a space keeps the words before the space: only
+#: absolute paths have a start that tells where such a folder begins.
+_RELATIVE_PATH = re.compile(
+    r"""(?<![\w.:/\\~-])(?:[^\s'"\\/:]+[\\/]+)+[^\s'"\\/:]*?\.[A-Za-z][A-Za-z0-9]{0,7}\b""")
 
 
 def _basename(path):
@@ -55,8 +75,16 @@ def _without_folders(text, error=None):
             if isinstance(path, str) and path:
                 name = _basename(path)
                 text = text.replace(repr(path), repr(name)).replace(path, name)
-    text = _QUOTED_PATH.sub(lambda m: m.group(1) + _basename(m.group(2)) + m.group(1), text)
-    return _BARE_PATH.sub(lambda m: _basename(m.group(0)), text)
+    def _quoted(match):
+        quote, content = match.group(1), match.group(2)
+        if not _QUOTED_IS_PATH.fullmatch(content):
+            return match.group(0)
+        return quote + _basename(content) + quote
+
+    text = _QUOTED_PATH.sub(_quoted, text)
+    for pattern in (_BARE_PATH, _DOT_RELATIVE_PATH, _RELATIVE_PATH):
+        text = pattern.sub(lambda m: _basename(m.group(0)), text)
+    return text
 
 
 def technical_detail(error):
