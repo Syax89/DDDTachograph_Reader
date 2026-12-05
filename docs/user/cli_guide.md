@@ -163,12 +163,13 @@ exemptions (the report lists them under *Not modelled*).
 
 Driving the card records as **out of scope** (OUT) is not driving time. Around
 a recorded **ferry/train crossing** a rest may be interrupted twice, for 1 h in
-total (art. 9(1)), provided the rest without the interruptions still reaches
-11 h. Some derogations depend on facts the card does not record, so a finding
+total (art. 9(1)), over any number of crossings, provided the rest without the
+interruptions still reaches 11 h; the interruptions never count as rest. Some derogations depend on facts the card does not record, so a finding
 they could lift is **indeterminate**: two consecutive reduced weekly rests in
 international goods transport (art. 8(6)), and for occasional passenger
 services the split break (art. 7, from 22 May 2024), the daily rest within
-25 h at most twice between weekly rests (art. 8(2a), from 22 May 2024) and the
+25 h (art. 8(2a), from 22 May 2024; the card does not record where a service
+starts or ends, so every use stays indeterminate) and the
 weekly rest postponed up to twelve days (art. 8(6a)).
 `--transport goods` or `--transport passenger` rules out the other sector's
 derogations.

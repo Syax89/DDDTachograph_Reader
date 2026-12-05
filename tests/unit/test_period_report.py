@@ -72,6 +72,11 @@ def test_conditions_keep_the_generation_of_their_download():
           "specific_conditions": [{"timestamp": "2025-02-01T10:00:00+00:00", "type_code": 3}]}
     conditions = merge_days([("a", g1), ("b", g2)])[("driver", "X100")]["conditions"]
     assert sorted(c["generation"] for c in conditions.values()) == ["G1 (Digital)", "G2 (Smart)"]
+    # The same time and code from both generations are two records, in either order.
+    same = {**g2, "specific_conditions": [{"timestamp": "2025-01-31T10:00:00+00:00", "type_code": 3}]}
+    for order in ([("a", g1), ("b", same)], [("b", same), ("a", g1)]):
+        conditions = merge_days(order)[("driver", "X100")]["conditions"]
+        assert sorted(c["generation"] for c in conditions.values()) == ["G1 (Digital)", "G2 (Smart)"]
 
 
 def test_a_cut_day_loses_to_a_complete_copy_whatever_the_order():
