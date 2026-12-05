@@ -130,18 +130,40 @@ def added_lines(diff_text: str) -> list[tuple[str, int, str]]:
 
 
 def changed_paths(base: str | None, staged: bool) -> list[str]:
-    """Paths added or modified by the change under test."""
+    """Paths added, modified or renamed by the change under test.
+
+    ``-z`` keeps non-ASCII names intact (Git would otherwise quote them), and
+    ``R`` includes both sides of a rename: renaming a file to ``.ddd`` must
+    still be blocked.
+    """
+    args = ["-c", "core.quotePath=false", "diff", "--name-status", "-z",
+            "--diff-filter=AMR"]
     if staged:
-        return [p for p in git("diff", "--cached", "--name-only", "--diff-filter=AM").splitlines() if p]
-    assert base is not None
-    return [p for p in git("diff", "--name-only", "--diff-filter=AM", f"{base}...HEAD").splitlines() if p]
+        args.insert(3, "--cached")
+    else:
+        assert base is not None
+        args.append(f"{base}...HEAD")
+    fields = [field for field in git(*args).split("\0") if field]
+    paths: list[str] = []
+    index = 0
+    while index < len(fields):
+        status = fields[index]
+        index += 1
+        if status and status[0] in ("R", "C"):
+            if index + 1 < len(fields):
+                paths.extend((fields[index], fields[index + 1]))
+                index += 2
+        elif index < len(fields):
+            paths.append(fields[index])
+            index += 1
+    return paths
 
 
 def diff_text(base: str | None, staged: bool) -> str:
     if staged:
-        return git("diff", "--cached", "--unified=0", "--no-color")
+        return git("-c", "core.quotePath=false", "diff", "--cached", "--unified=0", "--no-color")
     assert base is not None
-    return git("diff", "--unified=0", "--no-color", f"{base}...HEAD")
+    return git("-c", "core.quotePath=false", "diff", "--unified=0", "--no-color", f"{base}...HEAD")
 
 
 def valid_rev(rev: str | None) -> bool:
@@ -164,7 +186,7 @@ def default_base() -> str | None:
 
 def scan_all(allowlist: set[str]) -> list[str]:
     problems: list[str] = []
-    for rel in git("ls-files").splitlines():
+    for rel in (name for name in git("ls-files", "-z").split("\0") if name):
         if rel.lower().endswith(DOWNLOAD_SUFFIXES):
             problems.append(f"real download file tracked: {rel}")
             continue

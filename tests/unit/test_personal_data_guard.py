@@ -31,13 +31,13 @@ def test_real_looking_card_number_is_flagged_and_masked():
 
 
 def test_hyphenated_card_number_is_flagged():
-    token = "I-" + "00000142371003"
+    token = "I-" + "12345678901234"
     assert guard.line_findings(f'card = "{token}"', set()) == [("card-number", guard.mask(token))]
     assert guard.line_findings('card = "I999-00000000000001"', set()) == []
 
 
 def test_plate_is_flagged_but_synthetic_plate_is_allowed():
-    plate = "GV" + "692" + "XZ"
+    plate = "ZZ" + "000" + "ZZ"
     assert guard.line_findings(f'plate = "{plate}"', set()) == [("plate", guard.mask(plate))]
     assert guard.line_findings('plate = "ZZ999ZZ"', {"ZZ999ZZ"}) == []
     assert guard.line_findings('plate = "ZZ999ZZ"', set()) == [("plate", guard.mask("ZZ999ZZ"))]
@@ -76,6 +76,48 @@ def test_added_lines_parses_unified_diff():
         "+two\n"
     )
     assert guard.added_lines(diff) == [("x.py", 1, "one"), ("x.py", 2, "two")]
+
+
+def _repo(path):
+    path.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.email", "qa@example.invalid"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.name", "QA"], cwd=path, check=True)
+    return path
+
+
+def test_scan_all_finds_a_ddd_with_a_non_ascii_name(tmp_path, monkeypatch):
+    repo = _repo(tmp_path / "repo")
+    (repo / "café.ddd").write_bytes(b"not a real download")
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "add"], cwd=repo, check=True)
+
+    monkeypatch.setattr(guard, "ROOT", repo)
+    problems = guard.scan_all(set())
+    assert any("café.ddd" in p for p in problems), problems
+
+
+def test_changed_paths_follows_a_staged_rename_to_ddd(tmp_path, monkeypatch):
+    repo = _repo(tmp_path / "repo")
+    (repo / "notes.txt").write_text("plain notes", encoding="utf-8")
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "add"], cwd=repo, check=True)
+    subprocess.run(["git", "mv", "notes.txt", "renamed.ddd"], cwd=repo, check=True)
+
+    monkeypatch.setattr(guard, "ROOT", repo)
+    assert "renamed.ddd" in guard.changed_paths(None, True)
+
+
+def test_changed_paths_follows_a_committed_rename_to_ddd(tmp_path, monkeypatch):
+    repo = _repo(tmp_path / "repo")
+    (repo / "notes.txt").write_text("plain notes", encoding="utf-8")
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "add"], cwd=repo, check=True)
+    subprocess.run(["git", "mv", "notes.txt", "renamed.ddd"], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "rename"], cwd=repo, check=True)
+
+    monkeypatch.setattr(guard, "ROOT", repo)
+    assert "renamed.ddd" in guard.changed_paths("HEAD^", False)
 
 
 def test_scan_all_rejects_a_tracked_ddd_and_a_real_shaped_number(tmp_path, monkeypatch):
