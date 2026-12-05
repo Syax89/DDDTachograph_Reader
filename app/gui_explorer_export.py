@@ -31,8 +31,15 @@ class ExportMixin:
         Like every other busy refusal (Open, drop, the language menu) it is
         silent: the window is busy for a fraction of a second, and the click can
         simply be repeated.
+
+        Refused too while another export runs (E04): the Export menu stayed
+        enabled, so a second export could start while the first was writing,
+        and the two finished in whichever order — the first poll could report
+        the second file as its own and stop the busy bar of the one still
+        running. Each export now has its own result queue, and the menu is
+        disabled until the running export has reported.
         """
-        if self._rendering:
+        if self._rendering or self._exporting:
             return
         if not self.current_data:
             return
@@ -52,7 +59,8 @@ class ExportMixin:
         self.progress.pack(side=tk.RIGHT)
         self.progress.start(12)
         self.update_idletasks()
-        self._exporting = True
+        self._begin_export()
+        results = queue.Queue()
 
         # Capture on the main thread: the worker must serialize the data this
         # export was started with, not whatever _parse_done assigns to
@@ -62,9 +70,9 @@ class ExportMixin:
         def _worker():
             try:
                 export_fn(data, path)
-                self._export_queue.put((kind, requirement, None, path))
+                results.put((kind, requirement, None, path))
             except Exception as exc:
-                self._export_queue.put((kind, requirement, exc, path))
+                results.put((kind, requirement, exc, path))
 
         worker = threading.Thread(target=_worker, daemon=True)
         worker.start()
@@ -73,13 +81,11 @@ class ExportMixin:
             if self._destroyed:
                 return
             try:
-                kind_err, req, exc, export_path = self._export_queue.get_nowait()
+                kind_err, req, exc, export_path = results.get_nowait()
             except queue.Empty:
                 self.after(50, _poll)
                 return
-            self.progress.stop()
-            self.progress.pack_forget()
-            self._exporting = False
+            self._end_export()
             if exc is not None:
                 if isinstance(exc, ImportError):
                     self.status.config(text=_("Export failed"))
@@ -125,9 +131,35 @@ class ExportMixin:
         self._run_export("KML", ".kml", [(_("KML (.kml)"), "*.kml")],
                          lambda d, p: export_positions(d, p, "kml"))
 
+    def _begin_export(self):
+        """Mark an export as running: busy flag set, Export menu disabled."""
+        self._exporting = True
+        try:
+            self.btn_export.config(state=tk.DISABLED)
+        except (AttributeError, tk.TclError):
+            pass            # a widget-less test double, or a closing window
+
+    def _end_export(self):
+        """Undo :meth:`_begin_export` once the worker has reported.
+
+        The busy bar is shared with a parse: it stays on while a parse is
+        still running, and Export comes back only when there is data to export
+        and no parse holds the toolbar (``_finish_parse`` re-enables it then).
+        """
+        self._exporting = False
+        try:
+            if not (self._parsing or self._rendering):
+                self.progress.stop()
+                self.progress.pack_forget()
+                if self.current_data:
+                    self.btn_export.config(state=tk.NORMAL)
+        except (AttributeError, tk.TclError):
+            pass
+
     def _export_json(self):
-        if self._rendering:
-            # Same reason as _run_export: no modal picker on top of a render.
+        if self._rendering or self._exporting:
+            # Same reasons as _run_export: no modal picker on top of a render,
+            # and never two exports at once.
             return
         if not self.current_data:
             return
@@ -141,7 +173,8 @@ class ExportMixin:
         self.progress.pack(side=tk.RIGHT)
         self.progress.start(12)
         self.update_idletasks()
-        self._exporting = True
+        self._begin_export()
+        results = queue.Queue()
 
         # Capture on the main thread (see _run_export): the worker must not
         # read self.current_data, which _parse_done may reassign concurrently.
@@ -152,9 +185,9 @@ class ExportMixin:
                 with open(path, 'w', encoding='utf-8') as f:
                     json.dump(data, f, indent=2, ensure_ascii=False,
                               cls=BytesEncoder)
-                self._export_queue.put(("JSON", "", None, path))
+                results.put(("JSON", "", None, path))
             except Exception as exc:
-                self._export_queue.put(("JSON", "", exc, path))
+                results.put(("JSON", "", exc, path))
 
         worker = threading.Thread(target=_worker, daemon=True)
         worker.start()
@@ -163,13 +196,11 @@ class ExportMixin:
             if self._destroyed:
                 return
             try:
-                kind_err, _req, exc, export_path = self._export_queue.get_nowait()
+                kind_err, _req, exc, export_path = results.get_nowait()
             except queue.Empty:
                 self.after(50, _poll)
                 return
-            self.progress.stop()
-            self.progress.pack_forget()
-            self._exporting = False
+            self._end_export()
             if exc is not None:
                 self.status.config(text=_("Export failed"))
                 _live.messagebox.showerror(_("Export Error"), str(exc))
