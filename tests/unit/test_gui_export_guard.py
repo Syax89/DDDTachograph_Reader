@@ -232,3 +232,43 @@ def test_json_export_still_writes_the_file(explorer, monkeypatch, tmp_path):
     assert target.read_text(encoding="utf-8").startswith("{")
     name, (title, message) = explorer._test_dialogs.calls[-1]
     assert (name, title) == ("showinfo", "Export Complete") and "JSON" in message
+
+
+
+def test_failed_poll_registration_starts_no_worker(explorer, monkeypatch, tmp_path):
+    """Second review of #69: the timer is armed before the worker starts, so a
+    failing ``after()`` releases the flag with nothing writing in the background."""
+    started = []
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename",
+                        lambda **_k: str(tmp_path / "a.pdf"))
+    real_after = explorer.after
+
+    def failing_after(ms, func=None, *args):
+        if getattr(func, "__name__", "") == "_poll":
+            raise gui.tk.TclError("cannot schedule")
+        return real_after(ms, func, *args)
+
+    monkeypatch.setattr(explorer, "after", failing_after)
+    with pytest.raises(gui.tk.TclError):
+        explorer._run_export("PDF", ".pdf", [], lambda _d, p: started.append(p))
+    time.sleep(0.1)
+    assert started == [], "no worker may run once the flag is released"
+    assert not explorer._exporting
+
+
+def test_failed_thread_start_cancels_the_poll(explorer, monkeypatch, tmp_path):
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename",
+                        lambda **_k: str(tmp_path / "a.pdf"))
+    cancelled = []
+    real_cancel = explorer.after_cancel
+    monkeypatch.setattr(explorer, "after_cancel",
+                        lambda ident: cancelled.append(ident) or real_cancel(ident))
+
+    def no_thread(_self):
+        raise RuntimeError("can't start new thread")
+
+    monkeypatch.setattr(threading.Thread, "start", no_thread)
+    with pytest.raises(RuntimeError):
+        explorer._run_export("PDF", ".pdf", [], lambda _d, _p: None)
+    assert len(cancelled) == 1
+    assert not explorer._exporting

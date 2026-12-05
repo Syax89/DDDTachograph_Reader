@@ -92,9 +92,6 @@ class ExportMixin:
             except Exception as exc:
                 results.put((kind, requirement, exc, path))
 
-        worker = threading.Thread(target=_worker, daemon=True)
-        worker.start()
-
         def _poll():
             if self._destroyed:
                 return
@@ -121,7 +118,16 @@ class ExportMixin:
                                     _("{kind} saved to:\n{path}").format(
                                         kind=kind_err, path=export_path))
 
-        self.after(50, _poll)
+        # Arm the result poll before the worker exists: if the timer cannot be
+        # registered, no worker writes and the caller releases the flag; if
+        # the worker cannot start, the timer is cancelled (review of #69).
+        poll_id = self.after(50, _poll)
+        worker = threading.Thread(target=_worker, daemon=True)
+        try:
+            worker.start()
+        except BaseException:
+            self.after_cancel(poll_id)
+            raise
 
     def _export_pdf(self):
         self._run_export("PDF", ".pdf", [(_("PDF Document"), "*.pdf")],
