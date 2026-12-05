@@ -47,7 +47,7 @@ Cite EUR-Lex (CELEX number) and mark anything not checked against the text as an
 - Implementing Reg. (EU) 2021/1228 — amends Annex IC: smart tachograph **version 2** ("G2.2": border crossings, load/unload, OSNMA, new records)
 - Implementing Reg. (EU) 2023/980 — amends Annex IC and 2021/1228: the *transitional* version 2 tachograph and its use of Galileo OSNMA; not the V2 specification itself
 - Reg. (EC) No 561/2006 (as amended by 2020/1054 and 2024/1258) — driving times, breaks, rest (`core/analysis/regulation_561.py`)
-- Reg. (EU) No 581/2010 — maximum download periods: 28 days driver card, 90 days vehicle unit
+- Reg. (EU) No 581/2010 — maximum download periods: 28 days driver card, 90 days vehicle unit, counting only days with a recorded activity (recital 3)
 
 ## Coverage guarantee
 Every tracked `.ddd` sample in `DDD/` is parsed with full byte coverage. `DeterministicParser._classify_gaps()` sweeps any bytes missed by the structural walk, classifying them as padding or tracked unknown ranges. Shared interval merging via `core/utils/coverage.merge_intervals()`. Coverage audit: `python3 scripts/coverage_audit.py`.

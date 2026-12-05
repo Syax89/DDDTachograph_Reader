@@ -69,7 +69,7 @@ The parser is deterministic-first and resilient: it decodes according to the EU 
 
 ### Does the tool check driving-time rules (EU 561/2006)?
 
-Only as an option, and only indicatively. The tool is first a **parser and integrity validator**. The command line adds an indicative analysis of a driver card against the driving-time, break and rest rules of Regulation (EC) No 561/2006 (`--rules`, and the monthly `--period-report`): see the [CLI guide](cli_guide.md). Results where the card cannot decide — unrecorded periods, out-of-scope driving, ferry/train crossings, derogations whose conditions are not recorded — are reported as *indeterminate*, never as infringements. It is not type-approved control software, its results have no legal value, and it does not estimate fines. The window does not show this analysis.
+Only as an option, and only indicatively. The tool is first a **parser and integrity validator**. The command line adds an indicative analysis of a driver card against the driving-time, break and rest rules of Regulation (EC) No 561/2006 (`--rules`, and the monthly `--period-report`): see the [CLI guide](cli_guide.md). Results the card cannot decide — for example periods it did not record, or driving in crew (multi-manning) mode — are reported as *indeterminate*, never as infringements; the report lists the provisions it does not model. It is not type-approved control software, its results have no legal value, and it does not estimate fines. The window does not show this analysis.
 
 ---
 
