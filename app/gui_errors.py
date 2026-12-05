@@ -22,6 +22,14 @@ from app.i18n import _
 #: The technical line is for a bug report, not for reading: one line, capped.
 _DETAIL_MAX = 300
 
+#: A file extension: one to eight letters and digits with at least one
+#: letter (``.ddd``, ``.xlsx``, ``.7z``). "2.5" has no letter, so "1.5/2.5" is
+#: not a path.
+_EXTENSION = r"""\.(?=[A-Za-z0-9]{0,7}[A-Za-z])[A-Za-z0-9]{1,8}\b"""
+#: Characters that never start or end a relative path component: brackets
+#: around a path ("failed (rossi/a.ddd)") stay where they are.
+_NOT_IN_RELATIVE = r"""\s'"\\/:()\[\]{}<>"""
+
 #: A quoted string that contains a path separator: ``'/home/x/a.xlsx'``,
 #: ``"C:\\Users\\x\\a.xlsx"``. Quoted first, because a quoted path may hold
 #: spaces ("My Documents") that the unquoted patterns below stop at. Only a
@@ -30,29 +38,41 @@ _DETAIL_MAX = 300
 _QUOTED_PATH = re.compile(r"""(['"])([^'"\n]*[\\/][^'"\n]*)\1""")
 #: What makes a quoted string a path: an absolute start (``/``, ``~/``,
 #: ``X:\`` or ``X:/``, ``\\``), a ``./`` or ``../`` start, or at least one
-#: folder and a last component with a file extension that starts with a letter.
+#: folder and a last component with a file extension.
 _QUOTED_IS_PATH = re.compile(
     r"""(?:~?/|[A-Za-z]:[\\/]|\\\\|\.{1,2}[\\/]).*"""
-    r"""|(?:[^\\/:]+[\\/]+)+[^\\/:]*\.[A-Za-z][A-Za-z0-9]{0,7}""", re.DOTALL)
+    r"""|(?:[^\\/:]+[\\/]+)+[^\\/:]*?""" + _EXTENSION, re.DOTALL)
 #: Unquoted absolute paths: POSIX (``/a/b``, ``~/a``), a Windows drive
 #: (``C:\a``, ``C:/a``) and UNC (``\\server\share``). A folder may hold
 #: spaces ("Mario Rossi/") as long as a separator follows it; the last
-#: component may not, since nothing marks where it ends.
+#: component may not, since nothing marks where it ends. A folder never
+#: holds ":" and never continues over the word "to" or "->", so two paths in
+#: one message ("copy /a/x.ddd to C:\b\y.ddd") are cut one by one.
 _BARE_PATH = re.compile(
     r"""(?<![\w.:/\\])(?:~?/|[A-Za-z]:[\\/]|\\\\)"""
-    r"""(?:[^\s'"\\/]+(?: +[^\s'"\\/]+)*[\\/]+)*[^\s'"\\/]*""")
+    r"""(?:[^\s'"\\/:]+(?: +(?!(?:to|->) )[^\s'"\\/:]+)*[\\/]+)*[^\s'"\\/]*""")
 #: Unquoted relative paths that start with ``./`` or ``../`` (``.\`` and
 #: ``..\`` too): the dots say it is a path, so any last component is cut.
 _DOT_RELATIVE_PATH = re.compile(
-    r"""(?<![\w.:/\\])\.{1,2}[\\/]+(?:[^\s'"\\/:]+[\\/]+)*[^\s'"\\/:]*""")
+    r"""(?<![\w.:/\\])\.{1,2}[\\/]+(?:[^""" + _NOT_IN_RELATIVE + r"""]+[\\/]+)*"""
+    r"""[^""" + _NOT_IN_RELATIVE + r"""]*""")
 #: Other unquoted relative paths: at least one folder and a last component
-#: with a file extension that starts with a letter (``rossi/AB123CD/c.ddd``,
-#: ``rossi\AB123CD\c.ddd``). Without the extension "0x40/0x80" and "3/4" would
-#: be paths too; a URL is left alone because its parts follow ``:`` or ``/``.
-#: A relative folder with a space keeps the words before the space: only
-#: absolute paths have a start that tells where such a folder begins.
+#: with a file extension (``rossi/AB123CD/c.ddd``, ``rossi\AB123CD\c.ddd``).
+#: Without the extension "0x40/0x80" and "3/4" would be paths too; a URL is
+#: left alone because its parts follow ``:`` or ``/``.
 _RELATIVE_PATH = re.compile(
-    r"""(?<![\w.:/\\~-])(?:[^\s'"\\/:]+[\\/]+)+[^\s'"\\/:]*?\.[A-Za-z][A-Za-z0-9]{0,7}\b""")
+    r"""(?<![\w.:/\\~-])(?:[^""" + _NOT_IN_RELATIVE + r"""]+[\\/]+)+"""
+    r"""[^""" + _NOT_IN_RELATIVE + r"""]*?""" + _EXTENSION)
+
+# Known limits of the patterns, none of which shows a folder name:
+# * Without the known path (see _without_folders), a relative folder with a
+#   space keeps the words before the space: "Mario Rossi/x.ddd" becomes
+#   "Mario x.ddd". The callers pass the path of the file in use, so the real
+#   cases are cut whole before any pattern runs.
+# * An unquoted absolute path whose *last* component holds a space is cut at
+#   the space ("/a/My file.ddd" becomes "My file.ddd": the name, no folder).
+# * A relative path without "./" and without an extension stays as it is
+#   ("rossi/notes"): with no mark of a path, it cannot be told from "TCP/IP".
 
 
 def _basename(path):
@@ -60,21 +80,53 @@ def _basename(path):
     return re.split(r"[\\/]+", path.rstrip("\\/"))[-1]
 
 
-def _without_folders(text, error=None):
+def _cut_known(text, path):
+    """*text* with *path* (its tails, and its folder alone) cut, in every spelling.
+
+    The callers know the path of the file in use; replacing it first catches
+    the forms no pattern can delimit (a folder with spaces, no extension).
+    """
+    if isinstance(path, bytes):
+        path = os.fsdecode(path)
+    if not isinstance(path, str) or not path:
+        return text
+    name = _basename(path)
+    folder = path[:len(path) - len(name)].rstrip("\\/")
+    # The whole path, then each shorter tail that still has a folder
+    # ("Mario Rossi/AB123CD/card.ddd" of "/home/Mario Rossi/AB123CD/card.ddd"):
+    # a message may name the file relative to the working folder.
+    parts = [part for part in re.split(r"[\\/]+", path) if part]
+    spellings = [path] + ["/".join(parts[i:]) for i in range(len(parts) - 1)]
+    for spelling in sorted({form for whole in spellings
+                            for form in (whole, whole.replace("/", "\\"),
+                                         whole.replace("\\", "/"))},
+                           key=len, reverse=True):
+        text = text.replace(repr(spelling), repr(name)).replace(spelling, name)
+    if folder and _basename(folder):
+        # The folder on its own ("cannot write to /home/rossi/AB123CD"): the
+        # file name would be wrong there, so it becomes an ellipsis.
+        for spelling in {folder, folder.replace("\\", "/"), folder.replace("/", "\\")}:
+            text = text.replace(repr(spelling), repr("\u2026")).replace(spelling, "\u2026")
+    return text
+
+
+def _without_folders(text, error=None, known_path=None):
     """*text* with every path cut to its file name.
 
     A folder can name the driver or the vehicle
     (``/home/rossi/AB123CD/report.xlsx``), and the dialog is often shown on a
     shared screen or pasted into a bug report. The exception type, the errno
     and the file name stay: they are what support needs.
+
+    In order: the path of the file in use (*known_path*, from the caller),
+    the exception's ``filename``/``filename2``, quoted paths, then unquoted
+    absolute and relative paths.
     """
+    text = _cut_known(text, known_path)
     if isinstance(error, OSError):
         for path in (error.filename, error.filename2):
-            if isinstance(path, bytes):
-                path = os.fsdecode(path)
-            if isinstance(path, str) and path:
-                name = _basename(path)
-                text = text.replace(repr(path), repr(name)).replace(path, name)
+            text = _cut_known(text, path) if path != known_path else text
+
     def _quoted(match):
         quote, content = match.group(1), match.group(2)
         if not _QUOTED_IS_PATH.fullmatch(content):
@@ -87,17 +139,18 @@ def _without_folders(text, error=None):
     return text
 
 
-def technical_detail(error):
+def technical_detail(error, path=None):
     """One line describing *error* (an exception or an engine message).
 
-    No folder ever reaches it: see :func:`_without_folders`.
+    *path* is the file in use, when the caller knows it. No folder ever
+    reaches the line: see :func:`_without_folders`.
     """
     if isinstance(error, BaseException):
-        text = _without_folders(str(error).strip(), error)
+        text = _without_folders(str(error).strip(), error, path)
         name = type(error).__name__
         text = f"{name}: {text}" if text else name
     else:
-        text = _without_folders(str(error or "").strip())
+        text = _without_folders(str(error or "").strip(), known_path=path)
     text = " ".join(text.split())
     if len(text) > _DETAIL_MAX:
         text = text[:_DETAIL_MAX - 1] + "…"
@@ -163,7 +216,7 @@ _ENGINE_EXCEPTIONS = {
 }
 
 
-def read_error_message(error, filename=None):
+def read_error_message(error, filename=None, path=None):
     """Dialog text for a file that could not be opened.
 
     *error* is an exception raised by the parse, an engine ``parse_error``
@@ -174,26 +227,26 @@ def read_error_message(error, filename=None):
         if reason is None:
             stand_in = _ENGINE_EXCEPTIONS.get(str(error.get("exception_type") or ""))
             reason = _os_reason(stand_in, writing=False) if stand_in else None
-        detail = technical_detail(error.get("message") or error.get("code") or "")
+        detail = technical_detail(error.get("message") or error.get("code") or "", path)
     elif isinstance(error, BaseException):
         reason = _os_reason(error, writing=False)
-        detail = technical_detail(error)
+        detail = technical_detail(error, path)
     else:
-        reason, detail = None, technical_detail(error)
+        reason, detail = None, technical_detail(error, path)
     return _compose(_("The file could not be read."), reason, detail, filename)
 
 
-def export_error_message(error, filename=None):
+def export_error_message(error, filename=None, path=None):
     """Dialog text for an export that could not be saved."""
     return _compose(_("The export could not be saved."),
                     _os_reason(error, writing=True),
-                    technical_detail(error), filename)
+                    technical_detail(error, path), filename)
 
 
-def render_error_message(error, filename=None):
+def render_error_message(error, filename=None, path=None):
     """Dialog text for a parsed file whose display failed."""
     return _compose(_("The file was read, but it could not be displayed "
-                      "completely."), None, technical_detail(error), filename)
+                      "completely."), None, technical_detail(error, path), filename)
 
 
 def is_packaged():
