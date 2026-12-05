@@ -203,6 +203,51 @@ def verify_cvc_chain_link(child, parent_pub, parent_hash):
     return _verify_ecdsa(parent_pub, parent_hash, child["signature"], child["body_tlv"])
 
 
+def is_synthetic_car(reference):
+    """True for a trust-store reference that is not a certificate's real CAR.
+
+    Keys loaded without a CVC (raw points, SPKI/X.509 keys) are registered by
+    :meth:`core.crypto.signature.SignatureValidator._g2_erca_keys` under
+    ``<sha256 prefix>:<curve name>``. A CAR read from a CVC is a hex string and
+    never holds the colon.
+    """
+    return isinstance(reference, str) and ":" in reference
+
+
+def anchor_msca(msca, erca_keys):
+    """Anchor a parsed MSCA certificate to the ERCA trust store.
+
+    Returns ``(anchored, warning)``.
+
+    The MSCA's CAR names the root (or link) key that signed it (Annex IC
+    Appendix 11, CSM_138: the CAR of a certificate equals the CHR of its
+    issuer's certificate). So:
+
+    * a key registered under that CAR decides alone. If it does not verify
+      the MSCA, the anchor fails and ``warning`` says the trust store may hold
+      a wrong key for that reference; no other root is tried;
+    * only when no key carries that CAR are the keys without a real CAR (raw
+      points, SPKI/X.509 keys) tried, one by one;
+    * a key under a different real CAR is never tried: it cannot be the
+      issuer the MSCA names.
+    """
+    car = (msca or {}).get("car")
+    matched = erca_keys.get(car) if car else None
+    if matched is not None:
+        pub, hash_algo = matched
+        if pub is not None and verify_cvc_chain_link(msca, pub, hash_algo):
+            return True, None
+        return False, (
+            f"the trusted key registered under CAR {car} does not verify the "
+            "MSCA certificate: the trust store may hold a wrong key for this "
+            "reference")
+    for reference, (pub, hash_algo) in erca_keys.items():
+        if (is_synthetic_car(reference) and pub is not None
+                and verify_cvc_chain_link(msca, pub, hash_algo)):
+            return True, None
+    return False, None
+
+
 _CERT_ROLES = {0x04: "MemberState (MSCA)", 0x0F: "Vehicle Unit (VU)"}
 
 
@@ -355,6 +400,7 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
          "unsigned_bytes": int,       # only when bytes sit outside every section
          "unsigned_ranges": [[s, e]], # byte ranges covered by no signature
          "certificate_temporal_validity": {"msca": ..., "vu": ...},
+         "anchor_warning": str,       # only when the key under the MSCA's CAR fails
          "summary": str,
        }
 
@@ -401,18 +447,16 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
                     msca, verification_time)
                 msca_pub, msca_hash = cvc_public_key(msca)
                 report["msca_to_vu"] = verify_cvc_chain_link(vu, msca_pub, msca_hash)
-                # Optional root anchor: verify the MSCA cert against a supplied
-                # ERCA key. Prefer the key matching the MSCA's CAR, but fall
-                # back to trying every registered root (raw points carry a
-                # synthetic CAR that can never match the real KID).
+                # Optional root anchor: the key registered under the MSCA's
+                # CAR decides; keys without a real CAR are tried only when no
+                # key carries it (anchor_msca).
                 if erca_keys:
                     anchor_attempted = True
-                    matched = erca_keys.get(msca.get("car"))
-                    candidates = [matched] if matched else list(erca_keys.values())
-                    for erca_pub, erca_hash in candidates:
-                        if verify_cvc_chain_link(msca, erca_pub, erca_hash):
-                            report["root_anchored"] = True
-                            break
+                    anchored, warning = anchor_msca(msca, erca_keys)
+                    report["root_anchored"] = anchored
+                    if warning:
+                        report["anchor_warning"] = warning
+                        _log.warning("VU download: ERCA-2 anchor failed: %s", warning)
 
         # Per-TREP data signatures, verified with the VU public key. Every
         # section must carry its own signature: accepting a signed subset would
@@ -509,6 +553,9 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
             # anchor *failed*, it is not absent. Mirrors _validate_g2_cvc_chain's
             # "no ERCA root" vs "ERCA anchor FAILED" distinction.
             anchor = "root not anchored (ERCA-2 anchor failed)"
+            if report.get("anchor_warning"):
+                anchor = ("root not anchored (ERCA-2 anchor failed: "
+                          + report["anchor_warning"] + ")")
         elif erca_keys:
             # Keys were supplied but no MSCA certificate could be parsed, so no
             # anchor was attempted — do not claim it failed.
