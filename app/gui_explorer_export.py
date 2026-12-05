@@ -48,18 +48,36 @@ class ExportMixin:
                                    _("{kind} export is unavailable. {requirement}").format(
                                        kind=kind, requirement=requirement).strip())
             return
-        path = _live.filedialog.asksaveasfilename(
-            defaultextension=extension,
-            filetypes=filetypes + [(_("All Files"), "*.*")],
-            initialfile=os.path.splitext(os.path.basename(self.current_file))[0]
-            + "_export" + extension)
-        if not path:
-            return
-        self.status.config(text=_("Exporting to {kind}\u2026").format(kind=kind))
+        # The busy flag is taken before the picker, not after it: the picker
+        # and update_idletasks() both run the event loop, and a second export
+        # request delivered there must already be refused (review of #69).
+        self._begin_export()
+        try:
+            path = _live.filedialog.asksaveasfilename(
+                defaultextension=extension,
+                filetypes=filetypes + [(_("All Files"), "*.*")],
+                initialfile=os.path.splitext(os.path.basename(self.current_file))[0]
+                + "_export" + extension)
+            if not path:
+                self._end_export()
+                return
+            self._start_export_worker(
+                _("Exporting to {kind}\u2026").format(kind=kind),
+                kind, requirement, path, lambda data: export_fn(data, path))
+        except BaseException:
+            self._end_export()
+            raise
+
+    def _start_export_worker(self, status_text, kind, requirement, path, write):
+        """Show the busy state, start *write(data)* on a worker, poll its result.
+
+        Called with the export flag already held; a failure before the worker
+        runs propagates to the caller, which releases the flag.
+        """
+        self.status.config(text=status_text)
         self.progress.pack(side=tk.RIGHT)
         self.progress.start(12)
         self.update_idletasks()
-        self._begin_export()
         results = queue.Queue()
 
         # Capture on the main thread: the worker must serialize the data this
@@ -69,7 +87,7 @@ class ExportMixin:
 
         def _worker():
             try:
-                export_fn(data, path)
+                write(data)
                 results.put((kind, requirement, None, path))
             except Exception as exc:
                 results.put((kind, requirement, exc, path))
@@ -163,52 +181,24 @@ class ExportMixin:
             return
         if not self.current_data:
             return
-        path = _live.filedialog.asksaveasfilename(
-            defaultextension=".json",
-            filetypes=[(_("JSON Files"), "*.json"), (_("All Files"), "*.*")],
-            initialfile=os.path.splitext(os.path.basename(self.current_file))[0] + "_export.json")
-        if not path:
-            return
-        self.status.config(text=_("Exporting to JSON\u2026"))
-        self.progress.pack(side=tk.RIGHT)
-        self.progress.start(12)
-        self.update_idletasks()
-        self._begin_export()
-        results = queue.Queue()
+        self._begin_export()          # before the picker (see _run_export)
+        try:
+            path = _live.filedialog.asksaveasfilename(
+                defaultextension=".json",
+                filetypes=[(_("JSON Files"), "*.json"), (_("All Files"), "*.*")],
+                initialfile=os.path.splitext(
+                    os.path.basename(self.current_file))[0] + "_export.json")
+            if not path:
+                self._end_export()
+                return
 
-        # Capture on the main thread (see _run_export): the worker must not
-        # read self.current_data, which _parse_done may reassign concurrently.
-        data = self.current_data
-
-        def _worker():
-            try:
+            def write(data):
                 with open(path, 'w', encoding='utf-8') as f:
                     json.dump(data, f, indent=2, ensure_ascii=False,
                               cls=BytesEncoder)
-                results.put(("JSON", "", None, path))
-            except Exception as exc:
-                results.put(("JSON", "", exc, path))
 
-        worker = threading.Thread(target=_worker, daemon=True)
-        worker.start()
-
-        def _poll():
-            if self._destroyed:
-                return
-            try:
-                kind_err, _req, exc, export_path = results.get_nowait()
-            except queue.Empty:
-                self.after(50, _poll)
-                return
+            self._start_export_worker(_("Exporting to JSON\u2026"), "JSON", "",
+                                      path, write)
+        except BaseException:
             self._end_export()
-            if exc is not None:
-                self.status.config(text=_("Export failed"))
-                _live.messagebox.showerror(_("Export Error"), str(exc))
-            else:
-                self.status.config(text=_("Exported: {filename}").format(
-                    filename=os.path.basename(export_path)))
-                _live.messagebox.showinfo(_("Export Complete"),
-                                    _("{kind} saved to:\n{path}").format(
-                                        kind=kind_err, path=export_path))
-
-        self.after(50, _poll)
+            raise
