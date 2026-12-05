@@ -2618,3 +2618,9 @@ msgstr "Die Zertifikate am Anfang des Abschnitts sind nicht signiert: Sie authen
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Siehe Sicherheit & Zertifikate: Die Prüfung der EF-Signaturen prüft nicht die Zertifikatskette."
+
+msgid "File not recognised"
+msgstr "Datei nicht erkannt"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nIn dieser Datei wurden keine Tachographendaten gefunden. Öffnen Sie eine .ddd-Datei, die von einer Fahrerkarte oder einem Fahrzeuggerät heruntergeladen wurde. Wenn es sich um eine solche Datei handelt, ist sie möglicherweise beschädigt."

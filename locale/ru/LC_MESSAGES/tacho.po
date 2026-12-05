@@ -2618,3 +2618,9 @@ msgstr "Сертификаты в начале раздела не подпис�
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "См. Безопасность и сертификаты: проверка подписей EF не проверяет цепочку сертификатов."
+
+msgid "File not recognised"
+msgstr "Файл не распознан"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nВ этом файле не найдено данных тахографа. Откройте файл .ddd, выгруженный с карты водителя или из бортового блока. Если это такой файл, возможно, он повреждён."

@@ -25,6 +25,27 @@ from app.gui_base import (  # noqa: F401
     tk,
     traceback,
 )
+from core.parser.origin_detector import has_tachograph_content
+
+
+def _not_a_tachograph(data):
+    """Whether a parse result decoded bytes but no tachograph record at all.
+
+    The structural walk files every byte it cannot bind under a generic or
+    *Unknown* tag, so a PDF, a photo or a text file renamed ``.ddd`` "parses"
+    without a parse error and used to be shown as a G1 driver card. The test is
+    the CLI's own (``app/cli.py`` ``_has_tachograph_structure``): a card-only,
+    VU-only or certificate record is what every real download carries. A result
+    with no decoded tag at all is left to the existing empty-result check, and
+    one whose tag table is not the engine's shape is not judged here.
+    """
+    raw_tags = (data or {}).get("raw_tags")
+    if not raw_tags:
+        return False
+    try:
+        return not has_tachograph_content(data)
+    except (TypeError, AttributeError):
+        return False
 
 
 class LoadMixin:
@@ -108,9 +129,25 @@ class LoadMixin:
             return
         if error is not None:
             self._parse_error(error)
+        elif _not_a_tachograph(data):
+            self._refuse_unrecognised(path)
         else:
             load_trace.event("parse_result_delivered")
             self._parse_done(data, path)
+
+    def _refuse_unrecognised(self, path):
+        """A parse that found no tachograph record: refuse it in plain words.
+
+        Never announce arbitrary bytes as a driver card, and never add them to
+        Recent files (only ``_parse_done`` records a file). A previously loaded
+        file stays on screen and exportable, as after any failed open.
+        """
+        self._parse_error(
+            _("{filename}\n\nNo tachograph data was found in this file. "
+              "Open a .ddd file downloaded from a driver card or a vehicle "
+              "unit. If this is such a file, it may be damaged.").format(
+                  filename=os.path.basename(path)),
+            title=_("File not recognised"))
 
     def _resume_gc(self):
         """Undo ``_gc_pause`` once (idempotent)."""
@@ -217,11 +254,11 @@ class LoadMixin:
         self._integrity_file = ""
         self.title(f"Tacho Explorer v{__version__}")
 
-    def _parse_error(self, msg):
+    def _parse_error(self, msg, title=None):
         self._finish_parse()
         self._reset_file_display()
         try:
-            _live.messagebox.showerror(_("Parsing Error"), str(msg))
+            _live.messagebox.showerror(title or _("Parsing Error"), str(msg))
         except Exception:
             pass
         if self.current_data:

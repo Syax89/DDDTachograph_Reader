@@ -2618,3 +2618,9 @@ msgstr "De certificaten aan het begin van de sectie zijn niet ondertekend: ze au
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Zie Beveiliging en certificaten: de controle van de EF-handtekeningen controleert de certificaatketen niet."
+
+msgid "File not recognised"
+msgstr "Bestand niet herkend"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nIn dit bestand zijn geen tachograafgegevens gevonden. Open een .ddd-bestand dat is gedownload van een bestuurderskaart of een voertuigunit. Als dit zo'n bestand is, is het mogelijk beschadigd."
