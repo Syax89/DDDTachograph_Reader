@@ -2783,3 +2783,16 @@ msgstr "Forritið athugar mörk aksturs og hvíldar samkvæmt reglugerð (EB) nr
 
 msgid "What is not assessed ›"
 msgstr "Hvað er ekki metið ›"
+
+msgid "Data incomplete"
+msgstr "Ófullkomin gögn"
+
+msgid "Not all signatures checked"
+msgstr "Ekki allar undirskriftir athugaðar"
+
+msgid "Signatures verified"
+msgstr "Undirskriftir staðfestar"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Tæknileg athugun, ekki opinber sannprófun; afturköllun skilríkja er ekki athuguð."

@@ -2783,3 +2783,16 @@ msgstr "Das Programm prüft die Lenk- und Ruhezeitgrenzen der Verordnung (EG) Nr
 
 msgid "What is not assessed ›"
 msgstr "Was nicht bewertet wird ›"
+
+msgid "Data incomplete"
+msgstr "Daten unvollständig"
+
+msgid "Not all signatures checked"
+msgstr "Nicht alle Signaturen geprüft"
+
+msgid "Signatures verified"
+msgstr "Signaturen verifiziert"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Technische Prüfung, keine amtliche Überprüfung; Widerruf von Zertifikaten nicht geprüft."

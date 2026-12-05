@@ -2783,3 +2783,16 @@ msgstr "Programi kontrollon kufijtë e drejtimit dhe të pushimit të Rregullore
 
 msgid "What is not assessed ›"
 msgstr "Çfarë nuk vlerësohet ›"
+
+msgid "Data incomplete"
+msgstr "Të dhëna të paplota"
+
+msgid "Not all signatures checked"
+msgstr "Jo të gjitha nënshkrimet u kontrolluan"
+
+msgid "Signatures verified"
+msgstr "Nënshkrimet u verifikuan"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Kontroll teknik, jo verifikim zyrtar; revokimi i certifikatave nuk kontrollohet."

@@ -39,11 +39,24 @@ from app.gui_base import (  # noqa: F401
     tk,
     tkfont,
 )
+from app.integrity_findings import (
+    CATEGORY_INCOMPLETE,
+    CATEGORY_MISMATCH,
+    CATEGORY_UNCHECKED,
+    KIND_INCOMPLETE,
+    KIND_MISMATCH,
+    KIND_UNCHECKED,
+    category_label,
+    integrity_findings,
+    signature_category,
+)
 
 
-_KIND_INCOMPLETE = "incomplete"
-_KIND_MISMATCH = "mismatch"
-_KIND_UNCHECKED = "unchecked"
+#: The kinds of problem, defined with the verdict they make
+#: (:mod:`app.integrity_findings`).
+_KIND_INCOMPLETE = KIND_INCOMPLETE
+_KIND_MISMATCH = KIND_MISMATCH
+_KIND_UNCHECKED = KIND_UNCHECKED
 
 
 def _integrity_message(header, kinds, bullets):
@@ -78,214 +91,15 @@ def _integrity_message(header, kinds, bullets):
     return header + "\n\n".join(parts)
 
 
-def _ef_crypto_failures(efv):
-    """EF signatures that were computed and did not match.
-
-    The verifier's ``failed`` counter also includes "incomplete" pairs (data or
-    signature record missing or duplicated). Without per-EF results the count
-    cannot be split, so nothing is claimed to be a mismatch.
-    """
-    return sum(1 for result in efv.get("ef_results") or []
-               if result.get("status") == "failed")
-
-
 class StatusMixin:
     """Integrity verdict, warning banner and the status bar."""
 
     def _check_integrity(self, data, path):
             """Warn the user when a file shows signs of corruption or data loss."""
-            meta = data.get("metadata", {})
-            warnings = []
-            # What kind of problem each bullet is, for the plain sentences put
-            # above the technical list (see _integrity_message).
-            kinds = set()
-
-            trep = meta.get("trep_report") or {}
-            if trep and trep.get("is_partial"):
-                kinds.add(_KIND_INCOMPLETE)
-                warnings.append(
-                    f"\u2022 Download completeness: "
-                    f"{trep.get('mandatory_ok', 0)}/{trep.get('mandatory_total', 0)} "
-                    f"mandatory section(s) read ({trep.get('completeness_pct', 0)}%)")
-                missing = trep.get("mandatory_missing") or []
-                if missing:
-                    warnings.append(
-                        "\u2022 Missing mandatory section(s): "
-                        + ", ".join(t["name"] for t in missing))
-                suspect = trep.get("decoded_suspect") or []
-                if suspect:
-                    warnings.append(
-                        "\u2022 Corrupted/implausible section(s) (data discarded): "
-                        + ", ".join(t["name"] for t in suspect))
-                if not trep.get("complete_walk", True):
-                    # Single source: the bullet text (including the schema-violation
-                    # explanation) comes from _integrity_bullets, which the tests
-                    # call too. A walk that consumed every byte but found a section
-                    # whose array list differs from Appendix 7 must say THAT.
-                    shared, _notices = _integrity_bullets(data)
-                    structure = [b for b in shared
-                                 if "schema violation" in b
-                                 or "did not reach the end of file" in b]
-                    if structure:
-                        warnings.extend(b for b in structure if b not in warnings)
-                    else:
-                        warnings.append(
-                            "\u2022 The structural walk did not reach the end of file")
-
-            salvaged = meta.get("salvage_recovered")
-            if salvaged:
-                kinds.add(_KIND_INCOMPLETE)
-                warnings.append(
-                    "\u2022 Data recovered from damaged regions (low confidence): "
-                    + ", ".join(salvaged))
-
-            for pw in meta.get("parse_warnings") or []:
-                if isinstance(pw, dict):
-                    kinds.add(_KIND_INCOMPLETE)
-                    warnings.append(
-                        f"\u2022 Parsing phase '{pw.get('phase', '?')}' failed: "
-                        f"{pw.get('message', 'unknown error')} "
-                        f"(partial data shown)")
-
-            heuristic = meta.get("heuristic_fields") or {}
-            if heuristic:
-                kinds.add(_KIND_INCOMPLETE)
-                sections = ", ".join(sorted(heuristic.keys()))
-                warnings.append(
-                    f"\u2022 Some values were recovered heuristically (low "
-                    f"confidence), not by deterministic spec parsing: {sections}")
-
-            cov_report = data.get("coverage") or {}
-
-            # Cryptographic validation: how much of the decoded data is signature-
-            # verified vs. not (more meaningful than raw byte coverage).
-            sv = data.get("signature_verification") or {}
-            treps = sv.get("treps") or []
-            if treps:
-                # Reuse the verifier's own accounting (app/engine.py for G1,
-                # core/crypto/vu_signature.py for G2). TREP 0x11/0x14 sensor
-                # sections carry signature_valid=None ("signature not applicable")
-                # and must not be recounted over len(treps): doing so produced a
-                # spurious warning on a fully verified G1 VU download.
-                if not sv.get("all_treps_valid"):
-                    kinds.add(_KIND_UNCHECKED)
-                    warnings.append(
-                        f"\u2022 VU sections validated: "
-                        f"{sv.get('summary') or 'not all sections were validated'}")
-            elif sv.get("available") is False:
-                kinds.add(_KIND_UNCHECKED)
-                warnings.append(
-                    "\u2022 VU sections validated: 0 \u2014 signatures could not be "
-                    "verified (VU public key unavailable)")
-
-            efv = data.get("ef_signature_verification") or {}
-            ef_results = efv.get("ef_results") or []
-            if ef_results:
-                ef_ok = sum(1 for e in ef_results if e.get("status") == "verified")
-                ef_total = len(ef_results)
-                if ef_ok < ef_total:
-                    kinds.add(_KIND_UNCHECKED)
-                    warnings.append(
-                        f"\u2022 Card data validated: {ef_ok}/{ef_total} EF "
-                        f"signature(s) verified; {ef_total - ef_ok} NOT validated")
-
-            unknown = cov_report.get("classifications", {}).get("Unknown", 0)
-            if unknown > 0:
-                kinds.add(_KIND_INCOMPLETE)
-                warnings.append(
-                    f"\u2022 {unknown:,} bytes classified as Unknown (unparseable)")
-
-            uncovered = cov_report.get("uncovered_ranges") or []
-            if uncovered:
-                kinds.add(_KIND_INCOMPLETE)
-                warnings.append(
-                    f"\u2022 {len(uncovered)} uncovered byte range(s) in the file")
-
-            decoder_failures = meta.get("decoder_failure_count", 0)
-            if decoder_failures > 0:
-                kinds.add(_KIND_INCOMPLETE)
-                warnings.append(
-                    f"\u2022 {decoder_failures} decoder(s) failed during parsing")
-
-            integrity = meta.get("integrity_check", "")
-            if "Error" in integrity:
-                kinds.add(_KIND_UNCHECKED)
-                warnings.append(f"\u2022 Integrity check: {integrity}")
-            elif "Incomplete" in integrity:
-                kinds.add(_KIND_UNCHECKED)
-                warnings.append(f"\u2022 Certificate chain: {integrity}")
-
-            efv = data.get("ef_signature_verification") or {}
-            ef_failed = efv.get("failed", 0)
-            if ef_failed:
-                # ``failed`` also counts EFs whose data or signature record is
-                # missing or duplicated ("incomplete"): those could not be
-                # checked, they did not fail a check. Only a signature that was
-                # computed and did not match is a mismatch, and each group gets
-                # its own technical line (the incomplete one names the cause).
-                crypto_failed = _ef_crypto_failures(efv)
-                incomplete = [r for r in efv.get("ef_results") or []
-                              if r.get("status") == "incomplete"]
-                if crypto_failed:
-                    kinds.add(_KIND_MISMATCH)
-                    warnings.append(
-                        f"\u2022 EF data signatures: {crypto_failed} failed verification")
-                if incomplete:
-                    kinds.add(_KIND_UNCHECKED)
-                    causes = ", ".join(sorted({str(r.get("reason") or "incomplete")
-                                               for r in incomplete}))
-                    warnings.append(
-                        f"\u2022 EF data signatures: {len(incomplete)} not checked "
-                        f"({causes})")
-                unexplained = ef_failed - crypto_failed - len(incomplete)
-                if unexplained > 0:
-                    # A counter without per-EF results: report the number as
-                    # the verifier gave it, without claiming a mismatch.
-                    kinds.add(_KIND_UNCHECKED)
-                    warnings.append(
-                        f"\u2022 EF data signatures: {unexplained} failed or "
-                        f"incomplete (no per-EF details)")
-            ef_skipped = efv.get("skipped", 0)
-            if ef_skipped:
-                kinds.add(_KIND_UNCHECKED)
-                warnings.append(
-                    f"\u2022 Card data signatures: {ef_skipped} EF signature(s) not checked")
-            if (meta.get("is_vu") is not True and integrity_verdict(data) != VERDICT_VERIFIED
-                    and not ef_failed and not ef_skipped):
-                kinds.add(_KIND_UNCHECKED)
-                warnings.append(f"\u2022 Card integrity: {self._integrity_label(data)}")
-
-            sv = data.get("signature_verification") or {}
-            if sv.get("available") and not sv.get("msca_to_vu"):
-                kinds.add(_KIND_UNCHECKED)
-                warnings.append("\u2022 VU signature: MSCA\u2192VU chain NOT verified")
-            if sv.get("available") and not sv.get("root_anchored"):
-                kinds.add(_KIND_UNCHECKED)
-                warnings.append("\u2022 VU signature: root ERCA key absent (not anchored)")
-            # A TREP verdict of False with a ``reason`` was not checked (signature
-            # record missing, duplicated or not last, VU key not available,
-            # signature not usable); one without a reason is an ECDSA/RSA check
-            # that really failed.
-            trep_false = [t for t in (sv.get("treps") or [])
-                          if t.get("signature_valid") is False]
-            trep_failed = sum(1 for t in trep_false if not t.get("reason"))
-            trep_structural = [t for t in trep_false if t.get("reason")]
-            if trep_failed:
-                kinds.add(_KIND_MISMATCH)
-                warnings.append(f"\u2022 VU signatures: {trep_failed} TREP section(s) failed")
-            if trep_structural:
-                kinds.add(_KIND_UNCHECKED)
-                reasons = ", ".join(sorted({str(t["reason"]) for t in trep_structural}))
-                warnings.append(
-                    f"\u2022 VU signatures: {len(trep_structural)} TREP section(s) "
-                    f"not checked ({reasons})")
-
-            # A card image relayed through the vehicle unit gets ONE informational
-            # bullet: it is the standard card plus the transfer header, not damage.
-            # It is kept apart from the real warnings so a healthy file is never
-            # announced as a warning.
-            notice = _envelope_notice(data)
-            notices = [note for note in (notice, _header_notice(data)) if note]
+            # The kinds of problem (for the plain sentences put above the
+            # technical list, see _integrity_message) and the bullets come
+            # from the same function as the verdict label, so the two agree.
+            kinds, warnings, notices = integrity_findings(data)
             bullets = warnings + notices
 
             self._integrity_warnings = bullets
@@ -428,135 +242,31 @@ class StatusMixin:
         self._update_status_badge(data)
 
     def _integrity_label(self, data):
-        """Return a human-readable integrity summary for File Info and status bar.
+        """The signature verdict in words, for the top bar, File Info and overview.
 
-        The label must reflect the actual trust verdict: a partial/unanchored
-        chain or an unverified EF is never collapsed into a blanket "verified".
+        One of four labels (:data:`app.integrity_findings.CATEGORY_LABELS`),
+        built from the same kinds of problem as the integrity window's plain
+        sentences, so the label and the window always say the same thing. The
+        detailed technical reason is a bullet of that window. Uses no instance
+        state: tests call it as ``StatusMixin._integrity_label(None, data)``.
         """
-        meta = data.get("metadata") or {}
-        integrity = meta.get("integrity_check", "")
-        efv = data.get("ef_signature_verification") or {}
-        sv = data.get("signature_verification") or {}
-        is_vu = meta.get("is_vu") is True
-
-        if is_vu:
-            sv_ok = sv.get("all_treps_valid") is True
-            vu_chain_ok = sv.get("msca_to_vu") is True
-            if sv_ok and vu_chain_ok and sv.get("root_anchored"):
-                return _("VU signatures verified (root anchored)")
-            if sv_ok and vu_chain_ok:
-                return _("VU TREP signatures verified (chain partial)")
-            if sv_ok:
-                return _("VU TREP signatures valid (chain unverified)")
-        else:
-            # The label never reads better than the core verdict
-            # (core.utils.report_format.integrity_verdict): the integrity text
-            # alone can say "Partial"/"Verified" for data it does not cover.
-            verdict = integrity_verdict(data)
-            if verdict == VERDICT_VERIFIED:
-                return _("All signatures verified")
-            if efv.get("failed", 0):
-                # "Signature mismatch", not "Card data signature mismatch": the
-                # qualifier repeated the file's own type (a card) and pushed the
-                # verdict to 205-374 px, wider than the summary panel's 187 px
-                # value column in 32 of 34 catalogs (see
-                # tests/unit/test_gui_summary_default.py).
-                return _("Signature mismatch")
-            if efv.get("skipped", 0):
-                return _("EF signatures incomplete")
-            # Chain-level failures must surface even when there is no signed EF
-            # pair to explain them (never hidden behind "No EF signatures").
-            if "Invalid" in integrity:
-                return _("Certificate chain invalid")
-            if "anchor" in integrity.lower() or "Missing ERCA" in integrity:
-                return _("Certificate chain not anchored to a trusted root")
-            if "not trusted" in integrity:
-                return _("Card signing key not trusted")
-            if "EF Signature Verification Failed" in integrity:
-                return _("EF signature verification failed")
-            if "Error" in integrity:
-                return _("Verification error")
-            if efv.get("unsigned_records") or efv.get("missing_core_efs"):
-                # Decoded data that no EF signature covers, or a signed EF
-                # removed outright: unverified, whatever the integrity text says.
-                return _("EF signatures incomplete")
-            if efv.get("untrusted_generations"):
-                return _("Card signing key not trusted")
-            if not (efv.get("ef_results") or []):
-                return _("No EF signatures verified")
-            if verdict == VERDICT_PARTIAL:
-                return _("Partial verification")
-            if "Incomplete" in integrity:
-                return _("Incomplete certificates")
-            if integrity.startswith(("Verified", "Partial")):
-                # The verdict is neither verified nor partial here: the raw
-                # text would read better than it, so it is never shown.
-                return _("EF signatures incomplete")
-            return integrity or "N/A"
-
-        # VU negative/corrupt fallbacks.
-        if integrity.startswith("Partial"):
-            return _("Partial verification")
-        if integrity == "Invalid Certificate Chain":
-            return _("Certificate chain invalid")
-        if "Missing ERCA" in integrity:
-            return _("ERCA root not available")
-        if "Incomplete" in integrity:
-            return _("Incomplete certificates")
-        if "Error" in integrity:
-            return _("Verification error")
-        return integrity or "N/A"
+        return category_label(signature_category(data))
 
     def _update_status_badge(self, data):
-        """Compose the colour-coded integrity label. Only problems are shown;
-        a fully valid file displays no badge (its absence is the OK signal)."""
-        integrity = (data.get("metadata") or {}).get("integrity_check", "")
-        efv = data.get("ef_signature_verification") or {}
-        sv = data.get("signature_verification") or {}
-        is_vu = (data.get("metadata") or {}).get("is_vu") is True
-        verdict = integrity_verdict(data)
-
-        label = self._integrity_label(data)
+        """Compose the colour-coded verdict label. Only problems are shown;
+        a verified file displays no badge (its absence is the OK signal)."""
+        category = signature_category(data)
         # The badge is a status *icon* plus its words: the four status glyphs of
         # the commissioned set are told apart by shape (circle/check,
         # triangle/!, circle/cross, circle/?), so the meaning does not hang on
-        # the colour alone.
-        badge = None
-
-        if is_vu:
-            sv_ok = sv.get("all_treps_valid") is True
-            vu_chain_ok = sv.get("msca_to_vu") is True
-            if sv_ok and vu_chain_ok and sv.get("root_anchored"):
-                text, color, badge = "", MUTED, None
-            elif sv_ok:
-                text, color, badge = label, WARNING, "status-warning"
-            elif verdict == VERDICT_CORRUPT:
-                text, color, badge = label, DANGER, "status-error"
-            elif verdict == VERDICT_PARTIAL:
-                text, color, badge = label, CAUTION, "status-warning"
-            elif "Incomplete" in integrity:
-                text, color, badge = _("Incomplete certificates"), MUTED, "status-unknown"
-            elif "Error" in integrity:
-                text, color, badge = _("Parse error"), DANGER, "status-error"
-            else:
-                # Reached only when the file is NOT fully trusted (the
-                # all-good case is returned above): VERDICT_UNVERIFIED with
-                # no "Incomplete"/"Error" marker, e.g. a VU whose chain is
-                # anchored but whose TREP signatures failed
-                # ("Partial (VU - chain ok)"). Hiding the badge here read as
-                # a clean file; it must warn like every other non-verified
-                # VU state (R1, Batch 1 refutation).
-                text, color, badge = label, WARNING, "status-warning"
-        elif verdict == VERDICT_VERIFIED:
-            text, color, badge = "", MUTED, None
-        elif verdict == VERDICT_CORRUPT or efv.get("failed", 0):
-            text, color, badge = label, DANGER, "status-error"
-        elif "Incomplete" in integrity:
-            text, color, badge = _("Incomplete certificates"), MUTED, "status-unknown"
-        elif "Error" in integrity:
-            text, color, badge = _("Parse error"), DANGER, "status-error"
-        else:
-            text, color, badge = label, WARNING, "status-warning"
+        # the colour alone. One glyph per category: a cross for data that
+        # contradict a signature, a triangle for data missing, a question mark
+        # for signatures not checked.
+        text, color, badge = {
+            CATEGORY_MISMATCH: (category_label(category), DANGER, "status-error"),
+            CATEGORY_INCOMPLETE: (category_label(category), WARNING, "status-warning"),
+            CATEGORY_UNCHECKED: (category_label(category), WARNING, "status-unknown"),
+        }.get(category, ("", MUTED, None))
 
         # An empty image name clears a previous badge: a label keeps the image
         # it was configured with, and a clean file must not inherit the last

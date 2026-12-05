@@ -19,7 +19,7 @@ def _vu_data(**signature_verification):
 def test_untrusted_vu_trep_signatures_are_not_labeled_verified():
     data = _vu_data(all_treps_valid=True, msca_to_vu=False, root_anchored=False)
 
-    assert TachoExplorer._integrity_label(None, data) == "VU TREP signatures valid (chain unverified)"
+    assert TachoExplorer._integrity_label(None, data) == "Not all signatures checked"
 
 
 def test_untrusted_vu_trep_signatures_use_warning_badge():

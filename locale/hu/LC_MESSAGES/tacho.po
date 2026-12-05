@@ -2783,3 +2783,16 @@ msgstr "A program a 561/2006/EK rendelet vezetési és pihenési határértékei
 
 msgid "What is not assessed ›"
 msgstr "Mi nem kerül értékelésre ›"
+
+msgid "Data incomplete"
+msgstr "Hiányos adatok"
+
+msgid "Not all signatures checked"
+msgstr "Nem minden aláírás ellenőrizve"
+
+msgid "Signatures verified"
+msgstr "Aláírások ellenőrizve"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Műszaki ellenőrzés, nem hivatalos hitelesítés; a tanúsítványok visszavonása nincs ellenőrizve."

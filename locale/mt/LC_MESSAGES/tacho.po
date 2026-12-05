@@ -2783,3 +2783,16 @@ msgstr "Il-programm jivverifika l-limiti tas-sewqan u tal-mistrieħ tar-Regolame
 
 msgid "What is not assessed ›"
 msgstr "X'mhuwiex ivvalutat ›"
+
+msgid "Data incomplete"
+msgstr "Data mhux kompluta"
+
+msgid "Not all signatures checked"
+msgstr "Mhux il-firem kollha ċċekkjati"
+
+msgid "Signatures verified"
+msgstr "Firem ivverifikati"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Kontroll tekniku, mhux verifika uffiċjali; ir-revoka taċ-ċertifikati mhix iċċekkjata."

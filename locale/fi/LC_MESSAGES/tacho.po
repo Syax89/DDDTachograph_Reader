@@ -2783,3 +2783,16 @@ msgstr "Ohjelma tarkistaa asetuksen (EY) N:o 561/2006 ajo- ja lepoaikarajat kulj
 
 msgid "What is not assessed ›"
 msgstr "Mitä ei arvioida ›"
+
+msgid "Data incomplete"
+msgstr "Puutteelliset tiedot"
+
+msgid "Not all signatures checked"
+msgstr "Kaikkia allekirjoituksia ei tarkistettu"
+
+msgid "Signatures verified"
+msgstr "Allekirjoitukset varmennettu"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Tekninen tarkistus, ei virallinen todentaminen; varmenteiden peruutusta ei tarkisteta."

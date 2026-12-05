@@ -22,6 +22,9 @@ from core.utils.report_format import (
 )
 from core.utils.activity_stats import is_card_result, compute_activity_totals, recorded_until_seconds
 from core.utils.legal_notice import LABEL_NOTICE, LEGAL_NOTICE, SHORT_NOTICE, legal_notice_rows
+from app.integrity_findings import (
+    CATEGORY_LABELS, CATEGORY_UNCHECKED, SCOPE_NOTE, signature_category,
+)
 
 _log = logging.getLogger("export")
 
@@ -86,8 +89,12 @@ _PDF_COVER_STATE_LABELS = frozenset({
     "Integrity", "Download completeness", "Missing mandatory sections",
     "Corrupted sections (data discarded)", "Structural walk",
     "Recovered data (low confidence)", "Parse warnings", "Decoder failures",
-    "Origin", "Signature verification", "EF card data signatures",
+    "Origin", "Note",
 })
+#: The verifiers' own summaries ("All 9 EF signature(s) FAILED" also counts a
+#: signature that is missing): technical details of the appendix, next to the
+#: parser's integrity text, so the cover states the verdict in one word only.
+_PDF_VERIFIER_LABELS = ("Signature verification", "EF card data signatures")
 #: Already stated by the cover's title block, so the details block repeats none
 #: of them (no duplicated identity).
 _PDF_SUBTITLE_LABELS = frozenset({"File", "Generation", "Source", "Parsed at"})
@@ -529,6 +536,49 @@ def _excel_verdict(data):
         _log.debug("No summary integrity tint: unreadable result container",
                    exc_info=True)
         return None
+
+
+def _pdf_signature_label(data):
+    """The window's signature verdict, in the PDF's English.
+
+    The same four words as the top of the window and its File Info
+    (:mod:`app.integrity_findings`). A result container the classifier cannot
+    walk is reported as not checked: never better than what was shown.
+    """
+    try:
+        category = signature_category(data)
+    except (AttributeError, TypeError, ValueError):
+        _log.debug("Signature verdict unreadable: reported as not checked",
+                   exc_info=True)
+        category = CATEGORY_UNCHECKED
+    return CATEGORY_LABELS[category]
+
+
+def _pdf_summary(data):
+    """``summary_rows`` for the PDF, with the window's signature verdict.
+
+    The Integrity row states the verdict in the window's words, followed by
+    the fixed scope note; the parser's own integrity text, which can read
+    better than the verdict ("Verified" for data the check does not cover),
+    and the verifiers' summaries move to the appendix as technical details,
+    in that order, with their wording unchanged.
+    """
+    summary = [(field, value) for field, value in summary_rows(data) if field or value]
+    verifiers = [(field, value) for field, value in summary
+                 if field in _PDF_VERIFIER_LABELS]
+    rows = []
+    for field, value in summary:
+        if field in _PDF_VERIFIER_LABELS:
+            continue
+        if field == "Integrity":
+            rows.append(("Integrity", _pdf_signature_label(data)))
+            rows.append(("Note", SCOPE_NOTE))
+            rows.append(("Integrity check (technical)", value))
+            rows.extend(verifiers)
+            verifiers = []
+        else:
+            rows.append((field, value))
+    return rows + verifiers
 
 
 def _excel_row_limit_note(exported, available):
@@ -1536,7 +1586,7 @@ class ExportManager:
         events = data.get("events") or []
         faults = data.get("faults") or []
 
-        summary = [(field, value) for field, value in summary_rows(data) if field or value]
+        summary = _pdf_summary(data)
         summary_lookup = dict(summary)
 
         def _informative(value):

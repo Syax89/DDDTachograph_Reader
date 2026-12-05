@@ -2783,3 +2783,16 @@ msgstr "Program preverja omejitve vožnje in počitka iz Uredbe (ES) št. 561/20
 
 msgid "What is not assessed ›"
 msgstr "Kaj se ne ocenjuje ›"
+
+msgid "Data incomplete"
+msgstr "Nepopolni podatki"
+
+msgid "Not all signatures checked"
+msgstr "Niso preverjeni vsi podpisi"
+
+msgid "Signatures verified"
+msgstr "Podpisi preverjeni"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Tehnično preverjanje, ne uradno preverjanje; preklic potrdil se ne preverja."

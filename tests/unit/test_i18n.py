@@ -50,8 +50,10 @@ DYNAMIC_MSGIDS = frozenset({
 #: the language chosen at startup reaches them (an import-time ``_()`` ran before
 #: ``install`` and was always English).
 from app.gui_text import CARD_ENVELOPE_NOTICE, CARD_HEADER_NOTICE  # noqa: E402
+from app.integrity_findings import CATEGORY_LABELS, SCOPE_NOTE  # noqa: E402
 
-CONSTANT_MSGIDS = frozenset({CARD_ENVELOPE_NOTICE, CARD_HEADER_NOTICE})
+CONSTANT_MSGIDS = frozenset({CARD_ENVELOPE_NOTICE, CARD_HEADER_NOTICE, SCOPE_NOTE,
+                             *CATEGORY_LABELS.values()})
 
 #: Chrome strings every catalog must actually translate (a catalog that copies
 #: English into msgstr is valid per entry, but would not be a translation).

@@ -2783,3 +2783,16 @@ msgstr "Programm kontrollib juhikaardile salvestatud andmete põhjal määruse (
 
 msgid "What is not assessed ›"
 msgstr "Mida ei hinnata ›"
+
+msgid "Data incomplete"
+msgstr "Puudulikud andmed"
+
+msgid "Not all signatures checked"
+msgstr "Kõiki allkirju ei kontrollitud"
+
+msgid "Signatures verified"
+msgstr "Allkirjad kontrollitud"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Tehniline kontroll, mitte ametlik kontroll; sertifikaatide tühistamist ei kontrollita."

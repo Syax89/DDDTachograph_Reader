@@ -2783,3 +2783,16 @@ msgstr "Programma pārbauda Regulas (EK) Nr. 561/2006 transportlīdzekļa vadī�
 
 msgid "What is not assessed ›"
 msgstr "Kas netiek vērtēts ›"
+
+msgid "Data incomplete"
+msgstr "Nepilnīgi dati"
+
+msgid "Not all signatures checked"
+msgstr "Ne visi paraksti pārbaudīti"
+
+msgid "Signatures verified"
+msgstr "Paraksti pārbaudīti"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Tehniska pārbaude, nevis oficiāla verifikācija; sertifikātu atsaukšana netiek pārbaudīta."

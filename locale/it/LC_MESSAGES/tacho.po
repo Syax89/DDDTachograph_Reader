@@ -304,7 +304,7 @@ msgid "Reserved for future use"
 msgstr "Riservato per usi futuri"
 
 msgid "Signature mismatch"
-msgstr "Firma non coerente"
+msgstr "Firma non corrispondente"
 
 msgid "Card inserted"
 msgstr "Carta inserita"
@@ -2783,3 +2783,16 @@ msgstr "Il programma controlla i limiti di guida e di riposo del Reg. (CE) 561/2
 
 msgid "What is not assessed ›"
 msgstr "Cosa non viene valutato ›"
+
+msgid "Data incomplete"
+msgstr "Dati incompleti"
+
+msgid "Not all signatures checked"
+msgstr "Firme non tutte controllate"
+
+msgid "Signatures verified"
+msgstr "Firme verificate"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Controllo tecnico, non verifica ufficiale; revoca dei certificati non controllata."

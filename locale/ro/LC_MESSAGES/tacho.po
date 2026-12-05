@@ -2783,3 +2783,16 @@ msgstr "Programul verifică limitele de conducere și de repaus din Regulamentul
 
 msgid "What is not assessed ›"
 msgstr "Ce nu se evaluează ›"
+
+msgid "Data incomplete"
+msgstr "Date incomplete"
+
+msgid "Not all signatures checked"
+msgstr "Nu toate semnăturile au fost verificate"
+
+msgid "Signatures verified"
+msgstr "Semnături verificate"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Verificare tehnică, nu verificare oficială; revocarea certificatelor nu este verificată."

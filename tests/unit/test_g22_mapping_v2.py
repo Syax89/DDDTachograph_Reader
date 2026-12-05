@@ -101,7 +101,7 @@ def test_336_slot_load_type_tamper_fails_crypto_and_all_surfaces():
 
     pytest.importorskip("tkinter")
     from app.gui import TachoExplorer
-    assert TachoExplorer._integrity_label(None, attack) != "All signatures verified"
+    assert TachoExplorer._integrity_label(None, attack) != "Signatures verified"
 
 
 # ── Newest cyclic pointer (5B records) ─────────────────────────────────────
