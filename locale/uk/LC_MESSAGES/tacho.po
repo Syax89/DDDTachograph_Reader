@@ -2639,3 +2639,42 @@ msgstr "Деякі цифрові підписи не вдалося перев�
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Це технічна перевірка, виконана цією програмою, а не офіційна чи юридична перевірка. Відкликання сертифікатів не перевіряється."
+
+msgid "Technical detail: {detail}"
+msgstr "Технічні відомості: {detail}"
+
+msgid "The file could not be read."
+msgstr "Не вдалося прочитати файл."
+
+msgid "The export could not be saved."
+msgstr "Не вдалося зберегти експорт."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Файл прочитано, але його не вдалося показати повністю."
+
+msgid "You do not have permission to open this file."
+msgstr "У вас немає дозволу відкривати цей файл."
+
+msgid "There is not enough free space on the disk."
+msgstr "Недостатньо вільного місця на диску."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Файл завеликий для вивантаження тахографа."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Файл пошкоджено або це не вивантаження тахографа."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "Експорт у {kind} не входить до цієї версії програми."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Недостатньо пам'яті для цього файлу. Закрийте інші програми й спробуйте ще раз."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Файл відкрито в іншій програмі, або в цю теку не можна записувати. Закрийте файл (наприклад, в Excel) або виберіть іншу теку й спробуйте ще раз."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Не вдалося знайти файл або теку. Якщо вони на USB-накопичувачі чи мережевому диску, перевірте, що його досі підключено."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Файл порожній. Можливо, вивантаження не завершилося: вивантажте його знову з картки або з бортового блока."

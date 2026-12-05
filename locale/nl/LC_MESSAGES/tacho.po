@@ -2639,3 +2639,42 @@ msgstr "Sommige digitale handtekeningen konden niet worden gecontroleerd, dus di
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Dit is een technische controle door dit programma, geen officiële of juridische verificatie. De intrekking van certificaten wordt niet gecontroleerd."
+
+msgid "Technical detail: {detail}"
+msgstr "Technisch detail: {detail}"
+
+msgid "The file could not be read."
+msgstr "Het bestand kon niet worden gelezen."
+
+msgid "The export could not be saved."
+msgstr "De export kon niet worden opgeslagen."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Het bestand is gelezen, maar kon niet volledig worden weergegeven."
+
+msgid "You do not have permission to open this file."
+msgstr "U hebt geen toestemming om dit bestand te openen."
+
+msgid "There is not enough free space on the disk."
+msgstr "Er is niet genoeg vrije ruimte op de schijf."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Het bestand is te groot voor een tachograafdownload."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Het bestand is beschadigd of is geen tachograafdownload."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "Export naar {kind} is niet opgenomen in deze versie van het programma."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Er is niet genoeg geheugen voor dit bestand. Sluit andere programma's en probeer het opnieuw."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Het bestand is geopend in een ander programma, of er kan niet naar deze map worden geschreven. Sluit het bestand (bijvoorbeeld in Excel) of kies een andere map en probeer het opnieuw."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Het bestand of de map is niet gevonden. Als het op een USB-stick of netwerkschijf staat, controleer dan of die nog verbonden is."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Het bestand is leeg. De download is mogelijk niet voltooid: download het opnieuw van de kaart of de voertuigunit."

@@ -2639,3 +2639,42 @@ msgstr "Kai kurių skaitmeninių parašų nepavyko patikrinti, todėl ši progra
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Tai šios programos atliekamas techninis patikrinimas, o ne oficialus ar teisinis patvirtinimas. Sertifikatų atšaukimas netikrinamas."
+
+msgid "Technical detail: {detail}"
+msgstr "Techninė informacija: {detail}"
+
+msgid "The file could not be read."
+msgstr "Nepavyko perskaityti failo."
+
+msgid "The export could not be saved."
+msgstr "Nepavyko išsaugoti eksporto."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Failas perskaitytas, bet jo nepavyko parodyti visiškai."
+
+msgid "You do not have permission to open this file."
+msgstr "Neturite leidimo atidaryti šio failo."
+
+msgid "There is not enough free space on the disk."
+msgstr "Diske nepakanka laisvos vietos."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Failas per didelis, kad būtų tachografo atsisiuntimas."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Failas sugadintas arba tai nėra tachografo atsisiuntimas."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "{kind} eksportas neįtrauktas į šią programos versiją."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Šiam failui nepakanka atminties. Uždarykite kitas programas ir bandykite dar kartą."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Failas atidarytas kitoje programoje arba į šį aplanką negalima rašyti. Uždarykite failą (pavyzdžiui, „Excel“) arba pasirinkite kitą aplanką ir bandykite dar kartą."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Failo ar aplanko rasti nepavyko. Jei jis yra USB atmintinėje ar tinklo diske, patikrinkite, ar jis vis dar prijungtas."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Failas tuščias. Atsisiuntimas galėjo būti nebaigtas: atsisiųskite jį dar kartą iš kortelės arba transporto priemonės bloko."

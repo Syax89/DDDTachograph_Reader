@@ -2639,3 +2639,42 @@ msgstr "Niektoré digitálne podpisy nebolo možné skontrolovať, preto tento p
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Ide o technickú kontrolu vykonanú týmto programom, nie o úradné ani právne overenie. Zrušenie platnosti certifikátov sa nekontroluje."
+
+msgid "Technical detail: {detail}"
+msgstr "Technický detail: {detail}"
+
+msgid "The file could not be read."
+msgstr "Súbor sa nepodarilo prečítať."
+
+msgid "The export could not be saved."
+msgstr "Export sa nepodarilo uložiť."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Súbor bol prečítaný, ale nepodarilo sa ho zobraziť celý."
+
+msgid "You do not have permission to open this file."
+msgstr "Nemáte oprávnenie otvoriť tento súbor."
+
+msgid "There is not enough free space on the disk."
+msgstr "Na disku nie je dostatok voľného miesta."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Súbor je príliš veľký na to, aby išlo o stiahnutie z tachografu."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Súbor je poškodený alebo nejde o stiahnutie z tachografu."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "Export {kind} nie je v tejto verzii programu k dispozícii."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Pre tento súbor nie je dostatok pamäte. Zatvorte ostatné programy a skúste to znova."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Súbor je otvorený v inom programe alebo do tohto priečinka nemožno zapisovať. Zatvorte súbor (napríklad v Exceli) alebo vyberte iný priečinok a skúste to znova."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Súbor alebo priečinok sa nepodarilo nájsť. Ak je na USB kľúči alebo sieťovej jednotke, skontrolujte, či je stále pripojená."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Súbor je prázdny. Sťahovanie možno nebolo dokončené: stiahnite ho znova z karty alebo z palubnej jednotky."
