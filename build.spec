@@ -15,13 +15,29 @@ if os.path.exists(certs_path):
 # UI translation catalogs. app/i18n.py looks for <bundle>/locale/<lang>/
 # LC_MESSAGES/tacho.mo, so the compiled .mo files (not the .po sources) must be
 # bundled: without them the frozen application would silently fall back to
-# English for every language.
-locale_path = os.path.join(base_path, "locale")
-if os.path.isdir(locale_path):
-    for lang in sorted(os.listdir(locale_path)):
-        mo_file = os.path.join(locale_path, lang, "LC_MESSAGES", "tacho.mo")
-        if os.path.isfile(mo_file):
-            added_files.append((mo_file, os.path.join("locale", lang, "LC_MESSAGES")))
+# English for every language. The .mo files are not committed (a binary file
+# cannot be merged): every .po is compiled here, into a fresh folder so no
+# leftover catalog is bundled, with the repository's own compiler (standard
+# library only, the same on the three runners). An invalid catalog, or a
+# language of the menu without one, stops the build.
+import importlib.util  # noqa: E402
+import shutil  # noqa: E402
+
+# Loaded by path: scripts/ is not a package, and an installed distribution
+# that ships a top-level "scripts" package must not shadow it.
+_compiler_spec = importlib.util.spec_from_file_location(
+    "compile_translations", os.path.join(base_path, "scripts", "compile_translations.py"))
+_compiler = importlib.util.module_from_spec(_compiler_spec)
+_compiler_spec.loader.exec_module(_compiler)
+
+compiled_locale = os.path.join(base_path, "build", "locale")
+shutil.rmtree(compiled_locale, ignore_errors=True)
+try:
+    for mo_file in _compiler.compile_into(compiled_locale, os.path.join(base_path, "locale")):
+        lang = os.path.basename(os.path.dirname(os.path.dirname(mo_file)))
+        added_files.append((mo_file, os.path.join("locale", lang, "LC_MESSAGES")))
+except (_compiler.CatalogError, OSError, UnicodeDecodeError) as exc:
+    raise SystemExit(f"build.spec: translation catalogs: {exc}") from exc
 
 # App icons: .ico/.icns for the executables, one PNG for the Tk window icon.
 icons_path = os.path.join(base_path, "AppIcons")

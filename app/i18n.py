@@ -3,8 +3,10 @@
 Every user-visible string is wrapped in ``_()``; the English text is the msgid,
 so any string missing from a catalog falls back to English and the app is never
 half-empty. A language is added by dropping ``locale/<code>/LC_MESSAGES/
-tacho.po`` in the source tree and compiling it with
-``python3 scripts/compile_translations.py`` (see CONTRIBUTING.md).
+tacho.po`` in the source tree (see CONTRIBUTING.md). The compiled ``.mo`` files
+are build output, not committed: ``build.spec`` compiles them into the bundle,
+and a source checkout compiles a ``.po`` in memory when its ``.mo`` is missing
+or older (:func:`_source_catalog`), so ``python -m app.gui`` needs no step.
 
 The chosen language is stored in the per-user settings file (same file future
 preferences should share) and applied at startup by :func:`install`. English is
@@ -12,6 +14,8 @@ the default and is never inferred from the OS locale: a fresh install starts in
 English, and only an explicit choice in the Language menu changes it.
 """
 import gettext
+import importlib.util
+import io
 import json
 import os
 import struct
@@ -258,6 +262,52 @@ def _same_path(first, second):
         return first == second
 
 
+#: ``(po path, mtime) -> .mo bytes`` of the catalogs compiled in memory.
+_SOURCE_CATALOGS: dict = {}
+
+
+def _source_catalog(lang):
+    """``.mo`` bytes compiled from ``tacho.po`` in a source checkout, or ``None``.
+
+    Only when not frozen, and only when the ``.po`` is there and its ``.mo`` is
+    missing or older: a fresh clone (the ``.mo`` files are not committed) and a
+    ``.po`` edited without recompiling both show the current translation. A
+    bundle always reads its ``.mo`` (``build.spec`` compiled it), and ships no
+    ``.po`` nor the compiler. An invalid ``.po`` raises ``ValueError``, which
+    :func:`install` turns into English like any unreadable catalog.
+    """
+    if getattr(sys, "frozen", False):
+        return None
+    folder = os.path.join(locale_dir(), lang, "LC_MESSAGES")
+    po_path = os.path.join(folder, DOMAIN + ".po")
+    mo_path = os.path.join(folder, DOMAIN + ".mo")
+    try:
+        po_time = os.path.getmtime(po_path)
+    except OSError:
+        return None
+    try:
+        if os.path.getmtime(mo_path) >= po_time:
+            return None
+    except OSError:
+        pass                    # no .mo: compile it
+    key = (po_path, po_time)
+    if key not in _SOURCE_CATALOGS:
+        _SOURCE_CATALOGS[key] = _compiler().build_catalog(po_path)[0]
+    return _SOURCE_CATALOGS[key]
+
+
+def _compiler():
+    """``scripts/compile_translations.py``, loaded by path (not a package)."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "scripts", "compile_translations.py")
+    spec = importlib.util.spec_from_file_location("_tacho_compile_translations", path)
+    if spec is None or spec.loader is None:
+        raise OSError(f"translation compiler not found: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def install(lang):
     """Load the catalog for ``lang`` and return the selected language code.
 
@@ -277,8 +327,12 @@ def install(lang):
     translation: gettext.NullTranslations = gettext.NullTranslations()
     if lang != DEFAULT_LANGUAGE:
         try:
-            translation = gettext.translation(
-                DOMAIN, locale_dir(), languages=[lang], fallback=True)
+            compiled = _source_catalog(lang)
+            if compiled is not None:
+                translation = gettext.GNUTranslations(io.BytesIO(compiled))
+            else:
+                translation = gettext.translation(
+                    DOMAIN, locale_dir(), languages=[lang], fallback=True)
         except _CATALOG_ERRORS:
             translation = gettext.NullTranslations()
     _translation = translation

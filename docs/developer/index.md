@@ -20,7 +20,7 @@ Cross-platform (Windows/macOS/Linux) application for parsing, analyzing and visu
 - **Tag dispatch**: `core/parser/deterministic.py` — `DeterministicParser._dispatch_decoder()`
 - **Decoder registry**: `core/registry/registry.py` — `DecoderRegistry`
 - **Display text**: `app/ui_text.py` — `label()` for chrome, `data_text()` for file-decoded values
-- **Translations**: `python3 scripts/compile_translations.py` (add `--check` to verify the `.mo` files)
+- **Translations**: `python3 scripts/compile_translations.py --check` validates the `.po` catalogs; without `--check` it writes the `.mo` files (build output, not committed — `build.spec` compiles them into the bundle)
 - **Run tests**: `python -m pytest tests/ -v`
 - **Coverage audit**: `python3 scripts/coverage_audit.py`
 - **CI workflows**: [`build.yml`](../../.github/workflows/build.yml) (Windows/macOS/Linux builds), [`test.yml`](../../.github/workflows/test.yml) (lint/tests/coverage), [`release.yml`](../../.github/workflows/release.yml) (tagged releases)
@@ -67,7 +67,7 @@ DDDTachograph_Reader/
 ├── app/cli.py                   # CLI interface
 ├── app/main.py                  # Compatibility CLI entry point
 ├── certs/                       # ERCA root certificates
-├── locale/<code>/LC_MESSAGES/   # Translation catalogs (.po) + compiled .mo
+├── locale/<code>/LC_MESSAGES/   # Translation catalogs (.po); .mo compiled at build
 ├── assets/icons/                # Icon set (png/<size>/, svg/ masters)
 ├── flatpak/                     # Flatpak manifest + launcher (Linux bundle)
 ├── scripts/                     # Specification documentation + audits

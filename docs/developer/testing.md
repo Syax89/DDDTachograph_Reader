@@ -89,7 +89,7 @@ passed.
 | Job | What it checks |
 |---|---|
 | `lint` | `ruff check .` and `mypy .` on Python 3.12 |
-| `test` (Python 3.10, 3.12, 3.13) | compiled translation catalogs still match their `.po` sources (`compile_translations.py --check`), then the suite |
+| `test` (Python 3.10, 3.12, 3.13) | compiles and validates the translation catalogs (`compile_translations.py`; the `.mo` files are not committed), then the suite |
 | `coverage` | semantic coverage audit against the committed mock baseline, failing on regression |
 
 Python 3.10 and 3.13 run the suite headless; Python 3.12 installs the

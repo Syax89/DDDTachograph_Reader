@@ -11,7 +11,7 @@ sdk: org.freedesktop.Sdk
 command: TachoReader
 
 # App translations ship inside the frozen bundle (locale/<lang>/LC_MESSAGES/
-# tacho.mo), so no runtime Locale extension is needed.
+# tacho.mo, compiled by build.spec), so no runtime Locale extension is needed.
 separate-locales: false
 
 finish-args:
