@@ -30,7 +30,7 @@
 
 **Symptom**: The integrity banner appears with a partial-verification or "Missing ERCA" note instead of staying quiet.
 
-**Explanation**: The ERCA (European Root Certificate Authority) certificate needed to complete that file's signature chain is not available, so the chain is only partially anchored. The data is still readable and accurate — only the full cryptographic proof of authenticity is incomplete.
+**Explanation**: The ERCA (European Root Certificate Authority) certificate needed to complete that file's signature chain is not available, so the chain is only partially anchored. The data can still be read, but its authenticity is not proven: the file may have been altered without the reader being able to tell.
 
 **What to do**: The application ships with the ERCA root certificates in the `certs/` folder. If a certificate generation is missing, you can download it from the EU Joint Research Centre ([dtc.jrc.ec.europa.eu](https://dtc.jrc.ec.europa.eu/)) and place it in `certs/` — see `certs/README.txt` for the expected file names.
 
