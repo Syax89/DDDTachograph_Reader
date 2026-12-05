@@ -2725,7 +2725,7 @@ msgid "Ferry and train."
 msgstr "Ferry et train."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "L'accès à une cabine couchette, un lit ou une couchette, ainsi que les conditions d'un temps de repos hebdomadaire normal à bord, ne sont pas enregistrés. Les repos autour d'une traversée enregistrée sont évalués avec et sans les interruptions autorisées (deux au maximum, 1 h au total)."
+msgstr "L'accès à une cabine couchette ou à une couchette, ainsi que les conditions d'un temps de repos hebdomadaire normal à bord, ne sont pas enregistrés. Les repos autour d'une traversée enregistrée sont évalués avec et sans les interruptions autorisées (deux au maximum, 1 h au total)."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Déplacements pour prendre en charge un véhicule."
@@ -2734,7 +2734,7 @@ msgid "Time spent travelling to or from a vehicle that is not at home or at the 
 msgstr "Le temps passé à se rendre à un véhicule ou à en revenir, lorsqu'il ne se trouve ni au domicile ni au centre opérationnel, n'est pas évalué."
 
 msgid "Exceptional departures."
-msgstr "Dépassements exceptionnels."
+msgstr "Dérogations exceptionnelles."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
 msgstr "Le dépassement des limites pour atteindre un point d'arrêt approprié, ou jusqu'à 1 h / 2 h pour rejoindre le domicile ou le centre opérationnel, nécessite un motif indiqué manuellement ; la carte ne le contient pas."

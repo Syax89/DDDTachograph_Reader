@@ -2725,7 +2725,7 @@ msgid "Ferry and train."
 msgstr "Keltas ir traukinys."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Prieiga prie miegamosios kajutės, gulto ar miegamosios vietos ir sąlygos normaliam kassavaitinio poilsio laikotarpiui kelte ar traukinyje neregistruojamos. Poilsio laikotarpiai aplink užregistruotą kirtimą vertinami tiek su leidžiamais nutraukimais (ne daugiau kaip du, iš viso 1 h), tiek be jų."
+msgstr "Prieiga prie miegamosios kajutės (kupė), gulto ar lovos ir sąlygos normaliam kassavaitinio poilsio laikotarpiui kelte ar traukinyje neregistruojamos. Poilsio laikotarpiai aplink užregistruotą kirtimą vertinami tiek su leidžiamais nutraukimais (ne daugiau kaip du, iš viso 1 h), tiek be jų."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Kelionė transporto priemonei perimti."

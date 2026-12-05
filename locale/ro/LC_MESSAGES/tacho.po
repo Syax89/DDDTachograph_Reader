@@ -2725,7 +2725,7 @@ msgid "Ferry and train."
 msgstr "Feribot și tren."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Accesul la o cabină de dormit, un pat sau o cușetă și condițiile pentru o perioadă de repaus săptămânal normală la bord nu sunt înregistrate. Perioadele de repaus din jurul unei traversări înregistrate sunt evaluate atât cu, cât și fără întreruperile permise (cel mult două, 1 h în total)."
+msgstr "Accesul la o cabină de dormit sau la o cușetă și condițiile pentru o perioadă de repaus săptămânal normală la bord nu sunt înregistrate. Perioadele de repaus din jurul unei traversări înregistrate sunt evaluate atât cu, cât și fără întreruperile permise (cel mult două, 1 h în total)."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Deplasarea pentru preluarea unui vehicul."
@@ -2734,7 +2734,7 @@ msgid "Time spent travelling to or from a vehicle that is not at home or at the 
 msgstr "Timpul petrecut pentru deplasarea către sau de la un vehicul care nu se află acasă sau la centrul operațional nu este evaluat."
 
 msgid "Exceptional departures."
-msgstr "Abateri excepționale."
+msgstr "Derogări excepționale."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
 msgstr "Depășirea limitelor pentru a ajunge la un loc de oprire corespunzător sau cu până la 1 h / 2 h pentru a ajunge acasă ori la centrul operațional necesită un motiv scris de mână; cardul nu îl conține."

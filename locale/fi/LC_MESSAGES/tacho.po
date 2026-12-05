@@ -2725,7 +2725,7 @@ msgid "Ferry and train."
 msgstr "Lautta ja juna."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Pääsyä makuuhyttiin, makuusijaan tai makuuvaunupaikkaan sekä lautalla tai junassa pidettävän säännöllisen viikoittaisen lepoajan edellytyksiä ei tallenneta. Tallennetun ylityksen ympärillä olevat lepoajat arvioidaan sekä sallittujen keskeytysten (enintään kaksi, yhteensä 1 h) kanssa että ilman niitä."
+msgstr "Pääsyä lepohyttiin, vuoteeseen tai makuusijaan sekä lautalla tai junassa pidettävän säännöllisen viikoittaisen lepoajan edellytyksiä ei tallenneta. Tallennetun ylityksen ympärillä olevat lepoajat arvioidaan sekä sallittujen keskeytysten (enintään kaksi, yhteensä 1 h) kanssa että ilman niitä."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Matkat ajoneuvon haltuun ottamiseksi."
@@ -2734,7 +2734,7 @@ msgid "Time spent travelling to or from a vehicle that is not at home or at the 
 msgstr "Aikaa, joka kuluu matkaan sellaisen ajoneuvon luo tai sen luota, joka ei ole kotona eikä toimipisteessä, ei arvioida."
 
 msgid "Exceptional departures."
-msgstr "Poikkeaminen poikkeuksellisissa tilanteissa."
+msgstr "Poikkeaminen poikkeuksellisissa olosuhteissa."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
 msgstr "Rajojen ylittäminen sopivaan pysähdyspaikkaan pääsemiseksi tai enintään 1 h / 2 h kotiin tai toimipisteeseen pääsemiseksi edellyttää käsin kirjattua syytä; kortti ei sisällä sitä."

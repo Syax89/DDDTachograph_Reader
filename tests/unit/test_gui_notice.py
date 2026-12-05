@@ -234,3 +234,44 @@ def test_escape_and_close_shut_the_window(explorer):
     NotAssessedWindow._open_window.close_button.invoke()
     explorer.update()
     assert NotAssessedWindow._open_window is None
+
+
+# ── EUR-Lex wording required by DDD Normativa (verifica-normativa-P2.md) ──
+
+N6 = ("Access to a sleeper cabin, bunk or couchette, and the conditions for a "
+      "regular weekly rest on board, are not recorded. Rests around a recorded "
+      "crossing are assessed both with and without the interruptions allowed "
+      "(at most two, 1 h in total).")
+
+#: The three places of rest of art. 9(1), first subparagraph, as each
+#: language's official text names them.
+N6_OFFICIAL = {
+    "fr": "L'accès à une cabine couchette ou à une couchette,",
+    "ro": "Accesul la o cabină de dormit sau la o cușetă",
+    "fi": "Pääsyä lepohyttiin, vuoteeseen tai makuusijaan",
+    "et": "Juurdepääsu magamiskajutile või -kupeele või magamis- või lamamisasemele",
+    "lv": "Piekļuve guļamvagonam, guļasvietai vai kušetei",
+    "lt": "Prieiga prie miegamosios kajutės (kupė), gulto ar lovos",
+    "mt": "L-aċċess għal kabina tal-irqad, sodda jew couchette,",
+    "ga": "ar chábán codlata, ar bhunc nó ar leaba shuíocháin,",
+}
+
+#: The title of N8 (art. 12) uses the verb of art. 12 in each language.
+N8_TITLE = {
+    "fr": "Dérogations exceptionnelles.",
+    "es": "Excepciones (artículo 12).",
+    "ro": "Derogări excepționale.",
+    "fi": "Poikkeaminen poikkeuksellisissa olosuhteissa.",
+}
+
+
+@pytest.mark.parametrize("code", sorted(N6_OFFICIAL))
+def test_n6_names_the_places_of_rest_as_article_9(code):
+    i18n.install(code)
+    assert N6_OFFICIAL[code] in i18n._(N6)
+
+
+@pytest.mark.parametrize("code", sorted(N8_TITLE))
+def test_n8_title_uses_the_wording_of_article_12(code):
+    i18n.install(code)
+    assert i18n._("Exceptional departures.") == N8_TITLE[code]
