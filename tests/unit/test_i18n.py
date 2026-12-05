@@ -44,6 +44,13 @@ DYNAMIC_MSGIDS = frozenset({
     "Load/Unload Authentication (0x6399)",
 })
 
+#: msgids kept in module constants and translated where the text is built, so
+#: the language chosen at startup reaches them (an import-time ``_()`` ran before
+#: ``install`` and was always English).
+from app.gui_text import CARD_ENVELOPE_NOTICE, CARD_HEADER_NOTICE  # noqa: E402
+
+CONSTANT_MSGIDS = frozenset({CARD_ENVELOPE_NOTICE, CARD_HEADER_NOTICE})
+
 #: Chrome strings every catalog must actually translate (a catalog that copies
 #: English into msgstr is valid per entry, but would not be a translation).
 CHROME_MSGIDS = (
@@ -93,7 +100,7 @@ def _literal_msgids():
 
 def _all_msgids():
     """Every msgid the GUI can ask for: literals plus the dynamic ones."""
-    return _literal_msgids() | _activity_labels() | DYNAMIC_MSGIDS
+    return _literal_msgids() | _activity_labels() | DYNAMIC_MSGIDS | CONSTANT_MSGIDS
 
 
 #: Every language the app offers needs a catalog; English is the msgid language.
