@@ -49,6 +49,10 @@ SHIPPED_COLOURS = {
     # was a light tint of the drive blue in a fill's role, and reusing the
     # hover blue would have conflated two roles the palette keeps apart.
     "#c4d8ef", "#e0d9cf",
+    # P-3a: the KPI values' text twins of the Work and Available fills
+    # (ACTIVITY_WORK_TEXT, ACTIVITY_AVAILABLE_TEXT; Rest's twin is SLATE). The
+    # fills kept their values; test_theme_contrast.py pins the new pairs.
+    "#b04700", "#8a5c00",
     "#c62828",
     "#cdd7e4", "#d0d0d0", "#d2ddec", "#d32f2f", "#d9e1ea", "#dbe4f0",
     "#e3e9f2", "#e3f2fd", "#e8edf2", "#edf1f5", "#ef6c00",
@@ -261,7 +265,11 @@ def test_activity_colour_maps_reference_the_activity_names():
 
 
 def test_dashboard_drive_cards_use_the_activity_colours():
-    """The dashboard KPI cards name the activity too (Drive/Rest cards)."""
+    """The dashboard KPI cards name the activity too (Drive/Rest cards).
+
+    Drive's fill reads at AA as text, so the card uses it; Rest's does not
+    (3.2:1), so its card uses the text twin (P-3a).
+    """
     from unittest.mock import Mock
 
     import app.gui as gui
@@ -281,7 +289,7 @@ def test_dashboard_drive_cards_use_the_activity_colours():
 
     colours = {label: colour for label, _value, colour in captured["kpis"]}
     assert colours["Drive"] == theme.ACTIVITY_DRIVE
-    assert colours["Rest"] == theme.ACTIVITY_REST
+    assert colours["Rest"] == theme.ACTIVITY_REST_TEXT
     assert colours["Avg Drive / day"] == theme.ACTIVITY_DRIVE
     assert colours["Max Drive / day"] == theme.ACTIVITY_DRIVE
 
