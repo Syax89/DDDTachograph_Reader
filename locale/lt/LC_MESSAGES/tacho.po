@@ -2618,3 +2618,9 @@ msgstr "Skyriaus pradžioje esantys sertifikatai nepasirašyti: jie autentifikuo
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Žr. Sauga ir sertifikatai: EF parašų patikra netikrina sertifikatų grandinės."
+
+msgid "File not recognised"
+msgstr "Failas neatpažintas"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nŠiame faile tachografo duomenų nerasta. Atidarykite .ddd failą, atsisiųstą iš vairuotojo kortelės arba transporto priemonės bloko. Jei tai toks failas, jis gali būti sugadintas."

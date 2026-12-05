@@ -2618,3 +2618,9 @@ msgstr "Níl na deimhnithe ag tús na rannóige sínithe: fíordheimhníonn siad
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Féach Slándáil agus deimhnithe: ní sheiceálann seiceáil síniú na EF an slabhra deimhnithe."
+
+msgid "File not recognised"
+msgstr "Níor aithníodh an comhad"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nNíor aimsíodh aon sonraí tacagraif sa chomhad seo. Oscail comhad .ddd a íoslódáladh ó chárta tiománaí nó ó aonad feithicle. Más comhad den sórt sin é, d'fhéadfadh sé a bheith damáistithe."
