@@ -2684,3 +2684,102 @@ msgstr "Afsnittet »{section}« indeholder de første {exported} af {available} 
 
 msgid "The texts in the exported file are in English."
 msgstr "Teksterne i den eksporterede fil er på engelsk."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Ikke officiel kontrolsoftware: det, der vises her, har ingen juridisk værdi. Den originale .ddd-download er referencen."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Vejledende analyse udelukkende af de registrerede takografdata; ikke en juridisk afgørelse og ikke officiel kontrolsoftware. Visse bestemmelser i forordning (EF) nr. 561/2006 vurderes ikke, og ikke-registrerede perioder kan gøre et resultat ubestemt."
+
+msgid "Two drivers (crew mode)."
+msgstr "To førere (flermandsbetjening)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "Den daglige hviletid på 9 h inden for 30 h og pauser, der holdes, mens den anden fører kører, vurderes ikke; i perioder med flermandsbetjening er resultaterne for pause, daglig køretid og daglig hviletid »Skal kontrolleres«."
+
+msgid "Occasional passenger services."
+msgstr "Lejlighedsvis kørsel med personer."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Pausen delt op i to pauser på mindst 15 min hver (45 min i alt), den daglige hviletid inden for 25 h og den ugentlige hviletid udskudt med op til 12 på hinanden følgende 24-timersperioder afhænger af kørslens art, som kortet ikke registrerer."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "To på hinanden følgende reducerede ugentlige hviletider (international godstransport)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Tilladt, når de begynder uden for både arbejdsgiverens etableringsmedlemsstat og førerens bopælsland; kortet registrerer ikke denne sammenhæng. Betingelsen om fire uger (fire ugentlige hviletider, heraf to regulære) kontrolleres."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Kompensation for reducerede ugentlige hviletider."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Om hver reduktion er kompenseret samlet inden udgangen af den tredje følgende uge og i forlængelse af en hviletid på mindst 9 h, kontrolleres ikke."
+
+msgid "Where the rest is taken."
+msgstr "Hvor hvilen afholdes."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Kortet registrerer ikke, hvor en hviletid er afholdt: om en regulær ugentlig hviletid, eller en hviletid på mere end 45 h afholdt som kompensation, blev tilbragt uden for køretøjet, og om føreren kunne vende tilbage hver fjerde uge til arbejdsgiverens virksomhed eller hjem."
+
+msgid "Ferry and train."
+msgstr "Færge og tog."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "Adgang til en sovekabine, køje eller liggeplads og betingelserne for en regulær ugentlig hviletid om bord registreres ikke. Hviletider omkring en registreret overfart vurderes både med og uden de tilladte afbrydelser (højst to, i alt 1 h)."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Rejse for at overtage et køretøj."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Tid brugt på at rejse til eller fra et køretøj, der ikke befinder sig ved bopælen eller ved virksomheden, vurderes ikke."
+
+msgid "Exceptional departures."
+msgstr "Ekstraordinære fravigelser."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Overskridelse af grænserne for at nå frem til en egnet holdeplads, eller med op til 1 h / 2 h for at nå hjem eller til virksomheden, kræver en manuelt angivet årsag; kortet indeholder den ikke."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Undtagelser og kørsel uden for anvendelsesområdet (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "Nationale undtagelser og undtagelser efter art. 13–14 vurderes ikke. Kørsel registreret som OUT tælles aldrig som køretid; om det var andet arbejde eller fritid, vides ikke."
+
+msgid "Working time."
+msgstr "Arbejdstid."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Grænserne for den ugentlige arbejdstid og registreringen af andet arbejde vurderes ikke."
+
+msgid "Unrecorded periods."
+msgstr "Ikke-registrerede perioder."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Når kortet ikke var isat, eller der mangler dage, antager programmet aldrig kørsel: disse perioder kan kun gøre et resultat til »Skal kontrolleres«."
+
+msgid "Vehicle-unit downloads."
+msgstr "Downloads fra køretøjsenheden."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "De analyseres ikke: deres data hører til et køretøj og dets kortpladser, ikke til én fører."
+
+msgid "Week and time zone."
+msgstr "Uge og tidszone."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Uger løber fra mandag 00:00 til søndag 24:00 i UTC, den tid, takografen registrerer; forordningen angiver ingen tidszone, så resultater nær begyndelsen eller slutningen af en uge kan afvige."
+
+msgid "Severity and penalties."
+msgstr "Grovhed og sanktioner."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Overtrædelser klassificeres ikke efter grovhed, og der angives ingen sanktion."
+
+msgid "What this analysis does not assess"
+msgstr "Hvad denne analyse ikke vurderer"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Programmet kontrollerer grænserne for køre- og hviletid i forordning (EF) nr. 561/2006 ud fra de data, der er registreret på førerkortet. Det vurderer ikke punkterne nedenfor. Hvor et af dem kan ændre et resultat, vises resultatet som »Skal kontrolleres«, ikke som en overtrædelse."
+
+msgid "What is not assessed ›"
+msgstr "Hvad der ikke vurderes ›"

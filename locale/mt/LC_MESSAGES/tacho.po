@@ -2684,3 +2684,102 @@ msgstr "Is-sezzjoni “{section}” fiha l-ewwel {exported} minn {available} rin
 
 msgid "The texts in the exported file are in English."
 msgstr "It-testi fil-fajl esportat huma bl-Ingliż."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Mhux softwer uffiċjali ta' kontroll: dak li jintwera hawn m'għandu l-ebda valur legali. Ir-referenza hija d-download oriġinali .ddd."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Analiżi indikattiva tad-data rreġistrata mit-takografu biss; mhix determinazzjoni legali u mhix softwer uffiċjali ta' kontroll. Xi dispożizzjonijiet tar-Regolament (KE) Nru 561/2006 mhumiex ivvalutati, u perijodi mhux irreġistrati jistgħu jagħmlu riżultat indeterminat."
+
+msgid "Two drivers (crew mode)."
+msgstr "Żewġ sewwieqa (multi-manning)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "Il-perijodu ta' mistrieħ ta' kuljum ta' 9 h fi żmien 30 h u l-pawżi meħuda waqt li s-sewwieq l-ieħor ikun qed isuq mhumiex ivvalutati; fil-perijodi ta' multi-manning, ir-riżultati tal-pawża, tal-ħin ta' sewqan ta' kuljum u tal-perijodu ta' mistrieħ ta' kuljum huma “Għall-verifika”."
+
+msgid "Occasional passenger services."
+msgstr "Servizzi okkażjonali tal-passiġġieri."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Il-pawża maqsuma f'żewġ pawżi ta' mill-inqas 15 min kull waħda (45 min b'kollox), il-perijodu ta' mistrieħ ta' kuljum fi żmien 25 h u l-perijodu ta' mistrieħ ta' kull ġimgħa pospost sa 12-il perijodu konsekuttiv ta' 24 siegħa jiddependu mit-tip ta' servizz, li l-karta ma tirreġistrahx."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Żewġ perijodi mnaqqsa ta' mistrieħ ta' kull ġimgħa wieħed wara l-ieħor (trasport internazzjonali ta' merkanzija)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Permessi meta jibdew barra kemm mill-Istat Membru ta' stabbiliment tal-impjegatur kif ukoll mill-pajjiż ta' residenza tas-sewwieq; il-karta ma tirreġistrax dak il-kuntest. Il-kundizzjoni tal-erba' ġimgħat (erba' perijodi ta' mistrieħ ta' kull ġimgħa, li tnejn minnhom ikunu regolari) hija vverifikata."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Kumpens għal perijodi mnaqqsa ta' mistrieħ ta' kull ġimgħa."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Mhuwiex ivverifikat jekk kull tnaqqis ġiex ikkumpensat f'daqqa sa tmiem it-tielet ġimgħa ta' wara, u jekk ġiex mehmuż ma' perijodu ta' mistrieħ ta' mill-inqas 9 h."
+
+msgid "Where the rest is taken."
+msgstr "Fejn jittieħed il-mistrieħ."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Il-karta ma tirreġistrax fejn ittieħed perijodu ta' mistrieħ: jekk perijodu regolari ta' mistrieħ ta' kull ġimgħa, jew wieħed ta' aktar minn 45 h meħud bħala kumpens, inqatax barra mill-vettura, u jekk is-sewwieq setax jirritorna kull erba' ġimgħat fiċ-ċentru operazzjonali tal-impjegatur jew id-dar."
+
+msgid "Ferry and train."
+msgstr "Bastiment u ferrovija."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "L-aċċess għal kabina tal-irqad, għal bunk jew għal kuccetta, u l-kundizzjonijiet għal perijodu regolari ta' mistrieħ ta' kull ġimgħa abbord, mhumiex irreġistrati. Il-perijodi ta' mistrieħ madwar qsim irreġistrat huma vvalutati kemm bl-interruzzjonijiet permessi (mhux aktar minn tnejn, 1 h b'kollox) kif ukoll mingħajrhom."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Vjaġġar biex wieħed jieħu f'idejh vettura."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Il-ħin li jintuża biex wieħed jivvjaġġa lejn jew minn vettura li ma tkunx id-dar jew fiċ-ċentru operazzjonali mhuwiex ivvalutat."
+
+msgid "Exceptional departures."
+msgstr "Tbegħid eċċezzjonali."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Il-qbiż tal-limiti biex jintlaħaq post ta' waqfien addatt, jew sa 1 h / 2 h biex wieħed jasal id-dar jew fiċ-ċentru operazzjonali, jeħtieġ raġuni miktuba bl-idejn; il-karta ma żżommhiex."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Eċċezzjonijiet u sewqan barra mill-kamp ta' applikazzjoni (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "L-eċċezzjonijiet nazzjonali u l-eċċezzjonijiet skont l-Art. 13–14 mhumiex ivvalutati. Is-sewqan irreġistrat bħala OUT qatt ma jingħadd bħala ħin tas-sewqan; mhux magħruf jekk kienx xogħol ieħor jew ħin liberu."
+
+msgid "Working time."
+msgstr "Ħin tax-xogħol."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Il-limiti tal-ħin tax-xogħol ta' kull ġimgħa u r-reġistrazzjoni ta' xogħol ieħor mhumiex ivvalutati."
+
+msgid "Unrecorded periods."
+msgstr "Perijodi mhux irreġistrati."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Meta l-karta ma kinitx imdaħħla, jew ikun hemm jiem nieqsa, il-programm qatt ma jassumi sewqan: dawk il-perijodi jistgħu biss jagħmlu riżultat “Għall-verifika”."
+
+msgid "Vehicle-unit downloads."
+msgstr "Downloads tal-unità tal-vettura."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Mhumiex analizzati: id-data tagħhom tappartjeni lil vettura u lis-slots tal-karti tagħha, mhux lil sewwieq wieħed."
+
+msgid "Week and time zone."
+msgstr "Ġimgħa u żona tal-ħin."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Il-ġimgħat imorru mit-Tnejn 00:00 sal-Ħadd 24:00 f'UTC, il-ħin li jirreġistra t-takografu; ir-Regolament ma jindikax żona tal-ħin, għalhekk ir-riżultati qrib il-bidu jew it-tmiem ta' ġimgħa jistgħu jkunu differenti."
+
+msgid "Severity and penalties."
+msgstr "Gravità u penali."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Il-ksur mhuwiex ikklassifikat skont il-gravità u ma tiġi indikata l-ebda penali."
+
+msgid "What this analysis does not assess"
+msgstr "X'ma tivvalutax din l-analiżi"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Il-programm jivverifika l-limiti tas-sewqan u tal-mistrieħ tar-Regolament (KE) Nru 561/2006 fuq id-data rreġistrata fil-karta tas-sewwieq. Ma jivvalutax il-punti ta' hawn taħt. Fejn wieħed minnhom jista' jbiddel riżultat, ir-riżultat jintwera bħala “Għall-verifika”, mhux bħala ksur."
+
+msgid "What is not assessed ›"
+msgstr "X'mhuwiex ivvalutat ›"

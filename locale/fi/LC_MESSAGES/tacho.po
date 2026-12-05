@@ -2684,3 +2684,102 @@ msgstr "Osio ”{section}” sisältää ensimmäiset {exported}/{available} riv
 
 msgid "The texts in the exported file are in English."
 msgstr "Viedyn tiedoston tekstit ovat englanniksi."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Ei virallinen tarkastusohjelmisto: tässä näytettävällä ei ole oikeudellista arvoa. Viitteenä on alkuperäinen .ddd-lataus."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Ohjeellinen analyysi vain ajopiirturin tallentamista tiedoista; ei oikeudellinen ratkaisu eikä virallinen tarkastusohjelmisto. Joitakin asetuksen (EY) N:o 561/2006 säännöksiä ei arvioida, ja tallentamattomat jaksot voivat tehdä tuloksesta määrittämättömän."
+
+msgid "Two drivers (crew mode)."
+msgstr "Kaksi kuljettajaa (monimiehitys)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "Vuorokautista 9 h:n lepoaikaa 30 h:n kuluessa ja taukoja, jotka pidetään toisen kuljettajan ajaessa, ei arvioida; monimiehitysjaksoilla tauon, vuorokautisen ajoajan ja vuorokautisen lepoajan tulosten tila on ”Tarkistettava”."
+
+msgid "Occasional passenger services."
+msgstr "Satunnainen henkilöliikenne."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Kahteen vähintään 15 min:n taukoon (yhteensä 45 min) jaettu tauko, vuorokautinen lepoaika 25 h:n kuluessa ja viikoittainen lepoaika, jota lykätään enintään 12 peräkkäisen 24 tunnin jakson ajan, riippuvat liikenteen tyypistä, jota kortti ei tallenna."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Kaksi peräkkäistä lyhennettyä viikoittaista lepoaikaa (kansainvälinen tavaraliikenne)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Sallitaan, kun ne alkavat sekä työnantajan sijoittautumisjäsenvaltion että kuljettajan asuinmaan ulkopuolella; kortti ei tallenna näitä olosuhteita. Neljän viikon ehto (neljä viikoittaista lepoaikaa, joista kaksi säännöllistä) tarkistetaan."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Lyhennettyjen viikoittaisten lepoaikojen korvaaminen."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Sitä, korvattiinko kukin lyhennys yhtäjaksoisesti kolmannen seuraavan viikon loppuun mennessä ja liitettiinkö se vähintään 9 h:n lepoaikaan, ei tarkisteta."
+
+msgid "Where the rest is taken."
+msgstr "Missä lepoaika pidetään."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Kortti ei tallenna, missä lepoaika pidettiin: pidettiinkö säännöllinen viikoittainen lepoaika tai korvauksena pidetty yli 45 h:n lepoaika ajoneuvon ulkopuolella ja pystyikö kuljettaja palaamaan neljän viikon välein työnantajan toimipisteeseen tai kotiinsa."
+
+msgid "Ferry and train."
+msgstr "Lautta ja juna."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "Pääsyä makuuhyttiin, makuusijaan tai makuuvaunupaikkaan sekä lautalla tai junassa pidettävän säännöllisen viikoittaisen lepoajan edellytyksiä ei tallenneta. Tallennetun ylityksen ympärillä olevat lepoajat arvioidaan sekä sallittujen keskeytysten (enintään kaksi, yhteensä 1 h) kanssa että ilman niitä."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Matkat ajoneuvon haltuun ottamiseksi."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Aikaa, joka kuluu matkaan sellaisen ajoneuvon luo tai sen luota, joka ei ole kotona eikä toimipisteessä, ei arvioida."
+
+msgid "Exceptional departures."
+msgstr "Poikkeaminen poikkeuksellisissa tilanteissa."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Rajojen ylittäminen sopivaan pysähdyspaikkaan pääsemiseksi tai enintään 1 h / 2 h kotiin tai toimipisteeseen pääsemiseksi edellyttää käsin kirjattua syytä; kortti ei sisällä sitä."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Poikkeukset ja soveltamisalan ulkopuolinen ajo (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "Kansallisia poikkeuksia ja 13–14 art:n mukaisia poikkeuksia ei arvioida. OUT-tilassa tallennettua ajoa ei koskaan lasketa ajoajaksi; ei tiedetä, oliko se muuta työtä vai vapaa-aikaa."
+
+msgid "Working time."
+msgstr "Työaika."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Viikoittaisen työajan rajoja ja muun työn tallentamista ei arvioida."
+
+msgid "Unrecorded periods."
+msgstr "Tallentamattomat jaksot."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Kun kortti ei ollut asetettuna tai päiviä puuttuu, ohjelma ei koskaan oleta ajoa: nämä jaksot voivat vain muuttaa tuloksen tilaan ”Tarkistettava”."
+
+msgid "Vehicle-unit downloads."
+msgstr "Ajoneuvoyksikkölataukset."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Niitä ei analysoida: niiden tiedot kuuluvat ajoneuvolle ja sen korttipaikoille, eivät yksittäiselle kuljettajalle."
+
+msgid "Week and time zone."
+msgstr "Viikko ja aikavyöhyke."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Viikot kestävät maanantaista klo 00:00 sunnuntaihin klo 24:00 UTC-aikaa, joka on ajopiirturin tallentama aika; asetuksessa ei mainita aikavyöhykettä, joten viikon alun tai lopun lähellä olevat tulokset voivat poiketa."
+
+msgid "Severity and penalties."
+msgstr "Vakavuus ja seuraamukset."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Rikkomuksia ei luokitella vakavuuden mukaan, eikä seuraamuksia ilmoiteta."
+
+msgid "What this analysis does not assess"
+msgstr "Mitä tämä analyysi ei arvioi"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Ohjelma tarkistaa asetuksen (EY) N:o 561/2006 ajo- ja lepoaikarajat kuljettajakortille tallennetuista tiedoista. Se ei arvioi alla lueteltuja kohtia. Jos jokin niistä voisi muuttaa tulosta, tulos näytetään tilassa ”Tarkistettava” eikä rikkomuksena."
+
+msgid "What is not assessed ›"
+msgstr "Mitä ei arvioida ›"
