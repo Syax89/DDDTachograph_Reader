@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location(
     "check_personal_data", ROOT / "scripts" / "check_personal_data.py"
 )
+assert SPEC is not None
+SPEC.loader = SPEC.loader or importlib.machinery.SourceFileLoader(SPEC.name, SPEC.origin or "")
 guard = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = guard
 SPEC.loader.exec_module(guard)
@@ -41,10 +43,11 @@ def test_plate_is_flagged_but_synthetic_plate_is_allowed():
     assert guard.line_findings('plate = "ZZ999ZZ"', set()) == [("plate", guard.mask("ZZ999ZZ"))]
 
 
-def test_plain_16_digit_card_number_is_flagged():
+def test_bare_16_digit_run_is_not_a_card_number():
+    # Tachograph card numbers carry a member-state letter; a bare 16-digit
+    # run is a timestamp, serial or test value, not the card format.
     token = "12345678" + "90123456"
-    found = guard.line_findings(f"number = {token}", set())
-    assert found == [("card-number", guard.mask(token))]
+    assert guard.line_findings(f"number = {token}", set()) == []
 
 
 def test_vin_is_flagged_but_testvin_is_allowed():
@@ -56,6 +59,11 @@ def test_vin_is_flagged_but_testvin_is_allowed():
 def test_exact_allowlist_suppresses_known_fixture():
     token = "I" + "100000123456789"
     assert guard.line_findings(f'"{token}"', {token}) == []
+
+
+def test_hex_and_oid_runs_are_not_card_numbers():
+    assert guard.line_findings("oid = 2b2403030208010107", set()) == []
+    assert guard.line_findings("sha = abcdef0123456789abcdef", set()) == []
 
 
 def test_added_lines_parses_unified_diff():
