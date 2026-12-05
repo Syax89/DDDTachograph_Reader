@@ -130,6 +130,7 @@ against the driving-time, break and rest rules of Regulation (EC) No 561/2006:
 ```bash
 python -m app.cli card.ddd --rules              # text report on screen
 python -m app.cli card.ddd --rules --json -     # JSON, with the report under "regulation_561"
+python -m app.cli card.ddd --rules --transport goods   # rule out the passenger-only derogations
 ```
 
 On its own, `--rules` prints only the report (add `--summary` for the summary
@@ -144,12 +145,12 @@ periods running over midnight are measured as a whole:
 
 | Rule | Article | Limit |
 |------|---------|-------|
-| Break after driving | 7 | 4 h 30 driving, then 45 min — or 15 min followed by 30 min — of rest |
+| Break after driving | 7 | 4 h 30 driving, then 45 min — or 15 min followed by 30 min — of rest (occasional passenger services, from 22 May 2024: two breaks of at least 15 min each, 45 min in total, in either order) |
 | Daily driving | 6(1) | 9 h between two daily rests, 10 h at most twice per fixed week |
 | Weekly / fortnightly driving | 6(2), 6(3) | 56 h per Monday–Sunday week, 90 h in two consecutive weeks |
 | Daily rest | 8(1)–(2) | 11 h (or 3 h + 9 h, or reduced 9 h) within 24 h of the previous rest |
 | Reduced daily rests | 8(4) | at most three between two weekly rests |
-| Weekly rest | 8(6) | starts within six 24-hour periods of the previous one; two per two weeks, one of them ≥ 45 h |
+| Weekly rest | 8(6), 8(9) | starts within six 24-hour periods of the previous one; two per two weeks, one of them ≥ 45 h; a rest falling in two weeks counts in one of them, not both |
 
 Only *Rest* counts as a break or rest: *Work* and *Availability* do not. A
 finding is either an **infringement** or **indeterminate**. Periods the card did
@@ -157,8 +158,21 @@ not record (card not inserted, missing days, the time after the download) can
 never produce an infringement: when a result depends on whether such a period
 was rest, it is indeterminate. Periods recorded in crew mode make break and
 daily results indeterminate too, because the multi-manning rules are not
-modelled; nor are reduced-weekly-rest compensation, ferry/train interruptions,
-derogations and exemptions (the report lists them under *Not modelled*).
+modelled; nor are reduced-weekly-rest compensation, art. 12 departures and
+exemptions (the report lists them under *Not modelled*).
+
+Driving the card records as **out of scope** (OUT) is not driving time. Around
+a recorded **ferry/train crossing** a rest may be interrupted twice, for 1 h in
+total (art. 9(1)), over any number of crossings, provided the rest without the
+interruptions still reaches 11 h; the interruptions never count as rest. Some derogations depend on facts the card does not record, so a finding
+they could lift is **indeterminate**: two consecutive reduced weekly rests in
+international goods transport (art. 8(6)), and for occasional passenger
+services the split break (art. 7, from 22 May 2024), the daily rest within
+25 h (art. 8(2a), from 22 May 2024; the card does not record where a service
+starts or ends, so every use stays indeterminate) and the
+weekly rest postponed up to twelve days (art. 8(6a)).
+`--transport goods` or `--transport passenger` rules out the other sector's
+derogations.
 
 Vehicle-unit downloads are not analysed: a vehicle unit records per vehicle and
 card slot, not per driver, so the report only says so. Analyse the driver card.
@@ -223,6 +237,7 @@ combined with any other option; without FILE the table goes to the screen.
 | `--all` | `[DIR]` | Generate all four formats into a directory (in a batch: every file's reports into that one directory) |
 | `--summary` | — | Show the compact text summary on screen |
 | `--rules` | — | Indicative Regulation (EC) No 561/2006 driving/rest-time analysis (driver cards); added to `--json` as `regulation_561` |
+| `--transport` | `goods`\|`passenger` | With `--rules`: the kind of transport; rules out the other sector's derogations |
 | `--version` | — | Print the reader version (`TachoReader 2.11.0`) |
 | `-v`, `--verbose` | — | Verbose debug output |
 | `-q`, `--quiet` | — | Suppress all screen output (files only); `--json -` still writes the JSON to standard output |

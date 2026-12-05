@@ -56,6 +56,10 @@ Examples:
     parser.add_argument("--rules", action="store_true",
                         help="Indicative driving/rest-time analysis (Reg. (EC) No 561/2006, driver cards); "
                              "added to --json under 'regulation_561'")
+    parser.add_argument("--transport", choices=("goods", "passenger"),
+                        help="With --rules: the kind of transport, which rules out the other sector's "
+                             "derogations (art. 7, 8(2a), 8(6), 8(6a)); unknown by default, so findings "
+                             "a derogation could lift are reported as indeterminate")
     parser.add_argument("--period-report", nargs="?", const="-", metavar="FILE",
                         help="Monthly totals per driver card / vehicle over every input, "
                              "overlapping downloads merged (FILE: .csv or .xlsx; "
@@ -249,7 +253,7 @@ def _process_file(args, path, batch=False):
     json_result = result
     if args.rules:
         from core.analysis.regulation_561 import analyse_result
-        rules_report = analyse_result(result)
+        rules_report = analyse_result(result, transport=args.transport)
         json_result = {**result, "regulation_561": rules_report}
 
     # JSON output
