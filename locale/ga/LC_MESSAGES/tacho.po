@@ -2624,3 +2624,18 @@ msgstr "Níor aithníodh an comhad"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nNíor aimsíodh aon sonraí tacagraif sa chomhad seo. Oscail comhad .ddd a íoslódáladh ó chárta tiománaí nó ó aonad feithicle. Más comhad den sórt sin é, d'fhéadfadh sé a bheith damáistithe."
+
+msgid "Technical details:"
+msgstr "Sonraí teicniúla:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "Níorbh fhéidir cuid den chomhad a léamh nó tá sé ar iarraidh. D'fhéadfadh na sonraí a thaispeántar a bheith neamhiomlán."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Ní mheaitseálann roinnt sonraí a síniú digiteach: d'fhéadfadh gur athraíodh nó gur damáistíodh iad tar éis na híoslódála, nó b'fhéidir nach láimhseálann an ríomhchlár seo i gceart iad. Ná bí ag brath orthu gan an íoslódáil bhunaidh a sheiceáil."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Níorbh fhéidir roinnt sínithe digiteacha a sheiceáil, mar sin ní féidir leis an ríomhchlár seo a dheimhniú go bhfuil na sonraí barántúil."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Is seiceáil theicniúil é seo a dhéanann an ríomhchlár seo, ní fíorú oifigiúil ná dlíthiúil. Ní sheiceáiltear cúlghairm teastas."

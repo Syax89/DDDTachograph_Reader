@@ -2624,3 +2624,18 @@ msgstr "Failas neatpažintas"
 
 msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
 msgstr "{filename}\n\nŠiame faile tachografo duomenų nerasta. Atidarykite .ddd failą, atsisiųstą iš vairuotojo kortelės arba transporto priemonės bloko. Jei tai toks failas, jis gali būti sugadintas."
+
+msgid "Technical details:"
+msgstr "Techninė informacija:"
+
+msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
+msgstr "Dalies failo nepavyko perskaityti arba jos trūksta. Rodomi duomenys gali būti neišsamūs."
+
+msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
+msgstr "Kai kurie duomenys neatitinka savo skaitmeninio parašo: galbūt jie buvo pakeisti ar sugadinti po atsisiuntimo arba ši programa jų netinkamai apdoroja. Nepasikliaukite jais nepatikrinę pradinio atsisiuntimo."
+
+msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
+msgstr "Kai kurių skaitmeninių parašų nepavyko patikrinti, todėl ši programa negali patvirtinti, kad duomenys autentiški."
+
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
+msgstr "Tai šios programos atliekamas techninis patikrinimas, o ne oficialus ar teisinis patvirtinimas. Sertifikatų atšaukimas netikrinamas."
