@@ -144,6 +144,8 @@ def missing_export_message(kind, error, requirement):
         return _compose(_("{kind} export is not included in this version of "
                           "the program.").format(kind=kind),
                         None, technical_detail(error))
-    return _("{kind} export requires an extra package:\n"
-             "{error}\n{requirement}").format(
-                 kind=kind, error=error, requirement=requirement)
+    # Same shape as every other dialog here: the instruction first, the
+    # ImportError (which can span many lines) as one capped technical line.
+    return _compose(_("{kind} export is unavailable. {requirement}").format(
+                        kind=kind, requirement=requirement),
+                    None, technical_detail(error))

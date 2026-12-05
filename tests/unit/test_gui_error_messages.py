@@ -219,3 +219,16 @@ def test_render_failure_dialog_has_no_traceback(explorer, monkeypatch):
     assert (name, title) == ("showerror", "Rendering Error")
     assert "Traceback" not in message
     assert message.endswith("Technical detail: ValueError: unexpected record")
+
+
+def test_source_checkout_message_is_short_and_instruction_first(monkeypatch):
+    """Review #59: a multi-line ImportError used to come whole, before the hint."""
+    monkeypatch.delattr(sys, "frozen", raising=False)
+    monkeypatch.delenv("FLATPAK_ID", raising=False)
+    long_error = ImportError("cannot import name 'x'\n" + "  File \"/a/b.py\"\n" * 40)
+    text = missing_export_message("PDF", long_error, "pip install reportlab")
+    parts = text.split("\n\n")
+    assert parts[0] == "PDF export is unavailable. pip install reportlab"
+    assert parts[-1].startswith("Technical detail: ImportError: ")
+    assert "\n" not in parts[-1]
+    assert len(text) < 400
