@@ -74,6 +74,26 @@ PAIRS = (
     # The integrity banner's keyboard focus: the tint is its background, so
     # the foreground it draws there is the one that has to clear the line.
     ("TEXT_PRIMARY", "ACTIVE_BG", 4.5),
+    # P-3a: the daily dashboard's KPI values. They used to be the bar fills
+    # (Work 2.9:1, Rest 3.2:1, Available 1.9:1 on a card); each is measured on
+    # the card it sits on and on every other surface it could land on.
+    ("ACTIVITY_WORK_TEXT", "SURFACE_RAISED", 4.5),
+    ("ACTIVITY_WORK_TEXT", "SURFACE_SUNKEN", 4.5),
+    ("ACTIVITY_WORK_TEXT", "SURFACE", 4.5),
+    ("ACTIVITY_WORK_TEXT", "WHITE", 4.5),
+    ("ACTIVITY_REST_TEXT", "SURFACE_RAISED", 4.5),
+    ("ACTIVITY_REST_TEXT", "SURFACE_SUNKEN", 4.5),
+    ("ACTIVITY_REST_TEXT", "SURFACE", 4.5),
+    ("ACTIVITY_REST_TEXT", "WHITE", 4.5),
+    ("ACTIVITY_AVAILABLE_TEXT", "SURFACE_RAISED", 4.5),
+    ("ACTIVITY_AVAILABLE_TEXT", "SURFACE_SUNKEN", 4.5),
+    ("ACTIVITY_AVAILABLE_TEXT", "SURFACE", 4.5),
+    ("ACTIVITY_AVAILABLE_TEXT", "WHITE", 4.5),
+    ("ACTIVITY_DRIVE", "SURFACE_RAISED", 4.5),   # Drive's fill is its text too
+    ("TEXT_LABEL", "SURFACE_RAISED", 4.5),       # the KPI caption
+    # The speed chart's axis labels, on its white canvas.
+    ("TEXT_MUTED", "WHITE", 4.5),
+    ("DANGER_STRONG", "WHITE", 4.5),
 )
 
 
@@ -151,3 +171,18 @@ def test_the_day_detail_time_column_reads_the_text_token():
     """
     source = gui_source()
     assert 'tag_configure("t_time", foreground=TEXT_FAINT_TEXT' in source
+
+
+def test_the_activity_fills_were_not_darkened_with_their_text():
+    """P-3a darkened the KPI *text* only: every bar keeps the shade it had.
+
+    The fills are large areas next to their row label, and the charts, the
+    legend and the screenshots in the docs all show them; only the glyphs that
+    were drawn in them moved to the ``*_TEXT`` twins.
+    """
+    assert theme.ACTIVITY_WORK == "#ef6c00"
+    assert theme.ACTIVITY_REST == "#78909c"
+    assert theme.ACTIVITY_AVAILABLE == "#f9a825"
+    assert theme.ACTIVITY_WORK_TEXT != theme.ACTIVITY_WORK
+    assert theme.ACTIVITY_AVAILABLE_TEXT != theme.ACTIVITY_AVAILABLE
+    assert theme.ACTIVITY_REST_TEXT != theme.ACTIVITY_REST

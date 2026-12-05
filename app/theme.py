@@ -134,6 +134,18 @@ ACTIVITY_REST = "#78909c"
 ACTIVITY_WORK = "#ef6c00"
 #: Available bar.
 ACTIVITY_AVAILABLE = "#f9a825"
+
+#: The activity colours as *text* (the dashboard's KPI values). The bar fills
+#: above are bright on purpose and stay as they are, but as glyphs they read at
+#: 2.9:1 (Work), 3.2:1 (Rest) and 1.9:1 (Available) on a KPI card, under the
+#: 4.5:1 WCAG AA asks of text. Each text token keeps its fill's hue, darkened
+#: until it clears 4.5:1 on every surface the UI paints: see
+#: ``tests/unit/test_theme_contrast.py``. Drive needs no twin: its fill
+#: already reads at 5.3:1.
+ACTIVITY_WORK_TEXT = "#b04700"
+#: Rest as text is the blue-grey foreground that already exists for it.
+ACTIVITY_REST_TEXT = SLATE
+ACTIVITY_AVAILABLE_TEXT = "#8a5c00"
 #: Ferry/train crossings.
 ACTIVITY_FERRY = "#7b1fa2"
 #: Events, faults, conditions, power/border/load-unload markers, sub-labels.

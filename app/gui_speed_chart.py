@@ -599,7 +599,10 @@ class DetailedSpeedChart(ttk.Frame):
             if value != self._speed_limit:
                 canvas.create_line(left, y, width - right, y, fill=color)
             label = f"{value} km/h" if value == self._speed_limit else str(value)
-            canvas.create_text(left - 7, y, text=label, anchor=tk.E, fill=color)
+            # The gridline colour is a 1 px rule, not a glyph (1.3:1 as text):
+            # the 0 and top labels read in the same colour as the other ticks.
+            text_colour = DANGER_STRONG if value == self._speed_limit else TEXT_MUTED
+            canvas.create_text(left - 7, y, text=label, anchor=tk.E, fill=text_colour)
 
         span = self._view_end - self._view_start
         tick_step = self._tick_step(span, plot_width)

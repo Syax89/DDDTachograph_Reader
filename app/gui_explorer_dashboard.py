@@ -45,6 +45,11 @@ from app.gui_base import (  # noqa: F401
     timezone,
     tk,
 )
+from app.theme import (
+    ACTIVITY_AVAILABLE_TEXT,
+    ACTIVITY_REST_TEXT,
+    ACTIVITY_WORK_TEXT,
+)
 
 
 class DashboardMixin:
@@ -727,9 +732,12 @@ class DashboardMixin:
 
         kpis = [
             (_("Drive"), _fmt_duration_minutes(totals_global["DRIVE"]), ACTIVITY_DRIVE),
-            (_("Work"), _fmt_duration_minutes(totals_global["WORK"]), ACTIVITY_WORK),
-            (_("Rest"), _fmt_duration_minutes(totals_global["REST"]), ACTIVITY_REST),
-            (_("Available"), _fmt_duration_minutes(totals_global["AVAILABLE"]), ACTIVITY_AVAILABLE),
+            # KPI values are text: the *_TEXT twins of the bar fills, which
+            # clear WCAG AA where the fills (1.9–3.2:1) do not.
+            (_("Work"), _fmt_duration_minutes(totals_global["WORK"]), ACTIVITY_WORK_TEXT),
+            (_("Rest"), _fmt_duration_minutes(totals_global["REST"]), ACTIVITY_REST_TEXT),
+            (_("Available"), _fmt_duration_minutes(totals_global["AVAILABLE"]),
+             ACTIVITY_AVAILABLE_TEXT),
             (_("Days"), str(day_count), TEXT_SECONDARY),
             (_("Avg Drive / day"), _fmt_duration_minutes(avg_drive), ACTIVITY_DRIVE),
             (_("Max Drive / day"), _fmt_duration_minutes(max_drive), ACTIVITY_DRIVE),
