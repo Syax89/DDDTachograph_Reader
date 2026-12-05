@@ -27,13 +27,44 @@ def _card(previous):
     return data
 
 
+def _days(first, count, step=1, inserted=True):
+    """``count`` day records from ``first`` every ``step`` days, each with one change."""
+    from datetime import date, timedelta
+    start = date.fromisoformat(first)
+    return [{"date": (start + timedelta(days=k * step)).strftime("%d/%m/%Y"),
+             "changes": [{"activity": "REST", "time": "00:00", "card_inserted": inserted}]}
+            for k in range(count)]
+
+
 class TestDownloadInterval:
     def test_card_within_28_days_has_no_note(self):
         assert download_interval_notes(_card("2025-03-04T09:00:00+00:00")) == []
 
-    def test_card_beyond_28_days(self):
-        (note,) = download_interval_notes(_card("2025-03-01T09:00:00+00:00"))
-        assert "30 days" in note and "28 days" in note and "581/2010, art. 1(3)(b)" in note
+    def test_only_days_with_recorded_activity_count(self):
+        # 581/2010 recital 3: 30 calendar days, but only two days with activity.
+        assert download_interval_notes(_card("2025-03-01T09:00:00+00:00")) == []
+
+    def test_card_beyond_28_days_with_recorded_activity(self):
+        data = {"metadata": {"is_vu": False}, "activities": _days("2025-03-01", 30),
+                "card_downloads": [{"download_time": "2025-03-01T09:00:00+00:00"}]}
+        (note,) = download_interval_notes(data)
+        assert note.startswith("29 days with a recorded activity")
+        assert "581/2010, art. 1(3)(b)" in note and "recital 3" in note
+
+    def test_28_days_with_activity_spread_over_more_calendar_days_is_fine(self):
+        data = {"metadata": {"is_vu": False}, "activities": _days("2025-03-01", 29, step=2),
+                "card_downloads": [{"download_time": "2025-03-01T09:00:00+00:00"}]}
+        assert download_interval_notes(data) == []
+
+    def test_days_without_a_card_do_not_count(self):
+        data = {"metadata": {"is_vu": False},
+                "activities": _days("2025-03-01", 1) + _days("2025-03-02", 40, inserted=False),
+                "card_downloads": [{"download_time": "2025-03-01T09:00:00+00:00"}]}
+        assert download_interval_notes(data) == []
+
+    def test_file_not_reaching_back_gives_the_calendar_interval_only(self):
+        (note,) = download_interval_notes(_card("2025-01-01T09:00:00+00:00"))
+        assert "calendar days" in note and "No conclusion" in note
 
     def test_the_newest_previous_download_counts(self):
         data = _card("2025-01-01T00:00:00+00:00")
@@ -41,12 +72,12 @@ class TestDownloadInterval:
         assert download_interval_notes(data) == []
 
     def test_vu_beyond_90_days(self):
-        data = {"metadata": {"is_vu": True},
+        data = {"metadata": {"is_vu": True}, "activities": _days("2024-12-31", 105),
                 "download_activities": [{"downloading_time": "2025-01-01T00:00:00+00:00"}],
                 "downloadable_periods": [{"min_downloadable_time": "2024-06-01T00:00:00+00:00",
                                           "max_downloadable_time": "2025-04-15T00:00:00+00:00"}]}
         (note,) = download_interval_notes(data)
-        assert "104 days" in note and "90 days" in note and "art. 1(3)(a)" in note
+        assert note.startswith("103 days with a recorded activity") and "art. 1(3)(a)" in note
 
     def test_g1_vu_overview_fields(self):
         data = {"metadata": {"is_vu": True},
