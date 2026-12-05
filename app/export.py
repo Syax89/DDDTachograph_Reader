@@ -538,8 +538,8 @@ def _excel_verdict(data):
         return None
 
 
-def _pdf_signature_label(data):
-    """The window's signature verdict, in the PDF's English.
+def _signature_label(data):
+    """The window's signature verdict, in the exports' English.
 
     The same four words as the top of the window and its File Info
     (:mod:`app.integrity_findings`). A result container the classifier cannot
@@ -554,30 +554,47 @@ def _pdf_signature_label(data):
     return CATEGORY_LABELS[category]
 
 
-def _pdf_summary(data):
-    """``summary_rows`` for the PDF, with the window's signature verdict.
+def _verdict_summary_rows(data):
+    """``summary_rows`` with the window's signature verdict, for every export.
 
-    The Integrity row states the verdict in the window's words, followed by
-    the fixed scope note; the parser's own integrity text, which can read
+    The Integrity row states the verdict in the window's words and is followed
+    by the fixed scope note; the parser's own integrity text, which can read
     better than the verdict ("Verified" for data the check does not cover),
-    and the verifiers' summaries move to the appendix as technical details,
-    in that order, with their wording unchanged.
+    follows as a technical detail with its wording unchanged. Every other row
+    (blank separators included) is ``summary_rows``' own, in its own order.
     """
-    summary = [(field, value) for field, value in summary_rows(data) if field or value]
+    rows = []
+    for field, value in summary_rows(data):
+        if field == "Integrity":
+            rows.append(("Integrity", _signature_label(data)))
+            rows.append(("Note", SCOPE_NOTE))
+            rows.append(("Integrity check (technical)", value))
+        else:
+            rows.append((field, value))
+    return rows
+
+
+def _pdf_summary(data):
+    """The summary rows of the PDF: :func:`_verdict_summary_rows`, with the
+    verifiers' summaries moved after the parser's integrity text.
+
+    The cover states the verdict in one word and the scope note; the parser's
+    text and the verifiers' summaries ("Signature verification", "EF card
+    data signatures") go to the appendix as technical details, in that order,
+    with their wording unchanged.
+    """
+    summary = [(field, value) for field, value in _verdict_summary_rows(data)
+               if field or value]
     verifiers = [(field, value) for field, value in summary
                  if field in _PDF_VERIFIER_LABELS]
     rows = []
     for field, value in summary:
         if field in _PDF_VERIFIER_LABELS:
             continue
-        if field == "Integrity":
-            rows.append(("Integrity", _pdf_signature_label(data)))
-            rows.append(("Note", SCOPE_NOTE))
-            rows.append(("Integrity check (technical)", value))
+        rows.append((field, value))
+        if field == "Integrity check (technical)":
             rows.extend(verifiers)
             verifiers = []
-        else:
-            rows.append((field, value))
     return rows + verifiers
 
 
@@ -965,7 +982,7 @@ class ExportManager:
         row = 4
         summary.cell(row=row, column=1, value="File Summary").font = SECTION_FONT
         row += 1
-        for field, value in summary_rows(data):
+        for field, value in _verdict_summary_rows(data):
             if not (field or value):
                 row += 1
                 continue
@@ -1140,7 +1157,7 @@ class ExportManager:
             _write_row(["DDD TACHOGRAPH REPORT"])
             for field, value in legal_notice_rows(data):
                 _write_row([field, value])
-            for field, value in summary_rows(data):
+            for field, value in _verdict_summary_rows(data):
                 if field or value:
                     _write_row([field, value])
             _write_row([])
@@ -1203,8 +1220,8 @@ class ExportManager:
         from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
         from reportlab.lib.units import mm
         from reportlab.platypus import (
-            CondPageBreak, HRFlowable, LongTable, Paragraph, SimpleDocTemplate,
-            TableStyle,
+            CondPageBreak, HRFlowable, KeepTogether, LongTable, Paragraph,
+            SimpleDocTemplate, TableStyle,
         )
 
         from core.utils.version import __version__
@@ -1403,24 +1420,56 @@ class ExportManager:
                 right_from_column=list(range(1, len(headers))) if is_activity else [],
                 shade_rows=shade_rows, pad=1.6 if is_activity else 3)
 
-        def _pair_table(items):
-            """Field/value rows laid out two pairs per line (cover blocks)."""
+        def _pair_table(items, own_row=()):
+            """Field/value rows laid out two pairs per line (cover blocks).
+
+            A field named in *own_row* gets a line of its own, its value across
+            the three value/field columns, right after the line that holds
+            the field before it: a one-sentence note then reads on one line
+            under the value it qualifies, instead of wrapping in a quarter of
+            the page and making that line taller.
+            """
             data = [[Paragraph(_pdf_text("Field"), head_style),
                      Paragraph(_pdf_text("Value"), head_style),
                      Paragraph(_pdf_text("Field"), head_style),
                      Paragraph(_pdf_text("Value"), head_style)]]
-            for idx in range(0, len(items), 2):
-                left = items[idx]
-                right = items[idx + 1] if idx + 1 < len(items) else ("", "")
-                data.append([
-                    _value_cell(left[0]),
-                    _value_cell(left[1]),
-                    _value_cell(right[0]),
-                    _value_cell(right[1]),
-                ])
+            spans = []
+
+            def _pair(left, right):
+                data.append([_value_cell(left[0]), _value_cell(left[1]),
+                             _value_cell(right[0]), _value_cell(right[1])])
+
+            def _own(item):
+                spans.append(len(data))
+                data.append([_value_cell(item[0]), _value_cell(item[1]), "", ""])
+
+            pending, deferred = None, []
+            for item in items:
+                if item[0] in own_row:
+                    if pending is None:
+                        _own(item)
+                    else:
+                        deferred.append(item)
+                    continue
+                if pending is None:
+                    pending = item
+                    continue
+                _pair(pending, item)
+                pending = None
+                for waiting in deferred:
+                    _own(waiting)
+                deferred = []
+            if pending is not None:
+                _pair(pending, ("", ""))
+            for waiting in deferred:
+                _own(waiting)
             widths = [avail_width * 0.16, avail_width * 0.34,
                       avail_width * 0.16, avail_width * 0.34]
-            return _build_table(data, widths, pad=2.5)
+            table = _build_table(data, widths, pad=2.5)
+            if spans:
+                table.setStyle(TableStyle([("SPAN", (1, row), (3, row))
+                                           for row in spans]))
+            return table
 
         def _field_table(items):
             """Field/value rows, one pair per line (appendix details)."""
@@ -1654,7 +1703,7 @@ class ExportManager:
         story.append(Paragraph("File State", cover_heading_style))
         state = state + [(label, text) for label, text in legal if label != LABEL_NOTICE]
         if state:
-            story.append(_pair_table(state))
+            story.append(_pair_table(state, own_row=("Note",)))
         else:
             story.append(Paragraph(_pdf_text("No integrity information was recorded "
                                              "for this file."), cover_line_style))
@@ -1681,28 +1730,31 @@ class ExportManager:
             totals["unknown"] += day_totals["UNKNOWN"]
         grand_total = sum(totals.values())
 
-        story.append(Paragraph("Activity Totals", cover_heading_style))
+        totals_block = [Paragraph("Activity Totals", cover_heading_style)]
         if activities:
-            story.append(_stats_table(
+            # The heading, the table and its two notes are one block: a note
+            # that explains the table never starts the next page without it.
+            totals_block.append(_stats_table(
                 [("Drive", totals["drive"]), ("Work", totals["work"]),
                  ("Rest", totals["rest"]), ("Available", totals["available"]),
                  ("Unknown", totals["unknown"]), ("Total", grand_total)],
                 [("Days with activity", active_days), ("Events", len(events)),
                  ("Faults", len(faults))]))
-            story.append(Paragraph(_pdf_text(
+            totals_block.append(Paragraph(_pdf_text(
                 "Unknown time is not evidence of a corrupt file: it is time the record "
                 "leaves unattributed — minutes before the day's first status entry, an "
                 "unrecognised status code, or a card slot with no activity recorded."),
                 cover_note_style))
-            story.append(Paragraph(_pdf_text(
+            totals_block.append(Paragraph(_pdf_text(
                 "These totals add up every daily record in the input, including days past "
                 "the row limit that the Daily Activities table cannot print: once the "
                 "limit is reached that table is a subset, while these totals stay "
                 "complete. Each day uses the same slot-aware arithmetic as the table, so "
                 "per-day figures match."), cover_note_style))
         else:
-            story.append(Paragraph(_pdf_text("No daily activity records in this file."),
-                                   cover_line_style))
+            totals_block.append(Paragraph(
+                _pdf_text("No daily activity records in this file."), cover_line_style))
+        story.append(KeepTogether(totals_block))
 
         # ═══════ SECTIONS ═══════
         operational, appendix, limited = _pdf_sections(data, _has_content)
