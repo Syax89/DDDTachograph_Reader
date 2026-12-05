@@ -178,7 +178,11 @@ def _drop_empty_values(rows):
 #: NOTE, never a damage claim: the file is the standard card plus the transfer header
 #: the saving tool kept (SID 0x76 + TREP 06), which DDP_050 strips for the storage
 #: form. Other programs reject that form, so the customer is told what it is.
-CARD_ENVELOPE_NOTICE = _(
+#:
+#: The constant is the English msgid; it is translated where the bullet is built
+#: (``_envelope_notice``), not here: this module is imported before ``install``
+#: loads the saved language, so an import-time ``_()`` was always English.
+CARD_ENVELOPE_NOTICE = (
     "Card image downloaded through the vehicle unit: the two leading bytes "
     "are the transfer header (SID + TREP 06) kept by the tool that saved it, not the "
     "standard storage form of a card file (DDP_050). Some other programs report such "
@@ -194,7 +198,7 @@ def _envelope_notice(data):
         return None
     if meta.get("is_vu") is not False:
         return None
-    return "\u2022 " + CARD_ENVELOPE_NOTICE
+    return "\u2022 " + _(CARD_ENVELOPE_NOTICE)
 
 
 #: Informational bullet for a card file whose opening record is not the record a
@@ -202,7 +206,8 @@ def _envelope_notice(data):
 #: note it describes the file's FORM and hands the trust question to the count in
 #: the note itself: a file altered at its header may still carry every signed EF
 #: untouched, so the note must never read as a clean bill of health.
-CARD_HEADER_NOTICE = _(
+#: English msgid, translated when the bullet is built (see CARD_ENVELOPE_NOTICE).
+CARD_HEADER_NOTICE = (
     "File header differs from a standard download: the first record is {tag}, "
     "where a card download starts with the card's identification record "
     "(0x0002 or 0x0005 for a G1 card, 0x0101 for a G2 card).")
@@ -233,7 +238,7 @@ def _header_notice(data):
     if meta.get("is_vu") is not False:
         return None
     return "\u2022 {} {}.".format(
-        CARD_HEADER_NOTICE.format(tag=header["first_record"]),
+        _(CARD_HEADER_NOTICE).format(tag=header["first_record"]),
         _signature_verdict_clause(data))
 
 
