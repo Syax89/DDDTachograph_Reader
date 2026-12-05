@@ -295,9 +295,45 @@ def test_an_engine_message_with_a_path_shows_only_the_file_name(message, kept):
     assert text.endswith("Technical detail: " + kept)
 
 
-def test_text_that_only_looks_like_a_path_is_left_alone():
-    detail = technical_detail(RuntimeError("bad value at 0x40/0x80, ratio 3/4"))
-    assert detail == "RuntimeError: bad value at 0x40/0x80, ratio 3/4"
+@pytest.mark.parametrize("message, kept", [
+    # Review of #59 (Revisore): unquoted relative paths kept their folders.
+    ("File not found: rossi/AB123CD/file.ddd", "File not found: file.ddd"),
+    ("rossi\\AB123CD\\file.ddd", "file.ddd"),
+    ("./rossi/AB123CD/file.ddd", "file.ddd"),
+    ("../rossi/AB123CD/file.ddd", "file.ddd"),
+    # With ./ or ../ the dots mark a path, so no extension is needed.
+    ("cannot open ./rossi/AB123CD/notes now", "cannot open notes now"),
+    ("cannot open ..\\rossi\\AB123CD\\notes", "cannot open notes"),
+    # Review of #59 (QA): the same paths in a sentence, unquoted and quoted.
+    ("cannot read rossi/AB123CD/card.ddd now", "cannot read card.ddd now"),
+    ("cannot read 'rossi/AB123CD/card.ddd' now", "cannot read 'card.ddd' now"),
+    ("cannot read './rossi/AB123CD/notes'", "cannot read 'notes'"),
+    ("cannot read '../rossi/AB123CD/card.ddd'", "cannot read 'card.ddd'"),
+    ("cannot read 'rossi\\AB123CD\\card.ddd'", "cannot read 'card.ddd'"),
+    ("cannot read '~/rossi/AB123CD/card.ddd'", "cannot read 'card.ddd'"),
+])
+def test_a_relative_path_shows_only_the_file_name(message, kept):
+    text = read_error_message({"code": "parse_exception", "message": message,
+                               "exception_type": "RuntimeError"}, "file.ddd")
+    _assert_no_folder(text)
+    assert text.endswith("Technical detail: " + kept)
+
+
+@pytest.mark.parametrize("message", [
+    "bad value at 0x40/0x80, ratio 3/4",
+    "ratio 1.5/2.5 out of range",
+    "see https://example.org/docs/help.html for the format",
+    "input and/or output",
+    # Review of #59 (QA): a slash inside quotes is not a path either.
+    "protocol 'TCP/IP' not supported",
+    "service '24/7' expected",
+    "mask '0x40/0x80' invalid",
+    "ratio '3/4' too high",
+    "TCP/IP 24/7 0x40/0x80 3/4",
+    'values "TCP/IP" and "3/4"',
+])
+def test_text_that_only_looks_like_a_path_is_left_alone(message):
+    assert technical_detail(RuntimeError(message)) == "RuntimeError: " + message
 
 
 def test_the_export_dialog_in_the_window_names_no_folder(explorer, monkeypatch, tmp_path):
