@@ -129,8 +129,9 @@ class LoadMixin:
             pass
         try:
             self.btn_open.config(state=tk.NORMAL)
-            if self.current_data:
+            if self.current_data and not self._exporting:
                 # A failed re-open keeps the previously loaded file exportable.
+                # A running export keeps the menu disabled (_end_export).
                 self.btn_export.config(state=tk.NORMAL)
         except tk.TclError:
             # The render pumps the event loop, so the window can be closed
