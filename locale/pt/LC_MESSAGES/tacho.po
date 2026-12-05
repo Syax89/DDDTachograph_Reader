@@ -2684,3 +2684,102 @@ msgstr "A secção «{section}» contém as primeiras {exported} de {available} 
 
 msgid "The texts in the exported file are in English."
 msgstr "Os textos do ficheiro exportado estão em inglês."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Não é um software de controlo oficial: o que é apresentado aqui não tem valor legal. A referência é o descarregamento .ddd original."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Análise indicativa apenas dos dados registados pelo tacógrafo; não é uma determinação legal nem um software de controlo oficial. Algumas disposições do Regulamento (CE) n.º 561/2006 não são avaliadas, e os períodos não registados podem tornar um resultado indeterminado."
+
+msgid "Two drivers (crew mode)."
+msgstr "Dois condutores (tripulação múltipla)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "O período de repouso diário de 9 h no prazo de 30 h e as pausas gozadas enquanto o outro condutor conduz não são avaliados; nos períodos de tripulação múltipla, os resultados de pausa, tempo diário de condução e período de repouso diário são «A verificar»."
+
+msgid "Occasional passenger services."
+msgstr "Serviços ocasionais de passageiros."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "A pausa repartida em duas pausas de, pelo menos, 15 min cada (45 min no total), o período de repouso diário no prazo de 25 h e o período de repouso semanal adiado até 12 períodos consecutivos de 24 horas dependem do tipo de serviço, que o cartão não regista."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Dois períodos de repouso semanal reduzidos consecutivos (transporte internacional de mercadorias)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Permitidos quando têm início fora tanto do Estado-Membro onde o empregador está estabelecido como do país de residência do condutor; o cartão não regista esse contexto. A condição das quatro semanas (quatro períodos de repouso semanal, dois deles regulares) é verificada."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Compensação dos períodos de repouso semanal reduzidos."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Não é verificado se cada redução foi compensada de uma só vez até ao final da terceira semana seguinte e associada a um repouso de, pelo menos, 9 h."
+
+msgid "Where the rest is taken."
+msgstr "Onde o repouso é gozado."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "O cartão não regista onde foi gozado um repouso: se um período de repouso semanal regular, ou um de mais de 45 h gozado como compensação, foi passado fora do veículo, e se o condutor pôde regressar a cada quatro semanas ao centro operacional do empregador ou a casa."
+
+msgid "Ferry and train."
+msgstr "Ferry e comboio."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "O acesso a uma cabine-dormitório, cama ou beliche, e as condições para um período de repouso semanal regular a bordo, não são registados. Os repousos em torno de uma travessia registada são avaliados com e sem as interrupções permitidas (no máximo duas, 1 h no total)."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Deslocações para assumir o controlo de um veículo."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "O tempo gasto em deslocações para ou de um veículo que não se encontra na residência nem no centro operacional não é avaliado."
+
+msgid "Exceptional departures."
+msgstr "Desvios excecionais."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Exceder os limites para chegar a um ponto de paragem adequado, ou até 1 h / 2 h para chegar a casa ou ao centro operacional, exige um motivo indicado manualmente; o cartão não o contém."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Derrogações e condução fora do âmbito (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "As derrogações nacionais e as derrogações previstas nos arts. 13.º–14.º não são avaliadas. A condução registada como OUT nunca é contada como tempo de condução; não se sabe se foi outro trabalho ou tempo livre."
+
+msgid "Working time."
+msgstr "Tempo de trabalho."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Os limites do tempo de trabalho semanal e o registo de outro trabalho não são avaliados."
+
+msgid "Unrecorded periods."
+msgstr "Períodos não registados."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Quando o cartão não estava inserido, ou faltam dias, o programa nunca presume condução: esses períodos só podem tornar um resultado «A verificar»."
+
+msgid "Vehicle-unit downloads."
+msgstr "Descarregamentos da unidade-veículo."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Não são analisados: os seus dados pertencem a um veículo e às suas ranhuras de cartão, não a um condutor."
+
+msgid "Week and time zone."
+msgstr "Semana e fuso horário."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "As semanas vão de segunda-feira às 00:00 a domingo às 24:00 em UTC, a hora que o tacógrafo regista; o Regulamento não indica um fuso horário, pelo que os resultados próximos do início ou do fim de uma semana podem diferir."
+
+msgid "Severity and penalties."
+msgstr "Gravidade e sanções."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "As infrações não são classificadas por gravidade e não é indicada nenhuma sanção."
+
+msgid "What this analysis does not assess"
+msgstr "O que esta análise não avalia"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "O programa verifica os limites de condução e de repouso do Regulamento (CE) n.º 561/2006 nos dados registados no cartão de condutor. Não avalia os pontos abaixo. Quando um deles puder alterar um resultado, o resultado é apresentado como «A verificar», e não como infração."
+
+msgid "What is not assessed ›"
+msgstr "O que não é avaliado ›"

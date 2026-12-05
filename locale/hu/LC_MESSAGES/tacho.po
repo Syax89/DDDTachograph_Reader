@@ -2684,3 +2684,102 @@ msgstr "A(z) „{section}” szakasz a(z) {available} sorból az első {exported
 
 msgid "The texts in the exported file are in English."
 msgstr "Az exportált fájl szövegei angol nyelvűek."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Nem hivatalos ellenőrző szoftver: az itt megjelenített adatoknak nincs jogi értéke. Az eredeti .ddd letöltés a mérvadó."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Kizárólag a menetíró által rögzített adatok tájékoztató jellegű elemzése; nem jogi megállapítás és nem hivatalos ellenőrző szoftver. A 561/2006/EK rendelet egyes rendelkezései nincsenek értékelve, és a nem rögzített időszakok miatt egy eredmény meghatározhatatlan lehet."
+
+msgid "Two drivers (crew mode)."
+msgstr "Két járművezető (több fős személyzet)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "A 30 h-n belüli 9 h-s napi pihenőidő és a másik járművezető vezetése közben tartott szünetek nincsenek értékelve; a több fős személyzettel végzett időszakokban a szünetre, a napi vezetési időre és a napi pihenőidőre vonatkozó eredmények „Ellenőrizendő” jelölést kapnak."
+
+msgid "Occasional passenger services."
+msgstr "Különjárati személyszállítás."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "A szünet két, egyenként legalább 15 min-es szünetre bontása (összesen 45 min), a 25 h-n belüli napi pihenőidő és a heti pihenőidő legfeljebb 12 egymást követő 24 órás időszakkal történő elhalasztása a szolgáltatás jellegétől függ, amelyet a kártya nem rögzít."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Két egymást követő csökkentett heti pihenőidő (nemzetközi árufuvarozás)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Akkor megengedettek, ha a munkáltató székhelye szerinti tagállamon és a járművezető lakóhelye szerinti országon kívül kezdődnek; a kártya ezt a körülményt nem rögzíti. A négyhetes feltétel (négy heti pihenőidő, ebből kettő rendszeres) ellenőrzésre kerül."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "A csökkentett heti pihenőidők kompenzálása."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Nincs ellenőrizve, hogy az egyes csökkentéseket egészben kompenzálták-e a harmadik következő hét végéig, és hogy azokat legalább 9 h időtartamú pihenőhöz kapcsolták-e."
+
+msgid "Where the rest is taken."
+msgstr "Hol tartják a pihenőt."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "A kártya nem rögzíti, hol tartották a pihenőt: hogy a rendszeres heti pihenőidőt vagy a kompenzációként tartott, 45 h-nál hosszabb pihenőt a járművön kívül töltötték-e, és hogy a járművezető négyhetente vissza tudott-e térni a munkáltató működési központjába vagy haza."
+
+msgid "Ferry and train."
+msgstr "Komp és vonat."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "A hálókabinhoz, hálóhelyhez vagy fekvőhelyhez való hozzáférés, valamint a fedélzeten tartott rendszeres heti pihenőidő feltételei nincsenek rögzítve. A rögzített átkelés körüli pihenőket a program a megengedett megszakításokkal (legfeljebb kettő, összesen 1 h) és azok nélkül is értékeli."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Utazás a jármű átvétele céljából."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Nincs értékelve az olyan járműhöz vagy járműtől való utazással töltött idő, amely nem a lakóhelyen vagy a működési központban található."
+
+msgid "Exceptional departures."
+msgstr "Kivételes eltérések."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "A határértékek túllépéséhez egy megfelelő megállóhely elérése érdekében, vagy legfeljebb 1 h / 2 h-val a hazatérés vagy a működési központba való visszatérés érdekében kézzel írt indoklás szükséges; ezt a kártya nem tartalmazza."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Kivételek és hatókörön kívüli vezetés (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "A nemzeti kivételek és a 13–14. cikk szerinti kivételek nincsenek értékelve. Az OUT-ként rögzített vezetés soha nem számít bele a vezetési időbe; nem ismert, hogy egyéb munka vagy szabadidő volt-e."
+
+msgid "Working time."
+msgstr "Munkaidő."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "A heti munkaidő-korlátok és az egyéb munka rögzítése nincsenek értékelve."
+
+msgid "Unrecorded periods."
+msgstr "Nem rögzített időszakok."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Ha a kártya nem volt behelyezve, vagy napok hiányoznak, a program soha nem feltételez vezetést: ezek az időszakok legfeljebb azt eredményezhetik, hogy egy eredmény „Ellenőrizendő” jelölést kap."
+
+msgid "Vehicle-unit downloads."
+msgstr "Járműegység-letöltések."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Nincsenek elemezve: adataik egy járműhöz és annak kártyafoglalataihoz tartoznak, nem egyetlen járművezetőhöz."
+
+msgid "Week and time zone."
+msgstr "Hét és időzóna."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "A hetek hétfő 00:00-tól vasárnap 24:00-ig tartanak UTC szerint, vagyis a menetíró által rögzített időben; a rendelet nem határoz meg időzónát, ezért a hét elejéhez vagy végéhez közeli eredmények eltérhetnek."
+
+msgid "Severity and penalties."
+msgstr "Súlyosság és szankciók."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "A jogsértések nincsenek súlyosság szerint besorolva, és semmilyen szankció nincs feltüntetve."
+
+msgid "What this analysis does not assess"
+msgstr "Mit nem értékel ez az elemzés"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "A program a 561/2006/EK rendelet vezetési és pihenési határértékeit ellenőrzi a vezetői kártyán rögzített adatok alapján. Az alábbi pontokat nem értékeli. Ha ezek közül valamelyik megváltoztathatja az eredményt, az eredmény „Ellenőrizendő” jelöléssel jelenik meg, nem jogsértésként."
+
+msgid "What is not assessed ›"
+msgstr "Mi nem kerül értékelésre ›"

@@ -2684,3 +2684,102 @@ msgstr "Seksioni «{section}» përmban {exported} rreshtat e parë nga {availab
 
 msgid "The texts in the exported file are in English."
 msgstr "Tekstet në skedarin e eksportuar janë në anglisht."
+
+msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
+msgstr "Nuk është softuer zyrtar kontrolli: ajo që shfaqet këtu nuk ka vlerë ligjore. Referencë është shkarkimi origjinal .ddd."
+
+msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
+msgstr "Analizë treguese vetëm e të dhënave të regjistruara të tahografit; nuk është përcaktim ligjor dhe nuk është softuer zyrtar kontrolli. Disa dispozita të Rregullores (KE) nr. 561/2006 nuk vlerësohen dhe periudhat e paregjistruara mund ta bëjnë një rezultat të papërcaktuar."
+
+msgid "Two drivers (crew mode)."
+msgstr "Dy drejtues (regjimi i ekuipazhit)."
+
+msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
+msgstr "Pushimi ditor 9 orë brenda 30 orëve dhe pauzat e bëra ndërsa drejton drejtuesi tjetër nuk vlerësohen; në periudhat me regjimin e ekuipazhit, rezultatet për pauzën, drejtimin ditor dhe pushimin ditor janë «Për verifikim»."
+
+msgid "Occasional passenger services."
+msgstr "Shërbime të rastësishme të transportit të pasagjerëve."
+
+msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
+msgstr "Pauza e ndarë në dy pauza prej të paktën 15 min secila (gjithsej 45 min), pushimi ditor brenda 25 orëve dhe pushimi javor i shtyrë deri në 12 periudha të njëpasnjëshme 24-orëshe varen nga lloji i shërbimit, të cilin karta nuk e regjistron."
+
+msgid "Two reduced weekly rests in a row (international goods transport)."
+msgstr "Dy pushime javore të reduktuara radhazi (transport ndërkombëtar mallrash)."
+
+msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
+msgstr "Lejohen kur fillojnë jashtë si Shtetit Anëtar ku është themeluar punëdhënësi, ashtu edhe vendit të banimit të drejtuesit; karta nuk e regjistron këtë kontekst. Kushti i katër javëve (katër pushime javore, dy prej tyre të rregullta) kontrollohet."
+
+msgid "Compensation of reduced weekly rests."
+msgstr "Kompensimi i pushimeve javore të reduktuara."
+
+msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
+msgstr "Nuk kontrollohet nëse çdo reduktim është kompensuar në një bllok të vetëm deri në fund të javës së tretë pasuese dhe është bashkuar me një pushim prej të paktën 9 orësh."
+
+msgid "Where the rest is taken."
+msgstr "Ku bëhet pushimi."
+
+msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
+msgstr "Karta nuk regjistron se ku është bërë një pushim: nëse një pushim javor i rregullt, ose një pushim mbi 45 orë i marrë si kompensim, është kaluar jashtë automjetit dhe nëse drejtuesi ka mundur të kthehet çdo katër javë në qendrën operative të punëdhënësit ose në shtëpi."
+
+msgid "Ferry and train."
+msgstr "Traget dhe tren."
+
+msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
+msgstr "Aksesi në një kabinë fjetjeje, shtrat ose kuçetë, si dhe kushtet për një pushim javor të rregullt në traget ose në tren nuk regjistrohen. Pushimet rreth një kalimi të regjistruar vlerësohen si me ndërprerjet e lejuara (jo më shumë se dy, gjithsej 1 orë), ashtu edhe pa to."
+
+msgid "Travel to take charge of a vehicle."
+msgstr "Udhëtimi për të marrë në dorëzim një automjet."
+
+msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
+msgstr "Koha e kaluar duke udhëtuar drejt ose nga një automjet që nuk ndodhet në shtëpi ose në qendrën operative nuk vlerësohet."
+
+msgid "Exceptional departures."
+msgstr "Shmangie të jashtëzakonshme."
+
+msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
+msgstr "Tejkalimi i kufijve për të arritur në një vend të përshtatshëm ndalimi, ose deri në 1 orë / 2 orë për t'u kthyer në shtëpi ose në qendrën operative, kërkon një arsye të shkruar me dorë; karta nuk e përmban."
+
+msgid "Exemptions and out-of-scope driving (OUT)."
+msgstr "Përjashtime dhe drejtim jashtë fushës (OUT)."
+
+msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
+msgstr "Përjashtimet kombëtare dhe përjashtimet sipas neneve 13–14 nuk vlerësohen. Drejtimi i regjistruar si OUT nuk llogaritet kurrë si kohë drejtimi; nuk dihet nëse ka qenë punë tjetër apo kohë e lirë."
+
+msgid "Working time."
+msgstr "Koha e punës."
+
+msgid "Weekly working time limits and the recording of other work are not assessed."
+msgstr "Kufijtë e kohës javore të punës dhe regjistrimi i punës tjetër nuk vlerësohen."
+
+msgid "Unrecorded periods."
+msgstr "Periudha të paregjistruara."
+
+msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
+msgstr "Kur karta nuk ishte e vendosur ose mungojnë ditë, programi nuk supozon kurrë drejtim: këto periudha mund ta bëjnë një rezultat vetëm «Për verifikim»."
+
+msgid "Vehicle-unit downloads."
+msgstr "Shkarkimet e njësisë së automjetit."
+
+msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
+msgstr "Nuk analizohen: të dhënat e tyre i përkasin një automjeti dhe sloteve të tij të kartave, jo një drejtuesi të vetëm."
+
+msgid "Week and time zone."
+msgstr "Java dhe zona kohore."
+
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
+msgstr "Javët zgjasin nga e hëna 00:00 deri të dielën 24:00 në UTC, ora që regjistron tahografi; Rregullorja nuk përcakton zonë kohore, prandaj rezultatet pranë fillimit ose fundit të një jave mund të ndryshojnë."
+
+msgid "Severity and penalties."
+msgstr "Rëndesa dhe sanksionet."
+
+msgid "Infringements are not classified by seriousness and no penalty is indicated."
+msgstr "Shkeljet nuk klasifikohen sipas rëndesës dhe nuk tregohet asnjë sanksion."
+
+msgid "What this analysis does not assess"
+msgstr "Çfarë nuk vlerëson kjo analizë"
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Programi kontrollon kufijtë e drejtimit dhe të pushimit të Rregullores (KE) nr. 561/2006 mbi të dhënat e regjistruara në kartën e drejtuesit. Nuk vlerëson pikat më poshtë. Kur njëra prej tyre mund të ndryshojë një rezultat, rezultati shfaqet si «Për verifikim», jo si shkelje."
+
+msgid "What is not assessed ›"
+msgstr "Çfarë nuk vlerësohet ›"
