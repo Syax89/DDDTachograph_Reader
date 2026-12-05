@@ -19,6 +19,7 @@ from app.gui_base import (  # noqa: F401
     MUTED,
     SASH_START,
     SLATE,
+    SURFACE,
     TEXT_MUTED,
     TEXT_PRIMARY,
     TEXT_SECONDARY,
@@ -44,7 +45,7 @@ from app.gui_base import (  # noqa: F401
     ttk,
     ui_text,
 )
-from app.gui_keys import ACTIVATE_KEYS, in_text_field, shortcut_sequences
+from app.gui_keys import ACTIVATE_KEYS, FOCUS_RING, in_text_field, shortcut_sequences
 
 
 class ShellMixin:
@@ -598,8 +599,13 @@ class ShellMixin:
 
     def _add_recent_row(self, path):
         """One recent file: bold file name, muted directory, click to open."""
-        row = ttk.Frame(self.recent_list, cursor="hand2")
-        row.pack(fill=tk.X, pady=_px(2))
+        # A classic frame, not ttk: only it draws a focus ring. The ring is
+        # always there, in the page colour while the row has no focus, so the
+        # focus never moves the layout; the padding gives back its width.
+        row = tk.Frame(self.recent_list, cursor="hand2", background=SURFACE,
+                       highlightthickness=FOCUS_RING, highlightcolor=ACCENT,
+                       highlightbackground=SURFACE)
+        row.pack(fill=tk.X, pady=max(0, _px(2) - FOCUS_RING))
         wrap = self._wrap_labels[0].cget("wraplength")
         base = os.path.basename(path)
         name = ttk.Label(row, text=_wrap_at_underscores(base, FONT_SUBTITLE_BOLD, wrap),
@@ -614,9 +620,10 @@ class ShellMixin:
             widget.bind("<Button-1>",
                         lambda _event, target=path: self._open_recent(target))
         # The row is a button for the keyboard too: Tab reaches it, Enter or
-        # Space opens the file, and the focused row is tinted with the
-        # palette's active background (the directory takes the darker
-        # secondary text there: SLATE reads at 4.1:1 on the tint).
+        # Space opens the file, and the focused row shows the accent ring of
+        # the other keyboard buttons, and is tinted with the palette's active
+        # background (the directory takes the darker secondary text there:
+        # SLATE reads at 4.1:1 on the tint).
         row.configure(takefocus=1)
 
         def _activate(_event=None, target=path):
@@ -624,7 +631,8 @@ class ShellMixin:
             return "break"
 
         def _focus(focused):
-            background = ACTIVE_BG if focused else ""
+            background = ACTIVE_BG if focused else SURFACE
+            row.configure(background=background)
             name.configure(background=background)
             directory.configure(background=background,
                                 foreground=TEXT_SECONDARY if focused else SLATE)
