@@ -31,7 +31,7 @@ class TestBorderCrossingDecode(unittest.TestCase):
     def test_confirmed_record_layout(self):
         # FullCardNumberAndGeneration(19) x2 + countryLeft(1) + countryEntered(1)
         # + GNSSPlaceAuthRecord(12) + odometer(3) = 55 bytes.
-        driver = bytes([0x01, 0x1A]) + b"Z000000000000002" + bytes([0x02])
+        driver = bytes([0x01, 0x1A]) + b"I999000000000002" + bytes([0x02])
         codriver = b"\xff" * 19
         gnss = (0x67C5D851).to_bytes(4, "big") + bytes([0x08]) + b"\xff" * 6 + bytes([0x01])
         rec = driver + codriver + bytes([0x0F, 0x11]) + gnss + (123456).to_bytes(3, "big")
@@ -40,7 +40,7 @@ class TestBorderCrossingDecode(unittest.TestCase):
         out = decode_border_crossing(rec)
         self.assertEqual(out["confidence"], "high")
         self.assertTrue(out["card_driver"]["present"])
-        self.assertEqual(out["card_driver"]["card_number"], "Z000000000000002")
+        self.assertEqual(out["card_driver"]["card_number"], "I999000000000002")
         self.assertEqual(out["card_driver"]["generation"], 2)
         self.assertFalse(out["card_codriver"]["present"])
         self.assertEqual(out["odometer_km"], 123456)

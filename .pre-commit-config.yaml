@@ -1,0 +1,9 @@
+# Optional local hook; CI runs the same guard in .github/workflows/test.yml.
+repos:
+  - repo: local
+    hooks:
+      - id: personal-data-guard
+        name: block real .ddd downloads and personal identifiers
+        entry: python scripts/check_personal_data.py --staged
+        language: system
+        pass_filenames: false

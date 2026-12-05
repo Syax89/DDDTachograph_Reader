@@ -13,7 +13,7 @@ from app.gui_text import Columns, _columns_for, technical_columns  # noqa: E402
 EVENT = {"description": "Driving without an appropriate card", "event_type_code": 4,
          "record_purpose": 1, "begin": "2025-03-07T17:46:00+00:00",
          "manufacturer_code": 162, "manufacturer": "Stoneridge"}
-IW = {"holder_surname": "DOE", "card": "Z000000000000001",
+IW = {"holder_surname": "DOE", "card": "I999000000000001",
       "card_expiry": "2026-09-15T00:00:00+00:00",
       "insertion_time": "2025-07-07T03:49:00+00:00",
       "odometer_insertion_km": 111719, "odometer_insertion_raw": 111719,
@@ -65,7 +65,7 @@ def test_codes_read_as_words():
     ("2026-09-15T00:00:00+00:00", "begin", "15/09/2026 00:00 UTC"),
     ("2023-07-27", "last_date", "27/07/2023"),
     ("2025-07-07T03:49:00", "insertion_time", "07/07/2025 03:49"),
-    ("ZZ008ZZ", "plate", "ZZ008ZZ"),
+    ("ZZ999ZZ", "plate", "ZZ999ZZ"),
 ])
 def test_dates_share_one_shape(value, key, shown):
     assert fmt_val(value, key=key) == shown
