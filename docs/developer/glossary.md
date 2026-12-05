@@ -22,7 +22,7 @@
 
 **G2 (Generation 2)** — Smart tachograph per Reg. EU 2016/799 Annex 1C. Uses BER-TLV encoding. Files start with `0x7621` or `0x7622`. Tags include `0x0101`-`0x0201`, `0x0509`-`0x0524`, `0x7621`-`0x7634`.
 
-**G2.2 (Generation 2.2)** — Smart tachograph V2 per Reg. EU 2023/980. Uses BER-TLV encoding. Files start with `0x7631`. Adds GNSS accumulated driving, load/unload operations, trailer registrations, enhanced GNSS places, load sensor data, border crossings.
+**G2.2 (Generation 2.2)** — Smart tachograph version 2: Annex IC of Reg. (EU) 2016/799 as amended by Reg. (EU) 2021/1228 (Reg. (EU) 2023/980 adds the transitional version and Galileo OSNMA). Uses BER-TLV encoding. Files start with `0x7631`. Adds GNSS accumulated driving, load/unload operations, trailer registrations, enhanced GNSS places, load sensor data, border crossings.
 
 ## Equipment
 
