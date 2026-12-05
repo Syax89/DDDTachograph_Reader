@@ -598,13 +598,13 @@ class TestPassengerDailyRest:
         report = analyse_days(make_days(blocks, start=MONDAY_2024_1258))
         assert statuses(report, RULE_DAILY_REST) == [STATUS_INFRINGEMENT]
 
-    def test_at_most_two_uses_between_weekly_rests(self):
-        # Three 27-hour cycles in a row, each with its rest 16 h after the previous one ended.
+    def test_service_boundaries_are_unknown_so_every_use_stays_indeterminate(self):
+        # Three 27-hour cycles in a row. Art. 8(2a) allows one use per service (two in one
+        # of eight days or more), but the card does not record where a service ends.
         cycle_27h = duty(420) + [("WORK", 495), ("REST", 660)]
         blocks = LEAD + cycle_27h * 3 + duty(240) + [("REST", 3000)]
         report = analyse_days(make_days(blocks, start=MONDAY_2024_1258))
-        assert statuses(report, RULE_DAILY_REST) == [STATUS_INDETERMINATE, STATUS_INDETERMINATE,
-                                                     STATUS_INFRINGEMENT]
+        assert statuses(report, RULE_DAILY_REST) == [STATUS_INDETERMINATE] * 3
 
 
 # ── Out of scope, ferry / train (SpecificConditions) ─────────────────────────
@@ -629,7 +629,7 @@ class TestOutOfScope:
         conditions = [condition(16 * 60 + 30, OUT_BEGIN), condition(18 * 60 + 30, OUT_END)]
         timeline = build_timeline(make_days(self.BLOCKS), conditions)
         for favourable in (True, False):
-            segments, drive_segments = r561._interpret(timeline, favourable)
+            segments, drive_segments, _ = r561._interpret(timeline, favourable)
             assert sum(e - s for s, e, k in drive_segments if k == "DRIVE") == 540 * 60
 
     def test_an_end_without_its_begin_leaves_the_driving_in_doubt(self):
@@ -678,20 +678,44 @@ class TestFerryTrain:
         report = analyse_days(make_days(blocks), conditions, generation="G2 (Smart)")
         assert statuses(report, RULE_DAILY_REST)[0] == STATUS_INFRINGEMENT
 
-    def test_joining_never_lifts_a_rest_into_a_weekly_rest(self):
-        # 23h45 of rest + 30 min interruption: joined it would pass 24 h, so it is not joined.
-        segs = [(0, 3600, "DRIVE"), (3600, 3600 + 12 * 3600, "REST"),
-                (3600 + 12 * 3600, 3600 + 12 * 3600 + 1800, "WORK"),
-                (3600 + 12 * 3600 + 1800, 3600 + 12 * 3600 + 1800 + 11 * 3600 + 2700, "REST"),
-                (3600 + 12 * 3600 + 1800 + 11 * 3600 + 2700, 3600 * 30, "DRIVE")]
-        crossing = [(3600 + 11 * 3600, 3600 + 13 * 3600)]
-        assert r561._bridge_crossings(segs, crossing) == segs
+    def test_only_rest_inside_the_24_hour_window_counts(self):
+        # Rest 21:00 → 00:00, 30 min of driving off the ferry, rest 00:30 → 09:00: 11h30 of rest
+        # in all, but only 3 h + 5h30 = 8h30 of it before 06:00, the end of the 24-hour window.
+        blocks = LEAD + duty(540) + [("WORK", 315), ("REST", 180), ("DRIVE", 30), ("REST", 510)] \
+            + duty(240) + [("REST", 3000)]
+        conditions = [condition(21 * 60 + 30, CROSSING_BEGIN), condition(23 * 60 + 50, CROSSING_END)]
+        report = analyse_days(make_days(blocks), conditions, generation="G2 (Smart)", transport="goods")
+        assert statuses(report, RULE_DAILY_REST)[0] == STATUS_INFRINGEMENT
+
+    def test_at_most_two_interruptions_and_one_hour_per_rest_over_several_crossings(self):
+        h, m = 3600, 60
+        segs = [(0, 4 * h, "REST"), (4 * h, 4 * h + 25 * m, "DRIVE"),
+                (4 * h + 25 * m, 8 * h, "REST"), (8 * h, 8 * h + 25 * m, "WORK"),
+                (8 * h + 25 * m, 12 * h, "REST"), (12 * h, 12 * h + 25 * m, "DRIVE"),
+                (12 * h + 25 * m, 16 * h, "REST"), (16 * h, 17 * h, "DRIVE")]
+        crossings = [(4 * h, 4 * h + 30 * m), (8 * h, 8 * h + 30 * m), (12 * h, 12 * h + 30 * m)]
+        bridges = r561._crossing_interruptions(segs, crossings)
+        assert bridges == [(4 * h, 4 * h + 25 * m), (8 * h, 8 * h + 25 * m)]
+        runs = r561._rest_runs(segs, bridges, 0, 17 * h)
+        assert [(r.start, r.end, r.length) for r in runs] == [
+            (0, 12 * h, 11 * h + 10 * m), (12 * h + 25 * m, 16 * h, 3 * h + 35 * m)]
+
+    def test_interruptions_never_count_as_rest(self):
+        # 23h45 of rest around a 30 min interruption: the joined run is still under 24 h.
+        h, m = 3600, 60
+        segs = [(0, h, "DRIVE"), (h, 13 * h, "REST"), (13 * h, 13 * h + 30 * m, "WORK"),
+                (13 * h + 30 * m, 25 * h + 15 * m, "REST"), (25 * h + 15 * m, 30 * h, "DRIVE")]
+        bridges = r561._crossing_interruptions(segs, [(12 * h, 14 * h)])
+        (run,) = r561._rest_runs(segs, bridges, 0, 30 * h)
+        assert (run.start, run.end, run.length) == (h, 25 * h + 15 * m, 23 * h + 45 * m)
+        assert run.length < r561.REDUCED_WEEKLY_REST_MIN * 60
+        assert run.net_until(13 * h + 30 * m) == 12 * h
 
     def test_crossing_driving_still_counts_as_driving(self):
         timeline = build_timeline(make_days(self.BLOCKS), self.CROSSING, "G2 (Smart)")
-        segments, drive_segments = r561._interpret(timeline, favourable=True)
+        segments, drive_segments, bridges = r561._interpret(timeline, favourable=True)
         assert sum(e - s for s, e, k in drive_segments if k == "DRIVE") == (540 * 2 + 30) * 60
-        assert sum(e - s for s, e, k in segments if k == "DRIVE") == 540 * 2 * 60
+        assert len(bridges) == 1 and bridges[0][1] - bridges[0][0] == 30 * 60
 
 
 class TestConditionIntervals:
