@@ -115,6 +115,7 @@ a = Analysis(
         'core.utils.coverage',
         'core.utils.encoding',
         'core.utils.event_codes',
+        'core.utils.legal_notice',
         'core.utils.load_trace',
         'core.utils.logger',
         'core.utils.manufacturer_codes',

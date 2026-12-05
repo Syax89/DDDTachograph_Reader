@@ -20,6 +20,7 @@ from core.utils.report_format import (
     section_tables, summary_rows,
 )
 from core.utils.activity_stats import is_card_result, compute_activity_totals, recorded_until_seconds
+from core.utils.legal_notice import LABEL_NOTICE, LEGAL_NOTICE, SHORT_NOTICE, legal_notice_rows
 
 _log = logging.getLogger("export")
 
@@ -858,12 +859,13 @@ class ExportManager:
         summary.column_dimensions["B"].width = _EXCEL_SUMMARY_VALUE_WIDTH
         summary.column_dimensions["C"].width = 9
         summary.cell(row=1, column=1, value="DDD Tachograph Report").font = TITLE_FONT
-        note = summary.cell(row=2, column=1, value=_excel_text(_EXCEL_SCOPE_NOTE))
+        scope_note = f"{LEGAL_NOTICE} {_EXCEL_SCOPE_NOTE}"
+        note = summary.cell(row=2, column=1, value=_excel_text(scope_note))
         note.font = SUBTITLE_FONT
         note.alignment = Alignment(wrap_text=True, vertical="top")
         summary.merge_cells(start_row=2, start_column=1, end_row=2, end_column=3)
         summary.row_dimensions[2].height = _excel_note_height(
-            _EXCEL_SCOPE_NOTE, 30 + _EXCEL_SUMMARY_VALUE_WIDTH + 9)
+            scope_note, 30 + _EXCEL_SUMMARY_VALUE_WIDTH + 9)
 
         verdict = _excel_verdict(data)
         row = 4
@@ -944,12 +946,14 @@ class ExportManager:
         row += 1
         summary.cell(row=row, column=1, value="Warnings and limits").font = SECTION_FONT
         row += 1
-        limit_rows = [
+        # The legal notice is already in the scope note under the title.
+        legal_rows = [(label, text) for label, text in legal_notice_rows(data) if label != LABEL_NOTICE]
+        limit_rows = legal_rows + [
             (f"Row limit — {label}",
              f"{_excel_count(exported)} of {_excel_count(available)} rows exported. "
              "The JSON export (or the original DDD file) holds the complete data.")
             for label, exported, available in limited
-        ] or [("Row limit",
+        ] or legal_rows + [("Row limit",
                f"No section reached the {_excel_count(_EXCEL_MAX_ROWS)}-row report "
                "limit: every table is complete.")]
         limit_rows.append((
@@ -1038,6 +1042,8 @@ class ExportManager:
                                 if protect else row)
 
             _write_row(["DDD TACHOGRAPH REPORT"])
+            for field, value in legal_notice_rows(data):
+                _write_row([field, value])
             for field, value in summary_rows(data):
                 if field or value:
                     _write_row([field, value])
@@ -1517,6 +1523,8 @@ class ExportManager:
             (f"Generated {generated}  ·  " if generated else "")
             + "PDF summary report — the JSON export carries the complete decoded structure"),
             subtitle_style))
+        legal = legal_notice_rows(data)
+        story.append(Paragraph(_pdf_text(LEGAL_NOTICE), cover_note_style))
         story.append(HRFlowable(width="100%", thickness=1, color=PRIMARY,
                                 spaceBefore=3, spaceAfter=5))
 
@@ -1545,6 +1553,7 @@ class ExportManager:
             story.append(_pair_table(identity))
 
         story.append(Paragraph("File State", cover_heading_style))
+        state = state + [(label, text) for label, text in legal if label != LABEL_NOTICE]
         if state:
             story.append(_pair_table(state))
         else:
@@ -1731,6 +1740,7 @@ class ExportManager:
                 left = (name + "\u2026" if name else "") + suffix
             canvas.drawString(doc.leftMargin, 8 * mm, left)
             canvas.drawRightString(page_w - doc.rightMargin, 8 * mm, page_label)
+            canvas.drawString(doc.leftMargin, 5 * mm, SHORT_NOTICE)
             canvas.restoreState()
 
         doc.build(story, onFirstPage=_footer, onLaterPages=_footer)
