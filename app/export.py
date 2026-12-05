@@ -406,6 +406,9 @@ _EXCEL_SUMMARY_VALUE_WIDTH = 78
 #: Sections exposed as key/value sheets are never row-capped (they are a few
 #: dozen facts, not a record list) — see ``report_format.DICT_SECTIONS``.
 _EXCEL_UNCAPPED_LABELS = frozenset(label for _key, label in DICT_SECTIONS)
+#: The same key/value sections are never cut in the PDF either: section_tables
+#: never cut them (``truncated`` is always False there), and the PDF keeps that.
+_PDF_UNCAPPED_LABELS = _EXCEL_UNCAPPED_LABELS
 
 _EXCEL_SCOPE_NOTE = (
     "Excel workbook — every sheet is one table from the parsed report. Tables are "
@@ -676,6 +679,34 @@ def _excel_split_activity_rows(rows):
     if has_notes:
         days = [cells + [note] for cells, note in zip(days, notes, strict=True)]
     return days, months, has_notes
+
+
+def _pdf_sections(data, has_content):
+    """The PDF's sections: ``(operational, appendix, limited)``.
+
+    *has_content(rows)* tells a section with something to print from a blank
+    one (the PDF's own test, on its cell text).
+
+    The same rows as ``section_tables(data, max_rows=_PDF_MAX_ROWS)`` gave the
+    PDF before (P-4): every record table is cut to its first _PDF_MAX_ROWS
+    rows, a key/value section (:data:`_PDF_UNCAPPED_LABELS`) never is. The cut
+    is made here instead, so the full count stays known: *limited* has one
+    :class:`RowLimit` per section that was cut.
+    """
+    operational, appendix, limited = [], [], []
+    for label, desc, headers, all_rows, _uncut in section_tables(data):
+        truncated = label not in _PDF_UNCAPPED_LABELS and len(all_rows) > _PDF_MAX_ROWS
+        rows = all_rows[:_PDF_MAX_ROWS] if truncated else all_rows
+        if not headers or not rows or (not has_content(rows) and not truncated):
+            # A blank *uncapped* section has nothing to report and is skipped.
+            # A blank *capped* section still has to disclose the cap (below).
+            _log.warning("PDF: skipping '%s' (no displayable content)", label)
+            continue
+        if truncated:
+            limited.append(RowLimit(label, len(rows), len(all_rows)))
+        entry = (label, desc, headers, rows, truncated)
+        (appendix if label in _PDF_APPENDIX_SECTIONS else operational).append(entry)
+    return operational, appendix, limited
 
 
 class ExportManager:
@@ -1624,23 +1655,7 @@ class ExportManager:
                                    cover_line_style))
 
         # ═══════ SECTIONS ═══════
-        operational, appendix = [], []
-        limited = []
-        # The sections are cut here rather than by section_tables(max_rows=…):
-        # the same first _PDF_MAX_ROWS rows, but the full count stays known
-        # and is returned to the caller (see RowLimit).
-        for label, desc, headers, all_rows, _uncut in section_tables(data):
-            truncated = len(all_rows) > _PDF_MAX_ROWS
-            rows = all_rows[:_PDF_MAX_ROWS] if truncated else all_rows
-            if not headers or not rows or (not _has_content(rows) and not truncated):
-                # A blank *uncapped* section has nothing to report and is skipped.
-                # A blank *capped* section still has to disclose the cap (below).
-                _log.warning("PDF: skipping '%s' (no displayable content)", label)
-                continue
-            if truncated:
-                limited.append(RowLimit(label, len(rows), len(all_rows)))
-            entry = (label, desc, headers, rows, truncated)
-            (appendix if label in _PDF_APPENDIX_SECTIONS else operational).append(entry)
+        operational, appendix, limited = _pdf_sections(data, _has_content)
 
         def _record_section(label, desc, headers, rows, truncated, *, force_break=False):
             if force_break:
