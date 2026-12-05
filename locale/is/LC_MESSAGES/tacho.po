@@ -2618,3 +2618,9 @@ msgstr "Vottorðin í upphafi hlutans eru ekki undirrituð: þau sannvotta lykil
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Sjá Öryggi og vottorð: athugun á EF-undirskriftum athugar ekki vottorðakeðjuna."
+
+msgid "File not recognised"
+msgstr "Skráin þekktist ekki"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nEngin ökuritagögn fundust í þessari skrá. Opnaðu .ddd-skrá sem hlaðið var niður af ökumannskorti eða ökutækiseiningu. Ef þetta er slík skrá gæti hún verið skemmd."

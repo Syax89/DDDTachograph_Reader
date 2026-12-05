@@ -2618,3 +2618,9 @@ msgstr "A szakasz elején lévő tanúsítványok nincsenek aláírva: a kulcsot
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Lásd Biztonság és tanúsítványok: az EF-aláírások ellenőrzése nem ellenőrzi a tanúsítványláncot."
+
+msgid "File not recognised"
+msgstr "Ismeretlen fájl"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nEbben a fájlban nem található menetíró adat. Nyisson meg egy gépjárművezetői kártyáról vagy járműegységről letöltött .ddd fájlt. Ha ez ilyen fájl, akkor lehet, hogy sérült."

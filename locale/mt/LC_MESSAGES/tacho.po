@@ -2618,3 +2618,9 @@ msgstr "Iċ-ċertifikati fil-bidu tat-taqsima mhumiex iffirmati: jawtentikaw iċ
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Ara Sigurtà u ċertifikati: il-kontroll tal-firem tal-EF ma jivverifikax il-katina taċ-ċertifikati."
+
+msgid "File not recognised"
+msgstr "Il-fajl ma ntgħarafx"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nMa nstabet l-ebda data tat-takografu f'dan il-fajl. Iftaħ fajl .ddd imniżżel minn karta tas-sewwieq jew minn unità tal-vettura. Jekk dan huwa fajl bħal dak, jista' jkun bil-ħsara."

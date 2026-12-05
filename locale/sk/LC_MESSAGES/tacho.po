@@ -2618,3 +2618,9 @@ msgstr "Certifikáty na začiatku oddielu nie sú podpísané: overujú kľúč.
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Pozri Zabezpečenie a certifikáty: kontrola podpisov EF neoveruje reťazec certifikátov."
+
+msgid "File not recognised"
+msgstr "Súbor nebol rozpoznaný"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nV tomto súbore sa nenašli žiadne údaje tachografu. Otvorte súbor .ddd stiahnutý z karty vodiča alebo z palubnej jednotky. Ak ide o takýto súbor, môže byť poškodený."
