@@ -2618,3 +2618,9 @@ msgstr "Osion alussa olevia varmenteita ei allekirjoiteta: ne todentavat avaimen
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Katso Suojaus ja varmenteet: EF-allekirjoitusten tarkistus ei tarkista varmenneketjua."
+
+msgid "File not recognised"
+msgstr "Tiedostoa ei tunnistettu"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nTästä tiedostosta ei löytynyt ajopiirturin tietoja. Avaa .ddd-tiedosto, joka on ladattu kuljettajakortilta tai ajoneuvoyksiköstä. Jos tämä on sellainen tiedosto, se voi olla vioittunut."

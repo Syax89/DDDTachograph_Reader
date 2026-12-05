@@ -2618,3 +2618,9 @@ msgstr "Τα πιστοποιητικά στην αρχή της ενότητα�
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Δείτε Ασφάλεια και πιστοποιητικά: ο έλεγχος των υπογραφών EF δεν ελέγχει την αλυσίδα πιστοποιητικών."
+
+msgid "File not recognised"
+msgstr "Το αρχείο δεν αναγνωρίστηκε"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nΔεν βρέθηκαν δεδομένα ταχογράφου σε αυτό το αρχείο. Ανοίξτε ένα αρχείο .ddd που έχει ληφθεί από κάρτα οδηγού ή από μονάδα οχήματος. Αν πρόκειται για τέτοιο αρχείο, μπορεί να είναι κατεστραμμένο."

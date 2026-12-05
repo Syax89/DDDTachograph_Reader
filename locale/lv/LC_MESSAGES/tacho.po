@@ -2618,3 +2618,9 @@ msgstr "Sertifikāti sadaļas sākumā nav parakstīti: tie autentificē atslēg
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Skatīt Drošība un sertifikāti: EF parakstu pārbaude nepārbauda sertifikātu ķēdi."
+
+msgid "File not recognised"
+msgstr "Fails netika atpazīts"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nŠajā failā netika atrasti tahogrāfa dati. Atveriet .ddd failu, kas lejupielādēts no vadītāja kartes vai transportlīdzekļa bloka. Ja tas ir šāds fails, tas var būt bojāts."
