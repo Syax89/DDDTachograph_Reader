@@ -95,7 +95,7 @@ class TestG1VuRegexUnreachable:
             "metadata": {},
             "vu_overview": {},
             "company_info": {"name": "ACME"},
-            "card_numbers": ["I000000168598002"],
+            "card_numbers": ["I999000000000003"],
         }
 
     def test_validating_body_with_empty_plate_stays_on_the_normative_path(self):

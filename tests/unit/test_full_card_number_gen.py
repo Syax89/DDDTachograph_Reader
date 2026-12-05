@@ -31,7 +31,7 @@ from core.parser.vu_dispatcher import (
 
 # A normative driver card number: driverIdentification(14) + replacement +
 # renewal = 16 IA5String characters (Annex 1C §2.26).
-DRIVER_NUMBER = b"I100000114613001"
+DRIVER_NUMBER = b"I999000000000002"
 
 
 def _fcng(card_type, nation, number, generation):
@@ -51,7 +51,7 @@ def test_full_19_byte_structure():
         "present": True,
         "card_type": 0x01,
         "nation": "I",            # 0x1A = Italy (Annex 1B nation code)
-        "card_number": "I100000114613001",
+        "card_number": "I999000000000002",
         "generation": 2,          # 0x02 = Generation 2 (§2.75)
     }
 
@@ -121,9 +121,9 @@ def test_decode_vu_card_record_reaches_shared_helper():
     out = decode_vu_card_record(rec)
     assert out["confidence"] == "high"
     assert out["card"]["present"] is True
-    assert out["card"]["card_number"] == "I100000114613001"
+    assert out["card"]["card_number"] == "I999000000000002"
     assert out["card"]["generation"] == 2
-    assert out["card_number"] == "I100000114613001"   # trailing 16-octet field
+    assert out["card_number"] == "I999000000000002"   # trailing 16-octet field
 
 
 def test_walk_record_arrays_dispatches_card_record():

@@ -141,7 +141,7 @@ def test_free_text_is_unchanged_in_both_states(monkeypatch):
     _install_italian(monkeypatch)
     import app.gui as gui
 
-    for value in ("GI.EFFE TRASPORTI S.R.L.", "AB123CD", "Via Roma 1"):
+    for value in ("TEST HAULAGE S.R.L.", "ZZ999ZZ", "Test Street 1"):
         for flag in (False, True):
             ui_text.configure_translate_data(flag)
             assert gui.fmt_val(value, key="company_name") == value, (value, flag)
