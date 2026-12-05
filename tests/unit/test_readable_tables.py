@@ -65,7 +65,7 @@ def test_codes_read_as_words():
     ("2026-09-15T00:00:00+00:00", "begin", "15/09/2026 00:00 UTC"),
     ("2023-07-27", "last_date", "27/07/2023"),
     ("2025-07-07T03:49:00", "insertion_time", "07/07/2025 03:49"),
-    ("GV692XZ", "plate", "GV692XZ"),
+    ("ZZ999ZZ", "plate", "ZZ999ZZ"),
 ])
 def test_dates_share_one_shape(value, key, shown):
     assert fmt_val(value, key=key) == shown

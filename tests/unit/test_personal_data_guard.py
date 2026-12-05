@@ -28,6 +28,19 @@ def test_real_looking_card_number_is_flagged_and_masked():
     assert token not in str(found)
 
 
+def test_hyphenated_card_number_is_flagged():
+    token = "I-" + "00000142371003"
+    assert guard.line_findings(f'card = "{token}"', set()) == [("card-number", guard.mask(token))]
+    assert guard.line_findings('card = "I999-00000000000001"', set()) == []
+
+
+def test_plate_is_flagged_but_synthetic_plate_is_allowed():
+    plate = "GV" + "692" + "XZ"
+    assert guard.line_findings(f'plate = "{plate}"', set()) == [("plate", guard.mask(plate))]
+    assert guard.line_findings('plate = "ZZ999ZZ"', {"ZZ999ZZ"}) == []
+    assert guard.line_findings('plate = "ZZ999ZZ"', set()) == [("plate", guard.mask("ZZ999ZZ"))]
+
+
 def test_plain_16_digit_card_number_is_flagged():
     token = "12345678" + "90123456"
     found = guard.line_findings(f"number = {token}", set())

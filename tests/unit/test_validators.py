@@ -27,7 +27,7 @@ def test_odometer_bounds():
 
 
 def test_printable_text_rejects_binary_garbage():
-    assert v.is_printable_text("I-00000142371003")
+    assert v.is_printable_text("I999-00000000000001")
     assert v.is_printable_text("")
     assert not v.is_printable_text("\x125\x1a7\x129\x02B")
     assert not v.is_printable_text(None)
@@ -35,7 +35,7 @@ def test_printable_text_rejects_binary_garbage():
 
 def test_plausible_sensor_info():
     good = {"param_speed_max_kmh": 16, "param_speed_avg_kmh": 22,
-            "sensor_approval": "I-00000142371003"}
+            "sensor_approval": "I999-00000000000001"}
     bad = {"param_speed_max_kmh": 25284, "param_speed_avg_kmh": 726,
            "sensor_approval": "\x125\x1a7"}
     assert v.is_plausible_sensor_info(good)
