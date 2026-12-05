@@ -2639,3 +2639,42 @@ msgstr "Néhány digitális aláírást nem sikerült ellenőrizni, ezért ez a 
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Ez a program által végzett műszaki ellenőrzés, nem hivatalos vagy jogi hitelesítés. A tanúsítványok visszavonását nem ellenőrzi."
+
+msgid "Technical detail: {detail}"
+msgstr "Műszaki részlet: {detail}"
+
+msgid "The file could not be read."
+msgstr "A fájlt nem sikerült beolvasni."
+
+msgid "The export could not be saved."
+msgstr "Az exportálást nem sikerült menteni."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "A fájl beolvasása megtörtént, de nem sikerült teljesen megjeleníteni."
+
+msgid "You do not have permission to open this file."
+msgstr "Nincs jogosultsága a fájl megnyitásához."
+
+msgid "There is not enough free space on the disk."
+msgstr "Nincs elég szabad hely a lemezen."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "A fájl túl nagy ahhoz, hogy menetíró-letöltés legyen."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "A fájl sérült, vagy nem menetíró-letöltés."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "A(z) {kind} exportálás nem része a program ezen verziójának."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Nincs elég memória ehhez a fájlhoz. Zárja be a többi programot, és próbálja újra."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "A fájl meg van nyitva egy másik programban, vagy ebbe a mappába nem lehet írni. Zárja be a fájlt (például az Excelben), vagy válasszon másik mappát, majd próbálja újra."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "A fájl vagy a mappa nem található. Ha USB-kulcson vagy hálózati meghajtón van, ellenőrizze, hogy még csatlakoztatva van-e."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "A fájl üres. Lehet, hogy a letöltés nem fejeződött be: töltse le újra a kártyáról vagy a járműegységről."

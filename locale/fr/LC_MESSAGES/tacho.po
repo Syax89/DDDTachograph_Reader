@@ -2639,3 +2639,42 @@ msgstr "Certaines signatures numériques n'ont pas pu être vérifiées ; ce pro
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Il s'agit d'un contrôle technique effectué par ce programme, et non d'une vérification officielle ou juridique. La révocation des certificats n'est pas contrôlée."
+
+msgid "Technical detail: {detail}"
+msgstr "Détail technique : {detail}"
+
+msgid "The file could not be read."
+msgstr "Le fichier n'a pas pu être lu."
+
+msgid "The export could not be saved."
+msgstr "L'export n'a pas pu être enregistré."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Le fichier a été lu, mais il n'a pas pu être affiché entièrement."
+
+msgid "You do not have permission to open this file."
+msgstr "Vous n'avez pas l'autorisation d'ouvrir ce fichier."
+
+msgid "There is not enough free space on the disk."
+msgstr "L'espace libre sur le disque est insuffisant."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Le fichier est trop volumineux pour être un téléchargement de chronotachygraphe."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Le fichier est endommagé ou n'est pas un téléchargement de chronotachygraphe."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "L'export {kind} n'est pas inclus dans cette version du programme."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "La mémoire est insuffisante pour ce fichier. Fermez les autres programmes et réessayez."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Le fichier est ouvert dans un autre programme, ou ce dossier n'est pas accessible en écriture. Fermez le fichier (par exemple dans Excel) ou choisissez un autre dossier, puis réessayez."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Le fichier ou le dossier est introuvable. S'il se trouve sur une clé USB ou un lecteur réseau, vérifiez qu'il est toujours connecté."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Le fichier est vide. Le téléchargement n'est peut-être pas terminé : téléchargez-le à nouveau depuis la carte ou l'unité embarquée."

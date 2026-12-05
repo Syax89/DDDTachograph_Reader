@@ -2639,3 +2639,42 @@ msgstr "Неке дигиталне потписе није било могућ�
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Ово је техничка провера коју обавља овај програм, а не службена или правна провера. Опозив сертификата се не проверава."
+
+msgid "Technical detail: {detail}"
+msgstr "Технички детаљ: {detail}"
+
+msgid "The file could not be read."
+msgstr "Датотеку није могуће прочитати."
+
+msgid "The export could not be saved."
+msgstr "Извоз није могуће сачувати."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Датотека је прочитана, али није могуће у потпуности је приказати."
+
+msgid "You do not have permission to open this file."
+msgstr "Немате дозволу да отворите ову датотеку."
+
+msgid "There is not enough free space on the disk."
+msgstr "На диску нема довољно слободног простора."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Датотека је превелика да би била преузимање са тахографа."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Датотека је оштећена или није преузимање са тахографа."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "Извоз у {kind} није укључен у ову верзију програма."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Нема довољно меморије за ову датотеку. Затворите друге програме и покушајте поново."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Датотека је отворена у другом програму или се у ову фасциклу не може уписивати. Затворите датотеку (на пример у Excel-у) или изаберите другу фасциклу, па покушајте поново."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Датотека или фасцикла није пронађена. Ако је на USB меморији или мрежном диску, проверите да ли је још увек повезан."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Датотека је празна. Преузимање можда није завршено: поново је преузмите са картице или са јединице у возилу."

@@ -2639,3 +2639,42 @@ msgstr "Vissa digitala signaturer kunde inte kontrolleras, så det här programm
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Detta är en teknisk kontroll som görs av det här programmet, inte en officiell eller rättslig verifiering. Återkallelse av certifikat kontrolleras inte."
+
+msgid "Technical detail: {detail}"
+msgstr "Teknisk detalj: {detail}"
+
+msgid "The file could not be read."
+msgstr "Filen kunde inte läsas."
+
+msgid "The export could not be saved."
+msgstr "Exporten kunde inte sparas."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Filen lästes, men den kunde inte visas helt."
+
+msgid "You do not have permission to open this file."
+msgstr "Du har inte behörighet att öppna den här filen."
+
+msgid "There is not enough free space on the disk."
+msgstr "Det finns inte tillräckligt med ledigt utrymme på disken."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Filen är för stor för att vara en nedladdning från en färdskrivare."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Filen är skadad eller är inte en nedladdning från en färdskrivare."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "{kind}-export ingår inte i den här versionen av programmet."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Det finns inte tillräckligt med minne för den här filen. Stäng andra program och försök igen."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Filen är öppen i ett annat program, eller så går det inte att skriva till den här mappen. Stäng filen (till exempel i Excel) eller välj en annan mapp och försök igen."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Filen eller mappen hittades inte. Om den finns på ett USB-minne eller en nätverksenhet, kontrollera att den fortfarande är ansluten."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Filen är tom. Nedladdningen kanske inte slutfördes: hämta den igen från kortet eller fordonsenheten."

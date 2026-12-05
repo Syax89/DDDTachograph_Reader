@@ -2639,3 +2639,42 @@ msgstr "Некои дигитални потписи не можеа да се �
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Ова е техничка проверка направена од оваа програма, а не службена или правна проверка. Отповикувањето на сертификати не се проверува."
+
+msgid "Technical detail: {detail}"
+msgstr "Технички детал: {detail}"
+
+msgid "The file could not be read."
+msgstr "Датотеката не може да се прочита."
+
+msgid "The export could not be saved."
+msgstr "Извозот не може да се зачува."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Датотеката е прочитана, но не може целосно да се прикаже."
+
+msgid "You do not have permission to open this file."
+msgstr "Немате дозвола да ја отворите оваа датотека."
+
+msgid "There is not enough free space on the disk."
+msgstr "Нема доволно слободен простор на дискот."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Датотеката е преголема за да биде преземање од тахограф."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Датотеката е оштетена или не е преземање од тахограф."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "Извозот во {kind} не е вклучен во оваа верзија на програмата."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Нема доволно меморија за оваа датотека. Затворете ги другите програми и обидете се повторно."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Датотеката е отворена во друга програма или во оваа папка не може да се запишува. Затворете ја датотеката (на пример во Excel) или изберете друга папка, па обидете се повторно."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Датотеката или папката не е пронајдена. Ако е на USB-меморија или мрежен диск, проверете дали сè уште е поврзан."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Датотеката е празна. Преземањето можеби не завршило: преземете ја повторно од картичката или од единицата во возилото."

@@ -2639,3 +2639,42 @@ msgstr "Joitakin digitaalisia allekirjoituksia ei voitu tarkistaa, joten tämä 
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Tämä on tämän ohjelman tekemä tekninen tarkistus, ei virallinen tai oikeudellinen todentaminen. Varmenteiden peruutusta ei tarkisteta."
+
+msgid "Technical detail: {detail}"
+msgstr "Tekninen tieto: {detail}"
+
+msgid "The file could not be read."
+msgstr "Tiedostoa ei voitu lukea."
+
+msgid "The export could not be saved."
+msgstr "Vientiä ei voitu tallentaa."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Tiedosto luettiin, mutta sitä ei voitu näyttää kokonaan."
+
+msgid "You do not have permission to open this file."
+msgstr "Sinulla ei ole oikeutta avata tätä tiedostoa."
+
+msgid "There is not enough free space on the disk."
+msgstr "Levyllä ei ole tarpeeksi vapaata tilaa."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Tiedosto on liian suuri ollakseen ajopiirturin lataus."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Tiedosto on vioittunut tai se ei ole ajopiirturin lataus."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "{kind}-vienti ei sisälly tähän ohjelman versioon."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Muisti ei riitä tälle tiedostolle. Sulje muut ohjelmat ja yritä uudelleen."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Tiedosto on auki toisessa ohjelmassa, tai tähän kansioon ei voi kirjoittaa. Sulje tiedosto (esimerkiksi Excelissä) tai valitse toinen kansio ja yritä uudelleen."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Tiedostoa tai kansiota ei löytynyt. Jos se on USB-muistilla tai verkkoasemalla, tarkista, että se on yhä kytkettynä."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Tiedosto on tyhjä. Lataus ei ehkä valmistunut: lataa se uudelleen kortilta tai ajoneuvoyksiköstä."

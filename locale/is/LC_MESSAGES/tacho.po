@@ -2639,3 +2639,42 @@ msgstr "Ekki tókst að athuga sumar stafrænar undirskriftir, svo þetta forrit
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Þetta er tæknileg athugun sem þetta forrit gerir, ekki opinber eða lagaleg sannprófun. Afturköllun skilríkja er ekki athuguð."
+
+msgid "Technical detail: {detail}"
+msgstr "Tæknileg nánari lýsing: {detail}"
+
+msgid "The file could not be read."
+msgstr "Ekki tókst að lesa skrána."
+
+msgid "The export could not be saved."
+msgstr "Ekki tókst að vista útflutninginn."
+
+msgid "The file was read, but it could not be displayed completely."
+msgstr "Skráin var lesin en ekki tókst að birta hana að fullu."
+
+msgid "You do not have permission to open this file."
+msgstr "Þú hefur ekki heimild til að opna þessa skrá."
+
+msgid "There is not enough free space on the disk."
+msgstr "Ekki er nægt laust pláss á diskinum."
+
+msgid "The file is too large to be a tachograph download."
+msgstr "Skráin er of stór til að vera niðurhal úr ökurita."
+
+msgid "The file is damaged or is not a tachograph download."
+msgstr "Skráin er skemmd eða er ekki niðurhal úr ökurita."
+
+msgid "{kind} export is not included in this version of the program."
+msgstr "{kind}-útflutningur fylgir ekki þessari útgáfu forritsins."
+
+msgid "There is not enough memory for this file. Close other programs and try again."
+msgstr "Ekki er nægt minni fyrir þessa skrá. Lokaðu öðrum forritum og reyndu aftur."
+
+msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
+msgstr "Skráin er opin í öðru forriti eða ekki er hægt að skrifa í þessa möppu. Lokaðu skránni (til dæmis í Excel) eða veldu aðra möppu og reyndu aftur."
+
+msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
+msgstr "Skráin eða mappan fannst ekki. Ef hún er á USB-lykli eða netdrifi skaltu athuga hvort það sé enn tengt."
+
+msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
+msgstr "Skráin er tóm. Niðurhalinu lauk hugsanlega ekki: sæktu hana aftur af kortinu eða ökutækiseiningunni."
