@@ -76,7 +76,8 @@ out the derogations of the other sector; left ``None``, every one is possible.
 * **Ferry / train (art. 9(1)).** A regular daily or reduced weekly rest taken
   while the vehicle is on a ferry or train may be interrupted at most twice by
   other activities of at most 1 h in total. Around a recorded crossing the
-  favourable reading joins such interruptions to the rest. Generation 1 records
+  favourable reading joins such interruptions to the rest, but only when the
+  rest without them still reaches 11 h (a regular daily rest). Generation 1 records
   only the crossing time, not its end: the crossing is then assumed to last at
   most :data:`G1_CROSSING_SPAN_S` (an assumption, not a rule of the Regulation).
 * **Two consecutive reduced weekly rests (art. 8(6) third subparagraph).**
@@ -91,10 +92,13 @@ out the derogations of the other sector; left ``None``, every one is possible.
   weekly rest that starts later than 144 h but within 288 h after a regular (or
   unknown) weekly rest, and the pairs of weeks that gap touches, are
   indeterminate.
-* **Occasional passenger services (Regulation (EU) 2024/1258).** Art. 7 third
-  paragraph allows two breaks of at least 15 min; art. 8(2a) allows the daily
-  rest within 25 h once when the day's driving is at most 7 h. A break or daily
-  rest finding these would lift is indeterminate.
+* **Occasional passenger services (Regulation (EU) 2024/1258, from 22 May
+  2024).** Art. 7 third paragraph allows the break as two breaks of at least
+  15 min each, 45 min in total (recital 8), in either order; art. 8(2a) allows
+  the daily rest within 25 h once (twice in a service of eight days or more)
+  when the day's driving is at most 7 h. A break or daily rest finding these
+  would lift is indeterminate; before 22 May 2024, and for the 25-hour rest
+  beyond two uses between weekly rests, it stays an infringement.
 
 Unrecorded time and the edges of the data
 -----------------------------------------
@@ -179,8 +183,17 @@ WEEKLY_RESTS_PER_FOUR_WEEKS = 4
 REGULAR_WEEKLY_RESTS_PER_FOUR_WEEKS = 2
 #: Art. 8(6a): weekly rest postponed up to twelve 24-hour periods.
 POSTPONED_WEEKLY_REST_INTERVAL_MIN = 12 * 24 * 60
-#: Art. 7 third paragraph (occasional passenger services): 15 min + 15 min.
+#: Art. 7 third paragraph (occasional passenger services): two breaks of at
+#: least 15 min each, 45 min in total (recital 8 of Reg. (EU) 2024/1258).
 BREAK_PASSENGER_SECOND_MIN = 15
+#: Reg. (EU) 2024/1258 (OJ L 2.5.2024) entered into force on the twentieth day
+#: after publication: art. 7 third paragraph and art. 8(2a) apply from 22 May
+#: 2024 00:00 (read as UTC; the Regulation gives no time of day or zone).
+PASSENGER_RULES_FROM = int(datetime(2024, 5, 22, tzinfo=timezone.utc).timestamp())
+#: Art. 8(2a): at most twice in one service (eight days or more); the card does
+#: not record where a service starts or ends, so at most this many 25-hour
+#: rests are allowed between two weekly rests (an assumption).
+PASSENGER_LATE_RESTS_MAX = 2
 #: Art. 8(2a): daily rest within 25 h when the day's driving is at most 7 h.
 PASSENGER_DAILY_REST_WINDOW_MIN = 25 * 60
 PASSENGER_DAILY_DRIVING_MIN = 7 * 60
@@ -410,9 +423,12 @@ def condition_intervals(conditions, t0, t1, generation=None):
     is a single crossing time; from generation 2 it opens a crossing that 0x04
     closes. A pair whose other half is not on record (the card keeps a limited
     number of records, the oldest are overwritten) reaches the edge of the data
-    and is marked uncertain.
+    and is marked uncertain. A record's own ``"generation"`` key, when present,
+    overrides ``generation`` (downloads of several generations merged).
     """
-    g1 = str(generation or "").strip().upper().startswith("G1")
+    def is_g1(value):
+        return str(value or "").strip().upper().startswith("G1")
+
     events = []
     for record in conditions or ():
         if not isinstance(record, dict):
@@ -420,13 +436,14 @@ def condition_intervals(conditions, t0, t1, generation=None):
         t = _condition_time(record)
         code = record.get("type_code")
         if t is not None and code in (COND_OUT_BEGIN, COND_OUT_END, COND_CROSSING_BEGIN, COND_CROSSING_END):
-            events.append((t, code))
+            # A record may carry its own download's generation (merged downloads).
+            events.append((t, code, is_g1(record.get("generation", generation))))
     events.sort()
     out: list[tuple[int, int, bool]] = []
     crossings: list[tuple[int, int]] = []
     out_open = None
     cross_open = None
-    for t, code in events:
+    for t, code, g1 in events:
         if code == COND_OUT_BEGIN:
             if out_open is None:
                 out_open = t
@@ -545,6 +562,12 @@ def _bridge_crossings(segments, crossings):
     An interruption is a run of non-REST time with REST on both sides that
     overlaps the crossing, or lies within an hour of it (boarding and leaving
     the ferry or train often fall just outside the recorded crossing).
+
+    The derogation covers a *regular* daily rest or a reduced weekly rest, and
+    the interruptions are not rest: the rest around them must add up to at
+    least 11 h without them. Joining is also refused when counting the
+    interruptions would lift the rest over 24 h or 45 h, so the joined rest is
+    never classed higher than its rest time allows.
     """
     if not crossings:
         return segments
@@ -561,21 +584,30 @@ def _bridge_crossings(segments, crossings):
         if i > 0 and j < len(segs) - 1:
             runs.append((i, j))
         i = j + 1
-    bridged = set()
+
+    def acceptable(group):
+        first, last = group[0][0], group[-1][1]
+        gross = segs[last + 1][1] - segs[first - 1][0]
+        interrupted = sum(segs[j][1] - segs[i][0] for i, j in group)
+        net = gross - interrupted
+        if len(group) > CROSSING_INTERRUPTIONS or interrupted > CROSSING_INTERRUPTION_MIN * 60:
+            return False
+        if net < REGULAR_DAILY_REST_MIN * 60:
+            return False
+        return all((net >= limit * 60) == (gross >= limit * 60)
+                   for limit in (REDUCED_WEEKLY_REST_MIN, REGULAR_WEEKLY_REST_MIN))
+
+    bridged: set[tuple[int, int]] = set()
     for c_start, c_end in crossings:
         lo, hi = c_start - _HOUR, c_end + _HOUR
-        used = count = 0
-        for i, j in runs:
-            start, end = segs[i][0], segs[j][1]
-            if end <= lo or start >= hi or (i, j) in bridged:
-                continue
-            if count >= CROSSING_INTERRUPTIONS:
+        near = [(i, j) for i, j in runs
+                if segs[j][1] > lo and segs[i][0] < hi and (i, j) not in bridged]
+        # Two consecutive interruptions of one rest first, then one alone.
+        groups = [[a, b] for a, b in zip(near, near[1:], strict=False) if b[0] == a[1] + 2] + [[a] for a in near]
+        for group in groups:
+            if acceptable(group):
+                bridged.update(group)
                 break
-            if used + end - start > CROSSING_INTERRUPTION_MIN * 60:
-                continue
-            bridged.add((i, j))
-            used += end - start
-            count += 1
     for i, j in bridged:
         for k in range(i, j + 1):
             segs[k] = (segs[k][0], segs[k][1], REST)
@@ -631,21 +663,29 @@ class _DriveIndex:
 
 # ── One reading of the timeline ──────────────────────────────────────────────
 def _breaks_rule(segments, transport=None):
-    """Art. 7, with the occasional-passenger 15 + 15 min split as a possible derogation."""
+    """Art. 7, with the occasional-passenger split (art. 7 third paragraph) as a possible derogation.
+
+    The derogation applies from :data:`PASSENGER_RULES_FROM` only: a finding
+    whose driving starts earlier is never lifted by it.
+    """
     found, counts = _breaks(segments)
     if transport == TRANSPORT_GOODS or not found:
         return found, counts
-    passenger, _ = _breaks(segments, second_min=BREAK_PASSENGER_SECOND_MIN)
-    found = [raw if any(_periods_meet(raw, other) for other in passenger) else raw._replace(why=_WHY_PASSENGER_BREAK)
+    passenger, _ = _breaks(segments, passenger=True)
+    found = [raw if raw.start < PASSENGER_RULES_FROM or any(_periods_meet(raw, other) for other in passenger)
+             else raw._replace(why=_WHY_PASSENGER_BREAK)
              for raw in found]
     return found, counts
 
 
-def _breaks(segments, second_min=BREAK_SPLIT_SECOND_MIN):
+def _breaks(segments, passenger=False):
     """Art. 7: driving accumulated between qualifying breaks.
 
-    ``second_min`` is the shortest second part of a split break: 30 min, or
-    15 min in an occasional passenger service (art. 7 third paragraph).
+    A qualifying break is 45 min, or 15 min followed by 30 min. With
+    ``passenger`` (art. 7 third paragraph, Reg. (EU) 2024/1258) it may also be
+    two breaks of at least 15 min each in either order, as long as together
+    they reach the 45 min minimum (recital 8 of Reg. 2024/1258): 30 + 15 and
+    20 + 25 qualify, 15 + 15 does not.
     """
     found: list[_Raw] = []
     assessed = 0
@@ -653,6 +693,7 @@ def _breaks(segments, second_min=BREAK_SPLIT_SECOND_MIN):
     stretch_start = None
     last_drive_end = 0
     split_started = False
+    first_part = 0
 
     def close():
         nonlocal assessed
@@ -674,13 +715,19 @@ def _breaks(segments, second_min=BREAK_SPLIT_SECOND_MIN):
             acc += end - start
             last_drive_end = end
         elif kind == REST:
-            if length_min >= BREAK_FULL_MIN or (split_started and length_min >= second_min):
+            second = split_started and (
+                length_min >= BREAK_SPLIT_SECOND_MIN
+                or (passenger and length_min >= BREAK_PASSENGER_SECOND_MIN
+                    and first_part + length_min >= BREAK_FULL_MIN))
+            if length_min >= BREAK_FULL_MIN or second:
                 close()
                 acc = 0
                 stretch_start = None
                 split_started = False
+                first_part = 0
             elif length_min >= BREAK_SPLIT_FIRST_MIN:
                 split_started = True
+                first_part = max(first_part, length_min)
     close()
     return found, {RULE_BREAK: assessed}
 
@@ -713,6 +760,7 @@ def _daily(runs, t0, t1, drive=None, transport=None):
     assessed_rest = 0
     assessed_reduced = 0
     ref, ref_open, i, reduced = t0, True, 0, 0
+    late_rests = 0                      # art. 8(2a) uses since the last weekly rest
     if runs and runs[0].open_start:
         # The data opens inside a rest of unknown length: read it as a weekly rest.
         if runs[0].open_end:
@@ -743,8 +791,10 @@ def _daily(runs, t0, t1, drive=None, transport=None):
             assessed_rest += 1
             why = ""
             if (transport != TRANSPORT_GOODS and drive is not None and not ref_open
+                    and ref >= PASSENGER_RULES_FROM and late_rests < PASSENGER_LATE_RESTS_MAX
                     and _passenger_late_rest(runs, i, ref, drive)):
                 why = _WHY_PASSENGER_DAILY_REST
+                late_rests += 1
             found.append(_Raw(
                 RULE_DAILY_REST, ref, window_end, longest // 60, REDUCED_DAILY_REST_MIN, "minutes",
                 f"No daily rest of at least 9h within the 24 hours after the previous rest ended; "
@@ -763,6 +813,7 @@ def _daily(runs, t0, t1, drive=None, transport=None):
         inside = min(run.end, window_end) - run.start
         if run.length >= REDUCED_WEEKLY_REST_MIN * 60 or run.open_end:
             reduced = 0
+            late_rests = 0
         elif not late and not ref_open and inside < REGULAR_DAILY_REST_MIN * 60 and not split:
             reduced += 1
             assessed_reduced += 1
@@ -1009,12 +1060,14 @@ _WHY_CROSSING = (
     "A ferry/train crossing was recorded here; a rest taken on board may be interrupted at most twice, "
     "for 1 h in total (art. 9(1)), and the conditions (sleeper cabin) are not recorded.")
 _WHY_PASSENGER_BREAK = (
-    "In an occasional passenger service two breaks of at least 15 min each satisfy art. 7 (third "
-    "paragraph, added by Regulation (EU) 2024/1258); the card does not record the kind of service.")
+    "In an occasional passenger service the 45 min break may be split into two breaks of at least "
+    "15 min each, 45 min in total, in either order (art. 7 third paragraph, added by Regulation (EU) "
+    "2024/1258, from 22 May 2024); the card does not record the kind of service.")
 _WHY_PASSENGER_DAILY_REST = (
     "In a single occasional passenger service of at least six 24-hour periods the daily rest may be "
-    "taken once within 25 hours when the day's driving is at most 7 h (art. 8(2a), added by Regulation "
-    "(EU) 2024/1258); the card does not record the kind of service.")
+    "taken once (twice in a service of at least eight) within 25 hours when the day's driving is at most "
+    "7 h (art. 8(2a), added by Regulation (EU) 2024/1258, from 22 May 2024); the card does not record the "
+    "kind of service or its length.")
 _WHY_TWO_REDUCED = (
     "In international transport of goods two consecutive reduced weekly rests may be taken outside "
     "the Member State of establishment, with four weekly rests, two of them regular, in any four "

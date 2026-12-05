@@ -21,6 +21,8 @@ from core.analysis.regulation_561 import (
 )
 
 MONDAY = date(2024, 1, 1)          # a Monday: fixed weeks start here
+#: A Monday after 22 May 2024, when Regulation (EU) 2024/1258 began to apply.
+MONDAY_2024_1258 = date(2024, 6, 3)
 SUNDAY_BEFORE = date(2023, 12, 31)
 
 
@@ -212,19 +214,30 @@ class TestBreaks:
         report = analyse_days(make_days(blocks), transport="goods")
         assert [f["measured"] for f in findings(report, RULE_BREAK, STATUS_INFRINGEMENT)] == [271]
 
-    def test_split_30_then_15_is_indeterminate_when_the_service_is_unknown(self):
-        # Art. 7 third paragraph (Reg. 2024/1258): 15 + 15 min in occasional passenger services.
-        blocks = LEAD + [("DRIVE", 120), ("REST", 30), ("DRIVE", 120), ("REST", 15), ("DRIVE", 31)]
-        (finding,) = findings(analyse_days(make_days(blocks)), RULE_BREAK)
+    @pytest.mark.parametrize("first, second", [(30, 15), (20, 25)])
+    def test_passenger_split_reaching_45_minutes_is_indeterminate_when_the_service_is_unknown(
+            self, first, second):
+        # Art. 7 third paragraph (Reg. 2024/1258): two breaks >= 15 min, 45 min in total.
+        blocks = LEAD + [("DRIVE", 120), ("REST", first), ("DRIVE", 120), ("REST", second), ("DRIVE", 31)]
+        (finding,) = findings(analyse_days(make_days(blocks, start=MONDAY_2024_1258)), RULE_BREAK)
         assert finding["status"] == STATUS_INDETERMINATE
         assert "2024/1258" in finding["explanation"]
+        report = analyse_days(make_days(blocks, start=MONDAY_2024_1258), transport="passenger")
+        assert statuses(report, RULE_BREAK) == [STATUS_INDETERMINATE]   # regular or occasional: unknown
+        report = analyse_days(make_days(blocks, start=MONDAY_2024_1258), transport="goods")
+        assert statuses(report, RULE_BREAK) == [STATUS_INFRINGEMENT]
 
-    def test_split_15_then_15(self):
+    def test_passenger_split_before_22_may_2024_is_an_infringement(self):
+        blocks = LEAD + [("DRIVE", 120), ("REST", 30), ("DRIVE", 120), ("REST", 15), ("DRIVE", 31)]
+        assert statuses(analyse_days(make_days(blocks, start=date(2024, 5, 20))), RULE_BREAK) \
+            == [STATUS_INFRINGEMENT]
+
+    def test_split_15_then_15_is_always_an_infringement(self):
+        # 30 min in total: below the 45 min minimum of art. 7 in every sector.
         blocks = LEAD + [("DRIVE", 135), ("REST", 15), ("DRIVE", 135), ("REST", 15), ("DRIVE", 135)]
-        assert statuses(analyse_days(make_days(blocks), transport="goods"), RULE_BREAK) == [STATUS_INFRINGEMENT]
-        assert statuses(analyse_days(make_days(blocks)), RULE_BREAK) == [STATUS_INDETERMINATE]
-        assert statuses(analyse_days(make_days(blocks), transport="passenger"), RULE_BREAK) \
-            == [STATUS_INDETERMINATE]           # a regular (line) service has no 15 + 15 split
+        for transport in (None, "goods", "passenger"):
+            report = analyse_days(make_days(blocks, start=MONDAY_2024_1258), transport=transport)
+            assert statuses(report, RULE_BREAK) == [STATUS_INFRINGEMENT]
 
     def test_split_first_part_below_15_minutes_does_not_count(self):
         blocks = LEAD + [("DRIVE", 120), ("REST", 14), ("DRIVE", 120), ("REST", 30), ("DRIVE", 31)]
@@ -498,6 +511,24 @@ class TestWeeklyRest:
         assert statuses(report, RULE_WEEKLY_REST_TWO_WEEKS) == [STATUS_INFRINGEMENT] * 3
         assert findings(report, RULE_WEEKLY_REST_START) == []
 
+    def test_four_week_window_counts_a_rest_across_its_edge(self):
+        # Window 1-28 Jan: E (regular) runs Sun 31 Dec 03:00 → Tue 2 Jan, across the window's
+        # start; B regular in the week of 8 Jan; two reduced rests on Sat 20 and Sat 27 Jan.
+        # The weeks of 15 + 22 Jan lack a regular rest. Counting E, the window holds four weekly
+        # rests, two regular, so the art. 8(6) derogation stays possible: indeterminate.
+        with_edge = [(180, 2700), (13 * 1440, 2700), (20 * 1440, 1440), (27 * 1440, 1440)]
+        report = analyse_days(make_days(schedule(with_edge, 29 * 1440), start=SUNDAY_BEFORE),
+                              transport="goods")
+        (finding,) = findings(report, RULE_WEEKLY_REST_TWO_WEEKS)
+        assert (finding["start"], finding["status"]) == ("2024-01-15T00:00Z", STATUS_INDETERMINATE)
+        assert "8(6) third subparagraph" in finding["explanation"]
+        # Without E the window holds three weekly rests: the derogation is ruled out.
+        report = analyse_days(make_days(schedule(with_edge[1:], 29 * 1440), start=SUNDAY_BEFORE),
+                              transport="goods")
+        assert (STATUS_INFRINGEMENT in statuses(report, RULE_WEEKLY_REST_TWO_WEEKS))
+        assert [f["status"] for f in findings(report, RULE_WEEKLY_REST_TWO_WEEKS)
+                if f["start"] == "2024-01-15T00:00Z"] == [STATUS_INFRINGEMENT]
+
     def test_a_rest_falling_in_two_weeks_is_not_counted_in_both(self):
         # Art. 8(9). Regular rests: A in the week of 1 Jan, R from Sat 13 to Mon 15 Jan, C in the
         # week of 15 Jan, none in the week of 22 Jan. Weeks 1+8 Jan need R in the week of 8 Jan,
@@ -551,17 +582,29 @@ class TestPassengerDailyRest:
     BLOCKS = LEAD + duty(420) + [("WORK", 495), ("REST", 660)] + duty(240) + [("REST", 3000)]
 
     def test_rest_within_25_hours_is_indeterminate_when_the_service_is_unknown(self):
-        (finding,) = findings(analyse_days(make_days(self.BLOCKS)), RULE_DAILY_REST)
+        (finding,) = findings(analyse_days(make_days(self.BLOCKS, start=MONDAY_2024_1258)), RULE_DAILY_REST)
         assert finding["status"] == STATUS_INDETERMINATE
         assert "8(2a)" in finding["explanation"]
 
     def test_goods_transport_has_no_25_hour_window(self):
-        report = analyse_days(make_days(self.BLOCKS), transport="goods")
+        report = analyse_days(make_days(self.BLOCKS, start=MONDAY_2024_1258), transport="goods")
         assert statuses(report, RULE_DAILY_REST) == [STATUS_INFRINGEMENT]
+
+    def test_before_22_may_2024_there_is_no_25_hour_window(self):
+        assert statuses(analyse_days(make_days(self.BLOCKS)), RULE_DAILY_REST) == [STATUS_INFRINGEMENT]
 
     def test_more_than_seven_hours_of_driving_rules_it_out(self):
         blocks = LEAD + duty(421) + [("WORK", 494), ("REST", 660)] + duty(240) + [("REST", 3000)]
-        assert statuses(analyse_days(make_days(blocks)), RULE_DAILY_REST) == [STATUS_INFRINGEMENT]
+        report = analyse_days(make_days(blocks, start=MONDAY_2024_1258))
+        assert statuses(report, RULE_DAILY_REST) == [STATUS_INFRINGEMENT]
+
+    def test_at_most_two_uses_between_weekly_rests(self):
+        # Three 27-hour cycles in a row, each with its rest 16 h after the previous one ended.
+        cycle_27h = duty(420) + [("WORK", 495), ("REST", 660)]
+        blocks = LEAD + cycle_27h * 3 + duty(240) + [("REST", 3000)]
+        report = analyse_days(make_days(blocks, start=MONDAY_2024_1258))
+        assert statuses(report, RULE_DAILY_REST) == [STATUS_INDETERMINATE, STATUS_INDETERMINATE,
+                                                     STATUS_INFRINGEMENT]
 
 
 # ── Out of scope, ferry / train (SpecificConditions) ─────────────────────────
@@ -603,16 +646,17 @@ class TestOutOfScope:
 
 
 class TestFerryTrain:
-    # Duty 06:00 → 15:45, rest 5 h, 30 min of driving (leaving the ferry) at 20:45,
-    # rest 5h30 to 02:45, next duty: no 9 h rest within 24 h unless art. 9(1) applies.
-    BLOCKS = LEAD + duty(540) + [("REST", 300), ("DRIVE", 30), ("REST", 330)] + duty(540) + [("REST", 3000)]
+    # Duty 06:00 → 15:45, rest 5h30, 30 min of driving (leaving the ferry) at 21:15,
+    # rest 6 h to 03:45, next duty: no 9 h rest within 24 h unless art. 9(1) applies.
+    # Without the interruption the rest totals 11h30, a regular daily rest.
+    BLOCKS = LEAD + duty(540) + [("REST", 330), ("DRIVE", 30), ("REST", 360)] + duty(540) + [("REST", 3000)]
+    CROSSING = [condition(16 * 60, CROSSING_BEGIN), condition(21 * 60 + 10, CROSSING_END)]
 
     def test_without_a_crossing_it_is_an_infringement(self):
         assert statuses(analyse_days(make_days(self.BLOCKS)), RULE_DAILY_REST)[0] == STATUS_INFRINGEMENT
 
     def test_interrupted_rest_on_a_crossing_is_indeterminate(self):
-        conditions = [condition(16 * 60, CROSSING_BEGIN), condition(20 * 60 + 40, CROSSING_END)]
-        report = analyse_days(make_days(self.BLOCKS), conditions, generation="G2 (Smart)")
+        report = analyse_days(make_days(self.BLOCKS), self.CROSSING, generation="G2 (Smart)")
         (finding,) = findings(report, RULE_DAILY_REST)
         assert finding["status"] == STATUS_INDETERMINATE
         assert "9(1)" in finding["explanation"]
@@ -622,14 +666,29 @@ class TestFerryTrain:
         assert statuses(report, RULE_DAILY_REST) == [STATUS_INDETERMINATE]
 
     def test_interruptions_over_one_hour_are_not_joined(self):
-        blocks = LEAD + duty(540) + [("REST", 300), ("DRIVE", 61), ("REST", 330)] + duty(540) + [("REST", 3000)]
+        blocks = LEAD + duty(540) + [("REST", 330), ("DRIVE", 61), ("REST", 360)] + duty(540) + [("REST", 3000)]
+        report = analyse_days(make_days(blocks), self.CROSSING, generation="G2 (Smart)")
+        assert statuses(report, RULE_DAILY_REST)[0] == STATUS_INFRINGEMENT
+
+    def test_rest_under_11_hours_without_the_interruption_is_not_joined(self):
+        # 5 h + 5h30 = 10h30 of rest: not a regular daily rest, so art. 9(1) does not apply
+        # (the 30 min of driving is not rest).
+        blocks = LEAD + duty(540) + [("REST", 300), ("DRIVE", 30), ("REST", 330)] + duty(540) + [("REST", 3000)]
         conditions = [condition(16 * 60, CROSSING_BEGIN), condition(20 * 60 + 40, CROSSING_END)]
         report = analyse_days(make_days(blocks), conditions, generation="G2 (Smart)")
         assert statuses(report, RULE_DAILY_REST)[0] == STATUS_INFRINGEMENT
 
+    def test_joining_never_lifts_a_rest_into_a_weekly_rest(self):
+        # 23h45 of rest + 30 min interruption: joined it would pass 24 h, so it is not joined.
+        segs = [(0, 3600, "DRIVE"), (3600, 3600 + 12 * 3600, "REST"),
+                (3600 + 12 * 3600, 3600 + 12 * 3600 + 1800, "WORK"),
+                (3600 + 12 * 3600 + 1800, 3600 + 12 * 3600 + 1800 + 11 * 3600 + 2700, "REST"),
+                (3600 + 12 * 3600 + 1800 + 11 * 3600 + 2700, 3600 * 30, "DRIVE")]
+        crossing = [(3600 + 11 * 3600, 3600 + 13 * 3600)]
+        assert r561._bridge_crossings(segs, crossing) == segs
+
     def test_crossing_driving_still_counts_as_driving(self):
-        conditions = [condition(16 * 60, CROSSING_BEGIN), condition(20 * 60 + 40, CROSSING_END)]
-        timeline = build_timeline(make_days(self.BLOCKS), conditions, "G2 (Smart)")
+        timeline = build_timeline(make_days(self.BLOCKS), self.CROSSING, "G2 (Smart)")
         segments, drive_segments = r561._interpret(timeline, favourable=True)
         assert sum(e - s for s, e, k in drive_segments if k == "DRIVE") == (540 * 2 + 30) * 60
         assert sum(e - s for s, e, k in segments if k == "DRIVE") == 540 * 2 * 60
@@ -654,6 +713,15 @@ class TestConditionIntervals:
     def test_generation_1_ignores_type_4(self):
         _, crossings = self._intervals([condition(600, CROSSING_END)], generation="G1 (Digital)")
         assert crossings == ()
+
+    def test_each_record_may_carry_its_own_generation(self):
+        # Merged downloads: a G1 crossing (one time) and a G2 Begin/End pair.
+        records = [{**condition(60, CROSSING_BEGIN), "generation": "G1 (Digital)"},
+                   {**condition(600, CROSSING_BEGIN), "generation": "G2 (Smart)"},
+                   {**condition(700, CROSSING_END), "generation": "G2 (Smart)"}]
+        _, crossings = self._intervals(records, generation="G2 (Smart)")
+        assert crossings == ((self.T0 + 3600, self.T0 + 3600 + r561.G1_CROSSING_SPAN_S),
+                             (self.T0 + 36000, self.T0 + 42000))
 
     def test_bad_records_are_ignored(self):
         out, crossings = self._intervals([{"timestamp": "garbage", "type_code": 1}, {"type_code": 9}, "x"])
