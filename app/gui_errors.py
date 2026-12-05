@@ -14,6 +14,7 @@ reaches a dialog. Nothing here touches Tk, so it is tested without a display.
 """
 import errno
 import os
+import re
 import sys
 
 from app.i18n import _
@@ -21,15 +22,54 @@ from app.i18n import _
 #: The technical line is for a bug report, not for reading: one line, capped.
 _DETAIL_MAX = 300
 
+#: A quoted string that contains a path separator: ``'/home/x/a.xlsx'``,
+#: ``"C:\\Users\\x\\a.xlsx"``. Quoted first, because a quoted path may hold
+#: spaces ("My Documents") that the unquoted patterns below stop at.
+_QUOTED_PATH = re.compile(r"""(['"])([^'"\n]*[\\/][^'"\n]*)\1""")
+#: Unquoted absolute paths: POSIX (``/a/b``, ``~/a``), a Windows drive
+#: (``C:\a``, ``C:/a``) and UNC (``\\server\share``). A folder may hold
+#: spaces ("Mario Rossi/") as long as a separator follows it; the last
+#: component may not, since nothing marks where it ends.
+_BARE_PATH = re.compile(
+    r"""(?<![\w.:/\\])(?:~?/|[A-Za-z]:[\\/]|\\\\)"""
+    r"""(?:[^\s'"\\/]+(?: +[^\s'"\\/]+)*[\\/]+)*[^\s'"\\/]*""")
+
+
+def _basename(path):
+    """The last component of a POSIX or Windows path (``\\`` and ``/`` alike)."""
+    return re.split(r"[\\/]+", path.rstrip("\\/"))[-1]
+
+
+def _without_folders(text, error=None):
+    """*text* with every path cut to its file name.
+
+    A folder can name the driver or the vehicle
+    (``/home/rossi/AB123CD/report.xlsx``), and the dialog is often shown on a
+    shared screen or pasted into a bug report. The exception type, the errno
+    and the file name stay: they are what support needs.
+    """
+    if isinstance(error, OSError):
+        for path in (error.filename, error.filename2):
+            if isinstance(path, bytes):
+                path = os.fsdecode(path)
+            if isinstance(path, str) and path:
+                name = _basename(path)
+                text = text.replace(repr(path), repr(name)).replace(path, name)
+    text = _QUOTED_PATH.sub(lambda m: m.group(1) + _basename(m.group(2)) + m.group(1), text)
+    return _BARE_PATH.sub(lambda m: _basename(m.group(0)), text)
+
 
 def technical_detail(error):
-    """One line describing *error* (an exception or an engine message)."""
+    """One line describing *error* (an exception or an engine message).
+
+    No folder ever reaches it: see :func:`_without_folders`.
+    """
     if isinstance(error, BaseException):
-        text = str(error).strip()
+        text = _without_folders(str(error).strip(), error)
         name = type(error).__name__
         text = f"{name}: {text}" if text else name
     else:
-        text = str(error or "").strip()
+        text = _without_folders(str(error or "").strip())
     text = " ".join(text.split())
     if len(text) > _DETAIL_MAX:
         text = text[:_DETAIL_MAX - 1] + "…"

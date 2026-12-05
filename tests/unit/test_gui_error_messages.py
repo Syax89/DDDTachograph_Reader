@@ -232,3 +232,90 @@ def test_source_checkout_message_is_short_and_instruction_first(monkeypatch):
     assert parts[-1].startswith("Technical detail: ImportError: ")
     assert "\n" not in parts[-1]
     assert len(text) < 400
+
+
+# ── no folder in any dialog (review of #59: QA and Revisore) ──────────────
+#
+# A folder can name the driver or the vehicle, and the dialog is shown on a
+# shared screen or pasted into a bug report: only the file name may appear.
+# The exception type and the errno stay, for support.
+
+#: Folder names that must never reach a dialog, whatever the path syntax.
+_PRIVATE = ("home", "rossi", "private", "AB123CD", "Users", "Mario Rossi",
+            "server", "flotta", "scratch")
+
+
+def _assert_no_folder(text):
+    for folder in _PRIVATE:
+        assert folder not in text, (folder, text)
+    for separator in ("/", "\\"):
+        assert separator not in text.replace("0x40/0x80", ""), text
+
+
+@pytest.mark.parametrize("builder", [export_error_message, read_error_message])
+@pytest.mark.parametrize("exc, name", [
+    (PermissionError(errno.EACCES, "Permission denied",
+                     "/home/rossi/private/AB123CD/report.xlsx"), "report.xlsx"),
+    (PermissionError(errno.EACCES, "Permission denied",
+                     "C:\\Users\\Mario Rossi\\AB123CD\\report.xlsx"), "report.xlsx"),
+    (FileNotFoundError(errno.ENOENT, "No such file or directory",
+                       "\\\\server\\flotta\\rossi\\card.ddd"), "card.ddd"),
+    (FileNotFoundError(errno.ENOENT, "No such file or directory",
+                       b"/home/rossi/AB123CD/card.ddd"), "card.ddd"),
+])
+def test_an_os_error_shows_the_file_name_never_its_folder(builder, exc, name):
+    text = builder(exc, name)
+    _assert_no_folder(text)
+    detail = text.split("\n\n")[-1]
+    assert detail.startswith(f"Technical detail: {type(exc).__name__}: [Errno ")
+    assert name in detail
+
+
+def test_filename2_is_cut_to_its_name_too():
+    exc = OSError(errno.EXDEV, "Invalid cross-device link",
+                  "/var/scratch/report.tmp", None, "/home/rossi/AB123CD/report.xlsx")
+    text = export_error_message(exc, "report.xlsx")
+    _assert_no_folder(text)
+    assert text.endswith("Technical detail: OSError: [Errno 18] Invalid cross-device "
+                         "link: 'report.tmp' -> 'report.xlsx'")
+
+
+@pytest.mark.parametrize("message, kept", [
+    ("File not found: /home/rossi/private/AB123CD/card.ddd", "File not found: card.ddd"),
+    ("File not found: C:\\Users\\Mario Rossi\\AB123CD\\card.ddd", "File not found: card.ddd"),
+    ("cannot read C:/Users/Mario Rossi/AB123CD/card.ddd now", "cannot read card.ddd now"),
+    ("cannot read \\\\server\\flotta\\rossi\\card.ddd", "cannot read card.ddd"),
+    ("[Errno 13] Permission denied: '/home/rossi/My Docs/AB123CD/card.ddd'",
+     "[Errno 13] Permission denied: 'card.ddd'"),
+])
+def test_an_engine_message_with_a_path_shows_only_the_file_name(message, kept):
+    text = read_error_message({"code": "parse_exception", "message": message,
+                               "exception_type": "PermissionError"}, "card.ddd")
+    _assert_no_folder(text)
+    assert text.endswith("Technical detail: " + kept)
+
+
+def test_text_that_only_looks_like_a_path_is_left_alone():
+    detail = technical_detail(RuntimeError("bad value at 0x40/0x80, ratio 3/4"))
+    assert detail == "RuntimeError: bad value at 0x40/0x80, ratio 3/4"
+
+
+def test_the_export_dialog_in_the_window_names_no_folder(explorer, monkeypatch, tmp_path):
+    import app.gui as gui
+    folder = tmp_path / "rossi" / "AB123CD"
+    folder.mkdir(parents=True)
+    target = folder / "report.xlsx"
+    explorer.current_data = {"metadata": {}}
+    explorer.current_file = str(tmp_path / "card.ddd")
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename", lambda **_k: str(target))
+
+    def locked(_data, path):
+        raise PermissionError(errno.EACCES, "Permission denied", path)
+
+    explorer._run_export("Excel", ".xlsx", [], locked)
+    _wait_for(explorer, lambda: explorer._test_dialogs.calls)
+
+    _name, (_title, message) = explorer._test_dialogs.calls[-1]
+    assert str(folder) not in message and "AB123CD" not in message
+    assert message.endswith("Technical detail: PermissionError: [Errno 13] "
+                            "Permission denied: 'report.xlsx'")
