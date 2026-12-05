@@ -28,11 +28,13 @@ byte structure that triggers the problem.
 
 ## What to expect
 
-- An acknowledgement of the report, usually within a few days. This is a
-  volunteer-maintained project, so response times are best effort.
-- A fix in a new release when the report is confirmed, and credit in the
-  changelog if you want it.
-- The details are published after the fix is released.
+This is a volunteer-maintained project, so reports are handled on a
+best-effort basis, as time allows. There is no guaranteed response time.
+
+- The report is read and, when it is confirmed, a fix is planned for a
+  future release.
+- Credit for the report and the timing of any public disclosure are agreed
+  with the reporter.
 
 ## Scope
 
@@ -46,6 +48,7 @@ In scope:
 
 Out of scope:
 
-- Certificate revocation: the reader works offline and cannot check it.
-- Legal interpretation of the results: the reader is not type-approved control
-  software and its output has no legal standing.
+- Certificate revocation: the reader works offline and does not check it.
+- Legal interpretation of the results: the reader performs a technical check;
+  it does not constitute an official verification and is not type-approved
+  control software.
