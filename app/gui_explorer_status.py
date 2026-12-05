@@ -449,7 +449,11 @@ class StatusMixin:
             if sv_ok:
                 return _("VU TREP signatures valid (chain unverified)")
         else:
-            if integrity_verdict(data) == VERDICT_VERIFIED:
+            # The label never reads better than the core verdict
+            # (core.utils.report_format.integrity_verdict): the integrity text
+            # alone can say "Partial"/"Verified" for data it does not cover.
+            verdict = integrity_verdict(data)
+            if verdict == VERDICT_VERIFIED:
                 return _("All signatures verified")
             if efv.get("failed", 0):
                 # "Signature mismatch", not "Card data signature mismatch": the
@@ -472,12 +476,22 @@ class StatusMixin:
                 return _("EF signature verification failed")
             if "Error" in integrity:
                 return _("Verification error")
+            if efv.get("unsigned_records") or efv.get("missing_core_efs"):
+                # Decoded data that no EF signature covers, or a signed EF
+                # removed outright: unverified, whatever the integrity text says.
+                return _("EF signatures incomplete")
+            if efv.get("untrusted_generations"):
+                return _("Card signing key not trusted")
             if not (efv.get("ef_results") or []):
                 return _("No EF signatures verified")
-            if integrity.startswith("Partial"):
+            if verdict == VERDICT_PARTIAL:
                 return _("Partial verification")
             if "Incomplete" in integrity:
                 return _("Incomplete certificates")
+            if integrity.startswith(("Verified", "Partial")):
+                # The verdict is neither verified nor partial here: the raw
+                # text would read better than it, so it is never shown.
+                return _("EF signatures incomplete")
             return integrity or "N/A"
 
         # VU negative/corrupt fallbacks.

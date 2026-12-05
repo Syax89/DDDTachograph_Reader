@@ -224,6 +224,137 @@ _G2_ONLY_TAGS = {
 _KNOWN_UNSIGNED_TAGS = frozenset({0x050E})
 
 
+# Card data records that the norm does not sign with an EF signature, so they
+# may be shown without one. Annex IC Appendix 7 DDP_035 (as replaced by
+# Reg. (EU) 2021/1228):
+#   - "the EFs ICC and IC ... not secured with a digital signature" (common
+#     card information, outside both tachograph DFs);
+#   - Tachograph DF (generation-1 type byte 0x00): "the EFs Card_Certificate
+#     and CA_Certificate ... not secured";
+#   - Tachograph_G2 DF (generation-2 type byte 0x02): "the EFs
+#     CardSignCertificate, CA_Certificate and Link_Certificate ... not
+#     secured";
+#   - in both DFs every other application data EF is signed "except EF
+#     Card_Download".
+# FIDs (Annex IC Appendix 2 file structures, e.g. TCS_156): ICC 0002h,
+# IC 0005h, Card_Certificate C100h, CardSignCertificate C101h,
+# CA_Certificate C108h, Link_Certificate C109h, Card_Download 050Eh (driver
+# card) and 0509h (workshop card).
+#
+# Type byte of the common files: DDP_046 (as replaced by Reg. (EU) 2018/502)
+# stores them with appendix "00" ("Tag for EF (FID) in the Tachograph DF or
+# for common information of the card"); "02" is the Tachograph_G2 DF. Download
+# tools that read both applications of a second-generation card also store
+# them a second time with "02". EF ICC and EF IC sit outside both DFs, so that
+# copy is the same file read again: it is accepted once per application type
+# byte, and only when its bytes equal the copy accepted first.
+#: The common files: accepted once per application type byte (0x00, 0x02),
+#: every copy after the first identical to it.
+SPEC_UNSIGNED_COMMON_TAGS = frozenset({0x0002, 0x0005})
+#: Per data type byte (application): accepted once each.
+SPEC_UNSIGNED_APPLICATION_TAGS = {
+    0x00: frozenset({0xC100, 0xC108, 0x050E, 0x0509}),
+    0x02: frozenset({0xC101, 0xC108, 0xC109, 0x050E, 0x0509}),
+}
+#: Every tag that may appear without an EF signature in some position.
+SPEC_UNSIGNED_CARD_TAGS = SPEC_UNSIGNED_COMMON_TAGS.union(
+    *SPEC_UNSIGNED_APPLICATION_TAGS.values())
+
+_DATA_DTYPE_GENERATION = {0x00: "G1", 0x02: "G2"}
+
+
+def card_signature_coverage(card_records: List[Dict[str, Any]],
+                            unsigned_dtype_records: List[Dict[str, Any]],
+                            unframed_ranges: List[Tuple[int, int]],
+                            ef_results: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Which card bytes no EF signature covers.
+
+    ``card_records`` are the top-level records of the card file
+    (``{"tag", "dtype", "offset", "length", "decoded", "digest"}``, the digest
+    being the SHA-256 of the record's value); ``ef_results`` is
+    :func:`verify_ef_pairs` output.
+
+    Returns:
+      ``unsigned_records`` — data records that are decoded into the results but
+      no EF signature check accounts for: no (tag, generation) entry exists in
+      ``ef_results`` (e.g. a data-only record of a tag outside the known signed
+      set, a generation-2-only tag in the generation-1 appendix, a record with
+      no type byte), the record is not one the norm leaves unsigned (or it is a
+      second copy of one), and a decoder ran on it (``decoded``). An EF entry that exists but failed, is
+      incomplete or unsupported is already non-verified there and is not listed
+      again. These must keep the card from reading as verified.
+
+      ``unsigned_bytes`` / ``unsigned_ranges`` — bytes that are not decoded and
+      that no signature covers: records whose type byte is not a signed data
+      appendix (never decoded), uncovered data records no decoder ran on, and
+      bytes the walk could not frame as a record.
+      A card that verifies otherwise is then only partially authenticated, as a
+      VU download with bytes outside its signed sections.
+    """
+    accounted = set()
+    for entry in ef_results or []:
+        try:
+            accounted.add((int(str(entry.get("tag")), 16), entry.get("gen")))
+        except (TypeError, ValueError):
+            continue
+
+    unsigned_records = []
+    ranges = [(start, end) for start, end in (unframed_ranges or [])]
+    seen_unsigned_spec = set()
+    common_digests: Dict[Any, Any] = {}  # tag -> digest of the first accepted copy
+    for record in card_records or []:
+        tag, dtype = record.get("tag"), record.get("dtype")
+        if dtype is not None and dtype not in _DATA_DTYPE_GENERATION:
+            continue  # signature blocks and unsigned type bytes: handled elsewhere
+        gen = _DATA_DTYPE_GENERATION.get(dtype) if dtype is not None else None
+        if gen is not None and (tag, gen) in accounted:
+            continue
+        if gen is not None:
+            slot: Optional[Tuple[Any, Any]] = None
+            if tag in SPEC_UNSIGNED_COMMON_TAGS:
+                digest = record.get("digest")
+                if tag not in common_digests or (
+                        digest is not None and digest == common_digests[tag]):
+                    slot = (tag, dtype)
+            elif tag in SPEC_UNSIGNED_APPLICATION_TAGS.get(int(dtype or 0), frozenset()):
+                slot = (tag, dtype)
+            if slot is not None and slot not in seen_unsigned_spec:
+                seen_unsigned_spec.add(slot)
+                if tag in SPEC_UNSIGNED_COMMON_TAGS:
+                    common_digests.setdefault(tag, record.get("digest"))
+                continue
+        if not record.get("decoded", True):
+            # Framed but never decoded into the results: unsigned bytes only.
+            start = record.get("offset")
+            if start is not None:
+                ranges.append((start, start + 5 + (record.get("length") or 0)))
+            continue
+        unsigned_records.append({
+            "tag": f"0x{tag:04X}",
+            "dtype": None if dtype is None else f"0x{dtype:02X}",
+            "offset": record.get("offset"),
+            "length": record.get("length"),
+        })
+
+    for record in unsigned_dtype_records or []:
+        start = record.get("offset")
+        if start is None:
+            continue
+        ranges.append((start, start + 5 + (record.get("length") or 0)))
+    from core.utils.coverage import merge_intervals
+    merged = [(s, e) for s, e in merge_intervals(ranges) if s < e] if ranges else []
+
+    return {
+        "unsigned_records": unsigned_records,
+        "unsigned_dtype_records": [
+            {"tag": f"0x{r['tag']:04X}", "dtype": f"0x{r['dtype']:02X}",
+             "offset": r.get("offset"), "length": r.get("length")}
+            for r in (unsigned_dtype_records or [])],
+        "unsigned_bytes": sum(e - s for s, e in merged),
+        "unsigned_ranges": [[s, e] for s, e in merged],
+    }
+
+
 def _is_certificate_or_metadata_tag(tag: int) -> bool:
     """True for tags that are never Annex 1B/1C *signed EF* payloads.
 
