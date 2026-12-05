@@ -92,31 +92,102 @@ def test_excel_returns_nothing_cut_when_every_section_fits(card_data, tmp_path):
 
 def test_pdf_returns_the_sections_it_cut(card_data, monkeypatch, tmp_path):
     pytest.importorskip("reportlab")
-    label, available = _longest_section(card_data)
+    label, available = _longest_section(card_data, skip=export._PDF_UNCAPPED_LABELS)
     monkeypatch.setattr(export, "_PDF_MAX_ROWS", available - 1)
     limits = ExportManager.export_to_pdf(card_data, str(tmp_path / "r.pdf"))
     assert RowLimit(label, available - 1, available) in limits
 
 
-def test_pdf_cuts_the_same_rows_as_before(card_data, monkeypatch, tmp_path):
-    """The cut moved from section_tables(max_rows=…) into the PDF: same bytes."""
+# ── the PDF keeps the rows it printed before P-4 ──────────────────────────
+
+def _has_content(rows):
+    """The PDF's blank-section test (export_to_pdf's ``_has_content``)."""
+    return any(("" if value is None else str(value)).strip() for row in rows for value in row)
+
+
+def _selection_before_p4(data, cap):
+    """The PDF's section loop at 4ec86c8, verbatim: section_tables cuts.
+
+    ``report_format.section_tables`` is the core function, which P-4 does not
+    change: it cuts the record tables and never the key/value sections.
+    """
+    from core.utils import report_format
+    operational, appendix = [], []
+    for label, desc, headers, rows, truncated in report_format.section_tables(
+            data, max_rows=cap):
+        if not headers or not rows or (not _has_content(rows) and not truncated):
+            continue
+        entry = (label, desc, headers, rows, truncated)
+        (appendix if label in export._PDF_APPENDIX_SECTIONS else operational).append(entry)
+    return operational, appendix
+
+
+def _caps(data):
+    """Limits that cut a record table, a key/value section, or neither."""
+    from core.utils.report_format import section_tables
+    sizes = sorted({len(rows) for _l, _d, _h, rows, _t in section_tables(data)})
+    return sorted({1, 10, export._PDF_MAX_ROWS} | {size - 1 for size in sizes if size > 1})
+
+
+def test_a_key_value_section_over_the_limit_is_never_cut(card_data, monkeypatch):
+    """Revisore on P-4: with a limit of 10, "ICC Identification" (11 rows, a
+    key/value section) kept its 11 rows before P-4 and must keep them."""
+    from core.utils.report_format import section_tables
+    sizes = {label: len(rows) for label, _d, _h, rows, _t in section_tables(card_data)}
+    dict_label = max(export._PDF_UNCAPPED_LABELS & sizes.keys(), key=sizes.get)
+    assert sizes[dict_label] >= 2, "the mock needs a key/value section of 2+ rows"
+    monkeypatch.setattr(export, "_PDF_MAX_ROWS", sizes[dict_label] - 1)
+    operational, appendix, limited = export._pdf_sections(card_data, _has_content)
+    entry = next(e for e in operational + appendix if e[0] == dict_label)
+    assert len(entry[3]) == sizes[dict_label] and entry[4] is False
+    assert dict_label not in {limit.section for limit in limited}
+
+
+@pytest.mark.parametrize("which", ["operational", "appendix"])
+def test_the_pdf_selects_the_same_rows_as_before(card_data, monkeypatch, which):
+    """Same sections, same rows, same truncated flags as 4ec86c8's loop, for
+    limits that cut a record table, a key/value section, or nothing."""
+    index = 0 if which == "operational" else 1
+    for cap in _caps(card_data):
+        monkeypatch.setattr(export, "_PDF_MAX_ROWS", cap)
+        new = export._pdf_sections(card_data, _has_content)
+        assert new[index] == _selection_before_p4(card_data, cap)[index], f"limit {cap}"
+
+
+def test_row_limits_name_exactly_the_cut_sections(card_data, monkeypatch):
+    from core.utils.report_format import section_tables
+    full = {label: len(rows) for label, _d, _h, rows, _t in section_tables(card_data)}
+    for cap in _caps(card_data):
+        monkeypatch.setattr(export, "_PDF_MAX_ROWS", cap)
+        _operational, _appendix, limited = export._pdf_sections(card_data, _has_content)
+        expected = [RowLimit(label, cap, size) for label, size in full.items()
+                    if size > cap and label not in export._PDF_UNCAPPED_LABELS]
+        assert limited == expected, f"limit {cap}"
+
+
+def test_key_value_and_record_labels_never_overlap():
+    """The key/value sections are told apart by label: no label may be both."""
+    from core.utils.report_format import DICT_SECTIONS, EXPORT_SECTIONS
+    assert not {label for _k, label in DICT_SECTIONS} & {label for _k, label in EXPORT_SECTIONS}
+    assert export._PDF_UNCAPPED_LABELS == {label for _k, label in DICT_SECTIONS}
+
+
+def test_the_pdf_prints_only_the_selected_rows(card_data, monkeypatch, tmp_path):
+    """Byte for byte: the PDF built from 4ec86c8's selection is the PDF P-4
+    builds, so nothing after the selection changed either."""
     pytest.importorskip("reportlab")
     from reportlab import rl_config
-    from core.utils import report_format
     monkeypatch.setattr(rl_config, "invariant", 1)
-    label, available = _longest_section(card_data)
-    cap = available - 1
+    cap = 10
     monkeypatch.setattr(export, "_PDF_MAX_ROWS", cap)
     new = tmp_path / "new.pdf"
     ExportManager.export_to_pdf(card_data, str(new))
 
-    # The old path: section_tables cuts, the PDF takes its rows as they come.
-    real = report_format.section_tables
+    def before_p4(data, _has_content):
+        operational, appendix = _selection_before_p4(data, cap)
+        return operational, appendix, []
 
-    def old_style(data, max_rows=None):
-        yield from real(data, max_rows=cap)
-
-    monkeypatch.setattr(export, "section_tables", old_style)
+    monkeypatch.setattr(export, "_pdf_sections", before_p4)
     old = tmp_path / "old.pdf"
     ExportManager.export_to_pdf(card_data, str(old))
     assert new.read_bytes() == old.read_bytes()
