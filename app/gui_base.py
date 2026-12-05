@@ -899,6 +899,14 @@ class DataTable(ttk.Frame):
         self.title_lbl.pack(side=tk.LEFT)
         self.count_lbl = ttk.Label(head, text="", foreground=TEXT_MUTED)
         self.count_lbl.pack(side=tk.LEFT, padx=(8, 0))
+        self._head = head
+        # A fixed sentence about the whole section (File Info: the scope of the
+        # signature verdict, see :meth:`set_note`). It wraps to the table's
+        # width, so it is read whole at any window size and in any language,
+        # which a table cell cannot do; it is not packed while there is none.
+        self.note_lbl = ttk.Label(self, text="", foreground=TEXT_SECONDARY,
+                                  justify=tk.LEFT, anchor=tk.W)
+        self.bind("<Configure>", self._rewrap_note, add="+")
         filt = ttk.Frame(self)
         self.filt_bar = filt
         filt.pack(fill=tk.X, padx=8, pady=(0, 4))
@@ -1051,6 +1059,21 @@ class DataTable(ttk.Frame):
         else:
             self.bytes_check.pack_forget()
         self._show_now(title, columns, rows, meta)
+
+    def set_note(self, text):
+        """Show *text* under the section title, or no note when it is empty."""
+        self.note_lbl.configure(text=text or "")
+        if text:
+            if not self.note_lbl.winfo_manager():
+                self.note_lbl.pack(fill=tk.X, padx=8, pady=(0, 4), after=self._head)
+            self._rewrap_note()
+        else:
+            self.note_lbl.pack_forget()
+
+    def _rewrap_note(self, _event=None):
+        width = self.winfo_width()
+        if width > 1:
+            self.note_lbl.configure(wraplength=max(_px(200), width - _px(16)))
 
     def _toggle_bytes(self):
         """Flip the current unit between its records and its bytes."""

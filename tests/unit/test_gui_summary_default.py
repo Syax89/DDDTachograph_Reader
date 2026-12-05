@@ -301,36 +301,23 @@ def vu_with(sv=None, integrity="Partial (VU - chain ok)"):
 
 
 #: One fixture per verdict ``TachoExplorer._integrity_label`` can return — the
-#: branches of the card mapping and of the vehicle-unit one, each with the input
-#: that reaches it (the VU fallbacks reuse the card mapping's messages). The fit
-#: sweep below renders all of them in all 34 catalogs, because the Status row's
-#: width is a property of the *value*, not the row.
+#: four signature categories (P-1), each reached by a card and, where a vehicle
+#: unit can reach it from its own report, by a vehicle unit. The fit sweep below
+#: renders all of them in all 34 catalogs, because the Status row's width is a
+#: property of the *value*, not the row.
 STATUS_CASES = (
     ("card: all verified", card_with(ef={"verified": 3})),
-    ("card: ef mismatch", card_with(integrity="Invalid", ef={"failed": 1})),
-    ("card: ef skipped", card_with(ef={"skipped": 2})),
-    ("card: chain invalid",
-     card_with(integrity="Invalid Certificate Chain", ef={})),
+    ("card: ef mismatch",
+     card_with(integrity="EF Signature Verification Failed",
+               ef={"failed": 1, "total": 3,
+                   "ef_results": [{"tag": "0x0501", "status": "failed"}]})),
+    ("card: data incomplete", dict(card_with(ef={"verified": 3}), metadata=dict(
+        card_with(ef={"verified": 3})["metadata"], decoder_failure_count=1))),
     ("card: chain unanchored", card_with(integrity="Missing ERCA root", ef={})),
-    ("card: key untrusted",
-     card_with(integrity="card signing key not trusted", ef={})),
-    ("card: ef verification failed",
-     card_with(integrity="EF Signature Verification Failed", ef={})),
-    ("card: verification error", card_with(integrity="Error: decoder stop", ef={})),
-    ("card: no ef results", card_data()),
-    # A non-empty ef_results keeps the "No EF signatures verified" branch (which
-    # precedes these two) from swallowing them.
-    ("card: partial verification",
-     card_with(integrity="Partial (chain ok)", ef={"ef_results": [{"ok": True}]})),
-    ("card: incomplete certificates",
-     card_with(integrity="Incomplete certificates",
-               ef={"ef_results": [{"ok": True}]})),
     ("vu: root anchored", vu_with({"all_treps_valid": True, "msca_to_vu": True,
                                    "root_anchored": True},
                                   integrity="Verified")),
-    ("vu: chain partial", vu_with({"all_treps_valid": True, "msca_to_vu": True})),
     ("vu: chain unverified", vu_with({"all_treps_valid": True})),
-    ("vu: erca missing", vu_with(integrity="Missing ERCA root")),
 )
 
 #: The panel states "No activity data available." in the period row when the
@@ -343,22 +330,13 @@ NO_DAYS_CASE = ("card: no activity days", card_data(activities=[]))
 #: input shape: an empty ``ef_results`` swallows the Partial/Incomplete cases)
 #: cannot quietly measure another verdict's width and still pass.
 CASE_VERDICTS = {
-    "card: all verified": "All signatures verified",
+    "card: all verified": "Signatures verified",
     "card: ef mismatch": "Signature mismatch",
-    "card: ef skipped": "EF signatures incomplete",
-    "card: chain invalid": "Certificate chain invalid",
-    "card: chain unanchored": "Certificate chain not anchored to a trusted root",
-    "card: key untrusted": "Card signing key not trusted",
-    "card: ef verification failed": "EF signature verification failed",
-    "card: verification error": "Verification error",
-    "card: no ef results": "No EF signatures verified",
-    "card: partial verification": "Partial verification",
-    "card: incomplete certificates": "Incomplete certificates",
-    "vu: root anchored": "VU signatures verified (root anchored)",
-    "vu: chain partial": "VU TREP signatures verified (chain partial)",
-    "vu: chain unverified": "VU TREP signatures valid (chain unverified)",
-    "vu: erca missing": "ERCA root not available",
-    "card: no activity days": "No EF signatures verified",
+    "card: data incomplete": "Data incomplete",
+    "card: chain unanchored": "Not all signatures checked",
+    "vu: root anchored": "Signatures verified",
+    "vu: chain unverified": "Not all signatures checked",
+    "card: no activity days": "Not all signatures checked",
 }
 
 #: The overview's section **headers** allowed to be wider than the panel's
@@ -383,13 +361,10 @@ OVER_WIDE_HEADERS = ()
 #: at 10 pt (363 px value column / 198 px field column), see
 #: :data:`MEASURE_FAMILY`:
 #:
-#: ``Status`` — ``_integrity_label``'s 15 verdicts. 11 of them exceed 187 px in
-#:   at least one catalog and 5 exceed it in all 34 (the fully-verified VU
-#:   verdict is 394 px in bg, the unverified-chain one 486 px in el, the
-#:   untrusted-key one 400 px in mk). Two were shortened because the length
-#:   bought nothing — "Signature mismatch" (176 px worst) and the coverage
-#:   percentage above — but the rest are security verdicts whose wording is not
-#:   this panel's to trade away, and no single short form fits all 34 catalogs.
+#: ``Status`` used to be here, for the 15 detailed verdicts ``_integrity_label``
+#:   returned (486 px in el). It left when the verdict became one of four
+#:   signature categories (P-1): the widest, "Not all signatures checked", fits
+#:   the value column in every catalog, and the sweep now holds it to that.
 #: ``Period covered`` — the catalogs' "No activity data available." in the 29
 #:   languages where it is wider than the column (372 px in el); the date range
 #:   "01/05/2025 → 03/05/2025" fits everywhere (184 px, 3 px spare).
@@ -408,7 +383,7 @@ OVER_WIDE_HEADERS = ()
 #: so does a registered row's *label*: these two registers are the only place
 #: that can turn a clipped cell into a pass, so their membership is validated
 #: rather than trusted (``test_the_over_wide_registers_hold_only_what_they_claim``).
-OVER_WIDE_VALUES = ("  Status", "  Period covered")
+OVER_WIDE_VALUES = ("  Period covered",)
 
 #: The row the defect reported as clipped — the one this test file exists to keep
 #: fitting — so it may never join either register above: not its 198 px Field
@@ -1098,22 +1073,22 @@ def test_an_over_wide_cell_is_readable_in_full_on_hover(explorer):
     """
     explorer.geometry(MINIMUM_SIZE)
     explorer.update()
-    i18n.install("it")
-    # "Catena di certificati non ancorata a una radice attendibile": 411 px in a
-    # 187 px value column — Italian's widest verdict, and one of the eleven that
-    # cannot be shortened without losing the verdict. Measured in the font the
-    # panel draws it with (:func:`drawn_font`), because that is the font whose
-    # width decides whether the panel reveals it at all.
-    open_file(explorer, dict(STATUS_CASES)["card: chain unanchored"],
-              path="/data/driver_card.ddd")
+    i18n.install("el")
+    # Greek's "No activity data available." in the Period covered row: the
+    # widest value the panel registers as over-wide (372 px when the column was
+    # 187 px). Measured in the font the panel draws it with
+    # (:func:`drawn_font`), because that is the font whose width decides
+    # whether the panel reveals it at all. (The Status row used to be the
+    # example; its four verdicts now fit every catalog.)
+    open_file(explorer, NO_DAYS_CASE[1], path="/data/driver_card.ddd")
     explorer.update()
 
     font = drawn_font()
     value_w = value_column_width(explorer)
-    status_number = panel_row_number(explorer, i18n._("  Status"))
-    status_text = rendered_value(explorer, i18n._("  Status"))
+    status_number = panel_row_number(explorer, i18n._("  Period covered"))
+    status_text = rendered_value(explorer, i18n._("  Period covered"))
     assert font.measure(status_text) > value_w, \
-        "this fixture is the clipped one: the test needs a too-wide verdict"
+        "this fixture is the clipped one: the test needs a too-wide value"
 
     assert hover_cell(explorer, status_number, "Value") == status_text
     # The binding is really wired: a generated <Motion> over the same cell
@@ -1143,7 +1118,7 @@ def test_an_over_wide_cell_is_readable_in_full_on_hover(explorer):
     assert explorer._summary_tip_lbl.winfo_manager() == ""
     # The reveal belongs to the summary panel: another view drops it entirely
     # (File Info is a plain table, not a summary page).
-    # ... in the catalog installed at the top of this test (Italian), so the
+    # ... in the catalog installed at the top of this test (Greek), so the
     # node's title is translated at call time, not the module-level English one.
     select(explorer, node_by_title(explorer, i18n._("File Info")))
     assert explorer._summary_tip_lbl is None
@@ -1164,10 +1139,9 @@ def test_the_two_rows_the_review_measured_fit_every_catalog(explorer):
     explorer.geometry(MINIMUM_SIZE)
     explorer.update()
     font = measure_font()
-    # The default fixture's Status is "No EF signatures verified", one of the
-    # verdicts still wider than the column (260 px in el) and therefore named in
-    # OVER_WIDE_VALUES and revealed on hover; here the two *shortened* values are
-    # what must fit, so the row list is per case.
+    # The two *shortened* values must fit; the default fixture's Status ("Not
+    # all signatures checked") is held to the column by the sweep above, so
+    # the row list is per case.
     cases = (
         ("card: ef mismatch", dict(STATUS_CASES)["card: ef mismatch"],
          ("  Status", "  Byte-accounted coverage")),
@@ -1195,7 +1169,7 @@ def test_integrity_block_repeats_the_file_info_verdict_and_coverage(explorer):
     open_file(explorer, card_data())
     rows = summary_rows(explorer)
 
-    assert row_value(rows, i18n._("  Status")) == i18n._("No EF signatures verified")
+    assert row_value(rows, i18n._("  Status")) == i18n._("Not all signatures checked")
     # The overview states the percentage; the byte arithmetic ("100.0%
     # (1 234 / 1 234 bytes)", 202 px) does not fit this panel's 187 px value
     # column in any catalog and repeats the number the percentage already

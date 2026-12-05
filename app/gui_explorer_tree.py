@@ -29,18 +29,25 @@ from app.gui_base import (  # noqa: F401
     traceback,
     ui_text,
 )
+from app.integrity_findings import SCOPE_NOTE
 
 
 class TreeMixin:
     """The section tree: building it from a parse result and reacting to it."""
 
     def _add_section(self, parent, label, columns, rows, meta="", summary=False,
-                     icon=None):
-        """Add a tree node for a section; *icon* names its row icon."""
+                     icon=None, note=""):
+        """Add a tree node for a section; *icon* names its row icon.
+
+        *note* is a fixed sentence shown under the section's title, wrapped
+        (:meth:`DataTable.set_note`).
+        """
         text = label
         iid = self.tree.insert(parent, tk.END, text=text,
                                image=_icon(icon, 16, self.tree) or "")
         self._payloads[iid] = (label, columns, rows, meta, summary)
+        if note:
+            self._section_notes[iid] = note
         return iid
 
     def _add_speed_chart_day(self, parent, day, samples, oes=None):
@@ -438,6 +445,7 @@ class TreeMixin:
         with load_trace.span("tree_delete_previous", nodes=self._trace_node_count()):
             self.tree.delete(*self.tree.get_children())
         self._payloads.clear()
+        self._section_notes = {}
         self._auto_select_iid = None
         self._opened_data = data
         meta = data.get("metadata", {})
@@ -460,7 +468,10 @@ class TreeMixin:
         is_vu = meta.get("is_vu", False)
         info = self._build_file_info(data)
         cols, rows = _kv_rows(info)
-        self._add_section("", _("File Info"), cols, rows, icon="file-info")
+        # The fixed scope of the Integrity verdict, under the section title
+        # (agreed with the compliance review, app.integrity_findings.SCOPE_NOTE).
+        self._add_section("", _("File Info"), cols, rows, icon="file-info",
+                          note=_(SCOPE_NOTE))
 
         # ── Decoder failures detail ──
         failures = meta.get("decoder_failures") or []
@@ -823,6 +834,9 @@ class TreeMixin:
         sel = self.tree.selection()
         if not sel:
             return
+        # A section's fixed note belongs to that section only: every other
+        # view starts without one.
+        self.table.set_note(getattr(self, "_section_notes", {}).get(sel[0], ""))
         payload = self._payloads.get(sel[0])
         if payload:
             if payload[0] == "__unit__":

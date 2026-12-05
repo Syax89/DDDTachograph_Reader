@@ -2783,3 +2783,16 @@ msgstr "Το πρόγραμμα ελέγχει τα όρια οδήγησης κ
 
 msgid "What is not assessed ›"
 msgstr "Τι δεν αξιολογείται ›"
+
+msgid "Data incomplete"
+msgstr "Ελλιπή δεδομένα"
+
+msgid "Not all signatures checked"
+msgstr "Δεν ελέγχθηκαν όλες οι υπογραφές"
+
+msgid "Signatures verified"
+msgstr "Οι υπογραφές επαληθεύτηκαν"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Τεχνικός έλεγχος, όχι επίσημη επαλήθευση· η ανάκληση πιστοποιητικών δεν ελέγχεται."

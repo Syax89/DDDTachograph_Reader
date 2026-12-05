@@ -2783,3 +2783,16 @@ msgstr "Programmet kontrollerer grænserne for køre- og hviletid i forordning (
 
 msgid "What is not assessed ›"
 msgstr "Hvad der ikke vurderes ›"
+
+msgid "Data incomplete"
+msgstr "Ufuldstændige data"
+
+msgid "Not all signatures checked"
+msgstr "Ikke alle signaturer kontrolleret"
+
+msgid "Signatures verified"
+msgstr "Signaturer verificeret"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Teknisk kontrol, ikke en officiel verifikation; tilbagekaldelse af certifikater kontrolleres ikke."

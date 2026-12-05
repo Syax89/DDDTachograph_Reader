@@ -2783,3 +2783,16 @@ msgstr "Program kontroluje limity doby řízení a odpočinku podle nařízení 
 
 msgid "What is not assessed ›"
 msgstr "Co se neposuzuje ›"
+
+msgid "Data incomplete"
+msgstr "Neúplná data"
+
+msgid "Not all signatures checked"
+msgstr "Ne všechny podpisy zkontrolovány"
+
+msgid "Signatures verified"
+msgstr "Podpisy ověřeny"
+
+
+msgid "Technical check, not an official verification; certificate revocation not checked."
+msgstr "Technická kontrola, nikoli úřední ověření; zneplatnění certifikátů se nekontroluje."

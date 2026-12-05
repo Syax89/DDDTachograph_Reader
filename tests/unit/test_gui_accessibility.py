@@ -280,24 +280,25 @@ def test_the_day_detail_log_uses_the_mono_font(explorer):
 
 # ── I-1: the verdict never stops mid-word ─────────────────────────────────
 
-#: The longest verdict ``_integrity_label`` produces, and the data that makes
-#: a card file report it.
-LONG_VERDICT_INTEGRITY = "Missing ERCA root certificate"
-SHORT_VERDICT_INTEGRITY = "Error reading the file"
+#: The longest of the four verdicts ``_integrity_label`` produces ("Not all
+#: signatures checked"), the shortest ("Data incomplete"), and the metadata
+#: that makes a card file report each.
+LONG_VERDICT_META = {"integrity_check": "Missing ERCA root certificate"}
+SHORT_VERDICT_META = {"integrity_check": "Verified", "decoder_failure_count": 1}
 
 
-def _verdict_app(app, integrity, geometry=MINIMUM_SIZE, mock="mock_g2_card.ddd"):
+def _verdict_app(app, meta, geometry=MINIMUM_SIZE, mock="mock_g2_card.ddd"):
     _open_mock(app, mock)
     app.geometry(geometry)
     app.update()
-    app._update_status_badge({"metadata": {"integrity_check": integrity}})
+    app._update_status_badge({"metadata": meta})
     app.update()
     return app
 
 
 def test_a_verdict_that_does_not_fit_ends_in_an_ellipsis_and_reveals_in_full(explorer):
-    _verdict_app(explorer, LONG_VERDICT_INTEGRITY)
-    verdict = gui._("Certificate chain not anchored to a trusted root")
+    _verdict_app(explorer, LONG_VERDICT_META)
+    verdict = gui._("Not all signatures checked")
     shown = explorer.lbl_status.cget("text")
     assert shown.endswith("\u2026"), f"clipped without a mark: {shown!r}"
     assert shown != verdict and verdict.startswith(shown[:-1]), (
@@ -318,8 +319,8 @@ def test_a_verdict_that_does_not_fit_ends_in_an_ellipsis_and_reveals_in_full(exp
 def test_a_verdict_that_fits_is_shown_whole_and_gets_no_tooltip(explorer):
     # The default window, not the minimum: 900 px has no room left for a
     # verdict that does not cost the generation badge its own width.
-    _verdict_app(explorer, SHORT_VERDICT_INTEGRITY, geometry="1280x760")
-    verdict = gui._("Verification error")
+    _verdict_app(explorer, SHORT_VERDICT_META, geometry="1280x760")
+    verdict = gui._("Data incomplete")
     assert explorer.lbl_status.cget("text") == verdict
     explorer.lbl_status.event_generate("<Enter>")
     explorer.update()
@@ -328,8 +329,8 @@ def test_a_verdict_that_fits_is_shown_whole_and_gets_no_tooltip(explorer):
 
 def test_the_verdict_is_refitted_when_the_window_grows(explorer):
     """A narrower window may elide; the same window wider must not."""
-    _verdict_app(explorer, LONG_VERDICT_INTEGRITY)
-    verdict = gui._("Certificate chain not anchored to a trusted root")
+    _verdict_app(explorer, LONG_VERDICT_META)
+    verdict = gui._("Not all signatures checked")
     assert explorer.lbl_status.cget("text").endswith("\u2026")
     explorer.geometry("1600x900")
     explorer.update()
@@ -549,7 +550,7 @@ def test_the_verdict_never_costs_the_badge_or_the_language_button_any_width(
     import app.i18n as i18n
     i18n.install(lang)
     try:
-        _verdict_app(explorer, LONG_VERDICT_INTEGRITY, geometry=geometry)
+        _verdict_app(explorer, LONG_VERDICT_META, geometry=geometry)
         explorer.update()
         for name in ("lbl_gen", "btn_lang"):
             widget = getattr(explorer, name)
@@ -612,7 +613,7 @@ def test_a_tree_that_fits_the_pane_has_no_horizontal_scrollbar(explorer, name):
 
 
 def test_the_verdict_tip_goes_when_the_verdict_is_cleared(explorer):
-    _verdict_app(explorer, LONG_VERDICT_INTEGRITY)
+    _verdict_app(explorer, LONG_VERDICT_META)
     explorer.lbl_status.event_generate("<Enter>")
     explorer.update()
     assert explorer._status_tip.winfo_ismapped()
