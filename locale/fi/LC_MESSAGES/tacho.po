@@ -238,8 +238,8 @@ msgstr "Liite 1B"
 msgid "Annex 1C"
 msgstr "Liite 1C"
 
-msgid "Annex 1C · 2023/980"
-msgstr "Liite 1C · 2023/980"
+msgid "Annex 1C · 2021/1228"
+msgstr "Liite 1C · 2021/1228"
 
 msgid "App version"
 msgstr "Sovellusversio"
@@ -269,8 +269,8 @@ msgstr "Keskinopeus"
 msgid "Avg {speed} km/h"
 msgstr "Keskim. {speed} km/h"
 
-msgid "BER-TLV walk · spec Appendix 11 not public"
-msgstr "BER-TLV-läpikäynti · spesifikaation lisäys 11 ei ole julkinen"
+msgid "BER-TLV walk · format not decoded"
+msgstr "BER-TLV-läpikäynti · muotoa ei pureta"
 
 msgid "Border crossing"
 msgstr "Rajan ylitys"
@@ -2365,8 +2365,8 @@ msgstr "Tarjoa minulle kahvi"
 msgid "Close"
 msgstr "Sulje"
 
-msgid "Credits: the field layouts and the cryptographic checks follow Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Tekijät: kenttäasettelut ja salaukselliset tarkistukset noudattavat asetusta (EU) 2016/799 (liite 1C), asetusta (ETY) 3821/85 (liite 1B) sekä asetuksia (EU) 2021/1228 ja 2023/980."
+msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
+msgstr "Tekijät: kenttäasettelut ja salaukselliset tarkistukset noudattavat asetusta (EU) N:o 165/2014, asetusta (EU) 2016/799 (liite 1C), asetusta (ETY) 3821/85 (liite 1B) sekä asetuksia (EU) 2021/1228 ja 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader GitHubissa"

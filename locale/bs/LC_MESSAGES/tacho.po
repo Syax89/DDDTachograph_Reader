@@ -238,8 +238,8 @@ msgstr "Aneks 1B"
 msgid "Annex 1C"
 msgstr "Aneks 1C"
 
-msgid "Annex 1C · 2023/980"
-msgstr "Aneks 1C · 2023/980"
+msgid "Annex 1C · 2021/1228"
+msgstr "Aneks 1C · 2021/1228"
 
 msgid "App version"
 msgstr "Verzija aplikacije"
@@ -269,8 +269,8 @@ msgstr "Prosječna brzina"
 msgid "Avg {speed} km/h"
 msgstr "Prosječno {speed} km/h"
 
-msgid "BER-TLV walk · spec Appendix 11 not public"
-msgstr "BER-TLV obilazak · dodatak 11 specifikacije nije javan"
+msgid "BER-TLV walk · format not decoded"
+msgstr "BER-TLV obilazak · format nije dekodiran"
 
 msgid "Border crossing"
 msgstr "Prelazak granice"
@@ -2365,8 +2365,8 @@ msgstr "Kupi mi kafu"
 msgid "Close"
 msgstr "Zatvori"
 
-msgid "Credits: the field layouts and the cryptographic checks follow Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Zasluge: rasporedi polja i kriptografske provjere slijede Uredbu (EU) 2016/799 (Prilog 1C), Uredbu (EEZ) 3821/85 (Prilog 1B) te Uredbe (EU) 2021/1228 i 2023/980."
+msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
+msgstr "Zasluge: rasporedi polja i kriptografske provjere slijede Uredbu (EU) br. 165/2014, Uredbu (EU) 2016/799 (Prilog 1C), Uredbu (EEZ) 3821/85 (Prilog 1B) te Uredbe (EU) 2021/1228 i 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader na GitHubu"
