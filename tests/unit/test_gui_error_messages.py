@@ -355,3 +355,68 @@ def test_the_export_dialog_in_the_window_names_no_folder(explorer, monkeypatch, 
     assert str(folder) not in message and "AB123CD" not in message
     assert message.endswith("Technical detail: PermissionError: [Errno 13] "
                             "Permission denied: 'report.xlsx'")
+
+
+# ── last review round of #59 (QA and Revisore) ────────────────────────────
+
+@pytest.mark.parametrize("message, kept", [
+    # (a) brackets around a relative path stay where they are
+    ("failed (rossi/AB123CD/file.ddd)", "failed (file.ddd)"),
+    ("failed [rossi/AB123CD/file.ddd]", "failed [file.ddd]"),
+    ("failed {rossi/AB123CD/file.ddd}", "failed {file.ddd}"),
+    ("failed <rossi/AB123CD/file.ddd>", "failed <file.ddd>"),
+    # (c) an extension may start with a digit, if it has a letter
+    ("archive rossi/AB123CD/backup.7z ready", "archive backup.7z ready"),
+    ("archive 'rossi/AB123CD/backup.7z'", "archive 'backup.7z'"),
+    # (b) two absolute paths in one message are cut one by one
+    ("copy /home/rossi/a.ddd to C:\\Users\\bianchi\\b.ddd", "copy a.ddd to b.ddd"),
+    ("copy /home/rossi/a.ddd -> /mnt/bianchi/b.ddd", "copy a.ddd -> b.ddd"),
+    ("error: /home/rossi/a.ddd: permission denied", "error: a.ddd: permission denied"),
+])
+def test_last_round_paths_are_cut_and_the_text_around_them_kept(message, kept):
+    assert technical_detail(message) == kept
+    _assert_no_folder(technical_detail(message).replace("bianchi", ""))
+    assert "bianchi" not in technical_detail(message)
+
+
+@pytest.mark.parametrize("message", [
+    "speed 90 km/h, 25 m/s on 01/05/2025",
+    "versions 1.5/2.5, mask 0x40/0x80",
+])
+def test_units_dates_and_numbers_stay(message):
+    assert technical_detail(message) == message
+
+
+@pytest.mark.parametrize("builder, error, path, kept", [
+    # (d) the path of the file in use, from the caller: cut whole, even with
+    # spaces in a folder and no quotes, in either separator style
+    (read_error_message, {"code": "parse_exception",
+                          "message": "cannot read Mario Rossi/AB123CD/card.ddd",
+                          "exception_type": "RuntimeError"},
+     "Mario Rossi/AB123CD/card.ddd", "cannot read card.ddd"),
+    (read_error_message, RuntimeError("bad record in /home/Mario Rossi/AB123CD/card"),
+     "/home/Mario Rossi/AB123CD/card", "RuntimeError: bad record in card"),
+    (export_error_message,
+     PermissionError(errno.EACCES, "Permission denied", "C:/Users/Mario Rossi/AB123CD/r.xlsx"),
+     "C:\\Users\\Mario Rossi\\AB123CD\\r.xlsx",
+     "PermissionError: [Errno 13] Permission denied: 'r.xlsx'"),
+    (export_error_message, OSError(errno.ENOSPC, "cannot write to /home/Mario Rossi/AB123CD"),
+     "/home/Mario Rossi/AB123CD/r.xlsx", "OSError: [Errno 28] cannot write to \u2026"),
+    (render_error_message, ValueError("record of Mario Rossi/AB123CD/card.ddd at 0x40"),
+     "Mario Rossi/AB123CD/card.ddd", "ValueError: record of card.ddd at 0x40"),
+])
+def test_the_known_path_is_cut_whole(builder, error, path, kept):
+    text = builder(error, "card.ddd", path)
+    _assert_no_folder(text)
+    assert text.endswith("Technical detail: " + kept)
+
+
+def test_the_window_passes_the_path_it_opened(explorer):
+    explorer._parsing = True
+    explorer._parse_queue.put(
+        ("/x/Mario Rossi/AB123CD/card.ddd", None,
+         RuntimeError("cannot decode Mario Rossi/AB123CD/card.ddd")))
+    explorer._poll_parse_queue()
+    _name, (_title, message) = explorer._test_dialogs.calls[-1]
+    assert "Mario" not in message and "AB123CD" not in message
+    assert message.endswith("Technical detail: RuntimeError: cannot decode card.ddd")

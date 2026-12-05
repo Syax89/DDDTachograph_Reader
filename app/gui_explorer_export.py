@@ -111,7 +111,7 @@ class ExportMixin:
                     self.status.config(text=_("Export failed"))
                     _live.messagebox.showerror(
                         _("Export Error"),
-                        export_error_message(exc, os.path.basename(export_path)))
+                        export_error_message(exc, os.path.basename(export_path), export_path))
             else:
                 self.status.config(text=_("Exported: {filename}").format(
                     filename=os.path.basename(export_path)))
