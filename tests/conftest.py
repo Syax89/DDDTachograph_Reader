@@ -26,6 +26,39 @@ def pytest_configure(config):
     generate_all(only_missing=True, verbose=False)
 
 
+def pytest_sessionstart(session):
+    """Compile the translation catalogs before the tests, as CI does.
+
+    The ``.mo`` files are build output and not committed; tests that read them
+    from ``locale/`` would otherwise skip on a fresh clone. Only a catalog whose
+    ``.mo`` is missing or older than its ``.po`` is written; an invalid ``.po``
+    is left for tests/unit/test_i18n.py to report.
+    """
+    import glob
+    import importlib.util
+    import os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    spec = importlib.util.spec_from_file_location(
+        "_tacho_compile_translations", os.path.join(root, "scripts", "compile_translations.py"))
+    if spec is None or spec.loader is None:
+        return
+    compiler = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(compiler)
+    for po_path in glob.glob(os.path.join(root, "locale", "*", "LC_MESSAGES", "*.po")):
+        mo_path = po_path[:-3] + ".mo"
+        try:
+            if os.path.getmtime(mo_path) >= os.path.getmtime(po_path):
+                continue
+        except OSError:
+            pass
+        try:
+            data, _count = compiler.build_catalog(po_path)
+        except (compiler.CatalogError, OSError, UnicodeDecodeError):
+            continue
+        with open(mo_path, "wb") as fh:
+            fh.write(data)
+
+
 @pytest.fixture(autouse=True)
 def no_stall_report(monkeypatch):
     """Never let a slow test write ~/ddd-reader-stall-report.txt."""
