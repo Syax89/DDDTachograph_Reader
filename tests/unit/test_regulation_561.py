@@ -724,6 +724,19 @@ class TestFerryTrain:
         report = analyse_days(make_days(blocks), conditions, generation="G2 (Smart)", transport="goods")
         assert STATUS_INFRINGEMENT in statuses(report, RULE_DAILY_REST)
 
+    def test_known_limit_two_rests_on_close_crossings_form_one_chain(self):
+        # Known limit (see _crossing_interruptions): 11 h of rest, 30 min, 5 h, 30 min, 6 h on two
+        # close crossings may be two rests, but they form one chain: one group of interruptions
+        # (here both, 1 h in total) is joined into a single 22 h rest. This pins today's outcome.
+        h, m = 3600, 60
+        segs = [(0, h, "DRIVE"), (h, 12 * h, "REST"), (12 * h, 12 * h + 30 * m, "DRIVE"),
+                (12 * h + 30 * m, 17 * h + 30 * m, "REST"), (17 * h + 30 * m, 18 * h, "DRIVE"),
+                (18 * h, 24 * h, "REST"), (24 * h, 26 * h, "DRIVE")]
+        bridges = r561._crossing_interruptions(segs, [(11 * h, 13 * h), (17 * h, 19 * h)])
+        assert bridges == [(12 * h, 12 * h + 30 * m), (17 * h + 30 * m, 18 * h)]
+        (run,) = r561._rest_runs(segs, bridges, 0, 26 * h)
+        assert (run.start, run.end, run.length) == (h, 24 * h, 22 * h)
+
     def test_interruptions_never_count_as_rest(self):
         # 23h45 of rest around a 30 min interruption: the joined run is still under 24 h.
         h, m = 3600, 60
