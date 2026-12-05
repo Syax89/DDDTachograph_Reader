@@ -52,6 +52,17 @@ def test_overlapping_card_downloads_count_each_day_once():
     assert rows[1]["infringements_561"] == 1
 
 
+def test_out_of_scope_conditions_of_every_download_reach_the_561_counts():
+    # 01/02 drives 06:00 → 11:00 without a break; 10:00 → 11:00 was out of scope (OUT).
+    conditions = [{"timestamp": "2025-02-01T10:00:00+00:00", "type_code": 1},
+                  {"timestamp": "2025-02-01T11:00:00+00:00", "type_code": 2}]
+    first = _card([_card_day("31/01/2025", 2, 100)])
+    second = {**_card([_card_day("01/02/2025", 5, 400)]), "specific_conditions": conditions}
+    rows = build_period_report([("a.ddd", first), ("b.ddd", second)])
+    assert [(r["month"], r["infringements_561"]) for r in rows] == [("2025-01", 0), ("2025-02", 0)]
+    assert len(merge_days([("a", second), ("b", second)])[("driver", "X100")]["conditions"]) == 2
+
+
 def test_a_cut_day_loses_to_a_complete_copy_whatever_the_order():
     complete = _card([_card_day("31/01/2025", 8, 600)])
     cut = _card([_card_day("31/01/2025", 2, 100, cut="08:00")])
