@@ -32,7 +32,7 @@ Cross-platform (Windows/macOS/Linux) application for parsing, analyzing and visu
 |---|---|---|---|
 | G1 (Digital) | Reg. 3821/85 Annex 1B | First byte not 0x76 | STAP (T2L2) |
 | G2 (Smart) | Reg. EU 2016/799 Annex 1C | `0x7621` / `0x7622` | BER-TLV |
-| G2.2 (Smart V2) | Reg. EU 2023/980 | `0x7631` | BER-TLV |
+| G2.2 (Smart V2) | Reg. EU 2016/799 Annex 1C as amended by 2021/1228 | `0x7631` | BER-TLV |
 
 ## Repository Layout
 
