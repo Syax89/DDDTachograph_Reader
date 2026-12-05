@@ -145,3 +145,90 @@ def test_failed_export_also_releases_the_menu(explorer, monkeypatch, tmp_path):
     _wait_for(explorer, lambda: not explorer._exporting)
     assert _menu_state(explorer) == "normal"
     assert explorer._test_dialogs.calls[-1][0] == "showerror"
+
+
+# ── review of #69: the flag is held from the picker on, and always released ──
+
+def test_a_request_delivered_inside_the_picker_is_refused(explorer, monkeypatch, tmp_path):
+    """The picker and update_idletasks() run the event loop: re-entry there."""
+    asked = []
+
+    def pick(**_kwargs):
+        asked.append(1)
+        explorer._run_export("CSV", ".csv", [], lambda _d, _p: None)
+        explorer._export_json()
+        return str(tmp_path / "a.pdf") if len(asked) == 1 else ""
+
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename", pick)
+    explorer._run_export("PDF", ".pdf", [], lambda _d, _p: None)
+    _wait_for(explorer, lambda: not explorer._exporting)
+    assert len(asked) == 1
+
+
+def test_a_request_delivered_by_update_idletasks_is_refused(
+        explorer, monkeypatch, tmp_path):
+    started = []
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename",
+                        lambda **_k: str(tmp_path / "a.pdf"))
+    real = explorer.update_idletasks
+
+    def pump():
+        explorer._export_json()
+        explorer._run_export("CSV", ".csv", [], lambda _d, p: started.append(p))
+        real()
+
+    monkeypatch.setattr(explorer, "update_idletasks", pump)
+    explorer._run_export("PDF", ".pdf", [], lambda _d, p: started.append(p))
+    _wait_for(explorer, lambda: not explorer._exporting)
+    assert started == [str(tmp_path / "a.pdf")]
+
+
+@pytest.mark.parametrize("which", ["run", "json"])
+def test_cancelled_picker_releases_the_flag(explorer, monkeypatch, which):
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename", lambda **_k: "")
+    if which == "run":
+        explorer._run_export("PDF", ".pdf", [], lambda _d, _p: None)
+    else:
+        explorer._export_json()
+    assert not explorer._exporting
+    assert _menu_state(explorer) == "normal"
+
+
+@pytest.mark.parametrize("which", ["run", "json"])
+def test_failure_before_the_worker_releases_the_flag(explorer, monkeypatch,
+                                                     tmp_path, which):
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename",
+                        lambda **_k: str(tmp_path / "x.out"))
+
+    def no_thread(_self):
+        raise RuntimeError("can't start new thread")
+
+    monkeypatch.setattr(threading.Thread, "start", no_thread)
+    with pytest.raises(RuntimeError):
+        if which == "run":
+            explorer._run_export("PDF", ".pdf", [], lambda _d, _p: None)
+        else:
+            explorer._export_json()
+    assert not explorer._exporting
+    assert _menu_state(explorer) == "normal"
+
+
+def test_picker_error_releases_the_flag(explorer, monkeypatch):
+    def broken(**_kwargs):
+        raise gui.tk.TclError("dialog failed")
+
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename", broken)
+    with pytest.raises(gui.tk.TclError):
+        explorer._run_export("PDF", ".pdf", [], lambda _d, _p: None)
+    assert not explorer._exporting
+    assert _menu_state(explorer) == "normal"
+
+
+def test_json_export_still_writes_the_file(explorer, monkeypatch, tmp_path):
+    target = tmp_path / "out.json"
+    monkeypatch.setattr(gui.filedialog, "asksaveasfilename", lambda **_k: str(target))
+    explorer._export_json()
+    _wait_for(explorer, lambda: not explorer._exporting)
+    assert target.read_text(encoding="utf-8").startswith("{")
+    name, (title, message) = explorer._test_dialogs.calls[-1]
+    assert (name, title) == ("showinfo", "Export Complete") and "JSON" in message
