@@ -2618,3 +2618,9 @@ msgstr "Certifikati na početku odjeljka nisu potpisani: oni autentificiraju klj
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
 msgstr "Vidi Sigurnost i certifikati: provjera potpisa EF ne provjerava lanac certifikata."
+
+msgid "File not recognised"
+msgstr "Datoteka nije prepoznata"
+
+msgid "{filename}\n\nNo tachograph data was found in this file. Open a .ddd file downloaded from a driver card or a vehicle unit. If this is such a file, it may be damaged."
+msgstr "{filename}\n\nU ovoj datoteci nisu pronađeni podaci tahografa. Otvorite .ddd datoteku preuzetu s vozačke kartice ili s jedinice u vozilu. Ako je ovo takva datoteka, možda je oštećena."
