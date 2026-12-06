@@ -179,3 +179,29 @@ def test_the_dialog_text_is_translated(explorer, monkeypatch, tmp_path):
     message = export_mixin.export_done_message("CSV", "/tmp/x.csv", None, True)
     assert i18n._(PSEUDONYMISED_DIALOG) in message
     assert i18n._(PSEUDONYMISED_DIALOG) != PSEUDONYMISED_DIALOG
+
+
+def test_the_window_answers_while_the_copy_is_made(explorer, monkeypatch, tmp_path):
+    """The copy is made on the export's worker thread, with the busy bar (QA, bbee6af)."""
+    import threading
+    gate, threads = threading.Event(), []
+    real = export_mixin.pseudonymise
+
+    def held(data, source):
+        threads.append(threading.current_thread())
+        assert gate.wait(10), "the test never opened the gate"
+        return real(data, source)
+
+    monkeypatch.setattr(export_mixin, "pseudonymise", held)
+    _save_to(monkeypatch, tmp_path / "slow.csv")
+    _tick(explorer)
+    explorer._export_csv()
+    _wait_for(explorer, lambda: threads)
+    ticks = []
+    explorer.after(10, lambda: ticks.append(1))
+    _wait_for(explorer, lambda: ticks)
+    assert threading.main_thread() not in threads
+    assert explorer.progress.winfo_ismapped() and explorer._exporting
+    gate.set()
+    _wait_for(explorer, lambda: explorer._test_dialogs.calls)
+    assert explorer._test_dialogs.calls[-1][1][0] == i18n._("Export Complete")

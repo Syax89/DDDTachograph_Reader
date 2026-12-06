@@ -478,11 +478,15 @@ class _Pseudonymiser:
     # ── the search by value ───────────────────────────────────────────────
 
     def forms(self):
-        """``(pattern, placeholder)``: every form an original value can take."""
+        """``(pattern, placeholder, text, kind)``: every form an original value can take.
+
+        *pattern* is ``(kind, text, loose)`` until it is needed: most forms
+        never are, and compiling thousands of them took longer than the search.
+        """
         found = []
         for original, (kind, label) in self.originals.items():
             for text, loose in self._spellings(kind, original):
-                found.append((len(text), self._pattern(kind, text, loose), label))
+                found.append(((kind, text, loose), label, text, kind))
         if self.source_path:
             path = str(self.source_path)
             parts = re.split(r"[\\/]", path)
@@ -490,9 +494,9 @@ class _Pseudonymiser:
             folder = path[:len(path) - len(parts[-1])].rstrip("\\/")
             for text in {path, stem, folder}:
                 if len(text) >= 4:
-                    found.append((len(text), re.compile(re.escape(text), re.I), REMOVED))
-        found.sort(key=lambda item: -item[0])
-        return [(pattern, label) for _length, pattern, label in found]
+                    found.append((re.compile(re.escape(text), re.I), REMOVED, text, "path"))
+        found.sort(key=lambda item: -len(item[2]))
+        return found
 
     @staticmethod
     def _spellings(kind, original):
@@ -564,25 +568,10 @@ class _Pseudonymiser:
         return re.compile(body, re.I)
 
     def matcher(self, forms):
-        """One pattern for every form, placeholders first.
-
-        A text is scanned once, left to right: what a form replaced is never
-        read again, and a placeholder or :data:`REMOVED` already in the text
-        ("Driver 1", "CARD-0001") is skipped, also when a name is a word of it
-        ("Card", "Driver").
-        """
+        """The search of every form, placeholders first (:class:`_Matcher`)."""
         labels = sorted({label for label in self.placeholders.values()} | {REMOVED},
                         key=len, reverse=True)
-        parts, replacement = [], []
-        for label in labels:
-            parts.append(rf"{re.escape(label)}(?![0-9])")
-            replacement.append(None)
-        for pattern, label in forms:
-            flags = "(?i:" if pattern.flags & re.I else "(?:"
-            parts.append(flags + pattern.pattern + ")")
-            replacement.append(label)
-        return re.compile("|".join(f"(?P<g{n}>{part})" for n, part in enumerate(parts))), \
-            replacement, self.single_words
+        return _Matcher(labels, forms, self.single_words)
 
     @property
     def single_words(self):
@@ -619,19 +608,14 @@ class _Pseudonymiser:
     @staticmethod
     def _a_code(text, matcher, key):
         """Whether *text* is a code of the file that equals a one-word name."""
-        return bool(key) and bool(_CODE_KEY.search(key)) \
-            and _ascii(text.strip()).upper() in matcher[2]
+        return bool(key) and bool(matcher.single_words) and matcher.is_code_key(key) \
+            and _ascii(text.strip()).upper() in matcher.single_words
 
     @classmethod
     def _scrub_text(cls, text, matcher, key=None):
-        pattern, replacement, _single_words = matcher
         if cls._a_code(text, matcher, key):
             return text
-
-        def _swap(match):
-            label = replacement[int(match.lastgroup[1:])]
-            return match.group(0) if label is None else label
-        return pattern.sub(_swap, text)
+        return matcher.sub(text)
 
     def leftovers(self, node, matcher, path="$", key=None):
         """Paths where an original value is still found (empty when clean).
@@ -657,27 +641,198 @@ class _Pseudonymiser:
         return found
 
     def _key_left(self, k, matcher):
-        if _compact(k).upper() in self.identifiers:
+        if _compact(k).upper() in matcher.identifiers(self):
             return True
         if not _FIELD_NAME.fullmatch(k):
             return self._hit(k, matcher)
-        pattern, replacement, _single_words = matcher
-        whole = pattern.fullmatch(k)
-        return bool(whole) and replacement[int(whole.lastgroup[1:])] is not None
+        return matcher.is_whole(k)
 
     @classmethod
     def _hit(cls, text, matcher, key=None):
-        pattern, replacement, _single_words = matcher
         if cls._a_code(text, matcher, key):
             return False
-        return any(replacement[int(match.lastgroup[1:])] is not None
-                   for match in pattern.finditer(text))
+        return matcher.hit(text)
 
     @property
     def identifiers(self):
         """The identifiers met (cards, plates, VINs, serials…), compacted, upper case."""
         return {_compact(original).upper() for original, (kind, _label) in self.originals.items()
                 if kind not in ("name", "company", "workshop", "removed")}
+
+
+#: Characters a form may have between its own (separators, ``re.I`` aside):
+#: the texts and the forms are compared without them.
+_NOT_COMPARED = re.compile(r"[\s._\-]")
+#: The lengths of the fragments the forms are looked up by: a form with a
+#: piece of six characters is looked up by six (numbers share every short
+#: fragment: a download holds thousands of positions), else by three.
+_GRAMS = (6, 3)
+
+
+def _norm(text):
+    """*text* as a form is first looked for in it: no accents, upper case, no separators."""
+    if not text.isascii():
+        text = _ascii(text)
+    return _NOT_COMPARED.sub("", text).upper()
+
+
+def _anchors(text, kind):
+    """The pieces of *text* that any match of its form has, contiguous, in a normalised text.
+
+    A name may have an E after A, O or U ("MULLER" is also "MUELLER"): its
+    pieces end there.
+    """
+    literal = _norm(text)
+    if kind in ("name", "company", "workshop"):
+        return [piece for piece in re.split(r"(?<=[AOU])(?!E)", literal) if piece]
+    return [literal] if literal else []
+
+
+class _Matcher:
+    """Every form of every original value, searched in one pass per text.
+
+    The forms behave as one alternation, placeholders first, scanned left to
+    right: at each place the first form that matches there wins, and the scan
+    goes on after it. A text is first reduced to its normalised letters
+    (:func:`_norm`); only the forms that have a piece of three letters (or
+    their whole piece, when shorter) in it are tried. The forms left out
+    cannot match that text, so the result is the one of the whole
+    alternation, and a download with thousands of values and strings stays
+    fast. Each form is compiled once; the answer for a text already seen is
+    reused.
+    """
+
+    def __init__(self, labels, forms, single_words):
+        self.single_words = single_words
+        self.regexes: list = []          # a compiled pattern, or its (kind, text, loose)
+        self.labels: list = []           # the replacement, or None for a placeholder
+        self._codes: dict[str, bool] = {}
+        anchors = []
+        for label in labels:
+            self.regexes.append(re.compile(rf"{re.escape(label)}(?![0-9])"))
+            self.labels.append(None)
+            anchors.append(_anchors(label, "label"))
+        for pattern, label, text, kind in forms:
+            self.regexes.append(pattern)
+            self.labels.append(label)
+            anchors.append(_anchors(text, kind))
+        # Each form is looked up by the rarest of its longest fragments:
+        # "Driver 1" to "Driver 900" share "DRIVER", not "IVER90".
+        grams_of = []
+        counts: dict[str, int] = {}
+        for pieces in anchors:
+            grams: set[str] = set()
+            for size in _GRAMS:
+                grams = {piece[i:i + size] for piece in pieces
+                         for i in range(len(piece) - size + 1)}
+                if grams:
+                    break
+            grams_of.append(grams)
+            for gram in grams:
+                counts[gram] = counts.get(gram, 0) + 1
+        self.by_gram: dict[int, dict[str, list[int]]] = {size: {} for size in _GRAMS}
+        self.short: dict[str, list[int]] = {}
+        self.always: list[int] = []
+        for index, pieces in enumerate(anchors):
+            if grams_of[index]:
+                gram = min(sorted(grams_of[index]), key=counts.__getitem__)
+                self.by_gram[len(gram)].setdefault(gram, []).append(index)
+            elif pieces:
+                self.short.setdefault(max(pieces, key=len), []).append(index)
+            else:
+                self.always.append(index)
+        self._subs: dict[str, str] = {}
+        self._hits: dict[str, bool] = {}
+        self._wholes: dict[str, bool] = {}
+        self._identifiers = None
+
+    def regex(self, index):
+        pattern = self.regexes[index]
+        if isinstance(pattern, tuple):
+            pattern = self.regexes[index] = _Pseudonymiser._pattern(*pattern)
+        return pattern
+
+    def is_code_key(self, key):
+        found = self._codes.get(key)
+        if found is None:
+            found = self._codes[key] = bool(_CODE_KEY.search(key))
+        return found
+
+    def identifiers(self, worker):
+        if self._identifiers is None:
+            self._identifiers = worker.identifiers
+        return self._identifiers
+
+    def _candidates(self, text):
+        """The forms that can match *text*, in their order; empty when none can replace."""
+        norm = _norm(text)
+        chosen = set(self.always)
+        for size, index in self.by_gram.items():
+            if index and len(norm) >= size:
+                for i in range(len(norm) - size + 1):
+                    found = index.get(norm[i:i + size])
+                    if found:
+                        chosen.update(found)
+        for piece, indexes in self.short.items():
+            if piece in norm:
+                chosen.update(indexes)
+        if not any(self.labels[i] is not None for i in chosen):
+            return []
+        return sorted(chosen)
+
+    def _matches(self, text):
+        """``(match, replacement)`` left to right, as the alternation finds them."""
+        candidates = self._candidates(text)
+        if not candidates:
+            return
+        found: dict[int, re.Match | None] = {}
+        pos = 0
+        while pos <= len(text):
+            best, best_index = None, None
+            for index in candidates:
+                match = found.get(index, False)
+                if match is False or match is not None and match.start() < pos:
+                    match = self.regex(index).search(text, pos)
+                    found[index] = match
+                if match is not None and (best is None or match.start() < best.start()):
+                    best, best_index = match, index
+            if best is None:
+                return
+            yield best, self.labels[best_index]
+            pos = best.end() if best.end() > best.start() else best.end() + 1
+
+    def sub(self, text):
+        done = self._subs.get(text)
+        if done is None:
+            out, pos = [], 0
+            for match, label in self._matches(text):
+                if label is None:
+                    continue
+                out.append(text[pos:match.start()])
+                out.append(label)
+                pos = match.end()
+            done = "".join(out) + text[pos:] if out else text
+            self._subs[text] = done
+        return done
+
+    def hit(self, text):
+        found = self._hits.get(text)
+        if found is None:
+            found = any(label is not None for _match, label in self._matches(text))
+            self._hits[text] = found
+        return found
+
+    def is_whole(self, text):
+        """Whether all of *text* is one form (a field name that is nothing but a name)."""
+        found = self._wholes.get(text)
+        if found is None:
+            found = False
+            for index in self._candidates(text):
+                if self.regex(index).fullmatch(text):
+                    found = self.labels[index] is not None
+                    break
+            self._wholes[text] = found
+        return found
 
 
 def pseudonymise(data, source_path=None):
