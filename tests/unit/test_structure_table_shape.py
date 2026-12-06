@@ -92,12 +92,12 @@ def test_one_card_day_and_three_card_days_have_the_same_columns():
 
 @pytest.mark.parametrize("key, record", [
     ("events", {"description": "Card conflict", "begin": "2025-05-01T06:00:00+00:00",
-                "end": "2025-05-01T07:00:00+00:00", "vehicle_plate": "XX000XX"}),
+                "end": "2025-05-01T07:00:00+00:00", "vehicle_plate": "ZZ999ZZ"}),
     ("faults", {"description": "Sensor fault", "begin": "2025-05-01T06:00:00+00:00",
                 "end": "2025-05-01T06:10:00+00:00"}),
     ("places", {"timestamp": "2025-05-01T06:00:00+00:00", "entry_type": "Begin",
                 "nation": "I", "odometer_km": 1000}),
-    ("vehicle_sessions", {"vehicle_plate": "XX000XX", "start": "2025-05-01T06:00:00+00:00",
+    ("vehicle_sessions", {"vehicle_plate": "ZZ999ZZ", "start": "2025-05-01T06:00:00+00:00",
                           "odometer_begin": 1000, "odometer_end": 1200}),
     ("card_iw_records", {"holder_surname": "DOE", "insertion_time": "2025-05-01T06:00:00+00:00"}),
     ("control_activities", {"control_type": 1, "timestamp": "2025-05-01T06:00:00+00:00"}),
