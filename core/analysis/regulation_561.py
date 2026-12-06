@@ -129,6 +129,7 @@ from __future__ import annotations
 
 from bisect import bisect_right
 from datetime import date, datetime, timezone
+from math import prod
 from typing import Iterable, NamedTuple
 
 from core.utils.activity_stats import UNKNOWN_ACTIVITY, day_segments, parse_time, recorded_until_seconds
@@ -955,10 +956,160 @@ def _is_regular_weekly(run):
     return run.length >= REGULAR_WEEKLY_REST_MIN * 60 or run.open_start or run.open_end
 
 
-def _weekly_rest(runs, t0, t1, transport=None):
-    """Art. 8(6), 8(6a), 8(9): weekly rest interval and the two-week requirement."""
+class _Weekly(NamedTuple):
+    """A rest long enough to be weekly, with what the weekly rules read of it, computed once."""
+
+    start: int
+    end: int
+    open_start: bool
+    open_end: bool
+    length: int
+    #: Indices of the fixed weeks the rest touches.
+    touched: tuple[int, ...]
+
+
+def _weekly_runs(runs, weeks):
+    """The runs of weekly length (or cut by an edge of the data), as :class:`_Weekly`."""
+    out = []
+    for run in runs:
+        length = run.length
+        if length >= REDUCED_WEEKLY_REST_MIN * 60 or run.open_start or run.open_end:
+            first = max(0, (run.start - weeks[0]) // _WEEK) if weeks else 0
+            last = min(len(weeks) - 1, (run.end - weeks[0] - 1) // _WEEK) if weeks else -1
+            out.append(_Weekly(run.start, run.end, run.open_start, run.open_end, length,
+                               tuple(range(first, last + 1))))
+    return out
+
+
+def _judged_pairs(weeks, t0, t1):
+    """Pairs of weeks (by their first week) fully inside the data."""
+    return [k for k in range(len(weeks) - 1) if weeks[k] >= t0 and weeks[k] + 2 * _WEEK <= t1]
+
+
+def _two_week_tables(weekly, weeks):
+    """Art. 8(9) tables: per week (rests, regular rests); spanning rests; weeks a rest covers."""
+    fixed = [[0, 0] for _ in weeks]             # per week: rests, regular rests
+    spanning: dict[int, bool] = {}              # boundary k (weeks k | k+1) -> regular
+    whole: set[int] = set()                     # weeks a single rest covers entirely
+    for run in weekly:
+        _table_add(run, weeks, fixed, spanning, whole, 1)
+    return fixed, spanning, whole
+
+
+def _table_add(run, weeks, fixed, spanning, whole, sign):
+    """Add (``sign`` 1) or take away (-1) one weekly rest in the :func:`_two_week_tables`."""
+    idx = run.touched
+    if not idx:
+        return
+    regular = _is_regular_weekly(run)
+    covered = [k for k in idx if run.start <= weeks[k] and run.end >= weeks[k] + _WEEK]
+    if sign > 0:
+        whole.update(covered)
+    else:
+        whole.difference_update(covered)        # rests do not overlap: the weeks were its own
+    if len(idx) == 2:
+        if sign > 0:
+            spanning[idx[0]] = regular
+        else:
+            spanning.pop(idx[0], None)
+    else:
+        # One week; or a rest holding a whole week (leave), counted at both ends.
+        for k in {idx[0], idx[-1]}:
+            fixed[k][0] += sign
+            fixed[k][1] += sign * regular
+
+
+def _failing_pairs(fixed, spanning, to_judge, n, need_regular, upto=None, start=0):
+    """Pairs of weeks where no assignment of the spanning rests works (first failure first).
+
+    A pair depends only on the pairs before it, so ``upto`` may stop the walk there.
+    ``start`` may begin the walk at a pair that depends on nothing before it: no
+    rest crosses the boundary before it nor the one inside it.
+    """
+    failed = set()
+    states = _first_states(spanning, start)
+    last = n - 1 if upto is None else min(n - 1, upto + 1)
+    for p in range(start, last):
+        states, failing = _pair_step(fixed, spanning, p in to_judge, p, states, n, need_regular)
+        if failing:
+            failed.add(p)
+    return failed
+
+
+def _first_states(spanning, p):
+    """:func:`_failing_pairs` states before pair ``p``: (choice at p-1 | p, at p | p+1)."""
+    return {(None, here) for here in (("L", "R") if p in spanning else (None,))}
+
+
+def _pair_step(fixed, spanning, judge, p, states, n, need_regular):
+    """One step of :func:`_failing_pairs`: the states after pair ``p``, and whether it fails."""
+    def pair_ok(before, after):
+        count = fixed[p][0] + fixed[p + 1][0]
+        regular = fixed[p][1] + fixed[p + 1][1]
+        if before == "R":                       # the rest across weeks p-1 | p, given to week p
+            count, regular = count + 1, regular + spanning[p - 1]
+        if p in spanning:                       # across p | p+1: inside the pair either way
+            count, regular = count + 1, regular + spanning[p]
+        if after == "L":                        # across p+1 | p+2, given to week p+1
+            count, regular = count + 1, regular + spanning[p + 1]
+        return count >= WEEKLY_RESTS_PER_TWO_WEEKS and (regular >= 1 or not need_regular)
+
+    following = (("L", "R") if p + 1 in spanning else (None,)) if p + 1 < n - 1 else (None,)
+    reachable = {(here, after) for before, here in states for after in following
+                 if not judge or pair_ok(before, after)}
+    if reachable:
+        return reachable, False
+    return {(here, after) for _, here in states for after in following}, True
+
+
+def _four_weeks_fail(weekly, weeks, t0, t1, p):
+    """Art. 8(6) third subparagraph: a fully recorded four-week window around ``p`` fails."""
+    n = len(weeks)
+    for q in (p - 2, p - 1, p):
+        if q < 0 or q + 3 >= n or weeks[q] < t0 or weeks[q] + 4 * _WEEK > t1:
+            continue
+        start, end = weeks[q], weeks[q] + 4 * _WEEK
+        inside = [r for r in weekly if r.start < end and r.end > start]
+        if (len(inside) < WEEKLY_RESTS_PER_FOUR_WEEKS
+                or sum(map(_is_regular_weekly, inside)) < REGULAR_WEEKLY_RESTS_PER_FOUR_WEEKS):
+            return True
+    return False
+
+
+def _postponed(weekly, t0, t1):
+    """Art. 8(6a): the late weekly-rest intervals :func:`_weekly_rest` may lift by twelve days
+    (transport aside): at most twelve 24-hour periods, after a regular or unknown weekly rest."""
+    interval = WEEKLY_REST_INTERVAL_MIN * 60
+    out = []
+
+    def late(ref, until, previous):
+        if ((until - ref) // 60 <= POSTPONED_WEEKLY_REST_INTERVAL_MIN
+                and (previous is None or _is_regular_weekly(previous))):
+            out.append((ref, until))
+
+    previous = None
+    for run in weekly:
+        if previous is None and run.open_start:
+            previous = run
+            continue
+        ref = t0 if previous is None else previous.end
+        if run.start - ref > interval:
+            late(ref, run.start, previous)
+        previous = run
+    ref = t0 if previous is None else previous.end
+    if t1 - ref > interval:
+        late(ref, t1, previous)
+    return out
+
+
+def _weekly_rest(runs, t0, t1, transport=None, weekly=None):
+    """Art. 8(6), 8(6a), 8(9): weekly rest interval and the two-week requirement.
+
+    ``weekly`` may give the :func:`_weekly_runs` of ``runs`` already computed.
+    """
     found: list[_Raw] = []
-    weekly = [r for r in runs if r.length >= REDUCED_WEEKLY_REST_MIN * 60 or r.open_start or r.open_end]
+    if weekly is None:
+        weekly = _weekly_runs(runs, _weeks(t0, t1))
     interval = WEEKLY_REST_INTERVAL_MIN * 60
     postponable = transport != TRANSPORT_GOODS
     postponed: list[tuple[int, int]] = []
@@ -998,65 +1149,15 @@ def _weekly_rest(runs, t0, t1, transport=None):
 
     weeks = _weeks(t0, t1)
     n = len(weeks)
-    judged = [k for k in range(n - 1) if weeks[k] >= t0 and weeks[k] + 2 * _WEEK <= t1]
-    # Art. 8(9): a weekly rest that falls in two weeks counts in either, not both.
-    fixed = [[0, 0] for _ in range(n)]          # per week: rests, regular rests
-    spanning: dict[int, bool] = {}              # boundary k (weeks k | k+1) -> regular
-    whole: set[int] = set()                     # weeks a single rest covers entirely
-    for run in weekly:
-        idx = [k for k, w in enumerate(weeks) if run.start < w + _WEEK and run.end > w]
-        if not idx:
-            continue
-        regular = _is_regular_weekly(run)
-        whole.update(k for k in idx if run.start <= weeks[k] and run.end >= weeks[k] + _WEEK)
-        if len(idx) == 2:
-            spanning[idx[0]] = regular
-        else:
-            # One week; or a rest holding a whole week (leave), counted at both ends.
-            for k in {idx[0], idx[-1]}:
-                fixed[k][0] += 1
-                fixed[k][1] += regular
+    judged = _judged_pairs(weeks, t0, t1)
+    fixed, spanning, whole = _two_week_tables(weekly, weeks)
     to_judge = {k for k in judged if k not in whole and k + 1 not in whole}
 
-    def options(boundary):
-        return ("L", "R") if boundary in spanning else (None,)
-
-    def pair_ok(p, before, after, need_regular):
-        count = fixed[p][0] + fixed[p + 1][0]
-        regular = fixed[p][1] + fixed[p + 1][1]
-        if before == "R":                       # the rest across weeks p-1 | p, given to week p
-            count, regular = count + 1, regular + spanning[p - 1]
-        if p in spanning:                       # across p | p+1: inside the pair either way
-            count, regular = count + 1, regular + spanning[p]
-        if after == "L":                        # across p+1 | p+2, given to week p+1
-            count, regular = count + 1, regular + spanning[p + 1]
-        return count >= WEEKLY_RESTS_PER_TWO_WEEKS and (regular >= 1 or not need_regular)
-
     def failing_pairs(need_regular):
-        """Pairs of weeks where no assignment of the spanning rests works (first failure first)."""
-        failed = set()
-        states = {(None, here) for here in options(0)}      # (choice at p-1 | p, at p | p+1)
-        for p in range(n - 1):
-            following = options(p + 1) if p + 1 < n - 1 else (None,)
-            reachable = {(here, after) for before, here in states for after in following
-                         if p not in to_judge or pair_ok(p, before, after, need_regular)}
-            if not reachable:
-                failed.add(p)
-                reachable = {(here, after) for _, here in states for after in following}
-            states = reachable
-        return failed
+        return _failing_pairs(fixed, spanning, to_judge, n, need_regular)
 
     def four_weeks_fail(p):
-        """Art. 8(6) third subparagraph: a fully recorded four-week window around ``p`` fails."""
-        for q in (p - 2, p - 1, p):
-            if q < 0 or q + 3 >= n or weeks[q] < t0 or weeks[q] + 4 * _WEEK > t1:
-                continue
-            start, end = weeks[q], weeks[q] + 4 * _WEEK
-            inside = [r for r in weekly if r.start < end and r.end > start]
-            if (len(inside) < WEEKLY_RESTS_PER_FOUR_WEEKS
-                    or sum(map(_is_regular_weekly, inside)) < REGULAR_WEEKLY_RESTS_PER_FOUR_WEEKS):
-                return True
-        return False
+        return _four_weeks_fail(weekly, weeks, t0, t1, p)
 
     strict = failing_pairs(need_regular=True)
     relaxed = failing_pairs(need_regular=False)
@@ -1081,6 +1182,325 @@ def _weekly_rest(runs, t0, t1, transport=None):
                           "count", detail, why))
     return found, {RULE_WEEKLY_REST_START: assessed, RULE_WEEKLY_REST_TWO_WEEKS: len(judged)}
 
+
+#: The least activity that separates two rests in the split reading: one
+#: minute. Art. 8(6) sets no minimum gap between two weekly rests (inference).
+_SPLIT_GAP = 60
+#: Combinations of cuts from a week before to a week after a failing pair beyond
+#: which it is left undecided (the search itself goes week by week, see
+#: _SplitReading._search, and also reaches further cuts).
+_SPLIT_LIMIT = 4096
+_SPLIT_CLEARED, _SPLIT_DEROGATION, _SPLIT_KEPT = "cleared", "derogation", "kept"
+
+
+class _SplitReading:
+    """Art. 8(6) first subparagraph and 8(9): a third reading, for the two-week rule only.
+
+    The favourable reading makes a rest of every unrecorded period, and a long
+    one joins the rests around it into one weekly rest. The same time could
+    also hold two weekly rests with a short activity between them: each then
+    counts on its own, and each may fall in one week instead of across two.
+    This reading cuts the favourable rests, only inside their unrecorded part,
+    as near as the record allows to the points that matter (24 h and 45 h from
+    either end of the rest or of a first cut, the week boundaries), and keeps a
+    two-week failure only if every combination of cuts still fails in that
+    pair of weeks.
+    """
+
+    def __init__(self, timeline, transport=None):
+        segments, _, bridges = _interpret(timeline, favourable=True)
+        self.t0, self.t1 = timeline.start, timeline.end
+        self.transport = transport
+        self.runs = _rest_runs(segments, bridges, self.t0, self.t1)
+        self.weeks = _weeks(self.t0, self.t1)
+        self.unknown = []                       # contiguous unrecorded periods
+        for s, e, k in timeline.segments:
+            if k != UNKNOWN:
+                continue
+            if self.unknown and self.unknown[-1][1] == s:
+                self.unknown[-1] = (self.unknown[-1][0], e)
+            else:
+                self.unknown.append((s, e))
+        self.base = [tuple(_weekly_runs([run], self.weeks)) for run in self.runs]
+        self._options_of: dict[int, list] = {}
+
+    def _cut(self, run, cuts):
+        """``run`` split by a ``_SPLIT_GAP`` of activity at each of ``cuts``."""
+        pieces, start = [], run.start
+        for k, cut in enumerate(cuts + (None,)):
+            end = run.end if cut is None else cut
+            if end > start:
+                pieces.append(_Run(start, end, run.open_start and k == 0, run.open_end and cut is None,
+                                   tuple(b for b in run.bridges if start <= b[0] and b[1] <= end)))
+            if cut is not None:
+                start = cut + _SPLIT_GAP
+        return pieces
+
+    def _profile(self, weekly):
+        """What the two-week rule sees of a cut rest: weeks touched, regular, weeks covered."""
+        return tuple((w.touched, _is_regular_weekly(w),
+                      tuple(k for k in w.touched
+                            if w.start <= self.weeks[k] and w.end >= self.weeks[k] + _WEEK))
+                     for w in weekly)
+
+    def _options(self, k):
+        """The distinct weekly readings of run ``k`` cut inside its unrecorded part (unsplit first)."""
+        if k in self._options_of:
+            return self._options_of[k]
+        run = self.runs[k]
+        parts = [(max(s, run.start), min(e, run.end) - _SPLIT_GAP)       # where a cut may start
+                 for s, e in self.unknown if s < run.end and e > run.start]
+        parts = [(a, b) for a, b in parts if b >= a]
+        options = [self.base[k]]
+        if parts:
+            def nearest(points):
+                out = set()
+                for p in points:
+                    below = [min(p, b) for a, b in parts if a <= p]
+                    above = [max(p, a) for a, b in parts if b >= p]
+                    out.update(x for x in (max(below, default=None), min(above, default=None)) if x is not None)
+                return out
+
+            weekly, regular = REDUCED_WEEKLY_REST_MIN * 60, REGULAR_WEEKLY_REST_MIN * 60
+            points = {run.start + weekly, run.start + regular,
+                      run.end - weekly - _SPLIT_GAP, run.end - regular - _SPLIT_GAP}
+            points.update(p for w in self.weeks[1:] if run.start < w < run.end for p in (w - _SPLIT_GAP, w))
+            firsts = sorted(nearest(points))
+            cut_sets = [(c,) for c in firsts]
+            for c in firsts:
+                seconds = nearest(points | {c + _SPLIT_GAP + weekly, c + _SPLIT_GAP + regular})
+                cut_sets += [(c, d) for d in sorted(seconds) if d >= c + _SPLIT_GAP]
+            if self.transport != TRANSPORT_GOODS:
+                # The fewest weekly rests: the unrecorded part cut into pieces
+                # shorter than a weekly rest. It never meets the two-week rule
+                # better, but it can move a late rest into the twelve days.
+                step = weekly // 2
+                many = []
+                for a, b in parts:
+                    many += [c for c in range(a, b, step) if not many or c >= many[-1] + _SPLIT_GAP]
+                    if not many or b >= many[-1] + _SPLIT_GAP:
+                        many.append(b)
+                cut_sets.append(tuple(many))
+            seen = {self._profile(options[0])}
+            for cuts in cut_sets:
+                weekly_pieces = tuple(_weekly_runs(self._cut(run, cuts), self.weeks))
+                key = self._profile(weekly_pieces)
+                if key not in seen:
+                    seen.add(key)
+                    options.append(weekly_pieces)
+        self._options_of[k] = options
+        return options
+
+    def _tables(self):
+        if not hasattr(self, "_base_tables"):
+            self._flat = [w for base in self.base for w in base]
+            self._base_tables = _two_week_tables(self._flat, self.weeks)
+            self._judged = _judged_pairs(self.weeks, self.t0, self.t1)
+        return self._base_tables
+
+    def _chain_start(self, p):
+        """The first pair whose walk can change pair ``p``.
+
+        Art. 8(9) gives a rest across a week boundary to one week or the other,
+        and each choice bears on the pairs on both sides, so a cut far before
+        the pair can still change it through a chain of such rests. The chain
+        breaks at two boundaries in a row that no rest (cut or not) crosses:
+        the pairs after them do not depend on anything before.
+        """
+        if not hasattr(self, "_crossed"):
+            self._crossed = {k for k, w in enumerate(self.weeks[1:])
+                             for run, base in zip(self.runs, self.base, strict=True)
+                             if base and run.start < w < run.end}
+        for k in range(p - 1, -1, -1):
+            if k not in self._crossed and k + 1 not in self._crossed:
+                return k + 1
+        return 0
+
+    def _near(self, p):
+        """Runs from two weeks before pair ``p`` to four weeks after its start: the
+        four-week windows around the pair lie there, and so does any late interval
+        of at most twelve 24-hour periods that overlaps the pair (art. 8(6a))."""
+        start = self.weeks[p]
+        return [k for k, run in enumerate(self.runs)
+                if run.end > start - 2 * _WEEK and run.start < start + 4 * _WEEK]
+
+    def _distinct(self, k, lo, hi):
+        """Option indices of run ``k`` that differ in weeks ``lo`` to ``hi`` (the first of each)."""
+        out, seen = [], set()
+        for c, option in enumerate(self._options(k)):
+            view = self._profile(tuple(w for w in option if any(lo <= q <= hi for q in w.touched)))
+            if view not in seen:
+                seen.add(view)
+                out.append(c)
+        return out
+
+    def _search(self, runs, p, two_reduced=False):
+        """Whether some combination of the cuts of ``runs`` passes pair ``p``.
+
+        Without ``two_reduced``: the pair meets the rule, in both walks of
+        :func:`_failing_pairs` (with and without the need for a regular rest),
+        as :func:`_weekly_rest` judges it. With ``two_reduced``: the pair fails
+        only for want of a regular rest, and every full four-week window around
+        it is met (art. 8(6) third subparagraph); the caller knows that no
+        combination meets the rule.
+
+        The walk goes week by week while the cuts are chosen in time order: a
+        pair is judged as soon as no cut left can touch its weeks, and a choice
+        that leaves the same state as an earlier one is not tried again.
+        """
+        fixed, spanning, whole = self._tables()
+        n, weeks = len(self.weeks), self.weeks
+        k0 = self._chain_start(p)
+        windows = [q for q in (p - 2, p - 1, p) if q >= 0 and q + 3 < n and weeks[q] >= self.t0
+                   and weeks[q] + 4 * _WEEK <= self.t1] if two_reduced else []
+
+        def tally(option):
+            out = []
+            for q in windows:
+                inside = [w for w in option if w.start < weeks[q] + 4 * _WEEK and w.end > weeks[q]]
+                out += [len(inside), sum(map(_is_regular_weekly, inside))]
+            return out
+
+        def met(counts):
+            return all(counts[i] >= WEEKLY_RESTS_PER_FOUR_WEEKS
+                       and counts[i + 1] >= REGULAR_WEEKLY_RESTS_PER_FOUR_WEEKS for i in range(0, len(counts), 2))
+
+        runs = sorted(runs, key=lambda k: self.runs[k].start)
+        lo, hi = (min(k0, p - 2), p + 3) if two_reduced else (k0, p + 1)
+        distinct = [self._distinct(k, lo, hi) for k in runs]
+        first = [max(0, (self.runs[k].start - weeks[0]) // _WEEK) for k in runs]
+        delta = [{c: [a - b for a, b in zip(tally(self._options_of[k][c]), tally(self.base[k]), strict=True)]
+                  for c in options} for k, options in zip(runs, distinct, strict=True)]
+        tried: set[tuple] = set()
+
+        def swap(k, c, sign):
+            """Read run ``k`` as option ``c`` (``sign`` 1) or back as uncut (-1)."""
+            old, new = (self.base[k], self._options_of[k][c])[::sign]
+            for w in old:
+                _table_add(w, weeks, fixed, spanning, whole, -1)
+            for w in new:
+                _table_add(w, weeks, fixed, spanning, whole, 1)
+
+        def walk(j, states, q, counts, passed):
+            if not passed:
+                stop = p if j == len(runs) else min(p, first[j] - 2)
+                while q <= stop:
+                    if states is None:
+                        states = (_first_states(spanning, q),) * 2
+                    judge = q in self._judged and q not in whole and q + 1 not in whole
+                    strict, failing = _pair_step(fixed, spanning, judge, q, states[0], n, True)
+                    relaxed, failing_relaxed = _pair_step(fixed, spanning, judge, q, states[1], n, False)
+                    if q == p:
+                        if failing_relaxed or (failing and not two_reduced):
+                            return False
+                        passed, states = True, None
+                        break
+                    states = (strict, relaxed)
+                    q += 1
+            if passed and (not two_reduced or j == len(runs)):
+                return met(counts)
+            ahead = range(q - 1, first[j] + 2)
+            key = (j, tuple(counts), None if passed else (
+                q, None if states is None else tuple(map(frozenset, states)),
+                tuple(tuple(fixed[w]) for w in ahead if 0 <= w < n),
+                tuple((b, spanning[b]) for b in ahead if b in spanning),
+                tuple(w for w in ahead if w in whole)))
+            if key in tried:
+                return False
+            tried.add(key)
+            k = runs[j]
+            for c in distinct[j]:
+                if c and not passed:
+                    swap(k, c, 1)
+                try:
+                    if walk(j + 1, states, q, [a + b for a, b in zip(counts, delta[j][c], strict=True)], passed):
+                        return True
+                finally:
+                    if c and not passed:
+                        swap(k, c, -1)
+            return False
+
+        return walk(0, None, k0, tally(self._flat), False)
+
+    def _twelve_days_possible(self, p):
+        """Whether some combination of cuts leaves a late weekly-rest interval that
+        may be postponed (art. 8(6a)) over pair ``p``: :func:`_postponed` walked over
+        the runs near the pair, keeping each distinct previous rest once."""
+        interval, start, end = WEEKLY_REST_INTERVAL_MIN * 60, self.weeks[p], self.weeks[p] + 2 * _WEEK
+
+        def late(ref, until, previous):
+            return ((until - ref) > interval and (until - ref) // 60 <= POSTPONED_WEEKLY_REST_INTERVAL_MIN
+                    and (previous is None or _is_regular_weekly(previous)) and _overlap(ref, until, start, end))
+
+        states: set = {None}                     # the previous weekly rest, None before the first
+        for k in self._near(p):
+            following = set()
+            for option in self._options(k):
+                for previous in states:
+                    for run in option:
+                        if previous is None and run.open_start:
+                            previous = run
+                            continue
+                        if late(self.t0 if previous is None else previous.end, run.start, previous):
+                            return True
+                        previous = run
+                    following.add(previous)
+            states = following
+        return any(late(self.t0 if previous is None else previous.end, self.t1, previous) for previous in states)
+
+    def outcome(self, raw, need_derogation=True):
+        """``(outcome, why)`` of the best combination of cuts for a two-week ``raw``.
+
+        ``cleared``: some combination meets the rule in the pair of weeks of
+        ``raw``; ``derogation``: some combination fails there only where a
+        derogation may apply (``why`` names it, two reduced rests first, as
+        :func:`_weekly_rest` does); ``kept``: every combination fails there.
+        Only the same pair of weeks counts: a neighbouring pair that fails has
+        a finding of its own, judged on its own cuts. ``need_derogation``
+        False: the caller has a derogation already, so only ``cleared`` matters.
+        """
+        p = self.weeks.index(raw.start)
+        lo, hi = raw.start - _WEEK, raw.end + _WEEK
+        window = [k for k, run in enumerate(self.runs)
+                  if run.start < hi and run.end > lo and len(self._options(k)) > 1]
+        # The cuts that can change the pair through art. 8(9) (see _chain_start).
+        chain_lo = self.weeks[self._chain_start(p)]
+        chain = [k for k, run in enumerate(self.runs)
+                 if run.start < raw.end and run.end > chain_lo and len(self._options(k)) > 1]
+        near = [k for k in self._near(p) if len(self._options(k)) > 1] if need_derogation else []
+        every = set(window) | set(chain) | set(near)
+        if not every:
+            return _SPLIT_KEPT, ""
+        pair = [k for k, w in enumerate(self.weeks) if raw.start <= w < raw.end]
+
+        def in_pair(option):
+            return [w for w in option if set(w.touched) & set(pair)]
+
+        # An upper bound: the most weekly rests, and whether a regular one, any
+        # cut could bring into the pair of weeks. Without two rests and a
+        # regular one no cut meets the rule; only a derogation could still
+        # apply: two reduced rests (goods, two rests needed) or the twelve days
+        # (art. 8(6a), whatever the count).
+        most = sum(len(in_pair(base)) for k, base in enumerate(self.base) if k not in every)
+        most += sum(max(len(in_pair(option)) for option in self._options(k)) for k in every)
+        regular = any(_is_regular_weekly(w) for k, base in enumerate(self.base) for w in in_pair(base)) or any(
+            _is_regular_weekly(w) for k in every for option in self._options(k) for w in in_pair(option))
+        clearable = most >= WEEKLY_RESTS_PER_TWO_WEEKS and regular
+        derogable = need_derogation and (self.transport != TRANSPORT_GOODS or most >= WEEKLY_RESTS_PER_TWO_WEEKS)
+        if not clearable and not derogable:
+            return _SPLIT_KEPT, ""
+        if prod(len(self._options(k)) for k in window) > _SPLIT_LIMIT:
+            return _SPLIT_CLEARED, ""            # too many to try: left undecided
+        if clearable and chain and self._search(chain, p):
+            return _SPLIT_CLEARED, ""
+        if not need_derogation:
+            return _SPLIT_KEPT, ""
+        if (self.transport != TRANSPORT_PASSENGER and most >= WEEKLY_RESTS_PER_TWO_WEEKS
+                and self._search(sorted(set(chain) | set(near)), p, two_reduced=True)):
+            return _SPLIT_DEROGATION, _WHY_TWO_REDUCED
+        if self.transport != TRANSPORT_GOODS and self._twelve_days_possible(p):
+            return _SPLIT_DEROGATION, _WHY_TWELVE_DAYS
+        return _SPLIT_KEPT, ""
 
 def _evaluate(timeline, favourable, transport=None):
     """Every rule failure of one reading, and how many units each rule judged."""
@@ -1134,6 +1554,10 @@ _WHY_TWO_REDUCED = (
     "In international transport of goods two consecutive reduced weekly rests may be taken outside "
     "the Member State of establishment, with four weekly rests, two of them regular, in any four "
     "consecutive weeks (art. 8(6) third subparagraph); the card does not record that context.")
+_WHY_SPLIT_REST = (
+    "Reached when the unrecorded periods (card not inserted, missing days) are read all as rest or all as "
+    "not rest; read as two weekly rests with a short activity between them, they can meet the rule "
+    "(art. 8(6), 8(9)). The record cannot tell, so no infringement is claimed.")
 _WHY_TWELVE_DAYS = (
     "In a single occasional passenger service the weekly rest may be postponed for up to twelve "
     "24-hour periods after a regular weekly rest (art. 8(6a), as amended by Regulation (EU) 2024/1258); "
@@ -1151,6 +1575,7 @@ REASON_PASSENGER_BREAK = "passenger_break"
 REASON_PASSENGER_DAILY_REST = "passenger_daily_rest"
 REASON_TWO_REDUCED = "two_reduced"
 REASON_TWELVE_DAYS = "twelve_days"
+REASON_SPLIT_REST = "unrecorded_split"
 
 #: ``cause code -> English text`` the explanation carries for it.
 REASONS = {
@@ -1163,6 +1588,7 @@ REASONS = {
     REASON_PASSENGER_DAILY_REST: _WHY_PASSENGER_DAILY_REST,
     REASON_TWO_REDUCED: _WHY_TWO_REDUCED,
     REASON_TWELVE_DAYS: _WHY_TWELVE_DAYS,
+    REASON_SPLIT_REST: _WHY_SPLIT_REST,
 }
 
 
@@ -1173,7 +1599,11 @@ def _reason_codes(why):
 
 
 def _why_uncertain(raw, timeline, default):
-    """Why one reading alone produced ``raw``: the record's gaps, OUT driving, crossings."""
+    """Why one reading alone produced ``raw``: the record's gaps, OUT driving, crossings.
+
+    A derogation ``raw`` carries comes after them: the gaps still decide
+    whether the reading that produced ``raw`` is the true one.
+    """
     reasons = []
     if any(_overlap(s, e, raw.start, raw.end) for s, e, k in timeline.segments if k == UNKNOWN):
         reasons.append(default)
@@ -1181,6 +1611,8 @@ def _why_uncertain(raw, timeline, default):
         reasons.append(_WHY_OUT_OF_SCOPE)
     if any(_overlap(s - _HOUR, e + _HOUR, raw.start, raw.end) for s, e in timeline.crossings):
         reasons.append(_WHY_CROSSING)
+    if raw.why:
+        return " ".join(reasons + [raw.why])
     return " ".join(reasons) or default
 
 
@@ -1205,7 +1637,8 @@ def _finding(raw, status, why, timeline):
     }
 
 
-def _combine(timeline, favourable, unfavourable):
+def _combine(timeline, favourable, unfavourable, split=None):
+    """One finding per failure; ``split`` is the third reading of the two-week rule."""
     matched: set[int] = set()
     combined: list[tuple[_Raw, str, str]] = []
     for raw in favourable:
@@ -1213,15 +1646,22 @@ def _combine(timeline, favourable, unfavourable):
                 if other.rule == raw.rule and _periods_meet(raw, other)]
         matched.update(hits)
         derogation = raw.why or next((unfavourable[k].why for k in hits if unfavourable[k].why), "")
-        if hits and derogation:
+        outcome, split_why = _SPLIT_KEPT, ""
+        if hits and split is not None and raw.rule == RULE_WEEKLY_REST_TWO_WEEKS:
+            outcome, split_why = split.outcome(raw, need_derogation=not derogation)
+        if outcome == _SPLIT_CLEARED:
+            combined.append((raw, STATUS_INDETERMINATE, " ".join(filter(None, (_WHY_SPLIT_REST, derogation)))))
+        elif outcome == _SPLIT_DEROGATION and not derogation:
+            combined.append((raw, STATUS_INDETERMINATE, f"{_WHY_SPLIT_REST} {split_why}"))
+        elif hits and derogation:
             combined.append((raw, STATUS_INDETERMINATE, derogation))
         elif hits:
             combined.append((raw, STATUS_INFRINGEMENT, ""))
         else:
-            combined.append((raw, STATUS_INDETERMINATE, raw.why or _why_uncertain(raw, timeline, _WHY_FAVOURABLE_ONLY)))
+            combined.append((raw, STATUS_INDETERMINATE, _why_uncertain(raw, timeline, _WHY_FAVOURABLE_ONLY)))
     for k, raw in enumerate(unfavourable):
         if k not in matched:
-            combined.append((raw, STATUS_INDETERMINATE, raw.why or _why_uncertain(raw, timeline, _WHY_UNRECORDED)))
+            combined.append((raw, STATUS_INDETERMINATE, _why_uncertain(raw, timeline, _WHY_UNRECORDED)))
     out = []
     for raw, status, why in combined:
         if status == STATUS_INFRINGEMENT and raw.rule in _CREW_SENSITIVE and any(
@@ -1268,7 +1708,7 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None) -> d
             "infringements": 0, "indeterminate": 0, "by_rule": {}})
     favourable, assessed = _evaluate(timeline, favourable=True, transport=transport)
     unfavourable, _ = _evaluate(timeline, favourable=False, transport=transport)
-    findings = _combine(timeline, favourable, unfavourable)
+    findings = _combine(timeline, favourable, unfavourable, _SplitReading(timeline, transport))
     by_rule = {}
     for rule, (article, title) in RULES.items():
         by_rule[rule] = {
