@@ -10,9 +10,18 @@ is the certificate the chain claims it is:
 * **Role.** The Certificate Holder Authorisation (CHA) is the tachograph
   application ID followed by the equipment type the certificate is for
   (Annex IC Appendix 11, CSM_141; Appendix 1, 2.43 CertificateHolderAuthorisation
-  and 2.67 EquipmentType). An MSCA certificate states 14 (generation 2) or 0
-  (generation 2), a vehicle unit 6, a card 1 to 5. For a generation-1 MSCA
-  only an end-entity role (card, vehicle unit, motion sensor) is rejected.
+  and 2.67 EquipmentType, Reg. (EU) 2016/799 as amended by 2018/502). For a
+  vehicle unit, a driver card and a workshop card the equipment type also
+  tells a Mutual Authentication certificate (6, 1, 2) from a signing one
+  (19, 18, 17: "Vehicle Unit (Sign)", "Workshop Card (Sign)", "Driver Card
+  (Sign)"); a control, company or manufacturing card has one certificate
+  (3, 4, 5). The chains verified here end in a *signing* certificate: the
+  VU certificate of a download (record type 0x0F) and the CardSign
+  certificate of a card (C101). An MSCA states Member State CA (14) in
+  generation 2 and 0 ("Member State") in generation 1 (Annex IB, Reg. (EC)
+  1360/2002, and Annex IC Appendix 1 2.43: "0 if certificate is the one of a
+  Member State"). Generation 1 has no signing/MA split: a card states 1 to 5,
+  a vehicle unit 6.
 
 A CHA without the tachograph application ID states no role: real certificates
 always carry it (only an ERCA or an MSCA can issue one, and Appendix 11 makes
@@ -28,24 +37,38 @@ TACHOGRAPH_AID = {
     2: bytes.fromhex("FF534D524454"),
 }
 
-#: EquipmentType (Appendix 1, 2.67).
+#: EquipmentType (Appendix 1, 2.67). 0 is "Member State" in a generation-1
+#: CHA (Appendix 1, 2.43) and reserved in generation 2.
 EQUIPMENT_TYPES = {
     0: "Member State", 1: "driver card", 2: "workshop card", 3: "control card",
     4: "company card", 5: "manufacturing card", 6: "vehicle unit",
     7: "motion sensor", 8: "GNSS facility", 9: "remote communication module",
     10: "ITS interface module", 11: "plaque", 12: "M1/N1 adapter",
     13: "European root CA", 14: "Member State CA", 15: "external GNSS connection",
+    16: "unused", 17: "driver card (sign)", 18: "workshop card (sign)",
+    19: "vehicle unit (sign)",
 }
 
-CARD_TYPES = (1, 2, 3, 4, 5)
-VEHICLE_UNIT = (6,)
-#: The role an MSCA certificate states. Generation 2: Member State CA (14),
-#: the sibling of the European root CA (13) that the bundled ERCA Gen2(1)
-#: certificate states. Generation 1 is checked by exclusion instead (see
-#: :func:`authority_problem`).
-MSCA = {2: (14,)}
-#: Equipment that holds keys of its own and never certifies another key.
-_END_ENTITIES_G1 = (1, 2, 3, 4, 5, 6, 7)
+#: Roles a certificate may state, per entity, generation and purpose ("sign"
+#: for the certificate that verifies data signatures, "ma" for Mutual
+#: Authentication). Generation 1 has one certificate per entity.
+ROLES = {
+    ("card", 1, "sign"): (1, 2, 3, 4, 5),
+    ("card", 2, "sign"): (17, 18, 3, 4, 5),
+    ("card", 2, "ma"): (1, 2, 3, 4, 5),
+    ("vu", 1, "sign"): (6,),
+    ("vu", 2, "sign"): (19,),
+    ("vu", 2, "ma"): (6,),
+    ("msca", 1, "sign"): (0,),
+    ("msca", 2, "sign"): (14,),
+}
+
+
+def expected_roles(entity: str, generation: int, purpose: str = "sign") -> tuple:
+    """The equipment types a certificate of *entity* may state."""
+    if generation == 1:
+        purpose = "sign"
+    return ROLES[(entity, generation, purpose)]
 
 
 def _bytes(value) -> bytes:
@@ -83,21 +106,9 @@ def role_problem(cha, generation: int, expected: Iterable[int], label: str) -> O
 
 
 def authority_problem(cha, generation: int, label: str = "MSCA") -> Optional[str]:
-    """Why the issuing certificate's stated role is not a certification
-    authority's, or ``None``.
-
-    Generation 2 requires Member State CA (14). For generation 1 the value an
-    MSCA certificate states is not pinned here, so only a role that is
-    certainly not an authority (a card, a vehicle unit or a motion sensor)
-    breaks the link.
-    """
-    if generation == 2:
-        return role_problem(cha, 2, MSCA[2], label)
-    role = stated_role(cha, generation)
-    if role is None or role not in _END_ENTITIES_G1:
-        return None
-    return (f"the {label} certificate is for a {_role_name(role)}, "
-            "not a certification authority")
+    """Why the issuing certificate's stated role is not a Member State
+    authority's (14 in generation 2, 0 in generation 1), or ``None``."""
+    return role_problem(cha, generation, expected_roles("msca", generation), label)
 
 
 def issuer_problem(child_car, parent_chr, label: str, issuer: str) -> Optional[str]:

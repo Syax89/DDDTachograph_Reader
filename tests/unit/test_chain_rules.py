@@ -1,9 +1,11 @@
 """Issuer reference, role and undated certificate dates at each link (F04).
 
 * CAR of a certificate = CHR of the certificate that verifies it (CSM_138).
-* CHA states the role the certificate is for (CSM_141, Appendix 1 2.43/2.67):
-  a card certificate a card, a VU certificate a vehicle unit, an MSCA a
-  Member State CA (generation 2) or at least not an end entity (generation 1).
+* CHA states the role the certificate is for (CSM_141, Appendix 1 2.43/2.67,
+  Reg. (EU) 2016/799 as amended by 2018/502): the signing certificates the
+  chains end in state 17/18 (driver/workshop card, sign), 3/4/5 (control,
+  company, manufacturing card) or 19 (VU, sign) in generation 2, 1-5 or 6 in
+  generation 1; an MSCA states 14 (generation 2) or 0 (generation 1).
 * With no usable date in the file only a start of validity after today is
   judged.
 
@@ -17,8 +19,8 @@ from cryptography.hazmat.primitives.asymmetric import ec, rsa
 
 from core.crypto import chain_rules
 from core.crypto.chain_rules import (
-    CARD_TYPES, VEHICLE_UNIT, authority_problem, issuer_problem, judge_undated,
-    role_problem, role_report, stated_role)
+    authority_problem, expected_roles, issuer_problem, judge_undated, role_problem,
+    role_report, stated_role)
 from core.crypto.signature import SignatureValidator
 from core.crypto.vu_signature import cvc_temporal_status, parse_cvc, verify_vu_download
 from tests.unit import card_crypto as C
@@ -60,12 +62,14 @@ def test_the_bundled_erca_root_states_the_european_root_role():
 
 
 def test_role_and_issuer_problems_name_what_is_wrong():
-    assert role_problem(g2_cha(6), 2, VEHICLE_UNIT, "VU") is None
-    assert role_problem(None, 2, VEHICLE_UNIT, "VU") is None
-    assert role_problem(g2_cha(1), 2, VEHICLE_UNIT, "VU") == \
-        "the VU certificate is for a driver card, not a vehicle unit"
-    assert role_problem(g2_cha(6), 2, CARD_TYPES, "card").startswith(
-        "the card certificate is for a vehicle unit, not a driver card or")
+    vu_sign = expected_roles("vu", 2)
+    assert role_problem(g2_cha(19), 2, vu_sign, "VU") is None
+    assert role_problem(None, 2, vu_sign, "VU") is None
+    assert role_problem(g2_cha(17), 2, vu_sign, "VU") == \
+        "the VU certificate is for a driver card (sign), not a vehicle unit (sign)"
+    assert role_problem(g2_cha(19), 2, expected_roles("card", 2), "card") == (
+        "the card certificate is for a vehicle unit (sign), not a driver card (sign) "
+        "or workshop card (sign) or control card or company card or manufacturing card")
     assert issuer_problem(b"MSCA0001", b"MSCA0001", "VU", "MSCA") is None
     assert issuer_problem(b"", b"MSCA0001", "VU", "MSCA") is None
     assert issuer_problem(b"OTHER001", b"MSCA0001", "VU", "MSCA") == (
@@ -73,17 +77,34 @@ def test_role_and_issuer_problems_name_what_is_wrong():
         "certificate it was verified with (4D53434130303031)")
 
 
-def test_an_authority_must_state_an_authority_role():
+@pytest.mark.parametrize("entity, generation, purpose, accepted", [
+    ("card", 2, "sign", {17, 18, 3, 4, 5}),
+    ("card", 2, "ma", {1, 2, 3, 4, 5}),
+    ("vu", 2, "sign", {19}),
+    ("vu", 2, "ma", {6}),
+    ("card", 1, "sign", {1, 2, 3, 4, 5}),
+    ("vu", 1, "sign", {6}),
+    ("msca", 2, "sign", {14}),
+    ("msca", 1, "sign", {0}),
+])
+def test_each_certificate_accepts_exactly_its_roles(entity, generation, purpose, accepted):
+    """Every equipment type 0..19 is accepted or refused as Note 2 of 2.67 says."""
+    expected = expected_roles(entity, generation, purpose)
+    cha = g2_cha if generation == 2 else g1_cha
+    for equipment in range(20):
+        problem = role_problem(cha(equipment), generation, expected, entity)
+        assert (problem is None) == (equipment in accepted), (equipment, problem)
+
+
+def test_an_authority_must_state_a_member_state_role():
     assert authority_problem(g2_cha(14), 2) is None
     assert authority_problem(None, 2) is None
-    assert authority_problem(g2_cha(6), 2) == \
-        "the MSCA certificate is for a vehicle unit, not a Member State CA"
-    # Generation 1: only an end-entity role is refused.
+    assert authority_problem(g2_cha(19), 2) == \
+        "the MSCA certificate is for a vehicle unit (sign), not a Member State CA"
     assert authority_problem(g1_cha(0), 1) is None
-    assert authority_problem(b"\x00" * 7, 1) is None
-    for end_entity in range(1, 8):
-        assert authority_problem(g1_cha(end_entity), 1).endswith(
-            "not a certification authority")
+    assert authority_problem(b"\x00" * 7, 1) is None  # no application ID: not stated
+    for other in range(1, 20):
+        assert authority_problem(g1_cha(other), 1).endswith("not a Member State")
 
 
 # ── generation-2 vehicle unit ────────────────────────────────────────────────
@@ -112,15 +133,17 @@ def test_a_correct_g2_vu_chain_reports_its_roles(tmp_path):
     report, _ = _vu_report(identity, data, tmp_path)
     assert report["msca_to_vu"] is True
     assert report["certificate_roles"] == {"msca": "Member State CA",
-                                           "vu": "vehicle unit"}
+                                           "vu": "vehicle unit (sign)"}
     assert "chain_problems" not in report
 
 
 @pytest.mark.parametrize("certs, reason", [
     ({"vu": (b"OTHERMS1", V.CHA["vu"])}, "the VU certificate names issuer"),
-    ({"vu": (V.MSCA_CHR, g2_cha(1))}, "the VU certificate is for a driver card"),
-    ({"msca": g2_cha(6)}, "the MSCA certificate is for a vehicle unit"),
-], ids=["car", "vu-role", "msca-role"])
+    ({"vu": (V.MSCA_CHR, g2_cha(17))}, "the VU certificate is for a driver card (sign)"),
+    # The Mutual Authentication certificate does not sign downloads.
+    ({"vu": (V.MSCA_CHR, g2_cha(6))}, "the VU certificate is for a vehicle unit, not"),
+    ({"msca": g2_cha(19)}, "the MSCA certificate is for a vehicle unit (sign)"),
+], ids=["car", "vu-card-sign-role", "vu-ma-role", "msca-role"])
 def test_a_g2_vu_link_of_another_issuer_or_role_breaks(tmp_path, certs, reason):
     identity, data = _g2_vu(**certs)
     report, trust_dir = _vu_report(identity, data, tmp_path)
@@ -146,21 +169,30 @@ def _g2_card(card_car=b"MSSCA001", card_cha=None, msca_cha=None):
     return erca_cert, msca_cert, card_cert
 
 
-def test_a_correct_g2_card_chain_verifies_and_reports_its_roles():
-    erca_cert, msca_cert, card_cert = _g2_card(card_cha=g2_cha(1), msca_cha=g2_cha(14))
+@pytest.mark.parametrize("equipment, name", [
+    (17, "driver card (sign)"), (18, "workshop card (sign)"), (3, "control card"),
+    (4, "company card"), (5, "manufacturing card")])
+def test_a_g2_cardsign_chain_with_a_signing_role_verifies(equipment, name):
+    erca_cert, msca_cert, card_cert = _g2_card(card_cha=g2_cha(equipment),
+                                               msca_cha=g2_cha(14))
     with C.trust_store(g2_erca_cert=erca_cert) as certs_dir:
         validator = SignatureValidator(certs_dir=certs_dir)
         status, key = validator.validate_tacho_chain(card_cert, msca_cert)
     assert status is True and key is not None
-    assert validator.last_chain_roles == {"msca": "Member State CA", "card": "driver card"}
+    assert validator.last_chain_roles == {"msca": "Member State CA", "card": name}
     assert validator.last_chain_problems == []
 
 
 @pytest.mark.parametrize("kwargs, reason", [
     ({"card_car": b"OTHERMS1"}, "the card certificate names issuer"),
-    ({"card_cha": g2_cha(6)}, "the card certificate is for a vehicle unit"),
-    ({"msca_cha": g2_cha(2)}, "the MSCA certificate is for a workshop card"),
-], ids=["car", "card-role", "msca-role"])
+    ({"card_cha": g2_cha(19)}, "the card certificate is for a vehicle unit (sign)"),
+    ({"card_cha": g2_cha(6)}, "the card certificate is for a vehicle unit, not"),
+    # Mutual Authentication roles of a driver or workshop card do not sign.
+    ({"card_cha": g2_cha(1)}, "the card certificate is for a driver card, not"),
+    ({"card_cha": g2_cha(2)}, "the card certificate is for a workshop card, not"),
+    ({"msca_cha": g2_cha(18)}, "the MSCA certificate is for a workshop card (sign)"),
+], ids=["car", "card-vu-sign-role", "card-vu-ma-role", "card-driver-ma",
+        "card-workshop-ma", "msca-role"])
 def test_a_g2_card_link_of_another_issuer_or_role_breaks(kwargs, reason):
     erca_cert, msca_cert, card_cert = _g2_card(**kwargs)
     with C.trust_store(g2_erca_cert=erca_cert) as certs_dir:
@@ -205,10 +237,18 @@ def test_a_g1_chain_without_a_stated_role_keeps_verifying():
     assert validator.last_chain_roles == {"msca": "not stated", "card": "not stated"}
 
 
+def test_a_g1_chain_with_a_member_state_msca_verifies():
+    status, validator = _g1_status(*_g1_chain(card_cha=g1_cha(1), msca_cha=g1_cha(0)))
+    assert status is True
+    assert validator.last_chain_roles == {"msca": "Member State", "card": "driver card"}
+
+
 @pytest.mark.parametrize("kwargs, reason", [
     ({"card_car": b"OTHER001"}, "the card certificate names issuer"),
     ({"msca_cha": g1_cha(1)}, "the MSCA certificate is for a driver card"),
-], ids=["car", "msca-role"])
+    ({"msca_cha": g1_cha(14)}, "the MSCA certificate is for a Member State CA, not"),
+    ({"card_cha": g1_cha(17)}, "the card certificate is for a driver card (sign)"),
+], ids=["car", "msca-role", "msca-g2-role", "card-g2-role"])
 def test_a_g1_link_of_another_issuer_or_role_breaks(kwargs, reason):
     status, _ = _g1_status(*_g1_chain(**kwargs))
     assert str(status).startswith("Invalid Certificate Chain (" + reason)
@@ -285,4 +325,3 @@ def test_a_g2_vu_with_current_certificates_still_verifies(tmp_path):
     from app.engine import TachoParser
     result = TachoParser.from_bytes(data, name="x.ddd", trust_dir=trust_dir).parse()
     assert str(result["metadata"]["integrity_check"]).startswith("Verified")
-

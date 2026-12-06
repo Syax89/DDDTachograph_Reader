@@ -52,7 +52,9 @@ VALID_FROM, VALID_TO = 1600000000, 2000000000
 #: CHA of each generation-2 role: tachograph application ID + EquipmentType.
 CHA = {"erca": bytes.fromhex("FF534D524454") + b"\x0d",
        "msca": bytes.fromhex("FF534D524454") + b"\x0e",
-       "vu": bytes.fromhex("FF534D524454") + b"\x06"}
+       # The download is signed with the VU signing certificate: 19,
+       # "Vehicle Unit (Sign)" (Appendix 1, 2.67); 6 is Mutual Authentication.
+       "vu": bytes.fromhex("FF534D524454") + b"\x13"}
 
 #: Generation-1 CHA of a vehicle unit (Annex 1B): ".TACHO" application ID + 6.
 G1_VU_CHA = bytes.fromhex("FF544143484F") + b"\x06"

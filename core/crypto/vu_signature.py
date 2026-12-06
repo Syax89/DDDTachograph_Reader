@@ -25,7 +25,7 @@ from cryptography.exceptions import InvalidSignature
 import datetime
 
 from core.crypto.chain_rules import (
-    VEHICLE_UNIT, authority_problem, issuer_problem, judge_undated, role_problem, role_report)
+    authority_problem, expected_roles, issuer_problem, judge_undated, role_problem, role_report)
 from core.utils.logger import get_logger
 from core.parser.vu_dispatcher import (
     TREP_DOWNLOAD_INTERFACE, TREP_SECTIONS, iter_vu_sections)
@@ -463,7 +463,8 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
                 # valid signature alone does not say it is that certificate.
                 problems = [p for p in (
                     issuer_problem(vu.get("car"), msca.get("chr"), "VU", "MSCA"),
-                    role_problem(vu.get("cha"), 2, VEHICLE_UNIT, "VU"),
+                    # The download is signed with the VU signing key (0x0F).
+                    role_problem(vu.get("cha"), 2, expected_roles("vu", 2), "VU"),
                     authority_problem(msca.get("cha"), 2),
                 ) if p]
                 report["certificate_roles"] = {
