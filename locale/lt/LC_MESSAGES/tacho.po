@@ -2982,3 +2982,6 @@ msgstr "{hours} val. {minutes} min."
 
 msgid "{minutes} min"
 msgstr "{minutes} min."
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} be įrašų (kortelė neįdėta arba trūksta dienų). Jei šis laikas laikomas vienu ilgu poilsiu arba visai ne poilsiu, taisyklė neįvykdyta; jei jis laikomas dviem savaitės poilsio laikotarpiais, kuriuos skiria trumpa veikla, ji gali būti įvykdyta. Kortelės duomenimis to nustatyti negalima: patikrinkite kitais įrodymais (pavyzdžiui, rankiniu įrašu arba vairuotojo paaiškinimu)."

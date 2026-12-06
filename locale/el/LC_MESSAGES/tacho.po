@@ -2982,3 +2982,6 @@ msgstr "{hours} ώρ. {minutes} λεπ."
 
 msgid "{minutes} min"
 msgstr "{minutes} λεπ."
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} χωρίς καταγραφές (κάρτα μη τοποθετημένη ή ημέρες που λείπουν). Αν αυτό το διάστημα θεωρηθεί μία μεγάλη ανάπαυση ή καθόλου ανάπαυση, ο κανόνας δεν τηρείται· αν θεωρηθεί δύο εβδομαδιαίες αναπαύσεις με μια σύντομη δραστηριότητα ανάμεσά τους, μπορεί να τηρείται. Τα δεδομένα της κάρτας δεν επιτρέπουν να κριθεί αυτό: ελέγξτε με άλλα αποδεικτικά στοιχεία (για παράδειγμα μια χειροκίνητη καταχώριση ή τη δήλωση του οδηγού)."

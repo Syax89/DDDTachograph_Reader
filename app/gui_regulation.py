@@ -327,7 +327,7 @@ def _infringement_body(finding):
 
 
 def _cause(code, finding):
-    """One paragraph for one cause of a result to be checked (W1–W9)."""
+    """One paragraph for one cause of a result to be checked (W1–W10), or ``None``."""
     gap = duration(finding.get("unrecorded_min"))
     if code == r561.REASON_UNRECORDED:
         if finding.get("rule") == r561.RULE_DAILY_REST:                 # W1b
@@ -341,6 +341,12 @@ def _cause(code, finding):
                  "is not. The card data cannot decide this: check with other evidence "
                  "(for example a manual entry or the driver's statement).").format(
             duration=gap)
+    if code == r561.REASON_SPLIT_REST:                                   # W10
+        return _("{duration} without records (card not inserted, or days missing). Read "
+                 "as one long rest, or as no rest, they do not meet the rule; read as two "
+                 "weekly rests with a short activity between them, they can. The card data "
+                 "cannot decide this: check with other evidence (for example a manual entry "
+                 "or the driver's statement).").format(duration=gap)
     if code == r561.REASON_FAVOURABLE_ONLY:                              # W2
         return _("The result depends on how {duration} without records are read: read "
                  "as rest, they give this result; read as other activity, they do not. "
@@ -387,19 +393,36 @@ def _cause(code, finding):
 
 
 def panel_body(finding):
-    """The paragraphs under one result's heading (P5-14, or one per cause W1–W9)."""
+    """The paragraphs under one result's heading (P5-14, or one per cause W1–W10).
+
+    A cause the window has no text for never hides the others: it gets the
+    analysis's own English text for that cause, or, for a code the analysis
+    does not name either, its whole English explanation (once).
+    """
     if finding.get("status") == INFRINGEMENT:
         return _infringement_body(finding)
-    paragraphs = [text for text in (_cause(code, finding)
-                                    for code in finding.get("reasons") or []) if text]
+    paragraphs = []
+    explanation_shown = False
+    for code in finding.get("reasons") or []:
+        text = _cause(code, finding)
+        if text is None:
+            text = r561.REASONS.get(code)
+        if text is None and not explanation_shown:
+            text = _explanation(finding)
+            explanation_shown = True
+        if text and text not in paragraphs:
+            paragraphs.append(text)
     if not paragraphs:
-        # A cause the window has no text for: the analysis's own (English)
-        # explanation, without its closing sentence, which the panel adds.
-        explanation = str(finding.get("explanation") or "")
-        explanation = explanation.replace(r561.FINDING_NOTICE, "").strip()
+        explanation = _explanation(finding)
         if explanation:
             paragraphs = [explanation]
     return paragraphs
+
+
+def _explanation(finding):
+    """The analysis's English explanation, without its closing sentence (the panel adds it)."""
+    explanation = str(finding.get("explanation") or "")
+    return explanation.replace(r561.FINDING_NOTICE, "").strip()
 
 
 def panel(found):

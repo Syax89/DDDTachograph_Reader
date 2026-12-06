@@ -2982,3 +2982,6 @@ msgstr "{hours} г {minutes} хв"
 
 msgid "{minutes} min"
 msgstr "{minutes} хв"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} без запісаў (картка не ўстаўлена або адсутнічаюць дні). Калі лічыць гэты час адным доўгім адпачынкам або зусім не адпачынкам, правіла не выконваецца; калі лічыць яго двума штотыднёвымі адпачынкамі, падзеленымі кароткай дзейнасцю, яно можа выконвацца. Даныя карткі не дазваляюць гэта вырашыць: праверце па іншых доказах (напрыклад, па ручным запісе або тлумачэнні кіроўцы)."
