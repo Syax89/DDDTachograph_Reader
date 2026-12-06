@@ -323,7 +323,8 @@ def _build_gen1(results: Dict[str, Any], driver: Dict[str, Any],
     _add(0x0505, "VehiclesUsed",             results.get("vehicle_sessions"))
     _add(0x0506, "Places",                   results.get("places"))
     _add(0x0508, "ControlActivityData",      results.get("control_activities"))
-    _add(0x050C, "CalibrationData",          results.get("calibrations"))
+    _add(0x050A, "Calibration",              results.get("calibrations"))
+    _add(0x050C, "ControllerActivityData",   results.get("controller_activities"))
     _add(0x050E, "CardDownload",             results.get("card_downloads"))
 
     if _is_valid(driver, "card_number"):
@@ -458,7 +459,8 @@ def _build_gen2(results: Dict[str, Any], driver: Dict[str, Any],
     _add(0x0502, "EventsData",         results.get("events"))
     _add(0x0503, "FaultsData",         results.get("faults"))
     _add(0x0504, "DriverActivityData", results.get("activities"))
-    _add(0x050C, "CalibrationData",    results.get("calibrations"))
+    _add(0x050A, "Calibration",        results.get("calibrations"))
+    _add(0x050C, "ControllerActivityData", results.get("controller_activities"))
     _add(0x0508, "ControlActivityData", results.get("control_activities"))
 
     # Speed blocks (G2 VU RecordArray / TREP 04)

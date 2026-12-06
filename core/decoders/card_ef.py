@@ -242,116 +242,169 @@ def parse_driver_card_holder_identification(val, results):
     results["driver"]["birth_date"] = decode_date(val[72:76], prefer_datef=True)
     results["driver"]["preferred_language"] = decode_string(val[76:78])
 
-def parse_calibration_data(val, results):
-    """Parse CalibrationData (tag 0x050C) — Annex 1B §2.118, 167 bytes per record.
+def _time_real(raw):
+    """TimeReal (4 bytes, seconds since 1970 UTC) as ISO-8601, or ``None`` when unset."""
+    ts = struct.unpack(">I", raw[:4])[0]
+    if not 946684800 <= ts <= 4102444800:
+        return None
+    return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
 
-    Record structure (Annex 1B §2.118 VuCalibrationRecord):
-      CalibrationPurpose              1  UInt8
-      WorkshopName                   36  Name (CodePage + 35 chars)
-      WorkshopAddress                36  Address (CodePage + 35 chars)
-      WorkshopCardNumber             18  FullCardNumber
-      WorkshopCardExpiryDate          4  TimeReal
-      VehicleIdentificationNumber    17  SimpleString
-      VehicleRegistrationNation       1  NationNumeric
-      VehicleRegistrationNumber      14  InternationalString(13)
-      VehicleCharacteristicConstant   2  UInt16 (W)
-      ConstantOfRecordingEquipment    2  UInt16 (K)
-      TyreCircumference               2  UInt16 (L)
-      TyreSize                       15  SimpleString
-      AuthorisedSpeed                 1  UInt8
-      OldOdometerValue                3  UInt24
-      NewOdometerValue                3  UInt24
-      OldTimeValue                    4  TimeReal
-      NewTimeValue                    4  TimeReal
-      NextCalibrationDate             4  TimeReal
-    Total: 167 bytes
+
+def _serial(raw, off):
+    """ExtendedSerialNumber (8 bytes) as compact text, ``None`` when unset."""
+    chunk = raw[off:off + 8]
+    if len(chunk) < 8 or all(b in (0x00, 0xFF) for b in chunk):
+        return None
+    info = decode_extended_serial_number(raw, off)
+    if not info:
+        return None
+    from core.decoders.common import serial_text
+    return serial_text(info) or chunk.hex()
+
+
+#: WorkshopCardCalibrationData: (header bytes, record size, generation).
+#: Generation 1: calibrationTotalNumber (2) + calibrationPointerNewestRecord (1)
+#: + n x 105-byte WorkshopCardCalibrationRecord; generation 2: the pointer is 2
+#: bytes and a record 168 bytes (Annex IC, 4.3 Workshop card applications, EF
+#: Calibration '050Ah').
+_WORKSHOP_CALIBRATION_LAYOUTS = ((4, 168, "G2"), (3, 105, "G1"))
+
+
+def _workshop_calibration_record(chunk, generation):
+    """One WorkshopCardCalibrationRecord, or ``None`` for an unused slot."""
+    if all(b in (0x00, 0xFF) for b in chunk):
+        return None
+    new_time = _time_real(chunk[65:69])
+    old_time = _time_real(chunk[61:65])
+    if new_time is None and old_time is None:
+        return None
+    old_odo = int.from_bytes(chunk[55:58], "big")
+    new_odo = int.from_bytes(chunk[58:61], "big")
+    record = {
+        "purpose_code": chunk[0],
+        "purpose": describe_calibration_purpose(chunk[0], generation),
+        "vin_at_calibration": decode_string(chunk[1:18], is_id=True),
+        "nation_at_calibration": get_nation(chunk[18]),
+        # VehicleRegistrationNumber = codePage(1) + 13 characters
+        "plate_at_calibration": decode_string(chunk[20:33], is_id=True),
+        "w_characteristic_constant": struct.unpack(">H", chunk[33:35])[0],
+        "k_constant": struct.unpack(">H", chunk[35:37])[0],
+        "l_tyre_circumference": struct.unpack(">H", chunk[37:39])[0],
+        "tyre_size": decode_string(chunk[39:54]),
+        "speed_limit": chunk[54],
+        "old_odometer": None if old_odo == 0xFFFFFF else old_odo,
+        "new_odometer": None if new_odo == 0xFFFFFF else new_odo,
+        "old_time": old_time,
+        "new_time": new_time,
+        "next_calibration_date": _time_real(chunk[69:73]),
+        "vu_part_number": decode_string(chunk[73:89]),
+        "vu_serial_number": _serial(chunk, 89),
+        "sensor_serial_number": _serial(chunk, 97),
+        "generation": generation,
+    }
+    if generation == "G2":
+        seal_count = min(chunk[122], 5)
+        record.update({
+            "sensor_gnss_serial_number": _serial(chunk, 105),
+            "rcm_serial_number": _serial(chunk, 113),
+            "vu_ability": chunk[121],
+            # SealRecord: equipmentType (1) + extendedSealIdentifier (8)
+            "seals": [{"equipment_type": chunk[123 + i * 9],
+                       "seal_identifier": chunk[124 + i * 9:132 + i * 9].hex()}
+                      for i in range(seal_count)],
+        })
+    return record
+
+
+def parse_workshop_card_calibration(val, results):
+    """EF Calibration (FID 050Ah) of a workshop card — WorkshopCardCalibrationData.
+
+    Annex IC (Implementing Regulation (EU) 2016/799), 4.3 Workshop card
+    applications: generation 1 holds calibrationTotalNumber (2),
+    calibrationPointerNewestRecord (1) and 105-byte records; generation 2 a
+    2-byte pointer and 168-byte records (the generation-1 fields, then
+    sensorGNSSSerialNumber, rcmSerialNumber, vuAbility and sealDataCard).
+    WorkshopCardCalibrationRecord (generation 1, 105 bytes):
+      calibrationPurpose 1, vehicleIdentificationNumber 17,
+      vehicleRegistration 15 (nation 1 + number 14), w 2, k 2, l 2,
+      tyreSize 15, authorisedSpeed 1, oldOdometerValue 3, newOdometerValue 3,
+      oldTimeValue 4, newTimeValue 4, nextCalibrationDate 4,
+      vuPartNumber 16, vuSerialNumber 8, sensorSerialNumber 8.
+    The layout is the one the EF length is made of; when both fit, the one
+    with more valid records wins. Unused slots are skipped.
     """
-    if len(val) < 105:
+    best: list = []
+    for header, size, generation in _WORKSHOP_CALIBRATION_LAYOUTS:
+        body = len(val) - header
+        if body < size or body % size:
+            continue
+        records = []
+        try:
+            for off in range(header, len(val) - size + 1, size):
+                record = _workshop_calibration_record(val[off:off + size], generation)
+                if record is not None:
+                    records.append(record)
+        except (struct.error, IndexError, ValueError) as exc:
+            _log.debug("Workshop calibration parse failed: %s", exc)
+            continue
+        if len(records) > len(best):
+            best = records
+    calibrations = results.setdefault("calibrations", [])
+    seen = {(c.get("new_time"), c.get("vin_at_calibration"))
+            for c in calibrations if isinstance(c, dict)}
+    for record in best:
+        key = (record["new_time"], record["vin_at_calibration"])
+        if key in seen:
+            continue        # the generation-1 and generation-2 copies of one record
+        seen.add(key)
+        calibrations.append(record)
+
+
+def parse_controller_activity_data(val, results):
+    """EF Controller_Activity_Data (FID 050Ch) of a control card.
+
+    Annex IC (Implementing Regulation (EU) 2016/799), 4.4 Control card
+    applications: ControlCardControlActivityData = controlPointerNewestRecord
+    (2) + n x 46-byte controlActivityRecord: controlType 1, controlTime 4,
+    controlledCardNumber 18 (cardType 1, cardIssuingMemberState 1,
+    cardNumber 16), controlledVehicleRegistration 15 (nation 1, number 14),
+    controlDownloadPeriodBegin 4, controlDownloadPeriodEnd 4. These are the
+    controls the card holder carried out, so they are kept apart from the
+    controls a driver card underwent (EF Control_Activity_Data, 0508h).
+    Unused slots are skipped; the generation-1 and generation-2 copies of one
+    record are listed once.
+    """
+    if len(val) < 2 + 46 or (len(val) - 2) % 46:
         return
+    out = results.setdefault("controller_activities", [])
+    seen = {(c.get("timestamp"), c.get("controlled_card_number"))
+            for c in out if isinstance(c, dict)}
     try:
-        data = val[2:]  # skip 2-byte header pointer
-
-        # Annex 1B §2.118 VuCalibrationRecord = 167 bytes.
-        # Some G2 files contain 105-byte non-standard records (likely a
-        # reduced layout without workshop fields). Prefer 167, fall back to 105.
-        if len(data) % 167 == 0:
-            rec_size = 167
-        elif len(data) % 105 == 0:
-            rec_size = 105
-            _log.debug("Calibration: non-standard 105-byte records")
-        else:
-            return
-
-        for i in range(0, len(data) - rec_size + 1, rec_size):
-            chunk = data[i:i + rec_size]
-            purpose = chunk[0]
-
-            if rec_size >= 167:
-                workshop_name = decode_string(chunk[1:37])
-                workshop_address = decode_string(chunk[37:73])
-                # FullCardNumber (§2.73): cardType(1) + nation(1) + cardNumber(16)
-                ws_card_nation = get_nation(chunk[74])
-                ws_card_number = decode_string(chunk[75:91], is_id=True)
-                ws_card_expiry = decode_date(chunk[91:95])
-            else:
-                workshop_name = ""
-                workshop_address = ""
-                ws_card_nation = "N/A"
-                ws_card_number = "N/A"
-                ws_card_expiry = "N/A"
-
-            vin_off = 95 if rec_size >= 167 else 1
-            nation_off = 112 if rec_size >= 167 else 18
-            plate_off = 113 if rec_size >= 167 else 19
-            w_off = 127 if rec_size >= 167 else 33
-            k_off = 129 if rec_size >= 167 else 35
-            l_off = 131 if rec_size >= 167 else 37
-            tyre_off = 133 if rec_size >= 167 else 39
-            speed_off = 148 if rec_size >= 167 else 54
-            odo_off = 149 if rec_size >= 167 else 55
-
-            vin = decode_string(chunk[vin_off:vin_off + 17], is_id=True)
-            nation = get_nation(chunk[nation_off])
-            # VehicleRegistrationNumber = codePage(1) + 13 chars
-            plate = decode_string(chunk[plate_off + 1:plate_off + 14], is_id=True)
-            w_const = struct.unpack(">H", chunk[w_off:w_off + 2])[0]
-            k_const = struct.unpack(">H", chunk[k_off:k_off + 2])[0]
-            l_const = struct.unpack(">H", chunk[l_off:l_off + 2])[0]
-            tyre = decode_string(chunk[tyre_off:tyre_off + 15])
-            speed = chunk[speed_off]
-            old_odo = int.from_bytes(chunk[odo_off:odo_off + 3], 'big')
-            if old_odo == 0xFFFFFF:
-                old_odo = None
-            new_odo = int.from_bytes(chunk[odo_off + 3:odo_off + 6], 'big') if rec_size >= 167 else None
-            if new_odo == 0xFFFFFF:
-                new_odo = None
-            old_time = decode_date(chunk[odo_off + 6:odo_off + 10]) if rec_size >= 167 else "N/A"
-            new_time = decode_date(chunk[odo_off + 10:odo_off + 14]) if rec_size >= 167 else "N/A"
-            next_cal = decode_date(chunk[odo_off + 14:odo_off + 18]) if rec_size >= 167 else "N/A"
-
-            results["calibrations"].append({
-                "purpose_code": purpose,
-                "purpose": describe_calibration_purpose(purpose),
-                "workshop_name": workshop_name,
-                "workshop_address": workshop_address,
-                "workshop_card": f"{ws_card_nation}{ws_card_number}" if rec_size >= 167 else "N/A",
-                "workshop_card_expiry": ws_card_expiry,
-                "vin_at_calibration": vin,
-                "nation_at_calibration": nation,
-                "plate_at_calibration": plate,
-                "w_characteristic_constant": w_const,
-                "k_constant": k_const,
-                "l_tyre_circumference": l_const,
-                "tyre_size": tyre,
-                "speed_limit": speed,
-                "old_odometer": old_odo,
-                "new_odometer": new_odo,
-                "old_time": old_time,
-                "new_time": new_time,
-                "next_calibration_date": next_cal,
+        for off in range(2, len(val) - 46 + 1, 46):
+            chunk = val[off:off + 46]
+            timestamp = _time_real(chunk[1:5])
+            if timestamp is None:
+                continue
+            card_number = decode_string(chunk[7:23], is_id=True)
+            if (timestamp, card_number) in seen:
+                continue
+            seen.add((timestamp, card_number))
+            out.append({
+                "control_type": chunk[0],
+                "control_type_label": describe_control_type(chunk[0]),
+                "timestamp": timestamp,
+                "controlled_card_type": chunk[5],
+                "controlled_card_nation": get_nation(chunk[6]),
+                "controlled_card_number": card_number,
+                "controlled_vehicle_nation": get_nation(chunk[23]),
+                # VehicleRegistrationNumber = codePage(1) + 13 characters
+                "controlled_vehicle_plate": decode_string(chunk[25:38], is_id=True),
+                "download_period_begin": _time_real(chunk[38:42]),
+                "download_period_end": _time_real(chunk[42:46]),
             })
     except (struct.error, IndexError, ValueError) as exc:
-        _log.debug("Calibration data parse failed: %s", exc)
+        _log.debug("Controller activity data parse failed: %s", exc)
+
 
 def parse_g1_app_identification(val, results):
     """Parse DriverCardApplicationIdentification (tag 0x0501).

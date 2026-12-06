@@ -208,7 +208,8 @@ Builds a hierarchical view of decoded data grouped by generation and clean tag n
         "DriverActivityData": [...],       # 0x0504
         "VehiclesUsed": [...],             # 0x0505
         "CurrentUsage": [...],             # 0x0507
-        "CalibrationData": [...],          # 0x050C
+        "Calibration": [...],              # 0x050A (workshop card)
+        "ControllerActivityData": [...],   # 0x050C (control card)
         "VehicleIdentification": {...},    # 0x0001
         "VU_TechnicalInfo": {...},
         "_RawTags": {...}

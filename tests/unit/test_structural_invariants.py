@@ -148,16 +148,17 @@ def test_card_application_identification_rejects_truncated_lengths():
         assert warning["code"] == "decoder_record_size_violation"
 
 
-def test_calibration_data_accepts_105_byte_nonstandard_layout():
-    """Batch 2, A-F3: a 107-byte payload (2-byte pointer + 105-byte record)
-    must reach the decoder's own documented 105-byte fallback instead of
-    being rejected by a 167-byte-only gate."""
+def test_workshop_calibration_accepts_the_generation_1_layout():
+    """EF Calibration (050Ah, workshop card): calibrationTotalNumber (2) +
+    calibrationPointerNewestRecord (1) + 105-byte records (Annex IC 4.3) must
+    reach the decoder. (The 105-byte "non-standard" layout once accepted under
+    050Ch was this record read from the wrong EF, F09.)"""
     registry = DecoderRegistry.instance()
 
-    body105 = bytes([5]) + b"\x00" * 104  # purpose=5, non-standard short layout
-    payload = b"\x00\x00" + body105
+    record = bytes([5]) + b"\x00" * 64 + (1_700_000_000).to_bytes(4, "big") + b"\x00" * 36
+    payload = b"\x00\x01\x00" + record
     result = DeterministicParser(registry=registry).parse(
-        _stap(0x050C, payload), is_vu=False
+        _stap(0x050A, payload), is_vu=False
     )
 
     assert "decoder_validation_warnings" not in result["metadata"]

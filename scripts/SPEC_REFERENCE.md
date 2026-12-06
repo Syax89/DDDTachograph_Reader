@@ -50,7 +50,8 @@ Note: G2 cards may contain mixed G1 and G2 segments. Detection is per-segment vi
 | 0x0506 | CardPlaceDailyWorkPeriod | 10/13/27 | Annex 1B §2.22 | ✅ SPEC | `parse_g1_places` |
 | 0x0507 | CurrentUsage | 19 | Annex 1B §2.23 | ✅ SPEC | `parse_g1_current_usage` |
 | 0x0508 | ControlActivityData | 46 | Annex 1B §2.23 | ✅ SPEC | `parse_control_activity_data` |
-| 0x050C | CalibrationData | 105/167 | Annex 1B §2.25 | ✅ SPEC | `parse_calibration_data` |
+| 0x050A | Calibration (workshop card) | 3/4 + 105/168×N | Annex IC 4.3 | ✅ SPEC | `parse_workshop_card_calibration` |
+| 0x050C | Controller_Activity_Data (control card) | 2 + 46×N | Annex IC 4.4 | ✅ SPEC | `parse_controller_activity_data` |
 | 0x050E | CardDownload | 4×N | Annex 1B §2.18 | ✅ SPEC | `parse_card_download` |
 | 0x0520 | CardIdentification+DriverID | 143 | Annex 1B §2.15+§2.17 | ✅ SPEC | `parse_g1_identification` |
 | 0x0521 | DrivingLicenceInfo | 53 | Annex 1B §2.26 | ✅ SPEC | `parse_g1_driving_licence` |

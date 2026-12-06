@@ -171,9 +171,11 @@ def _page_of(spy, start):
     return pages[0]
 
 
-def test_the_totals_notes_stay_with_their_table_and_the_pdf_is_six_pages(tmp_path):
+def test_the_totals_notes_stay_with_their_table_and_the_pdf_is_five_pages(tmp_path):
     spy = _render(tmp_path, parsed("mock_g1_card.ddd"))
-    assert spy.pages == 6
+    # Five since the generated driver card no longer carries a calibration
+    # record under 050Ch, a control card's EF (F09).
+    assert spy.pages == 5
     page = _page_of(spy, "Activity Totals")
     assert _page_of(spy, "Unknown time is not evidence") == page
     assert _page_of(spy, "These totals add up") == page

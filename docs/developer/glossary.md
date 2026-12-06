@@ -70,7 +70,7 @@
 
 **Places** — G1 tag `0x0506`. Records start/end locations of daily work periods with nation, timestamp, and odometer.
 
-**Calibration Data** — G1 tag `0x050C`. Tachograph calibration records with workshop info, VIN, and timestamps.
+**Calibration** — card EF `0x050A` of a workshop card (Annex IC 4.3): the calibrations the workshop carried out, with VIN, constants, odometer and times. (`0x050C` is EF Controller_Activity_Data of a control card, Annex IC 4.4: the controls carried out with it.)
 
 **GNSS Accumulated Driving** — G2.2 tag `0x0525`. Records GNSS positions accumulated over driving periods. Contains timestamps, coordinates, and odometer values.
 

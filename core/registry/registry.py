@@ -183,15 +183,22 @@ class DecoderRegistry:
                        annex_ref="Annex 1C §4.5.3.2.10", generation="G2",
                        vu_only=True, priority=1),
 
-            TagDecoder(0x050C, "CalibrationData",
-                       decoders.parse_calibration_data,
-                       annex_ref="Annex 1B §2.118", generation="all",
-                       # 167 B is the documented VuCalibrationRecord size, but
-                       # the decoder also accepts a 105 B non-standard layout
-                       # observed in some G2 files (see parse_calibration_data).
-                       # A 167 B gate silently dropped every such file before
-                       # it ever reached the decoder (A-F3).
-                       min_length=107),
+            # Card EF identifiers (Annex IC, 4.3/4.4 workshop and control card
+            # applications): 050Ah is EF Calibration of a workshop card and
+            # 050Ch EF Controller_Activity_Data of a control card. 050Ch used to
+            # be registered as calibration data for every file kind (F09).
+            TagDecoder(0x050A, "Calibration",
+                       decoders.parse_workshop_card_calibration,
+                       annex_ref="Annex IC 4.3 (EF Calibration, WorkshopCardCalibrationData)",
+                       generation="all", card_only=True,
+                       # header (3 in G1, 4 in G2) + one 105/168-byte record
+                       min_length=3 + 105),
+
+            TagDecoder(0x050C, "ControllerActivityData",
+                       decoders.parse_controller_activity_data,
+                       annex_ref="Annex IC 4.4 (EF Controller_Activity_Data)",
+                       generation="all", card_only=True,
+                       min_length=2 + 46, record_size=46, record_layout="pointer"),
 
             TagDecoder(0x050D, "VuTimeAdjustmentData",
                        decoders.parse_g2_vu_record,

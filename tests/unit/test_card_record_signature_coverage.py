@@ -18,7 +18,6 @@ from core.crypto.ef_signature import card_signature_coverage
 from core.parser.deterministic import DeterministicParser
 from core.utils.report_format import (
     VERDICT_PARTIAL, VERDICT_UNVERIFIED, VERDICT_VERIFIED, integrity_verdict)
-from tests.integration.generate_mock_ddd import build_g1_calibrations
 from tests.unit.card_crypto import (
     g1_cert_records,
     g1_core_payloads,
@@ -146,8 +145,12 @@ def test_g1_data_record_outside_the_signed_set_keeps_card_unverified(g1_card):
     assert result["ef_signature_verification"]["unsigned_records"][0]["tag"] == "0x0101"
 
 
-def test_g2_data_only_calibration_record_keeps_card_unverified(g2_card):
-    _parser, result = _parse_g2(g2_card, stap(0x050C, 0x02, build_g1_calibrations()))
+def test_g2_data_only_controller_activity_record_keeps_card_unverified(g2_card):
+    # EF Controller_Activity_Data (050Ch, a control card's EF): pointer + one
+    # 46-byte record, decoded, with no signature record after it.
+    record = bytes([0xC0]) + (1_700_000_000).to_bytes(4, "big") + bytes(41)
+    _parser, result = _parse_g2(g2_card, stap(0x050C, 0x02, b"\x00\x00" + record))
+    assert result["controller_activities"]
 
     assert result["metadata"]["integrity_check"] == "Unverified (Unsigned Data: 0x050C)"
     assert integrity_verdict(result) == VERDICT_UNVERIFIED

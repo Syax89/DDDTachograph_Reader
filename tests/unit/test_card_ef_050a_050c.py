@@ -1,0 +1,200 @@
+"""Card EF identifiers 050Ah and 050Ch (F09).
+
+Annex IC (Implementing Regulation (EU) 2016/799), 4.3 and 4.4: on a workshop
+card EF Calibration is FID 050Ah (WorkshopCardCalibrationData) and on a
+control card EF Controller_Activity_Data is FID 050Ch
+(ControlCardControlActivityData). The registry used to decode 050Ch as
+calibration data and had no card decoder for 050Ah.
+
+Synthetic data only: made-up VINs, plates, card numbers and dates.
+"""
+import struct
+
+import pytest
+
+from app.engine import TachoParser
+from core.decoders.card_ef import (parse_controller_activity_data,
+                                   parse_workshop_card_calibration)
+from core.registry.registry import DecoderRegistry
+
+T0 = 1_700_000_000          # 14/11/2023
+
+
+def _stap(tag, dtype, value):
+    return struct.pack(">HBH", tag, dtype, len(value)) + value
+
+
+def _text(value, size):
+    return value.encode("ascii").ljust(size, b" ")
+
+
+def _serial(number):
+    # ExtendedSerialNumber: serialNumber (4), monthYear BCD (2), type (1), manufacturer (1)
+    return struct.pack(">I", number) + bytes([0x05, 0x23, 0x06, 0xA1])
+
+
+def _calibration_g1(new_time, vin="ZZZTESTVIN0000001"):
+    record = (bytes([0x02]) + _text(vin, 17)                      # purpose, VIN
+              + bytes([0x1A, 0x01]) + _text("ZZ999ZZ", 13)        # nation, codepage, number
+              + struct.pack(">HHH", 8000, 8000, 3200)             # w, k, l
+              + _text("315/80 R22.5", 15) + bytes([90])           # tyre size, speed
+              + (1000).to_bytes(3, "big") + (1200).to_bytes(3, "big")
+              + struct.pack(">III", new_time - 3600, new_time, new_time + 2 * 365 * 86400)
+              + _text("PARTNUMBER-0001", 16) + _serial(11) + _serial(22))
+    assert len(record) == 105
+    return record
+
+
+def _calibration_g2(new_time, vin="ZZZTESTVIN0000001"):
+    seals = bytes([1]) + bytes([0x06]) + bytes(range(1, 9)) + bytes(36)
+    record = (_calibration_g1(new_time, vin) + _serial(33) + _serial(44)
+              + bytes([0x01]) + seals)
+    assert len(record) == 168
+    return record
+
+
+def _workshop_calibration_ef(generation, records, slots=3):
+    size = 105 if generation == 1 else 168
+    body = b"".join(records).ljust(slots * size, b"\x00")
+    header = (struct.pack(">HB", len(records), 0) if generation == 1
+              else struct.pack(">HH", len(records), 0))
+    return header + body
+
+
+def _control_record(when, card="ZZ00000000000001", plate="ZZ999ZZ"):
+    record = (bytes([0xC0]) + struct.pack(">I", when)
+              + bytes([0x01, 0x1A]) + _text(card, 16)
+              + bytes([0x1A, 0x01]) + _text(plate, 13)
+              + struct.pack(">II", when - 28 * 86400, when))
+    assert len(record) == 46
+    return record
+
+
+def _controller_ef(records, slots=4):
+    return struct.pack(">H", len(records) - 1) + b"".join(records).ljust(slots * 46, b"\x00")
+
+
+def _app_identification(card_type):
+    return bytes([card_type, 0x01, 0x00]) + bytes(7)
+
+
+def _parse(tmp_path, data):
+    path = tmp_path / "card.ddd"
+    path.write_bytes(data)
+    DecoderRegistry.reset_instance()
+    return TachoParser(str(path)).parse()
+
+
+# ── the registry ─────────────────────────────────────────────────────────────
+
+def test_the_registry_names_050a_and_050c_as_the_annex_does():
+    registry = DecoderRegistry()
+    calibration = registry.get_decoder(0x050A, generation="G1", is_vu=False, dtype=0x00)
+    controller = registry.get_decoder(0x050C, generation="G1", is_vu=False, dtype=0x00)
+    assert calibration.name == "Calibration"
+    assert calibration.decoder_fn is parse_workshop_card_calibration
+    assert controller.name == "ControllerActivityData"
+    assert controller.decoder_fn is parse_controller_activity_data
+    # 050Ch is no calibration data anywhere
+    for is_vu in (True, False, None):
+        decoder = registry.get_decoder(0x050C, is_vu=is_vu)
+        assert decoder is None or decoder.decoder_fn is not None and "Calibration" not in decoder.name
+    # the vehicle-unit 050Ah record keeps its own decoder
+    assert registry.get_decoder(0x050A, generation="G2", is_vu=True).name == "VuCardIWRecord"
+
+
+# ── workshop card: EF Calibration (050Ah) ────────────────────────────────────
+
+@pytest.mark.parametrize("generation", [1, 2])
+def test_workshop_calibration_records_follow_the_annex_layout(generation):
+    build = _calibration_g1 if generation == 1 else _calibration_g2
+    results = {"calibrations": []}
+    parse_workshop_card_calibration(
+        _workshop_calibration_ef(generation, [build(T0), build(T0 + 86400, "ZZZTESTVIN0000002")]),
+        results)
+    first, second = results["calibrations"]
+    assert first["vin_at_calibration"] == "ZZZTESTVIN0000001"
+    assert second["vin_at_calibration"] == "ZZZTESTVIN0000002"
+    assert first["plate_at_calibration"] == "ZZ999ZZ"
+    assert (first["w_characteristic_constant"], first["k_constant"],
+            first["l_tyre_circumference"]) == (8000, 8000, 3200)
+    assert first["tyre_size"] == "315/80 R22.5"
+    assert first["speed_limit"] == 90
+    assert (first["old_odometer"], first["new_odometer"]) == (1000, 1200)
+    assert first["new_time"].startswith("2023-11-14")
+    assert first["next_calibration_date"].startswith("2025-11-13")
+    assert first["vu_part_number"] == "PARTNUMBER-0001"
+    assert first["vu_serial_number"] and first["sensor_serial_number"]
+    assert first["generation"] == ("G1" if generation == 1 else "G2")
+    if generation == 2:
+        assert first["sensor_gnss_serial_number"] and first["rcm_serial_number"]
+        assert first["vu_ability"] == 1
+        assert first["seals"] == [{"equipment_type": 6,
+                                   "seal_identifier": "0102030405060708"}]
+
+
+def test_the_two_copies_of_a_calibration_are_listed_once():
+    results = {"calibrations": []}
+    parse_workshop_card_calibration(_workshop_calibration_ef(1, [_calibration_g1(T0)]), results)
+    parse_workshop_card_calibration(_workshop_calibration_ef(2, [_calibration_g2(T0)]), results)
+    assert len(results["calibrations"]) == 1
+
+
+def test_a_length_that_is_no_calibration_layout_is_not_decoded():
+    results = {"calibrations": []}
+    parse_workshop_card_calibration(bytes(2 + 105), results)
+    parse_workshop_card_calibration(_workshop_calibration_ef(1, [_calibration_g1(T0)])[:-1], results)
+    assert results["calibrations"] == []
+
+
+def test_a_workshop_card_file_lists_its_calibrations(tmp_path):
+    data = (_stap(0x0501, 0x00, _app_identification(0x02))
+            + _stap(0x050A, 0x00, _workshop_calibration_ef(1, [_calibration_g1(T0)])))
+    result = _parse(tmp_path, data)
+    assert [c["vin_at_calibration"] for c in result["calibrations"]] == ["ZZZTESTVIN0000001"]
+    assert "050A_Calibration" in result["raw_tags"]
+    assert not result.get("controller_activities")
+
+
+# ── control card: EF Controller_Activity_Data (050Ch) ────────────────────────
+
+def test_controller_activity_records_follow_the_annex_layout():
+    results = {}
+    parse_controller_activity_data(
+        _controller_ef([_control_record(T0), _control_record(T0 + 3600, "ZZ00000000000002")]),
+        results)
+    first, second = results["controller_activities"]
+    assert first["timestamp"].startswith("2023-11-14")
+    assert first["control_type"] == 0xC0
+    assert first["controlled_card_type"] == 1
+    assert first["controlled_card_number"] == "ZZ00000000000001"
+    assert first["controlled_vehicle_plate"] == "ZZ999ZZ"
+    assert first["download_period_begin"].startswith("2023-10-17")
+    assert first["download_period_end"] == first["timestamp"]
+    assert second["controlled_card_number"] == "ZZ00000000000002"
+
+
+def test_a_control_card_file_lists_its_controls_and_no_calibration(tmp_path):
+    data = (_stap(0x0501, 0x00, _app_identification(0x03))
+            + _stap(0x050C, 0x00, _controller_ef([_control_record(T0)]))
+            + _stap(0x050C, 0x02, _controller_ef([_control_record(T0)])))
+    result = _parse(tmp_path, data)
+    assert len(result["controller_activities"]) == 1
+    assert result["calibrations"] == []
+    assert not result["control_activities"]
+    assert "050C_ControllerActivityData" in result["raw_tags"]
+    assert not result["metadata"].get("decoder_validation_warnings")
+
+
+def test_the_controls_performed_are_an_export_section():
+    from core.utils.report_format import EXPORT_SECTIONS, SECTION_DESCRIPTIONS
+    assert ("controller_activities", "Controls Performed") in EXPORT_SECTIONS
+    assert "controller_activities" in SECTION_DESCRIPTIONS
+
+
+def test_the_file_structure_names_the_workshop_and_company_efs():
+    from core.structure.layout import _EF_NAMES
+    assert _EF_NAMES[0x0509] == "Card Download"           # workshop card
+    assert _EF_NAMES[0x050A] == "Workshop Calibration Data"
+    assert _EF_NAMES[0x050C] == "Controller Activity Data"
+    assert _EF_NAMES[0x050D] == "Company Activity Data"
