@@ -67,6 +67,15 @@ ui_fonts = os.path.join(base_path, "assets", "fonts")
 if os.path.isdir(ui_fonts):
     added_files.append((ui_fonts, os.path.join("assets", "fonts")))
 
+# Time zone database (the weeks of the 561 analysis may be counted in a zone of
+# the IANA database, zoneinfo): Windows has no system copy and the bundle cannot
+# rely on the build machine's. tzdata is in requirements.txt.
+try:
+    from PyInstaller.utils.hooks import collect_data_files  # noqa: E402
+    added_files += collect_data_files("tzdata")
+except ImportError:  # pragma: no cover - a build without PyInstaller's helpers or tzdata
+    pass
+
 # NOTE: core/ must NOT go in datas — PyInstaller collects it automatically
 # from hiddenimports; listing it in datas duplicates every module in the
 # dist build. reportlab is needed for the PDF export (lazy import in
