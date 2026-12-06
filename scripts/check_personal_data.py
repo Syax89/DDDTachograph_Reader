@@ -3,8 +3,11 @@
 
 Rules
 -----
-* A tracked ``.ddd``/``.DDD`` file is always an error: real downloads contain
+* A tracked ``.ddd``/``.DDD`` file is an error: real downloads contain
   driver names, card numbers, plates and VINs and must never enter the repo.
+  The only exception is an anonymised C01 sample in ``tests/c01/samples/``
+  that ``tests/c01/manifest.json`` lists with ``"anonymised": true`` and its
+  exact SHA-256 (:func:`reviewed_c01_sample`).
 * Added lines are scanned for card-number-shaped and VIN-shaped identifiers.
   The check is deliberately narrow (added lines only) so it does not rewrite
   the project's long-standing synthetic fixtures, but a new real value is
@@ -46,6 +49,34 @@ PLATE_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{2}[0-9]{3}[A-Z]{2}(?![A-Za-z0-9])"
 SYNTHETIC_CARD_PREFIX = "I999"
 SYNTHETIC_VIN_PREFIX = "TESTVIN"
 DOWNLOAD_SUFFIXES = (".ddd",)
+
+#: The one exception to "no tracked .ddd": the anonymised C01 samples. A file
+#: passes only when it sits in this folder, the C01 manifest lists it with
+#: ``"anonymised": true`` and its SHA-256 is the one the manifest records (the
+#: manifest is reviewed with the anonymisation report before every change).
+C01_DIR = "tests/c01"
+C01_MANIFEST = ROOT / C01_DIR / "manifest.json"
+
+
+def reviewed_c01_sample(rel: str, manifest: Path | None = None) -> bool:
+    """True when *rel* is an anonymised C01 sample recorded in the manifest."""
+    import json
+    rel = rel.replace("\\", "/")
+    prefix = C01_DIR + "/samples/"
+    if not rel.startswith(prefix) or "/" in rel[len(prefix):]:
+        return False
+    manifest = C01_MANIFEST if manifest is None else manifest
+    try:
+        samples = json.loads(manifest.read_text(encoding="utf-8")).get("samples") or []
+        data = (manifest.parent / rel[len(C01_DIR) + 1:]).read_bytes()
+    except (OSError, ValueError, AttributeError):
+        return False
+    digest = hashlib.sha256(data).hexdigest()
+    return any(
+        isinstance(entry, dict) and entry.get("anonymised") is True
+        and entry.get("file") == rel[len(C01_DIR) + 1:]
+        and entry.get("sha256") == digest
+        for entry in samples)
 
 
 def mask(token: str) -> str:
@@ -203,7 +234,8 @@ def scan_all(allowlist: set[str]) -> list[str]:
     problems: list[str] = []
     for rel in (name for name in git("ls-files", "-z").split("\0") if name):
         if rel.lower().endswith(DOWNLOAD_SUFFIXES):
-            problems.append(f"real download file tracked: {mask_path(rel)}")
+            if not reviewed_c01_sample(rel):
+                problems.append(f"real download file tracked: {mask_path(rel)}")
             continue
         try:
             data = (ROOT / rel).read_bytes()
@@ -237,7 +269,7 @@ def main(argv: list[str] | None = None) -> int:
             problems = scan_all(allowlist)
         else:
             for path in changed_paths(base, args.staged):
-                if path.lower().endswith(DOWNLOAD_SUFFIXES):
+                if path.lower().endswith(DOWNLOAD_SUFFIXES) and not reviewed_c01_sample(path):
                     problems.append(f"real download file added: {mask_path(path)}")
             for path, number, text in added_lines(diff_text(base, args.staged)):
                 for kind, token in line_findings(text, allowlist):
