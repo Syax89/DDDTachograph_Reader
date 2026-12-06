@@ -347,7 +347,10 @@ class ShellMixin:
                 self.bind(sequence, action)
 
         status_bar = ttk.Frame(self, relief=tk.SUNKEN)
-        status_bar.pack(side=tk.BOTTOM, fill=tk.X)
+        # Packed before the panes: the packer serves it first, so a tall pane
+        # (the 561 panel) shrinks the panes, never the status bar and its
+        # link to the integrity warnings.
+        status_bar.pack(side=tk.BOTTOM, fill=tk.X, before=pw)
         self.status = ttk.Label(status_bar, text=_("Ready \u2014 open a .ddd file"),
                                 anchor=tk.W, padding=(6, 2))
         self.status.pack(side=tk.LEFT, fill=tk.X, expand=True)
