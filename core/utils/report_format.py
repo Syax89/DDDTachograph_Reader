@@ -759,6 +759,11 @@ def _parse_state_rows(meta):
     if isinstance(limit, dict):
         from core.utils.decode_budget import describe
         rows.append(("Decoding stopped", describe(limit)))
+    if meta.get("trust_roots") == "injected":
+        rows.append(("Trusted roots",
+                     "test roots given by the caller, not the program's own "
+                     "certs/: the signature verdict is not a check against "
+                     "the real ERCA roots"))
     salvaged = meta.get("salvage_recovered") or []
     if salvaged:
         rows.append(("Recovered data (low confidence)",
