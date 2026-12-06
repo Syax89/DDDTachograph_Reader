@@ -1268,6 +1268,16 @@ class TachoParser:
         problems = getattr(self.validator, "last_chain_problems", None)
         if problems:
             self.results["certificate_chain_problems"] = list(problems)
+        # A generation-2 VU chain is checked by verify_vu_download, which
+        # reports its roles and problems under signature_verification. Give
+        # them the same top-level keys as a card chain, so one place says
+        # what every certificate states (no card chain fills them for a VU).
+        sv = self.results.get("signature_verification") or {}
+        if self.is_vu and "certificate_roles" not in self.results \
+                and isinstance(sv.get("certificate_roles"), dict):
+            self.results["certificate_roles"] = dict(sv["certificate_roles"])
+            if sv.get("chain_problems"):
+                self.results["certificate_chain_problems"] = list(sv["chain_problems"])
 
         if status is True:
             self.validation_status = "Verified"
