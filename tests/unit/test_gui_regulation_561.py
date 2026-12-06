@@ -619,3 +619,85 @@ def test_the_calibration_due_wording_stays(explorer):
         "the calibration expiry note disappeared with the infractions"
 
 
+# ── causes the window has no paragraph for (W10 and later codes) ─────────
+
+#: W10 (code ``unrecorded_split``) as agreed, in English and in Italian.
+W10_EN = ("2 h 10 min without records (card not inserted, or days missing). Read as one long "
+          "rest, or as no rest, they do not meet the rule; read as two weekly rests with a "
+          "short activity between them, they can. The card data cannot decide this: check "
+          "with other evidence (for example a manual entry or the driver's statement).")
+W10_IT = ("Ci sono 2 h 10 min senza registrazioni (carta non inserita o giorni mancanti). Lette "
+          "come un unico lungo riposo, o come nessun riposo, non rispettano la regola; lette "
+          "come due riposi settimanali separati da una breve attività, possono rispettarla. I "
+          "dati della carta non permettono di deciderlo: serve un controllo con altre prove "
+          "(per esempio un inserimento manuale o la dichiarazione del conducente).")
+
+
+def _to_check(*reasons):
+    return {"rule": "weekly_rests_two_weeks", "status": reg.TO_BE_CHECKED,
+            "reasons": list(reasons), "unrecorded_min": 130,
+            "explanation": "Core explanation. " + reg.r561.FINDING_NOTICE}
+
+
+@pytest.fixture
+def italian():
+    import app.i18n as i18n
+    assert i18n.install("it") == "it"
+    try:
+        yield
+    finally:
+        i18n.install(i18n.DEFAULT_LANGUAGE)
+
+
+def test_w10_alone_has_its_own_paragraph():
+    assert reg.panel_body(_to_check("unrecorded_split")) == [W10_EN]
+
+
+def test_w10_with_a_derogation_keeps_both(italian):
+    body = reg.panel_body(_to_check("unrecorded_split", "twelve_days"))
+    assert body[0] == W10_IT
+    assert len(body) == 2 and body[1].startswith("In un singolo servizio occasionale")
+
+
+def test_w10_is_translated_in_every_catalog():
+    """The paragraph is not the English one in any of the 33 languages."""
+    import app.i18n as i18n
+    try:
+        for code in i18n.LANGUAGES:
+            if code == i18n.DEFAULT_LANGUAGE:
+                continue
+            assert i18n.install(code) == code
+            text = reg.panel_body(_to_check("unrecorded_split"))[0]
+            assert text != W10_EN and "2" in text, code
+    finally:
+        i18n.install(i18n.DEFAULT_LANGUAGE)
+
+
+def test_an_unknown_code_never_hides_a_known_cause():
+    """A code with no paragraph: the core's explanation, with the known cause kept."""
+    body = reg.panel_body(_to_check("a_future_code", "twelve_days"))
+    assert body[0] == "Core explanation."
+    assert body[1].startswith("In a single occasional passenger service the weekly rest")
+    # Two unknown codes: the core's explanation once.
+    assert reg.panel_body(_to_check("x", "y")) == ["Core explanation."]
+
+
+def test_a_core_cause_without_a_window_text_shows_the_core_text(monkeypatch):
+    """A code the core names but the window does not: the core's text for it."""
+    monkeypatch.setitem(reg.r561.REASONS, "new_core_code", "Core text of the new cause.")
+    body = reg.panel_body(_to_check("crew", "new_core_code"))
+    assert body[0].startswith("Driving with a second driver")
+    assert body[1] == "Core text of the new cause."
+
+
+def test_the_window_explains_a_split_rest_result(explorer):
+    data, _transport, _codes = SCENARIOS["unrecorded_split"]
+    _open_daily(explorer, _card(data["activities"], data.get("specific_conditions") or []))
+    report = explorer._regulation["reports"][None]
+    split = [f for f in report["findings"] if "unrecorded_split" in f["reasons"]]
+    assert split, "the sample must give a W10 result"
+    date = "/".join(reversed(reg.last_day(split[0]).split("-")))
+    _select(explorer, date)
+    text = _panel_text(explorer)
+    assert "Read as one long rest, or as no rest" in text
+    assert text.endswith(reg.notice())

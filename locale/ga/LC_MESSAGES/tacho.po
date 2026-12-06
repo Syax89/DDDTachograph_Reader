@@ -2982,3 +2982,6 @@ msgstr "{hours} h {minutes} min"
 
 msgid "{minutes} min"
 msgstr "{minutes} min"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} gan taifid (níl an cárta curtha isteach, nó tá laethanta ar iarraidh). Má léitear an t-am seo mar scíth fhada amháin, nó mar gan aon scíth, ní chomhlíontar an riail; má léitear é mar dhá scíth seachtainiúla le gníomhaíocht ghearr eatarthu, d'fhéadfaí í a chomhlíonadh. Ní féidir le sonraí an chárta é seo a chinneadh: seiceáil le fianaise eile (mar shampla iontráil láimhe nó ráiteas an tiománaí)."

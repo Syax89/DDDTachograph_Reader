@@ -2982,3 +2982,6 @@ msgstr "{hours} h {minutes} min"
 
 msgid "{minutes} min"
 msgstr "{minutes} min"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} utan registreringar (kortet inte isatt, eller dagar saknas). Läst som en enda lång vila, eller som ingen vila, uppfyller tiden inte regeln; läst som två veckovilor med en kort aktivitet emellan kan den uppfylla den. Kortets data kan inte avgöra detta: kontrollera med andra underlag (till exempel en manuell inmatning eller förarens uppgifter)."

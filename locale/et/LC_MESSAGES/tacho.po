@@ -2982,3 +2982,6 @@ msgstr "{hours} h {minutes} min"
 
 msgid "{minutes} min"
 msgstr "{minutes} min"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või päevi puudub). Kui seda aega lugeda üheks pikaks puhkeajaks või mitte puhkeajaks, ei ole reegel täidetud; kui lugeda seda kaheks iganädalaseks puhkeajaks, mille vahel on lühike tegevus, võib reegel olla täidetud. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega (näiteks käsitsi kande või juhi selgitusega)."

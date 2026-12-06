@@ -2982,3 +2982,6 @@ msgstr "{hours} h {minutes} min"
 
 msgid "{minutes} min"
 msgstr "{minutes} min"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix mdaħħla, jew ġranet nieqsa). Jekk dan il-ħin jinqara bħala mistrieħ twil wieħed, jew bħala l-ebda mistrieħ, ir-regola mhix osservata; jekk jinqara bħala żewġ perjodi ta' mistrieħ ta' kull ġimgħa mifruda b'attività qasira, tista' tkun osservata. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
