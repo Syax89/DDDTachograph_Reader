@@ -211,9 +211,6 @@ msgstr "(nessuna variazione)"
 msgid "(not a semantic decoding rate)"
 msgstr "(non è un tasso di decodifica semantica)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Attività"
 
@@ -655,9 +652,6 @@ msgstr "Fuori ambito — Inizio"
 msgid "Out of scope — End"
 msgstr "Fuori ambito — Fine"
 
-msgid "Overspeed events"
-msgstr "Eventi di eccesso di velocità"
-
 msgid "Overspeeding"
 msgstr "Eccesso di velocità"
 
@@ -784,12 +778,9 @@ msgstr "Il file potrebbe essere incompleto o danneggiato.\n\n{filename}\n\n"
 msgid "Time"
 msgstr "Ora"
 
-msgid "Time >90 km/h"
-msgstr "Tempo >90 km/h"
-
 #, python-brace-format
 msgid "Time above {limit} km/h"
-msgstr "Tempo oltre {limit} km/h"
+msgstr "Tempo sopra {limit} km/h"
 
 msgid "Time adjustment without calibration"
 msgstr "Regolazione dell'ora senza calibrazione"
@@ -1301,9 +1292,6 @@ msgstr "Versione software"
 
 msgid "Specific Conditions"
 msgstr "Condizioni specifiche"
-
-msgid "Speed Limit"
-msgstr "Limite di velocità"
 
 msgid "Speeds Sample"
 msgstr "Campione velocità"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Ci sono {duration} senza registrazioni (carta non inserita o giorni mancanti). Lette come un unico lungo riposo, o come nessun riposo, non rispettano la regola; lette come due riposi settimanali separati da una breve attività, possono rispettarla. I dati della carta non permettono di deciderlo: serve un controllo con altre prove (per esempio un inserimento manuale o la dichiarazione del conducente)."
+
+msgid "Legal notice"
+msgstr "Avviso legale"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Questo programma non è un software di controllo ufficiale e quanto mostra non ha valore legale. Il riferimento è lo scarico .ddd originale."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader è un software open source. Non è un software di controllo ufficiale e quanto mostra non ha valore legale: mostra ciò che il programma ha decodificato dal file. Il riferimento è lo scarico .ddd originale."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Dove il programma giudica i dati, il risultato è indicativo e non è un accertamento legale. Alcune norme non sono valutate e i periodi non registrati possono rendere un risultato indeterminato («Da verificare»)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Per questioni legali, vedi i testi ufficiali su EUR-Lex: Reg. (CE) 561/2006 e Reg. (UE) 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Tempo sopra 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Periodi sopra 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Sopra 90 km/h"
+
+msgid "Periods"
+msgstr "Periodi"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Eventi di eccesso di velocità registrati dal tachigrafo"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Velocità autorizzata {speed} km/h (taratura)"
+
+msgid "Reference {speed} km/h"
+msgstr "Riferimento {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Soglia fissa di 90 km/h scelta dal programma: non è il limite di questo veicolo né di questa strada."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Velocità impostata all'ultima taratura: non è un limite della strada."

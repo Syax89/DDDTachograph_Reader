@@ -102,7 +102,7 @@ def test_speed_summary_keeps_whole_minutes(root):
 
 def test_speed_summary_overspeed_column_is_not_zeroed(monkeypatch):
     """G-F5 sibling call-site: the Detailed Speed dashboard truncated its
-    "Time >90 km/h" column/KPI to whole minutes too (0h 00m for 30 s)."""
+    "Time above 90 km/h" column/KPI to whole minutes too (0h 00m for 30 s)."""
     import app.gui as gui
 
     monkeypatch.setattr(gui, "detailed_speed_by_day",
@@ -111,13 +111,18 @@ def test_speed_summary_overspeed_column_is_not_zeroed(monkeypatch):
     captured = {}
     app._show_dashboard = Mock(
         side_effect=lambda *args, **kwargs: captured.update(args=args, kwargs=kwargs))
+    app._show_judgment_note = Mock()
+    app.table = Mock()
 
     app._show_speed_summary([], {})
 
     title, _date_range, kpis, _columns, table_rows = captured["args"]
     assert title == "Detailed Speed"
     assert table_rows[0][4] == "30 s"
-    assert ("Time >90 km/h", "30 s", "#d32f2f") in kpis
+    # P-2b: a fixed 90 km/h threshold, not a limit: no red, and a tip.
+    assert ("Time above 90 km/h", "30 s", "#1c2733",
+            "Fixed threshold of 90 km/h chosen by the program; not the speed limit "
+            "of this vehicle or road.") in kpis
 
 
 # ── GUI-SMOKE-LAUNCH (H-F6) ────────────────────────────────────────────

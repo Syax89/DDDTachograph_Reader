@@ -9,18 +9,17 @@ import tkinter as tk
 from app.i18n import _
 from app.theme import (
     ACCENT,
+    ACTIVE_BG,
     ACTIVITY_DRIVE_TINT,
     BORDER,
     CARD_BORDER,
     CHART_GRID_MAJOR,
     CHART_GRID_MINOR,
-    DANGER,
-    DANGER_BAND,
-    DANGER_STRONG,
     FONT_KPI_VALUE,
     FONT_SMALL,
     FONT_TITLE,
     GAP_BAND,
+    SLATE,
     SURFACE,
     SURFACE_RAISED,
     SURFACE_SUNKEN,
@@ -31,6 +30,7 @@ from app.theme import (
     TOOLTIP_BG,
     TOOLTIP_BORDER,
     TOOLTIP_FG,
+    WARNING,
     WHITE,
 )
 from bisect import bisect_left
@@ -40,6 +40,19 @@ from typing import NamedTuple
 
 
 SPEED_LIMIT_KMH = 90
+
+#: The threshold line, its axis label and what the trace draws above it
+#: (P-2b). A neutral slate, not red: red is kept for a Reg. 561/2006
+#: infringement, and a speed over a threshold the program picked is not one.
+#: Its contrast on the white plot is pinned in ``test_theme_contrast.py``.
+ABOVE_THRESHOLD = SLATE
+
+#: The overspeeding events the unit recorded: the tachograph's own events
+#: (its own threshold and duration), drawn as dots in the warning colour.
+RECORDED_EVENT = WARNING
+
+#: The light stipple behind a stretch above the threshold.
+ABOVE_THRESHOLD_BAND = ACTIVE_BG
 
 
 def _fmt_seconds_duration(seconds):
@@ -99,15 +112,84 @@ def _flow_rows(widths, available):
     return rows
 
 
-def _kpi_card(parent, caption, value, colour):
+def threshold_tip(calibration=False):
+    """What a speed threshold is (P-2b, ``testi-avviso-legale.md`` §2 row 7).
+
+    The fixed 90 km/h the program picked, or (*calibration*) the authorised
+    speed set at the vehicle's last calibration: neither is the speed limit of
+    the road, and the values measured against it are not an infringement.
+    """
+    if calibration:
+        return _("Speed set at the last calibration; it is not a speed limit of "
+                 "the road.")
+    return _("Fixed threshold of 90 km/h chosen by the program; not the speed "
+             "limit of this vehicle or road.")
+
+
+#: Width of the focus ring of a widget that carries a tip, in pixels.
+FOCUS_RING = 2
+
+#: Widest a hover tip grows before it wraps, in pixels.
+_TIP_WRAP = 380
+
+
+def attach_tip(widget, text, parts=()):
+    """Show *text* under *widget* on hover and on keyboard focus.
+
+    The widget takes the focus with Tab, so a keyboard user reads the tip too
+    (it shows while the widget has the focus; Escape hides it). *parts* are
+    the widget's children that the pointer can be over. The tip is a child of
+    the toplevel, so it is drawn over the neighbouring widgets, and it goes
+    with *widget*.
+    """
+    tip = tk.Label(widget.winfo_toplevel(), text=text, bg=TOOLTIP_BG, fg=TOOLTIP_FG,
+                   font=FONT_SMALL, justify=tk.LEFT, relief=tk.FLAT,
+                   highlightthickness=1, highlightbackground=TOOLTIP_BORDER,
+                   padx=6, pady=3, wraplength=_TIP_WRAP)
+
+    def show(_event=None):
+        try:
+            tip.place(in_=widget, relx=0, rely=1.0, y=4)
+            tip.lift()
+        except tk.TclError:
+            pass
+
+    def hide(_event=None):
+        try:
+            if widget.focus_get() is not widget:
+                tip.place_forget()
+        except (tk.TclError, KeyError):
+            tip.place_forget()
+
+    def drop(event):
+        if event.widget is widget:
+            try:
+                tip.destroy()
+            except tk.TclError:
+                pass
+    widget.configure(takefocus=1)
+    for part in (widget, *parts):
+        part.bind("<Enter>", show, add="+")
+        part.bind("<Leave>", hide, add="+")
+    widget.bind("<FocusIn>", show, add="+")
+    widget.bind("<FocusOut>", lambda _event: tip.place_forget(), add="+")
+    widget.bind("<Escape>", lambda _event: tip.place_forget(), add="+")
+    widget.bind("<Destroy>", drop, add="+")
+    widget.tip = tip
+    return tip
+
+
+def _kpi_card(parent, caption, value, colour, tip=None):
     """Build one dashboard-style KPI card: raised frame, caption, bold value.
 
     Shared by the daily-activities dashboard grid and the detailed-speed
     summary row, so both panels are built — and look — exactly the same. The
-    caller positions the returned frame and owns the returned labels.
+    caller positions the returned frame and owns the returned labels. A card
+    with a *tip* explains its value on hover and on keyboard focus (its border
+    turns to the accent colour while it has the focus).
     """
     card = tk.Frame(parent, bg=SURFACE_RAISED,
-                    highlightbackground=CARD_BORDER,
+                    highlightbackground=CARD_BORDER, highlightcolor=ACCENT,
                     highlightthickness=_KPI_CARD_BORDER,
                     padx=_KPI_CARD_PADX, pady=_KPI_CARD_PADY)
     caption_lbl = tk.Label(card, text=caption, font=FONT_SMALL, fg=TEXT_LABEL,
@@ -124,6 +206,8 @@ def _kpi_card(parent, caption, value, colour):
     value_lbl = tk.Label(card, text=value, font=FONT_KPI_VALUE, fg=colour,
                          bg=SURFACE_RAISED, anchor=tk.W)
     value_lbl.pack(anchor=tk.W)
+    if tip:
+        attach_tip(card, tip, (caption_lbl, value_lbl))
     return card, caption_lbl, value_lbl
 
 
@@ -148,7 +232,8 @@ class SpeedBin(NamedTuple):
     ``column`` is the pixel column inside the plot (0 at its left edge),
     ``low``/``high`` the slowest and fastest sample that landed in it, ``mean``
     their arithmetic mean and ``over_limit`` whether any of them is above the
-    speed limit — i.e. whether the column is drawn in the red DANGER colour.
+    threshold line — i.e. whether the column gets the :data:`ABOVE_THRESHOLD`
+    overlay.
     """
 
     column: int
@@ -289,7 +374,7 @@ class DetailedSpeedChart(ttk.Frame):
         self.kpi_frame = tk.Frame(self, bg=SURFACE_SUNKEN)
         self.kpi_frame.pack(fill=tk.X, padx=8, pady=(2, 0))
         self.kpi_frame.bind("<Configure>", self._layout_kpis)
-        # What the red marks of the plot mean. Widgets (not canvas items) so a
+        # What the marks of the plot mean. Widgets (not canvas items) so a
         # long translation wraps instead of running off the plot.
         self.legend_frame = tk.Frame(self, bg=SURFACE)
         self.legend_frame.pack(fill=tk.X, padx=8, pady=(2, 0))
@@ -319,10 +404,22 @@ class DetailedSpeedChart(ttk.Frame):
         #: The bins the last draw painted (``[(SpeedBin, ...), ...]``).
         self._series = []
         self._speed_limit = SPEED_LIMIT_KMH
+        self._limit_from_calibration = False
+
+    def limit_label(self):
+        """The threshold line's name: the calibration's or the reference."""
+        if self._limit_from_calibration:
+            return _("Authorised speed {speed} km/h (calibration)").format(
+                speed=self._speed_limit)
+        return _("Reference {speed} km/h").format(speed=self._speed_limit)
 
     def show(self, day, samples, overspeeding_events=None, speed_limit=None):
         self._day = day
         self._speed_limit = speed_limit or SPEED_LIMIT_KMH
+        # The threshold is the authorised speed of the last calibration when
+        # the file has one, else the program's fixed reference: the labels
+        # and their tips say which (P-2b).
+        self._limit_from_calibration = bool(speed_limit)
         self._samples = samples
         self._sample_seconds = [second for second, _speed in samples]
         # Open on the data, not on the empty hours of the day: zoom -/+ and
@@ -376,22 +473,24 @@ class DetailedSpeedChart(ttk.Frame):
         self._kpi_rows = None
         if max_speed is None:
             return
+        # Blue is the trace's colour: a KPI painted the same blue reads as
+        # part of the series. No red either (P-2b): red is kept for a Reg.
+        # 561/2006 infringement, and these are speeds measured against a
+        # threshold, which the "above" card's tip explains.
         self._kpi_specs = [
-            # Blue is the trace's colour: a KPI painted the same blue reads as
-            # part of the series. Red only when the peak really broke the
-            # limit, neutral otherwise.
-            ("max", _("Max speed"), f"{max_speed:.0f} km/h",
-             DANGER if max_speed > self._speed_limit else TEXT_PRIMARY),
+            ("max", _("Max speed"), f"{max_speed:.0f} km/h", TEXT_PRIMARY),
             ("avg", _("Avg speed"), f"{avg_speed:.1f} km/h", TEXT_SECONDARY),
             ("above", _("Time above {limit} km/h").format(limit=self._speed_limit),
-             _fmt_seconds_duration(above_limit),
-             DANGER if above_limit else TEXT_PRIMARY),
+             _fmt_seconds_duration(above_limit), TEXT_PRIMARY),
             ("moving", _("Time moving"), _fmt_seconds_duration(moving),
              TEXT_PRIMARY),
         ]
         if self._overspeeding_events:
-            self._kpi_specs.append(("events", _("Overspeed events"),
-                                    str(len(self._overspeeding_events)), DANGER))
+            # The events the tachograph recorded, with its own threshold and
+            # duration: "overspeeding" is the unit's word, not the program's.
+            self._kpi_specs.append(("events",
+                                    _("Overspeeding events recorded by the unit"),
+                                    str(len(self._overspeeding_events)), TEXT_PRIMARY))
         self._layout_kpis()
 
     def _layout_kpis(self, _event=None):
@@ -428,8 +527,10 @@ class DetailedSpeedChart(ttk.Frame):
             stretch = "nsew" if len(indexes) == max(map(len, rows)) else "nw"
             for column, index in enumerate(indexes):
                 key, caption, value, colour = specs[index]
+                tip = (threshold_tip(self._limit_from_calibration)
+                       if key == "above" else None)
                 card, caption_lbl, value_lbl = _kpi_card(row_frame, caption,
-                                                         value, colour)
+                                                         value, colour, tip)
                 card.grid(row=0, column=column, padx=_KPI_GRID_PAD,
                           pady=_KPI_GRID_PAD, sticky=stretch)
                 row_frame.columnconfigure(column, weight=1)
@@ -437,7 +538,7 @@ class DetailedSpeedChart(ttk.Frame):
                                  "value": value_lbl}
 
     def _render_legend(self, has_samples):
-        """Explain the red marks of the plot: the limit line and the events.
+        """Explain the marks of the plot: the threshold line and the events.
 
         Drawn only when there is something to explain — a day without samples
         shows no legend at all, and the event item appears only for a day that
@@ -450,7 +551,7 @@ class DetailedSpeedChart(ttk.Frame):
         self._legend_glyphs = []
         if not has_samples:
             return
-        self._legend_items = [("line", _("Speed Limit")),
+        self._legend_items = [("line", self.limit_label()),
                               ("range", _("Speed range"))]
         if self._overspeeding_events:
             self._legend_items.append(
@@ -465,7 +566,8 @@ class DetailedSpeedChart(ttk.Frame):
         if not items:
             return
         widths = [_LEGEND_GLYPH_WIDTH + 4 + self._text_width(text, FONT_SMALL)
-                  + 12 + _KPI_WIDTH_SLACK for _kind, text in items]
+                  + 12 + _KPI_WIDTH_SLACK + (2 * FOCUS_RING if kind == "line" else 0)
+                  for kind, text in items]
         rows = _flow_rows(widths, self._row_width(self.legend_frame, _event))
         if rows == self._legend_rows:
             return
@@ -481,7 +583,7 @@ class DetailedSpeedChart(ttk.Frame):
                 glyph = tk.Canvas(row_frame, width=_LEGEND_GLYPH_WIDTH, height=10,
                                   bg=SURFACE, highlightthickness=0, borderwidth=0)
                 if kind == "dot":
-                    glyph.create_oval(6, 2, 12, 8, fill=DANGER_STRONG, outline=WHITE)
+                    glyph.create_oval(6, 2, 12, 8, fill=RECORDED_EVENT, outline=WHITE)
                 elif kind == "band":
                     glyph.create_rectangle(1, 1, _LEGEND_GLYPH_WIDTH - 1, 9,
                                            fill=GAP_BAND, outline=BORDER)
@@ -492,12 +594,19 @@ class DetailedSpeedChart(ttk.Frame):
                     # Same dash and width as the rule on the plot, so the
                     # swatch is the line rather than a lookalike.
                     glyph.create_line(1, 5, _LEGEND_GLYPH_WIDTH - 1, 5,
-                                      fill=DANGER_STRONG, dash=(6, 4), width=2)
+                                      fill=ABOVE_THRESHOLD, dash=(6, 4), width=2)
                 glyph.grid(row=0, column=column * 2, sticky="w", padx=(0, 4))
                 label = tk.Label(row_frame, text=text, font=FONT_SMALL,
                                  fg=TEXT_MUTED, bg=SURFACE, anchor=tk.W,
                                  justify=tk.LEFT)
                 label.grid(row=0, column=column * 2 + 1, sticky="w", padx=(0, 12))
+                if kind == "line":
+                    # What the threshold is, on hover and on keyboard focus.
+                    label.configure(highlightthickness=FOCUS_RING,
+                                    highlightbackground=SURFACE,
+                                    highlightcolor=ACCENT)
+                    attach_tip(label, threshold_tip(self._limit_from_calibration),
+                               (glyph,))
                 self._legend_glyphs.append(glyph)
                 self._legend_labels.append(label)
             # Only the last column takes the leftover width, so the items stay
@@ -589,7 +698,7 @@ class DetailedSpeedChart(ttk.Frame):
 
         # Axes and gridlines. The light horizontal gridlines go behind
         # everything; the 0 / ceiling lines and every axis label below the
-        # trace; the dashed red limit line is drawn on top of it (see below),
+        # trace; the dashed limit line is drawn on top of it (see below),
         # because the envelope fill would otherwise bury it where the profile
         # runs at the limit.
         grid_step = self._grid_step(ceiling, plot_height)
@@ -603,13 +712,13 @@ class DetailedSpeedChart(ttk.Frame):
 
         for value in (0, self._speed_limit, ceiling):
             y = y_for(value)
-            color = DANGER_STRONG if value == self._speed_limit else CHART_GRID_MAJOR
+            color = ABOVE_THRESHOLD if value == self._speed_limit else CHART_GRID_MAJOR
             if value != self._speed_limit:
                 canvas.create_line(left, y, width - right, y, fill=color)
             label = f"{value} km/h" if value == self._speed_limit else str(value)
             # The gridline colour is a 1 px rule, not a glyph (1.3:1 as text):
             # the 0 and top labels read in the same colour as the other ticks.
-            text_colour = DANGER_STRONG if value == self._speed_limit else TEXT_MUTED
+            text_colour = ABOVE_THRESHOLD if value == self._speed_limit else TEXT_MUTED
             canvas.create_text(left - 7, y, text=label, anchor=tk.E, fill=text_colour)
 
         span = self._view_end - self._view_start
@@ -635,7 +744,7 @@ class DetailedSpeedChart(ttk.Frame):
         self._series = runs
         self._draw_envelope_fills(runs, left, y_for)
 
-        # Overspeed zone shading (stipple)
+        # Above-threshold shading (stipple)
         overspeed_runs = []
         run_start = None
         for second, speed in visible_samples:
@@ -654,22 +763,22 @@ class DetailedSpeedChart(ttk.Frame):
             if x1 - x0 < 1:
                 continue
             canvas.create_rectangle(x0, top, x1, bottom,
-                                    fill=DANGER_BAND, outline="", stipple="gray25",
+                                    fill=ABOVE_THRESHOLD_BAND, outline="", stipple="gray25",
                                     tags="speed_overspeed")
 
         # The mean line and the over-limit part of the envelope go on top of
-        # the stippled band: under it, the band's 25 % veil turned the red area
-        # into a pink checkerboard and cut the line into dashes.
+        # the stippled band: under it, the band's 25 % veil turned the filled
+        # area into a checkerboard and cut the line into dashes.
         self._draw_envelope_marks(runs, left, y_for)
 
-        # Dashed red limit line on top of the trace (and of its red overlay),
-        # so "the profile crossed the limit" is always readable.
+        # Dashed threshold line on top of the trace (and of its overlay), so
+        # "the profile crossed the threshold" is always readable.
         limit_y = y_for(self._speed_limit)
         canvas.create_line(left, limit_y, width - right, limit_y,
-                           fill=DANGER_STRONG, dash=(6, 4), width=2,
+                           fill=ABOVE_THRESHOLD, dash=(6, 4), width=2,
                            tags="speed_limit_line")
 
-        # Overspeeding event markers (red dots from file data)
+        # Overspeeding events the unit recorded (dots from the file's data)
         self._oes_dots = []
         for evt in self._overspeeding_events:
             ts = evt.get("begin", "")
@@ -688,7 +797,7 @@ class DetailedSpeedChart(ttk.Frame):
             y_center = y_for(evt_speed)
             r = 4
             canvas.create_oval(x - r, y_center - r, x + r, y_center + r,
-                               fill=DANGER_STRONG, outline=WHITE, width=1,
+                               fill=RECORDED_EVENT, outline=WHITE, width=1,
                                tags="speed_oes")
             self._oes_dots.append((x, y_center, evt))
 
@@ -744,12 +853,13 @@ class DetailedSpeedChart(ttk.Frame):
         """Draw what has to stay readable on top of the fill and the band.
 
         Per run: the part of the envelope above the speed limit as a solid
-        :data:`DANGER` overlay clipped at the limit line, then the column means
-        as a 2 px line — :data:`DANGER` where the mean itself is over the
-        limit, :data:`ACCENT` otherwise. A column that merely *contains* a peak
-        stays blue: colouring it red painted red streaks down to 50 km/h on a
-        steep minute, which read as "50 km/h is over the limit". The red
-        sliver above the line is what says the profile crossed it. One colour
+        :data:`ABOVE_THRESHOLD` overlay clipped at the limit line, then the
+        column means as a 2 px line — :data:`ABOVE_THRESHOLD` where the mean
+        itself is over the limit, :data:`ACCENT` otherwise. A column that
+        merely *contains* a peak stays blue: colouring it painted streaks down
+        to 50 km/h on a steep minute, which read as "50 km/h is over the
+        limit". The sliver above the line is what says the profile crossed
+        it. One colour
         change is one canvas item: a full day fills every column, and one
         segment per column would be thousands of items.
 
@@ -766,7 +876,7 @@ class DetailedSpeedChart(ttk.Frame):
             if len(run) == 1:
                 # One isolated column: zoomed in far enough that samples are
                 # pixels apart, the mean dot is what keeps the sample visible.
-                colour = DANGER if run[0].mean > self._speed_limit else ACCENT
+                colour = ABOVE_THRESHOLD if run[0].mean > self._speed_limit else ACCENT
                 canvas.create_line(xs[0], y_for(run[0].low), xs[0],
                                    y_for(run[0].high), fill=colour, width=2,
                                    tags="speed_sample")
@@ -776,13 +886,13 @@ class DetailedSpeedChart(ttk.Frame):
                 continue
             if any(entry.over_limit for entry in run):
                 # Only the sliver above the limit: the upper edge clipped to
-                # the limit line, so a column that dips below the limit adds no
-                # red at all, and nothing under the limit turns red.
+                # the limit line, so a column that dips below the limit adds
+                # nothing, and nothing under the limit changes colour.
                 over = []
                 for x, entry in zip(xs, run, strict=False):
                     over.extend((x, y_for(max(entry.high, self._speed_limit))))
                 over.extend((xs[-1], limit_y, xs[0], limit_y))
-                canvas.create_polygon(*over, fill=DANGER, outline="",
+                canvas.create_polygon(*over, fill=ABOVE_THRESHOLD, outline="",
                                       tags="speed_over_limit")
             # The mean line is red only where it is above the limit, and a
             # segment that crosses the line is split at the crossing: colouring
@@ -794,7 +904,7 @@ class DetailedSpeedChart(ttk.Frame):
                 x2, y2 = xs[index + 1], ys_mean[index + 1]
                 m1, m2 = run[index].mean, run[index + 1].mean
                 if (m1 > self._speed_limit) == (m2 > self._speed_limit):
-                    colour = DANGER if m1 > self._speed_limit else ACCENT
+                    colour = ABOVE_THRESHOLD if m1 > self._speed_limit else ACCENT
                     current = segments[-1] if segments and segments[-1][0] == colour else None
                     if current is None:
                         segments.append([colour, [x1, y1, x2, y2]])
@@ -805,8 +915,8 @@ class DetailedSpeedChart(ttk.Frame):
                 ratio = ((self._speed_limit - m1) / (m2 - m1))
                 cross_x = x1 + (x2 - x1) * ratio
                 above_first = m1 > self._speed_limit
-                first_colour = DANGER if above_first else ACCENT
-                second_colour = ACCENT if above_first else DANGER
+                first_colour = ABOVE_THRESHOLD if above_first else ACCENT
+                second_colour = ACCENT if above_first else ABOVE_THRESHOLD
                 segments.append([first_colour, [x1, y1, cross_x, limit_y]])
                 segments.append([second_colour, [cross_x, limit_y, x2, y2]])
             for colour, coords in segments:
@@ -926,7 +1036,7 @@ class DetailedSpeedChart(ttk.Frame):
             dot_py = dot_y - speed * dot_h / dot_ceiling
             r = 4
             self.canvas.create_oval(dot_x - r, dot_py - r, dot_x + r, dot_py + r,
-                                    fill=DANGER if speed > self._speed_limit else ACCENT,
+                                    fill=ABOVE_THRESHOLD if speed > self._speed_limit else ACCENT,
                                     outline=WHITE, width=1, tags="speed_hover")
         label_x = min(event.x + 12, self.canvas.winfo_width() - 190)
         label_y = max(event.y - 24, 4)

@@ -211,9 +211,6 @@ msgstr "(sem alterações)"
 msgid "(not a semantic decoding rate)"
 msgstr "(não é uma taxa de descodificação semântica)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Atividade"
 
@@ -655,9 +652,6 @@ msgstr "Fora do âmbito — Início"
 msgid "Out of scope — End"
 msgstr "Fora do âmbito — Fim"
 
-msgid "Overspeed events"
-msgstr "Eventos de excesso de velocidade"
-
 msgid "Overspeeding"
 msgstr "Excesso de velocidade"
 
@@ -783,9 +777,6 @@ msgstr "O ficheiro pode estar incompleto ou corrompido.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Hora"
-
-msgid "Time >90 km/h"
-msgstr "Tempo >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Versão do software"
 
 msgid "Specific Conditions"
 msgstr "Condições específicas"
-
-msgid "Speed Limit"
-msgstr "Limite de velocidade"
 
 msgid "Speeds Sample"
 msgstr "Amostra de velocidades"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} sem registos (cartão não inserido, ou dias em falta). Lido como um único repouso longo, ou como nenhum repouso, esse tempo não cumpre a regra; lido como dois repousos semanais separados por uma atividade curta, pode cumpri-la. Os dados do cartão não permitem decidir: verifique com outras provas (por exemplo, uma entrada manual ou a declaração do condutor)."
+
+msgid "Legal notice"
+msgstr "Aviso legal"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Este programa não é um software de controlo oficial e o que apresenta não tem valor legal. A referência é o descarregamento .ddd original."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "O DDD Tachograph Reader é software de código aberto. Não é um software de controlo oficial e o que mostra não tem valor legal: mostra o que o programa descodificou do ficheiro. A referência é o descarregamento .ddd original."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Quando o programa avalia os dados, o resultado é indicativo e não é uma determinação legal. Algumas disposições não são avaliadas, e períodos não registados podem tornar um resultado indeterminado («A verificar»)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Para questões jurídicas, consulte os textos oficiais no EUR-Lex: Regulamento (CE) n.º 561/2006 e Regulamento (UE) n.º 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Tempo acima de 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Períodos acima de 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Acima de 90 km/h"
+
+msgid "Periods"
+msgstr "Períodos"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Excessos de velocidade registados pelo aparelho"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Velocidade autorizada {speed} km/h (calibração)"
+
+msgid "Reference {speed} km/h"
+msgstr "Referência {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Limiar fixo de 90 km/h escolhido pelo programa; não é o limite de velocidade deste veículo nem desta estrada."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Velocidade definida na última calibração; não é um limite de velocidade da estrada."

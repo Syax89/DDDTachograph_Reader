@@ -661,6 +661,23 @@ class _SummaryHeader(tuple):
         return row
 
 
+class _JudgedValue(str):
+    """A summary value that carries a judgment the program computed (P-2b).
+
+    The calibration status ("EXPIRED (N days ago)", "Due in N days") is
+    computed against today and can read as a legal status. The value marks
+    itself, so the section that shows it gets the note
+    (:func:`app.gui_notice.note_shown`) wherever the row ends up; it is still a
+    plain string to every renderer and test.
+    """
+
+
+def _shows_judgment(rows):
+    """Whether any row of a summary page carries a :class:`_JudgedValue`."""
+    return any(isinstance(row, tuple) and len(row) > 1 and isinstance(row[1], _JudgedValue)
+               for row in rows or ())
+
+
 def _kv_rows(d):
     """Convert a dict to (Field, Value) rows, flattening nested dicts one level.
 
@@ -2130,6 +2147,20 @@ class HelpWindow(tk.Toplevel):
 
         body = tk.Frame(self, background=SURFACE_ALT, padx=_px(18), pady=_px(16))
         body.pack(fill=tk.BOTH, expand=True)
+        # Help › Legal notice (P-2b): on Windows and Linux "Help" is this
+        # window, so the notice is one click away here, first, by keyboard
+        # too (the macOS Help menu has the same item).
+        self.legal_notice_button = None
+        show_notice = getattr(parent, "_show_legal_notice", None)
+        if show_notice is not None:
+            from app.gui_notice import legal_notice_label
+
+            def show():
+                self._on_close()
+                show_notice()
+            self.legal_notice_button = ttk.Button(body, text=legal_notice_label(),
+                                                  command=show)
+            self.legal_notice_button.pack(anchor=tk.W, pady=(0, _px(12)))
         self.about_label = ttk.Label(body, text=about_text(), justify=tk.LEFT,
                                      font=FONT_BODY, wraplength=_px(520))
         self.about_label.pack(anchor=tk.W, fill=tk.X)

@@ -211,9 +211,6 @@ msgstr "(geen wijzigingen)"
 msgid "(not a semantic decoding rate)"
 msgstr "(geen semantische decodeersnelheid)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Activiteit"
 
@@ -655,9 +652,6 @@ msgstr "Buiten toepassingsgebied — begin"
 msgid "Out of scope — End"
 msgstr "Buiten toepassingsgebied — einde"
 
-msgid "Overspeed events"
-msgstr "Snelheidsovertredingen"
-
 msgid "Overspeeding"
 msgstr "Snelheidsovertreding"
 
@@ -783,9 +777,6 @@ msgstr "Het bestand is mogelijk onvolledig of beschadigd.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Tijd"
-
-msgid "Time >90 km/h"
-msgstr "Tijd >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Softwareversie"
 
 msgid "Specific Conditions"
 msgstr "Specifieke voorwaarden"
-
-msgid "Speed Limit"
-msgstr "Snelheidslimiet"
 
 msgid "Speeds Sample"
 msgstr "Snelheidsmonster"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} zonder registraties (kaart niet ingevoerd, of ontbrekende dagen). Gelezen als één lange rust, of als geen rust, voldoet deze tijd niet aan de regel; gelezen als twee wekelijkse rusttijden met een korte activiteit ertussen, kan hij eraan voldoen. De kaartgegevens kunnen dit niet beslissen: controleer met ander bewijs (bijvoorbeeld een handmatige invoer of de verklaring van de bestuurder)."
+
+msgid "Legal notice"
+msgstr "Juridische kennisgeving"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Dit programma is geen officiële controlesoftware en wat het toont, heeft geen juridische waarde. De oorspronkelijke .ddd-download is de referentie."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader is opensourcesoftware. Het is geen officiële controlesoftware en wat het toont, heeft geen juridische waarde: het toont wat het programma uit het bestand heeft gedecodeerd. De oorspronkelijke .ddd-download is de referentie."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Waar het programma de gegevens beoordeelt, is het resultaat indicatief en geen juridische vaststelling. Sommige bepalingen worden niet beoordeeld, en niet-geregistreerde perioden kunnen een resultaat onbepaald maken (“Te controleren”)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Zie voor juridische vragen de officiële teksten op EUR-Lex: Verordening (EG) nr. 561/2006 en Verordening (EU) nr. 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Tijd boven 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Perioden boven 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Boven 90 km/h"
+
+msgid "Periods"
+msgstr "Perioden"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Snelheidsovertredingen geregistreerd door het apparaat"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Toegestane snelheid {speed} km/h (kalibratie)"
+
+msgid "Reference {speed} km/h"
+msgstr "Referentie {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Vaste drempel van 90 km/h gekozen door het programma; niet de snelheidslimiet van dit voertuig of deze weg."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Snelheid ingesteld bij de laatste kalibratie; geen snelheidslimiet van de weg."

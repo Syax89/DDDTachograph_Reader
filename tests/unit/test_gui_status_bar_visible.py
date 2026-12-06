@@ -1,9 +1,9 @@
-"""The status bar, its integrity link and the legal notice never leave the window.
+"""The status bar, its integrity link and the results' note never leave the window.
 
 The Reg. 561/2006 panel (P-5) grows with its text, up to
 ``PANEL_MAX_LINES``. A tall panel must shrink the table, never push the status
-bar — and its link to the integrity warnings — or the legal notice (P-2) out
-of the window. Checked at the window's minimum size and at 860 px of height,
+bar — and its link to the integrity warnings — or the note under the results
+(P5-11 and its link, P-2b) out of the window. Checked at the window's minimum size and at 860 px of height,
 with the panel at its tallest. Synthetic data only.
 """
 import time
@@ -94,7 +94,7 @@ def _assert_on_screen(app, widget, what):
 
 
 @pytest.mark.parametrize("size", ["minimum", "860"])
-def test_a_tall_561_panel_leaves_the_status_bar_and_the_notice_on_screen(explorer, size):
+def test_a_tall_561_panel_leaves_the_status_bar_and_the_note_on_screen(explorer, size):
     app = explorer
     width, height = app.minsize()
     if size == "860":
@@ -114,4 +114,5 @@ def test_a_tall_561_panel_leaves_the_status_bar_and_the_notice_on_screen(explore
     assert app.integrity_banner.cget("text"), "the sample shows no integrity warning"
     _assert_on_screen(app, app.status.master, "the status bar")
     _assert_on_screen(app, app.integrity_banner, "the integrity warnings link")
-    _assert_on_screen(app, app.notice_bar, "the legal notice (P-2)")
+    _assert_on_screen(app, app._judgment_note, "the note under the results (P-2b)")
+    _assert_on_screen(app, app._judgment_note.link, "the note's link")

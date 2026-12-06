@@ -211,9 +211,6 @@ msgstr "(engar breytingar)"
 msgid "(not a semantic decoding rate)"
 msgstr "(ekki afkóðunarhlutfall að merkingu)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Virkni"
 
@@ -655,9 +652,6 @@ msgstr "Utan gildissviðs — upphaf"
 msgid "Out of scope — End"
 msgstr "Utan gildissviðs — endir"
 
-msgid "Overspeed events"
-msgstr "Ofhraðaatburðir"
-
 msgid "Overspeeding"
 msgstr "Ofhraði"
 
@@ -783,9 +777,6 @@ msgstr "Skráin gæti verið ófullnægjandi eða skemmd.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Tími"
-
-msgid "Time >90 km/h"
-msgstr "Tími >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Hugbúnaðarútgáfa"
 
 msgid "Specific Conditions"
 msgstr "Sérstök skilyrði"
-
-msgid "Speed Limit"
-msgstr "Hraðatakmörk"
 
 msgid "Speeds Sample"
 msgstr "Sýnishorn hraða"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} mín."
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef þessi tími er talinn ein löng hvíld, eða engin hvíld, er reglan ekki uppfyllt; ef hann er talinn tvær vikulegar hvíldir með stuttri athöfn á milli getur hún verið uppfyllt. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum (til dæmis handvirkri færslu eða yfirlýsingu ökumannsins)."
+
+msgid "Legal notice"
+msgstr "Lagaleg tilkynning"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Þetta forrit er ekki opinber eftirlitshugbúnaður og það sem það sýnir hefur ekkert lagalegt gildi. Upprunalega .ddd-niðurhalið er viðmiðið."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader er opinn hugbúnaður. Þetta er ekki opinber eftirlitshugbúnaður og það sem hann sýnir hefur ekkert lagalegt gildi: hann sýnir það sem forritið afkóðaði úr skránni. Upprunalega .ddd-niðurhalið er viðmiðið."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Þar sem forritið metur gögnin er niðurstaða þess aðeins leiðbeinandi og ekki lagalegur úrskurður. Sum ákvæði eru ekki metin og tímabil sem ekki voru skráð geta gert niðurstöðu óákveðna („Þarf að athuga“)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Um lagaleg álitaefni vísast til opinberu textanna á EUR-Lex: reglugerð (EB) nr. 561/2006 og reglugerð (ESB) nr. 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Tími yfir 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Tímabil yfir 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Yfir 90 km/h"
+
+msgid "Periods"
+msgstr "Tímabil"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Ofhraðaatburðir skráðir af tækinu"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Leyfður hraði {speed} km/h (kvörðun)"
+
+msgid "Reference {speed} km/h"
+msgstr "Viðmið {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Fastur þröskuldur 90 km/h sem forritið valdi; ekki hámarkshraði þessa ökutækis eða þessa vegar."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Hraði stilltur við síðustu kvörðun; ekki hámarkshraði vegarins."

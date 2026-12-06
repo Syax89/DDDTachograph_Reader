@@ -211,9 +211,6 @@ msgstr "(pa ndryshime)"
 msgid "(not a semantic decoding rate)"
 msgstr "(nuk është normë semantike dekodimi)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Aktiviteti"
 
@@ -655,9 +652,6 @@ msgstr "Jashtë fushës — Fillimi"
 msgid "Out of scope — End"
 msgstr "Jashtë fushës — Fundi"
 
-msgid "Overspeed events"
-msgstr "Ngjarjet e tejkalimit të shpejtësisë"
-
 msgid "Overspeeding"
 msgstr "Tejkalim shpejtësie"
 
@@ -783,9 +777,6 @@ msgstr "Skedari mund të jetë jo i plotë ose i dëmtuar.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Ora"
-
-msgid "Time >90 km/h"
-msgstr "Kohë >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Versioni i softuerit"
 
 msgid "Specific Conditions"
 msgstr "Kushte të veçanta"
-
-msgid "Speed Limit"
-msgstr "Kufiri i shpejtësisë"
 
 msgid "Speeds Sample"
 msgstr "Shembulli i shpejtësive"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Periudhë pa regjistrime: {duration} (karta nuk ishte e vendosur ose mungojnë ditë). Nëse kjo kohë lexohet si një pushim i gjatë, ose si mungesë pushimi, rregulla nuk respektohet; nëse lexohet si dy pushime javore të ndara nga një veprimtari e shkurtër, mund të respektohet. Të dhënat e kartës nuk mund ta përcaktojnë këtë: kontrolloni me prova të tjera (për shembull një regjistrim manual ose deklaratën e drejtuesit)."
+
+msgid "Legal notice"
+msgstr "Njoftim ligjor"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Ky program nuk është softuer zyrtar kontrolli dhe ajo që shfaq nuk ka vlerë ligjore. Referencë është shkarkimi origjinal .ddd."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader është softuer me burim të hapur. Nuk është softuer zyrtar kontrolli dhe ajo që shfaq nuk ka vlerë ligjore: tregon atë që programi ka deshifruar nga skedari. Referencë është shkarkimi origjinal .ddd."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Kur programi vlerëson të dhënat, rezultati i tij është vetëm tregues dhe nuk është përcaktim ligjor. Disa dispozita nuk vlerësohen, dhe periudhat e paregjistruara mund ta bëjnë një rezultat të papërcaktuar («Për verifikim»)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Për çështje ligjore shihni tekstet zyrtare në EUR-Lex: Rregullorja (KE) nr. 561/2006 dhe Rregullorja (BE) nr. 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Kohë mbi 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Periudha mbi 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Mbi 90 km/h"
+
+msgid "Periods"
+msgstr "Periudha"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Tejkalime shpejtësie të regjistruara nga pajisja"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Shpejtësi e autorizuar {speed} km/h (kalibrim)"
+
+msgid "Reference {speed} km/h"
+msgstr "Referencë {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Prag fiks prej 90 km/h i zgjedhur nga programi; nuk është kufiri i shpejtësisë së këtij mjeti ose të kësaj rruge."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Shpejtësi e vendosur në kalibrimin e fundit; nuk është kufi shpejtësie i rrugës."
