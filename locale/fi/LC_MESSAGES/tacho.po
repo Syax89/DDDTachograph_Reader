@@ -2958,6 +2958,24 @@ msgstr "Ei määritetty"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Kortti ei tallenna kuljetuksen tyyppiä. Valinta sulkee pois vain toisen alan poikkeukset; se ei osoita, että jokin poikkeus soveltuu."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (ajopiirturin aika)"
+
+msgid "Weeks in:"
+msgstr "Viikot aikavyöhykkeellä:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Viikko kestää maanantaista klo 00:00 sunnuntaihin klo 24:00 tällä aikavyöhykkeellä. Ajopiirturi tallentaa UTC-aikaa, eikä asetuksessa mainita aikavyöhykettä: viikon alun tai lopun lähellä oleva tulos voi poiketa."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "”{name}” ei ole aikavyöhyke, jonka analyysi tuntee. Valitse aikavyöhyke luettelosta tai kirjoita IANA-nimi, esimerkiksi Europe/Rome. Viikot lasketaan edelleen aikavyöhykkeellä {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Viimeksi tallennettu aikavyöhyke ”{name}” ei ole tunnettu tässä tietokoneessa: viikot lasketaan UTC-aikana."
+
+msgid "Weeks counted in {zone}."
+msgstr "Viikot laskettu aikavyöhykkeellä {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

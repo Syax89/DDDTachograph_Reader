@@ -3,15 +3,17 @@
 The Daily Activities dashboard of a driver card shows the results of
 :func:`core.analysis.regulation_561.analyse_result` — the analysis of the CLI
 and the exports — in a "Reg. 561/2006" column, two KPI cards and a panel under
-the table that explains the selected day's results. A menu chooses the
-transport type; the analysis then runs again on a worker thread. A
-vehicle-unit file gets one sentence instead (P5-15).
+the table that explains the selected day's results. Two menus choose the
+transport type and the time zone the weeks are counted in (F05); the analysis
+then runs again on a worker thread. A vehicle-unit file gets one sentence
+instead (P5-15).
 
 The data and the texts are in :mod:`app.gui_regulation` (no Tk); this mixin
 builds the widgets. ``TachoExplorer`` inherits it from :class:`RegulationMixin`.
 """
 
 from app import gui_regulation as reg
+from app import i18n
 from app.gui_notice import DAILY_ACTIVITIES, note_shown
 from app.gui_base import (
     BORDER,
@@ -45,20 +47,40 @@ class RegulationMixin:
     """The 561 results of the Daily Activities dashboard: state, menu and panel."""
 
     # ── The analysis of the open file ────────────────────────────────────
+    def _week_zone(self):
+        """The time zone the weeks are counted in: the one saved last time, else UTC.
+
+        A saved name this computer does not know is not used: the weeks are
+        counted in UTC and the menu says why (:meth:`_build_week_menu`).
+        """
+        zone = self.__dict__.get("_week_timezone")
+        if zone is None:
+            saved = i18n.saved_week_timezone()
+            try:
+                zone = reg.checked_zone(saved)
+            except ValueError:
+                zone = reg.UTC
+                self._week_zone_problem = reg.saved_zone_error(saved)
+            self._week_timezone = zone
+        return zone
+
     def _set_regulation(self, data):
         """Hold the 561 analysis of a newly loaded file, transport "Not specified".
 
         The load thread has normally run it already (``_parse_worker``). For
         a result loaded another way nothing is analysed here, on the window's
         thread: the Daily Activities dashboard runs the analysis on its own
-        worker thread when it needs it (E03).
+        worker thread when it needs it (E03). The reports are kept by time
+        zone, then by transport type; ``reports`` is the chosen zone's.
         """
         pending = self.__dict__.get("_regulation_from_worker")
         self._regulation_from_worker = None
+        zone = self._week_zone()
         reports = {}
-        if pending is not None and pending[0] is data:
+        if pending is not None and pending[0] is data and pending[2] == zone:
             reports[None] = pending[1]
-        self._regulation = {"data": data, "transport": None, "reports": reports}
+        self._regulation = {"data": data, "transport": None, "zone": zone,
+                            "zones": {zone: reports}, "reports": reports}
 
     def _regulation_state(self, data):
         """The 561 state of *data* (reports by transport type, the chosen one)."""
@@ -96,17 +118,53 @@ class RegulationMixin:
         state["transport"] = transport
         self._redraw_regulation(state)
 
+    def _choose_week_zone(self, name):
+        """Count the weeks in *name*; ``False`` (and a message) when it is not a zone.
+
+        A valid choice is saved for the next session and the dashboard is
+        drawn again (the analysis runs on a worker thread, as for the
+        transport type). A name the analysis refuses changes nothing: the menu
+        goes back to the zone in use and says why, beside it.
+        """
+        current = self._week_zone()
+        try:
+            zone = reg.checked_zone(name)
+        except ValueError:
+            self._show_zone_error(reg.zone_error(str(name).strip(), current))
+            menu = self.__dict__.get("_week_menu")
+            if menu is not None:
+                menu.set(reg.zone_display(current))
+            return False
+        self._week_zone_problem = None
+        self._show_zone_error(None)
+        menu = self.__dict__.get("_week_menu")
+        if menu is not None:
+            menu.set(reg.zone_display(zone))
+        if zone == current:
+            return True
+        self._week_timezone = zone
+        i18n.save_week_timezone(zone)
+        state = self.__dict__.get("_regulation")
+        if state is not None:
+            state["zone"] = zone
+            state["reports"] = state["zones"].setdefault(zone, {})
+            self._redraw_regulation(state)
+        return True
+
     def _redraw_regulation(self, state):
         """Rebuild the dashboard if it shows the file *state* belongs to."""
         data = self.__dict__.get("_dashboard_data")
         activity_list = self.__dict__.get("_dashboard_activity_list")
         if data is not state["data"] or activity_list is None:
             return
-        menu = self.__dict__.get("_transport_menu")
-        had_focus = menu is not None and self.focus_get() is menu
+        focused = None
+        for name in ("_transport_menu", "_week_menu"):
+            menu = self.__dict__.get(name)
+            if menu is not None and self.focus_get() is menu:
+                focused = name
         self._show_daily_summary(activity_list, data)
-        menu = self.__dict__.get("_transport_menu")
-        if had_focus and menu is not None:
+        menu = self.__dict__.get(focused) if focused else None
+        if menu is not None:
             menu.focus_set()
 
     # ── The widgets ──────────────────────────────────────────────────────
@@ -149,6 +207,72 @@ class RegulationMixin:
             widget.bind("<Leave>", hide, add="+")
         menu.bind("<FocusIn>", show, add="+")
         menu.bind("<FocusOut>", lambda _e: tip.place_forget(), add="+")
+        self._build_week_menu(frame)
+
+    def _build_week_menu(self, frame):
+        """"Weeks in:" beside the transport type (F05): UTC, a listed zone, or a typed one."""
+        label = ttk.Label(frame, text=reg.zone_label())
+        label.pack(side=tk.LEFT, padx=(_px(16), 0))
+        names = reg.zone_names()
+        menu = ttk.Combobox(frame, values=names, width=max(len(n) for n in names) + 2)
+        menu.set(reg.zone_display(self._week_zone()))
+        menu.pack(side=tk.LEFT, padx=(6, 0))
+        self._week_menu = menu
+        error = tk.Label(self.table, text="", bg=SURFACE, fg=DANGER, font=FONT_SMALL,
+                         justify=tk.LEFT, anchor="w", wraplength=_px(640))
+        self._zone_error_label = error
+        problem = self.__dict__.get("_week_zone_problem")
+        if problem:
+            self._show_zone_error(problem)
+
+        def chosen(_event=None):
+            menu.selection_clear()
+            self._choose_week_zone(menu.get())
+        menu.bind("<<ComboboxSelected>>", chosen)
+        menu.bind("<Return>", chosen)
+        menu.bind("<KP_Enter>", chosen)
+
+        def left(_event=None):
+            # A name typed and left without Enter is not a choice: the menu
+            # shows the zone in use again.
+            tip.place_forget()
+            menu.set(reg.zone_display(self._week_zone()))
+        tip = tk.Label(self.table, text=reg.zone_tip(), bg=TOOLTIP_BG, fg=TOOLTIP_FG,
+                       font=FONT_SMALL, justify=tk.LEFT, relief=tk.FLAT,
+                       highlightthickness=1, highlightbackground=TOOLTIP_BORDER,
+                       padx=6, pady=3, wraplength=_px(420))
+        self._week_tip = tip
+
+        def show(_event=None):
+            tip.place(in_=menu, relx=0, rely=1.0, y=_px(4))
+            tip.lift()
+
+        def hide(_event=None):
+            if self.focus_get() is not menu:
+                tip.place_forget()
+        for widget in (menu, label):
+            widget.bind("<Enter>", show, add="+")
+            widget.bind("<Leave>", hide, add="+")
+        menu.bind("<FocusIn>", show, add="+")
+        menu.bind("<FocusOut>", left, add="+")
+
+    def _show_zone_error(self, text):
+        """Show *text* under the menus (red), or hide the line when ``None``."""
+        label = self.__dict__.get("_zone_error_label")
+        if label is None:
+            return
+        try:
+            if text:
+                label.config(text=text)
+                frame = self.__dict__.get("_transport_frame")
+                where = {"after": frame} if frame is not None else {
+                    "before": self.table.tv.master}
+                label.pack(fill=tk.X, padx=8, pady=(0, 4), **where)
+            else:
+                label.config(text="")
+                label.pack_forget()
+        except tk.TclError:
+            pass
 
     def _build_regulation_panel(self):
         """The explanation panel under the table (read-only, focusable text)."""
@@ -195,6 +319,10 @@ class RegulationMixin:
             text.insert(tk.END, heading, (status, "gap") if i else (status,))
             for paragraph in paragraphs:
                 text.insert(tk.END, "\n" + paragraph, ("body",))
+        state = self.__dict__.get("_regulation") or {}
+        line = reg.zone_line(found, state.get("zone", reg.UTC))
+        if line:
+            text.insert(tk.END, "\n" + line, ("body", "gap"))
         text.configure(state=tk.DISABLED)
         text.yview_moveto(0)
         self._regulation_shown = found
@@ -263,7 +391,8 @@ class RegulationMixin:
 
     def _cleanup_regulation_view(self):
         """Drop the 561 widgets with the dashboard they belong to."""
-        for name in ("_transport_tip", "_transport_frame", "_regulation_frame"):
+        for name in ("_transport_tip", "_week_tip", "_zone_error_label", "_transport_frame",
+                     "_regulation_frame"):
             widget = self.__dict__.get(name)
             if widget is not None:
                 try:
@@ -279,6 +408,7 @@ class RegulationMixin:
                 pass
         self._regulation_select_bind = None
         self._transport_menu = None
+        self._week_menu = None
         self._regulation_text = None
         self._regulation_rows = {}
         self._regulation_shown = None

@@ -2958,6 +2958,24 @@ msgstr "Non specificato"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "La carta non registra il tipo di trasporto. Sceglierlo esclude solo le deroghe dell'altro settore; non dimostra che una deroga si applichi."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (ora del tachigrafo)"
+
+msgid "Weeks in:"
+msgstr "Settimane in:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "La settimana va dal lunedì alle 00:00 alla domenica alle 24:00 nel fuso scelto. Il tachigrafo registra in UTC e il Regolamento non indica un fuso: un risultato vicino all'inizio o alla fine di una settimana può cambiare."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "«{name}» non è un fuso orario che l'analisi conosce. Sceglierne uno dall'elenco, o scrivere un nome IANA come Europe/Rome. Le settimane restano contate in {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Il fuso orario salvato l'ultima volta, «{name}», non è noto su questo computer: le settimane sono contate in UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Settimane contate in {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

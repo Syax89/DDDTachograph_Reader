@@ -2960,6 +2960,24 @@ msgstr "Не указано"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Карта не записывает вид перевозки. Выбор лишь исключает отступления для другого сектора; он не доказывает, что отступление применяется."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (время тахографа)"
+
+msgid "Weeks in:"
+msgstr "Недели в:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Неделя длится с понедельника 00:00 до воскресенья 24:00 в этом часовом поясе. Тахограф записывает время в UTC, а Регламент не указывает часовой пояс: результат вблизи начала или конца недели может отличаться."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "«{name}» — не часовой пояс, известный анализу. Выберите пояс из списка или введите имя IANA, например Europe/Rome. Недели по-прежнему считаются в {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Часовой пояс, сохранённый в прошлый раз, «{name}», неизвестен на этом компьютере: недели считаются в UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Недели считаются в {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} ч"
 

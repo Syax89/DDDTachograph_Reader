@@ -2960,6 +2960,24 @@ msgstr "Nenurodyta"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Kortelė neregistruoja vežimo rūšies. Ją pasirinkus tik atmetamos kito sektoriaus nukrypti leidžiančios nuostatos; tai neįrodo, kad kuri nors nukrypti leidžianti nuostata taikoma."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (tachografo laikas)"
+
+msgid "Weeks in:"
+msgstr "Savaitės juostoje:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Savaitė trunka nuo pirmadienio 00:00 iki sekmadienio 24:00 šioje laiko juostoje. Tachografas registruoja UTC laiku, o reglamente laiko juosta nenurodyta: rezultatas savaitės pradžioje ar pabaigoje gali skirtis."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "„{name}“ nėra laiko juosta, kurią žino analizė. Pasirinkite juostą iš sąrašo arba įrašykite IANA pavadinimą, pavyzdžiui, Europe/Rome. Savaitės toliau skaičiuojamos {zone} laiku."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Paskutinį kartą išsaugota laiko juosta „{name}“ šiame kompiuteryje nežinoma: savaitės skaičiuojamos UTC laiku."
+
+msgid "Weeks counted in {zone}."
+msgstr "Savaitės skaičiuotos {zone} laiku."
+
 msgid "{hours} h"
 msgstr "{hours} val."
 
