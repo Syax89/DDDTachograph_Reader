@@ -96,6 +96,17 @@
   rests with a short activity between them, would meet the rule: the result is
   indeterminate (cause "unrecorded_split"), and the explanation says so. No
   other status changes.
+- **Reduced daily rests and unrecorded time.** The analysis no longer reports
+  an infringement of art. 8(4) (more than three reduced daily rests between two
+  weekly rests) when a reading of the unrecorded time other than "all rest" or
+  "all not rest" would count no such rest: the result is indeterminate (cause
+  "unrecorded_split_daily"), and the explanation says so. Where too many
+  readings would have to be tried, the result is also left indeterminate.
+- **One derogation per pair of weeks.** The "two consecutive reduced weekly
+  rests" derogation of art. 8(6) now lifts a pair of weeks only if every pair
+  of weeks it relieves meets the four-week condition, not only the pair
+  reported. A result that relied on relieving another pair is an infringement
+  again (or carries the other derogation that applies).
 - **Partial vehicle-unit days in File Structure.** The daily overview now
   uses the same recorded cutoff as Daily Activities, instead of counting
   activity past the end of the last recorded day.

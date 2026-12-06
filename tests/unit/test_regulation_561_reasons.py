@@ -46,6 +46,8 @@ def _two_reduced():
     return make_days(blocks, start=SUNDAY_BEFORE, pad="WORK")
 
 
+#: A duty day of 8 h 45 min (drive, 45 min break, drive).
+_DUTY = [("DRIVE", 255), ("REST", 45), ("DRIVE", 225)]
 FERRY = LEAD + duty(540) + [("REST", 330), ("DRIVE", 30), ("REST", 360)] + duty(540) + [("REST", 3000)]
 CROSSING = [condition(16 * 60, CROSSING_BEGIN), condition(21 * 60 + 10, CROSSING_END)]
 OUT_DAY = LEAD + [("DRIVE", 270), ("REST", 45), ("DRIVE", 270), ("REST", 45), ("DRIVE", 120)]
@@ -79,6 +81,13 @@ SCENARIOS = {
     "unrecorded_split": (_card(make_days(_fill(9 * 1440) + [("REST", 1200), ("UNKNOWN", 1800), ("REST", 1500)]
                                          + _fill(5 * 1440 - 4500), pad="WORK")), "goods",
                          {r561.REASON_UNRECORDED, r561.REASON_SPLIT_REST}),
+    # Three reduced daily rests, then 20 h unrecorded and 3 h unrecorded: read all as rest or all as not
+    # rest, a fourth reduced rest; with a minute of activity in the 20 h, none (art. 8(4)).
+    "unrecorded_split_daily": (_card(make_days(
+        [("WORK", 60), ("REST", 2880)] + _DUTY + [("REST", 540)] + _DUTY + [("REST", 540)] + _DUTY
+        + [("UNKNOWN", 1200)] + _DUTY + [("REST", 540), ("DRIVE", 255), ("UNKNOWN", 180), ("DRIVE", 225),
+                                         ("REST", 540)] + _DUTY + [("REST", 540)] + _DUTY
+        + [("REST", 3150)], pad="WORK")), "goods", {r561.REASON_UNRECORDED, r561.REASON_SPLIT_DAILY_REST}),
     "five_crossing_interruptions": (
         _card(make_days(LEAD + duty(540) + [("REST", 220), ("DRIVE", 20)] * 5 + [("REST", 220)] + duty(540)
                         + [("REST", 3000)]),

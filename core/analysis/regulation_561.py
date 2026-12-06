@@ -129,6 +129,7 @@ from __future__ import annotations
 
 from bisect import bisect_right
 from datetime import date, datetime, timezone
+from itertools import product
 from math import prod
 from typing import Iterable, NamedTuple
 
@@ -1019,18 +1020,21 @@ def _table_add(run, weeks, fixed, spanning, whole, sign):
             fixed[k][1] += sign * regular
 
 
-def _failing_pairs(fixed, spanning, to_judge, n, need_regular, upto=None, start=0):
+def _failing_pairs(fixed, spanning, to_judge, n, need_regular, upto=None, start=0, relief=()):
     """Pairs of weeks where no assignment of the spanning rests works (first failure first).
 
     A pair depends only on the pairs before it, so ``upto`` may stop the walk there.
     ``start`` may begin the walk at a pair that depends on nothing before it: no
-    rest crosses the boundary before it nor the one inside it.
+    rest crosses the boundary before it nor the one inside it. A pair in
+    ``relief`` needs no regular rest (a derogation may apply to that pair
+    alone); the others need one if ``need_regular``.
     """
     failed = set()
     states = _first_states(spanning, start)
     last = n - 1 if upto is None else min(n - 1, upto + 1)
     for p in range(start, last):
-        states, failing = _pair_step(fixed, spanning, p in to_judge, p, states, n, need_regular)
+        states, failing = _pair_step(fixed, spanning, p in to_judge, p, states, n,
+                                     need_regular and p not in relief)
         if failing:
             failed.add(p)
     return failed
@@ -1041,22 +1045,30 @@ def _first_states(spanning, p):
     return {(None, here) for here in (("L", "R") if p in spanning else (None,))}
 
 
+def _pair_ok(fixed, spanning, p, before, after, need_regular):
+    """Whether pair ``p`` meets the rule, the spanning rests given as ``before`` (across
+    weeks p-1 | p) and ``after`` (across p+1 | p+2) say."""
+    count = fixed[p][0] + fixed[p + 1][0]
+    regular = fixed[p][1] + fixed[p + 1][1]
+    if before == "R":                           # the rest across weeks p-1 | p, given to week p
+        count, regular = count + 1, regular + spanning[p - 1]
+    if p in spanning:                           # across p | p+1: inside the pair either way
+        count, regular = count + 1, regular + spanning[p]
+    if after == "L":                            # across p+1 | p+2, given to week p+1
+        count, regular = count + 1, regular + spanning[p + 1]
+    return count >= WEEKLY_RESTS_PER_TWO_WEEKS and (regular >= 1 or not need_regular)
+
+
+def _following(spanning, p, n):
+    """The choices at the boundary p+1 | p+2 that the pair after ``p`` shares with it."""
+    return (("L", "R") if p + 1 in spanning else (None,)) if p + 1 < n - 1 else (None,)
+
+
 def _pair_step(fixed, spanning, judge, p, states, n, need_regular):
     """One step of :func:`_failing_pairs`: the states after pair ``p``, and whether it fails."""
-    def pair_ok(before, after):
-        count = fixed[p][0] + fixed[p + 1][0]
-        regular = fixed[p][1] + fixed[p + 1][1]
-        if before == "R":                       # the rest across weeks p-1 | p, given to week p
-            count, regular = count + 1, regular + spanning[p - 1]
-        if p in spanning:                       # across p | p+1: inside the pair either way
-            count, regular = count + 1, regular + spanning[p]
-        if after == "L":                        # across p+1 | p+2, given to week p+1
-            count, regular = count + 1, regular + spanning[p + 1]
-        return count >= WEEKLY_RESTS_PER_TWO_WEEKS and (regular >= 1 or not need_regular)
-
-    following = (("L", "R") if p + 1 in spanning else (None,)) if p + 1 < n - 1 else (None,)
+    following = _following(spanning, p, n)
     reachable = {(here, after) for before, here in states for after in following
-                 if not judge or pair_ok(before, after)}
+                 if not judge or _pair_ok(fixed, spanning, p, before, after, need_regular)}
     if reachable:
         return reachable, False
     return {(here, after) for _, here in states for after in following}, True
@@ -1161,7 +1173,14 @@ def _weekly_rest(runs, t0, t1, transport=None, weekly=None):
 
     strict = failing_pairs(need_regular=True)
     relaxed = failing_pairs(need_regular=False)
-    for p in sorted(strict | relaxed):
+    # A pair a derogation may relieve of the regular rest: not passenger transport, and
+    # the four-week windows around it met (art. 8(6) third subparagraph).
+    allowed = set() if transport == TRANSPORT_PASSENGER or not strict else {
+        p for p in to_judge if not four_weeks_fail(p)}
+    # The pairs that still fail when only those pairs are relieved: one derogation
+    # cannot excuse a pair if the choices of art. 8(9) it needs fail another pair.
+    relieved = _failing_pairs(fixed, spanning, to_judge, n, True, relief=allowed)
+    for p in sorted(strict | relaxed | relieved):
         start, end = weeks[p], weeks[p] + 2 * _WEEK
         inside = [r for r in weekly if r.start < end and r.end > start]
         regular = [r for r in inside if _is_regular_weekly(r)]
@@ -1174,7 +1193,7 @@ def _weekly_rest(runs, t0, t1, transport=None, weekly=None):
             detail = (f"{len(inside)} weekly rest(s), {len(regular)} of them regular (45h), in the two weeks "
                       f"starting {_date_text(start)}; at least two are required, one of them regular.")
         why = ""
-        if p not in relaxed and transport != TRANSPORT_PASSENGER and not four_weeks_fail(p):
+        if p in allowed and p not in relieved and p not in relaxed:
             why = _WHY_TWO_REDUCED
         elif postponable and any(_overlap(s, e, start, end) for s, e in postponed):
             why = _WHY_TWELVE_DAYS
@@ -1191,6 +1210,10 @@ _SPLIT_GAP = 60
 #: _SplitReading._search, and also reaches further cuts).
 _SPLIT_LIMIT = 4096
 _SPLIT_CLEARED, _SPLIT_DEROGATION, _SPLIT_KEPT = "cleared", "derogation", "kept"
+#: How many pairs before a pair the split reading checks the derogation of the
+#: pairs it relieves (their four-week windows); the pairs further back are read
+#: as relieved wherever that helps, which leaves more results undecided, not fewer.
+_RELIEF_REACH = 2
 
 
 class _SplitReading:
@@ -1316,13 +1339,13 @@ class _SplitReading:
                 return k + 1
         return 0
 
-    def _near(self, p):
-        """Runs from two weeks before pair ``p`` to four weeks after its start: the
-        four-week windows around the pair lie there, and so does any late interval
-        of at most twelve 24-hour periods that overlaps the pair (art. 8(6a))."""
-        start = self.weeks[p]
+    def _near(self, p, reach=0):
+        """Runs from two weeks before pair ``p`` (or ``reach`` pairs before it) to four weeks
+        after its start: the four-week windows around the pair lie there, and so does any
+        late interval of at most twelve 24-hour periods that overlaps the pair (art. 8(6a))."""
+        start = self.weeks[max(p - reach, 0)]
         return [k for k, run in enumerate(self.runs)
-                if run.end > start - 2 * _WEEK and run.start < start + 4 * _WEEK]
+                if run.end > start - 2 * _WEEK and run.start < self.weeks[p] + 4 * _WEEK]
 
     def _distinct(self, k, lo, hi):
         """Option indices of run ``k`` that differ in weeks ``lo`` to ``hi`` (the first of each)."""
@@ -1334,25 +1357,32 @@ class _SplitReading:
                 out.append(c)
         return out
 
-    def _search(self, runs, p, two_reduced=False):
+    def _search(self, runs, p, two_reduced=False, reach=_RELIEF_REACH):
         """Whether some combination of the cuts of ``runs`` passes pair ``p``.
 
         Without ``two_reduced``: the pair meets the rule, in both walks of
         :func:`_failing_pairs` (with and without the need for a regular rest),
         as :func:`_weekly_rest` judges it. With ``two_reduced``: the pair fails
-        only for want of a regular rest, and every full four-week window around
-        it is met (art. 8(6) third subparagraph); the caller knows that no
-        combination meets the rule.
+        only for want of a regular rest, and the derogation that relieves it
+        (art. 8(6) third subparagraph) is open to it and to every earlier pair of
+        its chain that the same assignment of the spanning rests also relieves
+        (their four-week windows are met); the caller knows that no combination
+        meets the rule.
 
         The walk goes week by week while the cuts are chosen in time order: a
         pair is judged as soon as no cut left can touch its weeks, and a choice
-        that leaves the same state as an earlier one is not tried again.
+        that leaves the same state as an earlier one is not tried again. Whether
+        the windows around a relieved pair are met is known only when every cut is
+        chosen: the walk keeps a guess per pair it could relieve (open or not), and
+        the guesses are checked at the end.
         """
         fixed, spanning, whole = self._tables()
         n, weeks = len(self.weeks), self.weeks
         k0 = self._chain_start(p)
-        windows = [q for q in (p - 2, p - 1, p) if q >= 0 and q + 3 < n and weeks[q] >= self.t0
+        reach = max(k0, p - reach)                       # the first pair whose relief is checked
+        windows = [q for q in range(max(reach - 2, 0), p + 1) if q + 3 < n and weeks[q] >= self.t0
                    and weeks[q] + 4 * _WEEK <= self.t1] if two_reduced else []
+        position = {q: i for i, q in enumerate(windows)}
 
         def tally(option):
             out = []
@@ -1361,12 +1391,17 @@ class _SplitReading:
                 out += [len(inside), sum(map(_is_regular_weekly, inside))]
             return out
 
-        def met(counts):
-            return all(counts[i] >= WEEKLY_RESTS_PER_FOUR_WEEKS
-                       and counts[i + 1] >= REGULAR_WEEKLY_RESTS_PER_FOUR_WEEKS for i in range(0, len(counts), 2))
+        def met(counts, guesses_of):
+            """Some set of guesses holds: a pair guessed open has every window around it met,
+            one guessed closed has a window that fails."""
+            def open_(q):
+                return all(counts[2 * position[w]] >= WEEKLY_RESTS_PER_FOUR_WEEKS
+                           and counts[2 * position[w] + 1] >= REGULAR_WEEKLY_RESTS_PER_FOUR_WEEKS
+                           for w in (q - 2, q - 1, q) if w in position)
+            return any(all(open_(q) == want for q, want in guesses) for guesses in guesses_of)
 
         runs = sorted(runs, key=lambda k: self.runs[k].start)
-        lo, hi = (min(k0, p - 2), p + 3) if two_reduced else (k0, p + 1)
+        lo, hi = (min(k0, reach - 2), p + 3) if two_reduced else (k0, p + 1)
         distinct = [self._distinct(k, lo, hi) for k in runs]
         first = [max(0, (self.runs[k].start - weeks[0]) // _WEEK) for k in runs]
         delta = [{c: [a - b for a, b in zip(tally(self._options_of[k][c]), tally(self.base[k]), strict=True)]
@@ -1381,27 +1416,62 @@ class _SplitReading:
             for w in new:
                 _table_add(w, weeks, fixed, spanning, whole, 1)
 
+        def relief_step(judge, q, relief):
+            """The walk with a derogation: per set of guesses, the states after pair ``q``.
+
+            A pair judged is guessed open (needs no regular rest) or closed (needs one)
+            where that makes a difference; a guess that fails the pair resets its walk."""
+            out: dict[tuple, set] = {}
+            for guesses, there in relief.items():
+                opened, _ = _pair_step(fixed, spanning, judge, q, there, n, False)
+                if q < reach:                               # too far back to check: relieved if it helps
+                    out.setdefault(guesses, set()).update(opened)
+                    continue
+                closed, _ = _pair_step(fixed, spanning, judge, q, there, n, True)
+                if closed == opened:
+                    out.setdefault(guesses, set()).update(closed)
+                else:
+                    out.setdefault(guesses + ((q, False),), set()).update(closed)
+                    out.setdefault(guesses + ((q, True),), set()).update(opened)
+            return out
+
+        def relieved(judge, relief):
+            """The guesses that leave pair ``p`` passed (it needs the derogation if it fails strict)."""
+            out = set()
+            for guesses, there in relief.items():
+                if not _pair_step(fixed, spanning, judge, p, there, n, True)[1]:
+                    out.add(guesses)
+                elif not _pair_step(fixed, spanning, judge, p, there, n, False)[1]:
+                    out.add(guesses + ((p, True),))
+            return out
+
         def walk(j, states, q, counts, passed):
             if not passed:
                 stop = p if j == len(runs) else min(p, first[j] - 2)
                 while q <= stop:
                     if states is None:
-                        states = (_first_states(spanning, q),) * 2
+                        start = _first_states(spanning, q)
+                        states = (start, start, {(): start} if two_reduced else None)
                     judge = q in self._judged and q not in whole and q + 1 not in whole
                     strict, failing = _pair_step(fixed, spanning, judge, q, states[0], n, True)
                     relaxed, failing_relaxed = _pair_step(fixed, spanning, judge, q, states[1], n, False)
                     if q == p:
                         if failing_relaxed or (failing and not two_reduced):
                             return False
-                        passed, states = True, None
+                        passed = frozenset(relieved(judge, states[2])) if two_reduced else frozenset({()})
+                        if not passed:
+                            return False
+                        states = None
                         break
-                    states = (strict, relaxed)
+                    states = (strict, relaxed, relief_step(judge, q, states[2]) if two_reduced else None)
                     q += 1
             if passed and (not two_reduced or j == len(runs)):
-                return met(counts)
+                return met(counts, passed)
             ahead = range(q - 1, first[j] + 2)
-            key = (j, tuple(counts), None if passed else (
-                q, None if states is None else tuple(map(frozenset, states)),
+            key = (j, tuple(counts), passed or (
+                q, None if states is None else (frozenset(states[0]), frozenset(states[1]),
+                                                None if states[2] is None else frozenset(
+                                                    (g, frozenset(s)) for g, s in states[2].items())),
                 tuple(tuple(fixed[w]) for w in ahead if 0 <= w < n),
                 tuple((b, spanning[b]) for b in ahead if b in spanning),
                 tuple(w for w in ahead if w in whole)))
@@ -1496,11 +1566,153 @@ class _SplitReading:
         if not need_derogation:
             return _SPLIT_KEPT, ""
         if (self.transport != TRANSPORT_PASSENGER and most >= WEEKLY_RESTS_PER_TWO_WEEKS
-                and self._search(sorted(set(chain) | set(near)), p, two_reduced=True)):
+                # First the pair alone (the derogation read as open to every earlier pair), then the
+                # pairs just before it: the second is the stricter, so it is tried only if the first holds.
+                and self._search(sorted(set(chain) | set(near)), p, two_reduced=True, reach=0)
+                and self._search(sorted(set(chain) | set(near) | {k for k in self._near(p, _RELIEF_REACH)
+                                                          if len(self._options(k)) > 1}), p,
+                                 two_reduced=True)):
             return _SPLIT_DEROGATION, _WHY_TWO_REDUCED
         if self.transport != TRANSPORT_GOODS and self._twelve_days_possible(p):
             return _SPLIT_DEROGATION, _WHY_TWELVE_DAYS
         return _SPLIT_KEPT, ""
+
+#: Readings of the unrecorded periods tried between two recorded weekly rests,
+#: and in all for one analysis, beyond which a reduced-rest finding is left
+#: undecided (see _DailySplitReading).
+_DAILY_SPLIT_LIMIT = 2000
+_DAILY_SPLIT_BUDGET = 20000
+
+
+class _DailySplitReading:
+    """Art. 8(4): a third reading of the unrecorded periods, for the reduced daily rests only.
+
+    The two readings read every unrecorded period alike, all as rest or all as
+    not rest. A reading that reads one period as rest and another as not rest,
+    or puts a short activity inside one, can fall on other daily rests: a long
+    rest joined to the one before it is a weekly rest and resets the count,
+    and a rest of 3 h or more inside the 24 hours before a rest of 9 h makes
+    that one a regular rest (art. 8(2)). A count finding stays an infringement
+    only if every such reading still counts a fourth reduced rest at that rest.
+
+    Only the time that can change the count at that rest is read again: from the
+    last weekly rest of 24 h or more before it (read as rest whole, whatever
+    unrecorded time it holds: a reset is what helps the driver most; this
+    leaves some clearing readings untried, not any false one) to a day after it.
+    Each other unrecorded period in it is read as rest, as not rest, or with one
+    activity of one minute inside it (or one activity from one end to a point), at the
+    points where a rest reaches 3 h, 9 h, 11 h or 24 h with its neighbours. Too many
+    combinations: the finding is left undecided (read as not an infringement).
+    """
+
+    _THRESHOLDS = (SPLIT_REST_FIRST_MIN * 60, REDUCED_DAILY_REST_MIN * 60,
+                   REGULAR_DAILY_REST_MIN * 60, REDUCED_WEEKLY_REST_MIN * 60)
+
+    def __init__(self, timeline, transport=None):
+        self.timeline, self.transport = timeline, transport
+        self.t0, self.t1 = timeline.start, timeline.end
+        self._anchors = None                    # found when the first finding asks
+        self._cleared: dict[tuple, bool] = {}
+        self.undecided: set[tuple] = set()      # findings with too many readings to try
+        self._budget = _DAILY_SPLIT_BUDGET
+
+    def _find_anchors(self):
+        """The rests of 24 h or more of the favourable reading: weekly rests, read as rest whole."""
+        segments, _, bridges = _interpret(self.timeline, favourable=True)
+        weekly = REDUCED_WEEKLY_REST_MIN * 60
+        self._anchors = [(r.start, r.end) for r in _rest_runs(segments, bridges, self.t0, self.t1)
+                         if r.length >= weekly]
+        self._anchor_starts = [s for s, _ in self._anchors]
+        self._anchor_ends = [e for _, e in self._anchors]
+
+    def _pinned(self, start, end):
+        """Whether the block ``start`` to ``end`` lies in a weekly rest of the favourable reading."""
+        i = bisect_right(self._anchor_starts, start) - 1
+        return i >= 0 and end <= self._anchor_ends[i]
+
+    def _options(self, segs, k, small):
+        """The ways to read unrecorded segment ``k`` of ``segs``: lists of segments."""
+        start, end, _ = segs[k]
+        if self._pinned(start, end):
+            return [[(start, end, REST)]]
+        length = end - start
+        before = segs[k - 1][1] - segs[k - 1][0] if k > 0 and segs[k - 1][2] == REST else 0
+        after = segs[k + 1][1] - segs[k + 1][0] if k + 1 < len(segs) and segs[k + 1][2] == REST else 0
+        gap = _SPLIT_GAP
+        options = [[(start, end, REST)], [(start, end, WORK)]]
+        left, right = set(), set()              # rest kept at the start / at the end of the block
+        for t in self._THRESHOLDS:
+            for slack in (0, -gap):
+                left.add(t - before + slack)
+                right.add(t - after + slack)
+        if not small:
+            hours = list(range(_HOUR, length, _HOUR))
+            step = max(1, len(hours) // 10)
+            left.update(hours[::step])
+            right.update(hours[::step])
+        left = sorted(c for c in left if 0 < c < length)
+        right = sorted(c for c in right if 0 < c < length)
+        if small:
+            left, right = left[:6], right[:6]
+        for c in left:                          # rest, one minute of activity, rest
+            if c + gap < length:
+                options.append([(start, start + c, REST), (start + c, start + c + gap, WORK),
+                                (start + c + gap, end, REST)])
+        for c in right:
+            if c + gap < length:
+                options.append([(start, end - c - gap, REST), (end - c - gap, end - c, WORK),
+                                (end - c, end, REST)])
+        if not small:
+            for c in left:                      # rest, then activity to the end
+                options.append([(start, start + c, REST), (start + c, end, WORK)])
+            for c in right:                     # activity, then rest to the end
+                options.append([(start, end - c, WORK), (end - c, end, REST)])
+        return options
+
+    def stretch(self, raw):
+        """The time that can change the count at ``raw``: ``(start, end)``."""
+        if self._anchors is None:
+            self._find_anchors()
+        i = bisect_right(self._anchor_ends, raw.start)
+        return (self._anchors[i - 1][0] if i else self.t0), min(raw.end + _DAY, self.t1)
+
+    def cleared(self, raw):
+        """Whether some reading of the unrecorded periods in the :meth:`stretch` of ``raw``
+        counts no fourth reduced rest there (or has too many readings to try)."""
+        key = self.stretch(raw) + (raw.start, raw.end)
+        if key not in self._cleared:
+            self._cleared[key] = self._read_again(raw, *key[:2], key)
+        return self._cleared[key]
+
+    def _read_again(self, raw, lo, hi, key):
+        segs = [(max(s, lo), min(e, hi), k) for s, e, k in self.timeline.segments if s < hi and e > lo]
+        blocks = [k for k, (_, _, kind) in enumerate(segs) if kind == UNKNOWN]
+        if not blocks:
+            return False
+        for small in (False, True):
+            options = [self._options(segs, k, small) for k in blocks]
+            if prod(len(o) for o in options) <= _DAILY_SPLIT_LIMIT:
+                break
+        else:
+            self.undecided.add(key)
+            return True                         # too many to try: left undecided
+        if prod(len(o) for o in options) > self._budget:
+            self.undecided.add(key)
+            return True
+        self._budget -= prod(len(o) for o in options)
+        for combo in product(*options):
+            merged, previous = [], 0
+            for k, pieces in zip(blocks, combo, strict=True):
+                merged += segs[previous:k] + pieces
+                previous = k + 1
+            merged = _merge(merged + segs[previous:])
+            sub = self.timeline._replace(start=lo, end=hi, segments=tuple(merged))
+            segments, _, bridges = _interpret(sub, favourable=True)
+            found, _, _ = _daily(_rest_runs(segments, bridges, lo, hi), lo, hi, None, self.transport)
+            if not any(f.rule == RULE_REDUCED_REST_COUNT and _periods_meet(raw, f) for f in found):
+                return True
+        return False
+
 
 def _evaluate(timeline, favourable, transport=None):
     """Every rule failure of one reading, and how many units each rule judged."""
@@ -1558,6 +1770,11 @@ _WHY_SPLIT_REST = (
     "Reached when the unrecorded periods (card not inserted, missing days) are read all as rest or all as "
     "not rest; read as two weekly rests with a short activity between them, they can meet the rule "
     "(art. 8(6), 8(9)). The record cannot tell, so no infringement is claimed.")
+_WHY_SPLIT_DAILY_REST = (
+    "Reached when the unrecorded periods (card not inserted, missing days) are read all as rest or all as "
+    "not rest; read with a short activity inside an unrecorded period, the daily rests fall differently and "
+    "no more than three reduced daily rests are counted between two weekly rests (art. 8(4)). The record "
+    "cannot tell, so no infringement is claimed.")
 _WHY_TWELVE_DAYS = (
     "In a single occasional passenger service the weekly rest may be postponed for up to twelve "
     "24-hour periods after a regular weekly rest (art. 8(6a), as amended by Regulation (EU) 2024/1258); "
@@ -1576,6 +1793,7 @@ REASON_PASSENGER_DAILY_REST = "passenger_daily_rest"
 REASON_TWO_REDUCED = "two_reduced"
 REASON_TWELVE_DAYS = "twelve_days"
 REASON_SPLIT_REST = "unrecorded_split"
+REASON_SPLIT_DAILY_REST = "unrecorded_split_daily"
 
 #: ``cause code -> English text`` the explanation carries for it.
 REASONS = {
@@ -1589,6 +1807,7 @@ REASONS = {
     REASON_TWO_REDUCED: _WHY_TWO_REDUCED,
     REASON_TWELVE_DAYS: _WHY_TWELVE_DAYS,
     REASON_SPLIT_REST: _WHY_SPLIT_REST,
+    REASON_SPLIT_DAILY_REST: _WHY_SPLIT_DAILY_REST,
 }
 
 
@@ -1637,8 +1856,9 @@ def _finding(raw, status, why, timeline):
     }
 
 
-def _combine(timeline, favourable, unfavourable, split=None):
-    """One finding per failure; ``split`` is the third reading of the two-week rule."""
+def _combine(timeline, favourable, unfavourable, split=None, daily_split=None):
+    """One finding per failure; ``split`` is the third reading of the two-week rule,
+    ``daily_split`` that of the reduced daily rests."""
     matched: set[int] = set()
     combined: list[tuple[_Raw, str, str]] = []
     for raw in favourable:
@@ -1655,6 +1875,8 @@ def _combine(timeline, favourable, unfavourable, split=None):
             combined.append((raw, STATUS_INDETERMINATE, f"{_WHY_SPLIT_REST} {split_why}"))
         elif hits and derogation:
             combined.append((raw, STATUS_INDETERMINATE, derogation))
+        elif hits and daily_split is not None and raw.rule == RULE_REDUCED_REST_COUNT and daily_split.cleared(raw):
+            combined.append((raw, STATUS_INDETERMINATE, _WHY_SPLIT_DAILY_REST))
         elif hits:
             combined.append((raw, STATUS_INFRINGEMENT, ""))
         else:
@@ -1708,7 +1930,8 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None) -> d
             "infringements": 0, "indeterminate": 0, "by_rule": {}})
     favourable, assessed = _evaluate(timeline, favourable=True, transport=transport)
     unfavourable, _ = _evaluate(timeline, favourable=False, transport=transport)
-    findings = _combine(timeline, favourable, unfavourable, _SplitReading(timeline, transport))
+    findings = _combine(timeline, favourable, unfavourable, _SplitReading(timeline, transport),
+                        _DailySplitReading(timeline, transport))
     by_rule = {}
     for rule, (article, title) in RULES.items():
         by_rule[rule] = {
