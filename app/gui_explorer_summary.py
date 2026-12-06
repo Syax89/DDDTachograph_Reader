@@ -234,10 +234,9 @@ class SummaryMixin:
         owner's decision: for a file *analyzer* the rules are not needed yet —
         the limits behind them (9 h daily, 4 h 30 continuous, 45 min break) are
         still being decided — and a page that reports a verdict nobody has
-        finalised is worse than one that stays silent. The evaluation itself is
-        untouched (``core.utils.activity_stats.evaluate_driving_rules``): the
-        Daily-Activities dashboard still computes it, behind
-        :data:`SHOW_DRIVING_INFRACTIONS`.
+        finalised is worse than one that stays silent. The Reg. (EC) 561/2006
+        results are shown by the Daily-Activities dashboard instead
+        (:mod:`app.gui_regulation`), behind :data:`SHOW_DRIVING_INFRACTIONS`.
 
         Rows whose value would not fit the panel's fixed value column are not
         shortened here except where the value repeats itself (see the INTEGRITY

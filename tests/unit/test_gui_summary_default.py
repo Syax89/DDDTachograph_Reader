@@ -689,10 +689,9 @@ def test_the_driving_time_rules_block_is_no_longer_on_the_overview(explorer):
     just hid it: the header, the flagged-day count and the three limit rows are
     gone from the page and from the catalogs. This test is the shape of that
     decision, so re-adding any of them is a deliberate act, not a regression
-    nobody notices. The *evaluation* is untouched — see
-    ``core/utils/activity_stats.evaluate_driving_rules`` and the dashboard's
-    ``SHOW_DRIVING_INFRACTIONS`` switch — so nothing here may be read as "the
-    rules were deleted".
+    nobody notices. The Reg. (EC) 561/2006 results are on the Daily
+    Activities dashboard (``app.gui_regulation``, behind the
+    ``SHOW_DRIVING_INFRACTIONS`` switch).
     """
     open_file(explorer, card_data())
     labels = [row[0] for row in summary_rows(explorer)]

@@ -1,7 +1,8 @@
 """The status bar, its integrity link and the results' note never leave the window.
 
 The Reg. 561/2006 panel (P-5) grows with its text, up to
-``PANEL_MAX_LINES``. A tall panel must shrink the table, never push the status
+``PANEL_MAX_LINES``; on a short window it keeps ``PANEL_COMPACT_LINES`` and
+scrolls, so the table keeps rows to show. A tall panel must shrink the table, never push the status
 bar — and its link to the integrity warnings — or the note under the results
 (P5-11 and its link, P-2b) out of the window. Checked at the window's minimum size and at 860 px of height,
 with the panel at its tallest. Synthetic data only.
@@ -108,8 +109,14 @@ def test_a_tall_561_panel_leaves_the_status_bar_and_the_note_on_screen(explorer,
     app.geometry(f"{width}x{height}")
     app.update()
 
-    assert int(text.cget("height")) == regulation_view.PANEL_MAX_LINES
+    expected = (regulation_view.PANEL_COMPACT_LINES if size == "minimum"
+                else regulation_view.PANEL_MAX_LINES)
+    assert int(text.cget("height")) == expected
     assert app.winfo_height() == height
+    tv = app.table.tv
+    shown = [iid for iid in tv.get_children("")
+             if (box := tv.bbox(iid)) and box[1] + box[3] <= tv.winfo_height()]
+    assert len(shown) >= 3, f"the table shows {len(shown)} whole rows"
 
     assert app.integrity_banner.cget("text"), "the sample shows no integrity warning"
     _assert_on_screen(app, app.status.master, "the status bar")
