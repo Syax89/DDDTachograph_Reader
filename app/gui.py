@@ -286,7 +286,8 @@ class TachoExplorer(ShellMixin, LoadMixin, ExportMixin, StatusMixin, TreeMixin,
 
     _regulation_from_worker = None   # (data, report) handed over by the load thread
     _judgment_note = None       # the note under a computed judgment (P-2b)
-    _judged_sections = frozenset()   # summary nodes that show the calibration status
+    _judged_sections = frozenset()   # summary nodes that show a computed judgment
+    _judged_kinds: dict = {}         # their judgments: "calibration", "download_interval"
 
     def __init__(self, initial_file=None):
         super().__init__()
@@ -440,6 +441,7 @@ class TachoExplorer(ShellMixin, LoadMixin, ExportMixin, StatusMixin, TreeMixin,
         # Reveal label for a summary cell wider than its column, and its
         # <Motion>/<Leave> bindings (see _bind_summary_reveal).
         self._summary_tip_lbl = None
+        self._summary_tips = {}      # summary row label -> its tip (B06)
         self._summary_motion_bind = None
         self._summary_leave_bind = None
         self._summary_header_font = None

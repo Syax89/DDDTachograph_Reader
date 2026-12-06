@@ -2766,8 +2766,6 @@ msgstr "Naruszenia nie są klasyfikowane według wagi i nie jest wskazywana żad
 msgid "What this analysis does not assess"
 msgstr "Czego ta analiza nie ocenia"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Program sprawdza limity czasu prowadzenia pojazdu i odpoczynku określone w rozporządzeniu (WE) nr 561/2006 na podstawie danych zarejestrowanych na karcie kierowcy. Nie ocenia poniższych punktów. Jeżeli któryś z nich mógłby zmienić wynik, wynik jest pokazywany jako „Do sprawdzenia”, a nie jako naruszenie."
 
 msgid "What is not assessed ›"
 msgstr "Co nie jest oceniane ›"
@@ -3021,3 +3019,33 @@ msgstr "Wyczyść ostatnie pliki"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Nie udało się wyczyścić listy ostatnich plików: nie można zapisać pliku ustawień."
+
+msgid "  Download interval"
+msgstr "  Odstęp między pobraniami"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Dni z zarejestrowaną aktywnością od poprzedniego pobrania ({date}): {days}; maksimum dla karty kierowcy: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Dni z zarejestrowaną aktywnością od poprzedniego pobrania ({date}): {days}; maksimum dla urządzenia pojazdu: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Dni kalendarzowe od poprzedniego pobrania ({date}): {days}. Plik nie sięga do tego pobrania, więc dni z aktywnością nie można policzyć: brak wniosku."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Zmierzono na danych zarejestrowanych w tym pliku, a nie na rzeczywistych datach pobrań: sprawdź rejestr pobrań przedsiębiorstwa. Rozporządzenie (UE) nr 581/2010, art. 1 ust. 3 i motyw 3: liczą się tylko dni z zarejestrowaną aktywnością."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Terminy pobierania: dane należy pobrać z karty kierowcy w ciągu 28 dni, a z urządzenia pojazdu w ciągu 90 dni, licząc tylko dni z zarejestrowaną aktywnością (rozporządzenie (UE) nr 581/2010, art. 1 i motyw 3). Podczas kontroli drogowej kierowca musi móc okazać kartę oraz zapisy z bieżącego dnia i poprzednich 56 dni (rozporządzenie (UE) nr 165/2014, art. 36, zmienione rozporządzeniem (UE) 2020/1054, od 31 grudnia 2024 r.)."
+
+msgid "Download intervals."
+msgstr "Odstępy między pobraniami."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Program liczy dni z zarejestrowaną aktywnością po poprzednim pobraniu zarejestrowanym w pliku. Nie zna rzeczywistych dat pobrań, rejestrów przedsiębiorstwa ani dni, których nie ma w pliku; jeśli plik nie sięga do poprzedniego pobrania, nie wyciąga wniosków."
+
+msgid "The program does not assess the points below."
+msgstr "Program nie ocenia poniższych punktów."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Program sprawdza limity czasu prowadzenia pojazdu i odpoczynku określone w rozporządzeniu (WE) nr 561/2006 na podstawie danych zarejestrowanych na karcie kierowcy. Jeżeli któryś z poniższych punktów mógłby zmienić wynik, wynik jest pokazywany jako „Do sprawdzenia”, a nie jako naruszenie."

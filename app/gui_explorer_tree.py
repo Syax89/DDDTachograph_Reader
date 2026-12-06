@@ -16,6 +16,7 @@ from app.gui_base import (  # noqa: F401
     _log,
     _parse_iso,
     _rows_for,
+    _judgment_kinds,
     _shows_judgment,
     datetime,
     detailed_speed_blocks_by_day,
@@ -54,6 +55,7 @@ class TreeMixin:
             self._section_notes[iid] = note
         if summary and _shows_judgment(rows):
             self._judged_sections = self._judged_sections | {iid}
+            self._judged_kinds = {**self._judged_kinds, iid: _judgment_kinds(rows)}
         return iid
 
     def _add_speed_chart_day(self, parent, day, samples, oes=None):
@@ -453,6 +455,7 @@ class TreeMixin:
         self._payloads.clear()
         self._section_notes = {}
         self._judged_sections = frozenset()
+        self._judged_kinds = {}
         self._auto_select_iid = None
         self._opened_data = data
         meta = data.get("metadata", {})
@@ -882,7 +885,9 @@ class TreeMixin:
             if len(payload) >= 5 and payload[4]:
                 label, cols, rows, meta, _unused = payload
                 self._show_summary(label, cols, rows, meta)
-                if note_shown(SUMMARY, calibration=sel[0] in self._judged_sections):
+                kinds = self._judged_kinds.get(sel[0], frozenset())
+                if note_shown(SUMMARY, calibration="calibration" in kinds,
+                              download_interval="download_interval" in kinds):
                     self._show_judgment_note(self.table)
             else:
                 label, cols, rows, meta = payload[:4]

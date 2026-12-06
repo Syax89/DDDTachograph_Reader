@@ -2768,8 +2768,6 @@ msgstr "Kršitve niso razvrščene po resnosti in ni navedena nobena sankcija."
 msgid "What this analysis does not assess"
 msgstr "Česa ta analiza ne ocenjuje"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Program preverja omejitve vožnje in počitka iz Uredbe (ES) št. 561/2006 na podatkih, zabeleženih na kartici voznika. Spodaj navedenih točk ne ocenjuje. Kadar bi lahko katera od njih spremenila rezultat, je rezultat prikazan kot „Za preverjanje“, ne kot kršitev."
 
 msgid "What is not assessed ›"
 msgstr "Kaj se ne ocenjuje ›"
@@ -3023,3 +3021,33 @@ msgstr "Počisti nedavne datoteke"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Seznama nedavnih datotek ni bilo mogoče počistiti: datoteke z nastavitvami ni mogoče zapisati."
+
+msgid "  Download interval"
+msgstr "  Interval prenosa"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Dnevi z zabeleženo dejavnostjo od prejšnjega prenosa ({date}): {days}; največ za voznikovo kartico: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Dnevi z zabeleženo dejavnostjo od prejšnjega prenosa ({date}): {days}; največ za enoto v vozilu: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Koledarski dnevi od prejšnjega prenosa ({date}): {days}. Datoteka ne sega do njega, zato dni z dejavnostjo ni mogoče prešteti: brez sklepa."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Izmerjeno na podatkih, zabeleženih v tej datoteki, ne na dejanskih datumih prenosa: preverite evidenco prenosov podjetja. Uredba (EU) št. 581/2010, člen 1(3) in uvodna izjava 3: štejejo samo dnevi z zabeleženo dejavnostjo."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Roki za prenos: podatke je treba prenesti z voznikove kartice v 28 dneh in iz enote v vozilu v 90 dneh, pri čemer se štejejo samo dnevi z zabeleženo dejavnostjo (Uredba (EU) št. 581/2010, člen 1 in uvodna izjava 3). Pri cestnem nadzoru mora voznik pokazati kartico in zapise za tekoči dan ter predhodnih 56 dni (Uredba (EU) št. 165/2014, člen 36, kakor je bila spremenjena z Uredbo (EU) 2020/1054, od 31. decembra 2024)."
+
+msgid "Download intervals."
+msgstr "Intervali prenosa."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Program šteje dneve z zabeleženo dejavnostjo po prejšnjem prenosu, zabeleženem v datoteki. Ne pozna dejanskih datumov prenosa, evidenc podjetja niti dni, ki jih ni v datoteki; če datoteka ne sega do prejšnjega prenosa, ne sklepa ničesar."
+
+msgid "The program does not assess the points below."
+msgstr "Program ne ocenjuje spodaj navedenih točk."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Program preverja omejitve vožnje in počitka iz Uredbe (ES) št. 561/2006 na podatkih, zabeleženih na kartici voznika. Kadar bi lahko katera od spodaj navedenih točk spremenila rezultat, je rezultat prikazan kot „Za preverjanje“, ne kot kršitev."

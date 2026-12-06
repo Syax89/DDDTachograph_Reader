@@ -2766,8 +2766,6 @@ msgstr "Нарушения не классифицируются по тяжес
 msgid "What this analysis does not assess"
 msgstr "Что этот анализ не оценивает"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Программа проверяет пределы вождения и отдыха по Регламенту (ЕС) № 561/2006 на основе данных, записанных на карте водителя. Она не оценивает перечисленные ниже пункты. Если один из них может изменить результат, результат отображается как «Требует проверки», а не как нарушение."
 
 msgid "What is not assessed ›"
 msgstr "Что не оценивается ›"
@@ -3021,3 +3019,33 @@ msgstr "Очистить недавние файлы"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Не удалось очистить список недавних файлов: файл настроек нельзя записать."
+
+msgid "  Download interval"
+msgstr "  Интервал выгрузки"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Дни с зарегистрированной деятельностью после предыдущей выгрузки ({date}): {days}; максимум для карты водителя: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Дни с зарегистрированной деятельностью после предыдущей выгрузки ({date}): {days}; максимум для бортового устройства: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Календарные дни после предыдущей выгрузки ({date}): {days}. Файл не доходит до неё, поэтому дни с деятельностью подсчитать нельзя: вывода нет."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Измерено по данным, записанным в этом файле, а не по фактическим датам выгрузки: проверьте журналы выгрузки компании. Регламент (ЕС) № 581/2010, ст. 1(3) и пункт 3 преамбулы: учитываются только дни с зарегистрированной деятельностью."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Сроки выгрузки: данные должны выгружаться с карты водителя в течение 28 дней и с бортового устройства в течение 90 дней, причём учитываются только дни с зарегистрированной деятельностью (Регламент (ЕС) № 581/2010, ст. 1 и пункт 3 преамбулы). При проверке на дороге водитель должен иметь возможность предъявить карту и записи за текущий день и предыдущие 56 дней (Регламент (ЕС) № 165/2014, ст. 36, с изменениями, внесёнными Регламентом (ЕС) 2020/1054, с 31 декабря 2024 г.)."
+
+msgid "Download intervals."
+msgstr "Интервалы выгрузки."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Программа считает дни с зарегистрированной деятельностью после предыдущей выгрузки, записанной в файле. Ей неизвестны фактические даты выгрузки, журналы компании и дни, которых нет в файле; если файл не доходит до предыдущей выгрузки, она не делает выводов."
+
+msgid "The program does not assess the points below."
+msgstr "Программа не оценивает перечисленные ниже пункты."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Программа проверяет пределы вождения и отдыха по Регламенту (ЕС) № 561/2006 на основе данных, записанных на карте водителя. Если один из перечисленных ниже пунктов может изменить результат, результат отображается как «Требует проверки», а не как нарушение."

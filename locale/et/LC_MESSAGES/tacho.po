@@ -2764,8 +2764,6 @@ msgstr "Rikkumisi ei liigitata raskusastme järgi ja karistust ei näidata."
 msgid "What this analysis does not assess"
 msgstr "Mida see analüüs ei hinda"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Programm kontrollib juhikaardile salvestatud andmete põhjal määruse (EÜ) nr 561/2006 sõidu- ja puhkeaja piirmäärasid. See ei hinda allpool loetletud punkte. Kui mõni neist võib tulemust muuta, kuvatakse tulemus kui „Kontrollida“, mitte rikkumisena."
 
 msgid "What is not assessed ›"
 msgstr "Mida ei hinnata ›"
@@ -3019,3 +3017,33 @@ msgstr "Tühjenda hiljutiste failide loend"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Hiljutiste failide loendit ei saanud tühjendada: seadete faili ei saa kirjutada."
+
+msgid "  Download interval"
+msgstr "  Allalaadimise vahemik"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Registreeritud tegevusega päevad pärast eelmist allalaadimist ({date}): {days}; juhikaardi maksimum: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Registreeritud tegevusega päevad pärast eelmist allalaadimist ({date}): {days}; sõidukiüksuse maksimum: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Kalendripäevad pärast eelmist allalaadimist ({date}): {days}. Fail ei ulatu selleni, seega ei saa tegevusega päevi lugeda: järeldust ei tehta."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Mõõdetud selles failis registreeritud andmete, mitte tegelike allalaadimiskuupäevade põhjal: kontrollige ettevõtte allalaadimisregistreid. Määrus (EL) nr 581/2010, artikli 1 lõige 3 ja põhjendus 3: arvesse lähevad ainult registreeritud tegevusega päevad."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Allalaadimise tähtajad: andmed tuleb juhikaardilt alla laadida 28 päeva jooksul ja sõidukiüksusest 90 päeva jooksul, arvestades ainult registreeritud tegevusega päevi (määrus (EL) nr 581/2010, artikkel 1 ja põhjendus 3). Teeäärsel kontrollil peab juht saama esitada kaardi ning jooksva päeva ja sellele eelnenud 56 päeva andmed (määrus (EL) nr 165/2014, artikkel 36, muudetud määrusega (EL) 2020/1054, alates 31. detsembrist 2024)."
+
+msgid "Download intervals."
+msgstr "Allalaadimise vahemikud."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Programm loeb registreeritud tegevusega päevi pärast failis registreeritud eelmist allalaadimist. See ei tea tegelikke allalaadimiskuupäevi, ettevõtte registreid ega päevi, mida failis ei ole; kui fail ei ulatu eelmise allalaadimiseni, ei tee see järeldust."
+
+msgid "The program does not assess the points below."
+msgstr "Programm ei hinda allpool loetletud punkte."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Programm kontrollib juhikaardile salvestatud andmete põhjal määruse (EÜ) nr 561/2006 sõidu- ja puhkeaja piirmäärasid. Kui mõni allpool loetletud punktidest võib tulemust muuta, kuvatakse tulemus kui „Kontrollida“, mitte rikkumisena."

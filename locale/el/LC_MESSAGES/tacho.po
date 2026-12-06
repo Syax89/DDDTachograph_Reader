@@ -2764,8 +2764,6 @@ msgstr "Οι παραβάσεις δεν ταξινομούνται κατά σ�
 msgid "What this analysis does not assess"
 msgstr "Τι δεν αξιολογεί αυτή η ανάλυση"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Το πρόγραμμα ελέγχει τα όρια οδήγησης και ανάπαυσης του κανονισμού (ΕΚ) αριθ. 561/2006 στα δεδομένα που έχουν καταγραφεί στην κάρτα οδηγού. Δεν αξιολογεί τα παρακάτω σημεία. Όταν κάποιο από αυτά θα μπορούσε να αλλάξει ένα αποτέλεσμα, το αποτέλεσμα εμφανίζεται ως «Προς έλεγχο» και όχι ως παράβαση."
 
 msgid "What is not assessed ›"
 msgstr "Τι δεν αξιολογείται ›"
@@ -3019,3 +3017,33 @@ msgstr "Εκκαθάριση πρόσφατων αρχείων"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Δεν ήταν δυνατή η εκκαθάριση της λίστας πρόσφατων αρχείων: το αρχείο ρυθμίσεων δεν μπορεί να εγγραφεί."
+
+msgid "  Download interval"
+msgstr "  Διάστημα μεταφόρτωσης"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Ημέρες με καταγεγραμμένη δραστηριότητα από την προηγούμενη μεταφόρτωση ({date}): {days}· μέγιστο για κάρτα οδηγού: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Ημέρες με καταγεγραμμένη δραστηριότητα από την προηγούμενη μεταφόρτωση ({date}): {days}· μέγιστο για μονάδα οχήματος: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Ημερολογιακές ημέρες από την προηγούμενη μεταφόρτωση ({date}): {days}. Το αρχείο δεν φτάνει ως εκείνη, οπότε οι ημέρες με δραστηριότητα δεν μπορούν να μετρηθούν: κανένα συμπέρασμα."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Μετρήθηκε με βάση τα δεδομένα που είναι καταγεγραμμένα σε αυτό το αρχείο, όχι τις πραγματικές ημερομηνίες μεταφόρτωσης: ελέγξτε τα αρχεία μεταφόρτωσης της επιχείρησης. Κανονισμός (ΕΕ) αριθ. 581/2010, άρθρο 1 παρ. 3 και αιτιολογική σκέψη 3: μετρούν μόνο οι ημέρες με καταγεγραμμένη δραστηριότητα."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Προθεσμίες μεταφόρτωσης: τα δεδομένα πρέπει να μεταφορτώνονται από κάρτα οδηγού εντός 28 ημερών και από μονάδα οχήματος εντός 90 ημερών, μετρώντας μόνο τις ημέρες με καταγεγραμμένη δραστηριότητα (κανονισμός (ΕΕ) αριθ. 581/2010, άρθρο 1 και αιτιολογική σκέψη 3). Σε οδικό έλεγχο ο οδηγός πρέπει να μπορεί να επιδείξει την κάρτα και τις καταγραφές της τρέχουσας ημέρας και των 56 προηγούμενων ημερών (κανονισμός (ΕΕ) αριθ. 165/2014, άρθρο 36, όπως τροποποιήθηκε με τον κανονισμό (ΕΕ) 2020/1054, από τις 31 Δεκεμβρίου 2024)."
+
+msgid "Download intervals."
+msgstr "Διαστήματα μεταφόρτωσης."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Το πρόγραμμα μετρά τις ημέρες με καταγεγραμμένη δραστηριότητα μετά την προηγούμενη μεταφόρτωση που είναι καταγεγραμμένη στο αρχείο. Δεν γνωρίζει τις πραγματικές ημερομηνίες μεταφόρτωσης, τα αρχεία της επιχείρησης ή τις ημέρες που δεν υπάρχουν στο αρχείο· όταν το αρχείο δεν φτάνει ως την προηγούμενη μεταφόρτωση, δεν βγάζει συμπέρασμα."
+
+msgid "The program does not assess the points below."
+msgstr "Το πρόγραμμα δεν αξιολογεί τα παρακάτω σημεία."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Το πρόγραμμα ελέγχει τα όρια οδήγησης και ανάπαυσης του κανονισμού (ΕΚ) αριθ. 561/2006 στα δεδομένα που έχουν καταγραφεί στην κάρτα οδηγού. Όταν κάποιο από τα παρακάτω σημεία θα μπορούσε να αλλάξει ένα αποτέλεσμα, το αποτέλεσμα εμφανίζεται ως «Προς έλεγχο» και όχι ως παράβαση."
