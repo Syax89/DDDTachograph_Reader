@@ -113,6 +113,26 @@ _CODE_KEY = re.compile(
 #: A field name as the parsers write it ("day_distance_km"): never rewritten.
 #: Any other key (a name, a plate, a date used as a key) is a value.
 _FIELD_NAME = re.compile(r"[a-z][a-z0-9_]*")
+#: Numbers of the download's own layout and measures: an offset, a length, a
+#: size, a count, an index, a tag, a pointer, an odometer reading ("offset",
+#: "record_size", "no_of_records", "odometer_withdrawal_km"). An *integer*
+#: under one of these keys is a position or a quantity, never a person's value,
+#: so it is neither replaced nor checked (QA, a real VU: 44 odometer readings
+#: and 2 offsets equal by chance to a removed 5-digit number). The key must
+#: also be no personal field (:func:`_category` gives None), and a text under
+#: it is replaced and checked like any other.
+_TECHNICAL_KEY = re.compile(
+    r"(?:^|_)(?:offsets?|lengths?|sizes?|counts?|index|indexes|indices|tags?|tag_id|"
+    r"pointers?)$|^(?:no|number)_of_|(?:^|_)odometer(?:_|$)")
+#: A number shorter than this is as likely to be a quantity of the download (an
+#: offset, a length, an odometer reading: up to 7 digits; a position in
+#: tenths of a minute) as the decimal of a serial number. It is searched only
+#: in a text, as a word of its own ("serial 1234567"), never inside a longer
+#: word or number and never as the whole of an integer field. A number of 8
+#: digits or more is searched everywhere, as before. Below 5 digits a number
+#: is not searched at all.
+_WORD_DIGITS = 8
+_MIN_DIGITS = 5
 #: The (surname, first names) fields of one person.
 _PAIRS = (("surname", "firstname"), ("holder_surname", "holder_first_names"))
 _COMPANY_KEYS = {"company_name", "company_or_workshop_name"}
@@ -131,8 +151,8 @@ _NOT_A_CARD_NUMBER = re.compile(
 
 _SERIAL_KINDS = {"vu", "sensor", "gnss", "rcm", "icc", "seal", "serial"}
 #: What an identifier may have between its characters: "AB 123 CD", "AB-123-CD",
-#: "AB.123.CD" and "ab123cd" are one plate.
-_SEPARATORS = r"[\s.\-]"
+#: "AB.123.CD", "AB_123_CD", "AB/123/CD" and "ab123cd" are one plate.
+_SEPARATORS = r"[\s./_\-]"
 
 
 #: The accented forms of a letter, so "MULLER" on the card finds "Müller" in a
@@ -153,15 +173,31 @@ def _ascii(text):
                    if not unicodedata.combining(ch))
 
 
+#: What a name may lose or gain inside a word: "D'ANGELO" is also "DANGELO",
+#: "ANNE-MARIE" also "ANNE MARIE" and "ANNEMARIE".
+_NAME_JOINS = r"[\s._'’`\-]*"
+_LIGATURES = {"AE": "Æ", "OE": "Œ"}
+
+
 def _letters(word):
     """A pattern for *word* (without accents) that also matches its accented forms."""
     out, index = [], 0
     while index < len(word):
-        if word[index:index + 2].upper() == "SS":
+        pair = word[index:index + 2].upper()
+        if pair == "SS":
             out.append("(?:SS|ß)")
             index += 2
             continue
+        if pair in _LIGATURES:              # "AEGIR" is also "ÆGIR", "OEUVRE" "ŒUVRE"
+            first, second = (f"[{_ACCENTS[ch]}]" for ch in pair)
+            out.append(f"(?:{first}{second}|{_LIGATURES[pair]})")
+            index += 2
+            continue
         ch = word[index]
+        if ch in "'’`-":
+            out.append(_NAME_JOINS)
+            index += 1
+            continue
         accents = _ACCENTS.get(ch.upper())
         out.append(f"[{accents}]" if accents else re.escape(ch))
         if ch.upper() in "AOU" and word[index + 1:index + 2].upper() != "E":
@@ -236,12 +272,15 @@ def _removed(value):
 def _removed_spellings(original):
     """The forms of a removed value searched in the texts: ``(text, loose)``."""
     spellings = [(original, False)]
-    number = re.fullmatch(r"-?\d+\.(\d+)(?:e-?\d+)?", original)
+    number = re.fullmatch(r"(-?\d+)\.(\d+)", original)
     if number:
-        # A position printed with fewer decimals, or with a decimal comma.
+        # A position printed with fewer decimals, rounded or cut, down to 3
+        # (about 100 m), or with a decimal comma.
         value = float(original)
-        for places in range(4, min(len(number.group(1)), 7)):
+        whole, decimals = number.groups()
+        for places in range(3, min(len(decimals), 7)):
             spellings.append((f"{value:.{places}f}", False))
+            spellings.append((f"{whole}.{decimals[:places]}", False))
         spellings += [(text.replace(".", ","), False) for text, _loose in list(spellings)]
     date = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", original) or None
     if date:
@@ -275,6 +314,12 @@ def _meaningful(value):
     if isinstance(value, int):
         return value > 0
     return isinstance(value, str) and value.strip().upper() not in _SENTINELS
+
+
+def _technical(key, value):
+    """Whether *value* is a number of the file's layout (:data:`_TECHNICAL_KEY`)."""
+    return isinstance(value, int) and not isinstance(value, bool) and bool(key) \
+        and bool(_TECHNICAL_KEY.search(key)) and _category(key, [], value) is None
 
 
 def _serial_kind(key, context):
@@ -505,6 +550,8 @@ class _Pseudonymiser:
             if len(original) < 2:
                 return []
             spellings = [(_ascii(original), False)]
+            if _ascii(original) != original:              # "ÅSE", "ÆGIR" as written
+                spellings.append((original, False))
             written_out = original
             for umlaut, letters in (("Ä", "AE"), ("Ö", "OE"), ("Ü", "UE"),
                                     ("ä", "ae"), ("ö", "oe"), ("ü", "ue")):
@@ -535,15 +582,19 @@ class _Pseudonymiser:
                 spellings.append((str(number), False))
         if kind in _SERIAL_KINDS:
             spellings += _serial_spellings(original)
-        return [(text, loose) for text, loose in spellings if len(text) >= 4]
+        return [(text, loose) for text, loose in spellings
+                if len(text) >= 4 and not (text.isdigit() and len(text) < _MIN_DIGITS)]
 
     @staticmethod
     def _pattern(kind, text, loose):
+        if text.isdigit() and len(text) < _WORD_DIGITS:
+            # A short number: a word of its own, written as it is (_WORD_DIGITS).
+            return re.compile(rf"(?<![0-9A-Za-z]){re.escape(text)}(?![0-9A-Za-z])")
         if loose:
             body = (_SEPARATORS + "*").join(re.escape(ch) for ch in text)
         elif kind in ("name", "company", "workshop"):
             # "Mario Rossi", "MarioRossi", "Mario_Rossi", "mario.rossi", "Müller".
-            body = r"[\s._-]*".join(_letters(word) for word in text.split())
+            body = _NAME_JOINS.join(_letters(word) for word in text.split())
         else:
             body = r"\s+".join(re.escape(word) for word in text.split())
         if kind in _SERIAL_KINDS and not loose and not text.isdigit() \
@@ -635,8 +686,15 @@ class _Pseudonymiser:
         elif isinstance(node, (list, tuple, set)):
             for index, item in enumerate(node):
                 found += self.leftovers(item, matcher, f"{path}[{index}]", key)
-        elif isinstance(node, (str, int)) and not isinstance(node, bool):
-            if self._hit(str(node), matcher, key):
+        elif isinstance(node, int) and not isinstance(node, bool):
+            # An integer field: an offset, a length, an odometer reading… is
+            # never checked, a short number never (_WORD_DIGITS), and a removed
+            # number (a position) is looked for in the texts only.
+            if not _technical(key, node) and len(str(abs(node))) >= _WORD_DIGITS \
+                    and matcher.hit(str(node), removed=False):
+                found.append(path)
+        elif isinstance(node, str):
+            if self._hit(node, matcher, key):
                 found.append(path)
         return found
 
@@ -662,7 +720,7 @@ class _Pseudonymiser:
 
 #: Characters a form may have between its own (separators, ``re.I`` aside):
 #: the texts and the forms are compared without them.
-_NOT_COMPARED = re.compile(r"[\s._\-]")
+_NOT_COMPARED = re.compile(r"[\s._/\-'’`]")
 #: The lengths of the fragments the forms are looked up by: a form with a
 #: piece of six characters is looked up by six (numbers share every short
 #: fragment: a download holds thousands of positions), else by three.
@@ -742,7 +800,7 @@ class _Matcher:
             else:
                 self.always.append(index)
         self._subs: dict[str, str] = {}
-        self._hits: dict[str, bool] = {}
+        self._hits: dict[tuple[str, bool], bool] = {}
         self._wholes: dict[str, bool] = {}
         self._identifiers = None
 
@@ -815,11 +873,13 @@ class _Matcher:
             self._subs[text] = done
         return done
 
-    def hit(self, text):
-        found = self._hits.get(text)
+    def hit(self, text, removed=True):
+        """Whether a form of a value is in *text*; with *removed* False, not a removed one."""
+        found = self._hits.get((text, removed))
         if found is None:
-            found = any(label is not None for _match, label in self._matches(text))
-            self._hits[text] = found
+            found = any(label is not None and (removed or label != REMOVED)
+                        for _match, label in self._matches(text))
+            self._hits[(text, removed)] = found
         return found
 
     def is_whole(self, text):

@@ -676,3 +676,165 @@ def test_the_control_and_workshop_card_fields_of_f09_are_replaced():
     assert calibration["rcm_serial_number"].startswith("RCM-")
     note = copied["events"][0]["note"]
     assert "I999" not in note and "ZZ999ZZ" not in note and "0a0b0c0d" not in note, note
+
+
+# ── numbers of the file's layout (QA, a real VU, 8337197) ─────────────────
+
+#: A VU serial whose decimal is a plausible offset in a download of some MB.
+SMALL_SERIAL = 1234567
+
+
+def _vu_with_offsets(**extra):
+    """A VU whose serial's decimal is also the offset of one of its sections."""
+    return _minimal(
+        vu_info={"serial_number": f"{SMALL_SERIAL:08X}05230107",
+                 "vu_serial": f"{SMALL_SERIAL} · 05/23 · VDO"},
+        metadata={"generation": "G2", "is_vu": True, "file_size_bytes": 3_000_000,
+                  "vu_units": [{"section": "Activities", "trep": 2, "offset": 1_000_000,
+                                "length": 4096},
+                               {"section": "Events", "trep": 3, "offset": SMALL_SERIAL,
+                                "length": SMALL_SERIAL, "record_counts": {"events": 12}}]},
+        raw_index={"tag": SMALL_SERIAL, "no_of_records": SMALL_SERIAL,
+                   "record_size": SMALL_SERIAL, "pointer": SMALL_SERIAL,
+                   "offsets": [12, SMALL_SERIAL]},
+        events=[{"note": f"VU serial {SMALL_SERIAL} at the depot"}], **extra)
+
+
+def test_an_offset_equal_to_a_serial_s_decimal_is_not_a_personal_value():
+    """QA: the export of a real VU stopped at $.metadata.vu_units[57].offset."""
+    copied = pseudonymise(_vu_with_offsets())
+    units = copied["metadata"]["vu_units"]
+    assert units[1]["offset"] == SMALL_SERIAL and units[1]["length"] == SMALL_SERIAL
+    assert copied["raw_index"]["tag"] == SMALL_SERIAL
+    assert copied["raw_index"]["no_of_records"] == SMALL_SERIAL
+    assert copied["raw_index"]["offsets"] == [12, SMALL_SERIAL]
+    # The serial itself, and its decimal in a text, are still replaced.
+    assert copied["vu_info"]["vu_serial"].startswith("VU-")
+    assert copied["events"][0]["note"] == f"VU serial {copied['vu_info']['vu_serial']} at the depot"
+
+
+@pytest.mark.parametrize("field", [
+    {"reference": 0x1A2B3C4D},                       # a long number under another key
+    {"odometer_km": 0x1A2B3C4D},                     # …the same under a measure key
+    {"vu_serial_count": f"serial {SMALL_SERIAL}"},   # a layout key with a text
+    {"offset": f"{SMALL_SERIAL}"},                   # a layout key with a number as text
+    {"card_number_index": "I999100000000000"},       # a personal value under it
+])
+def test_the_layout_rule_lets_nothing_else_through(field):
+    """Only an *integer* under a layout key is skipped; anything else is checked."""
+    data = _vu_with_offsets(other=field, drivers=[{"card_number": "I999100000000000"}],
+                            sensor={"sensor_serial_number": "1A2B3C4D06220207"})
+    try:
+        copied = pseudonymise(data)
+    except PseudonymisationError as error:
+        assert "$.other" in str(error), error            # reported: never written
+        return
+    name = next(iter(field))
+    if name == "odometer_km":            # a reading is a measure: kept as it is
+        assert copied["other"][name] == 0x1A2B3C4D
+        return
+    value = copied["other"][name]
+    assert str(SMALL_SERIAL) not in str(value) and "I999" not in str(value), value
+
+
+def test_a_short_number_is_replaced_only_as_a_word_of_its_own():
+    """Below 8 digits the decimal of a serial is searched only as a word of its own."""
+    data = _vu_with_offsets()
+    data["events"] = [{"note": f"serial {SMALL_SERIAL}, ({SMALL_SERIAL})."},
+                      {"note": f"code A{SMALL_SERIAL}B, ref {SMALL_SERIAL}9, "
+                               f"1{SMALL_SERIAL}, 12 34 567"}]
+    copied = pseudonymise(data)
+    serial = copied["vu_info"]["vu_serial"]
+    assert copied["events"][0]["note"] == f"serial {serial}, ({serial})."
+    assert copied["events"][1]["note"] == data["events"][1]["note"]
+
+
+def test_a_number_of_eight_digits_or_more_is_found_anywhere():
+    """439041101 (9 digits) is the serial also inside a longer word, as before."""
+    data = _minimal(vu_info={"serial_number": "1A2B3C4D05230107"},
+                    events=[{"note": "ref A439041101B"}])
+    assert pseudonymise(data)["events"][0]["note"] == "ref AVU-0001B"
+
+
+def test_a_removed_number_equal_to_an_odometer_reading_is_not_a_personal_value():
+    """QA, a real VU: 44 odometer readings and 2 offsets equal to a removed 5-digit number."""
+    data = _minimal(
+        gnss_places=[{"timestamp": "2025-05-02T08:00:00+00:00", "latitude": 27072,
+                      "longitude": 5442, "odometer_km": 33000}],
+        card_iw_records=[{"odometer_insertion_km": 27072, "odometer_withdrawal_km": 27100,
+                          "odometer_raw": 27072}],
+        metadata={"generation": "G2", "is_vu": True,
+                  "vu_units": [{"offset": 27072, "length": 512}]},
+        activities=[{"date": "02/05/2025", "odometer_km": 27072, "day_distance_km": 28}],
+        events=[{"note": "position 27072 / 5442; trip 27072km, ref A27072"}])
+    copied = pseudonymise(data)
+    assert copied["gnss_places"][0]["latitude"] is None            # removed
+    assert copied["card_iw_records"][0]["odometer_insertion_km"] == 27072
+    assert copied["card_iw_records"][0]["odometer_raw"] == 27072
+    assert copied["activities"][0]["odometer_km"] == 27072
+    assert copied["metadata"]["vu_units"][0]["offset"] == 27072
+    # In a text, the removed number is removed as a word of its own only.
+    assert copied["events"][0]["note"] == "position — / 5442; trip 27072km, ref A27072"
+
+
+# ── the Reviewer's probes on 8337197 ──────────────────────────────────────
+
+@pytest.mark.parametrize("surname, text", [
+    ("ÆGIR", "seen ÆGIR, Ægir"), ("ŒUVRE", "seen ŒUVRE"),
+    ("AEGIR", "seen ÆGIR"), ("OEUVRE", "seen Œuvre"),
+])
+def test_a_ligature_is_found_as_written_and_written_out(surname, text):
+    data = _minimal(drivers=[{"surname": surname, "firstname": "MARIO"}],
+                    events=[{"note": text}])
+    note = pseudonymise(data)["events"][0]["note"]
+    assert "Æ" not in note.upper() and "Œ" not in note.upper(), note
+    assert "Driver 1" in note, note
+
+
+def test_a_short_accented_name_is_found_as_written():
+    data = _minimal(drivers=[{"surname": "ÅSE", "firstname": "MARIO"}],
+                    events=[{"note": "ÅSE, Åse and ASE"}])
+    note = pseudonymise(data)["events"][0]["note"]
+    assert note == "Driver 1, Driver 1 and Driver 1", note
+
+
+def test_a_one_letter_name_is_replaced_in_its_field():
+    """One letter is not searched in a text (it is in every word), but its field is replaced."""
+    data = _minimal(card_iw_records=[{"holder_surname": "Ø", "holder_first_names": "J"}],
+                    drivers=[{"surname": "Q", "firstname": "MARIO"}])
+    copied = pseudonymise(data)
+    assert copied["card_iw_records"][0]["holder_surname"].startswith("Driver ")
+    assert copied["card_iw_records"][0]["holder_first_names"] == ""
+    assert copied["drivers"][0]["surname"].startswith("Driver ")
+
+
+@pytest.mark.parametrize("surname, firstname, text", [
+    ("D'ANGELO", "MARIO", "seen DANGELO, D ANGELO, d’angelo"),
+    ("O'NEILL", "ANNA", "seen ONEILL and O NEILL"),
+    ("ROSSI", "ANNE-MARIE", "seen ANNE MARIE, ANNEMARIE, Anne-Marie"),
+])
+def test_an_apostrophe_or_a_hyphen_left_out_does_not_hide_a_name(surname, firstname, text):
+    data = _minimal(drivers=[{"surname": surname, "firstname": firstname}],
+                    events=[{"note": text}])
+    note = pseudonymise(data)["events"][0]["note"]
+    for part in re.split(r"[^A-Z]+", f"{surname} {firstname}"):
+        if len(part) > 2:
+            assert part.lower() not in note.lower().replace(" ", ""), (part, note)
+
+
+def test_an_identifier_with_underscores_or_slashes_is_found():
+    data = _minimal(vehicle={"plate": "ZZ999ZZ", "vin": "TESTVIN0000123456"},
+                    drivers=[{"card_number": "I999100000000000"}],
+                    events=[{"note": "ZZ_999_ZZ, ZZ/999/ZZ, TESTVIN_0000/123456, "
+                                     "I999/1000/0000/0000"}])
+    note = pseudonymise(data)["events"][0]["note"]
+    assert "999" not in note and "TESTVIN" not in note, note
+
+
+@pytest.mark.parametrize("written", ["9.057", "9.056", "9,057", "45.068", "45,0683"])
+def test_a_position_rounded_or_cut_to_three_decimals_is_removed(written):
+    data = _minimal(places=[{"gnss_place": {"geo": {"latitude_deg": 45.0683333,
+                                                    "longitude_deg": 9.0567}}}],
+                    events=[{"note": f"stopped at {written} for 2 h, ref 19.0571"}])
+    note = pseudonymise(data)["events"][0]["note"]
+    assert note == "stopped at \u2014 for 2 h, ref 19.0571", note
