@@ -6,7 +6,7 @@
 
 > Open Source  `.ddd` digital tachograph file analyzer — full decoding with tree-structured data exploration.
 
-[![Build and Release](https://github.com/Syax89/DDDTachograph_Reader/actions/workflows/build.yml/badge.svg)](https://github.com/Syax89/DDDTachograph_Reader/actions/workflows/build.yml)
+[![Build, tests and release](https://github.com/Syax89/DDDTachograph_Reader/actions/workflows/build.yml/badge.svg)](https://github.com/Syax89/DDDTachograph_Reader/actions/workflows/build.yml)
 [![Latest Release](https://img.shields.io/github/v/release/Syax89/DDDTachograph_Reader)](https://github.com/Syax89/DDDTachograph_Reader/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
@@ -28,7 +28,7 @@
 ### Integrity
 - Cryptographic signature verification (ERCA → MSCA → Card/VU chain)
 - Recursive BER-TLV and STAP parsing (nested containers)
-- 100% byte coverage on all tested files
+- Every byte of the tested files accounted for (decoded, padding or tracked unknown); the share decoded into fields is audited against a committed baseline
 - TREP completeness inventory and origin detection (driver card vs VU download)
 - Plausibility gating and best-effort salvage of partial/corrupted downloads
 - Tree structure for data exploration
