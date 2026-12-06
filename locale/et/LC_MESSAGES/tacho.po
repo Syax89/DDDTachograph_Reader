@@ -2991,6 +2991,24 @@ msgstr "Määramata"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Kaart ei salvesta veo liiki. Selle valimine välistab ainult teise sektori erandid; see ei tõenda, et mõni erand kehtib."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (sõidumeeriku aeg)"
+
+msgid "Weeks in:"
+msgstr "Nädalad ajavööndis:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Nädal kestab esmaspäeval kell 00:00 kuni pühapäeval kell 24:00 selles ajavööndis. Sõidumeerik salvestab UTC järgi ja määrus ei nimeta ajavööndit: nädala alguse või lõpu lähedane tulemus võib erineda."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "„{name}“ ei ole ajavöönd, mida analüüs tunneb. Valige ajavöönd loendist või sisestage IANA nimi, näiteks Europe/Rome. Nädalaid loetakse endiselt ajavööndis {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Viimati salvestatud ajavöönd „{name}“ ei ole selles arvutis teada: nädalaid loetakse UTC järgi."
+
+msgid "Weeks counted in {zone}."
+msgstr "Nädalad loetud ajavööndis {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

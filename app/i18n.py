@@ -32,6 +32,8 @@ _ENGLISH = "English"
 #: way, so this is a separate, deliberately opt-in choice: the default keeps
 #: every file-derived label exactly as the file/decoder names it.
 TRANSLATE_DATA_KEY = "translate_file_content"
+#: The time zone the 561 analysis counts the weeks in (F05); "UTC" when unset.
+WEEK_TIMEZONE_KEY = "week_timezone"
 
 #: Language code -> name shown in the Language menu, in menu order.
 #:
@@ -202,6 +204,27 @@ def save_translate_data(flag):
         return False
     settings = _read_settings()
     settings[TRANSLATE_DATA_KEY] = flag
+    return _write_settings(settings)
+
+
+def saved_week_timezone():
+    """The time zone chosen for the weeks last time, ``"UTC"`` when unset.
+
+    Only a non-empty string is returned; whether it is a time zone the machine
+    knows is the caller's check (the analysis refuses an unknown one).
+    """
+    name = _read_settings().get(WEEK_TIMEZONE_KEY)
+    if isinstance(name, str) and name.strip():
+        return name.strip()
+    return "UTC"
+
+
+def save_week_timezone(name):
+    """Persist the time zone of the weeks; ``False`` when it cannot be written."""
+    if not isinstance(name, str) or not name.strip():
+        return False
+    settings = _read_settings()
+    settings[WEEK_TIMEZONE_KEY] = name.strip()
     return _write_settings(settings)
 
 

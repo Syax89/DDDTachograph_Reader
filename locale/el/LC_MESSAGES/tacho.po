@@ -2991,6 +2991,24 @@ msgstr "Μη καθορισμένο"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Η κάρτα δεν καταγράφει το είδος της μεταφοράς. Η επιλογή του αποκλείει μόνο τις παρεκκλίσεις του άλλου τομέα· δεν αποδεικνύει ότι ισχύει κάποια παρέκκλιση."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (ώρα ταχογράφου)"
+
+msgid "Weeks in:"
+msgstr "Εβδομάδες σε:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Η εβδομάδα διαρκεί από Δευτέρα 00:00 έως Κυριακή 24:00 σε αυτή τη ζώνη ώρας. Ο ταχογράφος καταγράφει σε UTC και ο κανονισμός δεν ορίζει ζώνη ώρας: ένα αποτέλεσμα κοντά στην αρχή ή στο τέλος μιας εβδομάδας μπορεί να διαφέρει."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "Το «{name}» δεν είναι ζώνη ώρας που γνωρίζει η ανάλυση. Επιλέξτε μία από τη λίστα ή πληκτρολογήστε ένα όνομα IANA, όπως Europe/Rome. Οι εβδομάδες εξακολουθούν να μετρώνται σε {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Η ζώνη ώρας που αποθηκεύτηκε την τελευταία φορά, «{name}», δεν είναι γνωστή σε αυτόν τον υπολογιστή: οι εβδομάδες μετρώνται σε UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Εβδομάδες μετρημένες σε {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} ώρ."
 
