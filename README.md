@@ -32,10 +32,12 @@
 - TREP completeness inventory and origin detection (driver card vs VU download)
 - Plausibility gating and best-effort salvage of partial/corrupted downloads
 - Tree structure for data exploration
-- Reports what it can verify and what it cannot. The CLI offers an optional,
-  **indicative** driving/rest-time analysis (Reg. (EC) No 561/2006, `--rules`,
-  `--period-report`); it is not type-approved control software, its results have
-  no legal value, and it does not estimate penalties
+- Reports what it can verify and what it cannot. The program offers an
+  **indicative** driving/rest-time analysis of a driver card (Reg. (EC) No
+  561/2006): in the Daily Activities of the window, and on the command line
+  (`--rules`, `--period-report`). It is not type-approved control software, its
+  results have no legal value, and it does not estimate penalties; every result
+  is shown with a small note saying so
 
 ### Interface
 - Regedit-style section tree beside an Excel-style table or an interactive chart
@@ -44,8 +46,12 @@
   *Translate file contents* switch for file-decoded labels
 - Empty state with the **last 8** successfully opened files, and optional **drag & drop**
 - Keyboard operation, own monochrome icon set sized for the display, contrast-checked palette
-- **Help** entry point — a native Help menu with an About box on macOS, a Help button elsewhere — with the project, issue, release and donation links
-- Activity timeline and detailed-speed charts with per-day dashboards
+- **Help** entry point — a native Help menu with an About box on macOS, a Help button elsewhere — with the **Legal notice** and the project, issue, release and donation links
+- Activity timeline and detailed-speed charts with per-day dashboards; the speed
+  figures say what their 90 km/h threshold is, and it is not a speed limit
+- Reg. (EC) No 561/2006 results in the **Daily Activities** of a driver card: a
+  column, two cards and an explanation panel; what the card cannot decide is
+  shown as *To be checked*, never as an infringement
 
 ### Export
 - PDF, Excel, CSV, JSON export
@@ -206,12 +212,15 @@ DDDTachograph_Reader/
 
 - [Regulation (EU) No 165/2014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0165) on tachographs (repealed Reg. (EEC) No 3821/85)
 - [Implementing Regulation (EU) 2016/799](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0799), Annex IC — technical specification, amended by [2021/1228](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1228) (version 2) and [2023/980](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0980) (transitional version, OSNMA)
-- [Regulation (EC) No 561/2006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006R0561-20241231) — driving times, breaks and rest periods (used by the indicative `--rules` analysis)
+- [Regulation (EC) No 561/2006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006R0561-20241231) — driving times, breaks and rest periods (used by the indicative analysis: the Daily Activities results, `--rules` and `--period-report`)
 - [Regulation (EU) No 581/2010](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0581) — data must be downloaded within 28 days (driver card) and 90 days (vehicle unit), counting only days with a recorded activity (recital 3)
 
 This program is not type-approved control or analysis software. Its output is
 informative and has no legal value; check legal questions against the
-official texts on EUR-Lex.
+official texts on EUR-Lex. In the window, a small note sits under every result
+the program computes (the 561 results, the speed figures, the calibration
+status) and **Help › Legal notice** holds the full notice; the reports carry the
+notice too.
 
 ---
 

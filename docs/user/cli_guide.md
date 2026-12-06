@@ -125,7 +125,11 @@ requires reportlab (pip install reportlab): …`; other failures read
 ### Driving and Rest Times (Regulation (EC) No 561/2006)
 
 `--rules` adds an **indicative** check of a driver card's recorded activity
-against the driving-time, break and rest rules of Regulation (EC) No 561/2006:
+against the driving-time, break and rest rules of Regulation (EC) No 561/2006.
+The window shows the same results for a driver card, in the Daily Activities
+dashboard (see the [GUI Guide](gui_guide.md#driving-and-rest-times-regulation-ec-no-5612006)):
+it runs this analysis and has no check of its own; its *Transport type* menu is
+`--transport` (*Not specified* is the default of both). On the command line:
 
 ```bash
 python -m app.cli card.ddd --rules              # text report on screen
@@ -156,7 +160,10 @@ Only *Rest* counts as a break or rest: *Work* and *Availability* do not. A
 finding is either an **infringement** or **indeterminate**. Periods the card did
 not record (card not inserted, missing days, the time after the download) can
 never produce an infringement: when a result depends on whether such a period
-was rest, it is indeterminate. Periods recorded in crew mode make break and
+was rest, it is indeterminate. That includes the weekly rests of two consecutive
+weeks: unrecorded time that, read as two weekly rests with a short activity
+between them, would meet art. 8(6) and 8(9) makes the result indeterminate, not
+an infringement. Periods recorded in crew mode make break and
 daily results indeterminate too, because the multi-manning rules are not
 modelled; nor are reduced-weekly-rest compensation, art. 12 departures and
 exemptions (the report lists them under *Not modelled*).
@@ -220,6 +227,13 @@ vehicle are merged day by day, so a day held by two files counts once (the
 more complete copy wins). Distance is the card's daily distance, or for a VU
 the odometer increase from the previous calendar day. The report can be
 combined with any other option; without FILE the table goes to the screen.
+
+The 561 counts are indicative, and every output says so: the terminal table ends
+with the line *561 counts: Indicative only; not a legal determination.*; the
+`.csv` file has its header in the first row and the data below it, then a blank
+row and two label/text rows (the 561 note and the legal notice); the `.xlsx`
+file keeps the table alone on the *Period report* sheet and puts the notes on a
+*Notes* sheet and as comments on the two 561 column headings.
 
 ## Complete Option Reference
 
