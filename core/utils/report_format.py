@@ -279,6 +279,7 @@ EXPORT_SECTIONS = [
     ("specific_conditions", "Specific Conditions"),
     ("calibrations", "Calibrations"),
     ("control_activities", "Control Activities"),
+    ("controller_activities", "Controls Performed"),
     ("card_downloads", "Card Downloads"),
     ("gnss_ad_records", "GNSS Accumulated Driving"),
     ("gnss_places", "GNSS Places"),
@@ -364,6 +365,8 @@ SECTION_DESCRIPTIONS = {
     "specific_conditions": "Specific driving conditions: ferry/train crossing, out-of-scope driving.",
     "calibrations": "Workshop calibration records with purpose, dates, workshop info, and VIN.",
     "control_activities": "Roadside control activity records (enforcement checks by authorities).",
+    "controller_activities": "Controls carried out with a control card: controlled card, "
+                             "vehicle and downloaded period.",
     "card_downloads": "Timestamps of card data downloads performed by enforcement or company.",
     "gnss_ad_records": "GNSS accumulated driving records: position data with odometer heuristics.",
     "gnss_places": "GNSS-authenticated places visited (enhanced position with authentication status).",

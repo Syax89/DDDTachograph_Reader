@@ -18,7 +18,6 @@ from core.crypto.ef_signature import card_signature_coverage
 from core.parser.deterministic import DeterministicParser
 from core.utils.report_format import (
     VERDICT_PARTIAL, VERDICT_UNVERIFIED, VERDICT_VERIFIED, integrity_verdict)
-from tests.integration.generate_mock_ddd import build_g1_calibrations
 from tests.unit.card_crypto import (
     g1_cert_records,
     g1_core_payloads,
@@ -146,8 +145,14 @@ def test_g1_data_record_outside_the_signed_set_keeps_card_unverified(g1_card):
     assert result["ef_signature_verification"]["unsigned_records"][0]["tag"] == "0x0101"
 
 
-def test_g2_data_only_calibration_record_keeps_card_unverified(g2_card):
-    _parser, result = _parse_g2(g2_card, stap(0x050C, 0x02, build_g1_calibrations()))
+def test_g2_data_only_controller_activity_record_keeps_card_unverified(g2_card):
+    # EF Controller_Activity_Data (050Ch, a control card's EF): pointer + one
+    # 46-byte record with no signature record after it. On this driver card it
+    # is not decoded into the results, but it still counts for the signature
+    # check: the card stays unverified, as on master.
+    record = bytes([0xC0]) + (1_700_000_000).to_bytes(4, "big") + bytes(41)
+    _parser, result = _parse_g2(g2_card, stap(0x050C, 0x02, b"\x00\x00" + record))
+    assert not result.get("controller_activities")
 
     assert result["metadata"]["integrity_check"] == "Unverified (Unsigned Data: 0x050C)"
     assert integrity_verdict(result) == VERDICT_UNVERIFIED
@@ -437,3 +442,15 @@ def test_status_label_never_shows_a_verified_text_the_core_rejects(extra, expect
     assert technical_reason(data) == expected
     _kinds, warnings, _notices = integrity_findings(data)
     assert f"\u2022 Card integrity: {expected}" in warnings
+
+
+@pytest.mark.parametrize("tag", [0x050A, 0x050C])
+def test_an_ef_of_another_card_type_still_counts_for_the_signature_check(g1_card, tag):
+    """050Ah/050Ch on a driver card are not decoded; an unsigned copy still
+    keeps the card unverified (never better than with a decoder)."""
+    _parser, result = _parse_g1(g1_card, stap(tag, 0x00, bytes(2 + 46 * 3)))
+    assert not result.get("controller_activities") and not result.get("calibrations")
+    # The same verdicts as on master: "Unsigned Data: 0x050C" for 050Ch, and
+    # for 050Ah the EF signature check's own "EF Signature Mismatch".
+    assert result["metadata"]["integrity_check"].startswith("Unverified (")
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
