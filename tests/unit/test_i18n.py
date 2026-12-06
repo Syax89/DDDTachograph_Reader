@@ -619,11 +619,20 @@ def _run_build_spec(base, monkeypatch):
 
 
 def _build_tree(tmp_path):
-    """A build folder with the repository's .po files and compiler, no .mo."""
+    """A build folder with the repository's .po files and compiler, no .mo.
+
+    build.spec also runs the licence collector, which reads the project
+    LICENSE and version from the tree it lives in, so those come along.
+    """
     shutil.copytree(CATALOG_DIR, tmp_path / "locale",
                     ignore=shutil.ignore_patterns("*.mo"))
     (tmp_path / "scripts").mkdir()
     shutil.copy(COMPILER_PATH, tmp_path / "scripts" / COMPILER_PATH.name)
+    shutil.copy(REPO_ROOT / "scripts" / "collect_licenses.py", tmp_path / "scripts")
+    shutil.copytree(REPO_ROOT / "scripts" / "licenses", tmp_path / "scripts" / "licenses")
+    shutil.copy(REPO_ROOT / "LICENSE", tmp_path / "LICENSE")
+    (tmp_path / "core" / "utils").mkdir(parents=True)
+    shutil.copy(REPO_ROOT / "core" / "utils" / "version.py", tmp_path / "core" / "utils")
     return tmp_path
 
 
