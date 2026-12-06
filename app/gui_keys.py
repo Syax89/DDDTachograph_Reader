@@ -67,3 +67,19 @@ def make_keyboard_button(widget, command, ring_background):
     for sequence in ACTIVATE_KEYS:
         widget.bind(sequence, _activate)
     return widget
+
+
+def press_on_enter(button):
+    """Let Enter and keypad Enter press the ttk *button*, as Space already does.
+
+    ``ttk.Button`` binds only ``<space>``; a dialog button reached with Tab
+    must answer the same keys as every other control (:data:`ACTIVATE_KEYS`).
+    """
+    def _press(_event=None):
+        button.invoke()
+        return "break"
+
+    for sequence in ACTIVATE_KEYS:
+        if sequence != "<space>":
+            button.bind(sequence, _press)
+    return button

@@ -125,7 +125,7 @@ from app.i18n import (  # noqa: E402
     saved_language, saved_recent_files, saved_translate_data)
 from app import icons  # noqa: E402
 from app import ui_text  # noqa: E402
-from app.gui_keys import make_keyboard_button  # noqa: E402
+from app.gui_keys import make_keyboard_button, press_on_enter  # noqa: E402
 from app.gui_day_detail import (  # noqa: E402,F401  (moved; re-exported)
     ACTIVITY_LABEL,
     DayDetailWindow,
@@ -2158,8 +2158,8 @@ class HelpWindow(tk.Toplevel):
             def show():
                 self._on_close()
                 show_notice()
-            self.legal_notice_button = ttk.Button(body, text=legal_notice_label(),
-                                                  command=show)
+            self.legal_notice_button = press_on_enter(ttk.Button(
+                body, text=legal_notice_label(), command=show))
             self.legal_notice_button.pack(anchor=tk.W, pady=(0, _px(12)))
         self.about_label = ttk.Label(body, text=about_text(), justify=tk.LEFT,
                                      font=FONT_BODY, wraplength=_px(520))

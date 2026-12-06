@@ -362,6 +362,40 @@ def test_the_link_is_a_keyboard_control(explorer, sequence):
 
 # ── Help › Legal notice ───────────────────────────────────────────────────
 
+def _press(window, widget, sequence):
+    """Give *widget* the keyboard focus and press *sequence* there."""
+    window.focus_force()
+    widget.focus_set()
+    window.update()
+    assert window.focus_get() is widget
+    widget.event_generate(sequence)
+    window.update()
+
+
+@pytest.mark.parametrize("sequence", ACTIVATE_KEYS)
+def test_the_legal_notice_button_answers_the_keyboard(explorer, sequence):
+    """Enter, keypad Enter and Space press it, like a click (not .invoke())."""
+    gui.show_help(explorer)
+    explorer.update()
+    help_window = HelpWindow._open_window
+    _press(help_window, help_window.legal_notice_button, sequence)
+    window = LegalNoticeWindow._open_window
+    assert window is not None and window.winfo_exists()
+    assert HelpWindow._open_window is None
+
+
+@pytest.mark.parametrize("sequence", ACTIVATE_KEYS)
+@pytest.mark.parametrize("show", ["not_assessed", "legal_notice"])
+def test_the_notice_windows_close_from_the_keyboard(explorer, show, sequence):
+    getattr(gui_notice, f"show_{show}")(explorer)
+    explorer.update()
+    cls = NotAssessedWindow if show == "not_assessed" else LegalNoticeWindow
+    window = cls._open_window
+    _press(window, window.close_button, sequence)
+    assert cls._open_window is None
+    assert not window.winfo_exists()
+
+
 def test_help_has_legal_notice_first_and_it_opens_the_notice(explorer):
     gui.show_help(explorer)
     explorer.update()
