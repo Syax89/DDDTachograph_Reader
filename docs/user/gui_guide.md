@@ -21,7 +21,7 @@ The packaged builds also answer `--version` (on Linux:
 
 ![Product tour](https://raw.githubusercontent.com/Syax89/DDDTachograph_Reader/master/docs/screenshots/product-tour.gif)
 
-*Activity dashboard · daily activity timeline · speed dashboard · detailed speed graph. Preview uses anonymized test data. The captures show the chart views; where the window chrome differs from a capture, the text below describes the current build.*
+*Activity dashboard · daily activity timeline · speed dashboard · detailed speed graph. Preview uses synthetic test data: generated files, no real driver or vehicle.*
 
 ---
 
@@ -32,11 +32,15 @@ The packaged builds also answer `--version` (on Linux:
 | **Open DDD file** | Opens a file dialog to select a `.ddd` file |
 | **Export** | Drop-down menu: PDF (.pdf), Excel (.xlsx), CSV (.csv), JSON (.json) |
 | **Language** (globe) | Shows the active language; opens the language menu (see [Languages](#languages)) |
-| **Help** | Opens the Help window with the project's links (Windows and Linux only — on macOS it is a menu, see [Help and About](#help-and-about)) |
+| **Help** | Opens the Help window with the **Legal notice** and the project's links (Windows and Linux only — on macOS it is a menu, see [Help and About](#help-and-about)) |
 | File label | Name of the currently loaded file |
 | Integrity status | Quiet while the file verifies cleanly; the verdict (or a warning) otherwise, readable in full on hover |
-| Integrity banner | Shown only when there is something to report — a warning, or a note about the file's form — click it (or Tab to it and press Return/Space) for full details |
 | Generation badge | Detected generation (G1, G2, G2.2) and file type (Card / VU) |
+
+The **status bar** at the bottom of the window carries the messages and, at its
+right end, the **integrity banner**. The banner is shown only when there is
+something to report — a warning, or a note about the file's form — click it (or
+Tab to it and press Return/Space) for full details.
 
 A file is parsed while the window stays responsive: a progress bar appears in
 the status bar and keeps moving until the file is on screen. Open and Export are
@@ -77,11 +81,22 @@ Where the entry point sits depends on the platform; the contents do not.
 - **Windows and Linux** — a **Help** button at the end of the toolbar opens one
   window with the same text and the same addresses. `Esc` closes it.
 
+Both entry points also hold **Legal notice**: an item of the Help menu on
+macOS, the first button of the Help window elsewhere (and when `Cmd+?` opens
+it). It opens a short window saying that the program is not official control
+software, that what it shows has no legal value, that the original `.ddd`
+download is the reference, and that where the program judges the data its
+result is indicative and not a legal determination. It points to the official
+texts on EUR-Lex (Regulations (EC) No 561/2006 and (EU) No 165/2014) and links
+to [what the program does not assess](#indicative-results-and-the-legal-notice).
+`Esc` closes it.
+
 The addresses are the project on GitHub, **Report an issue**, **Releases**, and
 **Buy me a coffee** (the optional donation link the project publishes). They open
 in your browser; on macOS the system opener is asked directly, so following a
 link does not add a second application icon to the Dock. Only one Help window is
-open at a time — choosing Help again brings the open one forward.
+open at a time — choosing Help again brings the open one forward; the same goes
+for the Legal notice window.
 
 ### Summary — the view a file opens on
 
@@ -95,6 +110,10 @@ single page of labelled rows, in this order:
 | **Cardholder** | Driver or cardholder identity (driver-card files) |
 | **Vehicle** | Plate, VIN, registration nation and tachograph facts (VU files) |
 | **Totals** | Drive, Work, Rest, Available, Unknown and Total in `h:mm`, plus days with activity |
+
+A one-line note under the title of the Summary says what the verdict is: a
+technical check, not an official verification, and certificate revocation is not
+checked.
 
 The block order is deliberate: a warning can never sit below the fold of a small
 window. Section headers carry an icon, and a value wider than the panel is
@@ -111,6 +130,8 @@ The integrity banner stays quiet when a file verifies cleanly. It only appears w
 
 Possible signature outcomes include **Verified**, **Verified (VU Chain)**, a **Partial** form when part of the download is not covered by a signature (*Partial (VU — chain ok)*, *Partial (VU — unsigned bytes outside the signed sections)*), an **Unverified** form when the chain has no trusted root to anchor it (*Unverified (Missing ERCA Root)*, *Unverified (Local Chain Only — ERCA Missing)*, *Unverified (VU — TREP ok, no ERCA anchor)*), an **Invalid Certificate Chain** failure, or a **Parse error**. A partial or missing chain means the data is still readable — only the cryptographic proof is incomplete. The words never claim more than was checked: a chain that holds internally but is anchored to no trusted root is reported unverified rather than verified.
 
+Wherever the program shows this verdict or a signature result in detail — the Summary, File Info, the Security sections of the tree, the SIGNATURES block of the Driver / Cardholder page and the details popup — it also says what the check is: a **technical check, not an official verification; certificate revocation is not checked**. The verdict never claims more than was checked.
+
 A note is not a warning. Two facts about the *form* of a file appear in the same banner without turning it into a problem: a card image downloaded through the vehicle unit (the two leading bytes are the transfer header the saving tool kept — see [Download Completeness](#download-completeness--corrupted-files)), and a card whose first record is not the record a standard download starts with. A file whose only findings are such notes shows a neutral **{count} note(s) — click for details** banner with a document icon; the dialog then states the form of the file and how many of its signatures could not be verified. It never says the file is complete or authentic.
 
 ---
@@ -124,7 +145,7 @@ The tree organizes all parsed data into sections. Clicking a section shows its r
 | **Summary** | The view a file opens on (always the first node): file name and the period it covers, driver and/or vehicle, activity totals, and integrity |
 | **File Info** | File name, origin (Driver Card / Vehicle Unit, including "from VU download"), generation, integrity, decoder failures |
 | **Driver / Cardholder** | Card holder identity (driver card files) |
-| **Vehicle** / **Sensor** | VIN, plate, registration nation, tachograph (next calibration, tyre size, authorised speed) — or the sensor identification of a vehicle unit that reports one |
+| **Vehicle** / **Sensor** | VIN, plate, registration nation, tachograph (next calibration, tyre size, authorised speed) — or the sensor identification of a vehicle unit that reports one. When the next calibration is past or less than 90 days away, its date is followed by **EXPIRED (N days ago, as of today)** or **Due in N days (from today)**: the count runs from today's date, not from the day the file was downloaded, so an old file reads "expired" for today. The page then carries the small note described in [Indicative Results](#indicative-results-and-the-legal-notice) |
 | **Daily Activities**, **Detailed Speed** | Views over the whole file: one node per day with its activity chart (and the day-detail window), and the daily speed charts of a vehicle unit |
 | **File Structure** | The file as it is stored, part by part, in file order. A vehicle-unit download is a list of TREP sections (*Overview*, one *Activities* section per day, *Events and faults*, *Detailed speed*, *Technical data*), each made of its RecordArrays; a generation-1 vehicle unit lists its messages with their RSA signature. A driver card lists its elementary files (EF) in the two applications it holds — generation 1 and generation 2 — each EF with the signature that follows it. A node is marked only when something is wrong — a red mark for a signature that did not verify, a warning for unrecognised bytes; a verified part is drawn plain, and its verdict is in the table header. Parts are named in words (*Activity changes · 90*, *Card Insertion / Withdrawal · 1*). Selecting a section shows a summary of what it holds — the day, the odometer at midnight, who inserted a card and when, the activity totals, the places, the signature — with offsets, sizes and the regulation's record names behind *Technical columns*. Selecting a node decodes that part of the file on its own; the **Bytes** switch in the table bar shows the same part as a hex dump (offset, hex, text). Bytes that belong to no part of the file are listed as *Padding* or *Unrecognised bytes* |
 | **Co-Driver Activities**, **Manufacturer Extensions** | Shown only when the file has them: an observed co-driver activity array, and record types with no regulation-defined layout, listed with their raw bytes |
@@ -152,6 +173,18 @@ Expanding the node lists one entry per day. Selecting a day opens the **activity
 
 Each day also keeps a raw-record child table (time, activity type, card slot, crew status, distance or odometer, daily counter). The column is labelled **Odometer km** for a vehicle-unit day, which stores an odometer reading, and **Distance km** for a card day, which stores the kilometres driven that day.
 
+### Driving and Rest Times (Regulation (EC) No 561/2006)
+
+For a **driver card**, the Daily Activities dashboard also shows the result of the indicative analysis of Regulation (EC) No 561/2006 — the same analysis as the command line's `--rules` (see the [CLI Guide](cli_guide.md#driving-and-rest-times-regulation-ec-no-5612006)). It is a help to find periods worth a closer look, not a legal determination.
+
+- **A "Reg. 561/2006" column.** Each result is on the last day of its period (a week or two weeks included), or on the nearest earlier day the file has when that day has no row. The cell says **—** when nothing was found, or **Infringement · *rule*** / **To be checked · *rule*** with the rule's short name (for example *daily driving*); **(+2)** after it means two more results on the same day. The panel below gives the rule's full title and its article. A day with a result is also tinted (red for an infringement, amber for "To be checked"), but the words say the same, so no colour is needed to read it.
+- **Month rows** total the results of the month: *2 infringements · 1 to be checked*.
+- **Two cards**, *Reg. 561/2006 · infringements* and *Reg. 561/2006 · to be checked*, count what the table shows.
+- **An explanation panel** under the table follows the selected day. For an infringement it gives the recorded value against the limit. For **To be checked** it says why the card cannot decide, in plain words: a period without records (card not inserted, or days missing) that could have been rest; a period recorded with two drivers (crew mode); driving recorded as out of scope (OUT); a ferry or train crossing; or a derogation that depends on facts the card does not record (an occasional passenger service, two reduced weekly rests in a row in international goods transport, a weekly rest postponed up to 12 days).
+- **Transport type** (*Not specified*, *Goods*, *Passengers*), above the table. The card does not record the kind of transport, so *Not specified* is the default and keeps every derogation open. Choosing a type only removes the derogations of the other sector; it does not prove that a derogation applies. The analysis then runs again.
+
+Periods the card did not record never produce an infringement: when a result depends on them, it is **To be checked**. The rules assessed, and those that are not, are listed in the CLI Guide and in the window opened by *What is not assessed ›*. A vehicle-unit download is not analysed — the table says so ("Driving and rest times are analysed only for driver-card downloads.") — because a vehicle unit records per vehicle and card slot, not per driver.
+
 ![Activity dashboard](https://raw.githubusercontent.com/Syax89/DDDTachograph_Reader/master/docs/screenshots/01_activity_dashboard.png)
 
 ![Daily activity timeline](https://raw.githubusercontent.com/Syax89/DDDTachograph_Reader/master/docs/screenshots/02_activity_timeline.png)
@@ -160,28 +193,57 @@ Each day also keeps a raw-record child table (time, activity type, card slot, cr
 
 ## Detailed Speed (VU files)
 
-Selecting **Detailed Speed** opens a **speed dashboard** (KPI cards + per-day statistics). Expanding it lists each day; selecting a day opens the **speed graph**:
+Selecting **Detailed Speed** opens a **speed dashboard** (KPI cards + per-day statistics). Its *Time above 90 km/h* and *Periods above 90 km/h* are measured against a fixed 90 km/h the program chose: it is not the speed limit of the vehicle or of the road, and hovering over the card or the column heading says so. Expanding it lists each day; selecting a day opens the **speed graph**:
 
 - The min–max speed envelope as a filled band under a 2 px mean line, with
   horizontal gridlines carrying the km/h scale. The plot opens on the hours the
   day actually has samples in; zooming still reaches the full day.
-- **Overspeeding events** flagged as red dots with hover details. Red marks only
-  what is above the limit — a segment that crosses the limit is cut at the
-  crossing.
-- The authorised speed limit (from the most recent calibration, otherwise the
-  default) drawn as a dashed reference line.
+- The stretches above the dashed line are drawn in grey-blue, not red, and a
+  segment that crosses the line is cut at the crossing. Red is kept for a
+  Regulation (EC) No 561/2006 infringement.
+- A dashed reference line: **Authorised speed N km/h (calibration)** when the most
+  recent calibration holds one, otherwise **Reference 90 km/h**. Neither is the
+  speed limit of the road, and what is measured against it is not an
+  infringement; hover over — or Tab to — the card or the legend line to read this.
+- **Overspeeding events recorded by the unit** are the tachograph's own events,
+  with its own threshold and duration, drawn as dots in the warning colour with
+  hover details. They appear only on a day that has any.
 - Stretches the unit recorded nothing in are shaded and explained in the legend,
   so a gap is not mistaken for a vehicle standing still; the "internal gaps"
   figure counts those holes.
-- Above the plot, cards show the day's maximum and average speed, time above the
-  limit, time moving, and the number of overspeeding events the unit recorded.
-  Those events are recorded by the unit and their peak can be higher than any
-  sampled speed.
+- Above the plot, cards show the day's maximum and average speed, the **time above
+  the line** (*Time above 90 km/h*, or above the authorised speed), time moving,
+  and the number of overspeeding events the unit recorded. Those events are
+  recorded by the unit and their peak can be higher than any sampled speed.
 - Time labels thin out on a narrow window instead of crowding.
 
 ![Speed dashboard](https://raw.githubusercontent.com/Syax89/DDDTachograph_Reader/master/docs/screenshots/03_speed_dashboard.png)
 
 ![Detailed speed graph](https://raw.githubusercontent.com/Syax89/DDDTachograph_Reader/master/docs/screenshots/04_speed_graph.png)
+
+---
+
+## Indicative Results and the Legal Notice
+
+This program is not official control software, and what it shows has no legal value: it shows what it decoded from the file, and the original `.ddd` download is the reference. There is no banner across the window. Instead, wherever the window shows a result that **the program computed itself** and that could be read as a legal judgment, one small line sits under that result, on the same screen and never hidden:
+
+> Indicative only; not a legal determination. *What is not assessed ›*
+
+It cannot be closed. It appears:
+
+| Where | Why |
+|-------|-----|
+| **Daily Activities** of a driver card | The Regulation (EC) No 561/2006 results, including a table with only "—" |
+| **Detailed Speed**, the dashboard and each day's chart | Time above a fixed 90 km/h, or above the calibration's authorised speed |
+| The **Vehicle** summary, when it shows a calibration status | "EXPIRED" and "Due in" are counted from today |
+
+The **integrity verdict** has its own note instead (a technical check, not an official verification — see [Integrity Status](#integrity-status)). Raw data views, such as a record table or a vehicle unit's activities, show no note: they show what the file holds, not a judgment.
+
+The link *What is not assessed ›* opens a window that starts with the statement above and then lists what the Regulation (EC) No 561/2006 analysis does **not** assess — for example the rules for two drivers (crew mode), occasional passenger services, the compensation of reduced weekly rests, where a rest was taken, ferry and train details, exemptions, working time, severity and penalties — and what happens when a result could change because of one of them: it is shown as **To be checked**, not as an infringement. **Help › Legal notice** opens the full notice (see [Help and About](#help-and-about)).
+
+![Legal notice window](https://raw.githubusercontent.com/Syax89/DDDTachograph_Reader/master/docs/screenshots/05_legal_notice.png)
+
+The reports carry their own notices — see the [Export Guide](export_guide.md#notices-in-the-reports).
 
 ---
 
@@ -202,7 +264,7 @@ For non-chart sections the right pane shows a sortable grid:
 - **Sort**: click any column header to sort; click again to reverse.
 - **Filter**: type in the filter box (the magnifier on its left) to show only matching rows, or press `Ctrl+F` to jump to it.
 - **Resizable columns**: columns auto-fit on first load, then keep the width you set; you can widen a column past the window edge and scroll horizontally. The scrollbars appear only while the content does not fit.
-- **Copy**: select a row and press `Ctrl+C` (`Cmd+C` on macOS) to copy it to the clipboard as tab-separated text.
+- **Copy**: select a row and press `Ctrl+C` (`Cmd+C` on macOS) to copy it to the clipboard as tab-separated text. Rows copied from the Daily Activities table of a driver card (it has a Reg. 561/2006 column) are followed by a last line, "Indicative only; not a legal determination.", in the interface language; the rows themselves are unchanged.
 - **Record count**: shown next to the section title.
 
 Values are formatted for readability: timestamps as `YYYY-MM-DD HH:MM`, coordinates with 5 decimals, nations as full country names, and the tachograph "not available" sentinel values shown as an em-dash or empty. The internal record-type code is not shown as a column — it is part of the record, not something to read on screen, and the exports keep it. Calibration purposes are named, including *Entry of VRN by company* and *Time adjustment without calibration* for Gen-2 files; a reserved or manufacturer-specific code says so instead of showing a bare number.
@@ -218,7 +280,7 @@ Values are formatted for readability: timestamps as `YYYY-MM-DD HH:MM`, coordina
 | `Return` | On a day node: open the day detail; on other nodes: open or collapse the row; on the integrity banner: open the details |
 | `Space` | On the integrity banner: open the details |
 | `Ctrl+F` | Focus the filter box (views that have one) |
-| `Ctrl+C` / `Cmd+C` | Copy the selected table row as tab-separated text |
+| `Ctrl+C` / `Cmd+C` | Copy the selected table row as tab-separated text (from the Daily Activities table of a driver card, with the indicative-result line) |
 | `Cmd+?` (macOS) | Open the Help window |
 | Double-click | Open a day node, like `Return` |
 

@@ -14,7 +14,7 @@ RecordArray header = recordType(1) + recordSize(2 BE) + noOfRecords(2 BE).
 This module owns the canonical VU RecordArray semantic API: full VU streams
 use :func:`walk_vu_record_arrays`, while the legacy tag-keyed adapter uses
 :func:`decode_vu_tag_record` for an already-isolated array. recordType→size has been confirmed empirically
-against the real files in ``DDD/`` (see ``specs/vu_recordtype_map.md``). Records
+against the real files in ``DDD/`` (see ``scripts/vu_recordtype_map.md``). Records
 with a confirmed byte-level structure are fully decoded; the rest are surfaced
 raw with an explicit ``confidence`` flag rather than guessed values.
 
