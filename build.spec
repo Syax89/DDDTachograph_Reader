@@ -102,6 +102,7 @@ a = Analysis(
         # GPX/KML export (imported lazily by the Export menu and the CLI).
         'app.geo_export',
         'cryptography',
+        'core.crypto.chain_rules',
         'core.crypto.signature',
         'core.crypto.vu_signature',
         'core.crypto.ef_signature',

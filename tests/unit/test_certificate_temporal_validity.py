@@ -33,8 +33,10 @@ def _cvc(private_key, signer, valid_from=START, valid_to=END):
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
     public_key = _tlv(b"\x06", bytes.fromhex("2a8648ce3d030107"))
     public_key += _tlv(b"\x86", public_point)
+    # Every certificate here is issued by and holds the reference "issuer", so
+    # a card's CAR names its MSCA (CSM_138, checked since F04).
     body = _tlv(b"\x42", b"issuer")
-    body += _tlv(b"\x5f\x20", b"subject")
+    body += _tlv(b"\x5f\x20", b"issuer")
     body += _tlv(b"\x5f\x25", int(valid_from.timestamp()).to_bytes(4, "big"))
     body += _tlv(b"\x5f\x24", int(valid_to.timestamp()).to_bytes(4, "big"))
     body += _tlv(b"\x7f\x49", public_key)

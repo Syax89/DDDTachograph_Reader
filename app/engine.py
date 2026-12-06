@@ -1169,10 +1169,15 @@ class TachoParser:
         # capture them.
         g1_vu_msca = self.results.pop("_g1_vu_msca_cert", None)
         g1_vu_card = self.results.pop("_g1_vu_card_cert", None)
+        # What the generation-1 end certificate certifies: a card, or the
+        # vehicle unit when the certificates come from a VU Overview (its
+        # stated role is checked against it, core.crypto.chain_rules).
+        g1_holder = "card"
         if not self.card_cert_raw and not self.msca_cert_raw:
             if g1_vu_msca and g1_vu_card:
                 self.card_cert_g1 = g1_vu_card
                 self.msca_cert_g1 = g1_vu_msca
+                g1_holder = "vu"
         # Each generation present in the file is validated independently so its
         # trust outcome can be retained: a fully-anchored chain for one
         # generation must never launder an unanchored/failed key of another
@@ -1228,7 +1233,7 @@ class TachoParser:
             # and stored directly as the G1 copies.
             status, pubkey = self.validator.validate_tacho_chain(
                 self.card_cert_g1, self.msca_cert_g1,
-                verification_time=self._signature_timestamp())
+                verification_time=self._signature_timestamp(), holder=g1_holder)
             chain_present["G1"] = True
             if status is True:
                 chain_trust["G1"] = True
@@ -1256,6 +1261,13 @@ class TachoParser:
         if temporal:
             self.results["certificate_temporal_validity"] = temporal
             self.validator.last_chain_temporal_validity = temporal
+        roles = getattr(self.validator, "last_chain_roles", None)
+        if roles:
+            # The role each certificate states (CHA), and why a link broke.
+            self.results["certificate_roles"] = dict(roles)
+        problems = getattr(self.validator, "last_chain_problems", None)
+        if problems:
+            self.results["certificate_chain_problems"] = list(problems)
 
         if status is True:
             self.validation_status = "Verified"
@@ -1300,7 +1312,8 @@ class TachoParser:
             # broken card chain. The overall verdict is the worst of the parts,
             # not the best.
             card_chain_failed = had_certs and (
-                status is False or status == "Partial — MSCA→Card FAILED")
+                status is False or status == "Partial — MSCA→Card FAILED"
+                or str(status).startswith("Invalid Certificate Chain"))
             sv = self.results.get("signature_verification") or {}
             if sv.get("msca_to_vu") is True and not card_chain_failed:
                 if sv.get("certificate_dates_invalid"):

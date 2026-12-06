@@ -24,6 +24,8 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.exceptions import InvalidSignature
 import datetime
 
+from core.crypto.chain_rules import (
+    VEHICLE_UNIT, authority_problem, issuer_problem, judge_undated, role_problem, role_report)
 from core.utils.logger import get_logger
 from core.parser.vu_dispatcher import (
     TREP_DOWNLOAD_INTERFACE, TREP_SECTIONS, iter_vu_sections)
@@ -161,6 +163,8 @@ def parse_cvc(cert_bytes):
     return {
         "car": (_tlv_value(fields, 0x42) or b"").hex(),
         "chr": (_tlv_value(fields, 0x5F20) or b"").hex(),
+        # Certificate Holder Authorisation: the role (CSM_141).
+        "cha": (_tlv_value(fields, 0x5F4C) or b"").hex(),
         "curve_oid": (_tlv_value(public_key_fields, 0x06) or b"").hex(),
         "public_point": _tlv_value(public_key_fields, 0x86),
         "effective_date": (_tlv_value(fields, CVC_EFFECTIVE_DATE_TAG) or b"").hex(),
@@ -291,6 +295,9 @@ def cvc_temporal_status(parsed, verification_time=None):
         "valid_from": valid_from.isoformat() if valid_from else "",
         "valid_to": valid_to.isoformat() if valid_to else "",
     }
+    if verification_time is None and valid_from and valid_to:
+        # F04: no date in the file; a start after today is still judged.
+        return judge_undated(result, valid_from)
     if verification_time is None or not valid_from or not valid_to:
         return result
     if verification_time.tzinfo is None:
@@ -451,7 +458,21 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
                 report["certificate_temporal_validity"]["msca"] = cvc_temporal_status(
                     msca, verification_time)
                 msca_pub, msca_hash = cvc_public_key(msca)
-                report["msca_to_vu"] = verify_cvc_chain_link(vu, msca_pub, msca_hash)
+                # The VU certificate must name the MSCA (CAR = CHR, CSM_138)
+                # and each certificate state its own role (CHA, CSM_141): a
+                # valid signature alone does not say it is that certificate.
+                problems = [p for p in (
+                    issuer_problem(vu.get("car"), msca.get("chr"), "VU", "MSCA"),
+                    role_problem(vu.get("cha"), 2, VEHICLE_UNIT, "VU"),
+                    authority_problem(msca.get("cha"), 2),
+                ) if p]
+                report["certificate_roles"] = {
+                    "msca": role_report(msca.get("cha"), 2),
+                    "vu": role_report(vu.get("cha"), 2)}
+                if problems:
+                    report["chain_problems"] = problems
+                report["msca_to_vu"] = (not problems and verify_cvc_chain_link(
+                    vu, msca_pub, msca_hash))
                 # Optional root anchor: the key registered under the MSCA's
                 # CAR decides; keys without a real CAR are tried only when no
                 # key carries it (anchor_msca).
@@ -579,8 +600,11 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
             anchor = "root not anchored (no MSCA certificate to anchor)"
         else:
             anchor = "root not anchored (ERCA-2 key absent)"
+        chain = "OK" if report["msca_to_vu"] else "FAIL"
+        if report.get("chain_problems"):
+            chain += " (" + "; ".join(report["chain_problems"]) + ")"
         report["summary"] = (
-            f"MSCA→VU: {'OK' if report['msca_to_vu'] else 'FAIL'}; "
+            f"MSCA→VU: {chain}; "
             f"TREP signatures: {sum(t['signature_valid'] for t in report['treps'])}/"
             f"{len(report['treps'])} valid; {anchor}"
         )
