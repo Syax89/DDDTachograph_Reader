@@ -115,7 +115,11 @@
   not rejected. The results carry the stated roles (`certificate_roles`,
   `signature_verification.certificate_roles`); a generation-2 VU download
   has them, and its `chain_problems`, at the top level too
-  (`certificate_roles`, `certificate_chain_problems`), as a card does.
+  (`certificate_roles`, `certificate_chain_problems`), as a card does. A
+  card that carries both generations (a G2 card) reports the roles of both
+  chains: the first chain's under `msca`/`card`, the G1 chain's under
+  `msca_g1`/`card_g1`, and the G1 chain's problems prefixed "G1 chain:"
+  (before, the G1 chain's roles replaced the G2 ones).
 - **Certificate dates when the file gives no usable date (F04).** The expiry
   is still not judged (a historic download stays evidence), but a certificate
   whose validity starts after today, plus a day of clock skew, is

@@ -360,3 +360,49 @@ def test_a_g1_vu_keeps_the_roles_of_its_own_chain(tmp_path):
     data = V.g1_vu_download(identity)
     result = _parse_vu(identity, data, tmp_path)
     assert result["certificate_roles"] == {"msca": "not stated", "vu": "vehicle unit"}
+
+
+# ── a G2 card checks two chains: both keep their roles ──────────────────────
+
+def _dual_card(g2_card_role=17, g1_msca_role=0):
+    erca2 = ec.generate_private_key(ec.SECP256R1())
+    msca2 = ec.generate_private_key(ec.SECP256R1())
+    sign2 = ec.generate_private_key(ec.SECP256R1())
+    erca_cert = C.cvc(erca2, erca2, b"EUROOT01", b"EUROOT01", g2_cha(13))
+    msca_cert = C.cvc(msca2, erca2, b"EUROOT01", b"MSSCA001", g2_cha(14))
+    sign_cert = C.cvc(sign2, msca2, b"MSSCA001", b"EUOCARD1", g2_cha(g2_card_role))
+    # The G1 chain, with the card key that signs the G1 EFs.
+    erca1 = rsa.generate_private_key(public_exponent=65537, key_size=1024)
+    msca1 = rsa.generate_private_key(public_exponent=65537, key_size=1024)
+    g1_msca = C._rsa_g1_cert(msca1, erca1, b"ROOT0001", b"MSCA0001",
+                             cha=g1_cha(g1_msca_role))
+    while True:
+        g1_key = rsa.generate_private_key(public_exponent=65537, key_size=1024)
+        g1_card = C._rsa_g1_cert(g1_key, msca1, b"MSCA0001", b"CARD0001", cha=g1_cha(1))
+        if g1_card[0] not in (0x30, 0x7F):
+            break
+    payloads = C.g2_core_payloads(v2=True)
+    payloads.update(C.v2_payloads())
+    data = (C.stap(0xC100, 0x00, g1_card) + C.stap(0xC108, 0x00, g1_msca)
+            + C.stap(0xC101, 0x02, sign_cert) + C.stap(0xC108, 0x02, msca_cert)
+            + C.signed_pairs(C.g1_core_payloads(), g1_key, 1)
+            + C.signed_pairs(payloads, sign2, 2))
+    with C.trust_store(g2_erca_cert=erca_cert, g1_erca_key=erca1) as certs_dir:
+        return C.parse_bytes(data, certs_dir)[1]
+
+
+def test_a_g2_card_reports_the_roles_of_both_its_chains():
+    result = _dual_card()
+    assert result["certificate_roles"] == {
+        "msca": "Member State CA", "card": "driver card (sign)",
+        "msca_g1": "Member State", "card_g1": "driver card"}
+    assert "certificate_chain_problems" not in result
+    assert result["metadata"]["integrity_check"] == "Verified"
+
+
+def test_a_broken_g1_link_of_a_g2_card_is_reported_as_the_g1_chain():
+    result = _dual_card(g1_msca_role=1)
+    assert result["certificate_roles"]["card"] == "driver card (sign)"
+    assert result["certificate_roles"]["msca_g1"] == "driver card"
+    assert result["certificate_chain_problems"] == [
+        "G1 chain: the MSCA certificate is for a driver card, not a Member State"]
