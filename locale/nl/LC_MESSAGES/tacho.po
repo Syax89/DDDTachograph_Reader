@@ -192,12 +192,16 @@ msgid "  ·  {percent:.2f}% of file"
 msgstr "  ·  {percent:.2f}% van bestand"
 
 #, python-brace-format
-msgid "  Due in {days} days"
-msgstr "  Vervalt over {days} dagen"
+msgid "  Due in {days} day (from today)"
+msgid_plural "  Due in {days} days (from today)"
+msgstr[0] "  Vervalt over {days} dag (vanaf vandaag)"
+msgstr[1] "  Vervalt over {days} dagen (vanaf vandaag)"
 
 #, python-brace-format
-msgid "  EXPIRED ({days} days ago)"
-msgstr "  VERLOPEN ({days} dagen geleden)"
+msgid "  EXPIRED ({days} day ago, as of today)"
+msgid_plural "  EXPIRED ({days} days ago, as of today)"
+msgstr[0] "  VERLOPEN ({days} dag geleden, per vandaag)"
+msgstr[1] "  VERLOPEN ({days} dagen geleden, per vandaag)"
 
 msgid "# Drivers"
 msgstr "# Bestuurders"

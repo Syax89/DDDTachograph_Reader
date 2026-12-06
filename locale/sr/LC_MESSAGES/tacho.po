@@ -192,12 +192,18 @@ msgid "  ·  {percent:.2f}% of file"
 msgstr "  ·  {percent:.2f}% датотеке"
 
 #, python-brace-format
-msgid "  Due in {days} days"
-msgstr "  Рок за {days} дана"
+msgid "  Due in {days} day (from today)"
+msgid_plural "  Due in {days} days (from today)"
+msgstr[0] "  Рок за {days} дан (од данас)"
+msgstr[1] "  Рок за {days} дана (од данас)"
+msgstr[2] "  Рок за {days} дана (од данас)"
 
 #, python-brace-format
-msgid "  EXPIRED ({days} days ago)"
-msgstr "  ИСТЕКЛО ({days} дана раније)"
+msgid "  EXPIRED ({days} day ago, as of today)"
+msgid_plural "  EXPIRED ({days} days ago, as of today)"
+msgstr[0] "  ИСТЕКЛО (пре {days} дан, на данашњи дан)"
+msgstr[1] "  ИСТЕКЛО (пре {days} дана, на данашњи дан)"
+msgstr[2] "  ИСТЕКЛО (пре {days} дана, на данашњи дан)"
 
 msgid "# Drivers"
 msgstr "# Возача"
