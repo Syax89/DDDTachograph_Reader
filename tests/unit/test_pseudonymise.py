@@ -25,10 +25,10 @@ from core.utils.encoding import BytesEncoder
 from core.utils.legal_notice import legal_notice_rows
 from core.utils.pseudonymise import PseudonymisationError, pseudonymise
 
-SOURCE = "/home/fleet/flotta-rossi/ROSSI_MARIO_I999000000000100.ddd"
+SOURCE = "/home/fleet/flotta-rossi/ROSSI_MARIO_I999100000000000.ddd"
 
 # The original values, as the synthetic file holds them.
-DRIVER_CARD = "I999000000000100"        # 14 + replacement index + renewal index
+DRIVER_CARD = "I999100000000000"        # 14 + replacement index + renewal index
 CODRIVER_CARD = "I999200000000001"
 COMPANY_CARD = "I999300000000002"
 WORKSHOP_CARD = "I999400000000003"
@@ -69,7 +69,7 @@ def _serial(number, month=5, year=23, maker=0x01):
 def _vu():
     """A synthetic VU result in the parser's own field names."""
     return {
-        "metadata": {"filename": "ROSSI_MARIO_I999000000000100.ddd", "is_vu": True,
+        "metadata": {"filename": "ROSSI_MARIO_I999100000000000.ddd", "is_vu": True,
                      "generation": "G1 (Digital)", "file_sha256": "ab" * 32,
                      "file_size_bytes": 4096, "app_version": "2.11.0",
                      "parse_warnings": [f"could not read {SOURCE}"]},
@@ -114,7 +114,7 @@ def _vu():
         "calibration_vins": [OLD_VIN, VIN],
         "events": [{"description": "Card conflict",
                     "card_driver_begin": _card(DRIVER_CARD),
-                    "note": "first seen on ab 123 cd, card i10000000000000 (no indexes)"},
+                    "note": "first seen on ab 123 cd, card i9991000000000 (no indexes)"},
                    {"description": f"Vehicle {VIN.lower()} / {PLATE.encode().hex()}"}],
         "places": [{"timestamp": "2025-05-02T08:00:00+00:00", "country": "Italy",
                     "region": "Lombardia",
@@ -324,3 +324,207 @@ def test_the_written_files_hold_no_personal_value(kind, tmp_path):
         assert "Pseudonymised export: names, card numbers" in text, kind
         if kind != "PDF":
             assert pseudo.NOTE in text, kind
+
+
+# ── values met where the walk by field name does not look (review of #92) ──
+
+def _minimal(**fields):
+    data = {"metadata": {"generation": "G2", "is_vu": True}}
+    data.update(fields)
+    return data
+
+
+def test_a_removed_value_copied_in_a_text_is_removed():
+    """Birth date, address and position are removed from the free text too."""
+    data = _minimal(
+        drivers=[{"surname": "ROSSI", "firstname": "MARIO", "birth_date": "12/03/1980"}],
+        calibrations=[{"workshop_address": "Via Sintetica 1, 20100 Milano"}],
+        places=[{"gnss_place": {"geo": {"latitude_deg": 45.0683333,
+                                        "longitude_deg": 9.2083333}}}],
+        events=[{"note": "born 12/03/1980 (1980-03-12), at Via Sintetica 1 "
+                         "and 20100 Milano, seen at 45.0683333 / 9.2083333, "
+                         "also written 45.0683, 9,20833; office in Milano"}])
+    note = pseudonymise(data)["events"][0]["note"]
+    for secret in ("12/03/1980", "1980-03-12", "Sintetica", "20100", "45.068", "9.208", "9,208"):
+        assert secret not in note, (secret, note)
+    assert pseudo.REMOVED in note
+    # A town alone is not a personal value: it stays.
+    assert note.endswith("office in Milano")
+
+
+def test_a_name_written_together_is_replaced():
+    data = _minimal(drivers=[{"surname": "ROSSI", "firstname": "MARIO"}],
+                    events=[{"note": "MarioRossi, rossi.mario, ROSSI_MARIO, Mario-Rossi"}])
+    note = pseudonymise(data)["events"][0]["note"]
+    assert "ROSSI" not in note.upper() and "MARIO" not in note.upper(), note
+    assert note.count("Driver 1") == 4
+
+
+def test_a_hex_serial_is_also_met_as_its_decimal():
+    data = _minimal(vu_info={"serial_number": "1A2B3C4D05230107"},
+                    events=[{"note": "serial 439041101 replaced"}])
+    copied = pseudonymise(data)
+    assert copied["events"][0]["note"] == "serial VU-0001 replaced"
+    assert copied["vu_info"]["serial_number"] == "VU-0001"
+
+
+@pytest.mark.parametrize("key", ["owner_name", "full_name", "display_name", "last_name",
+                                 "co_driver_name", "contact_name"])
+def test_a_person_name_under_any_name_field_is_replaced(key):
+    data = _minimal(company_locks=[{key: "Luigi Bianchi"}],
+                    events=[{"note": "locked by LUIGI BIANCHI"}])
+    copied = pseudonymise(data)
+    assert copied["company_locks"][0][key] == "Driver 1"
+    assert copied["events"][0]["note"] == "locked by Driver 1"
+
+
+def test_other_name_fields_are_kept():
+    data = _minimal(events=[{"event_name": "Card conflict", "tag_name": "VuOverview",
+                             "manufacturer_name": "Synthetic Tachographs SpA"}])
+    assert pseudonymise(data)["events"][0] == data["events"][0]
+
+
+def test_a_short_surname_does_not_replace_a_common_word():
+    data = _minimal(drivers=[{"surname": "LI", "firstname": "WEI"}],
+                    events=[{"note": "li vedi qui: LI WEI, card of Li"}])
+    copied = pseudonymise(data)
+    assert copied["drivers"][0]["surname"] == "Driver 1"
+    assert copied["events"][0]["note"] == "li vedi qui: Driver 1, card of Driver 1"
+
+
+def test_g1_workshop_and_company_fields_are_replaced():
+    """The G1 vehicle unit names a workshop and a company under their bare keys."""
+    data = _minimal(
+        calibrations=[{"workshop": "OFFICINA PROVA", "workshop_address": "Via Sintetica 1"}],
+        workshops=["OFFICINA PROVA", "SECONDA OFFICINA"],
+        download_activities=[{"company": "TRASPORTI ESEMPIO SRL", "card": "I999300000000002"}],
+        vu_overview={"last_download": {"company": "TRASPORTI ESEMPIO SRL"}},
+        events=[{"note": "calibrated by Officina Prova for Trasporti Esempio Srl"}])
+    copied = pseudonymise(data)
+    assert copied["calibrations"][0]["workshop"] == "Workshop 1"
+    assert copied["workshops"] == ["Workshop 1", "Workshop 2"]
+    assert copied["download_activities"][0]["company"] == "Company 1"
+    assert copied["vu_overview"]["last_download"]["company"] == "Company 1"
+    assert copied["events"][0]["note"] == "calibrated by Workshop 1 for Company 1"
+
+
+#: Keys the parsers emit whose name looks personal but whose value is not a
+#: person, a company, an address or an identifier of this download.
+NOT_PERSONAL = {
+    "ca_identifier": "the certificate authority's reference",
+    "co_driver_activities": "a container: its fields are walked",
+    "company_holders": "a container", "company_info": "a container",
+    "company_locks": "a container", "inserted_drivers": "a container",
+    "seal_data_vu": "a container", "vu_identifications": "a container",
+    "trailer_registrations": "a container (trailer_plate inside)",
+    "vehicle_registration": "a container (plate inside)",
+    "driver": "a container (card_number, surname… inside); as a text it is a name",
+    "days_driving": "a count", "file_identifier": "an elementary file ID",
+    "ic_identifier": "the chip maker's code", "identified_oids": "certificate OIDs",
+    "licence_issuing_nation": "a country", "registration_code_page": "a code page",
+    "registration_nation": "a country", "registration_nation_code": "a country code",
+    "manufacturer_address": "the tachograph maker", "manufacturer_name": "the tachograph maker",
+    "personaliser_id": "the card personaliser", "personaliser_id_label": "the card personaliser",
+    "structurally_identified_bytes": "coverage", "structurally_identified_pct": "coverage",
+    "tag_name": "a tag name", "vin_status": "a status", "name": "a section or OID name; "
+    "a company's or workshop's name is classified by its parent",
+    "workshop_card_expiry": "a date", "entity_name": "the period report, not a parsed result",
+}
+_LOOKS_PERSONAL = re.compile(
+    r"name|address|surname|holder|workshop|compan|plate|vrn|vin|card_?num|serial|licen[cs]e|"
+    r"birth|latitude|longitude|owner|driver|person|seal|registration|identif|phone|mail|"
+    r"street|city|postal|zip")
+
+
+def _emitted_keys():
+    """Every dict key the parsers and decoders write (card and VU, G1 and G2)."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    keys = set()
+    for path in [*(root / "core").rglob("*.py"), root / "app" / "engine.py"]:
+        if path.name == "pseudonymise.py":
+            continue
+        text = path.read_text(encoding="utf-8")
+        keys |= set(re.findall(r"[\"']([a-z][a-z0-9_]*)[\"']\s*:", text))
+        keys |= set(re.findall(r"\[\s*[\"']([a-z][a-z0-9_]*)[\"']\s*\]\s*=", text))
+        keys |= set(re.findall(r"setdefault\(\s*[\"']([a-z][a-z0-9_]*)[\"']", text))
+    return keys
+
+
+def test_every_personal_looking_key_the_parsers_emit_is_classified():
+    """A new parser field named like a name, address or identifier needs a decision."""
+    keys = _emitted_keys()
+    assert {"workshop", "workshops", "company", "surname", "plate"} <= keys
+    unclassified = sorted(
+        key for key in keys
+        if _LOOKS_PERSONAL.search(key) and key not in NOT_PERSONAL
+        and pseudo._category(key, [], "X1234") is None
+        and pseudo._category(key, [], ["X1234"]) is None)
+    assert not unclassified, unclassified
+
+
+def test_field_names_are_never_rewritten():
+    data = _minimal(drivers=[{"surname": "DAY", "firstname": "ANNA"}],
+                    activities=[{"date": "02/05/2025", "day_distance_km": 450,
+                                 "changes": []}],
+                    events=[{"note": "Anna Day, day shift"}])
+    copied = pseudonymise(data)
+    assert list(copied["activities"][0]) == ["date", "day_distance_km", "changes"]
+    assert copied["events"][0]["note"] == "Driver 1, day shift"
+
+
+@pytest.mark.parametrize("surname", ["CARD", "DATE", "PERSON", "VIN", "DRIVER", "NAMES"])
+def test_a_name_that_is_a_word_of_the_note_or_a_placeholder(surname):
+    """The program's note and placeholders are not the driver's words."""
+    data = _minimal(drivers=[{"surname": surname, "firstname": "ANNA",
+                              "card_number": "I999200000000001"}],
+                    vehicle={"plate": "AB123CD", "vin": "TESTVIN0000000001"})
+    copied = pseudonymise(data)
+    assert copied["metadata"]["pseudonymised_note"] == pseudo.NOTE
+    assert copied["drivers"][0]["card_number"] == "CARD-0001"
+    assert copied["vehicle"] == {"plate": "PLATE-0001", "vin": "VIN-0001"}
+    assert copied["drivers"][0]["surname"] == "Driver 1"
+
+
+def test_dashes_dots_and_spaces_do_not_hide_an_identifier():
+    data = _minimal(vehicle={"plate": "AB123CD"},
+                    calibrations=[{"plate": "AB-123-CD"}],
+                    events=[{"note": "seen on AB-123-CD, ab.123.cd and AB 123 CD"}])
+    copied = pseudonymise(data)
+    assert copied["vehicle"]["plate"] == copied["calibrations"][0]["plate"] == "PLATE-0001"
+    assert copied["events"][0]["note"] == "seen on PLATE-0001, PLATE-0001 and PLATE-0001"
+
+
+def test_the_g1_driver_field_is_a_name():
+    """The G1 vehicle unit writes "SURNAME FIRSTNAME" under "driver" in its records."""
+    data = _minimal(drivers=[{"surname": "ROSSI", "firstname": "MARIO"}],
+                    activities=[{"date": "02/05/2025", "driver": "ROSSI MARIO"}],
+                    events=[{"description": "Card conflict", "driver": "VERDI ANNA"}])
+    copied = pseudonymise(data)
+    assert copied["activities"][0]["driver"] == "Driver 1"
+    assert copied["events"][0]["driver"] == "Driver 2"
+    assert copied["events"][0]["description"] == "Card conflict"
+
+
+def test_a_name_that_is_a_code_of_the_file_leaves_the_code():
+    """A driver called Rest or First: the activity REST and the slot First stay."""
+    data = _minimal(drivers=[{"surname": "REST", "firstname": "FIRST"}],
+                    activities=[{"date": "02/05/2025", "changes": [
+                        {"time": "08:00", "activity": "REST", "slot": "First"},
+                        {"time": "09:00", "activity": "DRIVE", "slot": "First"}]}],
+                    events=[{"note": "card of First Rest, seen by REST FIRST"}])
+    copied = pseudonymise(data)
+    changes = copied["activities"][0]["changes"]
+    assert [(c["activity"], c["slot"]) for c in changes] == [("REST", "First"),
+                                                             ("DRIVE", "First")]
+    assert copied["drivers"][0]["surname"] == "Driver 1"
+    assert copied["events"][0]["note"] == "card of Driver 1, seen by Driver 1"
+
+
+def test_accents_do_not_hide_a_name():
+    data = _minimal(drivers=[{"surname": "MÜLLER", "firstname": "JÜRGEN"},
+                             {"surname": "WEISS", "firstname": "ANNA"}],
+                    events=[{"note": "Jürgen Müller, JURGEN MULLER, Juergen Mueller; "
+                                     "Anna Weiß"}])
+    note = pseudonymise(data)["events"][0]["note"]
+    assert note == "Driver 1, Driver 1, Driver 1; Driver 2", note

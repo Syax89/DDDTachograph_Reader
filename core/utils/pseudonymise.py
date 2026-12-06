@@ -25,15 +25,26 @@ copy cannot be turned back. It is a pseudonymisation, not an anonymisation:
 the dates and activities can still point at a person.
 
 Before the copy is returned it is searched for every original value, also in
-the forms a value takes elsewhere in a file: without spaces, in another case,
-a card number without its replacement and renewal indexes, an identifier as
-the hexadecimal of its characters, a serial as a decimal number. One left
+the forms a value takes elsewhere in a file: with or without spaces, dashes or
+dots ("AB-123-CD" is "AB123CD"), in another case, a name written together
+("MarioRossi", "rossi.mario"), a card number without its replacement and
+renewal indexes, an identifier as the hexadecimal of its characters, a serial
+as a decimal number (also a serial printed as hex without "0x"). The removed
+birth date, addresses and positions are searched too, so a copy of them in a
+note goes as well. A person's name is recognised under any field named after
+one (``owner_name``, ``full_name``…); a short name ("Li") is matched as a
+name, not as the word "li"; accents do not hide a name ("Müller", "MULLER",
+"Mueller"). Each text is scanned once: field names, the placeholders and the
+program's own note are never rewritten, and a value that is only a one-word
+name is left as a code of the file (a driver called Rest does not rename the
+activity REST). One value left
 over raises :class:`PseudonymisationError`, and nothing is exported.
 """
 from __future__ import annotations
 
 import copy
 import re
+import unicodedata
 
 #: Written in the exports (in English, like their other texts).
 NOTE = ("Pseudonymised export: names, card numbers, licence, plates, VIN, serial numbers, "
@@ -74,13 +85,34 @@ _REMOVED_KEYS = {
     "hex", "card_bytes", "chr", "public_point", "signature_r", "signature_s",
     "signature_raw", "certificate_signature",
 }
+#: Removed values that are personal on their own, so a copy of them in a text
+#: (a note, a description) is removed too. Key material, signatures and raw
+#: bytes are removed but not searched: they say nothing about a person in a
+#: text, and there are thousands of them.
+_SEARCHED_REMOVED = re.compile(
+    r"birth_date|filename|file_path|source_path|file_sha256|chr|.*address.*|"
+    r".*latitude.*|.*longitude.*")
+#: A removed text shorter than this is not searched (it would hit common words).
+_MIN_SEARCHED = 4
 #: Names of a person (the cardholder, a driver of a vehicle unit).
 _NAME_KEYS = {"surname", "firstname", "holder_surname", "holder_first_names",
               "holder_name", "card_holder_name", "driver_name"}
+#: Any other field named after a person's name (``owner_name``, ``full_name``,
+#: ``display_name``, ``last_name``, ``co_driver_name``…): the parser does not
+#: publish these today, a later one may.
+_PERSON_NAME_KEY = re.compile(
+    r"(?:sur|first|last|middle|given|family|full|display|birth|maiden|nick|user|"
+    r"owner|holder|driver|co_?driver|person|people|cardholder|controller|officer|"
+    r"technician|fitter|employee|contact|signatory)_?(?:first_?)?names?")
 #: The (surname, first names) fields of one person.
 _PAIRS = (("surname", "firstname"), ("holder_surname", "holder_first_names"))
 _COMPANY_KEYS = {"company_name", "company_or_workshop_name"}
 _COMPANY_PARENTS = {"company_info", "companyinfo", "company"}
+#: A company or a workshop under its bare name (the G1 vehicle unit's
+#: calibration and download records, its list of workshops).
+_COMPANY_SHORT = {"company", "companies", "company_or_workshop"}
+_WORKSHOP_SHORT = {"workshop", "workshops"}
+_WORKSHOP_PARENTS = {"workshop", "workshops", "workshop_info"}
 #: Keys holding "card" that are not a card number.
 _NOT_A_CARD_NUMBER = re.compile(
     r"type|slot|status|inserted|expiry|time|date|nation|region|issuer|structure|"
@@ -89,6 +121,47 @@ _NOT_A_CARD_NUMBER = re.compile(
 
 
 _SERIAL_KINDS = {"vu", "sensor", "gnss", "rcm", "icc", "seal", "serial"}
+#: What an identifier may have between its characters: "AB 123 CD", "AB-123-CD",
+#: "AB.123.CD" and "ab123cd" are one plate.
+_SEPARATORS = r"[\s.\-]"
+
+
+#: The accented forms of a letter, so "MULLER" on the card finds "Müller" in a
+#: text and the other way round (``re.I`` adds the lower case).
+_ACCENTS = {
+    "A": "AÀÁÂÃÄÅĀĂĄ", "C": "CÇĆČ", "D": "DĎĐ", "E": "EÈÉÊËĒĖĘĚ", "G": "GĞĢ",
+    "I": "IÌÍÎÏĪĮİ", "L": "LĹĻĽŁ", "N": "NÑŃŅŇ", "O": "OÒÓÔÕÖØŌŐ", "R": "RŔŘ",
+    "S": "SŚŞŠ", "T": "TŢŤ", "U": "UÙÚÛÜŪŮŰŲ", "Y": "YÝŸ", "Z": "ZŹŻŽ",
+}
+_UNFOLDED = {"ß": "SS", "Ø": "O", "ø": "o", "Ł": "L", "ł": "l", "Đ": "D", "đ": "d",
+             "Æ": "AE", "æ": "ae", "Œ": "OE", "œ": "oe"}
+
+
+def _ascii(text):
+    """*text* without accents: "Müller" is "Muller", "Weiß" is "Weiss"."""
+    text = "".join(_UNFOLDED.get(ch, ch) for ch in text)
+    return "".join(ch for ch in unicodedata.normalize("NFKD", text)
+                   if not unicodedata.combining(ch))
+
+
+def _letters(word):
+    """A pattern for *word* (without accents) that also matches its accented forms."""
+    out, index = [], 0
+    while index < len(word):
+        if word[index:index + 2].upper() == "SS":
+            out.append("(?:SS|ß)")
+            index += 2
+            continue
+        ch = word[index]
+        accents = _ACCENTS.get(ch.upper())
+        out.append(f"[{accents}]" if accents else re.escape(ch))
+        index += 1
+    return "".join(out)
+
+
+def _compact(text):
+    """*text* without spaces, dashes and dots (the form identifiers are compared in)."""
+    return re.sub(_SEPARATORS, "", text)
 
 
 def _serial_core(text):
@@ -104,7 +177,7 @@ def _serial_core(text):
     match = re.match(r"(\d{3,})(?!\w)", text)
     if match:
         return str(int(match.group(1)))
-    return re.sub(r"\s", "", text).upper()
+    return _compact(text).upper()
 
 
 def _removed(value):
@@ -114,6 +187,32 @@ def _removed(value):
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return None
     return REMOVED
+
+
+def _removed_spellings(original):
+    """The forms of a removed value searched in the texts: ``(text, loose)``."""
+    spellings = [(original, False)]
+    number = re.fullmatch(r"-?\d+\.(\d+)(?:e-?\d+)?", original)
+    if number:
+        # A position printed with fewer decimals, or with a decimal comma.
+        value = float(original)
+        for places in range(4, min(len(number.group(1)), 7)):
+            spellings.append((f"{value:.{places}f}", False))
+        spellings += [(text.replace(".", ","), False) for text, _loose in list(spellings)]
+    date = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", original) or None
+    if date:
+        year, month, day = date.groups()
+        spellings += [(f"{day}/{month}/{year}", False), (f"{day}.{month}.{year}", False)]
+    date = re.fullmatch(r"(\d{2})[/.](\d{2})[/.](\d{4})", original)
+    if date:
+        day, month, year = date.groups()
+        spellings += [(f"{year}-{month}-{day}", False), (f"{day}/{month}/{year}", False),
+                      (f"{day}.{month}.{year}", False)]
+    seen = []
+    for text, loose in spellings:
+        if len(text) >= _MIN_SEARCHED and (text, loose) not in seen:
+            seen.append((text, loose))
+    return seen
 
 
 class PseudonymisationError(Exception):
@@ -153,11 +252,17 @@ def _category(key, context, value):
         return "removed"
     if key == "signature" and isinstance(value, (str, bytes, bytearray)):
         return "removed"
-    if key in _NAME_KEYS:
+    if key in _NAME_KEYS or _PERSON_NAME_KEY.fullmatch(key):
         return "name"
+    if key in {"driver", "co_driver", "codriver"} and isinstance(value, str):
+        return "name"           # the G1 vehicle unit's "SURNAME FIRSTNAME" of a record
     if key in _COMPANY_KEYS or key == "name" and context and context[-1] in _COMPANY_PARENTS:
         return "company"
-    if key == "workshop_name":
+    if key in _COMPANY_SHORT and isinstance(value, (str, list, tuple, set)):
+        return "company"
+    if key == "workshop_name" or key in _WORKSHOP_SHORT and isinstance(
+            value, (str, list, tuple, set)) or key == "name" and context \
+            and context[-1] in _WORKSHOP_PARENTS:
         return "workshop"
     if key == "licence_number":
         return "licence"
@@ -194,7 +299,7 @@ class _Pseudonymiser:
         elif kind == "name":            # "MARIO ROSSI" and "ROSSI MARIO": one person
             key = (kind, " ".join(sorted(original.upper().split())))
         else:
-            key = (kind, re.sub(r"\s", "", original).upper())
+            key = (kind, _compact(original).upper())
         if key not in self.placeholders:
             self.counters[kind] = self.counters.get(kind, 0) + 1
             self.placeholders[key] = _FORMATS[kind].format(n=self.counters[kind])
@@ -224,6 +329,8 @@ class _Pseudonymiser:
                     done[raw_key] = value        # given its base's placeholder below
                     continue
                 if kind == "removed":
+                    if _SEARCHED_REMOVED.fullmatch(key) and not key.startswith("manufacturer"):
+                        self._note_removed(value)
                     done[raw_key] = _removed(value)
                 elif kind == "name" and isinstance(value, str):
                     done[raw_key] = node.get(raw_key)    # set by _person or below
@@ -258,6 +365,30 @@ class _Pseudonymiser:
         if isinstance(node, (bytes, bytearray)):
             return REMOVED
         return node
+
+    def _note_removed(self, value):
+        """Search the texts for *value* too (birth date, address, position)."""
+        if isinstance(value, dict):
+            for item in value.values():
+                self._note_removed(item)
+        elif isinstance(value, (list, tuple, set)):
+            for item in value:
+                self._note_removed(item)
+        elif isinstance(value, float) and value:
+            self.originals.setdefault(repr(value), ("removed", REMOVED))
+        elif isinstance(value, int) and not isinstance(value, bool) and value >= 10000:
+            self.originals.setdefault(str(value), ("removed", REMOVED))
+        elif isinstance(value, str) and _meaningful(value) \
+                and len(value.strip()) >= _MIN_SEARCHED:
+            text = value.strip()
+            self.originals.setdefault(text, ("removed", REMOVED))
+            # The street of "Via Sintetica 1, 20100 Milano" is met alone too.
+            # A part of one word with no digit (a town, a country) is not
+            # searched: it would empty every text that names the place.
+            for part in re.split(r"\s*[,;\n]\s*", text):
+                if len(part) >= _MIN_SEARCHED and part != text and (
+                        any(ch.isdigit() for ch in part) or len(part.split()) > 1):
+                    self.originals.setdefault(part, ("removed", REMOVED))
 
     def _scalar_or_list(self, kind, value):
         if isinstance(value, (list, tuple, set)):
@@ -323,8 +454,19 @@ class _Pseudonymiser:
     def _spellings(kind, original):
         """``(text, loose)``; *loose* = may have spaces between its characters."""
         if kind in ("name", "company", "workshop"):
-            return [(original, False)] if len(original) >= 2 else []
-        compact = re.sub(r"\s", "", original)
+            if len(original) < 2:
+                return []
+            spellings = [(_ascii(original), False)]
+            written_out = original
+            for umlaut, letters in (("Ä", "AE"), ("Ö", "OE"), ("Ü", "UE"),
+                                    ("ä", "ae"), ("ö", "oe"), ("ü", "ue")):
+                written_out = written_out.replace(umlaut, letters)
+            if written_out != original:                   # "Müller" is also "Mueller"
+                spellings.append((_ascii(written_out), False))
+            return spellings
+        if kind == "removed":
+            return _removed_spellings(original)
+        compact = _compact(original)
         spellings = [(compact, True)]
         if kind == "card" and len(compact) >= 15:
             spellings.append((compact[:-2], True))   # without the two indexes
@@ -340,58 +482,130 @@ class _Pseudonymiser:
             spellings.append((compact[2:], True))
             if number >= 10000:
                 spellings.append((str(number), False))
+        if kind in _SERIAL_KINDS and not compact.isdigit() \
+                and re.fullmatch(r"[0-9A-Fa-f]{16}|[0-9A-Fa-f]{8}", compact):
+            # An ExtendedSerialNumber printed as hex, met as the decimal of its
+            # serial (the first 4 bytes) elsewhere: "1A2B3C4D…" is 439041101.
+            number = int(compact[:8], 16)
+            if number >= 10000:
+                spellings.append((str(number), False))
         return [(text, loose) for text, loose in spellings if len(text) >= 4]
 
     @staticmethod
     def _pattern(kind, text, loose):
         if loose:
-            body = r"\s*".join(re.escape(ch) for ch in text)
+            body = (_SEPARATORS + "*").join(re.escape(ch) for ch in text)
+        elif kind in ("name", "company", "workshop"):
+            # "Mario Rossi", "MarioRossi", "Mario_Rossi", "mario.rossi", "Müller".
+            body = r"[\s._-]*".join(_letters(word) for word in text.split())
         else:
             body = r"\s+".join(re.escape(word) for word in text.split())
-        if kind in ("name", "company", "workshop") or len(text) < 8:
+        if text.isdigit() or re.fullmatch(r"-?\d+[.,]\d+", text):
+            # A number is not part of a longer number.
+            body = rf"(?<![0-9]){body}(?![0-9])"
+        elif kind in ("name", "company", "workshop", "removed") or len(text) < 8:
             body = rf"(?<![0-9A-Za-z]){body}(?![0-9A-Za-z])"
+        if kind == "name" and len(text) < _MIN_SEARCHED and " " not in text:
+            # A short name ("Li", "Ng") is also a word: match it as it is
+            # written in the file, in capitals or as a name (LI, Li), never
+            # as the word "li".
+            words = sorted({text, text.upper(), text.title()})
+            return re.compile("|".join(
+                rf"(?<![0-9A-Za-z]){re.escape(word)}(?![0-9A-Za-z])" for word in words))
         return re.compile(body, re.I)
 
-    def scrub(self, node, forms):
+    def matcher(self, forms):
+        """One pattern for every form, placeholders first.
+
+        A text is scanned once, left to right: what a form replaced is never
+        read again, and a placeholder or :data:`REMOVED` already in the text
+        ("Driver 1", "CARD-0001") is skipped, also when a name is a word of it
+        ("Card", "Driver").
+        """
+        labels = sorted({label for label in self.placeholders.values()} | {REMOVED},
+                        key=len, reverse=True)
+        parts, replacement = [], []
+        for label in labels:
+            parts.append(rf"{re.escape(label)}(?![0-9])")
+            replacement.append(None)
+        for pattern, label in forms:
+            flags = "(?i:" if pattern.flags & re.I else "(?:"
+            parts.append(flags + pattern.pattern + ")")
+            replacement.append(label)
+        return re.compile("|".join(f"(?P<g{n}>{part})" for n, part in enumerate(parts))), \
+            replacement, self.single_words
+
+    @property
+    def single_words(self):
+        """One-word names ("REST", "FIRST"), upper case, without accents.
+
+        A value that is nothing but one of them is a code of the file (the
+        activity REST, the slot First), not the person: the fields that hold
+        a name were replaced by their key. In a longer text the word is
+        replaced.
+        """
+        return {_ascii(original).upper() for original, (kind, _label) in self.originals.items()
+                if kind in ("name", "company", "workshop") and len(original.split()) == 1}
+
+    def scrub(self, node, matcher):
+        """Every text of *node* with the forms replaced; the keys are left as they are."""
         if isinstance(node, dict):
-            return {self._scrub_text(key, forms) if isinstance(key, str) else key:
-                    self.scrub(value, forms) for key, value in node.items()}
+            return {key: self.scrub(value, matcher) for key, value in node.items()}
         if isinstance(node, list):
-            return [self.scrub(item, forms) for item in node]
+            return [self.scrub(item, matcher) for item in node]
         if isinstance(node, tuple):
-            return tuple(self.scrub(item, forms) for item in node)
+            return tuple(self.scrub(item, matcher) for item in node)
         if isinstance(node, set):
-            return {self.scrub(item, forms) for item in node}
+            return {self.scrub(item, matcher) for item in node}
         if isinstance(node, str):
-            return self._scrub_text(node, forms)
+            return self._scrub_text(node, matcher)
         return node
 
     @staticmethod
-    def _scrub_text(text, forms):
-        for pattern, label in forms:
-            if pattern.search(text):
-                text = pattern.sub(label, text)
-        return text
+    def _scrub_text(text, matcher):
+        pattern, replacement, single_words = matcher
+        if _ascii(text.strip()).upper() in single_words:
+            return text
 
-    def leftovers(self, node, forms, path="$"):
-        """Paths where an original value is still found (empty when clean)."""
+        def _swap(match):
+            label = replacement[int(match.lastgroup[1:])]
+            return match.group(0) if label is None else label
+        return pattern.sub(_swap, text)
+
+    def leftovers(self, node, matcher, path="$"):
+        """Paths where an original value is still found (empty when clean).
+
+        A key is reported only when it *is* an identifier of the file (a
+        record keyed by a card number or a plate): field names are never
+        rewritten, and "day_distance_km" is not a person called Day.
+        """
         found = []
         if isinstance(node, dict):
             for key, value in node.items():
-                if isinstance(key, str) and self._hit(key, forms):
+                if isinstance(key, str) and _compact(key).upper() in self.identifiers:
                     found.append(f"{path} (key)")
-                found += self.leftovers(value, forms, f"{path}.{key}")
+                found += self.leftovers(value, matcher, f"{path}.{key}")
         elif isinstance(node, (list, tuple, set)):
             for index, item in enumerate(node):
-                found += self.leftovers(item, forms, f"{path}[{index}]")
+                found += self.leftovers(item, matcher, f"{path}[{index}]")
         elif isinstance(node, (str, int)) and not isinstance(node, bool):
-            if self._hit(str(node), forms):
+            if self._hit(str(node), matcher):
                 found.append(path)
         return found
 
     @staticmethod
-    def _hit(text, forms):
-        return any(pattern.search(text) for pattern, _label in forms)
+    def _hit(text, matcher):
+        pattern, replacement, single_words = matcher
+        if _ascii(text.strip()).upper() in single_words:
+            return False
+        return any(replacement[int(match.lastgroup[1:])] is not None
+                   for match in pattern.finditer(text))
+
+    @property
+    def identifiers(self):
+        """The identifiers met (cards, plates, VINs, serials…), compacted, upper case."""
+        return {_compact(original).upper() for original, (kind, _label) in self.originals.items()
+                if kind not in ("name", "company", "workshop", "removed")}
 
 
 def pseudonymise(data, source_path=None):
@@ -403,17 +617,20 @@ def pseudonymise(data, source_path=None):
     """
     worker = _Pseudonymiser(source_path)
     result = worker.replace(copy.deepcopy(data), [])
-    forms = worker.forms()
-    result = worker.scrub(result, forms)
+    matcher = worker.matcher(worker.forms())
+    result = worker.scrub(result, matcher)
     metadata = result.setdefault("metadata", {}) if isinstance(result, dict) else {}
     if isinstance(metadata, dict):
         metadata["filename"] = ""
-        metadata["pseudonymised"] = True
-        metadata["pseudonymised_note"] = NOTE
-    left = worker.leftovers(result, forms)
+    left = worker.leftovers(result, matcher)
     if left:
         raise PseudonymisationError(
             f"{len(left)} personal value(s) could not be replaced, first at {left[0]}")
+    # The program's own note is added after the check: its words ("card",
+    # "dates") are not the driver's.
+    if isinstance(metadata, dict):
+        metadata["pseudonymised"] = True
+        metadata["pseudonymised_note"] = NOTE
     return result
 
 
