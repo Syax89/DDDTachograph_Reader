@@ -3013,3 +3013,9 @@ msgstr "Fastur þröskuldur 90 km/h sem forritið valdi; ekki hámarkshraði þe
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Hraði stilltur við síðustu kvörðun; ekki hámarkshraði vegarins."
+
+msgid "Clear recent files"
+msgstr "Hreinsa nýlegar skrár"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Ekki tókst að hreinsa lista yfir nýlegar skrár: ekki er hægt að skrifa stillingaskrána."

@@ -3015,3 +3015,9 @@ msgstr "Prag fix de 90 km/h ales de program; nu este limita de viteză a acestui
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Viteză setată la ultima calibrare; nu este o limită de viteză a drumului."
+
+msgid "Clear recent files"
+msgstr "Golește fișierele recente"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Lista fișierelor recente nu a putut fi golită: fișierul de setări nu poate fi scris."

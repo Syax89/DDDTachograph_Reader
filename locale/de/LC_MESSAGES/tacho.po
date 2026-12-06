@@ -3013,3 +3013,9 @@ msgstr "Feste Schwelle von 90 km/h, vom Programm gewählt; nicht die Höchstgesc
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Bei der letzten Kalibrierung eingestellte Geschwindigkeit; keine Höchstgeschwindigkeit der Straße."
+
+msgid "Clear recent files"
+msgstr "Liste der zuletzt verwendeten Dateien leeren"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Die Liste der zuletzt verwendeten Dateien konnte nicht geleert werden: Die Einstellungsdatei kann nicht geschrieben werden."

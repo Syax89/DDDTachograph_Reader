@@ -3017,3 +3017,9 @@ msgstr "Limitu fiss ta' 90 km/h magħżul mill-programm; mhuwiex il-limitu tal-v
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Veloċità ssettjata fl-aħħar kalibrazzjoni; mhuwiex limitu tal-veloċità tat-triq."
+
+msgid "Clear recent files"
+msgstr "Ħassar il-fajls reċenti"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Il-lista tal-fajls reċenti ma setgħetx titħassar: il-fajl tas-settings ma jistax jinkiteb."

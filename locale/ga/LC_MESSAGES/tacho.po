@@ -3019,3 +3019,9 @@ msgstr "Tairseach sheasta 90 km/h a roghnaigh an clár; ní hí teorainn luais n
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Luas a socraíodh ag an gcalabrú deireanach; ní teorainn luais an bhóthair é."
+
+msgid "Clear recent files"
+msgstr "Glan comhaid le déanaí"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Níorbh fhéidir liosta na gcomhad le déanaí a ghlanadh: ní féidir an comhad socruithe a scríobh."

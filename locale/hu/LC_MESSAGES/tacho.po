@@ -3013,3 +3013,9 @@ msgstr "A program által választott rögzített 90 km/h-s küszöb; nem ennek a
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Az utolsó kalibráláskor beállított sebesség; nem az út sebességkorlátozása."
+
+msgid "Clear recent files"
+msgstr "Legutóbbi fájlok listájának törlése"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "A legutóbbi fájlok listáját nem sikerült törölni: a beállításfájl nem írható."

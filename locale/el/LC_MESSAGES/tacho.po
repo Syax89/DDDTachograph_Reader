@@ -3013,3 +3013,9 @@ msgstr "Σταθερό όριο 90 km/h που επέλεξε το πρόγρα�
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Ταχύτητα που ορίστηκε στην τελευταία βαθμονόμηση· δεν είναι όριο ταχύτητας του δρόμου."
+
+msgid "Clear recent files"
+msgstr "Εκκαθάριση πρόσφατων αρχείων"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Δεν ήταν δυνατή η εκκαθάριση της λίστας πρόσφατων αρχείων: το αρχείο ρυθμίσεων δεν μπορεί να εγγραφεί."
