@@ -757,7 +757,10 @@ def test_a_number_of_eight_digits_or_more_is_found_anywhere():
 
 
 def test_a_removed_number_equal_to_an_odometer_reading_is_not_a_personal_value():
-    """QA, a real VU: 44 odometer readings and 2 offsets equal to a removed 5-digit number."""
+    """QA, a real VU: 44 odometer readings and 2 offsets equal to a removed 5-digit number.
+
+    In a text the removed numbers go, as words of their own (5442 too: from 4 digits).
+    """
     data = _minimal(
         gnss_places=[{"timestamp": "2025-05-02T08:00:00+00:00", "latitude": 27072,
                       "longitude": 5442, "odometer_km": 33000}],
@@ -774,7 +777,7 @@ def test_a_removed_number_equal_to_an_odometer_reading_is_not_a_personal_value()
     assert copied["activities"][0]["odometer_km"] == 27072
     assert copied["metadata"]["vu_units"][0]["offset"] == 27072
     # In a text, the removed number is removed as a word of its own only.
-    assert copied["events"][0]["note"] == "position — / 5442; trip 27072km, ref A27072"
+    assert copied["events"][0]["note"] == "position — / —; trip 27072km, ref A27072"
 
 
 # ── the Reviewer's probes on 8337197 ──────────────────────────────────────
@@ -838,3 +841,30 @@ def test_a_position_rounded_or_cut_to_three_decimals_is_removed(written):
                     events=[{"note": f"stopped at {written} for 2 h, ref 19.0571"}])
     note = pseudonymise(data)["events"][0]["note"]
     assert note == "stopped at \u2014 for 2 h, ref 19.0571", note
+
+
+# ── short removed values (Lead, 4b41962) ──────────────────────────────────
+
+@pytest.mark.parametrize("written", [
+    "12/03/1980", "12.03.1980", "12-03-1980", "12 03 1980", "12/3/1980", "12/03/80",
+    "1980-03-12", "1980/03/12", "12031980", "19800312", "12 March 1980", "12 Mar 1980",
+    "March 12, 1980", "12 march 1980",
+])
+def test_a_birth_date_is_removed_however_it_is_written(written):
+    data = _minimal(drivers=[{"surname": "ROSSI", "firstname": "MARIO", "birth_date": "12/03/1980"}],
+                    events=[{"note": f"born {written}; with the firm since 1980, 12 trips"}])
+    note = pseudonymise(data)["events"][0]["note"]
+    assert note == "born —; with the firm since 1980, 12 trips", note
+
+
+def test_a_raw_coordinate_of_four_digits_is_removed_as_a_word_of_its_own():
+    """9°12.5' E is the raw longitude 9125: removed in its field and as a word in a text."""
+    data = _minimal(
+        gnss_places=[{"position": {"latitude_raw": 45312, "longitude_raw": 9125,
+                                   "latitude_deg": 45.52, "longitude_deg": 9.2083333}}],
+        activities=[{"date": "02/05/2025", "odometer_km": 9125}],
+        events=[{"note": "fix 45312 9125 (-9125), ref A9125, 19125 km"}])
+    copied = pseudonymise(data)
+    assert copied["gnss_places"][0]["position"]["longitude_raw"] is None
+    assert copied["activities"][0]["odometer_km"] == 9125            # a reading: kept
+    assert copied["events"][0]["note"] == "fix — — (-—), ref A9125, 19125 km"
