@@ -100,27 +100,50 @@ def rows_of(activities):
     return {row_day(day.get("date", "")) for day in activities or [] if isinstance(day, dict)}
 
 
-def place(findings, row_days):
+#: The names a generation gives its Daily Activities list.
+DAILY_LISTS = ("DriverActivityData", "Daily Activities")
+
+
+def file_days(data):
+    """The ISO days of every Daily Activities table of *data* (all generations)."""
+    data = data if isinstance(data, dict) else {}
+    days = rows_of(data.get("activities"))
+    for items in (data.get("generations") or {}).values():
+        if not isinstance(items, dict):
+            continue
+        for name in DAILY_LISTS:
+            if isinstance(items.get(name), list):
+                days |= rows_of(items[name])
+    return days
+
+
+def place(findings, row_days, file_days=None):
     """``{ISO day: [results]}``: each result on the row of its last day.
 
-    *row_days* are the ISO days the table has rows for. When the last day has
-    no row (a day missing from the file), the result goes on the nearest
-    earlier row. A result whose last day is outside the table's first and last
-    day is not this table's: a card can hold one Daily Activities table per
-    generation, each over its own days. On each day the infringements come
-    first, then the results to be checked, each group in the analysis's order.
+    *row_days* are the ISO days the table has rows for; *file_days* the days
+    of every Daily Activities table of the file (default: *row_days*). A card
+    can hold one table per generation, each over its own days.
+
+    When the last day has no row (a day missing from the file), the result goes
+    on the nearest earlier day of the *file*, and belongs to the table that has
+    that day. So a missing day between the last Gen1 day and the first Gen2 day
+    puts the result on the last Gen1 row, once, not on neither table. A result
+    whose last day is before the file's first day or after its last is not
+    shown. On each day the infringements come first, then the results to be
+    checked, each group in the analysis's order.
     """
-    days = sorted(set(row_days))
+    days = set(row_days)
+    every_day = sorted(days | set(file_days or ()))
     placed = {}
     if not days:
         return placed
     for finding in findings or []:
         day = last_day(finding)
-        if not days[0] <= day <= days[-1]:
+        if not every_day[0] <= day <= every_day[-1]:
             continue
-        if day not in days:
-            day = [d for d in days if d <= day][-1]
-        placed.setdefault(day, []).append(finding)
+        day = [d for d in every_day if d <= day][-1]
+        if day in days:
+            placed.setdefault(day, []).append(finding)
     for day, found in placed.items():
         placed[day] = ([f for f in found if f.get("status") == INFRINGEMENT]
                        + [f for f in found if f.get("status") != INFRINGEMENT])

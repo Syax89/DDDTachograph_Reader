@@ -117,7 +117,6 @@ from core.utils.report_format import (  # noqa: E402
     NATION_COLS, VERDICT_CORRUPT, VERDICT_PARTIAL, VERDICT_VERIFIED,
     fmt_known_structure, fmt_scalar, integrity_verdict)
 from core.utils.activity_stats import (  # noqa: E402
-    DAILY_DRIVE_LIMIT_MIN, evaluate_driving_rules,
     recorded_until_seconds)
 from core.decoders.common import nation_full_name  # noqa: E402
 from app.i18n import (  # noqa: E402
@@ -170,7 +169,6 @@ from app.gui_data import (  # noqa: E402,F401  (moved; re-exported)
     _calibration_days_left,
     _compute_activity_totals,
     _driver_names_by_date,
-    _driving_rule_explanation,
     _fmt_duration_minutes,
     _utc_speed_block,
     detailed_speed_blocks_by_day,
@@ -439,9 +437,7 @@ _BADGE_WORDS = {
 #:
 #: The results come from :func:`core.analysis.regulation_561.analyse_result`,
 #: the analysis of the CLI (``--rules``) and the exports, run on the load
-#: thread (:mod:`app.gui_regulation`). The older per-day check
-#: (``core.utils.activity_stats.evaluate_driving_rules``, art. 6(1) and 7 only)
-#: is not used by the window any more.
+#: thread (:mod:`app.gui_regulation`).
 #:
 #: The file overview's "DRIVING-TIME RULES" block, removed earlier, does not
 #: come back with this switch.
@@ -2176,13 +2172,13 @@ class HelpWindow(tk.Toplevel):
         links.pack(anchor=tk.W, fill=tk.X, pady=(_px(12), 0))
         self.link_buttons = []
         for label, url in _live.help_links():
-            button = ttk.Button(links, text=label,
-                                command=lambda target=url: open_url(target))
+            button = press_on_enter(ttk.Button(
+                links, text=label, command=lambda target=url: open_url(target)))
             button.pack(side=tk.LEFT, padx=(0, _px(8)))
             self.link_buttons.append(button)
 
-        self.close_button = ttk.Button(body, text=_("Close"),
-                                       command=self._on_close)
+        self.close_button = press_on_enter(ttk.Button(body, text=_("Close"),
+                                                      command=self._on_close))
         self.close_button.pack(anchor=tk.E, pady=(_px(14), 0))
 
         self.bind("<Escape>", lambda _event: self._on_close())

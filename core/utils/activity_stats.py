@@ -30,14 +30,12 @@ Semantics:
   (:func:`recorded_until_seconds`).
 - Non-dict entries and unusable (out-of-range / unparsable) times are skipped.
 
-Both public functions share one segmentation routine (:func:`day_segments`),
-so the totals and the driving-rule verdicts of a day can never disagree about
-which minutes were DRIVE. The GUI's activity timeline draws from the same
-routine (see ``ActivityTimelineChart``), so the chart and the dashboard can
-never paint different hours for the same day either.
+The totals come from one segmentation routine (:func:`day_segments`). The
+GUI's activity timeline draws from the same routine (see
+``ActivityTimelineChart``), so the chart and the dashboard can never paint
+different hours for the same day. The Reg. (EC) 561/2006 analysis lives in
+:mod:`core.analysis.regulation_561`.
 """
-
-from typing import NamedTuple
 
 # Recognised activity kinds; order matches the GUI's ACTIVITY_COLORS keys.
 ACTIVITY_KINDS = ("DRIVE", "WORK", "REST", "AVAILABLE")
@@ -52,56 +50,6 @@ DAY_END_SECONDS = 86400
 #: day (see the module docstring).
 _SUM_ACROSS_SLOTS = frozenset({"DRIVE", "WORK"})
 
-
-# ── Driving-time rules, Regulation (EC) No 561/2006 ────────────────────────
-# Only the two rules below are modelled; neither the "10 h twice a week"
-# extension of art. 6(1) nor the reduced-daily/weekly-rest rules are.
-#: Art. 6(1): "The daily driving time shall not exceed nine hours."
-DAILY_DRIVE_LIMIT_MIN = 540
-#: Art. 7: after a continuous driving period of 4 h 30 min the driver must take
-#: a break of at least 45 min, i.e. driving time since the last qualifying
-#: break may not exceed 4 h 30 min.
-CONTINUOUS_DRIVE_LIMIT_MIN = 270
-#: Art. 7: length of the break that ends a continuous driving period.
-QUALIFYING_BREAK_MIN = 45
-
-#: Breach identifiers returned by :func:`evaluate_driving_rules`.
-RULE_DAILY_DRIVING = "daily_driving"
-RULE_CONTINUOUS_DRIVING = "continuous_driving"
-
-
-class DrivingRuleBreach(NamedTuple):
-    """One broken driving-time rule.
-
-    ``slot`` is the card slot (``First``/``Second``) whose timeline breached
-    the rule: both limits are *per driver*, so a crew day is judged slot by
-    slot, never on the two drivers' summed driving time.
-    """
-
-    rule: str
-    slot: str
-    measured_min: int
-    limit_min: int
-
-
-class DrivingRuleReport(NamedTuple):
-    """The driving-time verdict for one day.
-
-    ``drive_min`` is the day's DRIVE time with the same slot semantics as
-    :func:`compute_activity_totals` (summed across slots), i.e. the number the
-    Daily-Activities dashboard shows in its Drive column. ``longest_stretch_min``
-    is the longest stretch driven without a qualifying break, taken over the
-    slots (the worst driver). ``breaches`` lists every broken rule.
-    """
-
-    drive_min: int
-    longest_stretch_min: int
-    breaches: tuple[DrivingRuleBreach, ...]
-
-    @property
-    def flagged(self):
-        """True when the day breaks at least one driving-time rule."""
-        return bool(self.breaches)
 
 
 def parse_time(time_str):
@@ -154,8 +102,7 @@ def _activity_segments(changes, recorded_until=None, one_driver=False):
     UNKNOWN, unrecognised activity labels and card-not-inserted periods are
     declassified to UNKNOWN, and unusable times are skipped. The segments of a
     slot tile the whole 24h day, so no recorded minute can be counted twice or
-    lost, and :func:`compute_activity_totals` and
-    :func:`evaluate_driving_rules` always agree about which minutes were DRIVE.
+    lost.
     """
     if one_driver:
         changes = one_timeline(changes)
@@ -298,99 +245,3 @@ def compute_activity_totals(changes, recorded_until=None, one_driver=False):
                 if mins > totals[act]:
                     totals[act] = mins
     return totals
-
-
-def evaluate_driving_rules(changes, recorded_until=None,
-                           one_driver=False) -> DrivingRuleReport:
-    """Return the driving-time rules broken by one day of changes.
-
-    Only two rules are judged — Regulation (EC) No 561/2006 art. 6(1) (daily
-    driving time above 9 h) and art. 7 (more than 4 h 30 min of continuous
-    driving) — at the limits held by :data:`DAILY_DRIVE_LIMIT_MIN` and
-    :data:`CONTINUOUS_DRIVE_LIMIT_MIN`. Nothing beyond them: no 10 h extension
-    of art. 6(1), no weekly/fortnightly totals, no rest rules.
-
-    Break model — a deliberate simplification, **not** a legal reading: a
-    continuous driving period ends after **45 uninterrupted minutes of any
-    non-DRIVE activity**, i.e. rest, availability and work are all treated
-    alike, and UNKNOWN is excluded. That is the simplified proxy this flagging
-    was asked to implement; it is not the Regulation's formal definition of a
-    qualifying break, and nothing here is a legal determination about a driver
-    or a day. The 15+30 split the article permits is not modelled at all (see
-    the shortcut comment below), so the model is deliberately coarser than the
-    rule in both directions.
-
-    Slot semantics: both limits are per driver, so each card slot is judged on
-    its own timeline. A crew day whose two drivers each drove 8 h in two 4 h
-    stretches is clean even though the day's summed DRIVE is 16 h, while one
-    driver's 10 h day is flagged on that driver's own figures. ``drive_min`` in
-    the returned report stays the summed value — exactly what the
-    Daily-Activities dashboard prints in its Drive column
-    (``compute_activity_totals(changes)["DRIVE"]``) — while the breaches and
-    ``longest_stretch_min`` come from the worst single slot.
-
-    UNKNOWN periods (a card-not-inserted period, Annex 1C §2.1 note (2), or an
-    unrecorded leading gap) are deliberately **excluded** from the break proxy:
-    the Regulation accepts a break or other work, and an unrecorded period is
-    demonstrably neither. The consequences, both conservative:
-
-    * they add no driving time, and the accumulating stretch **carries on**
-      across them, so the driving on both sides of a card-out gap adds up
-      instead of the gap silently resetting the counter;
-    * they **interrupt** a break run, so 30 min of rest, a card-out gap and
-      20 min of work are *not* the 45 uninterrupted minutes art. 7 wants.
-
-    A day with a card-not-inserted gap is therefore flagged only when the
-    driving itself exceeds a limit.
-
-    Args:
-        changes: One day's activity changes, the same shape
-            :func:`compute_activity_totals` takes.
-
-    Returns:
-        DrivingRuleReport: the day's DRIVE minutes, the longest stretch driven
-        without a qualifying break, and the list of breaches (each with the
-        measured value, the limit it broke and the slot it belongs to).
-    """
-    segments = _activity_segments(changes, recorded_until, one_driver)
-    drive_min = 0
-    longest_stretch = 0
-    breaches: list[DrivingRuleBreach] = []
-    for slot in sorted(segments):
-        slot_drive = 0
-        stretch = 0
-        slot_longest = 0
-        non_drive = 0
-        for start, end, act in segments[slot]:
-            minutes = (end - start) // 60
-            if act == "DRIVE":
-                slot_drive += minutes
-                stretch += minutes
-                non_drive = 0
-                if stretch > slot_longest:
-                    slot_longest = stretch
-                continue
-            if act == UNKNOWN_ACTIVITY:
-                # Neither driving nor a break (see the docstring): no driving
-                # time is added, the stretch carries on across the gap, and the
-                # break run is interrupted because unknown time cannot be a
-                # qualifying break.
-                non_drive = 0
-                continue
-            non_drive += minutes
-            if non_drive >= QUALIFYING_BREAK_MIN:
-                # shortcut: 15+30 split not modelled, add when a user reports a missed case
-                stretch = 0
-                non_drive = 0
-        drive_min += slot_drive
-        if slot_longest > longest_stretch:
-            longest_stretch = slot_longest
-        if slot_drive > DAILY_DRIVE_LIMIT_MIN:
-            breaches.append(DrivingRuleBreach(
-                RULE_DAILY_DRIVING, slot, slot_drive, DAILY_DRIVE_LIMIT_MIN))
-        if slot_longest > CONTINUOUS_DRIVE_LIMIT_MIN:
-            breaches.append(DrivingRuleBreach(
-                RULE_CONTINUOUS_DRIVING, slot, slot_longest, CONTINUOUS_DRIVE_LIMIT_MIN))
-    return DrivingRuleReport(drive_min=drive_min,
-                             longest_stretch_min=longest_stretch,
-                             breaches=tuple(breaches))

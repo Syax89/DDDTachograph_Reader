@@ -208,4 +208,3 @@ def test_tree_day_nodes_span_a_multi_day_session():
     assert by_day["02/05/2025"] == ["AB123"]
     assert by_day["03/05/2025"] == ["AB123"]
     assert by_day["04/05/2025"] == []
-

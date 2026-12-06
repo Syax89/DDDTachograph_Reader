@@ -357,3 +357,40 @@ def test_help_labels_are_translated_with_the_ui():
         assert gui._("Report an issue") != "Report an issue"
     finally:
         i18n.install(i18n.DEFAULT_LANGUAGE)
+
+
+# ── the keyboard: every button of the window, not only Space ───────────────
+
+KEYS = ("<Return>", "<KP_Enter>", "<space>")
+
+
+def _press(window, widget, sequence):
+    """Give *widget* the focus and press *sequence* there (not .invoke())."""
+    window.focus_force()
+    widget.focus_set()
+    window.update()
+    assert window.focus_get() is widget
+    widget.event_generate(sequence)
+    window.update()
+
+
+@pytest.mark.parametrize("sequence", KEYS)
+def test_every_link_button_answers_enter_keypad_enter_and_space(
+        explorer, linux, links, sequence):
+    gui.show_help(explorer)
+    explorer.update()
+    window = gui.HelpWindow._open_window
+    for button, (_label, url) in zip(window.link_buttons, gui.help_links(), strict=True):
+        before = len(links)
+        _press(window, button, sequence)
+        assert links[before:] == [url], button.cget("text")
+
+
+@pytest.mark.parametrize("sequence", KEYS)
+def test_close_answers_enter_keypad_enter_and_space(explorer, sequence):
+    gui.show_help(explorer)
+    explorer.update()
+    window = gui.HelpWindow._open_window
+    _press(window, window.close_button, sequence)
+    assert gui.HelpWindow._open_window is None
+    assert not window.winfo_exists()
