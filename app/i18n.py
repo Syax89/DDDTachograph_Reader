@@ -254,6 +254,21 @@ def add_recent_file(path):
     return _write_settings(settings)
 
 
+def clear_recent_files():
+    """Forget every recently opened file; ``False`` when that cannot be stored.
+
+    The paths often name a driver, a card or a plate, so the user can erase
+    them (F03). Every stored path goes, including the ones the start page
+    hides because their drive is not mounted. The other keys of the settings
+    file are kept, and a failed write leaves the history as it was.
+    """
+    settings = _read_settings()
+    if RECENT_FILES_KEY not in settings:
+        return True
+    del settings[RECENT_FILES_KEY]
+    return _write_settings(settings)
+
+
 def _same_path(first, second):
     """Whether two stored paths point at the same file (best effort)."""
     try:
