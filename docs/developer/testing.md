@@ -290,8 +290,10 @@ The test root is given to the parser as `TachoParser(path, trust_dir=ROOTS_DIR)`
 against the same roots. The GUI and the command line never pass it
 (`tests/unit/test_vu_signer.py` checks their sources), so a shipped program
 always uses `certs/`. A parse with injected roots carries
-`metadata.trust_roots = "injected"`, and the exported summary says so in a
-"Trusted roots" row.
+`metadata.trust_roots = "injected"`, and every output says so in a
+"Trusted roots" row: the report and the CSV/XLSX/PDF exports, the CLI summary
+and the window (File Info and the Summary's INTEGRITY block). With `certs/` the
+row is absent and the output is unchanged.
 
 Expected verdicts of a signed synthetic VU download:
 

@@ -3093,3 +3093,12 @@ msgstr "Il-fajl huwa psewdonimizzat, mhux anonimizzat: l-ismijiet, in-numri tal-
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "L-esportazzjoni psewdonimizzata ma nkitbitx: valur personali ma setax jiġi sostitwit. L-ebda fajl ma ġie ssejvjat."
+
+msgid "Trusted roots"
+msgstr "Għeruq fdati"
+
+msgid "  Trusted roots"
+msgstr "  Għeruq fdati"
+
+msgid "Test roots, not ERCA"
+msgstr "Għeruq tat-test, mhux ERCA"

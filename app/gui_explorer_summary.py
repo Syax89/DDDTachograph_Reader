@@ -327,6 +327,9 @@ class SummaryMixin:
         # File Info section and the status badge already show. ──
         rows.append(_SummaryHeader(_("INTEGRITY"), icon="integrity-locked"))
         rows.append((_("  Status"), info.get(_("Integrity"), ""), False))
+        # C01: the verdict was computed against test roots, not ERCA.
+        if _("Trusted roots") in info:
+            rows.append((_("  Trusted roots"), info[_("Trusted roots")], False))
         # The percentage alone, not File Info's "100.0% (1 234 567 / 1 234 567
         # bytes)": that string states the same number three times and is 241 px
         # wide, which does not fit this panel's 187 px value column in *any* of

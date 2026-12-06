@@ -198,3 +198,89 @@ def test_the_command_line_re_signs_a_whole_file(tmp_path):
     result = TachoParser(str(target), trust_dir=str(roots)).parse()
     assert result["metadata"]["integrity_check"] == "Verified (VU Chain)"
     assert integrity_verdict(TachoParser(str(target)).parse()) != VERDICT_VERIFIED
+
+
+# ── the "Trusted roots" disclosure in the CLI summary and the window ─────────
+
+@pytest.fixture(scope="module")
+def signed_results(tmp_path_factory):
+    """One signed G2 download, parsed with its test root and with certs/."""
+    identity = vu_crypto.g2_vu_identity()
+    data = vu_crypto.g2_vu_download(identity, sections=[_speed_section(0x24)])
+    trust_dir = vu_crypto.write_test_roots(
+        identity, str(tmp_path_factory.mktemp("roots")))
+    return _parse(data, trust_dir), _parse(data)
+
+
+def _cli_summary(result):
+    import io
+
+    from app.cli import print_summary
+    out = io.StringIO()
+    print_summary(result, file=out)
+    return out.getvalue().splitlines()
+
+
+def test_the_cli_summary_names_injected_roots_and_only_them(signed_results):
+    injected, public = signed_results
+    lines = _cli_summary(injected)
+    trusted = [line for line in lines if line.startswith("Trusted roots:")]
+    assert trusted == ["Trusted roots: injected test roots, not ERCA (the verdict "
+                       "is not a check against the real ERCA roots)"]
+    # Right under the verdict it qualifies.
+    assert lines[lines.index(trusted[0]) - 1].startswith("Integrity: Verified")
+
+    assert not any("Trusted roots" in line for line in _cli_summary(public))
+    # The default-roots summary is the injected one without that line: the
+    # disclosure adds a row, it changes nothing else.
+    stripped = dict(injected, metadata={k: v for k, v in injected["metadata"].items()
+                                        if k != "trust_roots"})
+    assert _cli_summary(stripped) == [line for line in lines if line not in trusted]
+
+
+@pytest.fixture
+def explorer(monkeypatch):
+    from tests.unit.test_gui_summary_default import close, new_explorer
+    app = new_explorer(monkeypatch)
+    try:
+        yield app
+    finally:
+        close(app)
+
+
+def _window_rows(app, result):
+    """File Info dict and overview rows, through the real render path."""
+    from tests.unit.test_gui_summary_default import open_file, summary_rows
+    open_file(app, result, path="/data/signed.ddd")
+    return app._build_file_info(result), summary_rows(app)
+
+
+def test_the_window_names_injected_roots_and_only_them(explorer, signed_results):
+    import app.i18n as i18n
+    injected, public = signed_results
+
+    info, rows = _window_rows(explorer, injected)
+    assert info[i18n._("Trusted roots")] == "Test roots, not ERCA"
+    labels = [row[0] for row in rows]
+    status = labels.index(i18n._("  Status"))
+    assert labels[status + 1] == i18n._("  Trusted roots")
+    assert rows[status + 1][1] == "Test roots, not ERCA"
+
+    info_public, rows_public = _window_rows(explorer, public)
+    assert i18n._("Trusted roots") not in info_public
+    assert i18n._("  Trusted roots") not in [row[0] for row in rows_public]
+    # With certs/ the File Info rows are exactly the injected ones minus the
+    # disclosure (same file, so the same keys in the same order).
+    assert list(info_public) == [key for key in info if key != i18n._("Trusted roots")]
+
+
+def test_the_window_disclosure_is_translated(explorer, signed_results):
+    import app.i18n as i18n
+    injected, _public = signed_results
+    _window_rows(explorer, injected)
+    try:
+        assert i18n.install("it") == "it"
+        info = explorer._build_file_info(injected)
+        assert info["Radici attendibili"] == "Radici di test, non ERCA"
+    finally:
+        i18n.install(i18n.DEFAULT_LANGUAGE)

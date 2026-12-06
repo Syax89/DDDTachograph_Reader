@@ -3091,3 +3091,12 @@ msgstr "Plik jest spseudonimizowany, a nie zanonimizowany: imiona i nazwiska, nu
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Spseudonimizowany eksport nie został zapisany: nie udało się zastąpić jednej wartości osobowej. Nie zapisano żadnego pliku."
+
+msgid "Trusted roots"
+msgstr "Zaufane korzenie"
+
+msgid "  Trusted roots"
+msgstr "  Zaufane korzenie"
+
+msgid "Test roots, not ERCA"
+msgstr "Korzenie testowe, nie ERCA"
