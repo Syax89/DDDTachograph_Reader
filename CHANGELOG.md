@@ -113,7 +113,9 @@
   `msca_to_vu` false with `chain_problems` for a vehicle unit) instead of
   verifying. A certificate that states no role is reported as "not stated",
   not rejected. The results carry the stated roles (`certificate_roles`,
-  `signature_verification.certificate_roles`).
+  `signature_verification.certificate_roles`); a generation-2 VU download
+  has them, and its `chain_problems`, at the top level too
+  (`certificate_roles`, `certificate_chain_problems`), as a card does.
 - **Certificate dates when the file gives no usable date (F04).** The expiry
   is still not judged (a historic download stays evidence), but a certificate
   whose validity starts after today, plus a day of clock skew, is
