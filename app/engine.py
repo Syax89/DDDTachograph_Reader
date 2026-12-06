@@ -84,10 +84,17 @@ class TachoParser:
     """Analysis engine for tachograph files (.DDD): driver cards and VU
     downloads, generations G1 (Annex 1B), G2 and G2.2 (Annex 1C)."""
 
-    def __init__(self, file_path, use_deterministic=True, *, data=None):
+    def __init__(self, file_path, use_deterministic=True, *, data=None, trust_dir=None):
         """*file_path* is the file to read, or, with *data*, only the name the
         results show: the bytes are then parsed from memory and no file is
-        opened or written (see :meth:`from_bytes`)."""
+        opened or written (see :meth:`from_bytes`).
+
+        *trust_dir* replaces the program's ``certs/`` as the folder of trusted
+        ERCA roots, for tests and the signed synthetic samples only: the GUI
+        and the command line never pass it. A parse that used it says so
+        (``metadata.trust_roots``), and an embedded card is checked against
+        the same roots.
+        """
         if not use_deterministic:
             warnings.warn(
                 "The legacy (non-deterministic) parsing path has been removed; "
@@ -101,7 +108,8 @@ class TachoParser:
             self.file_size = os.path.getsize(file_path) if os.path.exists(file_path) else 0
         self.raw_data = None
         self._fd = None
-        self.validator = SignatureValidator()
+        self._trust_dir = trust_dir
+        self.validator = SignatureValidator(certs_dir=trust_dir)
         self.card_public_key = None
         self.msca_cert_raw = None
         self.card_cert_raw = None
@@ -127,13 +135,13 @@ class TachoParser:
         self.TAGS = self._load_tags()
 
     @classmethod
-    def from_bytes(cls, data, name="memory.ddd"):
+    def from_bytes(cls, data, name="memory.ddd", trust_dir=None):
         """A parser over *data* held in memory, shown under *name*.
 
         Used for a card image embedded in a vehicle-unit download: the card's
         bytes (personal data) are never written to a temporary file.
         """
-        return cls(name, data=data)
+        return cls(name, data=data, trust_dir=trust_dir)
 
     def _load_tags(self):
         """Load registry names and optional fallbacks for unregistered tags."""
@@ -288,6 +296,10 @@ class TachoParser:
             self._note_decoded_data_limit(budget)
 
             self.results["metadata"]["integrity_check"] = self.validation_status
+            if self._trust_dir is not None:
+                # Verified against roots given by the caller (tests, signed
+                # synthetic samples), not the program's own certs/.
+                self.results["metadata"]["trust_roots"] = "injected"
             self.results["metadata"]["decoder_failure_count"] = decoder_failure_count()
             self.results["metadata"]["decoder_failures"] = decoder_failures()
             self._run_phase(
@@ -820,7 +832,8 @@ class TachoParser:
         """
         try:
             name = f"{os.path.basename(self.file_path)} (embedded card)"
-            return TachoParser.from_bytes(chunk, name=name).parse()
+            return TachoParser.from_bytes(chunk, name=name,
+                                          trust_dir=self._trust_dir).parse()
         except Exception as exc:                        # pragma: no cover
             logger.debug("Embedded card parse failed: %s", exc, exc_info=False)
             return None
