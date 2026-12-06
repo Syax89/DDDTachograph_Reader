@@ -3047,3 +3047,12 @@ msgstr "Το πρόγραμμα δεν αξιολογεί τα παρακάτω 
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Το πρόγραμμα ελέγχει τα όρια οδήγησης και ανάπαυσης του κανονισμού (ΕΚ) αριθ. 561/2006 στα δεδομένα που έχουν καταγραφεί στην κάρτα οδηγού. Όταν κάποιο από τα παρακάτω σημεία θα μπορούσε να αλλάξει ένα αποτέλεσμα, το αποτέλεσμα εμφανίζεται ως «Προς έλεγχο» και όχι ως παράβαση."
+
+msgid "Pseudonymise personal data"
+msgstr "Ψευδωνυμοποίηση προσωπικών δεδομένων"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Το αρχείο είναι ψευδωνυμοποιημένο, όχι ανωνυμοποιημένο: τα ονόματα, οι αριθμοί καρτών, οι πινακίδες, το VIN και οι σειριακοί αριθμοί έχουν αντικατασταθεί με συμβολικές τιμές, αλλά οι ημερομηνίες και οι δραστηριότητες μπορούν ακόμη να ταυτοποιήσουν ένα πρόσωπο."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Η ψευδωνυμοποιημένη εξαγωγή δεν γράφτηκε: μια προσωπική τιμή δεν ήταν δυνατό να αντικατασταθεί. Δεν αποθηκεύτηκε κανένα αρχείο."
