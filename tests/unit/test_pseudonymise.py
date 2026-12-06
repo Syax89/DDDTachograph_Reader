@@ -528,3 +528,60 @@ def test_accents_do_not_hide_a_name():
                                      "Anna Weiß"}])
     note = pseudonymise(data)["events"][0]["note"]
     assert note == "Driver 1, Driver 1, Driver 1; Driver 2", note
+
+
+# ── third review (Reviewer, bbee6af) ──────────────────────────────────────
+
+def test_a_one_word_name_alone_in_a_text_field_is_replaced():
+    """Only a code field keeps a value equal to a one-word name (the activity REST)."""
+    data = _minimal(drivers=[{"surname": "BIANCHI", "firstname": "LUCA"}],
+                    company_locks=[{"company_name": "ESEMPIO"}],
+                    calibrations=[{"workshop_name": "PROVA"}],
+                    activities=[{"date": "02/05/2025", "changes": [
+                        {"time": "08:00", "activity": "BIANCHI", "slot": "LUCA"}]}],
+                    events=[{"note": "BIANCHI"}, {"note": "luca"}, {"note": "Esempio"},
+                            {"description": "PROVA"}])
+    copied = pseudonymise(data)
+    assert [e.get("note", e.get("description")) for e in copied["events"]] == [
+        "Driver 1", "Driver 1", "Company 1", "Workshop 1"]
+    change = copied["activities"][0]["changes"][0]
+    assert (change["activity"], change["slot"]) == ("BIANCHI", "LUCA")
+
+
+def test_every_rendering_of_a_serial_is_found():
+    """The 16 hex digits, their first 8 or 12, the decimal, and "decimal · MM/YY · maker"."""
+    for original in ("1A2B3C4D05230107", "439041101 · 05/23 · VDO"):
+        data = _minimal(vu_info={"vu_serial": original},
+                        events=[{"note": "hex 1A2B3C4D, with the date 1a2b3c4d0523, "
+                                         "decimal 439041101, whole 1A2B3C4D05230107"}])
+        note = pseudonymise(data)["events"][0]["note"]
+        assert note == "hex VU-0001, with the date VU-0001, decimal VU-0001, whole VU-0001", \
+            (original, note)
+
+
+def test_a_key_that_holds_a_name_is_replaced_or_reported():
+    data = _minimal(drivers=[{"surname": "BIANCHI", "firstname": "LUCA"}],
+                    events=[{"seen_by": {"Luca Bianchi": 3, "BIANCHI": 1}}])
+    copied = pseudonymise(data)
+    assert copied["events"][0]["seen_by"] == {"Driver 1": 1}
+    worker = pseudo._Pseudonymiser()
+    worker.replace(copy.deepcopy(data), [])
+    matcher = worker.matcher(worker.forms())
+    assert worker.leftovers({"bianchi_luca": 1, "luca": 2, "day_distance_km": 3,
+                             "Luca Bianchi": 4}, matcher) == ["$ (key)"] * 3
+
+
+def test_umlauts_written_out_are_found_both_ways():
+    for card, other in (("MUELLER", ("Müller", "MULLER", "Mueller")),
+                        ("MULLER", ("Müller", "MUELLER", "Mueller"))):
+        data = _minimal(drivers=[{"surname": card, "firstname": "JAN"}],
+                        events=[{"note": ", ".join(f"Jan {name}" for name in other)}])
+        note = pseudonymise(data)["events"][0]["note"]
+        assert note == "Driver 1, Driver 1, Driver 1", (card, note)
+
+
+@pytest.mark.parametrize("key", ["controlling_officer_name", "vehicle_owner_full_name",
+                                 "workshop_technician_name"])
+def test_a_name_field_with_a_prefix_is_a_name(key):
+    data = _minimal(controls=[{key: "Luigi Bianchi"}])
+    assert pseudonymise(data)["controls"][0][key] == "Driver 1"
