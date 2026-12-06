@@ -280,7 +280,9 @@ def card_signature_coverage(card_records: List[Dict[str, Any]],
       ``ef_results`` (e.g. a data-only record of a tag outside the known signed
       set, a generation-2-only tag in the generation-1 appendix, a record with
       no type byte), the record is not one the norm leaves unsigned (or it is a
-      second copy of one), and a decoder ran on it (``decoded``). An EF entry that exists but failed, is
+      second copy of one), and a decoder ran on it (``decoded``). A record the
+      file ends inside of (``truncated``) is listed whenever a decoder ran on
+      it, even if the same (tag, generation) has a signed copy. An EF entry that exists but failed, is
       incomplete or unsupported is already non-verified there and is not listed
       again. These must keep the card from reading as verified.
 
@@ -304,6 +306,22 @@ def card_signature_coverage(card_records: List[Dict[str, Any]],
     common_digests: Dict[Any, Any] = {}  # tag -> digest of the first accepted copy
     for record in card_records or []:
         tag, dtype = record.get("tag"), record.get("dtype")
+        if record.get("truncated"):
+            # A record the file ends inside of (issue #55). No signature in the
+            # file covers it: its own would follow it, and a signed copy of the
+            # same (tag, generation) earlier in the file signs that copy, not
+            # this one. Records decoded from it are therefore always unsigned
+            # data, whatever else the file holds; its bytes are unsigned bytes
+            # (the parser lists them among the unframed ranges).
+            if record.get("decoded"):
+                unsigned_records.append({
+                    "tag": f"0x{tag:04X}",
+                    "dtype": None if dtype is None else f"0x{dtype:02X}",
+                    "offset": record.get("offset"),
+                    "length": record.get("length"),
+                    "truncated": True,
+                })
+            continue
         if dtype is not None and dtype not in _DATA_DTYPE_GENERATION:
             continue  # signature blocks and unsigned type bytes: handled elsewhere
         gen = _DATA_DTYPE_GENERATION.get(dtype) if dtype is not None else None

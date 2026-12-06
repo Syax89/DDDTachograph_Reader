@@ -192,6 +192,17 @@ def integrity_findings(data):
                 warnings.append(
                     "• The structural walk did not reach the end of file")
 
+    cut = meta.get("truncated_record")
+    if isinstance(cut, dict):
+        # A card download cut short inside a record (issue #55): the records
+        # after it are not in the file at all.
+        kinds.add(KIND_INCOMPLETE)
+        warnings.append(
+            f"• Download cut short inside record {cut.get('tag', '?')} at offset "
+            f"{cut.get('offset', '?')}: every record after it is missing"
+            + ("; the complete records before the cut are shown"
+               if cut.get("records_decoded") else ""))
+
     salvaged = meta.get("salvage_recovered")
     if salvaged:
         kinds.add(KIND_INCOMPLETE)
