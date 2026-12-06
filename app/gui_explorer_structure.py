@@ -238,6 +238,34 @@ _ARRAY_LINES = {
 #: Content groups whose first column names a part of the file.
 _NAMED_PARTS = {"record_arrays": "record_array", "elementary_files": "elementary_file"}
 
+#: Content groups that hold one record by structure, in every file. Only these
+#: read down (Field / Value). Every other list of records is a table, also with
+#: a single record, so a day with one activity change looks like a day with
+#: many. A group missing here is shown as a one-row table, never wrongly.
+#:
+#: * generation-2 vehicle-unit RecordArrays that Annex IC Appendix 7
+#:   (DDP_029..DDP_033) sends as one record: certificates, vehicle
+#:   identification and registration, current date and time, downloadable
+#:   period, card slots, previous download, day and odometer of an Activities
+#:   transfer, last over-speeding control, VU identification, signature;
+#: * result lists that one part of the file fills with one record: a card's
+#:   certificate EF, and the vehicle unit's last over-speeding control, VU
+#:   identification, downloadable period and previous download.
+#:
+#: ``activities``, ``events``, ``faults``, ``places``, ``vehicle_sessions``,
+#: ``control_activities``, ``card_downloads`` and the other lists stay tables:
+#: their count varies (a card holds many days, a vehicle-unit day one, a
+#: vehicle unit many control records, a driver card one).
+_SINGLE_RECORD_GROUPS = frozenset({
+    "MemberStateCertificate", "VUCertificate", "VehicleIdentificationNumber",
+    "VehicleRegistrationNumber", "VehicleRegistrationIdentification",
+    "CurrentDateTime", "VuDownloadablePeriod", "CardSlotsStatus",
+    "VuDownloadActivityData", "DateOfDayDownloaded", "OdometerValueMidnight",
+    "VuOverSpeedingControlData", "VuIdentification", "SignatureRecord",
+    "certificates", "overspeeding_control", "vu_identifications",
+    "downloadable_periods", "download_activities",
+})
+
 
 def content_rows(value, key=None, cuts=None, one_driver=True):
     """``(columns, rows)`` for one content group of a unit."""
@@ -276,9 +304,9 @@ def content_rows(value, key=None, cuts=None, one_driver=True):
                 records = [dict(r, signature=_signature_words(r.get("signature")))
                            for r in records]
             cols, rows = _rows_for(records, None)
-            if len(rows) == 1 and key not in _NAMED_PARTS:
-                # One record reads down, not across: Field / Value, its
-                # technical fields last.
+            if len(rows) == 1 and key in _SINGLE_RECORD_GROUPS:
+                # A group that always holds one record reads down, not
+                # across: Field / Value, its technical fields last.
                 technical = getattr(cols, "technical", frozenset())
                 pairs = [(c, v) for c, v in zip(cols, rows[0], strict=False)
                          if str(v).strip()]
