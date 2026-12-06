@@ -2766,8 +2766,6 @@ msgstr "Încălcările nu sunt clasificate după gravitate și nu este indicată
 msgid "What this analysis does not assess"
 msgstr "Ce nu evaluează această analiză"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Programul verifică limitele de conducere și de repaus din Regulamentul (CE) nr. 561/2006 pe baza datelor înregistrate pe cardul de conducător. Nu evaluează punctele de mai jos. Atunci când unul dintre acestea ar putea schimba un rezultat, rezultatul este afișat ca „De verificat”, nu ca încălcare."
 
 msgid "What is not assessed ›"
 msgstr "Ce nu se evaluează ›"
@@ -3021,3 +3019,33 @@ msgstr "Golește fișierele recente"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Lista fișierelor recente nu a putut fi golită: fișierul de setări nu poate fi scris."
+
+msgid "  Download interval"
+msgstr "  Interval de descărcare"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Zile cu activitate înregistrată de la descărcarea anterioară ({date}): {days}; maximum pentru un card de conducător auto: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Zile cu activitate înregistrată de la descărcarea anterioară ({date}): {days}; maximum pentru o unitate de bord: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Zile calendaristice de la descărcarea anterioară ({date}): {days}. Fișierul nu ajunge până la ea, așa că zilele cu activitate nu pot fi numărate: nicio concluzie."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Măsurat pe datele înregistrate în acest fișier, nu pe datele reale ale descărcărilor: verificați evidențele de descărcare ale firmei. Regulamentul (UE) nr. 581/2010, art. 1 alin. (3) și considerentul 3: se numără doar zilele cu activitate înregistrată."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Termene de descărcare: datele trebuie descărcate de pe un card de conducător auto în termen de 28 de zile și dintr-o unitate de bord în termen de 90 de zile, numărând doar zilele cu activitate înregistrată (Regulamentul (UE) nr. 581/2010, art. 1 și considerentul 3). La un control în trafic, conducătorul auto trebuie să poată prezenta cardul și înregistrările zilei în curs și ale celor 56 de zile anterioare (Regulamentul (UE) nr. 165/2014, art. 36, astfel cum a fost modificat prin Regulamentul (UE) 2020/1054, de la 31 decembrie 2024)."
+
+msgid "Download intervals."
+msgstr "Intervale de descărcare."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Programul numără zilele cu activitate înregistrată după descărcarea anterioară înregistrată în fișier. Nu cunoaște datele reale ale descărcărilor, evidențele firmei sau zilele care nu sunt în fișier; dacă fișierul nu ajunge până la descărcarea anterioară, nu trage nicio concluzie."
+
+msgid "The program does not assess the points below."
+msgstr "Programul nu evaluează punctele de mai jos."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Programul verifică limitele de conducere și de repaus din Regulamentul (CE) nr. 561/2006 pe baza datelor înregistrate pe cardul de conducător. Atunci când unul dintre punctele de mai jos ar putea schimba un rezultat, rezultatul este afișat ca „De verificat”, nu ca încălcare."

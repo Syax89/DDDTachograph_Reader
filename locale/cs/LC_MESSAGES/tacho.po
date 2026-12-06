@@ -2766,8 +2766,6 @@ msgstr "Porušení se neklasifikují podle závažnosti a neuvádí se žádná 
 msgid "What this analysis does not assess"
 msgstr "Co tato analýza neposuzuje"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Program kontroluje limity doby řízení a odpočinku podle nařízení (ES) č. 561/2006 na základě dat zaznamenaných na kartě řidiče. Níže uvedené body neposuzuje. Pokud by některý z nich mohl změnit výsledek, výsledek se zobrazí jako „K ověření“, nikoli jako porušení."
 
 msgid "What is not assessed ›"
 msgstr "Co se neposuzuje ›"
@@ -3021,3 +3019,33 @@ msgstr "Vymazat poslední soubory"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Seznam posledních souborů se nepodařilo vymazat: soubor nastavení nelze zapsat."
+
+msgid "  Download interval"
+msgstr "  Interval stahování"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Dny se zaznamenanou činností od předchozího stažení ({date}): {days}; maximum pro kartu řidiče: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Dny se zaznamenanou činností od předchozího stažení ({date}): {days}; maximum pro palubní jednotku: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Kalendářní dny od předchozího stažení ({date}): {days}. Soubor k němu nesahá, takže dny s činností nelze spočítat: bez závěru."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Měřeno na datech zaznamenaných v tomto souboru, ne na skutečných datech stažení: zkontrolujte záznamy o stahování ve firmě. Nařízení (EU) č. 581/2010, čl. 1 odst. 3 a bod 3 odůvodnění: počítají se jen dny se zaznamenanou činností."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Lhůty pro stahování: data musí být stažena z karty řidiče do 28 dnů a z palubní jednotky do 90 dnů, přičemž se počítají jen dny se zaznamenanou činností (nařízení (EU) č. 581/2010, čl. 1 a bod 3 odůvodnění). Při silniční kontrole musí řidič být schopen předložit kartu a záznamy za aktuální den a předchozích 56 dnů (nařízení (EU) č. 165/2014, čl. 36, ve znění nařízení (EU) 2020/1054, od 31. prosince 2024)."
+
+msgid "Download intervals."
+msgstr "Intervaly stahování."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Program počítá dny se zaznamenanou činností po předchozím stažení zaznamenaném v souboru. Nezná skutečná data stažení, záznamy firmy ani dny, které v souboru nejsou; pokud soubor k předchozímu stažení nesahá, nevyvozuje žádný závěr."
+
+msgid "The program does not assess the points below."
+msgstr "Program neposuzuje níže uvedené body."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Program kontroluje limity doby řízení a odpočinku podle nařízení (ES) č. 561/2006 na základě dat zaznamenaných na kartě řidiče. Pokud by některý z níže uvedených bodů mohl změnit výsledek, výsledek se zobrazí jako „K ověření“, nikoli jako porušení."

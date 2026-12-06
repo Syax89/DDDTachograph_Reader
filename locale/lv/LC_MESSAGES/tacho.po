@@ -2766,8 +2766,6 @@ msgstr "Pārkāpumi netiek klasificēti pēc smaguma pakāpes, un netiek norād�
 msgid "What this analysis does not assess"
 msgstr "Ko šī analīze nevērtē"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Programma pārbauda Regulas (EK) Nr. 561/2006 transportlīdzekļa vadīšanas un atpūtas ierobežojumus, izmantojot vadītāja kartē reģistrētos datus. Tā nevērtē turpmāk minētos punktus. Ja kāds no tiem varētu mainīt rezultātu, rezultāts tiek parādīts kā „Jāpārbauda”, nevis kā pārkāpums."
 
 msgid "What is not assessed ›"
 msgstr "Kas netiek vērtēts ›"
@@ -3021,3 +3019,33 @@ msgstr "Notīrīt nesenos failus"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Neseno failu sarakstu neizdevās notīrīt: iestatījumu failu nevar ierakstīt."
+
+msgid "  Download interval"
+msgstr "  Lejupielādes intervāls"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Dienas ar reģistrētu darbību kopš iepriekšējās lejupielādes ({date}): {days}; maksimums vadītāja kartei: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Dienas ar reģistrētu darbību kopš iepriekšējās lejupielādes ({date}): {days}; maksimums transportlīdzekļa vienībai: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Kalendārās dienas kopš iepriekšējās lejupielādes ({date}): {days}. Fails nesniedzas līdz tai, tāpēc dienas ar darbību nevar saskaitīt: secinājuma nav."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Mērīts pēc šajā failā reģistrētajiem datiem, nevis pēc faktiskajiem lejupielādes datumiem: pārbaudiet uzņēmuma lejupielāžu reģistrus. Regula (ES) Nr. 581/2010, 1. panta 3. punkts un 3. apsvērums: tiek skaitītas tikai dienas ar reģistrētu darbību."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Lejupielādes termiņi: dati no vadītāja kartes jālejupielādē 28 dienu laikā un no transportlīdzekļa vienības 90 dienu laikā, skaitot tikai dienas ar reģistrētu darbību (Regula (ES) Nr. 581/2010, 1. pants un 3. apsvērums). Ceļu pārbaudē vadītājam jāspēj uzrādīt karte un pašreizējās dienas un iepriekšējo 56 dienu ieraksti (Regula (ES) Nr. 165/2014, 36. pants, kas grozīts ar Regulu (ES) 2020/1054, no 2024. gada 31. decembra)."
+
+msgid "Download intervals."
+msgstr "Lejupielādes intervāli."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Programma saskaita dienas ar reģistrētu darbību pēc failā reģistrētās iepriekšējās lejupielādes. Tā nezina faktiskos lejupielādes datumus, uzņēmuma reģistrus vai dienas, kas nav failā; ja fails nesniedzas līdz iepriekšējai lejupielādei, tā neizdara secinājumus."
+
+msgid "The program does not assess the points below."
+msgstr "Programma nevērtē turpmāk minētos punktus."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Programma pārbauda Regulas (EK) Nr. 561/2006 transportlīdzekļa vadīšanas un atpūtas ierobežojumus, izmantojot vadītāja kartē reģistrētos datus. Ja kāds no turpmāk minētajiem punktiem varētu mainīt rezultātu, rezultāts tiek parādīts kā „Jāpārbauda”, nevis kā pārkāpums."

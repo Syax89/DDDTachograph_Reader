@@ -107,7 +107,7 @@ single page of labelled rows, in this order:
 
 | Block | What it shows |
 |-------|---------------|
-| **File** | File name and the period the records cover |
+| **File** | File name, the period the records cover and, when it is past the legal maximum, the download interval |
 | **Integrity** | The verdict, download completeness and any recovered-data note |
 | **Cardholder** | Driver or cardholder identity (driver-card files) |
 | **Vehicle** | Plate, VIN, registration nation and tachograph facts (VU files) |
@@ -121,6 +121,16 @@ The block order is deliberate: a warning can never sit below the fold of a small
 window. Section headers carry an icon, and a value wider than the panel is
 revealed in full when you hover over it — translated integrity verdicts are long,
 and they are never silently cut.
+
+**Download interval** appears only when the days with a recorded activity since
+the previous download recorded in the file exceed the maximum of Regulation (EU)
+No 581/2010 (28 for a driver card, 90 for a vehicle unit), or when the file does
+not reach back to that download (then calendar days, and no conclusion). It is
+the same rule as the note in the exports. It is measured on the file's data,
+not on the actual download dates: hovering over the row, or selecting it with
+the keyboard, says so. Like every computed judgment it has the small note and
+the *What is not assessed* link under the panel. **Help › Legal notice** recalls
+the 28 / 90 / 56-day limits.
 
 ### Integrity Status
 

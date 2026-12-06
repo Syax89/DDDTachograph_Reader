@@ -2764,8 +2764,6 @@ msgstr "A jogsértések nincsenek súlyosság szerint besorolva, és semmilyen s
 msgid "What this analysis does not assess"
 msgstr "Mit nem értékel ez az elemzés"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "A program a 561/2006/EK rendelet vezetési és pihenési határértékeit ellenőrzi a vezetői kártyán rögzített adatok alapján. Az alábbi pontokat nem értékeli. Ha ezek közül valamelyik megváltoztathatja az eredményt, az eredmény „Ellenőrizendő” jelöléssel jelenik meg, nem jogsértésként."
 
 msgid "What is not assessed ›"
 msgstr "Mi nem kerül értékelésre ›"
@@ -3019,3 +3017,33 @@ msgstr "Legutóbbi fájlok listájának törlése"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "A legutóbbi fájlok listáját nem sikerült törölni: a beállításfájl nem írható."
+
+msgid "  Download interval"
+msgstr "  Letöltési időköz"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Rögzített tevékenységgel járó napok az előző letöltés óta ({date}): {days}; legfeljebb járművezetői kártya esetén: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Rögzített tevékenységgel járó napok az előző letöltés óta ({date}): {days}; legfeljebb fedélzeti egység esetén: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Naptári napok az előző letöltés óta ({date}): {days}. A fájl nem nyúlik vissza addig, ezért a tevékenységgel járó napok nem számolhatók meg: nincs következtetés."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "A fájlban rögzített adatok alapján mérve, nem a tényleges letöltési dátumok alapján: ellenőrizze a vállalat letöltési nyilvántartását. 581/2010/EU rendelet, 1. cikk (3) bekezdés és (3) preambulumbekezdés: csak a rögzített tevékenységgel járó napok számítanak."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Letöltési határidők: az adatokat a járművezetői kártyáról 28 napon belül, a fedélzeti egységből 90 napon belül kell letölteni, csak a rögzített tevékenységgel járó napokat számítva (581/2010/EU rendelet, 1. cikk és (3) preambulumbekezdés). Közúti ellenőrzéskor a járművezetőnek be kell tudnia mutatni a kártyát, valamint a folyó nap és az azt megelőző 56 nap nyilvántartását (165/2014/EU rendelet, 36. cikk, a 2020/1054/EU rendelettel módosított változat, 2024. december 31-től)."
+
+msgid "Download intervals."
+msgstr "Letöltési időközök."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "A program a fájlban rögzített előző letöltés utáni, rögzített tevékenységgel járó napokat számolja. Nem ismeri a tényleges letöltési dátumokat, a vállalat nyilvántartását és a fájlban nem szereplő napokat; ha a fájl nem nyúlik vissza az előző letöltésig, nem von le következtetést."
+
+msgid "The program does not assess the points below."
+msgstr "A program az alábbi pontokat nem értékeli."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "A program a 561/2006/EK rendelet vezetési és pihenési határértékeit ellenőrzi a vezetői kártyán rögzített adatok alapján. Ha az alábbi pontok közül valamelyik megváltoztathatja az eredményt, az eredmény „Ellenőrizendő” jelöléssel jelenik meg, nem jogsértésként."
