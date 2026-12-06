@@ -20,6 +20,14 @@ carries an odometer reading, so its distance is the increase from the previous
 recorded day (0 when the previous day is not the calendar day before, so a gap
 in the data never lands on one day). This mirrors the GUI's
 ``_attach_day_distance``.
+
+Every output carries the notes of :data:`NOTES`: the 561 counts are indicative
+only, and the program is not official control software. The terminal table
+ends with them; the CSV writes them after the data, past a blank row (the
+section-block layout of the other CSV exports), so the header stays the first
+row and every data row keeps its shape; the XLSX keeps them on a sheet of their
+own, *Notes*, and as comments on the two 561 headings, so the *Period report*
+sheet holds the table and nothing else.
 """
 
 from __future__ import annotations
@@ -27,7 +35,9 @@ from __future__ import annotations
 import csv
 from datetime import date, datetime, timedelta
 
+from core.analysis.regulation_561 import FINDING_NOTICE
 from core.utils.activity_stats import compute_activity_totals, recorded_until_seconds
+from core.utils.legal_notice import LABEL_NOTICE, LEGAL_NOTICE
 
 COLUMNS = (
     ("entity_type", "Type"),
@@ -46,6 +56,10 @@ COLUMNS = (
     ("indeterminate_561", "561 indeterminate"),
     ("sources", "Source files"),
 )
+
+#: ``(label, text)`` notes every output of the report carries, whatever its rows.
+LABEL_561 = "561 counts"
+NOTES = ((LABEL_561, FINDING_NOTICE), (LABEL_NOTICE, LEGAL_NOTICE))
 
 _TOTAL_KEYS = {"DRIVE": "drive_min", "WORK": "work_min", "REST": "rest_min",
                "AVAILABLE": "available_min", "UNKNOWN": "unknown_min"}
@@ -214,14 +228,20 @@ def format_table(rows: list[dict]) -> list[str]:
             r["distance_km"], r["infringements_561"], r["indeterminate_561"])))
     if not rows:
         lines.append("(no driver card or vehicle unit with a known identity)")
-    lines.append("561 counts are indicative only, not a legal determination.")
+    lines.append(f"{LABEL_561}: {FINDING_NOTICE}")
     return lines
 
 
 def write_period_report(rows: list[dict], path: str) -> None:
-    """Write ``rows`` as ``.csv`` (semicolon, UTF-8 with BOM) or ``.xlsx``."""
+    """Write ``rows`` as ``.csv`` (semicolon, UTF-8 with BOM) or ``.xlsx``.
+
+    The data come first, header in the first row, one row per entity and
+    month, exactly as before; the :data:`NOTES` follow them (see the module
+    docstring), also when there is no row.
+    """
     if path.lower().endswith(".xlsx"):
         from openpyxl import Workbook
+        from openpyxl.comments import Comment
         book = Workbook()
         sheet = book.active
         sheet.title = "Period report"
@@ -229,6 +249,15 @@ def write_period_report(rows: list[dict], path: str) -> None:
         for r in rows:
             sheet.append([r[key] for key, _label in COLUMNS])
         sheet.freeze_panes = "A2"
+        for column, (key, _label) in enumerate(COLUMNS, start=1):
+            if key in ("infringements_561", "indeterminate_561"):
+                sheet.cell(row=1, column=column).comment = Comment(
+                    f"{LABEL_561}: {FINDING_NOTICE}", "DDD Tachograph Reader")
+        notes = book.create_sheet("Notes")
+        for label, text in NOTES:
+            notes.append([label, text])
+        notes.column_dimensions["A"].width = 16
+        notes.column_dimensions["B"].width = 120
         book.save(path)
         return
     with open(path, "w", encoding="utf-8-sig", newline="") as handle:
@@ -236,6 +265,9 @@ def write_period_report(rows: list[dict], path: str) -> None:
         writer.writerow([label for _key, label in COLUMNS])
         for r in rows:
             writer.writerow([_csv_safe(r[key]) for key, _label in COLUMNS])
+        writer.writerow([])
+        for label, text in NOTES:
+            writer.writerow([_csv_safe(label), _csv_safe(text)])
 
 
 def _csv_safe(value):

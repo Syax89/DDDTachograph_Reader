@@ -5,8 +5,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from core.analysis.period_report import (
-    build_period_report, format_table, merge_days, write_period_report)
+    COLUMNS, NOTES, build_period_report, format_table, merge_days, write_period_report)
 from tests.integration import generate_mock_ddd as mock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -131,9 +133,10 @@ def test_cli_period_report_over_a_folder(tmp_path):
                            "--period-report", str(out), "-q"],
                           cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
     assert proc.returncode == 0, proc.stderr
-    with open(out, encoding="utf-8-sig", newline="") as handle:
-        kinds = {row[0] for row in list(csv.reader(handle, delimiter=";"))[1:]}
+    data, notes = _csv_blocks(out)
+    kinds = {row[0] for row in data[1:]}
     assert kinds <= {"driver", "vehicle"} and kinds
+    assert notes == [list(note) for note in NOTES]
 
 
 def test_cli_single_file_prints_the_table_not_json(tmp_path):
@@ -145,3 +148,79 @@ def test_cli_single_file_prints_the_table_not_json(tmp_path):
     assert proc.returncode == 0, proc.stderr
     assert "PERIOD REPORT" in proc.stdout
     assert not proc.stdout.lstrip().startswith("{")
+
+
+# ── the notes: every export says the 561 counts are indicative ───────────────
+
+def _csv_blocks(path):
+    """``(data, notes)``: the rows up to the first blank row, and those after it."""
+    with open(path, encoding="utf-8-sig", newline="") as handle:
+        table = list(csv.reader(handle, delimiter=";"))
+    blank = table.index([])
+    return table[:blank], table[blank + 1:]
+
+
+def _report(case):
+    if case == "no rows":
+        return []
+    if case == "vehicle only":                     # no 561 counts: the cells are empty
+        return build_period_report([("v.ddd", _vu([
+            {"date": "30/01/2025", "odometer_km": 1000,
+             "changes": [_ch("00:00", "REST"), _ch("06:00", "DRIVE")]}]))])
+    # a driver with an 11 h driving day: the 561 columns hold counts
+    return build_period_report([("a.ddd", _card([_card_day("30/01/2025", 11, 300),
+                                                 _card_day("31/01/2025", 4, 100)]))])
+
+
+CASES = ["driver with 561 counts", "vehicle only", "no rows"]
+
+
+def test_the_cases_are_what_they_say():
+    with_counts, vehicle, empty = (_report(case) for case in CASES)
+    assert with_counts and all(isinstance(r["infringements_561"], int) for r in with_counts)
+    assert sum(r["infringements_561"] + r["indeterminate_561"] for r in with_counts) > 0
+    assert vehicle and all(r["infringements_561"] == "" for r in vehicle)
+    assert empty == []
+
+
+@pytest.mark.parametrize("case", CASES)
+def test_csv_writes_the_notes_after_the_data(tmp_path, case):
+    rows = _report(case)
+    path = tmp_path / "out.csv"
+    write_period_report(rows, str(path))
+    data, notes = _csv_blocks(path)
+    # the data block is the one the report wrote before: header, then one row
+    # per entity and month, every row as wide as the header
+    assert data[0] == [label for _key, label in COLUMNS]
+    assert data[1:] == [[str(r[key]) for key, _label in COLUMNS] for r in rows]
+    assert notes == [list(note) for note in NOTES]
+    assert notes[0][1] == "Indicative only; not a legal determination."
+    assert notes[1][0] == "Legal notice"
+
+
+@pytest.mark.parametrize("case", CASES)
+def test_xlsx_keeps_the_table_alone_and_the_notes_on_their_sheet(tmp_path, case):
+    from openpyxl import load_workbook
+    rows = _report(case)
+    path = tmp_path / "out.xlsx"
+    write_period_report(rows, str(path))
+    book = load_workbook(path)
+    assert book.sheetnames == ["Period report", "Notes"]
+    sheet = book.active
+    assert sheet.title == "Period report"
+    table = [[cell for cell in row] for row in sheet.iter_rows(values_only=True)]
+    assert list(table[0]) == [label for _key, label in COLUMNS]
+    assert [list(row) for row in table[1:]] == [
+        [r[key] if r[key] != "" else None for key, _label in COLUMNS] for r in rows]
+    headings = {cell.value: cell.comment for cell in sheet[1]}
+    for label in ("561 infringements (indicative)", "561 indeterminate"):
+        assert "not a legal determination" in headings[label].text
+    assert all(comment is None for label, comment in headings.items()
+               if not str(label).startswith("561"))
+    notes = [list(row) for row in book["Notes"].iter_rows(values_only=True)]
+    assert notes == [list(note) for note in NOTES]
+
+
+def test_the_terminal_table_ends_with_the_561_note():
+    for case in CASES:
+        assert format_table(_report(case))[-1] == "561 counts: Indicative only; not a legal determination."
