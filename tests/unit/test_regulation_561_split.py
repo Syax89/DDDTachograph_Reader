@@ -9,6 +9,9 @@ infringement only if every cut still fails. All data here are invented.
 """
 import random
 import time
+from collections import Counter
+from itertools import product
+from math import prod
 
 import pytest
 
@@ -202,29 +205,76 @@ def test_six_days_unrecorded_across_a_week_boundary_hold_two_regular_rests(trans
     assert "2024-01-15" not in {f["start"][:10] for f in _two_weeks(cut, transport)}
 
 
-def _full_pair_failure(split, chosen, p):
-    """Reference for ``_SplitReading._pair_failure``: the whole weekly rest rule on the cut reading."""
-    weekly = [w for k, base in enumerate(split.base)
-              for w in (split._options(k)[chosen[k]] if k in chosen else base)]
-    found, _ = r561._weekly_rest((), split.t0, split.t1, split.transport, weekly=weekly)
-    return next((f.why for f in found if f.rule == RULE_WEEKLY_REST_TWO_WEEKS and f.start == split.weeks[p]), None)
+#: Duty days of 8 h 45 min, each followed by its rest: minutes of recorded rest, or
+#: the blocks given. Then a 48 h rest and work to the end of four weeks. Pair
+#: 15-29 January fails; the 24 h unrecorded on 1-2 January can be cut so that
+#: week 1 fails instead, which frees the 36 h unrecorded across weeks 3 | 4 for
+#: pair 15-29 January (art. 8(9)): a cut three weeks earlier changes the pair.
+_W0_RESTS = ([("REST", 720), ("UNKNOWN", 1440)], 540, 660, 660, 540, 660, 540, 660, 660, 540, 540, 540, 540,
+             660, [("UNKNOWN", 2160)], 660, 660, 660, 540, 540, 660, 540, 540, 660, 540, [("REST", 2880)])
+CASE_W0_CHAIN = [block for rest in _W0_RESTS
+                 for block in [("DRIVE", 240), ("REST", 45), ("DRIVE", 240), ("WORK", 60)]
+                 + (rest if isinstance(rest, list) else [("REST", rest)])] + [("WORK", 4170)]
+#: Four weeks: 72 h unrecorded in week 1, a 45 h rest in week 3 and 25 h
+#: unrecorded across weeks 3 | 4; no other rest.
+CASE_DISTANT_W0 = [("WORK", D), ("UNKNOWN", 72 * H), ("WORK", 13200), ("REST", 45 * H), ("WORK", D),
+                   ("UNKNOWN", 25 * H), ("WORK", 15720)]
 
 
 @pytest.mark.parametrize("transport", TRANSPORTS)
-@pytest.mark.parametrize("blocks", [CASE_C, CASE_CE1, CASE_CE3, CASE_SPAN, CASE_LONE_GAP, CASE_CONFLICT, CASE_SIX_DAYS])
-def test_the_quick_pair_check_matches_the_whole_rule(blocks, transport):
-    from itertools import product
-    timeline = r561.build_timeline(make_days(blocks, pad="WORK"))
-    split = r561._SplitReading(timeline, transport)
-    cut = [(k, range(len(split._options(k)))) for k in range(len(split.runs)) if len(split._options(k)) > 1]
-    assert cut
-    checked = 0
-    for combo in product(*(options for _, options in cut)):
-        chosen = {k: c for (k, _), c in zip(cut, combo, strict=True) if c}
-        for p in r561._judged_pairs(split.weeks, split.t0, split.t1):
-            assert split._pair_failure(chosen, p) == _full_pair_failure(split, chosen, p), (chosen, p)
-            checked += 1
-    assert checked
+@pytest.mark.parametrize("blocks", [CASE_W0_CHAIN, CASE_DISTANT_W0], ids=["w0-chain", "distant-w0"])
+def test_a_cut_weeks_before_the_pair_is_tried(blocks, transport):
+    """Found by an independent review: the pair 15-29 January was kept as an
+    infringement because only cuts from one week before the pair were tried."""
+    assert sum(b[1] for b in blocks) == 28 * D
+    found = {f["start"][:10]: f for f in _two_weeks(blocks, transport)}
+    assert found["2024-01-15"]["status"] == STATUS_INDETERMINATE
+    assert found["2024-01-15"]["reasons"][0] == r561.REASON_SPLIT_REST
+
+
+def _oracle(split, p):
+    """Every combination of cuts of every rest, each judged by the whole weekly rest
+    rule: ``cleared`` if one meets the rule in pair ``p``; else the derogations found."""
+    cut = [k for k in range(len(split.runs)) if len(split._options(k)) > 1]
+    whys = set()
+    for combo in product(*(range(len(split._options(k))) for k in cut)):
+        chosen = dict(zip(cut, combo, strict=True))
+        weekly = [w for k, base in enumerate(split.base)
+                  for w in (split._options(k)[chosen[k]] if k in chosen else base)]
+        found, _ = r561._weekly_rest((), split.t0, split.t1, split.transport, weekly=weekly)
+        own = [f for f in found if f.rule == RULE_WEEKLY_REST_TWO_WEEKS and f.start == split.weeks[p]]
+        if not own:
+            return r561._SPLIT_CLEARED, set()
+        whys.add(own[0].why)
+    whys.discard("")
+    return (r561._SPLIT_DEROGATION if whys else r561._SPLIT_KEPT), whys
+
+
+def test_the_split_reading_matches_trying_every_combination():
+    """On random synthetic timelines (fixed seeds), the outcome of each two-week
+    failure equals that of trying every combination of cuts of every rest."""
+    seen = Counter()
+    for seed in range(100):
+        rnd = random.Random(seed)
+        days = make_days(_long_rests(seed, days=rnd.choice([28, 35, 42]), share=rnd.choice([0.1, 0.2]),
+                                     hours=(26, 30, 48, 60, 80, 100), pieces=(120, 300, 600, 1200)), pad="WORK")
+        timeline = r561.build_timeline(days)
+        for transport in TRANSPORTS:
+            split = r561._SplitReading(timeline, transport)
+            if prod(len(split._options(k)) for k in range(len(split.runs))) > 1000:
+                continue
+            for raw in r561._evaluate(timeline, True, transport)[0]:
+                if raw.rule != RULE_WEEKLY_REST_TWO_WEEKS:
+                    continue
+                p = split.weeks.index(raw.start)
+                got, why = split.outcome(raw, need_derogation=not raw.why)
+                expected, whys = _oracle(split, p)
+                if raw.why and expected != r561._SPLIT_CLEARED:
+                    expected = r561._SPLIT_KEPT      # a derogation is known: only clearing is asked
+                assert got == expected, (seed, transport, r561.iso_utc(raw.start))
+                assert got != r561._SPLIT_DEROGATION or why in whys, (seed, transport, r561.iso_utc(raw.start))
+                seen[got] += 1
+    assert min(seen[k] for k in (r561._SPLIT_CLEARED, r561._SPLIT_DEROGATION, r561._SPLIT_KEPT)) >= 10, seen
 
 
 @pytest.mark.parametrize("transport", TRANSPORTS)
@@ -237,16 +287,16 @@ def test_the_fewest_rests_reading_is_tried_only_where_the_twelve_days_may_apply(
     assert (() in split._options(gap)) == (transport != "goods")
 
 
-def _long_year(seed):
-    """A year of duty days; about one rest in three is a long rest made of recorded
-    and unrecorded pieces, so there are many unrecorded blocks to cut."""
+def _long_rests(seed, days=365, share=0.3, hours=(26, 30, 40, 50, 60, 70, 80), pieces=(30, 60, 120, 240, 300)):
+    """Duty days; about ``share`` of the rests are long rests made of recorded and
+    unrecorded pieces, so there are many unrecorded blocks to cut."""
     rnd, blocks = random.Random(seed), []
-    while sum(b[1] for b in blocks) < 365 * D:
+    while sum(b[1] for b in blocks) < days * D:
         blocks += [("DRIVE", 270), ("REST", 45), ("DRIVE", 180), ("WORK", 60)]
-        if rnd.random() < 0.3:
-            total = rnd.choice([26, 30, 40, 50, 60, 70, 80]) * H
+        if rnd.random() < share:
+            total = rnd.choice(hours) * H
             while total > 0:
-                piece = min(total, rnd.choice([30, 60, 120, 240, 300]))
+                piece = min(total, rnd.choice(pieces))
                 blocks.append((rnd.choice(["REST", "UNKNOWN"]), piece))
                 total -= piece
         else:
@@ -254,10 +304,19 @@ def _long_year(seed):
     return blocks
 
 
+#: A year, about one long rest in three.
+LONG_YEAR = _long_rests(11)
+#: Half a year where every other rest is a reduced weekly rest (26-44 h) mixed
+#: with unrecorded blocks: no regular rest is near, so a pair fails and many
+#: cuts lie close together. It took over 2 s before the search went week by week.
+DENSE_REDUCED = _long_rests(1, days=180, share=0.5, hours=(26, 30, 36, 40, 44))
+
+
 @pytest.mark.parametrize("transport", TRANSPORTS)
-def test_a_year_with_many_unrecorded_blocks_is_analysed_quickly(transport):
-    # Measured about 0.2 s; the limit leaves room for slow machines.
-    days = make_days(_long_year(11), pad="WORK")
+@pytest.mark.parametrize("blocks", [LONG_YEAR, DENSE_REDUCED], ids=["year", "dense-reduced"])
+def test_many_unrecorded_blocks_are_analysed_quickly(blocks, transport):
+    # Measured 0.1-0.3 s; the limit leaves room for slow machines.
+    days = make_days(blocks, pad="WORK")
     started = time.perf_counter()
     report = analyse_days(days, transport=transport)
     assert time.perf_counter() - started < 2.0
