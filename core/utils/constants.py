@@ -10,10 +10,13 @@ RECORD_ARRAY_MAX_SIZE = 4096
 # cap above does not bound the stream, so a small densely-packed file could
 # otherwise amplify into hundreds of MB of per-record dicts.
 VU_MAX_TOTAL_RECORDS = 500000
-# Cap on RecordArrays in one VU stream. A real download holds a few fixed
-# sections plus one activity section per day, about ten arrays each (a year:
-# a few thousand); the 4 096-section cap times 16 arrays leaves a wide margin.
-# A crafted run of empty 5-byte arrays (840 000 in 4 MB) took 799 MB.
+# Cap on RecordArrays in one VU stream: 4 096 sections (MAX_VU_SECTIONS in
+# app/engine.py) times 16 arrays. Appendix 7 prescribes at most 11 arrays per
+# section (TREP 21h/31h, TREP_ARRAY_SCHEMA), so a download within the section
+# cap whose sections hold the prescribed arrays stays below it; a real one
+# holds a few thousand (a few fixed sections plus one activity section per
+# day, about ten arrays each). A crafted run of empty 5-byte arrays (840 000
+# in 4 MB) took 799 MB.
 VU_MAX_RECORD_ARRAYS = 65536
 MAX_ODO_DISTANCE_KM = 1000000
 

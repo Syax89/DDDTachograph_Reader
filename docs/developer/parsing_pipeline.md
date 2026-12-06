@@ -166,9 +166,11 @@ After the walk, `_classify_gaps()` sweeps the uncovered ranges: runs of `0x00`/`
 
 The input limits bound what a parse reads: 32 MB for any file
 (`MAX_FILE_SIZE_BYTES`), 1 MB for a card (`MAX_CARD_FILE_BYTES`), 4 096 VU
-sections, 65 536 RecordArrays (`VU_MAX_RECORD_ARRAYS`; a stream with more
-stops there and is reported like the decoded-data limit below) and 500 000
-RecordArray records (`VU_MAX_TOTAL_RECORDS`).
+sections, 65 536 RecordArrays (`VU_MAX_RECORD_ARRAYS`, 4 096 sections times
+16 arrays, against at most 11 prescribed per section; a stream with more stops
+there and is reported like the decoded-data limit below, with
+`stopped_by: "RecordArray"` and its own wording, "the RecordArray limit") and
+500 000 RecordArray records (`VU_MAX_TOTAL_RECORDS`).
 
 `core/utils/decode_budget.py` bounds what a parse builds. Before a unit is
 decoded, its walk charges an estimate of the decoded size:
@@ -199,7 +201,10 @@ becomes "Partial (decoding stopped at the decoded-data limit)", and
 suffix "; decoding stopped at the decoded-data limit". A signed card usually
 reads "Unverified (EF Signature Mismatch); …": the stop also leaves the last
 EF's signature record unread, and an EF without its signature is reported as
-for any card whose last signature is missing. The VU walk is
+for any card whose last signature is missing. The VU signature check
+(`signature_verification`) reads the raw bytes, not the decoded records, so it
+is not limited and its outcome is kept; it gets `decoding_stopped` (the
+reason) and its summary says where the data shown stops. The VU walk is
 incomplete, a G1 message that was not decoded is a `not_decoded` unit, and a
 G2 section stopped part way carries `dropped_reason`.
 

@@ -140,17 +140,24 @@ class DecodeBudget:
         return False
 
     def stop(self, *, scope: str, offset: Optional[int] = None,
-             length: int = 0) -> None:
-        """Stop decoding without a charge (a structural cap was reached)."""
+             length: int = 0, cap: Optional[Dict[str, Any]] = None) -> None:
+        """Stop decoding without a charge: a structural cap was reached.
+
+        *cap* names it (``{"name": ..., "count": ...}``), so the report says
+        which limit stopped the parse instead of the decoded-size one.
+        """
+        first = self.stopped is None
         self.charge(self.limit + self.card_limit + 1, scope=scope, offset=offset,
                     length=length)
+        if first and self.stopped is not None and cap:
+            self.stopped["cap"] = dict(cap)
 
     def report(self) -> Optional[Dict[str, Any]]:
         """``metadata.decoded_data_limit``, or ``None`` when never reached."""
         if self.stopped is None:
             return None
         offset = self.stopped.get("offset")
-        return {
+        report = {
             "limit_estimated_bytes": self.stopped["limit"],
             "used_estimated_bytes": self.stopped["used"],
             "stopped_in": self.stopped["scope"],
@@ -159,19 +166,38 @@ class DecodeBudget:
             "units_not_decoded": self.skipped_units,
             "bytes_not_decoded": self.skipped_bytes,
         }
+        cap = self.stopped.get("cap")
+        if cap:
+            # A structural cap, not the decoded size, stopped the parse.
+            report["stopped_by"] = str(cap.get("name"))
+            report["cap_count"] = int(cap.get("count") or 0)
+        return report
 
     def reason(self) -> str:
         """One sentence for ``partial_reason`` and the integrity bullets."""
         return describe(self.report() or {})
 
 
+def limit_name(report: Dict[str, Any]) -> str:
+    """The limit that stopped the parse, for a verdict: "decoded-data limit",
+    or the structural cap that was reached (e.g. "RecordArray limit")."""
+    cap = report.get("stopped_by")
+    return f"{cap} limit" if cap else "decoded-data limit"
+
+
 def describe(report: Dict[str, Any]) -> str:
     """The sentence a report shows for ``metadata.decoded_data_limit``."""
     where = SCOPE_LABELS.get(str(report.get("stopped_in")), "records")
     at = report.get("stopped_at_offset")
-    limit = int(report.get("limit_estimated_bytes") or 0)
-    return (f"Decoding stopped at the decoded-data limit "
-            f"({limit // (1024 * 1024)} MB estimated) in the {where}"
+    if report.get("stopped_by"):
+        count = int(report.get("cap_count") or 0)
+        what = (f"Decoding stopped at the {limit_name(report)} "
+                f"({count:,} per file)".replace(",", " "))
+    else:
+        limit = int(report.get("limit_estimated_bytes") or 0)
+        what = (f"Decoding stopped at the decoded-data limit "
+                f"({limit // (1024 * 1024)} MB estimated)")
+    return (f"{what} in the {where}"
             + (f" at offset {at}" if at else "")
             + f"; {int(report.get('bytes_not_decoded') or 0)} byte(s) "
             "were not decoded and are not shown")
@@ -186,11 +212,12 @@ def current() -> Optional[DecodeBudget]:
     return _CURRENT.get()
 
 
-def stop(*, scope: str, offset: Optional[int] = None, length: int = 0) -> None:
+def stop(*, scope: str, offset: Optional[int] = None, length: int = 0,
+         cap: Optional[Dict[str, Any]] = None) -> None:
     """Stop the running parse's decoding at *offset* (nothing outside a parse)."""
     budget = _CURRENT.get()
     if budget is not None:
-        budget.stop(scope=scope, offset=offset, length=length)
+        budget.stop(scope=scope, offset=offset, length=length, cap=cap)
 
 
 def charge(cost: int, *, scope: str, offset: Optional[int] = None,

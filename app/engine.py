@@ -309,18 +309,29 @@ class TachoParser:
         if not report:
             return
         reason = budget.reason()
+        limit = decode_budget.limit_name(report)
         self.results["metadata"]["decoded_data_limit"] = report
         self.results["is_partial"] = True
         self.results.setdefault("partial_reason", reason)
         self.results.setdefault("integrity_findings", []).append({
             "severity": "error", "code": "DECODED_DATA_LIMIT", "message": reason})
+        sv = self.results.get("signature_verification")
+        if isinstance(sv, dict) and sv:
+            # The VU signature check reads the raw bytes, not the decoded
+            # records, so it is not limited and its outcome stays what the
+            # signatures say. Its report says that the data shown stops
+            # earlier, so "all TREP signatures valid" is never read alone.
+            sv["decoding_stopped"] = reason
+            sv["summary"] = (f"{sv.get('summary') or 'VU signatures'}; decoding "
+                             f"stopped at the {limit}: the data after "
+                             f"{report.get('stopped_at_offset')} is not shown")
         status = str(self.validation_status)
-        if "decoded-data limit" in status:
+        if "decoding stopped at the" in status:
             return
         if status.startswith("Verified"):
-            self.validation_status = "Partial (decoding stopped at the decoded-data limit)"
+            self.validation_status = f"Partial (decoding stopped at the {limit})"
         else:
-            self.validation_status = f"{status}; decoding stopped at the decoded-data limit"
+            self.validation_status = f"{status}; decoding stopped at the {limit}"
 
     def _run_phase(self, phase_name, fn):
         """Run a best-effort post-structural phase in isolation.

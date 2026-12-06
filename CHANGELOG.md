@@ -130,7 +130,8 @@
   signed card or vehicle unit that reaches the limit never reads "Verified".
   Every element the structural walk records is counted too, also when its tag
   is not registered, and a vehicle-unit stream stops after 65 536
-  RecordArrays. Checking the RecordArray types of a section no longer takes
+  RecordArrays (the message names that limit). The vehicle-unit signature
+  report says when decoding stopped. Checking the RecordArray types of a section no longer takes
   time proportional to the square of their number. Real downloads stay well
   below the limit.
 - **Tag names file.** Extra tag names are read only from

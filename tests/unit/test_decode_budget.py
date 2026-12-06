@@ -375,6 +375,17 @@ def test_a_signed_vehicle_unit_that_reaches_the_limit_is_partial(tmp_path, monke
     assert integrity_verdict(stopped) == VERDICT_PARTIAL
     assert stopped["is_partial"] is True
     assert "Decoding stopped" in dict(_parse_state_rows(meta))
+    # the signature report says it too: its signatures stay valid over the
+    # raw bytes, but "all TREP signatures valid" is never read alone
+    sv = stopped["signature_verification"]
+    assert sv["all_treps_valid"] is True
+    assert sv["decoding_stopped"] == stopped["partial_reason"]
+    assert "decoding stopped at the decoded-data limit" in sv["summary"]
+    from app.integrity_findings import integrity_findings, technical_reason
+    assert technical_reason(stopped) == (
+        "signatures valid, decoding stopped at the decoded-data limit")
+    _kinds, warnings, _notices = integrity_findings(stopped)
+    assert not any("verified (root anchored)" in w for w in warnings)
 
 
 def test_the_core_verdict_is_never_verified_once_the_limit_is_reached():
@@ -411,6 +422,14 @@ def test_a_vehicle_unit_stream_stops_at_the_record_array_cap(tmp_path, monkeypat
     limit = result["metadata"]["decoded_data_limit"]
     assert limit["stopped_in"] == "vu_record_arrays"
     assert limit["stopped_at_offset"] == f"0x{2 + 5 * 100:08X}"
+    # the message names the cap that was reached, not the decoded size
+    assert (limit["stopped_by"], limit["cap_count"]) == ("RecordArray", 100)
+    assert result["partial_reason"].startswith(
+        "Decoding stopped at the RecordArray limit (100 per file) in the "
+        "vehicle-unit records at offset")
+    assert "MB" not in result["partial_reason"]
+    assert result["metadata"]["integrity_check"].endswith(
+        "; decoding stopped at the RecordArray limit")
     assert result["metadata"]["trep_report"]["complete_walk"] is False
     arrays = sum(len(v) for k, v in result["raw_tags"].items() if "RecordType" in k
                  or k.startswith("7621_VU_Overview >"))
@@ -418,6 +437,15 @@ def test_a_vehicle_unit_stream_stops_at_the_record_array_cap(tmp_path, monkeypat
     from core.utils.report_format import VERDICT_VERIFIED, integrity_verdict
     assert integrity_verdict(result) != VERDICT_VERIFIED
     assert result["is_partial"] is True
+
+
+def test_the_record_array_cap_is_sections_times_sixteen():
+    """65 536 is exactly 4 096 sections times 16 arrays; Appendix 7 prescribes
+    at most 11 arrays per section, so prescribed sections stay below it."""
+    from app.engine import MAX_VU_SECTIONS
+    from core.parser.vu_dispatcher import TREP_ARRAY_SCHEMA, VU_MAX_RECORD_ARRAYS
+    assert VU_MAX_RECORD_ARRAYS == MAX_VU_SECTIONS * 16
+    assert max(len(schema) for schema in TREP_ARRAY_SCHEMA.values()) <= 16
 
 
 def test_a_section_of_many_arrays_is_walked_in_linear_time(tmp_path):

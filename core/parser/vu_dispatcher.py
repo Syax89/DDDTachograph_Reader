@@ -2309,10 +2309,11 @@ def walk_vu_record_arrays(data, results):
             break
 
     if state.get("array_cap") is not None:
-        # The iteration stopped at VU_MAX_RECORD_ARRAYS: reported as the
-        # decoded-data limit, at the first array that was not read.
+        # The iteration stopped at VU_MAX_RECORD_ARRAYS: reported like the
+        # decoded-data limit, naming this cap, at the first array not read.
         decode_budget.stop(scope="vu_record_arrays", offset=state["array_cap"],
-                           length=len(data) - state["array_cap"])
+                           length=len(data) - state["array_cap"],
+                           cap={"name": "RecordArray", "count": VU_MAX_RECORD_ARRAYS})
     if schema_reports:
         results.setdefault("metadata", {})["vu_section_schema"] = schema_reports
     results["_vu_walk_complete"] = (not capped

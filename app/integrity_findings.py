@@ -15,7 +15,7 @@ the compliance review (DDD Normativa); a change of wording goes through them.
 """
 from app.gui_text import _envelope_notice, _header_notice, _integrity_bullets
 from app.i18n import _
-from core.utils.decode_budget import describe as describe_decoded_data_limit
+from core.utils.decode_budget import describe as describe_decoded_data_limit, limit_name
 from core.utils.report_format import (
     VERDICT_PARTIAL,
     VERDICT_VERIFIED,
@@ -100,6 +100,11 @@ def technical_reason(data):
             return "Verification error"
         if sv.get("certificate_dates_invalid"):
             return "a certificate was not valid when the download was signed"
+        if sv_ok and meta.get("decoded_data_limit"):
+            # The signatures check out over the raw bytes, but the data
+            # shown stops where decoding stopped: never "verified" alone.
+            return ("signatures valid, decoding stopped at the "
+                    + limit_name(meta["decoded_data_limit"]))
         if sv_ok and vu_chain_ok and sv.get("root_anchored"):
             if sv.get("unsigned_bytes"):
                 return "bytes outside every signed section"
@@ -141,6 +146,8 @@ def technical_reason(data):
         return "Card signing key not trusted"
     if not (efv.get("ef_results") or []):
         return "No EF signatures verified"
+    if verdict == VERDICT_PARTIAL and meta.get("decoded_data_limit"):
+        return "decoding stopped at the " + limit_name(meta["decoded_data_limit"])
     if verdict == VERDICT_PARTIAL:
         return "Partial verification"
     if "Incomplete" in integrity:
