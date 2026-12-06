@@ -646,7 +646,7 @@ def test_a_vehicle_unit_of_a_real_size_is_done_in_seconds():
     elapsed = time.perf_counter() - started
     assert elapsed < 20, f"{elapsed:.1f} s"
     text = json.dumps(copied, cls=BytesEncoder, ensure_ascii=False)
-    for secret in ("ROSSI", "MÜLLER", "I99900000000700", "ZZ907ZZ", "TESTVIN0000123456",
+    for secret in ("ROSSI", "MÜLLER", "I99900000000700", "ZZ901ZZ", "TESTVIN0000123456",
                    "439041101", "1A2B3C4D", "45.0123"):
         assert secret.lower() not in text.lower(), secret
     assert re.fullmatch(r"seen on PLATE-\d{4} by Driver \d+, card CARD-\d{4}",
