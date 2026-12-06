@@ -14,13 +14,26 @@ class TachoParser:
 ### Constructor
 
 ```python
-def __init__(self, file_path: str, use_deterministic: bool = True)
+def __init__(self, file_path: str, use_deterministic: bool = True, *, data: bytes | None = None)
+
+@classmethod
+def from_bytes(cls, data: bytes, name: str = "memory.ddd") -> "TachoParser"
 ```
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `file_path` | `str` | (required) | Path to the `.ddd` file to parse |
+| `file_path` | `str` | (required) | Path to the `.ddd` file to parse; with `data`, only the name shown in `metadata.filename` |
 | `use_deterministic` | `bool` | `True` | Deprecated. The legacy parser has been removed; passing `False` emits a `DeprecationWarning` and the deterministic parser is used regardless |
+| `data` | `bytes` or `None` | `None` | The download held in memory. No file is opened or written; the same input limits apply |
+
+`TachoParser.from_bytes(data, name)` is the same as `TachoParser(name, data=data)`.
+A card embedded in a vehicle-unit download is parsed this way, so its bytes
+are never written to a temporary file.
+
+Each `parse()` counts its own decoder failures (`metadata.decoder_failure_count`,
+`metadata.decoder_failures`): a parse on another thread does not change them,
+and an embedded card's failures are added to its vehicle unit's count
+(`core.utils.logger.begin_failure_tally` / `end_failure_tally`).
 
 **Instance attributes set on init:**
 
@@ -28,7 +41,7 @@ def __init__(self, file_path: str, use_deterministic: bool = True)
 |-----------|------|-------------|
 | `file_path` | `str` | Source file path |
 | `file_size` | `int` | File size in bytes |
-| `raw_data` | `mmap` or `None` | Memory-mapped file data (set during `parse()`) |
+| `raw_data` | `mmap`, `bytes` or `None` | Memory-mapped file data, or the bytes given as `data` (set during `parse()`) |
 | `validator` | `SignatureValidator` | Certificate chain validator instance |
 | `card_public_key` | key object or `None` | Card public key after successful chain validation |
 | `msca_cert_raw` | `bytes` or `None` | Raw MSCA certificate bytes |
