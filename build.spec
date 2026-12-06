@@ -153,12 +153,49 @@ a = Analysis(
         # executable at startup.
         'scipy', 'sklearn', 'matplotlib', 'cv2',
         'numpy.testing', 'numpy.distutils',
+        # The one stdlib exception: readline links the GPL libreadline (and
+        # libhistory), which an MIT application must not ship. Nothing here
+        # needs line editing; every stdlib import of it (cmd, pdb, code, site,
+        # rlcompleter, ...) is guarded by try/except ImportError.
+        'readline',
     ],
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
     cipher=block_cipher,
     noarchive=False,
 )
+
+# Licence texts, bundled as licenses/ at the bundle root (PyInstaller 6 puts
+# datas in the contents directory, _internal/ or Contents/Resources): the
+# project LICENSE, every runtime Python distribution's licence files, CPython,
+# Tcl/Tk, the PDF font, on Linux the Debian/Ubuntu copyright file of every
+# system package a bundled shared library comes from, and a
+# THIRD_PARTY_NOTICES.txt index. The collector runs after the analysis, with
+# the interpreter that freezes the app, so it sees exactly the installed
+# versions and the final list of bundled binaries (a.binaries). It exits
+# nonzero, naming the component, when one has no licence file, and the build
+# stops instead of shipping without it; the system-library step only warns.
+# The Flatpak copies dist/TachoReader verbatim and the macOS .app is made from
+# COLLECT, so both carry the folder too.
+import subprocess  # noqa: E402
+
+licenses_dir = os.path.join(base_path, "build", "licenses")
+bundled_binaries = os.path.join(base_path, "build", "bundled-binaries.txt")
+os.makedirs(os.path.dirname(bundled_binaries), exist_ok=True)
+with open(bundled_binaries, "w", encoding="utf-8") as listing:
+    for _dest, _source, _kind in a.binaries or []:
+        listing.write(_source + "\n")
+_collector = subprocess.run(
+    [sys.executable, os.path.join(base_path, "scripts", "collect_licenses.py"),
+     "--out", licenses_dir, "--binaries", bundled_binaries])
+if _collector.returncode != 0:
+    raise SystemExit("build.spec: licence collection failed (see the errors above)")
+licence_datas = []
+for _folder, _dirs, _files in os.walk(licenses_dir):
+    for _name in sorted(_files):
+        _path = os.path.join(_folder, _name)
+        licence_datas.append(
+            (os.path.join("licenses", os.path.relpath(_path, licenses_dir)), _path, "DATA"))
 
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
@@ -191,7 +228,7 @@ coll = COLLECT(
     exe,
     a.binaries,
     a.zipfiles,
-    a.datas,
+    a.datas + licence_datas,
     # Never strip on Windows: binutils strip (present on CI runners via the
     # Git/MinGW toolchain) corrupts PE DLLs — python311.dll became unloadable
     # and the windowed bootloader hung on a modal error dialog.
