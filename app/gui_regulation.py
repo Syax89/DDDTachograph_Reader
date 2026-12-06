@@ -173,7 +173,7 @@ def card_titles():
 
 
 def notice():
-    """The fixed sentence that always ends the panel (P5-11)."""
+    """The fixed sentence of the note under the results (P5-11)."""
     return _("Indicative only; not a legal determination.")
 
 

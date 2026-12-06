@@ -211,9 +211,6 @@ msgstr "(нема промени)"
 msgid "(not a semantic decoding rate)"
 msgstr "(не е семантичка стапка на декодирање)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Активност"
 
@@ -655,9 +652,6 @@ msgstr "Надвор од опсегот — почеток"
 msgid "Out of scope — End"
 msgstr "Надвор од опсегот — крај"
 
-msgid "Overspeed events"
-msgstr "Настани на пречекорување на брзината"
-
 msgid "Overspeeding"
 msgstr "Пречекорување на брзината"
 
@@ -783,9 +777,6 @@ msgstr "Датотеката може да биде нецелосна или о
 
 msgid "Time"
 msgstr "Време"
-
-msgid "Time >90 km/h"
-msgstr "Време >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Верзија на софтверот"
 
 msgid "Specific Conditions"
 msgstr "Посебни услови"
-
-msgid "Speed Limit"
-msgstr "Ограничување на брзината"
 
 msgid "Speeds Sample"
 msgstr "Примерок на брзини"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} мин"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} без записи (картичката не е вметната или недостасуваат денови). Ако ова време се смета за еден долг одмор или за отсуство на одмор, правилото не е исполнето; ако се смета за два неделни одмори одделени со кратка активност, може да биде исполнето. Податоците од картичката не можат да го утврдат тоа: проверете со други докази (на пример рачен запис или изјава на возачот)."
+
+msgid "Legal notice"
+msgstr "Правно известување"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Оваа програма не е службен софтвер за контрола и она што го прикажува нема правна вредност. Меродавно е оригиналното преземање .ddd."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader е софтвер со отворен код. Не е службен софтвер за контрола и она што го прикажува нема правна вредност: прикажува што програмата декодирала од датотеката. Меродавно е оригиналното преземање .ddd."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Каде што програмата ги оценува податоците, нејзиниот резултат е само ориентационен и не е правно утврдување. Некои одредби не се оценуваат, а незапишаните периоди можат да го направат резултатот неопределен („За проверка“)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "За правни прашања видете ги официјалните текстови на EUR-Lex: Регулатива (ЕЗ) бр. 561/2006 и Регулатива (ЕУ) бр. 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Време над 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Периоди над 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Над 90 km/h"
+
+msgid "Periods"
+msgstr "Периоди"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Пречекорувања на брзината запишани од уредот"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Дозволена брзина {speed} km/h (калибрација)"
+
+msgid "Reference {speed} km/h"
+msgstr "Референца {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Фиксен праг од 90 km/h избран од програмата; не е ограничување на брзината на ова возило ниту на овој пат."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Брзина поставена при последната калибрација; не е ограничување на брзината на патот."

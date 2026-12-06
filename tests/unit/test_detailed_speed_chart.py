@@ -349,8 +349,12 @@ def test_the_mean_is_a_two_pixel_line_inside_the_envelope(root):
         assert max(ys) <= _y_for(chart, low) + 1
 
 
-def test_the_parts_above_the_limit_stay_red(root):
-    """Half the day runs at 100 km/h: only that half's fill and line are red."""
+def test_the_parts_above_the_limit_are_marked(root):
+    """Half the day runs at 100 km/h: only that half's fill and line are marked.
+
+    In a neutral slate, not red (P-2b): red is kept for a Reg. 561/2006
+    infringement, and a speed over the chart's threshold is not one.
+    """
     samples = _dense_day(speed=lambda second: 50 if second < 7 * 3600 else 100)
 
     chart = _drawn(root, samples, speed_limit=90)
@@ -361,9 +365,10 @@ def test_the_parts_above_the_limit_stay_red(root):
     ys = [float(value) for value in canvas.coords(over[0])][1::2]
     assert max(ys) <= _y_for(chart, 90) + 1        # never below the limit line
     assert min(ys) == pytest.approx(_y_for(chart, 100))
-    # ...and the mean line follows the same split: one blue and one red item.
+    # ...and the mean line follows the same split: one blue and one slate item.
     fills = {canvas.itemcget(item, "fill") for item in canvas.find_withtag("speed_mean")}
-    assert fills == {"#1565c0", "#c62828"}          # ACCENT / DANGER
+    assert fills == {"#1565c0", "#5a707b"}          # ACCENT / ABOVE_THRESHOLD (SLATE)
+    assert canvas.itemcget(over[0], "fill") == "#5a707b"
 
 
 def test_a_day_under_the_limit_has_no_red_overlay(root):
@@ -376,14 +381,14 @@ def test_a_day_under_the_limit_has_no_red_overlay(root):
 
 
 def test_the_limit_line_is_drawn_above_the_trace(root):
-    """The envelope fill would otherwise bury the dashed red limit line."""
+    """The envelope fill would otherwise bury the dashed limit line."""
     chart = _drawn(root, _dense_day(), speed_limit=90)
     canvas = chart.canvas
     items = canvas.find_all()
 
     limit_lines = list(canvas.find_withtag("speed_limit_line"))
     assert all(canvas.type(item) == "line" for item in limit_lines)
-    assert canvas.itemcget(limit_lines[0], "fill") == "#d32f2f"
+    assert canvas.itemcget(limit_lines[0], "fill") == "#5a707b"   # SLATE, not red
     assert canvas.itemcget(limit_lines[0], "dash")
     assert len(limit_lines) == 1
     trace = canvas.find_withtag("speed_envelope")
@@ -401,7 +406,7 @@ def test_horizontal_gridlines_are_labelled_and_sit_behind_the_trace(root):
     # The 0 and top labels used to be drawn in CHART_GRID_MAJOR, a rule colour
     # that reads at 1.3:1 as text; they now read like every other tick (P-3a).
     assert labels["0"] == "#536273" and labels["100"] == "#536273"   # TEXT_MUTED
-    assert labels["90 km/h"] == "#d32f2f"                            # DANGER_STRONG
+    assert labels["90 km/h"] == "#5a707b"                            # SLATE (P-2b)
     horizontal = [item for item in items
                   if canvas.type(item) == "line"
                   and canvas.itemcget(item, "fill") == "#edf1f5"
@@ -426,7 +431,7 @@ def test_hover_still_reports_the_sample_under_the_cursor(root):
     assert texts == [f"06:01:40 UTC  |  {speed} km/h"]
 
 
-def test_the_mean_line_is_red_only_where_it_is_above_the_limit(root):
+def test_the_mean_line_is_marked_only_where_it_is_above_the_limit(root):
     """A segment crossing the limit is cut at the crossing, not painted whole.
 
     Colouring the whole segment red after an overspeed spike drew a red
@@ -443,13 +448,13 @@ def test_the_mean_line_is_red_only_where_it_is_above_the_limit(root):
         limit_y = canvas.coords(item)[1]
     assert limit_y is not None
 
-    red_segments = [canvas.coords(item) for item in canvas.find_withtag("speed_mean")
-                    if canvas.itemcget(item, "fill") == "#c62828"]
-    assert red_segments, "the over-limit stretch must still be marked red"
-    for coords in red_segments:
+    marked = [canvas.coords(item) for item in canvas.find_withtag("speed_mean")
+              if canvas.itemcget(item, "fill") == "#5a707b"]
+    assert marked, "the over-limit stretch must still be marked"
+    for coords in marked:
         for y in coords[1::2]:
             assert y <= limit_y + 1, (
-                f"a red mean segment reaches below the limit line: y={y} > {limit_y}")
+                f"a marked mean segment reaches below the limit line: y={y} > {limit_y}")
 
 
 def test_internal_gaps_count_holes_not_the_sampling_interval(root):
