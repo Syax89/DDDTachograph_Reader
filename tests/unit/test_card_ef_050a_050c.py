@@ -198,3 +198,51 @@ def test_the_file_structure_names_the_workshop_and_company_efs():
     assert _EF_NAMES[0x050A] == "Workshop Calibration Data"
     assert _EF_NAMES[0x050C] == "Controller Activity Data"
     assert _EF_NAMES[0x050D] == "Company Activity Data"
+
+
+# ── vehicle units: the calibration section keeps its name ────────────────────
+
+def _vu_calibration_g1():
+    from tests.unit.test_g1_calibration_time_status import _body, _calibration
+    return b"\x76\x05" + _body(_calibration(), _calibration()) + bytes(128)
+
+
+def _vu_calibration_g2():
+    from tests.unit import vu_synthetic as S
+    from tests.unit.test_g1_calibration_time_status import _calibration
+    record = _calibration() + bytes(222 - 167)          # + SealDataVu
+    return S.section(0x25, S.record_array(0x0C, 222, [record, record]))
+
+
+@pytest.mark.parametrize("build, tree_generation", [
+    (_vu_calibration_g1, "Generation 1"),
+    (_vu_calibration_g2, "Generation 2"),
+])
+def test_a_vehicle_unit_keeps_its_calibration_data_section(tmp_path, build, tree_generation):
+    """050Ah is also the VU record VuCardIWRecord: the VU calibration records
+    must stay under "CalibrationData", as before F09."""
+    result = _parse(tmp_path, build())
+    assert result["metadata"]["is_vu"] is True
+    assert result["calibrations"]
+    section = result["generations"][tree_generation]
+    assert "CalibrationData" in section
+    assert section["CalibrationData"] is result["calibrations"] or \
+        section["CalibrationData"] == result["calibrations"]
+    names = {name for generation in result["generations"].values()
+             if isinstance(generation, dict) for name in generation}
+    assert not names & {"VuCardIWRecord", "Calibration", "ControllerActivityData"}
+
+
+def test_a_workshop_card_names_its_calibration_section_by_the_card_ef(tmp_path):
+    data = (_stap(0x0501, 0x00, _app_identification(0x02))
+            + _stap(0x050A, 0x00, _workshop_calibration_ef(1, [_calibration_g1(T0)])))
+    section = _parse(tmp_path, data)["generations"]["Generation 1"]
+    assert "Calibration" in section
+    assert "VuCardIWRecord" not in section and "CalibrationData" not in section
+
+
+def test_a_control_card_names_its_controls_section_by_the_card_ef(tmp_path):
+    data = (_stap(0x0501, 0x00, _app_identification(0x03))
+            + _stap(0x050C, 0x00, _controller_ef([_control_record(T0)])))
+    section = _parse(tmp_path, data)["generations"]["Generation 1"]
+    assert "ControllerActivityData" in section
