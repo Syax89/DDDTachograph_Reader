@@ -100,6 +100,14 @@
 
 ### Fixed
 
+- **One context per parse.** A card embedded in a vehicle-unit download is
+  parsed from memory (`TachoParser.from_bytes`) instead of through a
+  temporary file holding its data, and that parse no longer rebuilds the
+  shared decoder registry. Decoder failures are counted per parse: the
+  embedded card no longer resets the count of the vehicle unit around it (its
+  own failures are added to it), and a parse on another thread no longer
+  changes it.
+
 - **Driver-card downloads cut short (#55).** When a card file ends inside one
   of its records, the download is now reported as partial, naming the record
   and its offset; the complete records before the cut are still decoded; the

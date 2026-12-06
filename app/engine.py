@@ -14,7 +14,8 @@ from core.utils import decode_budget, load_trace
 from core.utils.version import __version__
 from core import decoders
 from core.decoders.common import mark_heuristic
-from core.utils.logger import decoder_failure_count, decoder_failures, reset_decoder_failures
+from core.utils.logger import (begin_failure_tally, decoder_failure_count, decoder_failures,
+                               end_failure_tally)
 
 logger = logging.getLogger(__name__)
 
@@ -83,14 +84,21 @@ class TachoParser:
     """Analysis engine for tachograph files (.DDD): driver cards and VU
     downloads, generations G1 (Annex 1B), G2 and G2.2 (Annex 1C)."""
 
-    def __init__(self, file_path, use_deterministic=True):
+    def __init__(self, file_path, use_deterministic=True, *, data=None):
+        """*file_path* is the file to read, or, with *data*, only the name the
+        results show: the bytes are then parsed from memory and no file is
+        opened or written (see :meth:`from_bytes`)."""
         if not use_deterministic:
             warnings.warn(
                 "The legacy (non-deterministic) parsing path has been removed; "
                 "the deterministic parser is always used.",
                 DeprecationWarning, stacklevel=2)
         self.file_path = file_path
-        self.file_size = os.path.getsize(file_path) if os.path.exists(file_path) else 0
+        self._data = bytes(data) if data is not None else None
+        if self._data is not None:
+            self.file_size = len(self._data)
+        else:
+            self.file_size = os.path.getsize(file_path) if os.path.exists(file_path) else 0
         self.raw_data = None
         self._fd = None
         self.validator = SignatureValidator()
@@ -117,6 +125,15 @@ class TachoParser:
         self.results["metadata"]["file_size_bytes"] = self.file_size
 
         self.TAGS = self._load_tags()
+
+    @classmethod
+    def from_bytes(cls, data, name="memory.ddd"):
+        """A parser over *data* held in memory, shown under *name*.
+
+        Used for a card image embedded in a vehicle-unit download: the card's
+        bytes (personal data) are never written to a temporary file.
+        """
+        return cls(name, data=data)
 
     def _load_tags(self):
         """Load registry names and optional fallbacks for unregistered tags."""
@@ -192,7 +209,7 @@ class TachoParser:
         coverage), VU semantic decoding, activity dedup, certificate chain
         and EF signature verification, generations tree.
         """
-        if not os.path.exists(self.file_path):
+        if self._data is None and not os.path.exists(self.file_path):
             self.results["metadata"]["integrity_check"] = "File Not Found"
             self.results["metadata"]["parse_error"] = {
                 "code": "file_not_found",
@@ -215,11 +232,13 @@ class TachoParser:
             }
             return self.results
 
-        reset_decoder_failures()
         self._reset_state()
         # One decoded-size budget per file (core.utils.decode_budget); a card
         # image parsed inside a vehicle-unit download shares its file's budget.
         budget, budget_token = decode_budget.begin()
+        # Decoder failures are counted per parse: a nested parse (an embedded
+        # card) or a parse on another thread no longer resets this one's count.
+        failure_token = begin_failure_tally()
 
         try:
             self._open_file()
@@ -293,6 +312,7 @@ class TachoParser:
         finally:
             self._close_file()
             decode_budget.end(budget_token)
+            end_failure_tally(failure_token)
 
         return self.results
 
@@ -395,14 +415,18 @@ class TachoParser:
         return False
 
     def _open_file(self):
-        """Memory-map the file and detect VU vs card (first byte 0x76 = VU)."""
-        self._fd = open(self.file_path, 'rb')
-        try:
-            self.raw_data = mmap.mmap(self._fd.fileno(), 0, access=mmap.ACCESS_READ)
-        except Exception:
-            self._fd.close()
-            self._fd = None
-            raise
+        """Memory-map the file (or take the bytes given in memory) and detect
+        VU vs card (first byte 0x76 = VU)."""
+        if self._data is not None:
+            self.raw_data = self._data
+        else:
+            self._fd = open(self.file_path, 'rb')
+            try:
+                self.raw_data = mmap.mmap(self._fd.fileno(), 0, access=mmap.ACCESS_READ)
+            except Exception:
+                self._fd.close()
+                self._fd = None
+                raise
         self.is_vu = (self._safe_read(0, 1) == b'\x76')
         # A stand-alone TREP 06 envelope is a card image relayed through the VU:
         # SID 0x76 + TREP 06 followed by the complete card. It is the plain card
@@ -447,13 +471,14 @@ class TachoParser:
 
     def _close_file(self):
         try:
-            if self.raw_data:
+            if isinstance(self.raw_data, mmap.mmap):
                 self.raw_data.close()
         except Exception:
             pass
         try:
             if self._fd:
                 self._fd.close()
+                self._fd = None
         except Exception:
             pass
 
@@ -786,25 +811,19 @@ class TachoParser:
                     "detail": f"{failed} EF signature(s) failed in the embedded card",
                     "missing_bytes": 0, "trailing_bytes": 0})
 
-    @staticmethod
-    def _parse_card_bytes(chunk):
-        """Parse a card image held in memory through the plain card pipeline."""
-        import tempfile
-        handle = tempfile.NamedTemporaryFile(suffix=".ddd", delete=False)
+    def _parse_card_bytes(self, chunk):
+        """Parse a card image held in memory through the plain card pipeline.
+
+        The bytes stay in memory: no temporary file holds the card's personal
+        data, and the shared decoder registry (built once, never changed) is
+        not rebuilt under a parse that is still running.
+        """
         try:
-            handle.write(chunk)
-            handle.close()
-            from core.registry.registry import DecoderRegistry
-            DecoderRegistry.reset_instance()
-            return TachoParser(handle.name).parse()
+            name = f"{os.path.basename(self.file_path)} (embedded card)"
+            return TachoParser.from_bytes(chunk, name=name).parse()
         except Exception as exc:                        # pragma: no cover
             logger.debug("Embedded card parse failed: %s", exc, exc_info=False)
             return None
-        finally:
-            try:
-                os.unlink(handle.name)
-            except OSError:
-                pass
 
     def _record_fallback_reason(self, route, cause, **kwargs):
         """Record one structured fallback reason (see core.parser.fallback_reasons)."""
