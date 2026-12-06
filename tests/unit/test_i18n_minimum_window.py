@@ -346,7 +346,7 @@ class TestSpeedSummaryAtTheMinimumWindow:
                           "Tempo sopra 90 km/h", "Tempo in movimento"]
         assert [label.cget("text") for label in chart._legend_labels] == [
             "Riferimento 90 km/h", "Intervallo di velocità",
-            "Eccesso di velocità (registrato dall'apparecchio)"]
+            "Evento di eccesso di velocità (registrato dal tachigrafo)"]
 
     def test_every_catalog_fits_the_cards_and_the_legend(self, app):
         """33 catalogs × both sizes: no clipped caption, value or legend."""

@@ -27,6 +27,7 @@ from app.gui_base import (  # noqa: F401
     tkfont,
     ui_text,
 )
+from app.i18n import ngettext
 from core.utils.activity_stats import is_card_result
 
 
@@ -386,9 +387,17 @@ class SummaryMixin:
                 if cal_expired:
                     # The warning is a word here, not a glyph: this is a value
                     # cell of a table, where no image can be drawn.
-                    date_str += _("  EXPIRED ({days} days ago)").format(days=abs(days_left))
+                    # Counted from today's date (Normativa §4.1): the text
+                    # says so, with the language's plural form.
+                    date_str += ngettext(
+                        "  EXPIRED ({days} day ago, as of today)",
+                        "  EXPIRED ({days} days ago, as of today)",
+                        abs(days_left)).format(days=abs(days_left))
                 elif cal_soon:
-                    date_str += _("  Due in {days} days").format(days=days_left)
+                    date_str += ngettext(
+                        "  Due in {days} day (from today)",
+                        "  Due in {days} days (from today)",
+                        days_left).format(days=days_left)
                 if cal_expired or cal_soon:
                     # Computed against today: the section gets the note (P-2b).
                     date_str = _JudgedValue(date_str)

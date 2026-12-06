@@ -192,12 +192,16 @@ msgid "  ·  {percent:.2f}% of file"
 msgstr "  ·  {percent:.2f} % du fichier"
 
 #, python-brace-format
-msgid "  Due in {days} days"
-msgstr "  Échéance dans {days} jours"
+msgid "  Due in {days} day (from today)"
+msgid_plural "  Due in {days} days (from today)"
+msgstr[0] "  Échéance dans {days} jour (à partir d'aujourd'hui)"
+msgstr[1] "  Échéance dans {days} jours (à partir d'aujourd'hui)"
 
 #, python-brace-format
-msgid "  EXPIRED ({days} days ago)"
-msgstr "  EXPIRÉ ({days} jours)"
+msgid "  EXPIRED ({days} day ago, as of today)"
+msgid_plural "  EXPIRED ({days} days ago, as of today)"
+msgstr[0] "  EXPIRÉ (il y a {days} jour, à la date du jour)"
+msgstr[1] "  EXPIRÉ (il y a {days} jours, à la date du jour)"
 
 msgid "# Drivers"
 msgstr "# Conducteurs"

@@ -192,12 +192,16 @@ msgid "  ·  {percent:.2f}% of file"
 msgstr "  ·  {percent:.2f}% del file"
 
 #, python-brace-format
-msgid "  Due in {days} days"
-msgstr "  Scade tra {days} giorni"
+msgid "  Due in {days} day (from today)"
+msgid_plural "  Due in {days} days (from today)"
+msgstr[0] "  Scade tra {days} giorno (da oggi)"
+msgstr[1] "  Scade tra {days} giorni (da oggi)"
 
 #, python-brace-format
-msgid "  EXPIRED ({days} days ago)"
-msgstr "  SCADUTO ({days} giorni fa)"
+msgid "  EXPIRED ({days} day ago, as of today)"
+msgid_plural "  EXPIRED ({days} days ago, as of today)"
+msgstr[0] "  SCADUTO ({days} giorno fa, rispetto a oggi)"
+msgstr[1] "  SCADUTO ({days} giorni fa, rispetto a oggi)"
 
 msgid "# Drivers"
 msgstr "# Conducenti"
@@ -660,7 +664,7 @@ msgid "Overspeeding: {start} → {end} | max {max_speed} | avg {avg_speed}"
 msgstr "Eccesso di velocità: {start} → {end} | max {max_speed} | media {avg_speed}"
 
 msgid "Overspeeding event (recorded by the unit)"
-msgstr "Eccesso di velocità (registrato dall'apparecchio)"
+msgstr "Evento di eccesso di velocità (registrato dal tachigrafo)"
 
 msgid "Open a DDD file"
 msgstr "Apri un file DDD"

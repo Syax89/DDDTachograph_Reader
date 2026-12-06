@@ -262,3 +262,17 @@ def test_the_legend_follows_the_language_of_the_ui(root, monkeypatch):
     assert [label.cget("text") for label in chart._legend_labels] == [
         "<Reference 90 km/h>", "<Speed range>",
         "<Overspeeding event (recorded by the unit)>"]
+
+
+def test_the_italian_legend_names_the_tachograph_like_the_card():
+    """The legend and the events card say who recorded the events in one word."""
+    from app import i18n
+    try:
+        i18n.install("it")
+        card = i18n._("Overspeeding events recorded by the unit")
+        legend = i18n._("Overspeeding event (recorded by the unit)")
+    finally:
+        i18n.install("en")
+    assert card == "Eventi di eccesso di velocità registrati dal tachigrafo"
+    assert legend == "Evento di eccesso di velocità (registrato dal tachigrafo)"
+    assert "apparecchio" not in legend

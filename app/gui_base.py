@@ -125,6 +125,7 @@ from app.i18n import (  # noqa: E402
     saved_language, saved_recent_files, saved_translate_data)
 from app import icons  # noqa: E402
 from app import ui_text  # noqa: E402
+from app import gui_regulation as regulation_view  # noqa: E402
 from app.gui_keys import make_keyboard_button, press_on_enter  # noqa: E402
 from app.gui_day_detail import (  # noqa: E402,F401  (moved; re-exported)
     ACTIVITY_LABEL,
@@ -1023,6 +1024,8 @@ class DataTable(ttk.Frame):
     def _copy_selection(self, _event=None):
         """Put the selected rows on the clipboard (TSV, no header).
 
+        Rows with a Reg. 561/2006 cell are followed by its note (P5-11).
+
         Returns ``"break"`` so the key does not fall through to the class
         binding, which would copy something else (or nothing).
         """
@@ -1031,6 +1034,10 @@ class DataTable(ttk.Frame):
             return "break"
         rows = ["\t".join(str(cell) for cell in self.tv.item(iid, "values"))
                 for iid in selected]
+        if regulation_view.column_title() in self._cols:
+            # The rows carry a Reg. 561/2006 result: its note goes with them,
+            # on a line of its own after the rows (P5-11, Normativa §4.3).
+            rows.append(regulation_view.notice())
         self.clipboard_clear()
         self.clipboard_append("\n".join(rows))
         return "break"
