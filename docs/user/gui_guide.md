@@ -57,6 +57,8 @@ it **Recent files** — the last 8 files that were parsed successfully, each wit
 its name in bold and its folder underneath. Clicking one reopens it. Entries
 whose file is no longer there (an unplugged USB stick, a deleted download) are
 hidden until it comes back; a file that fails to parse is never added.
+**Clear recent files**, under the list, forgets them all at once (the paths
+often name a driver, a card or a plate); no file is deleted from the disk.
 
 When drag & drop is available, a muted **or drop it here** line sits under the
 button: dropping a file on the window opens it exactly like the dialog does

@@ -159,7 +159,8 @@ deleted download is hidden without being forgotten, so it reappears once the
 drive is mounted again; a file that failed to parse is never added.
 
 **Fix**: reopen the file from its current location; it will be recorded again.
-The history lives in the same per-user `settings.json` as the language.
+The history lives in the same per-user `settings.json` as the language. An
+empty list can also mean that **Clear recent files** was used.
 
 ---
 
