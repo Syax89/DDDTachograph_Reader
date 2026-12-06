@@ -91,7 +91,10 @@ _REMOVED_KEYS = {
 #: text, and there are thousands of them.
 _SEARCHED_REMOVED = re.compile(
     r"birth_date|filename|file_path|source_path|file_sha256|chr|.*address.*|"
-    r".*latitude.*|.*longitude.*")
+    r".*latitude.*|.*longitude.*|(?:.*_)?(?:lat|lon|lng)(?:_.*)?")
+#: A coordinate, in degrees or raw, wherever it is (``latitude_raw`` under
+#: ``gnss_place.geo``, ``lat`` under ``position``…): removed in its field.
+_COORDINATE_KEY = re.compile(r"latitude|longitude|(?:^|_)(?:lat|lon|lng)(?:_|$)")
 #: A removed text shorter than this is not searched (it would hit common words).
 _MIN_SEARCHED = 4
 #: Names of a person (the cardholder, a driver of a vehicle unit).
@@ -301,11 +304,11 @@ def _removed_spellings(original):
     spellings = [(original, False)]
     number = re.fullmatch(r"(-?\d+)\.(\d+)", original)
     if number:
-        # A position printed with fewer decimals, rounded or cut, down to 3
-        # (about 100 m), or with a decimal comma.
+        # A position printed with fewer decimals, rounded or cut, down to 2
+        # (about 1 km), or with a decimal comma; always a number of its own.
         value = float(original)
         whole, decimals = number.groups()
-        for places in range(3, min(len(decimals), 7)):
+        for places in range(2, min(len(decimals), 7)):
             spellings.append((f"{value:.{places}f}", False))
             spellings.append((f"{whole}.{decimals[:places]}", False))
         spellings += [(text.replace(".", ","), False) for text, _loose in list(spellings)]
@@ -343,8 +346,14 @@ def _meaningful(value):
 
 
 def _technical(key, value):
-    """Whether *value* is a number of the file's layout (:data:`_TECHNICAL_KEY`)."""
+    """Whether *value* is a number of the file's layout (:data:`_TECHNICAL_KEY`).
+
+    Only up to 7 digits (:data:`_WORD_DIGITS`): an integer of 8 digits or more
+    under such a key (``tag=439041101``) is checked like any other, as it can
+    be an identifier written as a number.
+    """
     return isinstance(value, int) and not isinstance(value, bool) and bool(key) \
+        and len(str(abs(value))) < _WORD_DIGITS \
         and bool(_TECHNICAL_KEY.search(key)) and _category(key, [], value) is None
 
 
@@ -362,7 +371,7 @@ def _serial_kind(key, context):
 def _category(key, context, value):
     """The kind of personal value under *key*, ``"removed"``, or ``None``."""
     if key in _REMOVED_KEYS or key.endswith("_hex") or "address" in key and not key.startswith(
-            "manufacturer") or "latitude" in key or "longitude" in key or \
+            "manufacturer") or _COORDINATE_KEY.search(key) or \
             "public_key" in key or "modulus" in key or "exponent" in key:
         return "removed"
     if key == "signature" and isinstance(value, (str, bytes, bytearray)):
@@ -401,7 +410,9 @@ class _Pseudonymiser:
         self.counters: dict[str, int] = {}
         self.originals: dict[str, tuple[str, str]] = {}   # original -> (kind, placeholder)
         self.source_path = source_path
-        self.done_dicts: set[int] = set()   # a dict shared by two parents is done once
+        # A dict shared by two parents is done once. The dict itself is kept
+        # here, not only its id: an id is unique only while its object lives.
+        self.done_dicts: dict[int, dict] = {}
 
     # ── placeholders ──────────────────────────────────────────────────────
 
@@ -427,7 +438,7 @@ class _Pseudonymiser:
         if isinstance(node, dict):
             if id(node) in self.done_dicts:
                 return node
-            self.done_dicts.add(id(node))
+            self.done_dicts[id(node)] = node
             self._person(node)
             done = {}
             for raw_key, value in node.items():
@@ -452,7 +463,7 @@ class _Pseudonymiser:
                     if _meaningful(value) and not self._paired(node, key):
                         done[raw_key] = self.placeholder("name", value)
                 elif kind is not None and not isinstance(value, dict):
-                    done[raw_key] = self._scalar_or_list(kind, value)
+                    done[raw_key] = self._scalar_or_list(kind, value, context + [key])
                 else:
                     done[raw_key] = self.replace(value, context + [key])
             # A "…_label"/"…_decoded" twin shows its base's value: same placeholder.
@@ -509,12 +520,14 @@ class _Pseudonymiser:
                         any(ch.isdigit() for ch in part) or len(part.split()) > 1):
                     self.originals.setdefault(part, ("removed", REMOVED))
 
-    def _scalar_or_list(self, kind, value):
+    def _scalar_or_list(self, kind, value, context=()):
         if isinstance(value, (list, tuple, set)):
-            items = [self._scalar_or_list(kind, item) for item in value]
+            items = [self._scalar_or_list(kind, item, context) for item in value]
             return type(value)(items) if not isinstance(value, set) else set(items)
         if isinstance(value, dict):
-            return value
+            # A record in a list under a personal key ("workshops": [{…}]):
+            # its own fields are done by their names, like any other dict.
+            return self.replace(value, list(context))
         if not _meaningful(value):
             return value
         return self.placeholder(kind, value)

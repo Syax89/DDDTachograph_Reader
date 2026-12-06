@@ -868,3 +868,80 @@ def test_a_raw_coordinate_of_four_digits_is_removed_as_a_word_of_its_own():
     assert copied["gnss_places"][0]["position"]["longitude_raw"] is None
     assert copied["activities"][0]["odometer_km"] == 9125            # a reading: kept
     assert copied["events"][0]["note"] == "fix — — (-—), ref A9125, 19125 km"
+
+
+# ── coordinates anywhere (QA, 82441f7) and the Reviewer's last two ────────
+
+_COORD_NAME = re.compile(r"(?:^|_)(?:lat|lon|lng|latitude|longitude)(?:_|$)")
+
+
+def _coordinates(node, path="$"):
+    """``(path, value)`` of every field named after a latitude or a longitude."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            here = f"{path}.{key}"
+            if _COORD_NAME.search(str(key).lower()) and not isinstance(value, (dict, list)):
+                yield here, value
+            yield from _coordinates(value, here)
+    elif isinstance(node, (list, tuple)):
+        for index, item in enumerate(node):
+            yield from _coordinates(item, f"{path}[{index}]")
+
+
+def _g2_vu_with_gnss():
+    """A G2 VU result whose GNSS accumulated driving is decoded from synthetic bytes."""
+    import struct
+    from core.parser.vu_dispatcher import decode_gnss_ad, decode_place_daily
+    card = bytes([1, 0x1A]) + b"I999100000000000" + bytes([0])          # FullCardNumberAndGeneration
+    records = []
+    for n, (lat, lon) in enumerate([(45312, 9125), (-45312, -9125), (12345, 54321)]):
+        place = (struct.pack(">I", 1_700_000_000 + n * 3600) + bytes([3])
+                 + lat.to_bytes(3, "big", signed=True) + lon.to_bytes(3, "big", signed=True))
+        rec = (struct.pack(">I", 1_700_000_000 + n * 3600) + card + bytes(19) + place
+               + (27072 + n).to_bytes(3, "big"))
+        records.append(decode_gnss_ad(rec, with_auth=False))
+    place = (struct.pack(">I", 1_700_000_000) + bytes([3]) + (44000).to_bytes(3, "big", signed=True)
+             + (8000).to_bytes(3, "big", signed=True))
+    daily = decode_place_daily(card + struct.pack(">I", 1_700_000_000) + bytes([1, 0x1A, 0])
+                               + (27072).to_bytes(3, "big") + place, with_auth=False)
+    assert daily["gnss_place"]["geo"]["latitude_raw"] == 44000
+    assert all(r["gnss_place"]["geo"]["latitude_raw"] for r in records)
+    data = _minimal(gnss_ad_records=records, places=[daily],
+                    border_crossings=[{"position": {"lat": 45.0683333, "lon": 9.0567,
+                                                    "lat_raw": 45041}}],
+                    workshops=[{"workshop_name": "OFFICINA PROVA",
+                                "position": {"latitude": 44.1234567, "longitude": 8.7654321}}])
+    data["generations"] = {"Generation 2": {"GNSSAccumulatedDriving": records}}  # shared, as the parser does
+    return data
+
+
+def test_every_coordinate_is_removed_in_its_field_wherever_it_is():
+    """QA, ID08: raw coordinates under gnss_ad_records[].gnss_place.geo were left."""
+    data = _g2_vu_with_gnss()
+    before = dict(_coordinates(data))
+    assert any(".gnss_place.geo.latitude_raw" in path for path in before)
+    copied = pseudonymise(data)
+    left = [(path, value) for path, value in _coordinates(copied)
+            if value not in (None, pseudo.REMOVED)]
+    assert left == [], left
+    for path, value in before.items():
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and value:
+            assert str(value) not in _dump(copied), path
+    assert copied["workshops"][0]["workshop_name"].startswith("Workshop ")
+
+
+@pytest.mark.parametrize("key", ["tag", "offset", "count", "no_of_records"])
+def test_a_long_integer_under_a_layout_key_is_still_checked(key):
+    """The Reviewer: tag=439041101 is the VU serial's decimal, not a tag."""
+    data = _minimal(vu_info={"serial_number": "1A2B3C4D05230107"},
+                    raw_index={key: 439041101, "length": 4096})
+    with pytest.raises(PseudonymisationError, match=rf"\$\.raw_index\.{key}"):
+        pseudonymise(data)
+
+
+def test_a_position_with_two_decimals_is_removed_as_a_number_of_its_own():
+    data = _minimal(places=[{"gnss_place": {"geo": {"latitude_deg": 45.0683333,
+                                                    "longitude_deg": 9.0567}}}],
+                    events=[{"note": "near 45.07, 9.06 (9,06); 19.06 km, v9.061, 45.0"}])
+    note = pseudonymise(data)["events"][0]["note"]
+    assert note == "near —, — (—); 19.06 km, v9.061, 45.0", note
