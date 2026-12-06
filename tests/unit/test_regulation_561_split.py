@@ -7,6 +7,9 @@ with a short activity between them counts as two, each possibly inside one
 week. The split reading tries those cuts; a two-week failure stays an
 infringement only if every cut still fails. All data here are invented.
 """
+import random
+import time
+
 import pytest
 
 from core.analysis import regulation_561 as r561
@@ -45,10 +48,33 @@ CASE_CE3 = _pad(_fill(2 * D) + [("REST", 45 * H)] + _fill(7 * D - 45 * H) + [("R
 CASE_SPAN = _pad(_fill(2 * D) + [("REST", 25 * H)] + _fill(10 * D - 25 * H) + [("UNKNOWN", 72 * H)]
                  + _fill(11 * D - 72 * H) + [("REST", 45 * H)], 29)
 
+#: Four weeks of duty days without a weekly rest, except 72 h unrecorded in week 2
+#: (Wednesday to Saturday): cut into 45 h + 27 h, week 2 holds both rests.
+CASE_LONE_GAP = _pad(_fill(9 * D) + [("UNKNOWN", 72 * H)], 28)
+#: The same one week later, in five weeks.
+CASE_LONE_GAP_LATER = _pad(_fill(16 * D) + [("UNKNOWN", 72 * H)], 35)
+
 
 def _two_weeks(blocks, transport):
     report = analyse_days(make_days(blocks, pad="WORK"), transport=transport)
     return [f for f in report["findings"] if f["rule"] == RULE_WEEKLY_REST_TWO_WEEKS]
+
+
+@pytest.mark.parametrize("transport", TRANSPORTS)
+@pytest.mark.parametrize(("blocks", "gap_week"), [(CASE_LONE_GAP, 1), (CASE_LONE_GAP_LATER, 2)])
+def test_a_failing_neighbouring_pair_does_not_keep_the_infringement(blocks, gap_week, transport):
+    """Each pair of weeks is judged on its own cuts: the pairs around the gap
+    are left undecided, while a pair without the gap stays an infringement
+    in its own finding."""
+    found = {f["start"][:10]: f for f in _two_weeks(blocks, transport)}
+    weeks = ["2024-01-01", "2024-01-08", "2024-01-15", "2024-01-22"][:len(found)]
+    assert list(found) == weeks
+    for k, start in enumerate(weeks):
+        f = found[start]
+        if k in (gap_week - 1, gap_week):
+            assert f["status"] == STATUS_INDETERMINATE and f["reasons"][0] == r561.REASON_SPLIT_REST, start
+        else:
+            assert (f["status"], f["reasons"]) == (STATUS_INFRINGEMENT, []), start
 
 
 @pytest.mark.parametrize("transport", TRANSPORTS)
@@ -110,20 +136,46 @@ def test_a_long_gap_across_a_week_boundary_is_cut_into_two_rests(transport):
 
 
 def test_cuts_fall_only_inside_the_unrecorded_part():
-    days = make_days(CASE_C, pad="WORK")
-    timeline = r561.build_timeline(days)
+    timeline = r561.build_timeline(make_days(CASE_C, pad="WORK"))
     split = r561._SplitReading(timeline, "goods")
-    unknown = split.unknown
-    for run in split.runs:
-        for pieces in split._options(run)[1:]:
-            for before, after in zip(pieces, pieces[1:], strict=False):
-                assert any(s <= before.end and after.start <= e for s, e in unknown)
+    gap = r561._SPLIT_GAP
+
+    def unrecorded(a, b):
+        return any(s <= a and b <= e for s, e in split.unknown)
+
+    tried = 0
+    for k, run in enumerate(split.runs):
+        for option in split._options(k)[1:]:
+            tried += 1
+            for piece in option:
+                assert piece.start == run.start or unrecorded(piece.start - gap, piece.start)
+                assert piece.end == run.end or unrecorded(piece.end, piece.end + gap)
+    assert tried
+
+#: Four weeks: 25 h rest in week 1, 46 h unrecorded across weeks 2 | 3 (too short
+#: for two weekly rests), 45 h rest in week 4. Art. 8(9) cannot give the 46 h to
+#: both pairs that need them, and no cut helps.
+CASE_CONFLICT = _pad(_fill(2 * D) + [("REST", 25 * H)] + _fill(10 * D + 20 * H - 25 * H) + [("UNKNOWN", 46 * H)]
+                     + _fill(9 * D - 18 * H) + [("REST", 45 * H)], 29)
+
+
+def test_a_conflict_no_cut_resolves_stays_an_infringement():
+    found = {f["start"][:10]: f for f in _two_weeks(CASE_CONFLICT, "goods")}
+    assert (found["2024-01-15"]["status"], found["2024-01-15"]["reasons"]) == (STATUS_INFRINGEMENT, [])
 
 
 def test_too_many_combinations_are_left_undecided(monkeypatch):
     monkeypatch.setattr(r561, "_SPLIT_LIMIT", 0)
-    found = _two_weeks(CASE_CE3, "goods")
-    assert found and all(f["status"] == STATUS_INDETERMINATE for f in found)
+    found = {f["start"][:10]: f for f in _two_weeks(CASE_CONFLICT, "goods")}
+    assert found["2024-01-15"]["status"] == STATUS_INDETERMINATE
+    assert found["2024-01-15"]["reasons"] == [r561.REASON_SPLIT_REST]
+
+
+def test_a_pair_no_cut_can_fill_is_decided_without_trying_combinations(monkeypatch):
+    monkeypatch.setattr(r561, "_SPLIT_LIMIT", 0)
+    # Weeks 3 and 4 hold no rest, and the unrecorded 72 h nearby lie in week 2.
+    found = {f["start"][:10]: f for f in _two_weeks(CASE_LONE_GAP, "goods")}
+    assert found["2024-01-15"]["status"] == STATUS_INFRINGEMENT
 
 
 def test_a_finding_of_one_reading_keeps_the_gap_next_to_a_derogation():
@@ -132,3 +184,85 @@ def test_a_finding_of_one_reading_keeps_the_gap_next_to_a_derogation():
     raw = raw._replace(start=timeline.start, end=timeline.end)
     why = r561._why_uncertain(raw, timeline, r561._WHY_UNRECORDED)
     assert r561._reason_codes(why) == [r561.REASON_UNRECORDED, r561.REASON_TWELVE_DAYS]
+
+
+#: Six weeks of duty days; the only rest is 144 h unrecorded from Friday of week 3
+#: to Thursday of week 4. Cut at the week boundary it gives two regular weekly
+#: rests, one in each week, with no derogation; the pairs around it fail.
+CASE_SIX_DAYS = _pad(_fill(18 * D) + [("UNKNOWN", 144 * H)], 42)
+
+
+@pytest.mark.parametrize("transport", TRANSPORTS)
+def test_six_days_unrecorded_across_a_week_boundary_hold_two_regular_rests(transport):
+    found = {f["start"][:10]: f for f in _two_weeks(CASE_SIX_DAYS, transport)}
+    pair = found["2024-01-15"]
+    assert pair["status"] == STATUS_INDETERMINATE
+    assert pair["reasons"][0] == r561.REASON_SPLIT_REST
+    cut = _pad(_fill(18 * D) + [("REST", 72 * H), ("WORK", 1), ("REST", 72 * H - 1)], 42)
+    assert "2024-01-15" not in {f["start"][:10] for f in _two_weeks(cut, transport)}
+
+
+def _full_pair_failure(split, chosen, p):
+    """Reference for ``_SplitReading._pair_failure``: the whole weekly rest rule on the cut reading."""
+    weekly = [w for k, base in enumerate(split.base)
+              for w in (split._options(k)[chosen[k]] if k in chosen else base)]
+    found, _ = r561._weekly_rest((), split.t0, split.t1, split.transport, weekly=weekly)
+    return next((f.why for f in found if f.rule == RULE_WEEKLY_REST_TWO_WEEKS and f.start == split.weeks[p]), None)
+
+
+@pytest.mark.parametrize("transport", TRANSPORTS)
+@pytest.mark.parametrize("blocks", [CASE_C, CASE_CE1, CASE_CE3, CASE_SPAN, CASE_LONE_GAP, CASE_CONFLICT, CASE_SIX_DAYS])
+def test_the_quick_pair_check_matches_the_whole_rule(blocks, transport):
+    from itertools import product
+    timeline = r561.build_timeline(make_days(blocks, pad="WORK"))
+    split = r561._SplitReading(timeline, transport)
+    cut = [(k, range(len(split._options(k)))) for k in range(len(split.runs)) if len(split._options(k)) > 1]
+    assert cut
+    checked = 0
+    for combo in product(*(options for _, options in cut)):
+        chosen = {k: c for (k, _), c in zip(cut, combo, strict=True) if c}
+        for p in r561._judged_pairs(split.weeks, split.t0, split.t1):
+            assert split._pair_failure(chosen, p) == _full_pair_failure(split, chosen, p), (chosen, p)
+            checked += 1
+    assert checked
+
+
+@pytest.mark.parametrize("transport", TRANSPORTS)
+def test_the_fewest_rests_reading_is_tried_only_where_the_twelve_days_may_apply(transport):
+    # Cut into pieces shorter than 24 h, 50 h unrecorded hold no weekly rest: that
+    # never meets the two-week rule better, but it can put a late weekly rest
+    # inside the twelve 24-hour periods of art. 8(6a) (occasional passenger service).
+    split = r561._SplitReading(r561.build_timeline(make_days(CASE_CE1, pad="WORK")), transport)
+    (gap,) = [k for k, base in enumerate(split.base) if base]
+    assert (() in split._options(gap)) == (transport != "goods")
+
+
+def _long_year(seed):
+    """A year of duty days; about one rest in three is a long rest made of recorded
+    and unrecorded pieces, so there are many unrecorded blocks to cut."""
+    rnd, blocks = random.Random(seed), []
+    while sum(b[1] for b in blocks) < 365 * D:
+        blocks += [("DRIVE", 270), ("REST", 45), ("DRIVE", 180), ("WORK", 60)]
+        if rnd.random() < 0.3:
+            total = rnd.choice([26, 30, 40, 50, 60, 70, 80]) * H
+            while total > 0:
+                piece = min(total, rnd.choice([30, 60, 120, 240, 300]))
+                blocks.append((rnd.choice(["REST", "UNKNOWN"]), piece))
+                total -= piece
+        else:
+            blocks.append(("REST", rnd.choice([9, 11]) * H))
+    return blocks
+
+
+@pytest.mark.parametrize("transport", TRANSPORTS)
+def test_a_year_with_many_unrecorded_blocks_is_analysed_quickly(transport):
+    # Measured about 0.2 s; the limit leaves room for slow machines.
+    days = make_days(_long_year(11), pad="WORK")
+    started = time.perf_counter()
+    report = analyse_days(days, transport=transport)
+    assert time.perf_counter() - started < 2.0
+    # The two-week rule fails and the split reading has many rests to cut.
+    assert any(f["rule"] == RULE_WEEKLY_REST_TWO_WEEKS and f["status"] == STATUS_INFRINGEMENT
+               for f in report["findings"])
+    split = r561._SplitReading(r561.build_timeline(days), transport)
+    assert sum(len(split._options(k)) > 1 for k in range(len(split.runs))) > 50
