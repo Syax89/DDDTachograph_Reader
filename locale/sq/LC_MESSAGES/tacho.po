@@ -2991,6 +2991,24 @@ msgstr "E papërcaktuar"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Karta nuk regjistron llojin e transportit. Zgjedhja e tij vetëm përjashton derogimet e sektorit tjetër; nuk provon se zbatohet ndonjë derogim."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (ora e tahografit)"
+
+msgid "Weeks in:"
+msgstr "Javët në:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Java zgjat nga e hëna 00:00 deri të dielën 24:00 në këtë zonë kohore. Tahografi regjistron në UTC dhe Rregullorja nuk përcakton zonë kohore: një rezultat pranë fillimit ose fundit të një jave mund të ndryshojë."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "“{name}” nuk është zonë kohore që analiza e njeh. Zgjidhni një nga lista ose shkruani një emër IANA si Europe/Rome. Javët vazhdojnë të numërohen në {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Zona kohore e ruajtur herën e fundit, “{name}”, nuk njihet në këtë kompjuter: javët numërohen në UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Javët të numëruara në {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} orë"
 

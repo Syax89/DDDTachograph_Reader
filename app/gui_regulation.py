@@ -4,7 +4,7 @@ The window shows the analysis the CLI (``--rules``) and the exports run,
 :func:`core.analysis.regulation_561.analyse_result`, never a check of its own:
 
 * :func:`analyse` runs it (the load thread calls it, and again when the
-  transport type changes);
+  transport type or the time zone of the weeks changes);
 * :func:`place` puts each result on one row of the Daily Activities table: the
   last day of its period (a week or two weeks included), or the nearest
   earlier day the file has when that day has no row;
@@ -19,6 +19,7 @@ Every text here was agreed with DDD Normativa (``testi-gui-P2-P5.md``, P-5);
 a change of wording goes through them first.
 """
 import logging
+import zoneinfo
 from datetime import datetime, timedelta, timezone
 
 from app.i18n import _
@@ -34,18 +35,90 @@ TO_BE_CHECKED = r561.STATUS_INDETERMINATE
 TRANSPORTS = (None, r561.TRANSPORT_GOODS, r561.TRANSPORT_PASSENGER)
 
 
+#: The time zone the weeks are counted in unless the user chooses another (F05).
+UTC = "UTC"
+#: The rules whose result depends on where a week starts (art. 6(1) extensions,
+#: 6(2), 6(3), 8(6)): their explanation says which time zone counted the weeks.
+WEEK_RULES = frozenset({r561.RULE_DAILY_EXTENSIONS, r561.RULE_WEEKLY_DRIVING,
+                        r561.RULE_FORTNIGHTLY_DRIVING, r561.RULE_WEEKLY_REST_TWO_WEEKS})
+
+
 # ── The analysis ─────────────────────────────────────────────────────────────
-def analyse(data, transport=None):
+def analyse(data, transport=None, zone=UTC):
     """The report of ``analyse_result`` for a parsed file, or ``None`` if it fails.
 
-    The same call as ``cli --rules [--transport]``. A failure is logged and
-    leaves the window without results rather than stopping the load.
+    The same call as ``cli --rules [--transport] [--week-timezone]``. A failure
+    is logged and leaves the window without results rather than stopping the
+    load. *zone* is checked before (:func:`checked_zone`).
     """
     try:
-        return r561.analyse_result(data, transport=transport)
+        return r561.analyse_result(data, transport=transport, week_timezone=zone)
     except Exception:
         _log.exception("Regulation 561/2006 analysis failed")
         return None
+
+
+def checked_zone(name):
+    """*name* as the analysis takes it (``"UTC"`` or an IANA name), or ``ValueError``.
+
+    The analysis's own check (the CLI's too): an unknown name, or one the
+    machine has no time zone data for, is refused, never replaced by UTC.
+    """
+    text = name.strip() if isinstance(name, str) else name
+    if text in (UTC, zone_names()[0]):
+        return UTC
+    return r561._Zone(text).name
+
+
+def zone_names():
+    """The menu's entries: UTC first, then the European IANA zones.
+
+    Any other IANA name can be typed in the menu.
+    """
+    try:
+        known = zoneinfo.available_timezones()
+    except Exception:           # no time zone data at all: UTC, and typing
+        known = set()
+    europe = sorted(name for name in known if name.startswith("Europe/"))
+    return (_("UTC (tachograph time)"), *europe)
+
+
+def zone_display(name):
+    """What the menu shows for *name*."""
+    return zone_names()[0] if name == UTC else name
+
+
+def zone_label():
+    return _("Weeks in:")
+
+
+def zone_tip():
+    return _("The week runs from Monday 00:00 to Sunday 24:00 in this time zone. "
+             "The tachograph records UTC and the Regulation does not name a time "
+             "zone: a result near the start or end of a week can differ.")
+
+
+def zone_error(name, current):
+    """The message beside the menu when *name* is not a time zone; *current* stays."""
+    return _("“{name}” is not a time zone the analysis knows. Choose one from the "
+             "list, or type an IANA name such as Europe/Rome. The weeks are still "
+             "counted in {zone}.").format(name=name, zone=current)
+
+
+def saved_zone_error(name):
+    """The message when the time zone saved last time cannot be used here."""
+    return _("The time zone saved last time, “{name}”, is not known on this "
+             "computer: the weeks are counted in UTC.").format(name=name)
+
+
+def zone_line(found, zone):
+    """"Weeks counted in …" when a result of *found* depends on the weeks, else ``None``.
+
+    The line is there with UTC too, so that nobody reads the weeks as local time.
+    """
+    if not any(f.get("rule") in WEEK_RULES for f in found or []):
+        return None
+    return _("Weeks counted in {zone}.").format(zone=zone)
 
 
 def is_analysed(report):

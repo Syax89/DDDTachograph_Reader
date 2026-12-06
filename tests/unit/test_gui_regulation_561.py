@@ -321,9 +321,9 @@ def test_the_load_thread_runs_the_analysis(explorer, monkeypatch):
     threads = []
     real = reg.analyse
 
-    def spy(parsed, transport=None):
+    def spy(parsed, transport=None, zone=reg.UTC):
         threads.append(threading.current_thread())
-        return real(parsed, transport)
+        return real(parsed, transport, zone)
     monkeypatch.setattr(reg, "analyse", spy)
     worker = threading.Thread(target=explorer._parse_worker, args=("/tmp/x.ddd",))
     worker.start()
@@ -557,9 +557,9 @@ def test_choosing_a_transport_analyses_again_off_the_window_thread(explorer, mon
     threads = []
     real = reg.analyse
 
-    def spy(parsed, transport=None):
+    def spy(parsed, transport=None, zone=reg.UTC):
         threads.append(threading.current_thread())
-        return real(parsed, transport)
+        return real(parsed, transport, zone)
     monkeypatch.setattr(reg, "analyse", spy)
     menu = explorer._transport_menu
     menu.current(1)
