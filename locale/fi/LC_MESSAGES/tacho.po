@@ -3047,3 +3047,12 @@ msgstr "Ohjelma ei arvioi alla lueteltuja kohtia."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Ohjelma tarkistaa asetuksen (EY) N:o 561/2006 ajo- ja lepoaikarajat kuljettajakortille tallennetuista tiedoista. Jos jokin alla luetelluista kohdista voisi muuttaa tulosta, tulos näytetään tilassa ”Tarkistettava” eikä rikkomuksena."
+
+msgid "Pseudonymise personal data"
+msgstr "Pseudonymisoi henkilötiedot"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Tiedosto on pseudonymisoitu, ei anonymisoitu: nimet, korttien numerot, rekisterikilvet, VIN ja sarjanumerot on korvattu paikkamerkeillä, mutta päivämäärät ja toiminnot voivat yhä tunnistaa henkilön."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Pseudonymisoitua vientiä ei kirjoitettu: yhtä henkilötietoa ei voitu korvata. Tiedostoa ei tallennettu."

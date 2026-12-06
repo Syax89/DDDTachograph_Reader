@@ -258,6 +258,37 @@ Where they are: in the **PDF**, the legal notice is on the cover and a short lin
 
 **Period report** (`--period-report`, see the [CLI Guide](cli_guide.md#period-report-per-driver--vehicle-and-month)): the numbers of infringements and indeterminate results are indicative, and every output says so. The terminal table ends with the line *561 counts: Indicative only; not a legal determination.* The `.csv` file has its header in the first row and the data after it, then a blank row, then the same line and the legal notice as two label/text rows. The `.xlsx` file keeps the table alone on the *Period report* sheet; the notes are on a *Notes* sheet and as comments on the two 561 column headings.
 
+## Pseudonymised Export
+
+Tick **Pseudonymise personal data** at the top of the **Export** menu before
+choosing PDF, Excel, CSV or JSON when the report goes to someone who must not
+learn who the driver is (a consultant, a trainer, a support request). The file
+then holds placeholders instead of the personal values, numbered in the order
+they appear, so the records of one card or one vehicle still go together:
+
+| Original | Placeholder |
+|----------|-------------|
+| Names of drivers and cardholders | `Driver 1`, `Driver 2`… |
+| Card numbers (driver, company, workshop, control) | `CARD-0001`… |
+| Driving licence number | `LICENCE-0001` |
+| Plates and VINs | `PLATE-0001`, `VIN-0001` |
+| Serial numbers of the vehicle unit, motion sensor, GNSS facility, remote communication module, card chip, seals | `VU-0001`, `SENSOR-0001`, `GNSS-0001`, `RCM-0001`, `ICC-0001`, `SEAL-0001` |
+| Company and workshop names | `Company 1`, `Workshop 1` |
+
+The birth date, addresses, GNSS coordinates, the file's name and hash, and the
+raw bytes (certificates, signatures, raw tags) are removed. Activities, events,
+faults, speeds, distances, calibrations and manufacturer codes stay. The
+proposed file name is `export_pseudonymised_<date>`, never the name of the
+.ddd, which often contains a name, a card number or a plate.
+
+The placeholders are not hashes and no key is kept, so the file cannot be
+turned back. It is a **pseudonymisation, not an anonymisation**: dates and
+activities can still identify a person. The file says so on its first lines.
+Before anything is written, the copy is searched for every original value,
+also without spaces, in another case, as a card number without its indexes or
+as hexadecimal; if one is left the export stops and no file is saved. GPX and
+KML are greyed out while the option is on: a route identifies a person.
+
 ---
 
 ## Choosing the Right Format

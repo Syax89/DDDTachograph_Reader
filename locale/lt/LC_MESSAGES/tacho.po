@@ -3049,3 +3049,12 @@ msgstr "Programa nevertina toliau nurodytų punktų."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Programa tikrina Reglamento (EB) Nr. 561/2006 vairavimo ir poilsio ribas pagal vairuotojo kortelėje užregistruotus duomenis. Jei kuris nors iš toliau nurodytų punktų galėtų pakeisti rezultatą, rezultatas rodomas kaip „Reikia patikrinti“, o ne kaip pažeidimas."
+
+msgid "Pseudonymise personal data"
+msgstr "Pseudonimizuoti asmens duomenis"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Failas pseudonimizuotas, o ne anonimizuotas: vardai, kortelių numeriai, valstybiniai numeriai, VIN ir serijos numeriai pakeisti žymenimis, tačiau datos ir veiklos vis dar gali identifikuoti asmenį."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Pseudonimizuotas eksportas neįrašytas: nepavyko pakeisti vienos asmeninės reikšmės. Joks failas neįrašytas."

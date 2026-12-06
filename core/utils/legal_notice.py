@@ -28,6 +28,8 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
+from core.utils import pseudonymise
+
 #: One sentence for page footers.
 SHORT_NOTICE = "Not official control software · no legal value"
 
@@ -207,7 +209,15 @@ def download_interval_notes(data) -> list[str]:
 
 
 def legal_notice_rows(data) -> list[tuple[str, str]]:
-    """``(label, text)`` rows every export writes: the notice, the limits, any interval note."""
+    """``(label, text)`` rows every export writes: the notice, the limits, any interval note.
+
+    A pseudonymised copy (:mod:`core.utils.pseudonymise`) also gets its note,
+    second, under :data:`pseudonymise.LABEL`.
+    """
     rows = [(LABEL_NOTICE, LEGAL_NOTICE), (LABEL_LIMITS, DOWNLOAD_LIMITS_NOTE)]
     rows += [(LABEL_INTERVAL, note) for note in download_interval_notes(data)]
+    if pseudonymise.is_pseudonymised(data):
+        # Right after the notice: a reader must know at once that the names and
+        # numbers are placeholders (F03).
+        rows.insert(1, (pseudonymise.LABEL, pseudonymise.NOTE))
     return rows

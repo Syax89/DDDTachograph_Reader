@@ -3053,3 +3053,12 @@ msgstr "Ní dhéanann an ríomhchlár measúnú ar na pointí thíos."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Seiceálann an ríomhchlár teorainneacha tiomána agus scíthe Rialachán (CE) Uimh. 561/2006 ar na sonraí a taifeadadh ar an gcárta tiománaí. I gcás go bhféadfadh ceann de na pointí thíos toradh a athrú, taispeántar an toradh mar “Le seiceáil”, ní mar shárú."
+
+msgid "Pseudonymise personal data"
+msgstr "Sonraí pearsanta a bhréagainmniú"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Tá an comhad bréagainmnithe, ní anaithnidithe: cuireadh sealbhóirí ionad ainmneacha, uimhreacha cártaí, uimhirphlátaí, VIN agus sraithuimhreacha, ach is féidir le dátaí agus gníomhaíochtaí duine a aithint fós."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Níor scríobhadh an t-easpórtáil bhréagainmnithe: níorbh fhéidir luach pearsanta a athsholáthar. Níor sábháladh aon chomhad."

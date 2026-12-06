@@ -225,6 +225,14 @@ class ShellMixin:
                               background=WHITE, foreground=TEXT_PRIMARY,
                               activebackground=ACCENT, activeforeground=WHITE,
                               borderwidth=0)
+        # F03: an option for the whole menu, so it comes first. With it on,
+        # every report replaces the personal values with placeholders, and
+        # the two map formats are greyed out (a route identifies a person).
+        self._pseudonymise_var = tk.BooleanVar(master=self, value=False)
+        export_menu.add_checkbutton(label=_("Pseudonymise personal data"),
+                                    variable=self._pseudonymise_var,
+                                    command=self._toggle_pseudonymise)
+        export_menu.add_separator()
         export_menu.add_command(label=_("PDF (.pdf)"), command=self._export_pdf)
         export_menu.add_command(label=_("Excel (.xlsx)"), command=self._export_excel)
         export_menu.add_command(label=_("CSV (.csv)"), command=self._export_csv)
@@ -232,6 +240,8 @@ class ShellMixin:
         export_menu.add_separator()
         export_menu.add_command(label=_("GPX (.gpx)"), command=self._export_gpx)
         export_menu.add_command(label=_("KML (.kml)"), command=self._export_kml)
+        self._export_menu = export_menu
+        self._map_export_entries = (export_menu.index("end") - 1, export_menu.index("end"))
         self.btn_export["menu"] = export_menu
         self.btn_export.pack(side=tk.LEFT, padx=(0, 14))
         # The Help entry point for the platforms without a menu bar. It is the

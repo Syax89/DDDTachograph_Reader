@@ -145,6 +145,7 @@ a = Analysis(
         'core.utils.load_trace',
         'core.utils.logger',
         'core.utils.manufacturer_codes',
+        'core.utils.pseudonymise',
         'core.utils.report_format',
         'core.utils.tag_defs',
         'core.utils.version',
