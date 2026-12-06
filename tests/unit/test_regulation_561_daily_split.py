@@ -76,6 +76,20 @@ def test_unrecorded_time_that_no_reading_can_use_leaves_the_infringement(transpo
     assert (found["status"], found["reasons"]) == (STATUS_INFRINGEMENT, [])
 
 
+#: Found by an independent review. A reduced weekly rest joined from 11 h recorded and 13 h
+#: unrecorded: read as 9 h 59 min of work and 3 h 1 min of rest, it makes the 9 h rest after
+#: it a regular one (3 h + 9 h), and no fourth reduced rest is counted.
+CASE_JOINED_WEEKLY_REST = ([("WORK", 60), ("REST", 2880)] + DUTY
+                           + [("REST", 660), ("UNKNOWN", 780), ("DRIVE", 60), ("REST", 540)]
+                           + (DUTY + [("REST", 540)]) * 3 + DUTY + [("REST", 2880), ("REST", 270)])
+
+
+@pytest.mark.parametrize("transport", TRANSPORTS)
+def test_a_reduced_weekly_rest_joined_from_unrecorded_time_is_read_again(transport):
+    (found,) = _reduced(CASE_JOINED_WEEKLY_REST, transport)
+    assert (found["status"], found["reasons"]) == (STATUS_INDETERMINATE, [r561.REASON_SPLIT_DAILY_REST])
+
+
 @pytest.mark.parametrize("transport", TRANSPORTS)
 def test_unrecorded_time_after_a_recorded_weekly_rest_does_not_count(transport):
     """The count between two recorded weekly rests depends on nothing outside them."""

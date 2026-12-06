@@ -1596,9 +1596,9 @@ class _DailySplitReading:
     only if every such reading still counts a fourth reduced rest at that rest.
 
     Only the time that can change the count at that rest is read again: from the
-    last weekly rest of 24 h or more before it (read as rest whole, whatever
-    unrecorded time it holds: a reset is what helps the driver most; this
-    leaves some clearing readings untried, not any false one) to a day after it.
+    last weekly rest before it that no reading can undo (see :meth:`_find_anchors`;
+    one of 45 h or more is read as rest whole, whatever unrecorded time it holds, which
+    can leave a clearing reading untried, never a false one) to a day after it.
     Each other unrecorded period in it is read as rest, as not rest, or with one
     activity of one minute inside it (or one activity from one end to a point), at the
     points where a rest reaches 3 h, 9 h, 11 h or 24 h with its neighbours. Too many
@@ -1617,11 +1617,29 @@ class _DailySplitReading:
         self._budget = _DAILY_SPLIT_BUDGET
 
     def _find_anchors(self):
-        """The rests of 24 h or more of the favourable reading: weekly rests, read as rest whole."""
+        """The rests of 24 h or more of the favourable reading that no reading can undo.
+
+        A recorded one is a weekly rest in every reading. One that holds unrecorded time
+        counts only from 45 h on, and is read as rest whole (:meth:`_pinned`): a regular
+        weekly rest is long enough that no cut of its unrecorded time is likely to
+        help, and a reset is what helps the driver most. A reduced one, joined from
+        unrecorded time, is read again like any other rest.
+        """
         segments, _, bridges = _interpret(self.timeline, favourable=True)
-        weekly = REDUCED_WEEKLY_REST_MIN * 60
+        unknown = [(s, e) for s, e, k in self.timeline.segments if k == UNKNOWN]
+        starts = [s for s, _ in unknown]
+
+        def touches(a, b):
+            for k in range(max(bisect_right(starts, a) - 1, 0), len(unknown)):
+                if unknown[k][0] >= b:
+                    break
+                if unknown[k][1] > a:
+                    return True
+            return False
+
         self._anchors = [(r.start, r.end) for r in _rest_runs(segments, bridges, self.t0, self.t1)
-                         if r.length >= weekly]
+                         if r.length >= REDUCED_WEEKLY_REST_MIN * 60
+                         and (r.length >= REGULAR_WEEKLY_REST_MIN * 60 or not touches(r.start, r.end))]
         self._anchor_starts = [s for s, _ in self._anchors]
         self._anchor_ends = [e for _, e in self._anchors]
 
@@ -1653,7 +1671,7 @@ class _DailySplitReading:
         left = sorted(c for c in left if 0 < c < length)
         right = sorted(c for c in right if 0 < c < length)
         if small:
-            left, right = left[:6], right[:6]
+            left, right = left[:2], right[:2]   # the 3 h points
         for c in left:                          # rest, one minute of activity, rest
             if c + gap < length:
                 options.append([(start, start + c, REST), (start + c, start + c + gap, WORK),
@@ -1662,11 +1680,10 @@ class _DailySplitReading:
             if c + gap < length:
                 options.append([(start, end - c - gap, REST), (end - c - gap, end - c, WORK),
                                 (end - c, end, REST)])
-        if not small:
-            for c in left:                      # rest, then activity to the end
-                options.append([(start, start + c, REST), (start + c, end, WORK)])
-            for c in right:                     # activity, then rest to the end
-                options.append([(start, end - c, WORK), (end - c, end, REST)])
+        for c in left:                          # rest, then activity to the end
+            options.append([(start, start + c, REST), (start + c, end, WORK)])
+        for c in right:                         # activity, then rest to the end
+            options.append([(start, end - c, WORK), (end - c, end, REST)])
         return options
 
     def stretch(self, raw):
