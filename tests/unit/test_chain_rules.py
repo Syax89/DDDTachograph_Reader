@@ -325,3 +325,38 @@ def test_a_g2_vu_with_current_certificates_still_verifies(tmp_path):
     from app.engine import TachoParser
     result = TachoParser.from_bytes(data, name="x.ddd", trust_dir=trust_dir).parse()
     assert str(result["metadata"]["integrity_check"]).startswith("Verified")
+
+
+# ── one place for the roles: the top-level keys of a VU ──────────────────────
+
+def _parse_vu(identity, data, tmp_path):
+    from app.engine import TachoParser
+    trust_dir = V.write_test_roots(identity, str(tmp_path / "roots"))
+    return TachoParser.from_bytes(data, name="x.ddd", trust_dir=trust_dir).parse()
+
+
+def test_a_g2_vu_reports_its_roles_at_the_top_level_too(tmp_path):
+    identity, data = _g2_vu()
+    result = _parse_vu(identity, data, tmp_path)
+    sv_roles = result["signature_verification"]["certificate_roles"]
+    assert result["certificate_roles"] == sv_roles == {
+        "msca": "Member State CA", "vu": "vehicle unit (sign)"}
+    assert "certificate_chain_problems" not in result
+    assert result["metadata"]["integrity_check"] == "Verified (VU Chain)"
+
+
+def test_a_broken_g2_vu_link_reports_its_problems_at_the_top_level_too(tmp_path):
+    identity, data = _g2_vu(msca=g2_cha(19))
+    result = _parse_vu(identity, data, tmp_path)
+    assert result["certificate_roles"]["msca"] == "vehicle unit (sign)"
+    assert result["certificate_chain_problems"] == \
+        result["signature_verification"]["chain_problems"]
+    assert result["certificate_chain_problems"][0].startswith(
+        "the MSCA certificate is for a vehicle unit (sign)")
+
+
+def test_a_g1_vu_keeps_the_roles_of_its_own_chain(tmp_path):
+    identity = V.g1_vu_identity()
+    data = V.g1_vu_download(identity)
+    result = _parse_vu(identity, data, tmp_path)
+    assert result["certificate_roles"] == {"msca": "not stated", "vu": "vehicle unit"}
