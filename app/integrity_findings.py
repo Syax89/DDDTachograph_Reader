@@ -94,7 +94,7 @@ def technical_reason(data):
     if meta.get("is_vu") is True:
         sv_ok = sv.get("all_treps_valid") is True
         vu_chain_ok = sv.get("msca_to_vu") is True
-        if integrity == "Invalid Certificate Chain":
+        if integrity.startswith("Invalid Certificate Chain"):
             return "Certificate chain invalid"
         if integrity.startswith("Error") or meta.get("parse_error"):
             return "Verification error"

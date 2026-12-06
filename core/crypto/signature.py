@@ -7,6 +7,9 @@ import datetime
 import logging
 import os
 
+from core.crypto.chain_rules import (
+    authority_problem, expected_roles, g1_fields, issuer_problem, judge_undated, role_problem,
+    role_report)
 from core.utils.constants import looks_like_g2_certificate
 
 
@@ -23,6 +26,7 @@ def _get_tbs_bytes(cert):
         return cert.tbs_precertificate_bytes
     except AttributeError:
         return cert.public_bytes(serialization.Encoding.DER)
+
 
 class SignatureValidator:
     """
@@ -52,6 +56,10 @@ class SignatureValidator:
         # actually validated, so consumers attribute per-generation trust to the
         # real chain rather than to the raw certificate's leading byte.
         self.last_chain_generation = None
+        #: Issuer/role problems and stated roles of the last chain (F04).
+        self.last_chain_problems = []
+        self.last_chain_roles = {}
+        self._chain_holder = "card"
         
         self._load_root_certificates()
 
@@ -235,7 +243,8 @@ class SignatureValidator:
             "valid_to": not_after.isoformat(),
         }
         if verification_time is None:
-            return result
+            # F04: no date in the file; a start after today is still judged.
+            return judge_undated(result, not_before)
         if verification_time.tzinfo is None:
             verification_time = verification_time.replace(tzinfo=datetime.timezone.utc)
         else:
@@ -306,13 +315,22 @@ class SignatureValidator:
             return False
 
     def validate_tacho_chain(self, card_cert_raw, msca_cert_raw, erca_key_id=None,
-                             verification_time=None):
+                             verification_time=None, holder="card"):
         """
         Validates the full chain: ERCA -> MSCA -> Card.
         Returns (is_valid, card_public_key)
+
+        *holder* is what the end certificate certifies: ``"card"`` or, for the
+        certificates of a generation-1 vehicle-unit download, ``"vu"``. Its
+        stated role (CHA) must match (core.crypto.chain_rules); a role or an
+        issuer reference that does not match returns ``"Invalid Certificate
+        Chain (<reason>)"`` and ``last_chain_problems`` lists the reasons.
         """
         self.last_chain_temporal_validity = {}
         self.last_chain_generation = None
+        self.last_chain_problems = []
+        self.last_chain_roles = {}
+        self._chain_holder = holder
         if not card_cert_raw or not msca_cert_raw:
             self.logger.warning("Certificate chain is missing a card or MSCA certificate")
             return False, None
@@ -614,6 +632,23 @@ class SignatureValidator:
                 self.logger.warning("G1 card certificate unwrap FAILED under MSCA key")
                 return False, None
 
+            # Issuer reference and role at each link (core.crypto.chain_rules).
+            holder = getattr(self, "_chain_holder", "card")
+            label = "VU" if holder == "vu" else "card"
+            card_car, card_cha, _card_chr = g1_fields(card_content)
+            _msca_car, msca_cha, msca_chr = g1_fields(msca_content)
+            self.last_chain_roles = {"msca": role_report(msca_cha, 1),
+                                     label.lower(): role_report(card_cha, 1)}
+            problems = [p for p in (
+                issuer_problem(card_car, msca_chr, label, "MSCA"),
+                role_problem(card_cha, 1, expected_roles("vu" if holder == "vu" else "card", 1), label),
+                authority_problem(msca_cha, 1),
+            ) if p]
+            if problems:
+                self.last_chain_problems = problems
+                self.logger.warning("G1 certificate chain: %s", "; ".join(problems))
+                return "Invalid Certificate Chain (" + "; ".join(problems) + ")", None
+
             # The recovered content carries the certificate dates (EOV). They
             # are reported, not judged: whether an expired G1 chain should fail
             # closed like the G2 one is a separate policy question.
@@ -723,6 +758,22 @@ class SignatureValidator:
         if msca_pub is None or card_pub is None:
             self.logger.warning("G2 CVC: could not extract public keys")
             return False, None
+
+        # Issuer reference and role at each link (core.crypto.chain_rules):
+        # checked before the signature, a valid signature does not make a
+        # certificate of another role or issuer the one the chain claims.
+        self.last_chain_roles = {"msca": role_report(msca_cvc.get("cha"), 2),
+                                 "card": role_report(card_cvc.get("cha"), 2)}
+        problems = [p for p in (
+            issuer_problem(card_cvc.get("car"), msca_cvc.get("chr"), "card", "MSCA"),
+            # The chain ends in the CardSign certificate (C101): a signing role.
+            role_problem(card_cvc.get("cha"), 2, expected_roles("card", 2), "card"),
+            authority_problem(msca_cvc.get("cha"), 2),
+        ) if p]
+        if problems:
+            self.last_chain_problems = problems
+            self.logger.warning("G2 CVC certificate chain: %s", "; ".join(problems))
+            return "Invalid Certificate Chain (" + "; ".join(problems) + ")", None
 
         if not verify_cvc_chain_link(card_cvc, msca_pub, msca_hash):
             self.logger.warning("G2 CVC MSCA→Card link FAILED")

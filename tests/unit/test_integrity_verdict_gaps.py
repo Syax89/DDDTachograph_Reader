@@ -45,7 +45,7 @@ def _bare_parser():
 
 
 def _stub_chain(parser, monkeypatch, status, pubkey=None, temporal=None):
-    def fake(card, msca, verification_time=None):
+    def fake(card, msca, verification_time=None, holder="card"):
         parser.validator.last_chain_temporal_validity = dict(temporal or {})
         parser.validator.last_chain_generation = "G2"
         return status, pubkey
