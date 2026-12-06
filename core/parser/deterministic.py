@@ -930,7 +930,12 @@ class DeterministicParser:
             "generation": dec.generation if dec else "Unknown",
             "data_hex": present.hex() if len(present) <= 128 else f"{present[:128].hex()}...",
         })
-        decoded = self.decode_cut_record(tag, dtype, present, declared, pos)
+        before = self._results_digest()
+        self.decode_cut_record(tag, dtype, present, declared, pos)
+        # "Decoded" means the results changed (a record added, or fields
+        # merged into one already there), not only that a decoder ran: a cut
+        # record that yields nothing stays unsigned bytes.
+        decoded = self._results_digest() != before
         cut["records_decoded"] = decoded
         # Kept with the other top-level records so the signature-coverage
         # check sees decoded data that no signature covers.
@@ -939,6 +944,12 @@ class DeterministicParser:
             "decoded": decoded, "truncated": True,
             "digest": hashlib.sha256(present).hexdigest()})
         return True
+
+    def _results_digest(self) -> str:
+        """Digest of the results, to tell whether a decoder changed them."""
+        import json
+        text = json.dumps(self.results, sort_keys=True, default=repr)
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
     def decode_cut_record(self, tag: int, dtype: Optional[int], present: bytes,
                           declared_length: int, offset: Optional[int] = None) -> bool:

@@ -20,10 +20,12 @@ from core.decoders.common import (parse_cut_cyclic_buffer_activities,
                                   parse_cyclic_buffer_activities)
 from core.parser.truncation import complete_records, layout_of
 from core.registry.registry import DecoderRegistry
-from core.utils.report_format import (VERDICT_VERIFIED, _parse_state_rows,
-                                      integrity_verdict)
+from core.utils.report_format import (VERDICT_UNVERIFIED, VERDICT_VERIFIED,
+                                      _parse_state_rows, integrity_verdict)
 from tests.unit.card_crypto import (g1_cert_records, g1_core_payloads, g1_identity,
-                                    parse_bytes, signed_pairs, stap, trust_store)
+                                    g2_cert_records, g2_core_payloads, parse_bytes,
+                                    signed_pairs, stap, trust_store,
+                                    trusted_root_and_msca)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MOCK_DIR = os.path.join(ROOT, "tests", "mock_data")
@@ -278,6 +280,114 @@ def test_a_signed_card_cut_short_is_never_verified(g1_ids, what, tail, keep):
     assert efv.get("unsigned_bytes") or efv.get("unsigned_records") or efv.get("missing_core_efs"), what
 
 
+# ── a cut copy of a signed EF: its records are unsigned data ─────────────────
+#
+# A card whose EFs all verify gets, at its end, a second record of an EF it
+# already holds signed (same tag and type byte), cut short, whose complete
+# records carry made-up values. Those records are decoded (they lie before the
+# cut) but nothing signs them: the signed copy signs itself, and the cut
+# record's own signature would follow it. They must count as unsigned data, so
+# the card reads "Unverified (Unsigned Data: …)", never verified or partial.
+
+_TS = 1_700_000_000
+
+
+def _fake_activity(distance=777):
+    """Driver_Activity_Data: pointers + one day of `distance` km, more slots declared."""
+    changes = struct.pack(">HH", 0x0000, (3 << 11) | 480)
+    day = struct.pack(">HHI", 0, 12 + len(changes), _TS) + struct.pack(">HH", 1, distance) + changes
+    present = struct.pack(">HH", 0, 0) + day
+    return present, len(present) + 200
+
+
+def _fake_vehicles(size):
+    """Vehicles_Used: pointer + one vehicle 'FAKE999', three records declared."""
+    record = ((1000).to_bytes(3, "big") + (1777).to_bytes(3, "big")
+              + struct.pack(">II", _TS, _TS + 3600) + bytes([0x1A]) + b"\x01"
+              + b"FAKE999".ljust(13, b" ") + struct.pack(">H", 1))
+    record = record.ljust(size, b"Z")
+    present = struct.pack(">H", 0) + record + bytes(5)
+    return present, 2 + 3 * size
+
+
+def _fake_vehicle_units():
+    """VehicleUnits_Used: pointer + one unit with software 'FAKE', five declared."""
+    present = struct.pack(">H", 0) + struct.pack(">IBB", _TS, 0xA1, 0) + b"FAKE" + bytes(3)
+    return present, 2 + 5 * 10
+
+
+def _cut_record(tag, dtype, present, declared):
+    return struct.pack(">HBH", tag, dtype, declared) + present
+
+
+@pytest.fixture(scope="module")
+def g2_ids():
+    return trusted_root_and_msca()
+
+
+def _signed(generation, g1_ids, g2_ids):
+    if generation == 1:
+        data = (g1_cert_records(g1_ids["card_cert"], g1_ids["msca_cert"])
+                + signed_pairs(g1_core_payloads(), g1_ids["card_key"], 1))
+        return data, 0x00, lambda d: _parse_signed(g1_ids, d)
+    return _signed_with(g1_ids, g2_ids, {})
+
+
+@pytest.mark.parametrize("generation", [1, 2])
+def test_the_signed_cards_verify_before_anything_is_added(generation, g1_ids, g2_ids):
+    data, _dtype, parse = _signed(generation, g1_ids, g2_ids)
+    assert parse(data)["metadata"]["integrity_check"] == "Verified"
+
+
+@pytest.mark.parametrize("generation, tag", [
+    (1, 0x0504), (1, 0x0505), (1, 0x0523),
+    (2, 0x0504), (2, 0x0505), (2, 0x0523),
+])
+def test_a_cut_copy_of_a_signed_ef_is_unsigned_data(generation, tag, g1_ids, g2_ids):
+    data, dtype, parse = _signed(generation, g1_ids, g2_ids)
+    if tag == 0x0504:
+        present, declared = _fake_activity()
+    elif tag == 0x0505:
+        present, declared = _fake_vehicles(31 if generation == 1 else 48)
+    else:
+        present, declared = _fake_vehicle_units()
+    result = parse(data + _cut_record(tag, dtype, present, declared))
+    meta = result["metadata"]
+    integrity = meta["integrity_check"]
+    efv = result["ef_signature_verification"]
+    where = (generation, hex(tag), integrity)
+
+    assert meta["truncated_record"]["tag"] == f"0x{tag:04X}", where
+    assert integrity_verdict(result) != VERDICT_VERIFIED, where
+    # the signed copy itself still verifies: the problem is the extra record
+    # (a generation-1 card holds no VehicleUnits_Used)
+    signed = {(e["tag"], e["gen"]): e["status"] for e in efv["ef_results"]}
+    if (generation, tag) != (1, 0x0523):
+        assert signed[(f"0x{tag:04X}", f"G{generation}")] == "verified", where
+    if meta["truncated_record"]["records_decoded"]:
+        assert integrity_verdict(result) == VERDICT_UNVERIFIED, where
+        assert integrity.startswith(f"Unverified (Unsigned Data: 0x{tag:04X})"), where
+        cut = [r for r in efv["unsigned_records"] if r.get("truncated")]
+        assert [r["tag"] for r in cut] == [f"0x{tag:04X}"], where
+    else:
+        # nothing decoded (a generation-2 EF under the generation-1 type
+        # byte): no record of it is shown, its bytes are unsigned bytes and
+        # the card reads partial, as with any bytes outside the signed EFs
+        assert (generation, tag) == (1, 0x0523), where
+        assert not result.get("vehicle_units"), where
+        assert efv["unsigned_bytes"] > 0, where
+        assert integrity.startswith("Partial ("), where
+
+
+def test_the_made_up_values_are_shown_only_as_unsigned_data(g1_ids, g2_ids):
+    data, dtype, parse = _signed(1, g1_ids, g2_ids)
+    present, declared = _fake_activity(777)
+    result = parse(data + _cut_record(0x0504, dtype, present, declared))
+    assert 777 in [day.get("day_distance_km") for day in result["activities"]]
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
+    assert "Unsigned Data: 0x0504" in result["metadata"]["integrity_check"]
+
+
 # ── what the reports say ─────────────────────────────────────────────────────
 
 def test_the_summary_rows_and_findings_name_the_cut(tmp_path):
@@ -298,3 +408,35 @@ def test_the_file_structure_shows_the_complete_records_of_the_cut_record(tmp_pat
     cut = [u for u in units if u.tag == "EF 0x0504"]
     assert len(cut) == 1 and cut[0].end == len(data)
     assert len(cut[0].content()["activities"]) == 1
+
+
+def test_a_cut_record_that_only_adds_fields_to_a_signed_record_is_unsigned(g1_ids, g2_ids):
+    """A decoder may merge into a record already shown: Places adds the GNSS
+    fields of a later copy to the record with the same time and type, without
+    adding a record. That counts as decoded too, so the card is unverified."""
+    place = struct.pack(">IBBB", _TS, 0, 0x1A, 0) + (1000).to_bytes(3, "big")
+    # the signed EF: pointer (1) + the 10-byte PlaceRecord, no position
+    data, dtype, parse = _signed_with(g1_ids, g2_ids, {0x0506: b"\x00" + place})
+    whole = parse(data)
+    assert whole["metadata"]["integrity_check"] == "Verified"
+    assert len(whole["places"]) == 1 and "latitude" not in whole["places"][0]
+    gnss = struct.pack(">IB", _TS, 1) + (45041).to_bytes(3, "big", signed=True) \
+        + (9125).to_bytes(3, "big", signed=True)
+    # the cut copy: pointer (2) + the same place with a position; three declared
+    present = struct.pack(">H", 0) + place + gnss + bytes(4)
+    result = parse(data + _cut_record(0x0506, dtype, present, 2 + 3 * 21))
+    assert len(result["places"]) == 1 and "latitude" in result["places"][0]
+    assert result["metadata"]["truncated_record"]["records_decoded"] is True
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
+    assert "Unsigned Data: 0x0506" in result["metadata"]["integrity_check"]
+
+
+def _signed_with(g1_ids, g2_ids, payloads):
+    erca_cert, identity = g2_ids
+    data = (g2_cert_records(identity["card_cert"], identity["msca_cert"])
+            + signed_pairs({**g2_core_payloads(), **payloads}, identity["card_key"], 2))
+
+    def parse(d):
+        with trust_store(g2_erca_cert=erca_cert) as certs_dir:
+            return parse_bytes(d, certs_dir)[1]
+    return data, 0x02, parse
