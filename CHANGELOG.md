@@ -103,9 +103,12 @@
 - **Issuer and role at each link of a certificate chain (F04).** A
   certificate must name the authority that verifies it (its CAR equals the
   issuer's CHR, Annex IC Appendix 11 CSM_138) and state the role it is used
-  for (CHA, CSM_141): a card certificate a card, a vehicle-unit certificate a
-  vehicle unit, a generation-2 MSCA a Member State CA, a generation-1 MSCA no
-  end-entity role. A valid signature on a certificate of another issuer or
+  for (CHA, CSM_141; Appendix 1 2.67 as amended by Reg. (EU) 2018/502): the
+  signing certificates the chains end in state driver/workshop card (sign)
+  17/18, control/company/manufacturing card 3/4/5 or vehicle unit (sign) 19
+  in generation 2, a card 1-5 or a vehicle unit 6 in generation 1; an MSCA
+  states Member State CA 14 (generation 2) or Member State 0 (generation 1).
+  A valid signature on a certificate of another issuer or
   role now breaks the chain ("Invalid Certificate Chain (reason)" for a card,
   `msca_to_vu` false with `chain_problems` for a vehicle unit) instead of
   verifying. A certificate that states no role is reported as "not stated",

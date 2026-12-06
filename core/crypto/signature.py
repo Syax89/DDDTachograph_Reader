@@ -8,8 +8,8 @@ import logging
 import os
 
 from core.crypto.chain_rules import (
-    CARD_TYPES, VEHICLE_UNIT, authority_problem, g1_fields, issuer_problem, judge_undated,
-    role_problem, role_report)
+    authority_problem, expected_roles, g1_fields, issuer_problem, judge_undated, role_problem,
+    role_report)
 from core.utils.constants import looks_like_g2_certificate
 
 
@@ -641,7 +641,7 @@ class SignatureValidator:
                                      label.lower(): role_report(card_cha, 1)}
             problems = [p for p in (
                 issuer_problem(card_car, msca_chr, label, "MSCA"),
-                role_problem(card_cha, 1, VEHICLE_UNIT if holder == "vu" else CARD_TYPES, label),
+                role_problem(card_cha, 1, expected_roles("vu" if holder == "vu" else "card", 1), label),
                 authority_problem(msca_cha, 1),
             ) if p]
             if problems:
@@ -766,7 +766,8 @@ class SignatureValidator:
                                  "card": role_report(card_cvc.get("cha"), 2)}
         problems = [p for p in (
             issuer_problem(card_cvc.get("car"), msca_cvc.get("chr"), "card", "MSCA"),
-            role_problem(card_cvc.get("cha"), 2, CARD_TYPES, "card"),
+            # The chain ends in the CardSign certificate (C101): a signing role.
+            role_problem(card_cvc.get("cha"), 2, expected_roles("card", 2), "card"),
             authority_problem(msca_cvc.get("cha"), 2),
         ) if p]
         if problems:
