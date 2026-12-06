@@ -701,6 +701,11 @@ def _parse_state_rows(meta):
                                    if isinstance(t, dict))))
         if not trep.get("complete_walk", True):
             rows.append(("Structural walk", "did not reach end of file"))
+    cut = _as_dict(meta.get("truncated_record"))
+    if cut:
+        rows.append(("Download cut short",
+                     f"inside record {cut.get('tag', '?')} at offset "
+                     f"{cut.get('offset', '?')}; the records after it are missing"))
     salvaged = meta.get("salvage_recovered") or []
     if salvaged:
         rows.append(("Recovered data (low confidence)",

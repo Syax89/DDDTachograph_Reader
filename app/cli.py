@@ -595,6 +595,10 @@ def print_summary(data, file=None):
         print(f"   Available: {avail_min // 60}h {avail_min % 60}m", file=out)
         print(f"   Rest:      {rest_min // 60}h {rest_min % 60}m", file=out)
 
+    # A card download cut short inside a record (issue #55).
+    if isinstance(meta.get("truncated_record"), dict) and data.get("partial_reason"):
+        print(f"\nWarning: {data['partial_reason']}", file=out)
+
     # TREP completeness (VU only)
     trep_report = meta.get("trep_report")
     if trep_report:

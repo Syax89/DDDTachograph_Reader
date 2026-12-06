@@ -510,9 +510,44 @@ def get_cyclic_data(data, start, length, base_offset=4):
         part2 = data[base_offset : base_offset + (end_rel - buf_size)]
         return part1 + part2
 
+def _cyclic_present(ptr, length, buf_size, present, base_offset=4):
+    """True when the *length* cyclic-buffer bytes at *ptr* all lie before *present*.
+
+    *present* is the number of the EF's bytes the file holds; the bytes from
+    there to the declared end are missing (a download cut short).
+    """
+    start_rel = (ptr - base_offset) % buf_size
+    end_rel = start_rel + length
+    if end_rel <= buf_size:
+        return base_offset + end_rel <= present
+    # Wraps past the end of the buffer: needs the buffer's last byte.
+    return base_offset + buf_size <= present
+
+
 def parse_cyclic_buffer_activities(val, results):
-    if len(val) < 16:
+    """EF Driver_Activity_Data (CardDriverActivity): the cyclic day records."""
+    _walk_cyclic_activities(val, results, len(val))
+
+
+def parse_cut_cyclic_buffer_activities(present, declared_length, results):
+    """The complete day records of a DriverActivityData EF the file cuts short.
+
+    *present* holds the first bytes of an EF that declares *declared_length*
+    bytes. The cyclic buffer keeps its declared size (the pointers and the
+    wrap-around depend on it); a day record is decoded only when every byte of
+    it is present, and the walk stops at a record header that is not.
+    """
+    if len(present) >= declared_length:
+        parse_cyclic_buffer_activities(present[:declared_length], results)
         return
+    _walk_cyclic_activities(
+        bytes(present) + bytes(declared_length - len(present)), results, len(present))
+
+
+def _walk_cyclic_activities(val, results, present):
+    if len(val) < 16 or present < 4:
+        return
+    cut = present < len(val)
     try:
         buf_size = len(val) - 4
         newest_ptr = struct.unpack(">H", val[2:4])[0]
@@ -520,6 +555,8 @@ def parse_cyclic_buffer_activities(val, results):
         seen_dates = set()
         
         for _ in range(366):
+            if cut and not _cyclic_present(ptr, 8, buf_size, present):
+                break       # the header is missing: the older records cannot be reached
             header_data = get_cyclic_data(val, ptr, 8)
             if len(header_data) < 8:
                 break
@@ -530,6 +567,8 @@ def parse_cyclic_buffer_activities(val, results):
             # via prev_len (a bare `continue` here would re-read the same header
             # until the iteration budget runs out, without ever advancing).
             record_valid = not (rec_len < 14 or rec_len > 2048) and (946684800 <= ts <= 4102444800)
+            if record_valid and cut and not _cyclic_present(ptr, rec_len, buf_size, present):
+                record_valid = False    # part of the record is missing: not decoded
 
             if record_valid:
                 try:

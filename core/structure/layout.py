@@ -412,7 +412,11 @@ def _occurrences(raw_tags: dict) -> list:
                             "dtype": str(entry.get("data_type") or ""),
                             "length": int(entry.get("length") or 0),
                             "depth": int(entry.get("depth") or 0),
-                            "name": str(entry.get("tag_name") or "")})
+                            "name": str(entry.get("tag_name") or ""),
+                            # A record the file ends inside of (issue #55):
+                            # "length" is what the file holds of it.
+                            "declared_length": (int(entry["declared_length"])
+                                                if entry.get("truncated") else None)})
             except (KeyError, TypeError, ValueError):
                 continue
     occ.sort(key=lambda o: (o["offset"], o["depth"]))
@@ -454,7 +458,8 @@ def _card_units(raw: bytes, results: dict, raw_tags: dict, base: int = 0,
             unit.signature = statuses.get((occ["tag"], gen))
         else:
             unit.decoder = _card_decoder(occ["tag"], payload, dtype,
-                                         generation_source or raw, base + start)
+                                         generation_source or raw, base + start,
+                                         occ["declared_length"])
             if payload and all(b in (0x00, 0x20, 0xFF) for b in payload):
                 unit.empty = "blank"
         unit._dtype = dtype                  # type: ignore[attr-defined]
@@ -525,14 +530,18 @@ def _ef_index(group: Unit) -> Callable[[], dict]:
     return decode
 
 
-def _card_decoder(tag, payload, dtype, generation_source, offset):
+def _card_decoder(tag, payload, dtype, generation_source, offset, declared_length=None):
     def decode():
         from core.parser.deterministic import DeterministicParser
         dp = DeterministicParser()
         dp.results = _fresh_results()
         dp.is_vu = False
         dp.generation = dp._detect_generation(generation_source)
-        dp._dispatch_decoder(tag, payload, dtype=dtype, offset=offset)
+        if declared_length is not None:
+            # Cut short: only its complete records, as the parser decoded them.
+            dp.decode_cut_record(tag, dtype, payload, declared_length, offset)
+        else:
+            dp._dispatch_decoder(tag, payload, dtype=dtype, offset=offset)
         dp._finalize_specific_conditions()
         return _content_of(dp.results)
     return decode
