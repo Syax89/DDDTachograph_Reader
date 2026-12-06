@@ -125,8 +125,21 @@ def _all_dates(data):
     return dates
 
 
-def download_interval_notes(data) -> list[str]:
-    """Notes for a download whose data reach further past the previous download than allowed.
+def download_interval_facts(data) -> list[dict]:
+    """The download interval that exceeds the legal maximum, as data (B06).
+
+    One dict, or none, with the same rule as :func:`download_interval_notes`
+    (which builds the exports' English sentences from it), so the window can
+    show the finding in its own language:
+
+    * ``kind``: ``"counted"`` (days with a recorded activity, compared with the
+      maximum) or ``"calendar"`` (the file does not reach back to the previous
+      download: calendar days, no conclusion);
+    * ``what``: ``"card"`` or ``"vu"``; ``limit``: 28 or 90;
+    * ``days``: the days counted (or the calendar days);
+    * ``previous``: the previous download recorded in the file (aware UTC);
+    * ``last_activity``: the last day with a recorded activity, or ``None``;
+    * ``vu_end``: the end of a vehicle unit's downloadable period, or ``None``.
 
     Regulation (EU) No 581/2010 counts only days with a recorded activity
     (recital 3). They are counted when the file's day records reach back to
@@ -150,29 +163,47 @@ def download_interval_notes(data) -> list[str]:
         return []
     end = max(ends)
     calendar_days = (end - previous.date()).days
-    limit, what, point = ((VU_MAX_DAYS, "vehicle unit", "(a)") if is_vu
-                          else (CARD_MAX_DAYS, "driver card", "(b)"))
+    limit, what = (VU_MAX_DAYS, "vu") if is_vu else (CARD_MAX_DAYS, "card")
     if calendar_days <= limit:
         return []                       # activity days can never exceed calendar days
-    reach = (f"Its last recorded activity is on {last_activity:%Y-%m-%d}" if last_activity
-             else "It holds no day with a recorded activity")
-    if vu_end is not None:
-        reach += f"; the vehicle unit's downloadable period ends on {vu_end:%Y-%m-%d}"
-    reach += "."
+    fact = {"what": what, "limit": limit, "previous": previous,
+            "last_activity": last_activity, "vu_end": vu_end}
     if not recorded or min(recorded) > previous.date():
-        return [
-            f"The previous download recorded in this file was on {previous:%Y-%m-%d}. {reach} That is "
-            f"{calendar_days} calendar days. Regulation (EU) No 581/2010 counts only days with a recorded "
-            f"activity (recital 3; maximum {limit} for a {what}, art. 1(3){point}), and this file does not "
-            f"reach back to that download, so those days cannot be counted here. No conclusion is drawn."]
+        return [dict(fact, kind="calendar", days=calendar_days)]
     active = [d for d in active_all if d > previous.date()]
     if len(active) <= limit:
         return []
-    return [
-        f"{len(active)} days with a recorded activity follow the previous download recorded in this file "
-        f"({previous:%Y-%m-%d}). {reach} The maximum for a {what} is {limit} days with a recorded activity "
-        f"(Regulation (EU) No 581/2010, art. 1(3){point} and recital 3). This is measured on the recorded "
-        f"data, not on the actual download dates: check the company's download records."]
+    return [dict(fact, kind="counted", days=len(active))]
+
+
+def download_interval_notes(data) -> list[str]:
+    """The exports' English sentence for each :func:`download_interval_facts` item."""
+    notes = []
+    for fact in download_interval_facts(data):
+        previous, last_activity, vu_end = fact["previous"], fact["last_activity"], fact["vu_end"]
+        limit, days = fact["limit"], fact["days"]
+        what, point = (("vehicle unit", "(a)") if fact["what"] == "vu"
+                       else ("driver card", "(b)"))
+        reach = (f"Its last recorded activity is on {last_activity:%Y-%m-%d}" if last_activity
+                 else "It holds no day with a recorded activity")
+        if vu_end is not None:
+            reach += f"; the vehicle unit's downloadable period ends on {vu_end:%Y-%m-%d}"
+        reach += "."
+        if fact["kind"] == "calendar":
+            notes.append(
+                f"The previous download recorded in this file was on {previous:%Y-%m-%d}. {reach} "
+                f"That is {days} calendar days. Regulation (EU) No 581/2010 counts only days with a "
+                f"recorded activity (recital 3; maximum {limit} for a {what}, art. 1(3){point}), and "
+                f"this file does not reach back to that download, so those days cannot be counted "
+                f"here. No conclusion is drawn.")
+        else:
+            notes.append(
+                f"{days} days with a recorded activity follow the previous download recorded in this "
+                f"file ({previous:%Y-%m-%d}). {reach} The maximum for a {what} is {limit} days with a "
+                f"recorded activity (Regulation (EU) No 581/2010, art. 1(3){point} and recital 3). "
+                f"This is measured on the recorded data, not on the actual download dates: check the "
+                f"company's download records.")
+    return notes
 
 
 def legal_notice_rows(data) -> list[tuple[str, str]]:

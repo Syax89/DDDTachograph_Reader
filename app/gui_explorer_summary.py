@@ -10,6 +10,7 @@ from app.gui_base import (  # noqa: F401
     FONT_SMALL,
     TEXT_SECONDARY,
     _,
+    _DownloadIntervalValue,
     _JudgedValue,
     _SummaryHeader,
     _activity_days,
@@ -27,7 +28,13 @@ from app.gui_base import (  # noqa: F401
     tkfont,
     ui_text,
 )
+from app.gui_notice import (
+    download_interval_label,
+    download_interval_tip,
+    download_interval_value,
+)
 from app.i18n import ngettext
+from core.utils.legal_notice import download_interval_facts
 from core.utils.activity_stats import is_card_result
 
 
@@ -90,6 +97,10 @@ class SummaryMixin:
         self.table._render(self.table._all_rows, summary=True)
         self.table._sync_xscroll()
         self.table.filt_bar.pack_forget()
+        # Rows whose value has a tip (B06), by their label as the panel shows it.
+        self._summary_tips = {str(row[0]).strip(): row[1].tip for row in rows
+                              if isinstance(row, tuple) and len(row) > 1
+                              and getattr(row[1], "tip", "")}
         self._bind_summary_reveal()
 
     def _bind_summary_reveal(self):
@@ -120,6 +131,40 @@ class SummaryMixin:
             "<Motion>", self._on_summary_motion, add="+")
         self._summary_leave_bind = self.table.tv.bind(
             "<Leave>", self._on_summary_leave, add="+")
+        # The keyboard reads a row's tip by selecting the row (B06). Bound once
+        # per table and never unbound: before Python 3.13, unbind() with an id
+        # drops every handler of the sequence, the table's own included.
+        if not getattr(self.table, "summary_select_bound", False):
+            self.table.tv.bind("<<TreeviewSelect>>", self._on_summary_select, add="+")
+            self.table.summary_select_bound = True
+
+    def _summary_tip_for(self, values):
+        """The tip of the summary row with these *values*, or ``""``."""
+        if not values:
+            return ""
+        return (getattr(self, "_summary_tips", None) or {}).get(str(values[0]).strip(), "")
+
+    def _on_summary_select(self, _event=None):
+        """Show the tip of a selected summary row under it; hide it otherwise."""
+        tip = self._summary_tip_lbl
+        tv = self.table.tv
+        if tip is None or not self.table._summary_mode:
+            return
+        selection = tv.selection()
+        row_id = selection[0] if len(selection) == 1 else None
+        text = self._summary_tip_for(tv.item(row_id, "values")) if row_id else ""
+        box = tv.bbox(row_id, "Value") if text else None
+        if not box:
+            self._hide_summary_tooltip()
+            return
+        value = str(tv.item(row_id, "values")[1])
+        tip.config(text=f"{value}\n\n{text}", wraplength=_px(420))
+        tip.update_idletasks()
+        below = box[1] + box[3] + _px(2)
+        if below + tip.winfo_reqheight() > tv.winfo_height():
+            below = max(0, box[1] - tip.winfo_reqheight() - _px(2))
+        tip.place(x=min(box[0], max(0, tv.winfo_width() - tip.winfo_reqwidth() - _px(4))),
+                  y=below)
 
     def _on_summary_motion(self, event):
         """Reveal the full text of the summary cell under the pointer."""
@@ -154,7 +199,8 @@ class SummaryMixin:
         """The text of the cell at (x, y), when it is wider than its column.
 
         ``None`` when there is no cell there, or when its text fits: the reveal
-        must never cover a value the panel already shows in full.
+        must never cover a value the panel already shows in full. A value with
+        a tip (B06) is the exception: it is shown with its tip, always.
         """
         tv = self.table.tv
         row_id = tv.identify_row(y)
@@ -169,6 +215,9 @@ class SummaryMixin:
         box = tv.bbox(row_id, col_id)
         if not text or not box:
             return None
+        tip = self._summary_tip_for(values) if index == 1 else ""
+        if tip:                 # a row with a tip shows it, whether the value fits or not
+            return f"{text}\n\n{tip}"
         if self._summary_cell_font(row_id).measure(text) <= box[2]:
             return None
         return text
@@ -265,6 +314,13 @@ class SummaryMixin:
             period = _("{first} \u2192 {last}").format(
                 first=days[0][1], last=days[-1][1])
         rows.append((_("  Period covered"), period, False))
+        # B06: the interval since the previous download, only past the legal
+        # maximum (the exports' rule): a judged value, so the note goes under
+        # the panel, and its tip says what it is measured on.
+        for fact in download_interval_facts(data):
+            rows.append((download_interval_label(),
+                         _DownloadIntervalValue(download_interval_value(fact),
+                                                download_interval_tip()), False))
         rows.append(sep)
 
         # ── INTEGRITY: the same verdict (and coverage, when reported) the

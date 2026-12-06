@@ -6,7 +6,7 @@ determination.") and the link P2-3. :func:`note_shown` is the one rule that
 says where (DDD Normativa, ``testi-avviso-legale.md`` §2): the Reg. (EC) No
 561/2006 results of a driver card, the Detailed Speed views (time over a fixed
 90 km/h threshold) and a summary that shows the calibration status computed
-against today. Nowhere else is a notice shown: no bar under the toolbar any
+against today or the download interval (B06). Nowhere else is a notice shown: no bar under the toolbar any
 more (it showed P2-1/P2-2 on every screen until P-2b). One note per screen; it
 cannot be closed.
 
@@ -53,7 +53,7 @@ SPEED_DAY = "speed_day"                 # one day's speed chart
 SUMMARY = "summary"                     # a summary panel (overview, vehicle)
 
 
-def note_shown(surface, report=None, calibration=False):
+def note_shown(surface, report=None, calibration=False, download_interval=False):
     """Whether *surface* gets the note (P5-11 and P2-3): the one rule.
 
     It follows the screen, not the kind of file (``testi-avviso-legale.md``
@@ -66,7 +66,8 @@ def note_shown(surface, report=None, calibration=False):
       90 km/h, overspeed events and limit line are judged on a fixed
       threshold.
     * :data:`SUMMARY` — when it shows the calibration status ("EXPIRED …",
-      "Due in …"), computed against today (*calibration*).
+      "Due in …"), computed against today (*calibration*), or the download
+      interval past the legal maximum (*download_interval*, B06).
 
     Anything else — raw data, the integrity verdict (it has SCOPE_NOTE), a
     vehicle unit's Daily Activities — has no note.
@@ -76,7 +77,7 @@ def note_shown(surface, report=None, calibration=False):
     if surface in (DETAILED_SPEED, SPEED_DAY):
         return True
     if surface == SUMMARY:
-        return bool(calibration)
+        return bool(calibration or download_interval)
     return False
 
 
@@ -102,7 +103,65 @@ def legal_notice_paragraphs():
           "periods can make a result indeterminate (“To be checked”)."),
         _("For legal questions, see the official texts on EUR-Lex: Regulation (EC) "
           "No 561/2006 and Regulation (EU) No 165/2014."),
+        download_limits_paragraph(),
     )
+
+
+def download_limits_paragraph():
+    """B06 §2.4: the 28 / 90 / 56 days, the fourth paragraph of the Legal notice.
+
+    A reminder, not a computation: the exports' ``DOWNLOAD_LIMITS_NOTE``, in the
+    interface language.
+    """
+    return _("Download limits: data must be downloaded from a driver card within 28 days "
+             "and from a vehicle unit within 90 days, counting only days with a recorded "
+             "activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside "
+             "check a driver must be able to show the card and the records of the current "
+             "day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as "
+             "amended by Regulation (EU) 2020/1054, from 31 December 2024).")
+
+
+def download_interval_label():
+    """B06 §2.1: the label of the Summary row."""
+    return _("  Download interval")
+
+
+def download_interval_value(fact):
+    """B06 §2.2: one whole sentence per case of ``download_interval_facts``.
+
+    Whole sentences, never words put together: the grammar changes with the
+    language. The number stands after a colon, so no language has to make a
+    noun agree with it (31 is singular in Russian, 32 is not). The date has the
+    Summary's own day format.
+    """
+    date = f"{fact['previous']:%d/%m/%Y}"
+    if fact["kind"] == "calendar":
+        return _("Calendar days since the previous download ({date}): {days}. The file "
+                 "does not reach back to it, so days with activity cannot be counted: "
+                 "no conclusion.").format(days=fact["days"], date=date)
+    if fact["what"] == "vu":
+        return _("Days with recorded activity since the previous download ({date}): "
+                 "{days}; maximum for a vehicle unit: {limit}").format(
+                     days=fact["days"], date=date, limit=fact["limit"])
+    return _("Days with recorded activity since the previous download ({date}): {days}; "
+             "maximum for a driver card: {limit}").format(
+                 days=fact["days"], date=date, limit=fact["limit"])
+
+
+def download_interval_tip():
+    """B06 §2.3: shown with the row, on hover and when the row is selected."""
+    return _("Measured on the data recorded in this file, not on the actual download "
+             "dates: check the company's download records. Regulation (EU) No 581/2010, "
+             "art. 1(3) and recital 3: only days with a recorded activity count.")
+
+
+def download_interval_not_assessed():
+    """B06 §2.5: the "What is not assessed" entry, in a group of its own."""
+    return (_("Download intervals."),
+            _("The program counts the days with a recorded activity after the previous "
+              "download recorded in the file. It does not know the actual download "
+              "dates, the company's records or the days not in the file; where the file "
+              "does not reach back to the previous download, it draws no conclusion."))
 
 
 def not_assessed_items():
@@ -292,15 +351,24 @@ class NotAssessedWindow(_NoticeWindow):
         super().__init__(parent, _("What this analysis does not assess"))
         self.list = self._text(24)
         self.list.insert(tk.END, not_official_paragraph() + "\n")
+        # B06: a general opening, since the list is not only about 561 any more.
+        self.list.insert(tk.END, _("The program does not assess the points below."),
+                         ("item",))
+        self.list.insert(tk.END, "\n")
         self.list.insert(tk.END, _(
             "The program checks the driving and rest limits of Regulation (EC) No "
-            "561/2006 on the data recorded on the driver card. It does not assess "
-            "the points below. Where one of them could change a result, the result "
-            "is shown as “To be checked”, not as an infringement."), ("item",))
+            "561/2006 on the data recorded on the driver card. Where one of the "
+            "points below could change a result, the result is shown as “To be "
+            "checked”, not as an infringement."), ("item",))
         for title, sentence in not_assessed_items():
             self.list.insert(tk.END, "\n")
             self.list.insert(tk.END, title, ("title", "item"))
             self.list.insert(tk.END, " " + sentence, ("item",))
+        # B06: the last point, the only one that is not about 561.
+        title, sentence = download_interval_not_assessed()
+        self.list.insert(tk.END, "\n")
+        self.list.insert(tk.END, title, ("title", "item"))
+        self.list.insert(tk.END, " " + sentence, ("item",))
         self.list.configure(state=tk.DISABLED)
         self._finish(parent)
 

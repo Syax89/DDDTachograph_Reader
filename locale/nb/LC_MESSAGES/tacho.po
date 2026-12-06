@@ -2764,8 +2764,6 @@ msgstr "Overtredelser klassifiseres ikke etter alvorlighetsgrad, og ingen sanksj
 msgid "What this analysis does not assess"
 msgstr "Hva denne analysen ikke vurderer"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Programmet kontrollerer grensene for kjøre- og hviletid i forordning (EF) nr. 561/2006 ut fra dataene som er registrert på førerkortet. Det vurderer ikke punktene nedenfor. Der ett av dem kan endre et resultat, vises resultatet som «Må kontrolleres», ikke som en overtredelse."
 
 msgid "What is not assessed ›"
 msgstr "Hva som ikke vurderes ›"
@@ -3019,3 +3017,33 @@ msgstr "Tøm nylige filer"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Listen over nylige filer kunne ikke tømmes: innstillingsfilen kan ikke skrives."
+
+msgid "  Download interval"
+msgstr "  Nedlastingsintervall"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Dager med registrert aktivitet siden forrige nedlasting ({date}): {days}; maksimum for et førerkort: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Dager med registrert aktivitet siden forrige nedlasting ({date}): {days}; maksimum for en kjøretøyenhet: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Kalenderdager siden forrige nedlasting ({date}): {days}. Filen går ikke tilbake til den, så dagene med aktivitet kan ikke telles: ingen konklusjon."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Målt på dataene som er registrert i denne filen, ikke på de faktiske nedlastingsdatoene: kontroller virksomhetens nedlastingsregistre. Forordning (EU) nr. 581/2010, art. 1 nr. 3 og fortalepunkt 3: bare dager med registrert aktivitet teller."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Nedlastingsfrister: data må lastes ned fra et førerkort innen 28 dager og fra en kjøretøyenhet innen 90 dager, og bare dager med registrert aktivitet telles (forordning (EU) nr. 581/2010, art. 1 og fortalepunkt 3). Ved en veikontroll må en fører kunne vise kortet og registreringene for inneværende dag og de foregående 56 dagene (forordning (EU) nr. 165/2014, art. 36, som endret ved forordning (EU) 2020/1054, fra 31. desember 2024)."
+
+msgid "Download intervals."
+msgstr "Nedlastingsintervaller."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Programmet teller dagene med registrert aktivitet etter forrige nedlasting som er registrert i filen. Det kjenner ikke de faktiske nedlastingsdatoene, virksomhetens registre eller dagene som ikke er i filen; når filen ikke går tilbake til forrige nedlasting, trekker det ingen konklusjon."
+
+msgid "The program does not assess the points below."
+msgstr "Programmet vurderer ikke punktene nedenfor."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Programmet kontrollerer grensene for kjøre- og hviletid i forordning (EF) nr. 561/2006 ut fra dataene som er registrert på førerkortet. Der ett av punktene nedenfor kan endre et resultat, vises resultatet som «Må kontrolleres», ikke som en overtredelse."

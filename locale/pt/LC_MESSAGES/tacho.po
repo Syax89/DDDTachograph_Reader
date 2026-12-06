@@ -2764,8 +2764,6 @@ msgstr "As infrações não são classificadas por gravidade e não é indicada 
 msgid "What this analysis does not assess"
 msgstr "O que esta análise não avalia"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "O programa verifica os limites de condução e de repouso do Regulamento (CE) n.º 561/2006 nos dados registados no cartão de condutor. Não avalia os pontos abaixo. Quando um deles puder alterar um resultado, o resultado é apresentado como «A verificar», e não como infração."
 
 msgid "What is not assessed ›"
 msgstr "O que não é avaliado ›"
@@ -3019,3 +3017,33 @@ msgstr "Limpar ficheiros recentes"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Não foi possível limpar a lista de ficheiros recentes: não é possível escrever o ficheiro de definições."
+
+msgid "  Download interval"
+msgstr "  Intervalo de descarregamento"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Dias com atividade registada desde o descarregamento anterior ({date}): {days}; máximo para um cartão de condutor: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Dias com atividade registada desde o descarregamento anterior ({date}): {days}; máximo para uma unidade-veículo: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Dias de calendário desde o descarregamento anterior ({date}): {days}. O ficheiro não chega a esse descarregamento, pelo que os dias com atividade não podem ser contados: sem conclusão."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Medido nos dados registados neste ficheiro, não nas datas reais de descarregamento: verifique os registos de descarregamento da empresa. Regulamento (UE) n.º 581/2010, art. 1.º, n.º 3, e considerando 3: só contam os dias com atividade registada."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Prazos de descarregamento: os dados devem ser descarregados de um cartão de condutor no prazo de 28 dias e de uma unidade-veículo no prazo de 90 dias, contando apenas os dias com atividade registada (Regulamento (UE) n.º 581/2010, art. 1.º e considerando 3). Num controlo na estrada, o condutor deve poder apresentar o cartão e os registos do dia em curso e dos 56 dias anteriores (Regulamento (UE) n.º 165/2014, art. 36.º, alterado pelo Regulamento (UE) 2020/1054, a partir de 31 de dezembro de 2024)."
+
+msgid "Download intervals."
+msgstr "Intervalos de descarregamento."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "O programa conta os dias com atividade registada após o descarregamento anterior registado no ficheiro. Não conhece as datas reais de descarregamento, os registos da empresa nem os dias que não estão no ficheiro; se o ficheiro não chegar ao descarregamento anterior, não tira conclusões."
+
+msgid "The program does not assess the points below."
+msgstr "O programa não avalia os pontos abaixo."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "O programa verifica os limites de condução e de repouso do Regulamento (CE) n.º 561/2006 nos dados registados no cartão de condutor. Quando um dos pontos abaixo puder alterar um resultado, o resultado é apresentado como «A verificar», e não como infração."

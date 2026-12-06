@@ -665,14 +665,35 @@ class _JudgedValue(str):
     computed against today and can read as a legal status. The value marks
     itself, so the section that shows it gets the note
     (:func:`app.gui_notice.note_shown`) wherever the row ends up; it is still a
-    plain string to every renderer and test.
+    plain string to every renderer and test. *kind* says which judgment, and
+    *tip* is a sentence the panel shows with the row (empty: none).
     """
+
+    kind = "calibration"
+    tip = ""
+
+
+class _DownloadIntervalValue(_JudgedValue):
+    """The download interval past the legal maximum (B06), with its tip."""
+
+    kind = "download_interval"
+
+    def __new__(cls, text, tip=""):
+        value = super().__new__(cls, text)
+        value.tip = tip
+        return value
 
 
 def _shows_judgment(rows):
     """Whether any row of a summary page carries a :class:`_JudgedValue`."""
-    return any(isinstance(row, tuple) and len(row) > 1 and isinstance(row[1], _JudgedValue)
-               for row in rows or ())
+    return bool(_judgment_kinds(rows))
+
+
+def _judgment_kinds(rows):
+    """The :attr:`_JudgedValue.kind` of every judged row of a summary page."""
+    return frozenset(row[1].kind for row in rows or ()
+                     if isinstance(row, tuple) and len(row) > 1
+                     and isinstance(row[1], _JudgedValue))
 
 
 def _kv_rows(d):

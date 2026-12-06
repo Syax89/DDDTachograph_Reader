@@ -49,6 +49,13 @@ NOTICE = (
     "periods can make a result indeterminate (“To be checked”).",
     "For legal questions, see the official texts on EUR-Lex: Regulation (EC) "
     "No 561/2006 and Regulation (EU) No 165/2014.",
+    # B06 §2.4 (testi-avviso-scarico-B06.md), agreed with DDD Normativa.
+    "Download limits: data must be downloaded from a driver card within 28 days "
+    "and from a vehicle unit within 90 days, counting only days with a recorded "
+    "activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside "
+    "check a driver must be able to show the card and the records of the current "
+    "day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as "
+    "amended by Regulation (EU) 2020/1054, from 31 December 2024).",
 )
 
 #: The Italian agreed with DDD Normativa, word for word.
@@ -196,12 +203,15 @@ def test_the_window_starts_with_p2_5b_then_the_14_points(explorer):
     explorer.update()
     window = NotAssessedWindow._open_window
     text = window.list.get("1.0", "end")
+    # B06: a general opening, then the 561 sentence, the 14 points and the
+    # download intervals last.
     assert text.startswith("\n".join((P2_5B,
+                                       "The program does not assess the points below.",
                                        "The program checks the driving and rest limits of "
                                        "Regulation (EC) No 561/2006")))
     assert window.list.yview()[0] == 0.0                     # opens at its top
     titles = window.list.tag_ranges("title")
-    assert len(titles) == 2 * 14
+    assert len(titles) == 2 * (14 + 1)
     for title, sentence in not_assessed_items():
         assert f"{title} {sentence}" in text
     assert str(window.list.cget("state")) == "disabled"

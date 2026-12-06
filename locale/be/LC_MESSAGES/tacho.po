@@ -2766,8 +2766,6 @@ msgstr "Парушэнні не класіфікуюцца па цяжкасці
 msgid "What this analysis does not assess"
 msgstr "Што гэты аналіз не ацэньвае"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Праграма правярае межы кіравання і адпачынку паводле Рэгламенту (ЕС) № 561/2006 на аснове даных, запісаных на картцы кіроўцы. Яна не ацэньвае пералічаныя ніжэй пункты. Калі адзін з іх можа змяніць вынік, вынік паказваецца як «Патрабуе праверкі», а не як парушэнне."
 
 msgid "What is not assessed ›"
 msgstr "Што не ацэньваецца ›"
@@ -3021,3 +3019,33 @@ msgstr "Ачысціць нядаўнія файлы"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Не ўдалося ачысціць спіс нядаўніх файлаў: файл налад нельга запісаць."
+
+msgid "  Download interval"
+msgstr "  Інтэрвал выгрузкі"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Дні з зарэгістраванай дзейнасцю пасля папярэдняй выгрузкі ({date}): {days}; максімум для карткі вадзіцеля: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Дні з зарэгістраванай дзейнасцю пасля папярэдняй выгрузкі ({date}): {days}; максімум для бартавой прылады: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Каляндарныя дні пасля папярэдняй выгрузкі ({date}): {days}. Файл не даходзіць да яе, таму дні з дзейнасцю падлічыць нельга: высновы няма."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Вымерана па даных, запісаных у гэтым файле, а не па фактычных датах выгрузкі: праверце журналы выгрузкі кампаніі. Рэгламент (ЕС) № 581/2010, арт. 1(3) і пункт 3 прэамбулы: улічваюцца толькі дні з зарэгістраванай дзейнасцю."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Тэрміны выгрузкі: даныя трэба выгружаць з карткі вадзіцеля на працягу 28 дзён і з бартавой прылады на працягу 90 дзён, улічваючы толькі дні з зарэгістраванай дзейнасцю (Рэгламент (ЕС) № 581/2010, арт. 1 і пункт 3 прэамбулы). Падчас праверкі на дарозе вадзіцель павінен мець магчымасць паказаць картку і запісы за бягучы дзень і папярэднія 56 дзён (Рэгламент (ЕС) № 165/2014, арт. 36, са зменамі, унесенымі Рэгламентам (ЕС) 2020/1054, з 31 снежня 2024 г.)."
+
+msgid "Download intervals."
+msgstr "Інтэрвалы выгрузкі."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Праграма лічыць дні з зарэгістраванай дзейнасцю пасля папярэдняй выгрузкі, запісанай у файле. Ёй невядомыя фактычныя даты выгрузкі, журналы кампаніі і дні, якіх няма ў файле; калі файл не даходзіць да папярэдняй выгрузкі, яна не робіць высноў."
+
+msgid "The program does not assess the points below."
+msgstr "Праграма не ацэньвае пералічаныя ніжэй пункты."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Праграма правярае межы кіравання і адпачынку паводле Рэгламенту (ЕС) № 561/2006 на аснове даных, запісаных на картцы кіроўцы. Калі адзін з пералічаных ніжэй пунктаў можа змяніць вынік, вынік паказваецца як «Патрабуе праверкі», а не як парушэнне."

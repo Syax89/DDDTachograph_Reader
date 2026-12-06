@@ -2764,8 +2764,6 @@ msgstr "İhlaller ciddiyetine göre sınıflandırılmaz ve herhangi bir ceza be
 msgid "What this analysis does not assess"
 msgstr "Bu analizin değerlendirmedikleri"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Program, sürücü kartına kaydedilen veriler üzerinde (AT) 561/2006 sayılı Tüzüğün sürüş ve dinlenme sınırlarını kontrol eder. Aşağıdaki noktaları değerlendirmez. Bunlardan biri bir sonucu değiştirebilecekse, sonuç ihlal olarak değil, “Kontrol edilmeli” olarak gösterilir."
 
 msgid "What is not assessed ›"
 msgstr "Değerlendirilmeyenler ›"
@@ -3019,3 +3017,33 @@ msgstr "Son dosyaları temizle"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Son dosyalar listesi temizlenemedi: ayarlar dosyasına yazılamıyor."
+
+msgid "  Download interval"
+msgstr "  İndirme aralığı"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Önceki indirmeden bu yana kayıtlı faaliyet olan günler ({date}): {days}; sürücü kartı için azami: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Önceki indirmeden bu yana kayıtlı faaliyet olan günler ({date}): {days}; araç ünitesi için azami: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Önceki indirmeden bu yana takvim günleri ({date}): {days}. Dosya o indirmeye kadar uzanmıyor, bu nedenle faaliyetli günler sayılamıyor: sonuç yok."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Gerçek indirme tarihlerine göre değil, bu dosyada kayıtlı verilere göre ölçülmüştür: şirketin indirme kayıtlarını kontrol edin. (AB) 581/2010 sayılı Tüzük, madde 1(3) ve gerekçe 3: yalnızca kayıtlı faaliyet olan günler sayılır."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "İndirme süreleri: veriler sürücü kartından 28 gün içinde ve araç ünitesinden 90 gün içinde indirilmelidir; yalnızca kayıtlı faaliyet olan günler sayılır ((AB) 581/2010 sayılı Tüzük, madde 1 ve gerekçe 3). Yol kenarı denetiminde sürücü kartı ve içinde bulunulan gün ile önceki 56 günün kayıtlarını gösterebilmelidir ((AB) 165/2014 sayılı Tüzük, madde 36, (AB) 2020/1054 sayılı Tüzük ile değiştirilmiş haliyle, 31 Aralık 2024'ten itibaren)."
+
+msgid "Download intervals."
+msgstr "İndirme aralıkları."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Program, dosyada kayıtlı önceki indirmeden sonraki kayıtlı faaliyet olan günleri sayar. Gerçek indirme tarihlerini, şirketin kayıtlarını veya dosyada olmayan günleri bilmez; dosya önceki indirmeye kadar uzanmıyorsa hiçbir sonuç çıkarmaz."
+
+msgid "The program does not assess the points below."
+msgstr "Program aşağıdaki noktaları değerlendirmez."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Program, sürücü kartına kaydedilen veriler üzerinde (AT) 561/2006 sayılı Tüzüğün sürüş ve dinlenme sınırlarını kontrol eder. Aşağıdaki noktalardan biri bir sonucu değiştirebilecekse, sonuç ihlal olarak değil, “Kontrol edilmeli” olarak gösterilir."

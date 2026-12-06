@@ -2764,8 +2764,6 @@ msgstr "Brot eru ekki flokkuð eftir alvarleika og engin viðurlög eru tilgrein
 msgid "What this analysis does not assess"
 msgstr "Hvað þessi greining metur ekki"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Forritið athugar mörk aksturs og hvíldar samkvæmt reglugerð (EB) nr. 561/2006 í gögnum sem skráð eru á ökumannskortið. Það metur ekki atriðin hér að neðan. Ef eitthvert þeirra gæti breytt niðurstöðu er niðurstaðan sýnd sem „Þarf að athuga“, ekki sem brot."
 
 msgid "What is not assessed ›"
 msgstr "Hvað er ekki metið ›"
@@ -3019,3 +3017,33 @@ msgstr "Hreinsa nýlegar skrár"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Ekki tókst að hreinsa lista yfir nýlegar skrár: ekki er hægt að skrifa stillingaskrána."
+
+msgid "  Download interval"
+msgstr "  Niðurhalsbil"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Dagar með skráðri virkni frá síðasta niðurhali ({date}): {days}; hámark fyrir ökumannskort: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Dagar með skráðri virkni frá síðasta niðurhali ({date}): {days}; hámark fyrir ökutækiseiningu: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Almanaksdagar frá síðasta niðurhali ({date}): {days}. Skráin nær ekki aftur til þess, svo ekki er hægt að telja daga með virkni: engin niðurstaða."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Mælt á gögnunum sem skráð eru í þessari skrá, ekki á raunverulegum niðurhalsdögum: athugaðu niðurhalsskrár fyrirtækisins. Reglugerð (ESB) nr. 581/2010, 3. mgr. 1. gr. og 3. forsenda: aðeins dagar með skráðri virkni teljast með."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Niðurhalsfrestir: gögnum skal hlaðið niður af ökumannskorti innan 28 daga og af ökutækiseiningu innan 90 daga, og aðeins dagar með skráðri virkni teljast með (reglugerð (ESB) nr. 581/2010, 1. gr. og 3. forsenda). Við vegaeftirlit verður ökumaður að geta sýnt kortið og skráningar líðandi dags og síðustu 56 daga á undan (reglugerð (ESB) nr. 165/2014, 36. gr., eins og henni var breytt með reglugerð (ESB) 2020/1054, frá 31. desember 2024)."
+
+msgid "Download intervals."
+msgstr "Niðurhalsbil."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Forritið telur daga með skráðri virkni eftir síðasta niðurhal sem skráð er í skránni. Það þekkir ekki raunverulegar niðurhalsdagsetningar, skrár fyrirtækisins eða dagana sem ekki eru í skránni; þegar skráin nær ekki aftur til síðasta niðurhals dregur það enga ályktun."
+
+msgid "The program does not assess the points below."
+msgstr "Forritið metur ekki atriðin hér að neðan."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Forritið athugar mörk aksturs og hvíldar samkvæmt reglugerð (EB) nr. 561/2006 í gögnum sem skráð eru á ökumannskortið. Ef eitthvert atriðanna hér að neðan gæti breytt niðurstöðu er niðurstaðan sýnd sem „Þarf að athuga“, ekki sem brot."

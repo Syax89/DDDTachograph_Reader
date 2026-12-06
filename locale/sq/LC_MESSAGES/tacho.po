@@ -2764,8 +2764,6 @@ msgstr "Shkeljet nuk klasifikohen sipas rëndesës dhe nuk tregohet asnjë sanks
 msgid "What this analysis does not assess"
 msgstr "Çfarë nuk vlerëson kjo analizë"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Programi kontrollon kufijtë e drejtimit dhe të pushimit të Rregullores (KE) nr. 561/2006 mbi të dhënat e regjistruara në kartën e drejtuesit. Nuk vlerëson pikat më poshtë. Kur njëra prej tyre mund të ndryshojë një rezultat, rezultati shfaqet si «Për verifikim», jo si shkelje."
 
 msgid "What is not assessed ›"
 msgstr "Çfarë nuk vlerësohet ›"
@@ -3019,3 +3017,33 @@ msgstr "Pastro skedarët e fundit"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Lista e skedarëve të fundit nuk mund të pastrohej: skedari i cilësimeve nuk mund të shkruhet."
+
+msgid "  Download interval"
+msgstr "  Intervali i shkarkimit"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Ditë me aktivitet të regjistruar që nga shkarkimi i mëparshëm ({date}): {days}; maksimumi për një kartë drejtuesi: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Ditë me aktivitet të regjistruar që nga shkarkimi i mëparshëm ({date}): {days}; maksimumi për një njësi automjeti: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Ditë kalendarike që nga shkarkimi i mëparshëm ({date}): {days}. Skedari nuk shkon deri tek ai, prandaj ditët me aktivitet nuk mund të numërohen: asnjë përfundim."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Matur mbi të dhënat e regjistruara në këtë skedar, jo mbi datat reale të shkarkimit: kontrolloni regjistrat e shkarkimit të kompanisë. Rregullorja (BE) nr. 581/2010, neni 1(3) dhe paragrafi hyrës 3: numërohen vetëm ditët me aktivitet të regjistruar."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Afatet e shkarkimit: të dhënat duhet të shkarkohen nga karta e drejtuesit brenda 28 ditëve dhe nga njësia e automjetit brenda 90 ditëve, duke numëruar vetëm ditët me aktivitet të regjistruar (Rregullorja (BE) nr. 581/2010, neni 1 dhe paragrafi hyrës 3). Në një kontroll rrugor drejtuesi duhet të jetë në gjendje të tregojë kartën dhe regjistrimet e ditës së sotme dhe të 56 ditëve të mëparshme (Rregullorja (BE) nr. 165/2014, neni 36, e ndryshuar me Rregulloren (BE) 2020/1054, nga 31 dhjetori 2024)."
+
+msgid "Download intervals."
+msgstr "Intervalet e shkarkimit."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Programi numëron ditët me aktivitet të regjistruar pas shkarkimit të mëparshëm të regjistruar në skedar. Ai nuk i njeh datat reale të shkarkimit, regjistrat e kompanisë apo ditët që nuk janë në skedar; kur skedari nuk shkon deri te shkarkimi i mëparshëm, nuk nxjerr asnjë përfundim."
+
+msgid "The program does not assess the points below."
+msgstr "Programi nuk vlerëson pikat më poshtë."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Programi kontrollon kufijtë e drejtimit dhe të pushimit të Rregullores (KE) nr. 561/2006 mbi të dhënat e regjistruara në kartën e drejtuesit. Kur njëra prej pikave më poshtë mund të ndryshojë një rezultat, rezultati shfaqet si «Për verifikim», jo si shkelje."

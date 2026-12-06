@@ -2766,8 +2766,6 @@ msgstr "Pažeidimai neklasifikuojami pagal sunkumą ir jokia sankcija nenurodoma
 msgid "What this analysis does not assess"
 msgstr "Ko ši analizė nevertina"
 
-msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. It does not assess the points below. Where one of them could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Programa tikrina Reglamento (EB) Nr. 561/2006 vairavimo ir poilsio ribas pagal vairuotojo kortelėje užregistruotus duomenis. Ji nevertina toliau nurodytų punktų. Jei kuris nors iš jų galėtų pakeisti rezultatą, rezultatas rodomas kaip „Reikia patikrinti“, o ne kaip pažeidimas."
 
 msgid "What is not assessed ›"
 msgstr "Kas nevertinama ›"
@@ -3021,3 +3019,33 @@ msgstr "Išvalyti naujausius failus"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Nepavyko išvalyti naujausių failų sąrašo: nustatymų failo negalima įrašyti."
+
+msgid "  Download interval"
+msgstr "  Atsisiuntimo intervalas"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
+msgstr "Dienos su užregistruota veikla nuo ankstesnio atsisiuntimo ({date}): {days}; vairuotojo kortelės didžiausias skaičius: {limit}"
+
+msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
+msgstr "Dienos su užregistruota veikla nuo ankstesnio atsisiuntimo ({date}): {days}; transporto priemonės bloko didžiausias skaičius: {limit}"
+
+msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
+msgstr "Kalendorinės dienos nuo ankstesnio atsisiuntimo ({date}): {days}. Failas nesiekia to atsisiuntimo, todėl dienų su veikla suskaičiuoti negalima: išvados nedaroma."
+
+msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
+msgstr "Išmatuota pagal šiame faile užregistruotus duomenis, o ne pagal tikrąsias atsisiuntimo datas: patikrinkite įmonės atsisiuntimo įrašus. Reglamentas (ES) Nr. 581/2010, 1 straipsnio 3 dalis ir 3 konstatuojamoji dalis: skaičiuojamos tik dienos su užregistruota veikla."
+
+msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
+msgstr "Atsisiuntimo terminai: duomenys iš vairuotojo kortelės turi būti atsisiųsti per 28 dienas, o iš transporto priemonės bloko – per 90 dienų, skaičiuojant tik dienas su užregistruota veikla (Reglamentas (ES) Nr. 581/2010, 1 straipsnis ir 3 konstatuojamoji dalis). Kelių patikrinimo metu vairuotojas turi galėti pateikti kortelę ir einamosios dienos bei ankstesnių 56 dienų įrašus (Reglamentas (ES) Nr. 165/2014, 36 straipsnis, iš dalies pakeistas Reglamentu (ES) 2020/1054, nuo 2024 m. gruodžio 31 d.)."
+
+msgid "Download intervals."
+msgstr "Atsisiuntimo intervalai."
+
+msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
+msgstr "Programa skaičiuoja dienas su užregistruota veikla po faile užregistruoto ankstesnio atsisiuntimo. Ji nežino tikrųjų atsisiuntimo datų, įmonės įrašų ar dienų, kurių nėra faile; jei failas nesiekia ankstesnio atsisiuntimo, ji išvadų nedaro."
+
+msgid "The program does not assess the points below."
+msgstr "Programa nevertina toliau nurodytų punktų."
+
+msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
+msgstr "Programa tikrina Reglamento (EB) Nr. 561/2006 vairavimo ir poilsio ribas pagal vairuotojo kortelėje užregistruotus duomenis. Jei kuris nors iš toliau nurodytų punktų galėtų pakeisti rezultatą, rezultatas rodomas kaip „Reikia patikrinti“, o ne kaip pažeidimas."
