@@ -192,12 +192,20 @@ msgid "  ·  {percent:.2f}% of file"
 msgstr "  ·  {percent:.2f}% datoteke"
 
 #, python-brace-format
-msgid "  Due in {days} days"
-msgstr "  Zapade čez {days} dni"
+msgid "  Due in {days} day (from today)"
+msgid_plural "  Due in {days} days (from today)"
+msgstr[0] "  Zapade čez {days} dan (od danes)"
+msgstr[1] "  Zapade čez {days} dneva (od danes)"
+msgstr[2] "  Zapade čez {days} dni (od danes)"
+msgstr[3] "  Zapade čez {days} dni (od danes)"
 
 #, python-brace-format
-msgid "  EXPIRED ({days} days ago)"
-msgstr "  POTECKLO (pred {days} dnevi)"
+msgid "  EXPIRED ({days} day ago, as of today)"
+msgid_plural "  EXPIRED ({days} days ago, as of today)"
+msgstr[0] "  POTEKLO (pred {days} dnem, na današnji dan)"
+msgstr[1] "  POTEKLO (pred {days} dnevoma, na današnji dan)"
+msgstr[2] "  POTEKLO (pred {days} dnevi, na današnji dan)"
+msgstr[3] "  POTEKLO (pred {days} dnevi, na današnji dan)"
 
 msgid "# Drivers"
 msgstr "# Vozniki"

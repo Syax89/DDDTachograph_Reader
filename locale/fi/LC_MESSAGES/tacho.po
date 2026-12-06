@@ -192,12 +192,16 @@ msgid "  ·  {percent:.2f}% of file"
 msgstr "  ·  {percent:.2f}% tiedostosta"
 
 #, python-brace-format
-msgid "  Due in {days} days"
-msgstr "  Erääntyy {days} päivän kuluttua"
+msgid "  Due in {days} day (from today)"
+msgid_plural "  Due in {days} days (from today)"
+msgstr[0] "  Erääntyy {days} päivän kuluttua (tästä päivästä)"
+msgstr[1] "  Erääntyy {days} päivän kuluttua (tästä päivästä)"
 
 #, python-brace-format
-msgid "  EXPIRED ({days} days ago)"
-msgstr "  VANHENTUNUT ({days} päivää sitten)"
+msgid "  EXPIRED ({days} day ago, as of today)"
+msgid_plural "  EXPIRED ({days} days ago, as of today)"
+msgstr[0] "  VANHENTUNUT ({days} päivä sitten, tänään laskettuna)"
+msgstr[1] "  VANHENTUNUT ({days} päivää sitten, tänään laskettuna)"
 
 msgid "# Drivers"
 msgstr "# Kuljettajia"

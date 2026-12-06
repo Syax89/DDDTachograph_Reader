@@ -192,12 +192,16 @@ msgid "  ·  {percent:.2f}% of file"
 msgstr "  ·  {percent:.2f}% e skedarit"
 
 #, python-brace-format
-msgid "  Due in {days} days"
-msgstr "  Afati pas {days} ditësh"
+msgid "  Due in {days} day (from today)"
+msgid_plural "  Due in {days} days (from today)"
+msgstr[0] "  Afati pas {days} dite (nga sot)"
+msgstr[1] "  Afati pas {days} ditësh (nga sot)"
 
 #, python-brace-format
-msgid "  EXPIRED ({days} days ago)"
-msgstr "  SKADUAR ({days} ditë më parë)"
+msgid "  EXPIRED ({days} day ago, as of today)"
+msgid_plural "  EXPIRED ({days} days ago, as of today)"
+msgstr[0] "  SKADUAR ({days} ditë më parë, në datën e sotme)"
+msgstr[1] "  SKADUAR ({days} ditë më parë, në datën e sotme)"
 
 msgid "# Drivers"
 msgstr "# Drejtues"

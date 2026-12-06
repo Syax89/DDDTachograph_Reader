@@ -4,10 +4,15 @@ Uses only the standard library: ``msgfmt`` from the gettext tools is not
 installed everywhere (and never on the Windows build machine), so the small
 subset of the .po format used by this project is compiled here.
 
-The subset is deliberately *singular*: no ``msgctxt``, no ``msgid_plural`` and
-no ``msgstr[N]``. Entries that use them are rejected with a clear error instead
-of being compiled into a catalog that would silently translate nothing (or the
-wrong thing). Fuzzy entries are skipped, exactly like ``msgfmt`` does.
+The subset is singular entries plus plural ones (``msgid_plural`` with
+``msgstr[0]`` … ``msgstr[N-1]``, read through ``ngettext``); ``msgctxt`` is not
+supported. Unsupported entries are rejected with a clear error instead of being
+compiled into a catalog that would silently translate nothing (or the wrong
+thing). Fuzzy entries are skipped, exactly like ``msgfmt`` does.
+
+A plural entry needs exactly as many forms as its language has (the
+``Plural-Forms`` of :data:`PLURAL_FORMS`, written into every compiled header),
+and every form carries the placeholders of the English plural.
 
 Every entry is validated against its English source (the msgid):
 
@@ -72,7 +77,58 @@ _HEADER = (
     "Content-Transfer-Encoding: 8bit\n"
 )
 
-_UNSUPPORTED = ("msgctxt", "msgid_plural", "msgstr[")
+
+def nplurals(language):
+    """How many plural forms *language* has, or None when it has no rule."""
+    forms = PLURAL_FORMS.get(language)
+    if forms is None:
+        return None
+    return int(forms.split(";")[0].split("=")[1])
+
+
+def _header(language):
+    """The regenerated catalog header, with the language's plural rule."""
+    header = _HEADER.format(language=language)
+    if language in PLURAL_FORMS:
+        header += f"Plural-Forms: {PLURAL_FORMS[language]}\n"
+    return header
+
+#: The gettext ``Plural-Forms`` of every catalog language (the usual GNU
+#: gettext rules for integers). A plural entry must have ``nplurals`` forms.
+PLURAL_FORMS = {
+    **dict.fromkeys(
+        ("it", "de", "es", "pt", "nl", "da", "sv", "nb", "fi", "et", "el",
+         "hu", "bg", "sq", "tr"),
+        "nplurals=2; plural=(n != 1);"),
+    "fr": "nplurals=2; plural=(n > 1);",
+    **dict.fromkeys(
+        ("is", "mk"),
+        "nplurals=2; plural=(n%10==1 && n%100!=11 ? 0 : 1);"),
+    **dict.fromkeys(
+        ("ru", "uk", "be", "sr", "bs", "hr"),
+        "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 "
+        "&& (n%100<10 || n%100>=20) ? 1 : 2);"),
+    "pl": ("nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 "
+           "&& (n%100<10 || n%100>=20) ? 1 : 2);"),
+    **dict.fromkeys(
+        ("cs", "sk"),
+        "nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);"),
+    "sl": ("nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 "
+           ": n%100==3 || n%100==4 ? 2 : 3);"),
+    "lt": ("nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 "
+           "&& (n%100<10 || n%100>=20) ? 1 : 2);"),
+    "lv": "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);",
+    "ro": ("nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) "
+           "? 1 : 2);"),
+    "ga": ("nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : n>2 && n<7 ? 2 "
+           ": n>6 && n<11 ? 3 : 4);"),
+    "mt": ("nplurals=4; plural=(n==1 ? 0 : n==0 || (n%100>1 && n%100<11) ? 1 "
+           ": n%100>10 && n%100<20 ? 2 : 3);"),
+}
+
+_UNSUPPORTED = ("msgctxt",)
+
+_PLURAL_STR = re.compile(r"msgstr\[(\d+)\](.*)")
 
 
 class CatalogError(ValueError):
@@ -118,13 +174,33 @@ def _check_entry(msgid, msgstr):
             f"placeholders differ for {msgid!r}: expected {source}, got {translation}")
 
 
-def parse_po(path):
+def _check_plural(msgid, plural, forms, language):
+    """Validate one plural entry against its language's number of forms."""
+    expected = nplurals(language)
+    if expected is None:
+        raise CatalogError(f"plural entry {msgid!r}: no Plural-Forms for language "
+                           f"{language!r} (add it to PLURAL_FORMS)")
+    if len(forms) != expected:
+        raise CatalogError(f"plural entry {msgid!r} has {len(forms)} form(s), "
+                           f"language {language!r} needs {expected}")
+    if _placeholders(msgid) != _placeholders(plural):
+        raise CatalogError(f"placeholders differ between {msgid!r} and its plural")
+    for form in forms:
+        _check_entry(plural, form)
+
+
+def parse_po(path, language=None):
     """Return ordered ``[(msgid, msgstr), ...]`` for a .po file.
 
     Fuzzy entries and the empty-msgid header are dropped (the header is
-    regenerated at compile time). Raises :class:`CatalogError` with the file and
-    line of the offending entry.
+    regenerated at compile time). A plural entry comes back the way a ``.mo``
+    stores it: ``("singular\\0plural", "form0\\0form1…")``. *language* (needed
+    for plural entries) defaults to the ``<lang>`` of
+    ``<lang>/LC_MESSAGES/<file>.po``. Raises :class:`CatalogError` with the file
+    and line of the offending entry.
     """
+    if language is None:
+        language = os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(path))))
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
@@ -152,9 +228,16 @@ def parse_po(path):
             return
         if "msgid" not in current:
             fail("'msgstr' without a 'msgid'")
-        if "msgstr" not in current:
+        plural = current.get("msgid_plural")
+        forms = []
+        if plural is not None:
+            while f"msgstr[{len(forms)}]" in current:
+                forms.append(current[f"msgstr[{len(forms)}]"])
+            if not forms:
+                fail(f"plural entry {current['msgid']!r} has no 'msgstr[0]'")
+        elif "msgstr" not in current:
             fail(f"entry {current['msgid']!r} has no 'msgstr'")
-        msgid, msgstr = current["msgid"], current["msgstr"]
+        msgid, msgstr = current["msgid"], current.get("msgstr", "")
         was_fuzzy = fuzzy
         # Reset the continuation target together with the entry: a stale key
         # would append the next entry's leading string to the entry just closed.
@@ -162,17 +245,26 @@ def parse_po(path):
         if was_fuzzy:
             return
         if not msgid:
+            if plural is not None:
+                fail("the header (empty msgid) cannot be a plural entry")
             return  # header: regenerated in compile_catalog()
         try:
-            _check_entry(msgid, msgstr)
+            if plural is None:
+                _check_entry(msgid, msgstr)
+            else:
+                _check_plural(msgid, plural, forms, language)
         except CatalogError as exc:
             fail(str(exc))
-        if re.search(r"\d{2}/\d{2}/\d{4}|\d{4}-\d{2}-\d{2}", msgid):
-            fail(f"msgid {msgid!r} embeds a date: use a {{date}} placeholder")
+        for source in (msgid, plural or ""):
+            if re.search(r"\d{2}/\d{2}/\d{4}|\d{4}-\d{2}-\d{2}", source):
+                fail(f"msgid {source!r} embeds a date: use a {{date}} placeholder")
         if msgid in seen:
             fail(f"duplicate msgid {msgid!r}")
         seen.add(msgid)
-        entries.append((msgid, msgstr))
+        if plural is None:
+            entries.append((msgid, msgstr))
+        else:
+            entries.append((msgid + "\0" + plural, "\0".join(forms)))
 
     for index, raw in enumerate(lines):
         lineno = index + 1
@@ -192,7 +284,28 @@ def parse_po(path):
         for keyword in _UNSUPPORTED:
             if line.startswith(keyword):
                 fail(f"{keyword!r} entries are not supported "
-                     "(this project uses singular messages only)")
+                     "(this project uses no message contexts)")
+        if line == "msgid_plural" or line.startswith("msgid_plural "):
+            if "msgid" not in current:
+                fail("'msgid_plural' without a 'msgid'")
+            if "msgid_plural" in current:
+                fail("duplicate 'msgid_plural' in one entry")
+            if any(name.startswith("msgstr") for name in current):
+                fail("'msgid_plural' after a 'msgstr'")
+            key = "msgid_plural"
+            current[key] = decode(line[len("msgid_plural"):].strip())
+            continue
+        plural_str = _PLURAL_STR.match(line)
+        if plural_str:
+            if "msgid_plural" not in current:
+                fail("'msgstr[N]' in an entry without a 'msgid_plural'")
+            index = int(plural_str.group(1))
+            expected = sum(name.startswith("msgstr[") for name in current)
+            if index != expected:
+                fail(f"'msgstr[{index}]' out of order (expected 'msgstr[{expected}]')")
+            key = f"msgstr[{index}]"
+            current[key] = decode(plural_str.group(2).strip())
+            continue
         if line == "msgid" or line.startswith("msgid "):
             if current:
                 # Missing blank separator: a new entry starts right here.
@@ -203,6 +316,8 @@ def parse_po(path):
         if line == "msgstr" or line.startswith("msgstr "):
             if "msgstr" in current:
                 fail("duplicate 'msgstr' in one entry")
+            if "msgid_plural" in current:
+                fail("a plural entry needs 'msgstr[0]' ... 'msgstr[N]', not 'msgstr'")
             key = "msgstr"
             current[key] = decode(line[len("msgstr"):].strip())
             continue
@@ -220,7 +335,7 @@ def parse_po(path):
 def compile_catalog(pairs, language=""):
     """Return the ``.mo`` bytes for ``pairs`` (``[(msgid, msgstr), ...]``)."""
     items = [(msgid.encode("utf-8"), msgstr.encode("utf-8")) for msgid, msgstr in pairs]
-    items.append((b"", _HEADER.format(language=language).encode("utf-8")))
+    items.append((b"", _header(language).encode("utf-8")))
     items.sort()
     offset = 28 + 16 * len(items)
     positions, body = [], b""
@@ -238,8 +353,8 @@ def compile_catalog(pairs, language=""):
 
 def build_catalog(po_path):
     """Return ``(mo_bytes, entry_count)`` for one .po file."""
-    pairs = parse_po(po_path)
-    language = os.path.basename(os.path.dirname(os.path.dirname(po_path)))
+    language = os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(po_path))))
+    pairs = parse_po(po_path, language)
     return compile_catalog(pairs, language), len(pairs)
 
 

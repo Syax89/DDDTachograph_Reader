@@ -342,3 +342,13 @@ def install(lang):
 def _(message):
     """Translate ``message`` (the English source text)."""
     return _translation.gettext(message)
+
+
+def ngettext(singular, plural, n):
+    """Translate a message that depends on the number ``n``.
+
+    English picks *singular* for 1 and *plural* otherwise; a catalog picks its
+    language's form (``Plural-Forms`` in the compiled header), so Polish or
+    Russian get all of their forms, not just two.
+    """
+    return _translation.ngettext(singular, plural, n)

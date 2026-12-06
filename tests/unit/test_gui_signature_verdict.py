@@ -325,6 +325,22 @@ def test_the_generation_security_node_has_the_note_too(explorer):
         assert explorer.table.note_lbl.cget("text") == NOTE_EN, title
 
 
+@pytest.mark.parametrize(("efv", "shown"), [
+    (dict(VERIFIED_EF, summary="3/3 EF signatures verified"), True),
+    (VERIFIED_EF, False),          # no summary: no SIGNATURES block, no note
+    (None, False),
+])
+def test_the_driver_section_has_the_note_with_its_signatures_block(explorer, efv, shown):
+    data = card(ef=efv)
+    data["driver"] = {"surname": "ESEMPIO", "first_names": "MARIO"}
+    _open(explorer, data)
+    _select(explorer, gui._("Driver / Cardholder"))
+    values = [row[1] for row in explorer.table._all_rows]
+    assert ("3/3 EF signatures verified" in values) is shown
+    assert bool(explorer.table.note_lbl.winfo_ismapped()) is shown
+    assert explorer.table.note_lbl.cget("text") == (NOTE_EN if shown else "")
+
+
 def test_the_note_belongs_to_those_views_only(explorer):
     _open(explorer, CASES["card verified"][0])
     _select(explorer, gui._("File Info"))
