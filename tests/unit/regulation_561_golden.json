@@ -2144,7 +2144,7 @@
     "status": "indeterminate",
     "title": "Reduced daily rests between weekly rests",
     "unit": "count",
-    "unrecorded_min": 0
+    "unrecorded_min": 1380
    }
   ],
   "message": "Driver card activity analysed as one driver's continuous UTC timeline.",

@@ -1940,9 +1940,11 @@ def _why_uncertain(raw, timeline, default):
     return " ".join(reasons) or default
 
 
-def _finding(raw, status, why, timeline):
+def _finding(raw, status, why, timeline, window=None):
+    """``window``: the (start, end) to count the unrecorded minutes in, if not the finding's own."""
     article, title = RULES[raw.rule]
-    unknown_s = sum(_overlap(s, e, raw.start, raw.end) for s, e, k in timeline.segments if k == UNKNOWN)
+    lo, hi = window or (raw.start, raw.end)
+    unknown_s = sum(_overlap(s, e, lo, hi) for s, e, k in timeline.segments if k == UNKNOWN)
     explanation = raw.detail if not why else f"{raw.detail} {why}"
     return {
         "rule": raw.rule,
@@ -1994,7 +1996,10 @@ def _combine(timeline, favourable, unfavourable, split=None, daily_split=None):
         if status == STATUS_INFRINGEMENT and raw.rule in _CREW_SENSITIVE and any(
                 _overlap(s, e, raw.start, raw.end) for s, e in timeline.crew):
             status, why = STATUS_INDETERMINATE, _WHY_CREW
-        out.append(_finding(raw, status, why, timeline))
+        # What decides a reduced daily rest count is the unrecorded time between the
+        # weekly rests around it, not the (usually recorded) rest itself.
+        window = daily_split.stretch(raw) if why == _WHY_SPLIT_DAILY_REST and daily_split is not None else None
+        out.append(_finding(raw, status, why, timeline, window))
     order = list(RULES)
     out.sort(key=lambda f: (f["start"], order.index(f["rule"]), f["end"]))
     return out

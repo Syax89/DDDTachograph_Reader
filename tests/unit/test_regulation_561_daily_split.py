@@ -55,6 +55,14 @@ def test_a_fourth_reduced_rest_that_a_mixed_reading_avoids_is_left_undecided(tra
 
 
 @pytest.mark.parametrize("transport", TRANSPORTS)
+def test_the_unrecorded_time_of_a_left_undecided_finding_is_that_between_the_weekly_rests(transport):
+    (found,) = _reduced(_case(), transport)
+    assert found["unrecorded_min"] == 1200 + 180                 # not 0, the rest itself is recorded
+    (infringement,) = _reduced([b for b in _case() if b[0] != "UNKNOWN"], transport)
+    assert (infringement["status"], infringement["unrecorded_min"]) == (STATUS_INFRINGEMENT, 0)
+
+
+@pytest.mark.parametrize("transport", TRANSPORTS)
 def test_the_mixed_reading_counts_no_fourth_reduced_rest(transport):
     assert _reduced(CASE_MIXED, transport) == []
 
