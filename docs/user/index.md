@@ -57,7 +57,15 @@ The tool supports all three generations of digital tachographs:
 - **Vehicles driven per day** — for driver-card activity views, the vehicle(s)
   used each day, with switch-over times on multi-vehicle days.
 - **Detailed speed graph** — the speed envelope as a band with a mean line,
-  shaded recording gaps, overspeeding event markers and per-day cards.
+  shaded recording gaps, the events the tachograph recorded as markers and
+  per-day cards. The time above a threshold is measured against a reference line
+  that says what it is (the calibration's authorised speed, or a fixed
+  90 km/h); it is not the speed limit of the road.
+- **Driving and rest times, indicatively** — for a driver card, the Daily
+  Activities show the results of the Regulation (EC) No 561/2006 analysis in a
+  column, two cards and an explanation panel. What the card cannot decide is
+  *To be checked*, never an infringement. A small note under every computed
+  result says it is not a legal determination.
 - **Dashboards + monthly summaries** — KPI cards and per-month totals for
   activities and speed.
 - **Corrupt / partial download recovery** — deterministic-first parsing with
@@ -67,8 +75,8 @@ The tool supports all three generations of digital tachographs:
 - **Excel and PDF reports built for reading** — typed spreadsheet cells with a
   Summary index, and a PDF with a structured cover and a Technical Appendix.
 - **Full country names** everywhere instead of raw nation codes.
-- **Help built in** — the project's links and an About box, in the macOS menu bar
-  and from a Help button on Windows and Linux.
+- **Help built in** — the Legal notice, the project's links and an About box, in
+  the macOS menu bar and from a Help button on Windows and Linux.
 
 Release-by-release notes are in the [CHANGELOG](../../CHANGELOG.md). A visual
 product tour is available on the

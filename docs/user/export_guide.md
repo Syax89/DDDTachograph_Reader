@@ -246,6 +246,20 @@ loop.
 
 ---
 
+## Notices in the Reports
+
+The PDF, Excel and CSV reports can be read by someone who takes them for an official document, so each one says what it is. They carry, in English like the rest of the report:
+
+- the **legal notice**: the report is produced by an open-source program that is not official control software and has no legal value, the original `.ddd` download is the reference, and legal questions go to the official texts on EUR-Lex (Regulation (EU) No 165/2014, Regulation (EC) No 561/2006);
+- the **download limits**: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3), and a driver must be able to show the card and the records of the current day and the preceding 56 days at a roadside check (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024);
+- a **download-interval** note, only when the file's own recorded data show that more days passed since the previous download than the limit allows. It is measured on the recorded data, not on the actual download dates: it is a hint to look closer, not a finding.
+
+Where they are: in the **PDF**, the legal notice is on the cover and a short line ("Not official control software · no legal value") is in the footer of every page, and the file state of the cover lists the limits and any interval note; in the **Excel** workbook, the notice is under the title of the Summary sheet and the limits and interval note are in its *Warnings and limits* block; in the **CSV**, they are the first rows under the report title. The **JSON** export is the decoded data and carries none of these notes. These notices do not depend on what the window shows or hides.
+
+**Period report** (`--period-report`, see the [CLI Guide](cli_guide.md#period-report-per-driver--vehicle-and-month)): the numbers of infringements and indeterminate results are indicative, and every output says so. The terminal table ends with the line *561 counts: Indicative only; not a legal determination.* The `.csv` file has its header in the first row and the data after it, then a blank row, then the same line and the legal notice as two label/text rows. The `.xlsx` file keeps the table alone on the *Period report* sheet; the notes are on a *Notes* sheet and as comments on the two 561 column headings.
+
+---
+
 ## Choosing the Right Format
 
 | Need | Best Format |

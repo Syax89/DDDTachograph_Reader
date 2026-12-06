@@ -44,6 +44,16 @@
 
 ---
 
+## No "Reg. 561/2006" Column in Daily Activities
+
+**Symptom**: The Daily Activities table of a file has no *Reg. 561/2006* column, no results cards and no explanation panel.
+
+**Explanation**: The driving and rest times are analysed only for **driver-card** downloads. For a vehicle-unit download the table says so ("Driving and rest times are analysed only for driver-card downloads."): a vehicle unit records per vehicle and card slot, not per driver. A card file with no dated activity has nothing to analyse either. A column that shows only "—" means the analysis ran and found nothing, which is not a statement that the driver complied: see *What is not assessed ›*.
+
+**What to do**: Open the driver card's own download. To see the same analysis on the command line: `python -m app.cli card.ddd --rules`.
+
+---
+
 ## GUI Won't Start
 
 **Symptom**: Running `python -m app.gui` produces an error or the window doesn't appear.
