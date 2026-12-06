@@ -547,6 +547,11 @@ def print_summary(data, file=None):
 
     # Signature
     print(f"Integrity: {meta.get('integrity_check', 'N/D')}", file=out)
+    # C01: the same disclosure as the exports' "Trusted roots" row. The CLI
+    # never injects roots; only a result parsed with test roots carries it.
+    if meta.get("trust_roots") == "injected":
+        print("Trusted roots: injected test roots, not ERCA (the verdict is "
+              "not a check against the real ERCA roots)", file=out)
     # A decoder that raised leaves its field out of the result; the export
     # reports already carry a "Decoder failures" row, the summary must too.
     failures = meta.get("decoder_failure_count", 0)

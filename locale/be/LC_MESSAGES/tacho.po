@@ -3091,3 +3091,12 @@ msgstr "Файл псеўданімізаваны, а не ананімізав�
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Псеўданімізаваны экспарт не запісаны: не ўдалося замяніць асабістае значэнне. Файл не захаваны."
+
+msgid "Trusted roots"
+msgstr "Давераныя карані"
+
+msgid "  Trusted roots"
+msgstr "  Давераныя карані"
+
+msgid "Test roots, not ERCA"
+msgstr "Тэставыя карані, не ERCA"

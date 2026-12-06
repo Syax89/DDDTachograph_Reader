@@ -3089,3 +3089,12 @@ msgstr "A fájl álnevesített, nem anonimizált: a neveket, kártyaszámokat, r
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Az álnevesített exportálás nem készült el: egy személyes értéket nem sikerült helyettesíteni. Nem lett fájl mentve."
+
+msgid "Trusted roots"
+msgstr "Megbízható gyökerek"
+
+msgid "  Trusted roots"
+msgstr "  Megbízható gyökerek"
+
+msgid "Test roots, not ERCA"
+msgstr "Tesztgyökerek, nem ERCA"

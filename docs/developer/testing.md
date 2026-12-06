@@ -272,6 +272,39 @@ def datef(y, m, d):
 Building blocks include: `build_ef_icc()`, `build_ef_ic()`, `build_g1_id()`,
 `build_g1_vehicles()`, `make_cyclic()`, and generation-specific container builders.
 
+## Signed synthetic downloads and test roots
+
+The mocks above carry no valid signature. For the tests that need one:
+
+- `tests/unit/card_crypto.py` builds signed cards (G1 RSA, G2 CVC/ECDSA).
+- `tests/unit/vu_crypto.py` signs or re-signs a whole vehicle-unit download
+  with a test chain: generation 1 (RSA-1024 ERCA → MSCA → VU, 194-byte
+  certificates, an RSASSA-PKCS1-v1_5 SHA-1 signature per TREP message) and
+  generation 2/2.2 (CVC ERCA → MSCA → VU on the six curves the verifier
+  accepts, one SignatureRecordArray per section). From the command line:
+  `python -m tests.unit.vu_crypto IN.ddd OUT.ddd ROOTS_DIR [--curve P-256]`
+  writes the signed file and the folder holding its test root.
+
+The test root is given to the parser as `TachoParser(path, trust_dir=ROOTS_DIR)`
+(or `TachoParser.from_bytes(data, trust_dir=...)`); an embedded card is checked
+against the same roots. The GUI and the command line never pass it
+(`tests/unit/test_vu_signer.py` checks their sources), so a shipped program
+always uses `certs/`. A parse with injected roots carries
+`metadata.trust_roots = "injected"`, and every output says so in a
+"Trusted roots" row: the report and the CSV/XLSX/PDF exports, the CLI summary
+and the window (File Info and the Summary's INTEGRITY block). With `certs/` the
+row is absent and the output is unchanged.
+
+Expected verdicts of a signed synthetic VU download:
+
+| Generation | With its test root | With `certs/` |
+|---|---|---|
+| G1 | Verified (G1 VU chain and TREP signatures) | Invalid Certificate Chain (the real G1 ERCA key cannot open the test MSCA certificate) |
+| G2 / G2.2 | Verified (VU Chain) | Unverified (VU — TREP ok, no ERCA anchor) |
+
+A re-signed download is never a real verified file: use the test root only in
+tests and CI, and declare both verdicts in the sample's manifest.
+
 ## Fuzzing (`tests/integration/test_fuzz.py`)
 
 The fuzzing test generates random byte sequences to verify parser robustness:

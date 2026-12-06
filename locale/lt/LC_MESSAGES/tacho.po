@@ -3091,3 +3091,12 @@ msgstr "Failas pseudonimizuotas, o ne anonimizuotas: vardai, kortelių numeriai,
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Pseudonimizuotas eksportas neįrašytas: nepavyko pakeisti vienos asmeninės reikšmės. Joks failas neįrašytas."
+
+msgid "Trusted roots"
+msgstr "Patikimos šaknys"
+
+msgid "  Trusted roots"
+msgstr "  Patikimos šaknys"
+
+msgid "Test roots, not ERCA"
+msgstr "Testinės šaknys, ne ERCA"

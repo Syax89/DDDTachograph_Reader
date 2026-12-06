@@ -3089,3 +3089,12 @@ msgstr "El archivo está seudonimizado, no anonimizado: los nombres, números de
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "La exportación seudonimizada no se ha escrito: no se ha podido sustituir un valor personal. No se ha guardado ningún archivo."
+
+msgid "Trusted roots"
+msgstr "Raíces de confianza"
+
+msgid "  Trusted roots"
+msgstr "  Raíces de confianza"
+
+msgid "Test roots, not ERCA"
+msgstr "Raíces de prueba, no ERCA"

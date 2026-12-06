@@ -3089,3 +3089,12 @@ msgstr "Skedari është i pseudonimizuar, jo i anonimizuar: emrat, numrat e kart
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Eksporti i pseudonimizuar nuk u shkrua: një vlerë personale nuk mund të zëvendësohej. Asnjë skedar nuk u ruajt."
+
+msgid "Trusted roots"
+msgstr "Rrënjë të besuara"
+
+msgid "  Trusted roots"
+msgstr "  Rrënjë të besuara"
+
+msgid "Test roots, not ERCA"
+msgstr "Rrënjë testimi, jo ERCA"

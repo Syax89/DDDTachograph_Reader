@@ -3089,3 +3089,12 @@ msgstr "Het bestand is gepseudonimiseerd, niet geanonimiseerd: namen, kaartnumme
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "De gepseudonimiseerde export is niet geschreven: een persoonlijke waarde kon niet worden vervangen. Er is geen bestand opgeslagen."
+
+msgid "Trusted roots"
+msgstr "Vertrouwde roots"
+
+msgid "  Trusted roots"
+msgstr "  Vertrouwde roots"
+
+msgid "Test roots, not ERCA"
+msgstr "Testroots, niet ERCA"
