@@ -3080,3 +3080,12 @@ msgstr "A program az alábbi pontokat nem értékeli."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "A program a 561/2006/EK rendelet vezetési és pihenési határértékeit ellenőrzi a vezetői kártyán rögzített adatok alapján. Ha az alábbi pontok közül valamelyik megváltoztathatja az eredményt, az eredmény „Ellenőrizendő” jelöléssel jelenik meg, nem jogsértésként."
+
+msgid "Pseudonymise personal data"
+msgstr "Személyes adatok álnevesítése"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "A fájl álnevesített, nem anonimizált: a neveket, kártyaszámokat, rendszámokat, az alvázszámot és a sorozatszámokat helyettesítő értékek váltják fel, de a dátumok és a tevékenységek továbbra is azonosíthatnak egy személyt."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Az álnevesített exportálás nem készült el: egy személyes értéket nem sikerült helyettesíteni. Nem lett fájl mentve."

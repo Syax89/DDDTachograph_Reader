@@ -3082,3 +3082,12 @@ msgstr "Program neposudzuje nižšie uvedené body."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Program kontroluje limity jazdy a odpočinku podľa nariadenia (ES) č. 561/2006 na základe údajov zaznamenaných na karte vodiča. Ak by niektorý z nižšie uvedených bodov mohol zmeniť výsledok, výsledok sa zobrazí ako „Na overenie“, nie ako porušenie."
+
+msgid "Pseudonymise personal data"
+msgstr "Pseudonymizovať osobné údaje"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Súbor je pseudonymizovaný, nie anonymizovaný: mená, čísla kariet, evidenčné čísla, VIN a sériové čísla sú nahradené zástupnými hodnotami, ale dátumy a činnosti môžu osobu stále identifikovať."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Pseudonymizovaný export sa nezapísal: jednu osobnú hodnotu nebolo možné nahradiť. Nebol uložený žiadny súbor."

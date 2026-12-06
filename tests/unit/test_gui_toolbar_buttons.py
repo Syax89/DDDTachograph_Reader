@@ -194,9 +194,11 @@ def test_export_still_starts_disabled_and_keeps_its_entries(explorer):
     assert labels == [i18n._("PDF (.pdf)"), i18n._("Excel (.xlsx)"),
                       i18n._("CSV (.csv)"), i18n._("JSON (.json)"),
                       i18n._("GPX (.gpx)"), i18n._("KML (.kml)")]
-    # Reports first, then the two map formats behind one separator.
+    # The pseudonymisation option first (F03), then the reports, then the two
+    # map formats behind one separator.
+    assert menu.entrycget(0, "label") == i18n._("Pseudonymise personal data")
     assert [menu.type(index) for index in entries] == \
-        ["command"] * 4 + ["separator"] + ["command"] * 2
+        ["checkbutton", "separator"] + ["command"] * 4 + ["separator"] + ["command"] * 2
 
 
 def test_gpx_export_writes_the_positions(explorer, monkeypatch, tmp_path):

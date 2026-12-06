@@ -15,7 +15,10 @@ from app.gui_base import (  # noqa: F401
     threading,
     tk,
 )
+from datetime import date
+
 from app.gui_errors import export_error_message, missing_export_message
+from core.utils.pseudonymise import PseudonymisationError, pseudonymise
 
 #: Exports whose own text (headings, notes, column names) is written in
 #: English whatever the window's language: the dialog says so.
@@ -27,7 +30,7 @@ def _count(number):
     return f"{number:,}".replace(",", "\u00a0")
 
 
-def export_done_message(kind, path, row_limits=None):
+def export_done_message(kind, path, row_limits=None, pseudonymised=False):
     """Text of the "Export Complete" dialog.
 
     *row_limits* is what the export returned: one ``RowLimit`` per section it
@@ -40,6 +43,10 @@ def export_done_message(kind, path, row_limits=None):
                        "of {available} rows (the program's limit for {kind}).").format(
                            section=_(limit.section), exported=_count(limit.exported),
                            available=_count(limit.available), kind=kind))
+    if pseudonymised:
+        parts.append(_("The file is pseudonymised, not anonymised: names, card numbers, "
+                       "plates, VIN and serial numbers are replaced by placeholders, but "
+                       "dates and activities can still identify a person."))
     if kind in ENGLISH_EXPORTS:
         parts.append(_("The texts in the exported file are in English."))
     return "\n\n".join(parts)
@@ -47,6 +54,31 @@ def export_done_message(kind, path, row_limits=None):
 
 class ExportMixin:
     """The Export menu: PDF, Excel, CSV, JSON, GPX and KML."""
+
+    def _pseudonymising(self):
+        """Whether "Pseudonymise personal data" is ticked in the Export menu (F03)."""
+        variable = getattr(self, "_pseudonymise_var", None)
+        try:
+            return bool(variable.get()) if variable is not None else False
+        except tk.TclError:
+            return False
+
+    def _toggle_pseudonymise(self):
+        """Grey out GPX and KML while the option is on: a route identifies a person."""
+        state = tk.DISABLED if self._pseudonymising() else tk.NORMAL
+        for index in getattr(self, "_map_export_entries", ()):
+            self._export_menu.entryconfigure(index, state=state)
+
+    def _export_name(self, extension):
+        """The name the save dialog proposes.
+
+        A pseudonymised export does not take the .ddd's name: a download is
+        often named after the driver, the card or the plate.
+        """
+        if self._pseudonymising():
+            return f"export_pseudonymised_{date.today():%Y-%m-%d}{extension}"
+        return (os.path.splitext(os.path.basename(self.current_file))[0]
+                + "_export" + extension)
 
     def _run_export(self, kind, extension, filetypes, export_fn, requirement=""):
         """Shared export flow: pick the destination, run, report the outcome.
@@ -83,24 +115,29 @@ class ExportMixin:
             path = _live.filedialog.asksaveasfilename(
                 defaultextension=extension,
                 filetypes=filetypes + [(_("All Files"), "*.*")],
-                initialfile=os.path.splitext(os.path.basename(self.current_file))[0]
-                + "_export" + extension)
+                initialfile=self._export_name(extension))
             if not path:
                 self._end_export()
                 return
             self._start_export_worker(
                 _("Exporting to {kind}\u2026").format(kind=kind),
-                kind, requirement, path, lambda data: export_fn(data, path))
+                kind, requirement, path, lambda data: export_fn(data, path),
+                pseudonymised=self._pseudonymising())
         except BaseException:
             self._end_export()
             raise
 
-    def _start_export_worker(self, status_text, kind, requirement, path, write):
+    def _start_export_worker(self, status_text, kind, requirement, path, write,
+                             pseudonymised=False):
         """Show the busy state, start *write(data)* on a worker, poll its result.
 
         Called with the export flag already held; a failure before the worker
-        runs propagates to the caller, which releases the flag.
+        runs propagates to the caller, which releases the flag. With
+        *pseudonymised* the worker writes a pseudonymised copy of the data
+        (:func:`core.utils.pseudonymise.pseudonymise`); the copy is made before
+        anything is written, so a value it cannot replace leaves no file.
         """
+        source = getattr(self, "current_file", None)
         self.status.config(text=status_text)
         self.progress.pack(side=tk.RIGHT)
         self.progress.start(12)
@@ -115,7 +152,7 @@ class ExportMixin:
         def _worker():
             try:
                 # PDF and Excel return the sections they cut (RowLimit list).
-                outcome = write(data)
+                outcome = write(pseudonymise(data, source) if pseudonymised else data)
                 results.put((kind, requirement, None, path, outcome))
             except Exception as exc:
                 results.put((kind, requirement, exc, path, None))
@@ -130,7 +167,13 @@ class ExportMixin:
                 return
             self._end_export()
             if exc is not None:
-                if isinstance(exc, ImportError):
+                if isinstance(exc, PseudonymisationError):
+                    self.status.config(text=_("Export failed"))
+                    _live.messagebox.showerror(
+                        _("Export Error"),
+                        _("The pseudonymised export was not written: a personal value "
+                          "could not be replaced. No file was saved."))
+                elif isinstance(exc, ImportError):
                     self.status.config(text=_("Export failed"))
                     _live.messagebox.showwarning(
                         _("Export Unavailable"),
@@ -146,7 +189,8 @@ class ExportMixin:
                 _live.messagebox.showinfo(
                     _("Export Complete"),
                     export_done_message(kind_err, export_path,
-                                        outcome if isinstance(outcome, list) else None))
+                                        outcome if isinstance(outcome, list) else None,
+                                        pseudonymised))
 
         # Build the worker first, then arm the result poll, then start: if the
         # Thread cannot be built or the timer cannot be registered, nothing is
@@ -177,12 +221,16 @@ class ExportMixin:
     def _export_gpx(self):
         """GNSS positions (route + places + border crossings) as GPX."""
         from app.geo_export import export_positions
+        if self._pseudonymising():
+            return          # greyed out in the menu: positions identify a person
         self._run_export("GPX", ".gpx", [(_("GPX (.gpx)"), "*.gpx")],
                          lambda d, p: export_positions(d, p, "gpx"))
 
     def _export_kml(self):
         """GNSS positions as KML (Google Earth and most map tools)."""
         from app.geo_export import export_positions
+        if self._pseudonymising():
+            return
         self._run_export("KML", ".kml", [(_("KML (.kml)"), "*.kml")],
                          lambda d, p: export_positions(d, p, "kml"))
 
@@ -223,8 +271,7 @@ class ExportMixin:
             path = _live.filedialog.asksaveasfilename(
                 defaultextension=".json",
                 filetypes=[(_("JSON Files"), "*.json"), (_("All Files"), "*.*")],
-                initialfile=os.path.splitext(
-                    os.path.basename(self.current_file))[0] + "_export.json")
+                initialfile=self._export_name(".json"))
             if not path:
                 self._end_export()
                 return
@@ -235,7 +282,7 @@ class ExportMixin:
                               cls=BytesEncoder)
 
             self._start_export_worker(_("Exporting to JSON\u2026"), "JSON", "",
-                                      path, write)
+                                      path, write, pseudonymised=self._pseudonymising())
         except BaseException:
             self._end_export()
             raise
