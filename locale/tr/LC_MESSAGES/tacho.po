@@ -2958,6 +2958,24 @@ msgstr "Belirtilmemiş"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Kart taşımacılık türünü kaydetmez. Bunu seçmek yalnızca diğer sektöre ait istisnaları devre dışı bırakır; bir istisnanın uygulandığını kanıtlamaz."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (takograf saati)"
+
+msgid "Weeks in:"
+msgstr "Haftalar:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Hafta, bu saat diliminde pazartesi 00:00'dan pazar 24:00'e kadar sürer. Takograf UTC olarak kaydeder ve Tüzük bir saat dilimi belirtmez: haftanın başına veya sonuna yakın bir sonuç farklı olabilir."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "“{name}” analizin tanıdığı bir saat dilimi değil. Listeden birini seçin veya Europe/Rome gibi bir IANA adı yazın. Haftalar hâlâ {zone} saat dilimine göre sayılıyor."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Son kez kaydedilen saat dilimi “{name}” bu bilgisayarda bilinmiyor: haftalar UTC'ye göre sayılıyor."
+
+msgid "Weeks counted in {zone}."
+msgstr "Haftalar {zone} saat dilimine göre sayıldı."
+
 msgid "{hours} h"
 msgstr "{hours} sa"
 

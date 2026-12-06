@@ -2958,6 +2958,24 @@ msgstr "Не е наведено"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Картичката не го запишува видот на превозот. Изборот само ги исклучува отстапувањата за другиот сектор; не докажува дека се применува некое отстапување."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (време на тахографот)"
+
+msgid "Weeks in:"
+msgstr "Недели во:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Неделата трае од понеделник 00:00 до недела 24:00 во оваа временска зона. Тахографот запишува во UTC, а Регулативата не наведува временска зона: резултат близу почетокот или крајот на неделата може да се разликува."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "„{name}“ не е временска зона што анализата ја знае. Изберете зона од листата или внесете IANA име, на пример Europe/Rome. Неделите и понатаму се бројат во {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Временската зона зачувана последниот пат, „{name}“, не е позната на овој компјутер: неделите се бројат во UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Неделите се бројат во {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} ч"
 

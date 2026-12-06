@@ -2958,6 +2958,24 @@ msgstr "Ekki tilgreint"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Kortið skráir ekki tegund flutninga. Valið útilokar aðeins undanþágur hins geirans; það sannar ekki að undanþága eigi við."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (tími ökuritans)"
+
+msgid "Weeks in:"
+msgstr "Vikur á tímabelti:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Vikan nær frá mánudegi kl. 00:00 til sunnudags kl. 24:00 á þessu tímabelti. Ökuritinn skráir UTC og reglugerðin tilgreinir ekki tímabelti: niðurstaða nálægt upphafi eða lokum viku getur verið önnur."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "„{name}“ er ekki tímabelti sem greiningin þekkir. Veldu eitt af listanum eða sláðu inn IANA-heiti eins og Europe/Rome. Vikurnar eru áfram taldar á {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Tímabeltið sem var vistað síðast, „{name}“, er ekki þekkt á þessari tölvu: vikurnar eru taldar í UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Vikur taldar á {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} klst."
 

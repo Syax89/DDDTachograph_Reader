@@ -2964,6 +2964,24 @@ msgstr "Gan sonrú"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Ní thaifeadann an cárta cineál an iompair. Ní dhéanann é a roghnú ach maoluithe na hearnála eile a bhaint; ní chruthaíonn sé go bhfuil feidhm ag maolú."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (am an tacagraif)"
+
+msgid "Weeks in:"
+msgstr "Seachtainí i:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Ritheann an tseachtain ó 00:00 Dé Luain go 24:00 Dé Domhnaigh sa chrios ama seo. Taifeadann an tacagraf UTC agus ní shonraíonn an Rialachán crios ama: d'fhéadfadh toradh gar do thús nó do dheireadh seachtaine a bheith difriúil."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "Ní crios ama é “{name}” a bhfuil aithne ag an anailís air. Roghnaigh ceann ón liosta, nó clóscríobh ainm IANA ar nós Europe/Rome. Tá na seachtainí fós á gcomhaireamh in {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Níl aithne ar an ríomhaire seo ar an gcrios ama a sábháladh an uair dheireanach, “{name}”: comhairtear na seachtainí in UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Seachtainí comhairthe in {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} h"
 
