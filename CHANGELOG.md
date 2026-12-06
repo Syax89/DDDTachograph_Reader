@@ -100,6 +100,23 @@
 
 ### Fixed
 
+- **Issuer and role at each link of a certificate chain (F04).** A
+  certificate must name the authority that verifies it (its CAR equals the
+  issuer's CHR, Annex IC Appendix 11 CSM_138) and state the role it is used
+  for (CHA, CSM_141): a card certificate a card, a vehicle-unit certificate a
+  vehicle unit, a generation-2 MSCA a Member State CA, a generation-1 MSCA no
+  end-entity role. A valid signature on a certificate of another issuer or
+  role now breaks the chain ("Invalid Certificate Chain (reason)" for a card,
+  `msca_to_vu` false with `chain_problems` for a vehicle unit) instead of
+  verifying. A certificate that states no role is reported as "not stated",
+  not rejected. The results carry the stated roles (`certificate_roles`,
+  `signature_verification.certificate_roles`).
+- **Certificate dates when the file gives no usable date (F04).** The expiry
+  is still not judged (a historic download stays evidence), but a certificate
+  whose validity starts after today, plus a day of clock skew, is
+  `not_yet_valid` and the signature is no longer verified; the entry says
+  what was checked (`reference`).
+
 - **One context per parse.** A card embedded in a vehicle-unit download is
   parsed from memory (`TachoParser.from_bytes`) instead of through a
   temporary file holding its data, and that parse no longer rebuilds the
