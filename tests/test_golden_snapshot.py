@@ -6,7 +6,7 @@ decoded value (not just byte coverage) makes the test fail, so decoder changes
 must be reviewed consciously.
 
 Byte-level bookkeeping (``raw_tags``, ``coverage``, ``sections``) is excluded on
-purpose: it is already guarded by ``specs/semantic_coverage_audit.py`` and the
+purpose: it is already guarded by ``scripts/semantic_coverage_audit.py`` and the
 semantic-coverage tests. This snapshot watches the *meaning* of the decode.
 
 Regenerate snapshots after an intentional change with::
