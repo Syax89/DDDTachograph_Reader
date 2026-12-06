@@ -97,7 +97,8 @@
    "indeterminate": 1,
    "infringements": 0
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "crossing": {
   "findings": [
@@ -211,7 +212,8 @@
    "indeterminate": 2,
    "infringements": 0
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "favourable_only": {
   "findings": [
@@ -353,7 +355,8 @@
    "indeterminate": 4,
    "infringements": 0
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "five_crossing_interruptions": {
   "findings": [
@@ -467,7 +470,8 @@
    "indeterminate": 1,
    "infringements": 1
   },
-  "transport": "goods"
+  "transport": "goods",
+  "week_timezone": "UTC"
  },
  "goods_transport": {
   "findings": [
@@ -581,7 +585,8 @@
    "indeterminate": 0,
    "infringements": 2
   },
-  "transport": "goods"
+  "transport": "goods",
+  "week_timezone": "UTC"
  },
  "infringements_only": {
   "findings": [
@@ -681,7 +686,8 @@
    "indeterminate": 0,
    "infringements": 1
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "mixed": {
   "findings": [
@@ -823,7 +829,8 @@
    "indeterminate": 1,
    "infringements": 3
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "mock:mock_g1_card.ddd": {
   "findings": [],
@@ -908,7 +915,8 @@
    "indeterminate": 0,
    "infringements": 0
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "mock:mock_g1_vu.ddd": {
   "findings": [],
@@ -919,7 +927,8 @@
    "by_rule": {},
    "indeterminate": 0,
    "infringements": 0
-  }
+  },
+  "week_timezone": "UTC"
  },
  "mock:mock_g22_card.ddd": {
   "findings": [],
@@ -1004,7 +1013,8 @@
    "indeterminate": 0,
    "infringements": 0
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "mock:mock_g22_vu.ddd": {
   "findings": [],
@@ -1015,7 +1025,8 @@
    "by_rule": {},
    "indeterminate": 0,
    "infringements": 0
-  }
+  },
+  "week_timezone": "UTC"
  },
  "mock:mock_g2_card.ddd": {
   "findings": [],
@@ -1100,7 +1111,8 @@
    "indeterminate": 0,
    "infringements": 0
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "mock:mock_g2_vu.ddd": {
   "findings": [],
@@ -1111,7 +1123,8 @@
    "by_rule": {},
    "indeterminate": 0,
    "infringements": 0
-  }
+  },
+  "week_timezone": "UTC"
  },
  "out_of_scope": {
   "findings": [
@@ -1211,7 +1224,8 @@
    "indeterminate": 1,
    "infringements": 0
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "passenger_break": {
   "findings": [
@@ -1311,7 +1325,8 @@
    "indeterminate": 1,
    "infringements": 0
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "passenger_daily_rest": {
   "findings": [
@@ -1411,7 +1426,8 @@
    "indeterminate": 1,
    "infringements": 0
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "passenger_transport": {
   "findings": [
@@ -1553,7 +1569,8 @@
    "indeterminate": 0,
    "infringements": 4
   },
-  "transport": "passenger"
+  "transport": "passenger",
+  "week_timezone": "UTC"
  },
  "twelve_days": {
   "findings": [
@@ -1667,7 +1684,8 @@
    "indeterminate": 1,
    "infringements": 1
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "two_reduced": {
   "findings": [
@@ -1809,7 +1827,8 @@
    "indeterminate": 1,
    "infringements": 3
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "unrecorded": {
   "findings": [
@@ -1909,7 +1928,8 @@
    "indeterminate": 1,
    "infringements": 0
   },
-  "transport": null
+  "transport": null,
+  "week_timezone": "UTC"
  },
  "unrecorded_split": {
   "findings": [
@@ -2051,7 +2071,8 @@
    "indeterminate": 2,
    "infringements": 2
   },
-  "transport": "goods"
+  "transport": "goods",
+  "week_timezone": "UTC"
  },
  "unrecorded_split_daily": {
   "findings": [
@@ -2207,6 +2228,7 @@
    "indeterminate": 5,
    "infringements": 0
   },
-  "transport": "goods"
+  "transport": "goods",
+  "week_timezone": "UTC"
  }
 }

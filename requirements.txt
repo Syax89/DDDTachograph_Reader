@@ -8,3 +8,6 @@ reportlab~=5.1
 # Optional at runtime: dropping a .ddd file onto the window. Without it (or
 # without its tkdnd binary for the platform) the GUI starts with DnD disabled.
 tkinterdnd2~=0.7
+# Time zone database for the weeks of the 561 analysis (zoneinfo, standard library, reads
+# the system database; Windows has none, and neither has the PyInstaller bundle).
+tzdata>=2025.2

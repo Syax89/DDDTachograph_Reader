@@ -181,6 +181,15 @@ weekly rest postponed up to twelve days (art. 8(6a)).
 `--transport goods` or `--transport passenger` rules out the other sector's
 derogations.
 
+The weeks of art. 4(i) run from Monday 00:00 to the next Monday 00:00 in UTC, the
+time the tachograph records. Regulation (EC) No 561/2006 names no time zone and
+the program does not know which one a check uses, so a result near the start or
+end of a week can differ. `--week-timezone NAME` counts the weeks in an IANA
+zone instead (for example `--week-timezone Europe/Rome`); a week is then 167 or
+169 hours long around a change of the clock. It applies to `--rules` and to
+`--period-report`; a name that does not exist is an error. Instants in the
+results stay in UTC, and the report says which zone the weeks were counted in.
+
 Vehicle-unit downloads are not analysed: a vehicle unit records per vehicle and
 card slot, not per driver, so the report only says so. Analyse the driver card.
 
@@ -252,6 +261,7 @@ file keeps the table alone on the *Period report* sheet and puts the notes on a
 | `--summary` | — | Show the compact text summary on screen |
 | `--rules` | — | Indicative Regulation (EC) No 561/2006 driving/rest-time analysis (driver cards); added to `--json` as `regulation_561` |
 | `--transport` | `goods`\|`passenger` | With `--rules`: the kind of transport; rules out the other sector's derogations |
+| `--week-timezone` | IANA name (default `UTC`) | With `--rules` or `--period-report`: the time zone the weeks of art. 4(i) run in |
 | `--version` | — | Print the reader version (`TachoReader 2.11.0`) |
 | `-v`, `--verbose` | — | Verbose debug output |
 | `-q`, `--quiet` | — | Suppress all screen output (files only); `--json -` still writes the JSON to standard output |

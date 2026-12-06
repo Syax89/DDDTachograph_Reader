@@ -128,10 +128,11 @@ indeterminate instead. :data:`NOT_MODELLED` lists every provision left out.
 from __future__ import annotations
 
 from bisect import bisect_right
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from itertools import product
 from math import prod
 from typing import Iterable, NamedTuple
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from core.utils.activity_stats import UNKNOWN_ACTIVITY, day_segments, parse_time, recorded_until_seconds
 
@@ -281,9 +282,11 @@ NOT_MODELLED = (
     "never inferred; such periods only make results indeterminate.",
     "Vehicle-unit downloads: the timeline there belongs to a vehicle and its "
     "card slots, not to one driver, so they are not analysed.",
-    "Art. 4(i) week: weeks run from Monday 00:00 to Sunday 24:00 in UTC, the "
-    "time the tachograph records; the Regulation states no time zone, so "
-    "results near the start or end of a week may differ in local time.",
+    "Art. 4(i) week: weeks run from Monday 00:00 to Sunday 24:00 in the time "
+    "zone chosen for the analysis (UTC, the time the tachograph records, unless "
+    "changed). The Regulation does not state a time zone, and the program does "
+    "not know which one a check uses: results near the start or end of a week "
+    "may differ.",
     "Seriousness of infringements (Regulation (EU) 2016/403) and penalties: "
     "findings are not classified and no penalty is indicated.",
 )
@@ -370,6 +373,96 @@ def _week_start(t):
     days = t // _DAY
     weekday = (days + 3) % 7          # 1970-01-01 was a Thursday (weekday 3)
     return (days - weekday) * _DAY
+
+
+class _Weeks(list):
+    """The week starts in ``[first, last)`` (epoch seconds), and four more after them.
+
+    A week runs from Monday 00:00 to the next Monday 00:00 in the time zone of the
+    analysis: 168 h, but 167 h or 169 h around a change of the clock. Index ``k`` is
+    the start of week ``k``; :meth:`after` its end and the later boundaries, so no
+    rule adds a fixed number of days to a start.
+    """
+
+    def __init__(self, starts, more):
+        super().__init__(starts)
+        self.bounds = list(starts) + list(more)
+
+    def after(self, k, count=1):
+        """The start of week ``k + count``: the end of week ``k`` for ``count`` 1."""
+        return self.bounds[k + count]
+
+    def locate(self, t):
+        """The index of the week that holds ``t`` (-1 before the first week)."""
+        return bisect_right(self.bounds, t) - 1
+
+
+class _Zone:
+    """The time zone the weeks of art. 4(i) are counted in: ``UTC`` or an IANA name.
+
+    UTC is the time the tachograph records; the Regulation names no time zone
+    (:data:`NOT_MODELLED`). Instants, rests and results stay in UTC; only the
+    week boundaries move.
+    """
+
+    def __init__(self, name="UTC"):
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("week_timezone must be 'UTC' or an IANA time zone name")
+        self.name = name.strip()
+        self._tz = None
+        if self.name != "UTC":
+            try:
+                self._tz = ZoneInfo(self.name)
+            except (ZoneInfoNotFoundError, ValueError, OSError) as error:
+                raise ValueError(f"unknown time zone for the weeks: {self.name!r}") from error
+
+    @property
+    def is_utc(self):
+        return self._tz is None
+
+    def _monday(self, t):
+        local = datetime.fromtimestamp(t, tz=self._tz)
+        return local.date() - timedelta(days=local.weekday())
+
+    def _midnight(self, day):
+        return int(datetime(day.year, day.month, day.day, tzinfo=self._tz).timestamp())
+
+    def week_start(self, t):
+        """Monday 00:00 of the week holding epoch second ``t``."""
+        if self._tz is None:
+            return _week_start(t)
+        return self._midnight(self._monday(t))
+
+    def weeks(self, t0, t1):
+        """The :class:`_Weeks` of the data from ``t0`` to ``t1``."""
+        if self._tz is None:
+            first = _week_start(t0)
+            starts = []
+            week = first
+            while week < t1:
+                starts.append(week)
+                week += _WEEK
+            return _Weeks(starts, [week + k * _WEEK for k in range(4)])
+        day = self._monday(t0)
+        starts, more = [], []
+        while True:
+            start = self._midnight(day)
+            if start < t1:
+                starts.append(start)
+            else:
+                more.append(start)
+                if len(more) == 4:
+                    return _Weeks(starts, more)
+            day += timedelta(days=7)
+
+    def label(self, t):
+        """The date of the week starting at ``t``, with the zone if it is not UTC."""
+        if self._tz is None:
+            return _date_text(t)
+        return f"{datetime.fromtimestamp(t, tz=self._tz).strftime('%Y-%m-%d')} ({self.name})"
+
+
+_UTC = _Zone()
 
 
 def iso_utc(t):
@@ -893,7 +986,7 @@ def _daily(runs, t0, t1, drive=None, transport=None):
     return found, periods, {RULE_DAILY_REST: assessed_rest, RULE_REDUCED_REST_COUNT: assessed_reduced}
 
 
-def _daily_driving(periods, drive):
+def _daily_driving(periods, drive, zone=_UTC):
     """Art. 6(1): 9 h per daily driving period, 10 h at most twice a week."""
     found: list[_Raw] = []
     extensions: dict[int, int] = {}
@@ -905,39 +998,34 @@ def _daily_driving(periods, drive):
                 f"{format_minutes(minutes)} of driving between two daily rests; limit 10h00 "
                 f"(9h00, extendable to 10h00 twice a week)."))
         elif minutes > DAILY_DRIVING_MIN and not period.open_start:
-            week = _week_start(period.start)
+            week = zone.week_start(period.start)
             extensions[week] = extensions.get(week, 0) + 1
             if extensions[week] > DAILY_EXTENSIONS_PER_WEEK:
                 found.append(_Raw(
                     RULE_DAILY_EXTENSIONS, period.start, period.end, extensions[week],
                     DAILY_EXTENSIONS_PER_WEEK, "count",
                     f"Daily driving of {format_minutes(minutes)} is extended day number "
-                    f"{extensions[week]} above 9h00 in the week starting {_date_text(week)}; at most "
+                    f"{extensions[week]} above 9h00 in the week starting {zone.label(week)}; at most "
                     f"{DAILY_EXTENSIONS_PER_WEEK} are allowed."))
-    weeks = {_week_start(p.start) for p in periods if not p.open_start}
+    weeks = {zone.week_start(p.start) for p in periods if not p.open_start}
     return found, {RULE_DAILY_DRIVING: len(periods), RULE_DAILY_EXTENSIONS: len(weeks)}
 
 
-def _weeks(t0, t1):
-    week = _week_start(t0)
-    out = []
-    while week < t1:
-        out.append(week)
-        week += _WEEK
-    return out
+def _weeks(t0, t1, zone=_UTC):
+    return zone.weeks(t0, t1)
 
 
-def _weekly_driving(t0, t1, drive):
+def _weekly_driving(t0, t1, drive, zone=_UTC):
     """Art. 6(2)-(3): 56 h per fixed week, 90 h per two consecutive weeks."""
     found: list[_Raw] = []
-    weeks = _weeks(t0, t1)
-    totals = [drive.between(w, w + _WEEK) // 60 for w in weeks]
-    full = [w >= t0 and w + _WEEK <= t1 for w in weeks]
-    for week, minutes in zip(weeks, totals, strict=True):
+    weeks = _weeks(t0, t1, zone)
+    totals = [drive.between(w, weeks.after(k)) // 60 for k, w in enumerate(weeks)]
+    full = [w >= t0 and weeks.after(k) <= t1 for k, w in enumerate(weeks)]
+    for k, (week, minutes) in enumerate(zip(weeks, totals, strict=True)):
         if minutes > WEEKLY_DRIVING_MIN:
             found.append(_Raw(
-                RULE_WEEKLY_DRIVING, week, week + _WEEK, minutes, WEEKLY_DRIVING_MIN, "minutes",
-                f"{format_minutes(minutes)} of driving in the fixed week starting {_date_text(week)}; "
+                RULE_WEEKLY_DRIVING, week, weeks.after(k), minutes, WEEKLY_DRIVING_MIN, "minutes",
+                f"{format_minutes(minutes)} of driving in the fixed week starting {zone.label(week)}; "
                 f"limit {format_minutes(WEEKLY_DRIVING_MIN)}."))
     pairs = 0
     for k in range(len(weeks) - 1):
@@ -945,10 +1033,10 @@ def _weekly_driving(t0, t1, drive):
         pairs += full[k] and full[k + 1]
         if minutes > FORTNIGHTLY_DRIVING_MIN:
             found.append(_Raw(
-                RULE_FORTNIGHTLY_DRIVING, weeks[k], weeks[k] + 2 * _WEEK, minutes, FORTNIGHTLY_DRIVING_MIN,
+                RULE_FORTNIGHTLY_DRIVING, weeks[k], weeks.after(k, 2), minutes, FORTNIGHTLY_DRIVING_MIN,
                 "minutes",
                 f"{format_minutes(minutes)} of driving in the two consecutive weeks starting "
-                f"{_date_text(weeks[k])}; limit {format_minutes(FORTNIGHTLY_DRIVING_MIN)}."))
+                f"{zone.label(weeks[k])}; limit {format_minutes(FORTNIGHTLY_DRIVING_MIN)}."))
     return found, {RULE_WEEKLY_DRIVING: sum(full), RULE_FORTNIGHTLY_DRIVING: pairs}
 
 
@@ -975,8 +1063,8 @@ def _weekly_runs(runs, weeks):
     for run in runs:
         length = run.length
         if length >= REDUCED_WEEKLY_REST_MIN * 60 or run.open_start or run.open_end:
-            first = max(0, (run.start - weeks[0]) // _WEEK) if weeks else 0
-            last = min(len(weeks) - 1, (run.end - weeks[0] - 1) // _WEEK) if weeks else -1
+            first = max(0, weeks.locate(run.start)) if weeks else 0
+            last = min(len(weeks) - 1, weeks.locate(run.end - 1)) if weeks else -1
             out.append(_Weekly(run.start, run.end, run.open_start, run.open_end, length,
                                tuple(range(first, last + 1))))
     return out
@@ -984,7 +1072,7 @@ def _weekly_runs(runs, weeks):
 
 def _judged_pairs(weeks, t0, t1):
     """Pairs of weeks (by their first week) fully inside the data."""
-    return [k for k in range(len(weeks) - 1) if weeks[k] >= t0 and weeks[k] + 2 * _WEEK <= t1]
+    return [k for k in range(len(weeks) - 1) if weeks[k] >= t0 and weeks.after(k, 2) <= t1]
 
 
 def _two_week_tables(weekly, weeks):
@@ -1003,7 +1091,7 @@ def _table_add(run, weeks, fixed, spanning, whole, sign):
     if not idx:
         return
     regular = _is_regular_weekly(run)
-    covered = [k for k in idx if run.start <= weeks[k] and run.end >= weeks[k] + _WEEK]
+    covered = [k for k in idx if run.start <= weeks[k] and run.end >= weeks.after(k)]
     if sign > 0:
         whole.update(covered)
     else:
@@ -1078,9 +1166,9 @@ def _four_weeks_fail(weekly, weeks, t0, t1, p):
     """Art. 8(6) third subparagraph: a fully recorded four-week window around ``p`` fails."""
     n = len(weeks)
     for q in (p - 2, p - 1, p):
-        if q < 0 or q + 3 >= n or weeks[q] < t0 or weeks[q] + 4 * _WEEK > t1:
+        if q < 0 or q + 3 >= n or weeks[q] < t0 or weeks.after(q, 4) > t1:
             continue
-        start, end = weeks[q], weeks[q] + 4 * _WEEK
+        start, end = weeks[q], weeks.after(q, 4)
         inside = [r for r in weekly if r.start < end and r.end > start]
         if (len(inside) < WEEKLY_RESTS_PER_FOUR_WEEKS
                 or sum(map(_is_regular_weekly, inside)) < REGULAR_WEEKLY_RESTS_PER_FOUR_WEEKS):
@@ -1114,14 +1202,14 @@ def _postponed(weekly, t0, t1):
     return out
 
 
-def _weekly_rest(runs, t0, t1, transport=None, weekly=None):
+def _weekly_rest(runs, t0, t1, transport=None, weekly=None, zone=_UTC):
     """Art. 8(6), 8(6a), 8(9): weekly rest interval and the two-week requirement.
 
     ``weekly`` may give the :func:`_weekly_runs` of ``runs`` already computed.
     """
     found: list[_Raw] = []
     if weekly is None:
-        weekly = _weekly_runs(runs, _weeks(t0, t1))
+        weekly = _weekly_runs(runs, _weeks(t0, t1, zone))
     interval = WEEKLY_REST_INTERVAL_MIN * 60
     postponable = transport != TRANSPORT_GOODS
     postponed: list[tuple[int, int]] = []
@@ -1159,7 +1247,7 @@ def _weekly_rest(runs, t0, t1, transport=None, weekly=None):
              f"No weekly rest started within six 24-hour periods ({format_minutes(WEEKLY_REST_INTERVAL_MIN)}); "
              f"{{}} recorded without one.")
 
-    weeks = _weeks(t0, t1)
+    weeks = _weeks(t0, t1, zone)
     n = len(weeks)
     judged = _judged_pairs(weeks, t0, t1)
     fixed, spanning, whole = _two_week_tables(weekly, weeks)
@@ -1181,17 +1269,17 @@ def _weekly_rest(runs, t0, t1, transport=None, weekly=None):
     # cannot excuse a pair if the choices of art. 8(9) it needs fail another pair.
     relieved = _failing_pairs(fixed, spanning, to_judge, n, True, relief=allowed)
     for p in sorted(strict | relaxed | relieved):
-        start, end = weeks[p], weeks[p] + 2 * _WEEK
+        start, end = weeks[p], weeks.after(p, 2)
         inside = [r for r in weekly if r.start < end and r.end > start]
         regular = [r for r in inside if _is_regular_weekly(r)]
         if len(inside) >= WEEKLY_RESTS_PER_TWO_WEEKS and regular:
             detail = (f"{len(inside)} weekly rest(s), {len(regular)} of them regular (45h), touch the two "
-                      f"weeks starting {_date_text(start)}, but a weekly rest that falls in two weeks counts "
+                      f"weeks starting {zone.label(start)}, but a weekly rest that falls in two weeks counts "
                       f"in either week, not in both (art. 8(9)), and no such choice gives every pair of "
                       f"weeks two weekly rests, one of them regular.")
         else:
             detail = (f"{len(inside)} weekly rest(s), {len(regular)} of them regular (45h), in the two weeks "
-                      f"starting {_date_text(start)}; at least two are required, one of them regular.")
+                      f"starting {zone.label(start)}; at least two are required, one of them regular.")
         why = ""
         if p in allowed and p not in relieved and p not in relaxed:
             why = _WHY_TWO_REDUCED
@@ -1230,12 +1318,12 @@ class _SplitReading:
     pair of weeks.
     """
 
-    def __init__(self, timeline, transport=None):
+    def __init__(self, timeline, transport=None, zone=_UTC):
         segments, _, bridges = _interpret(timeline, favourable=True)
         self.t0, self.t1 = timeline.start, timeline.end
-        self.transport = transport
+        self.transport, self.zone = transport, zone
         self.runs = _rest_runs(segments, bridges, self.t0, self.t1)
-        self.weeks = _weeks(self.t0, self.t1)
+        self.weeks = _weeks(self.t0, self.t1, zone)
         self.unknown = []                       # contiguous unrecorded periods
         for s, e, k in timeline.segments:
             if k != UNKNOWN:
@@ -1263,7 +1351,7 @@ class _SplitReading:
         """What the two-week rule sees of a cut rest: weeks touched, regular, weeks covered."""
         return tuple((w.touched, _is_regular_weekly(w),
                       tuple(k for k in w.touched
-                            if w.start <= self.weeks[k] and w.end >= self.weeks[k] + _WEEK))
+                            if w.start <= self.weeks[k] and w.end >= self.weeks.after(k)))
                      for w in weekly)
 
     def _options(self, k):
@@ -1343,9 +1431,9 @@ class _SplitReading:
         """Runs from two weeks before pair ``p`` (or ``reach`` pairs before it) to four weeks
         after its start: the four-week windows around the pair lie there, and so does any
         late interval of at most twelve 24-hour periods that overlaps the pair (art. 8(6a))."""
-        start = self.weeks[max(p - reach, 0)]
+        start = self.weeks[max(p - reach - 2, 0)]
         return [k for k, run in enumerate(self.runs)
-                if run.end > start - 2 * _WEEK and run.start < self.weeks[p] + 4 * _WEEK]
+                if run.end > start and run.start < self.weeks.after(p, 4)]
 
     def _distinct(self, k, lo, hi):
         """Option indices of run ``k`` that differ in weeks ``lo`` to ``hi`` (the first of each)."""
@@ -1381,13 +1469,13 @@ class _SplitReading:
         k0 = self._chain_start(p)
         reach = max(k0, p - reach)                       # the first pair whose relief is checked
         windows = [q for q in range(max(reach - 2, 0), p + 1) if q + 3 < n and weeks[q] >= self.t0
-                   and weeks[q] + 4 * _WEEK <= self.t1] if two_reduced else []
+                   and weeks.after(q, 4) <= self.t1] if two_reduced else []
         position = {q: i for i, q in enumerate(windows)}
 
         def tally(option):
             out = []
             for q in windows:
-                inside = [w for w in option if w.start < weeks[q] + 4 * _WEEK and w.end > weeks[q]]
+                inside = [w for w in option if w.start < weeks.after(q, 4) and w.end > weeks[q]]
                 out += [len(inside), sum(map(_is_regular_weekly, inside))]
             return out
 
@@ -1403,7 +1491,7 @@ class _SplitReading:
         runs = sorted(runs, key=lambda k: self.runs[k].start)
         lo, hi = (min(k0, reach - 2), p + 3) if two_reduced else (k0, p + 1)
         distinct = [self._distinct(k, lo, hi) for k in runs]
-        first = [max(0, (self.runs[k].start - weeks[0]) // _WEEK) for k in runs]
+        first = [max(0, weeks.locate(self.runs[k].start)) for k in runs]
         delta = [{c: [a - b for a, b in zip(tally(self._options_of[k][c]), tally(self.base[k]), strict=True)]
                   for c in options} for k, options in zip(runs, distinct, strict=True)]
         tried: set[tuple] = set()
@@ -1496,7 +1584,7 @@ class _SplitReading:
         """Whether some combination of cuts leaves a late weekly-rest interval that
         may be postponed (art. 8(6a)) over pair ``p``: :func:`_postponed` walked over
         the runs near the pair, keeping each distinct previous rest once."""
-        interval, start, end = WEEKLY_REST_INTERVAL_MIN * 60, self.weeks[p], self.weeks[p] + 2 * _WEEK
+        interval, start, end = WEEKLY_REST_INTERVAL_MIN * 60, self.weeks[p], self.weeks.after(p, 2)
 
         def late(ref, until, previous):
             return ((until - ref) > interval and (until - ref) // 60 <= POSTPONED_WEEKLY_REST_INTERVAL_MIN
@@ -1530,7 +1618,7 @@ class _SplitReading:
         False: the caller has a derogation already, so only ``cleared`` matters.
         """
         p = self.weeks.index(raw.start)
-        lo, hi = raw.start - _WEEK, raw.end + _WEEK
+        lo, hi = self.weeks[max(p - 1, 0)], self.weeks.after(p, 3)
         window = [k for k, run in enumerate(self.runs)
                   if run.start < hi and run.end > lo and len(self._options(k)) > 1]
         # The cuts that can change the pair through art. 8(9) (see _chain_start).
@@ -1731,7 +1819,7 @@ class _DailySplitReading:
         return False
 
 
-def _evaluate(timeline, favourable, transport=None):
+def _evaluate(timeline, favourable, transport=None, zone=_UTC):
     """Every rule failure of one reading, and how many units each rule judged."""
     segments, drive_segments, bridges = _interpret(timeline, favourable)
     t0, t1 = timeline.start, timeline.end
@@ -1741,14 +1829,14 @@ def _evaluate(timeline, favourable, transport=None):
     assessed: dict[str, int] = {}
     for part, counts in (
             _breaks_rule(segments, transport),
-            _weekly_driving(t0, t1, drive),
-            _weekly_rest(runs, t0, t1, transport)):
+            _weekly_driving(t0, t1, drive, zone),
+            _weekly_rest(runs, t0, t1, transport, zone=zone)):
         found.extend(part)
         assessed.update(counts)
     daily_found, periods, counts = _daily(runs, t0, t1, drive, transport)
     found.extend(daily_found)
     assessed.update(counts)
-    part, counts = _daily_driving(periods, drive)
+    part, counts = _daily_driving(periods, drive, zone)
     found.extend(part)
     assessed.update(counts)
     return found, assessed
@@ -1925,14 +2013,17 @@ def _report(status, message, **extra):
     return report
 
 
-def analyse_days(days, conditions=None, *, generation=None, transport=None) -> dict:
+def analyse_days(days, conditions=None, *, generation=None, transport=None, week_timezone="UTC") -> dict:
     """Analyse one driver's day records (``results["activities"]`` of a card).
 
     ``conditions`` are the card's SpecificConditions records
     (``results["specific_conditions"]``: out of scope, ferry/train) and
     ``generation`` the card's generation (G1 records a crossing as one time).
     ``transport`` is ``"goods"``, ``"passenger"`` or ``None`` (unknown): it
-    rules out the derogations of the other sector.
+    rules out the derogations of the other sector. ``week_timezone`` is ``"UTC"``
+    (the time the tachograph records) or an IANA time zone name (``"Europe/Rome"``):
+    the weeks of art. 4(i) run from Monday 00:00 to Monday 00:00 in it, and
+    nothing else changes (instants stay UTC). An unknown name raises ``ValueError``.
 
     ``summary["by_rule"][rule]["assessed"]`` counts what the favourable reading
     judged: driving stretches (art. 7), daily driving periods, weeks holding a
@@ -1941,13 +2032,14 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None) -> d
     """
     if transport not in (None, TRANSPORT_GOODS, TRANSPORT_PASSENGER):
         raise ValueError(f"transport must be None, {TRANSPORT_GOODS!r} or {TRANSPORT_PASSENGER!r}")
+    zone = _Zone(week_timezone)
     timeline = build_timeline(days, conditions, generation)
     if timeline is None:
         return _report("no_data", "No dated activity record to analyse.", findings=[], summary={
-            "infringements": 0, "indeterminate": 0, "by_rule": {}})
-    favourable, assessed = _evaluate(timeline, favourable=True, transport=transport)
-    unfavourable, _ = _evaluate(timeline, favourable=False, transport=transport)
-    findings = _combine(timeline, favourable, unfavourable, _SplitReading(timeline, transport),
+            "infringements": 0, "indeterminate": 0, "by_rule": {}}, week_timezone=zone.name)
+    favourable, assessed = _evaluate(timeline, favourable=True, transport=transport, zone=zone)
+    unfavourable, _ = _evaluate(timeline, favourable=False, transport=transport, zone=zone)
+    findings = _combine(timeline, favourable, unfavourable, _SplitReading(timeline, transport, zone),
                         _DailySplitReading(timeline, transport))
     by_rule = {}
     for rule, (article, title) in RULES.items():
@@ -1972,26 +2064,29 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None) -> d
                 "out_of_scope_min": sum(e - s for s, e in _merge_intervals(
                     (s, e) for s, e, _ in timeline.out_of_scope)) // 60,
                 "crossings": len(timeline.crossings)},
-        transport=transport, summary=summary, findings=findings)
+        transport=transport, summary=summary, findings=findings, week_timezone=zone.name)
 
 
-def analyse_result(result, *, transport=None) -> dict:
+def analyse_result(result, *, transport=None, week_timezone="UTC") -> dict:
     """Analyse a parsed download (the dict :class:`app.engine.TachoParser` returns).
 
     Vehicle-unit downloads are not analysed (status ``not_applicable``): their
     activity is recorded per vehicle and card slot, and a slot can hold several
-    drivers' cards in turn, so it is not one driver's timeline.
+    drivers' cards in turn, so it is not one driver's timeline. ``week_timezone``: see
+    :func:`analyse_days`.
     """
+    zone = _Zone(week_timezone)
     meta = (result or {}).get("metadata") or {}
     if meta.get("is_vu"):
         return _report(
             "not_applicable",
             "Vehicle-unit download: activity is recorded per vehicle and card slot, not per driver, "
             "so no driving/rest-time analysis is made. Analyse the driver card download instead.",
-            findings=[], summary={"infringements": 0, "indeterminate": 0, "by_rule": {}})
+            findings=[], summary={"infringements": 0, "indeterminate": 0, "by_rule": {}},
+            week_timezone=zone.name)
     return analyse_days((result or {}).get("activities") or [],
                         (result or {}).get("specific_conditions") or [],
-                        generation=meta.get("generation"), transport=transport)
+                        generation=meta.get("generation"), transport=transport, week_timezone=zone.name)
 
 
 def format_report(report) -> list[str]:
@@ -2010,6 +2105,7 @@ def format_report(report) -> list[str]:
         f"{format_minutes(period.get('out_of_scope_min', 0))} out of scope, "
         f"{period.get('crossings', 0)} ferry/train crossing(s))",
         f"Transport: {report.get('transport') or 'not stated (goods and passenger derogations both possible)'}",
+        f"Weeks: Monday 00:00 to Sunday 24:00, time zone {report.get('week_timezone', 'UTC')}",
         f"Infringements: {summary['infringements']}   Indeterminate: {summary['indeterminate']}",
         "",
         f"{'Rule':<56}{'Assessed':>9}{'Infr.':>7}{'Indet.':>8}",

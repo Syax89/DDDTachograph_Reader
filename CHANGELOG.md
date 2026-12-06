@@ -22,6 +22,13 @@
 
 ### Added
 
+- **Time zone of the weeks (561 analysis).** The weeks of art. 4(i) can be counted
+  in an IANA time zone instead of UTC (`analyse_result(..., week_timezone="Europe/Rome")`,
+  `--week-timezone NAME` with `--rules` and `--period-report`). UTC stays the default and
+  its results do not change; the report says which zone was used (`week_timezone`), the
+  explanations name a zone other than UTC, and the period report notes it. The Regulation
+  names no time zone, so a result near a week boundary can differ. The `tzdata` package
+  is now a requirement and is bundled.
 - **File Structure tree.** The section tree now shows the file the way it is
   stored, in file order, instead of grouping records by generation:
   - a vehicle-unit download is its TREP sections (Overview, one Activities
