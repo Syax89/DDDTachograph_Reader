@@ -139,6 +139,7 @@ a = Analysis(
         'core.utils.ber_tlv',
         'core.utils.constants',
         'core.utils.coverage',
+        'core.utils.decode_budget',
         'core.utils.encoding',
         'core.utils.event_codes',
         'core.utils.legal_notice',

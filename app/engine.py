@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from core.crypto.signature import SignatureValidator
 from core.registry.registry import DecoderRegistry
 from core.registry.models import TachoResult, build_generations_tree
-from core.utils import load_trace
+from core.utils import decode_budget, load_trace
 from core.utils.version import __version__
 from core import decoders
 from core.decoders.common import mark_heuristic
@@ -122,10 +122,10 @@ class TachoParser:
         """Load registry names and optional fallbacks for unregistered tags."""
         tags = DecoderRegistry.instance().get_tag_names()
 
+        # Only the file next to this module: a name file in the current
+        # directory (wherever the program was started) is never read.
         json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'all_tacho_tags.json')
-        if not os.path.exists(json_path):
-            json_path = 'all_tacho_tags.json'
-        if os.path.exists(json_path):
+        if os.path.isfile(json_path):
             try:
                 with open(json_path, 'r') as f:
                     extra_tags = json.load(f)
@@ -217,6 +217,9 @@ class TachoParser:
 
         reset_decoder_failures()
         self._reset_state()
+        # One decoded-size budget per file (core.utils.decode_budget); a card
+        # image parsed inside a vehicle-unit download shares its file's budget.
+        budget, budget_token = decode_budget.begin()
 
         try:
             self._open_file()
@@ -263,6 +266,7 @@ class TachoParser:
             # file looking identical to a clean one).
             self._apply_ef_verdict(ef_phase_ok, chain_phase_ok)
             self._note_cut_download()
+            self._note_decoded_data_limit(budget)
 
             self.results["metadata"]["integrity_check"] = self.validation_status
             self.results["metadata"]["decoder_failure_count"] = decoder_failure_count()
@@ -288,8 +292,46 @@ class TachoParser:
             }
         finally:
             self._close_file()
+            decode_budget.end(budget_token)
 
         return self.results
+
+    def _note_decoded_data_limit(self, budget):
+        """Report a parse that stopped decoding at the decoded-data limit.
+
+        The bytes left undecoded keep their place in the file structure; the
+        file is partial and says why. The verdict of a card or a vehicle unit
+        never stays "Verified": what follows the stop was not decoded, so no
+        one checked that a signature covers it. It becomes "Partial (…)"; any
+        other verdict keeps its words and says that decoding stopped.
+        """
+        report = budget.report() if budget is not None else None
+        if not report:
+            return
+        reason = budget.reason()
+        limit = decode_budget.limit_name(report)
+        self.results["metadata"]["decoded_data_limit"] = report
+        self.results["is_partial"] = True
+        self.results.setdefault("partial_reason", reason)
+        self.results.setdefault("integrity_findings", []).append({
+            "severity": "error", "code": "DECODED_DATA_LIMIT", "message": reason})
+        sv = self.results.get("signature_verification")
+        if isinstance(sv, dict) and sv:
+            # The VU signature check reads the raw bytes, not the decoded
+            # records, so it is not limited and its outcome stays what the
+            # signatures say. Its report says that the data shown stops
+            # earlier, so "all TREP signatures valid" is never read alone.
+            sv["decoding_stopped"] = reason
+            sv["summary"] = (f"{sv.get('summary') or 'VU signatures'}; decoding "
+                             f"stopped at the {limit}: the data after "
+                             f"{report.get('stopped_at_offset')} is not shown")
+        status = str(self.validation_status)
+        if "decoding stopped at the" in status:
+            return
+        if status.startswith("Verified"):
+            self.validation_status = f"Partial (decoding stopped at the {limit})"
+        else:
+            self.validation_status = f"{status}; decoding stopped at the {limit}"
 
     def _run_phase(self, phase_name, fn):
         """Run a best-effort post-structural phase in isolation.
@@ -582,8 +624,10 @@ class TachoParser:
                     fallback_reason,
                     walker_wrote=_results_size(self.results) > written_before)
             if not complete:
+                budget = decode_budget.current()
                 logger.warning("VU download incomplete: %s",
                                "record cap reached" if self.results.get("_vu_walk_record_cap")
+                               else budget.reason() if budget is not None and budget.exceeded
                                else "truncated/partial RecordArray stream")
             self._build_trep_report(generation, complete_walk=complete)
             # Cryptographic integrity: verify the ECDSA download signatures
@@ -623,7 +667,12 @@ class TachoParser:
                 reason = f"G1 walk raised {type(exc).__name__}: {exc}"
                 cause = "normative_decoder_exception"
                 walk_raised = True
-            if not complete:
+            budget = decode_budget.current()
+            if not complete and budget is not None and budget.exceeded:
+                # Not a damaged file: the walk stopped decoding at the
+                # decoded-data limit. No byte scan runs over what it left.
+                logger.warning("VU download not fully decoded: %s", budget.reason())
+            elif not complete:
                 # INTEGRITY vs DECODABILITY. A short signature block or trailing
                 # junk is an integrity finding: every declared record of every
                 # message was decoded normatively, so the byte scan must not run —

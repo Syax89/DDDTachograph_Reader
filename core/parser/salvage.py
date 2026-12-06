@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from typing import Dict, List
 
+from core.utils import decode_budget
 from core.utils.logger import get_logger
 from core.decoders.common import mark_heuristic
 from core.decoders.validators import is_printable_text
@@ -34,6 +35,12 @@ def should_salvage(results: Dict) -> bool:
     there are undecoded byte regions to recover, so we require both a partial
     report AND tracked ``Unparsed Data``.
     """
+    budget = decode_budget.current()
+    if ((budget is not None and budget.exceeded)
+            or (results.get("metadata") or {}).get("decoded_data_limit")):
+        # Decoding stopped at the decoded-data limit (core.utils.decode_budget):
+        # scanning the bytes it left would decode them all the same.
+        return False
     report = (results.get("metadata") or {}).get("trep_report") or {}
     if not report or not report.get("is_partial"):
         return False

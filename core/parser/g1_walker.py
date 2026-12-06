@@ -34,6 +34,7 @@ subsequent ``0x76 TREP`` marker and on the end of file.
 import bisect
 import struct
 
+from core.utils import decode_budget
 from core.utils.logger import get_logger
 from core.parser.card_envelope import card_image_extent
 from core.decoders.vu_g1 import (
@@ -570,6 +571,7 @@ def walk_g1_vu(data, results):
                               "missing_bytes": 0,
                               "trailing_bytes": trailing})
     dispatch_failed = False
+    budget_spent = False
     card_regions = []
     heuristic_units = []
     units = []
@@ -606,6 +608,15 @@ def walk_g1_vu(data, results):
             continue
         handler = _g1_handler(msg["trep"])
         if handler is None:
+            continue
+        if not decode_budget.charge(decode_budget.g1_message_cost(msg["trep"], len(body)),
+                                    scope="g1_vu_messages", offset=msg["pos"],
+                                    length=msg["end"] - msg["pos"]):
+            # The decoded-size budget (core.utils.decode_budget) is spent: the
+            # message keeps its place in the file but is not decoded.
+            budget_spent = True
+            units[-1]["path"] = "not_decoded"
+            units[-1]["reason"] = "decoded-data limit reached"
             continue
         try:
             outcome = decode_g1_message(msg["trep"], body, results,
@@ -682,6 +693,16 @@ def walk_g1_vu(data, results):
     covered.extend((region["offset"], region["offset"] + region["bytes"])
                    for region in card_regions)
     for (start, end) in _uncovered_ranges(covered, len(data)):
+        if budget_spent or (decode_budget.current() is not None
+                            and decode_budget.current().exceeded):
+            # Nothing more is decoded once the budget is spent, by the
+            # normative pass or by the scan.
+            decode_budget.charge(0, scope="g1_vu_messages", offset=start,
+                                 length=end - start)
+            units.append({"trep": "0x00", "offset": start, "length": end - start,
+                          "path": "not_decoded",
+                          "reason": "decoded-data limit reached"})
+            continue
         # A zone that opens with a TREP marker may be a message the walk could not
         # bound (cut at the tail). Its complete records are still fixed-size, so they
         # are read normatively first and only the cut remainder becomes the zone.
@@ -819,14 +840,15 @@ def walk_g1_vu(data, results):
     if card_regions:
         results.setdefault("metadata", {}).setdefault(
             "vu_card_download_sections", []).extend(card_regions)
-    complete = complete and not dispatch_failed
+    complete = complete and not dispatch_failed and not budget_spent
     # Decodability is a separate question from integrity: every message the walk
     # yielded was decoded by its TREP parser unless the walk stopped on a marker
     # it could not parse (or a parser raised). A short signature block or trailing
     # junk leaves this True — the records are there, only the integrity report
     # says the block is incomplete.
     undecodable_tail = bool(messages) and _marker_in(data, messages[-1]["end"])
-    results["_g1_walk_decoded_all"] = bool(messages) and not undecodable_tail and not dispatch_failed
+    results["_g1_walk_decoded_all"] = (bool(messages) and not undecodable_tail
+                                       and not dispatch_failed and not budget_spent)
     _log.debug("G1 VU walk: %d messages, complete=%s, decoded_all=%s",
                len(messages), complete, results["_g1_walk_decoded_all"])
     return messages, complete

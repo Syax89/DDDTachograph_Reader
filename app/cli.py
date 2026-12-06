@@ -611,6 +611,11 @@ def print_summary(data, file=None):
     if isinstance(meta.get("truncated_record"), dict) and data.get("partial_reason"):
         print(f"\nWarning: {data['partial_reason']}", file=out)
 
+    limit = meta.get("decoded_data_limit")
+    if isinstance(limit, dict):
+        from core.utils.decode_budget import describe
+        print(f"\nWarning: {describe(limit)}", file=out)
+
     # TREP completeness (VU only)
     trep_report = meta.get("trep_report")
     if trep_report:
