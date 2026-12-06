@@ -32,12 +32,18 @@ def tlv(tag, value):
     return bytes(tag) + length + value
 
 
-def cvc(private_key, signer_key, car, chr_):
-    """Build a real CVC (0x7F21) certificate signed by ``signer_key``."""
+def cvc(private_key, signer_key, car, chr_, cha=None):
+    """Build a real CVC (0x7F21) certificate signed by ``signer_key``.
+
+    *cha* is the Certificate Holder Authorisation (``None`` leaves it out).
+    """
     point = private_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
     public_key = tlv(b"\x06", bytes.fromhex(P256_OID)) + tlv(b"\x86", point)
-    body = tlv(b"\x42", car) + tlv(b"\x5f\x20", chr_)
+    body = tlv(b"\x42", car)
+    if cha is not None:
+        body += tlv(b"\x5f\x4c", cha)
+    body += tlv(b"\x5f\x20", chr_)
     body += tlv(b"\x5f\x25", (1600000000).to_bytes(4, "big"))
     body += tlv(b"\x5f\x24", (2000000000).to_bytes(4, "big"))
     body += tlv(b"\x7f\x49", public_key)
@@ -124,14 +130,15 @@ def trusted_root_and_msca():
     return erca_cert, identity
 
 
-def _rsa_g1_cert(child, signer, car, chr_, eov=2000000000):
+def _rsa_g1_cert(child, signer, car, chr_, eov=2000000000, cha=b"\x00" * 7):
     """A 194-byte G1 certificate: ISO 9796-2 recovered block + clear remainder.
 
     ``eov`` is the certificate's End Of Validity (TimeReal), the only date a
     generation-1 certificate states.
     """
     pub = child.public_key().public_numbers()
-    content = b"\x01" + car + b"\x00" * 7 + struct.pack(">I", eov) + chr_
+    assert len(cha) == 7
+    content = b"\x01" + car + cha + struct.pack(">I", eov) + chr_
     content += pub.n.to_bytes(128, "big") + pub.e.to_bytes(8, "big")
     assert len(content) == 164
     block = b"\x6a" + content[:106] + hashlib.sha1(content).digest() + b"\xbc"

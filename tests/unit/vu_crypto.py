@@ -49,6 +49,16 @@ CURVES = {
 #: Certificate validity (TimeReal): 13/09/2020 to 18/05/2033.
 VALID_FROM, VALID_TO = 1600000000, 2000000000
 
+#: CHA of each generation-2 role: tachograph application ID + EquipmentType.
+CHA = {"erca": bytes.fromhex("FF534D524454") + b"\x0d",
+       "msca": bytes.fromhex("FF534D524454") + b"\x0e",
+       # The download is signed with the VU signing certificate: 19,
+       # "Vehicle Unit (Sign)" (Appendix 1, 2.67); 6 is Mutual Authentication.
+       "vu": bytes.fromhex("FF534D524454") + b"\x13"}
+
+#: Generation-1 CHA of a vehicle unit (Annex 1B): ".TACHO" application ID + 6.
+G1_VU_CHA = bytes.fromhex("FF544143484F") + b"\x06"
+
 ROOT_CHR = b"TSTROOT1"
 MSCA_CHR = b"TSTMSCA1"
 VU_CHR = b"TSTVU001"
@@ -72,12 +82,17 @@ def ecdsa_rs(key, message):
     return r.to_bytes(size, "big") + s.to_bytes(size, "big")
 
 
-def cvc(subject_key, signer_key, car, chr_):
-    """A CVC certificate (0x7F21) of *subject_key*, signed by *signer_key*."""
+def cvc(subject_key, signer_key, car, chr_, cha=None):
+    """A CVC certificate (0x7F21) of *subject_key*, signed by *signer_key*.
+
+    *cha* is the Certificate Holder Authorisation (tachograph application ID
+    and equipment type, see :data:`CHA`); ``None`` leaves it out.
+    """
     _curve, oid, _hash = CURVES[_curve_name(subject_key)]
     point = subject_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
-    body = (tlv(b"\x42", car) + tlv(b"\x5f\x20", chr_)
+    body = (tlv(b"\x42", car) + (tlv(b"\x5f\x4c", cha) if cha is not None else b"")
+            + tlv(b"\x5f\x20", chr_)
             + tlv(b"\x5f\x25", VALID_FROM.to_bytes(4, "big"))
             + tlv(b"\x5f\x24", VALID_TO.to_bytes(4, "big"))
             + tlv(b"\x7f\x49", tlv(b"\x06", bytes.fromhex(oid)) + tlv(b"\x86", point)))
@@ -105,9 +120,9 @@ def g2_vu_identity(curve="P-256"):
     return {
         "generation": 2,
         "erca_key": erca, "msca_key": msca, "vu_key": vu,
-        "erca_cert": cvc(erca, erca, ROOT_CHR, ROOT_CHR),
-        "msca_cert": cvc(msca, erca, ROOT_CHR, MSCA_CHR),
-        "vu_cert": cvc(vu, msca, MSCA_CHR, VU_CHR),
+        "erca_cert": cvc(erca, erca, ROOT_CHR, ROOT_CHR, CHA["erca"]),
+        "msca_cert": cvc(msca, erca, ROOT_CHR, MSCA_CHR, CHA["msca"]),
+        "vu_cert": cvc(vu, msca, MSCA_CHR, VU_CHR, CHA["vu"]),
     }
 
 
@@ -117,7 +132,7 @@ def g1_vu_identity():
     msca = rsa.generate_private_key(public_exponent=65537, key_size=1024)
     while True:
         vu = rsa.generate_private_key(public_exponent=65537, key_size=1024)
-        vu_cert = _rsa_g1_cert(vu, msca, b"MSCA0001", b"VU000001")
+        vu_cert = _rsa_g1_cert(vu, msca, b"MSCA0001", b"VU000001", cha=G1_VU_CHA)
         # A leading 0x30/0x7F would read as a generation-2 encoding marker.
         if vu_cert[0] not in (0x30, 0x7F):
             break
