@@ -15,6 +15,7 @@ from app.theme import (
     CARD_BORDER,
     CHART_GRID_MAJOR,
     CHART_GRID_MINOR,
+    FONT_HEADING,
     FONT_KPI_VALUE,
     FONT_SMALL,
     FONT_TITLE,
@@ -196,19 +197,64 @@ def _kpi_card(parent, caption, value, colour, tip=None):
                            bg=SURFACE_RAISED, anchor=tk.W, justify=tk.LEFT)
     caption_lbl.pack(anchor=tk.W)
 
-    # A caption longer than its card (a narrow window, a long language) wraps
-    # inside the card instead of being cut at its edge.
-    def wrap(event):
-        free = event.width - 2 * (_KPI_CARD_PADX + _KPI_CARD_BORDER)
-        if free > 0 and caption_lbl.cget("wraplength") != free:
-            caption_lbl.configure(wraplength=free)
-    card.bind("<Configure>", wrap, add="+")
     value_lbl = tk.Label(card, text=value, font=FONT_KPI_VALUE, fg=colour,
                          bg=SURFACE_RAISED, anchor=tk.W)
     value_lbl.pack(anchor=tk.W)
+
+    # A caption longer than its card (a narrow window, a long language) wraps
+    # inside the card instead of being cut at its edge; on a compact card
+    # (:func:`compact_kpi_card`) it wraps beside the value.
+    def wrap(_event=None):
+        free = card.winfo_width() - 2 * (int(card.cget("padx")) + _KPI_CARD_BORDER)
+        if card.kpi_compact:
+            free -= value_lbl.winfo_reqwidth() + _KPI_COMPACT_GAP
+        # wraplength is the text's width; the label adds its own border.
+        free -= 2 * sum(int(caption_lbl.cget(option))
+                        for option in ("padx", "borderwidth", "highlightthickness"))
+        if free > 0 and caption_lbl.cget("wraplength") != free:
+            caption_lbl.configure(wraplength=free)
+    card.bind("<Configure>", wrap, add="+")
+    card.kpi_labels = (caption_lbl, value_lbl)
+    card.kpi_compact = False
+    card.kpi_wrap = wrap
     if tip:
         attach_tip(card, tip, (caption_lbl, value_lbl))
     return card, caption_lbl, value_lbl
+
+
+#: Space between a compact card's caption and its value, in pixels.
+_KPI_COMPACT_GAP = 8
+#: Padding of a compact card (a short window): a third of the usual height.
+_KPI_COMPACT_PADX, _KPI_COMPACT_PADY = 8, 2
+
+
+def compact_kpi_card(card, compact):
+    """Lay *card* (from :func:`_kpi_card`) out on one line, or back.
+
+    A compact card puts its value at the right of its caption, in the heading
+    font, with less padding: a short window keeps room for the table under
+    the cards. Nothing is dropped: the caption and the value stay whole.
+    """
+    if card.kpi_compact == compact:
+        return
+    card.kpi_compact = compact
+    caption_lbl, value_lbl = card.kpi_labels
+    caption_lbl.pack_forget()
+    value_lbl.pack_forget()
+    if compact:
+        card.configure(padx=_KPI_COMPACT_PADX, pady=_KPI_COMPACT_PADY)
+        caption_lbl.configure(pady=0)
+        value_lbl.configure(font=FONT_HEADING, pady=0)
+        value_lbl.pack(side=tk.RIGHT, anchor=tk.E, padx=(_KPI_COMPACT_GAP, 0))
+        caption_lbl.pack(side=tk.LEFT, anchor=tk.W)
+    else:
+        card.configure(padx=_KPI_CARD_PADX, pady=_KPI_CARD_PADY)
+        caption_lbl.configure(pady=1)
+        value_lbl.configure(font=FONT_KPI_VALUE, pady=1)
+        caption_lbl.pack(anchor=tk.W)
+        value_lbl.pack(anchor=tk.W)
+    # The card may keep its width (no <Configure>): wrap for the new layout.
+    card.after_idle(card.kpi_wrap)
 
 
 # ── Detailed-speed series (pure geometry, no Tk) ───────────────────────
@@ -379,6 +425,10 @@ class DetailedSpeedChart(ttk.Frame):
         self.legend_frame = tk.Frame(self, bg=SURFACE)
         self.legend_frame.pack(fill=tk.X, padx=8, pady=(2, 0))
         self.legend_frame.bind("<Configure>", self._layout_legend)
+        # The summary row is packed before the plot, at the bottom: on a short
+        # window the plot gives up height, not the row.
+        self.summary_lbl = ttk.Label(self, foreground=TEXT_MUTED, anchor=tk.W)
+        self.summary_lbl.pack(side=tk.BOTTOM, fill=tk.X, padx=8, pady=(2, 8))
         self.canvas = tk.Canvas(self, background=WHITE, highlightthickness=0)
         self.canvas.pack(fill=tk.BOTH, expand=True, padx=8, pady=(2, 2))
         self.canvas.bind("<Configure>", lambda _event: self._schedule_draw())
@@ -387,8 +437,6 @@ class DetailedSpeedChart(ttk.Frame):
         self.canvas.bind("<ButtonPress-1>", self._start_selection)
         self.canvas.bind("<B1-Motion>", self._extend_selection)
         self.canvas.bind("<ButtonRelease-1>", self._finish_selection)
-        self.summary_lbl = ttk.Label(self, foreground=TEXT_MUTED, anchor=tk.W)
-        self.summary_lbl.pack(fill=tk.X, padx=8, pady=(2, 8))
         self._day = ""
         self._samples = []
         self._sample_seconds = []
@@ -702,13 +750,24 @@ class DetailedSpeedChart(ttk.Frame):
         # because the envelope fill would otherwise bury it where the profile
         # runs at the limit.
         grid_step = self._grid_step(ceiling, plot_height)
+        # On a short plot a tick sits a few pixels from the limit line (100
+        # over "90 km/h"): the limit keeps its label, a tick that close keeps
+        # only its gridline.
+        limit_y = y_for(self._speed_limit)
+        clearance = tkfont.nametofont("TkDefaultFont").metrics("linespace")
+
+        def clashes(value):
+            return (value != self._speed_limit
+                    and abs(y_for(value) - limit_y) < clearance)
+
         for value in range(grid_step, ceiling, grid_step):
             if value == self._speed_limit:
                 continue  # the limit keeps its own, stronger label below
             y = y_for(value)
             canvas.create_line(left, y, width - right, y, fill=CHART_GRID_MINOR)
-            canvas.create_text(left - 7, y, text=str(value), anchor=tk.E,
-                               fill=TEXT_MUTED)
+            if not clashes(value):
+                canvas.create_text(left - 7, y, text=str(value), anchor=tk.E,
+                                   fill=TEXT_MUTED)
 
         for value in (0, self._speed_limit, ceiling):
             y = y_for(value)
@@ -719,7 +778,8 @@ class DetailedSpeedChart(ttk.Frame):
             # The gridline colour is a 1 px rule, not a glyph (1.3:1 as text):
             # the 0 and top labels read in the same colour as the other ticks.
             text_colour = ABOVE_THRESHOLD if value == self._speed_limit else TEXT_MUTED
-            canvas.create_text(left - 7, y, text=label, anchor=tk.E, fill=text_colour)
+            if not clashes(value):
+                canvas.create_text(left - 7, y, text=label, anchor=tk.E, fill=text_colour)
 
         span = self._view_end - self._view_start
         tick_step = self._tick_step(span, plot_width)

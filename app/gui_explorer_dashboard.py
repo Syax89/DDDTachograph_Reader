@@ -49,12 +49,18 @@ from app.gui_base import (  # noqa: F401
 from app import gui_regulation as reg
 from app.gui_keys import make_keyboard_button
 from app.gui_notice import DETAILED_SPEED, SPEED_DAY, note_shown
-from app.gui_speed_chart import threshold_tip
+from app.gui_speed_chart import compact_kpi_card, threshold_tip
 from app.theme import (
     ACTIVITY_AVAILABLE_TEXT,
     ACTIVITY_REST_TEXT,
     ACTIVITY_WORK_TEXT,
 )
+
+
+#: Below this table height (px, before scaling) the KPI cards go compact.
+COMPACT_KPI_BELOW = 600
+#: The width (px, before scaling) a compact KPI card is laid out at.
+COMPACT_KPI_WIDTH = 260
 
 
 class DashboardMixin:
@@ -104,22 +110,22 @@ class DashboardMixin:
         kpi_frame.pack(fill=tk.X, padx=8, pady=(4, 12), before=self.table.tv.master)
         self._kpi_frame = kpi_frame
 
-        # Four cards a row; five when there are more than eight (a driver
-        # card with its two Reg. 561/2006 cards), so they take two rows, not
-        # three, and the table and the 561 panel keep their height.
-        num_cols = min(len(kpis), 5 if len(kpis) > 8 else 4)
-        for i, (label, value, accent, *tip) in enumerate(kpis):
-            row_idx = i // num_cols
-            col_idx = i % num_cols
+        cards = []
+        for label, value, accent, *tip in kpis:
             card, _caption, _value = _kpi_card(kpi_frame, label, value, accent,
                                                *tip)
-            card.grid(row=row_idx, column=col_idx, padx=5, pady=5,
-                      sticky="nsew")
-
-        for c in range(num_cols):
-            kpi_frame.columnconfigure(c, weight=1, uniform="kpi")
-        for r in range((len(kpis) + num_cols - 1) // num_cols):
-            kpi_frame.rowconfigure(r, weight=1)
+            cards.append(card)
+        kpi_frame.kpi_cards = cards
+        kpi_frame.kpi_layout = None
+        self._layout_dashboard_kpis()
+        kpi_frame.bind("<Configure>", lambda _e: self._layout_dashboard_kpis(), add="+")
+        if not getattr(self.table, "kpi_layout_bound", False):
+            # Bound once for the table's life (unbinding one handler would drop
+            # the table's own <Configure> handler on Python < 3.13); without a
+            # KPI frame it does nothing.
+            self.table.kpi_layout_bound = True
+            self.table.bind("<Configure>", lambda _e: self._layout_dashboard_kpis(),
+                            add="+")
 
         self.table.tv["columns"] = self.table._cols
         for c in self.table._cols:
@@ -150,6 +156,12 @@ class DashboardMixin:
         # a flagged day, the month-total emphasis, or a row's tooltip.
         self.table.set_rows(rows, tags=row_tags,
                             keys=list(range(len(rows))))
+        date_column = _("Date")
+        if date_column in self.table._cols:
+            # The day names the row: a narrow window scrolls the table
+            # sideways instead of squeezing the date to "12/05/2(".
+            self.table.tv.column(date_column,
+                                 minwidth=self.table._content_width(date_column))
 
         # Tooltips for # Drivers / # Vehicles column
         self._dashboard_tooltips = tooltips or {}
@@ -187,6 +199,51 @@ class DashboardMixin:
         if self.table._fit_after_id is not None:
             self.table.tv.after_cancel(self.table._fit_after_id)
             self.table._fit_after_id = None
+
+    def _layout_dashboard_kpis(self):
+        """Grid the KPI cards for the room the table has.
+
+        Four cards a row; five when there are more than eight (a driver card
+        with its two Reg. 561/2006 cards), so they take two rows, not three.
+        On a short window (the table under :data:`COMPACT_KPI_BELOW` px) the
+        cards go compact (:func:`compact_kpi_card`), as many a row as fit at
+        :data:`COMPACT_KPI_WIDTH` px, and the Reg. 561/2006 panel keeps two
+        lines and scrolls: the table keeps rows to show.
+        """
+        kpi_frame = getattr(self, "_kpi_frame", None)
+        if kpi_frame is None or not kpi_frame.winfo_exists():
+            return
+        cards = kpi_frame.kpi_cards
+        if not cards:
+            return
+        compact = 1 < self.table.winfo_height() < _px(COMPACT_KPI_BELOW)
+        if self.__dict__.get("_dashboard_compact") != compact:
+            self._dashboard_compact = compact
+            fit = getattr(self, "_fit_regulation_panel", None)
+            if fit is not None:
+                fit()
+        if compact:
+            width = kpi_frame.winfo_width()
+            num_cols = max(1, min(len(cards), width // _px(COMPACT_KPI_WIDTH)))
+        else:
+            num_cols = min(len(cards), 5 if len(cards) > 8 else 4)
+        layout = (compact, num_cols)
+        if kpi_frame.kpi_layout == layout:
+            return
+        old_cols = kpi_frame.kpi_layout[1] if kpi_frame.kpi_layout else 0
+        kpi_frame.kpi_layout = layout
+        padx, pady = (2, 1) if compact else (5, 5)
+        kpi_frame.pack_configure(pady=(2, 4) if compact else (4, 12))
+        for i, card in enumerate(cards):
+            compact_kpi_card(card, compact)
+            card.grid(row=i // num_cols, column=i % num_cols, padx=padx, pady=pady,
+                      sticky="nsew")
+        for c in range(max(old_cols, num_cols)):
+            kpi_frame.columnconfigure(c, weight=1 if c < num_cols else 0,
+                                      uniform="kpi" if c < num_cols else "")
+        rows = (len(cards) + num_cols - 1) // num_cols
+        for r in range(len(cards)):
+            kpi_frame.rowconfigure(r, weight=1 if r < rows else 0)
 
     def _on_dashboard_double_click(self, event):
         is_vu = getattr(self, "_dashboard_is_vu", False)
@@ -601,7 +658,8 @@ class DashboardMixin:
             if reg.is_analysed(report):
                 regulation = reg.place(
                     report.get("findings") or [],
-                    {reg.row_day(day.get("date", "")) for day in sorted_asc})
+                    {reg.row_day(day.get("date", "")) for day in sorted_asc},
+                    reg.file_days(data))
         # Row key -> the results on that row (the panel explains them), and
         # the results of the first such row, which the panel shows at first.
         regulation_rows = {}

@@ -53,7 +53,7 @@ SPEED_DAY = "speed_day"                 # one day's speed chart
 SUMMARY = "summary"                     # a summary panel (overview, vehicle)
 
 
-def note_shown(surface, report=None, calibration=False, daily_rules=False):
+def note_shown(surface, report=None, calibration=False):
     """Whether *surface* gets the note (P5-11 and P2-3): the one rule.
 
     It follows the screen, not the kind of file (``testi-avviso-legale.md``
@@ -61,8 +61,7 @@ def note_shown(surface, report=None, calibration=False, daily_rules=False):
 
     * :data:`DAILY_ACTIVITIES` — with every Reg. 561/2006 result of an
       analysed driver card (*report*): infringements, "To be checked" and
-      nothing found ("—", 0) alike; and with the older per-day check
-      (*daily_rules*) if a screen ever shows it again.
+      nothing found ("—", 0) alike.
     * :data:`DETAILED_SPEED`, :data:`SPEED_DAY` — always: their time over
       90 km/h, overspeed events and limit line are judged on a fixed
       threshold.
@@ -73,7 +72,7 @@ def note_shown(surface, report=None, calibration=False, daily_rules=False):
     vehicle unit's Daily Activities — has no note.
     """
     if surface == DAILY_ACTIVITIES:
-        return reg.is_analysed(report) or bool(daily_rules)
+        return reg.is_analysed(report)
     if surface in (DETAILED_SPEED, SPEED_DAY):
         return True
     if surface == SUMMARY:
