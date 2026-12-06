@@ -3047,3 +3047,6 @@ msgstr "Program aşağıdaki noktaları değerlendirmez."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Program, sürücü kartına kaydedilen veriler üzerinde (AT) 561/2006 sayılı Tüzüğün sürüş ve dinlenme sınırlarını kontrol eder. Aşağıdaki noktalardan biri bir sonucu değiştirebilecekse, sonuç ihlal olarak değil, “Kontrol edilmeli” olarak gösterilir."
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Bu süre dinlenme ya da hiç dinlenme olarak okunursa, iki ayrı haftalık dinlenme arasında üçten fazla kısaltılmış günlük dinlenme çıkar; içinde kısa bir faaliyet olduğu kabul edilirse, günlük dinlenmeler farklı düşer ve üçü geçmez. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."

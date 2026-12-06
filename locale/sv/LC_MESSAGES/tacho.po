@@ -3047,3 +3047,6 @@ msgstr "Programmet bedömer inte punkterna nedan."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Programmet kontrollerar gränserna för kör- och vilotid i förordning (EG) nr 561/2006 utifrån de data som registrerats på förarkortet. Där någon av punkterna nedan skulle kunna ändra ett resultat visas resultatet som ”Ska kontrolleras”, inte som en överträdelse."
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} utan registreringar (kortet inte isatt, eller dagar saknas). Läst som vila, eller som ingen vila, ger tiden fler än tre reducerade dygnsvilor mellan två veckovilor; läst med en kort aktivitet inuti faller dygnsvilorna annorlunda och blir inte fler än tre. Kortets data kan inte avgöra detta: kontrollera med andra underlag (till exempel en manuell inmatning eller förarens uppgifter)."
