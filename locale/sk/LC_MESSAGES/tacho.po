@@ -3099,4 +3099,4 @@ msgid "  Trusted roots"
 msgstr "  Dôveryhodné korene"
 
 msgid "Test roots, not ERCA"
-msgstr "Testovacie korene, nie ERCA"
+msgstr "Testové korene, nie ERCA"

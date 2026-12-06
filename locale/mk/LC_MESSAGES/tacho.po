@@ -3097,4 +3097,4 @@ msgid "  Trusted roots"
 msgstr "  Доверливи корени"
 
 msgid "Test roots, not ERCA"
-msgstr "Тест корени, не ERCA"
+msgstr "Тестни корени, не ERCA"

@@ -3091,10 +3091,10 @@ msgid "The pseudonymised export was not written: a personal value could not be r
 msgstr "Gerviauðkennda útflutningurinn var ekki skrifaður: ekki tókst að skipta út persónulegu gildi. Engin skrá var vistuð."
 
 msgid "Trusted roots"
-msgstr "Traustar rætur"
+msgstr "Treystar rætur"
 
 msgid "  Trusted roots"
-msgstr "  Traustar rætur"
+msgstr "  Treystar rætur"
 
 msgid "Test roots, not ERCA"
 msgstr "Prófunarrætur, ekki ERCA"

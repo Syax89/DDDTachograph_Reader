@@ -3091,10 +3091,10 @@ msgid "The pseudonymised export was not written: a personal value could not be r
 msgstr "Pseudonüümitud eksporti ei kirjutatud: üht isikuandmete väärtust ei õnnestunud asendada. Faili ei salvestatud."
 
 msgid "Trusted roots"
-msgstr "Usaldatud juured"
+msgstr "Usaldusväärsed juured"
 
 msgid "  Trusted roots"
-msgstr "  Usaldatud juured"
+msgstr "  Usaldusväärsed juured"
 
 msgid "Test roots, not ERCA"
 msgstr "Testjuured, mitte ERCA"

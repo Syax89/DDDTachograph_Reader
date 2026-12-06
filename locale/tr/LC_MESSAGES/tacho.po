@@ -3091,10 +3091,10 @@ msgid "The pseudonymised export was not written: a personal value could not be r
 msgstr "Takma adlandırılmış dışa aktarma yazılmadı: kişisel bir değer değiştirilemedi. Hiçbir dosya kaydedilmedi."
 
 msgid "Trusted roots"
-msgstr "Güvenilen kökler"
+msgstr "Güvenilir kökler"
 
 msgid "  Trusted roots"
-msgstr "  Güvenilen kökler"
+msgstr "  Güvenilir kökler"
 
 msgid "Test roots, not ERCA"
 msgstr "Test kökleri, ERCA değil"

@@ -3097,4 +3097,4 @@ msgid "  Trusted roots"
 msgstr "  Αξιόπιστες ρίζες"
 
 msgid "Test roots, not ERCA"
-msgstr "Δοκιμαστικές ρίζες, όχι ERCA"
+msgstr "Ρίζες δοκιμής, όχι ERCA"
