@@ -247,7 +247,12 @@ class RegulationMixin:
         *rows* maps a row key to the results on that row; *first* is the
         results the panel shows before a row is selected (the first row of the
         table that has any).
+
+        Any 561 widgets still attached are dropped first: the render pumps
+        the event loop, so a queued selection can draw the view again from
+        inside this draw, and each draw used to leave its own menu and panel.
         """
+        self._cleanup_regulation_view()
         self._regulation_rows = rows
         self._build_transport_menu()
         if first:
