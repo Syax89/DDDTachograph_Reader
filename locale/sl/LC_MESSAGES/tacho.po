@@ -2796,3 +2796,189 @@ msgstr "Podpisi preverjeni"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Tehnično preverjanje, ne uradno preverjanje; preklic potrdil se ne preverja."
+
+msgid "Reg. 561/2006"
+msgstr "Uredba 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Kršitev · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Za preverjanje · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Uredba 561/2006 · kršitve"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Uredba 561/2006 · za preverjanje"
+
+msgid "{n} infringement"
+msgstr "{n} kršitev"
+
+msgid "{n} infringements"
+msgstr "Kršitve: {n}"
+
+msgid "{n} to be checked"
+msgstr "Za preverjanje: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Samo okvirno; ni pravna ugotovitev."
+
+msgid "break"
+msgstr "odmor"
+
+msgid "daily driving"
+msgstr "dnevna vožnja"
+
+msgid "10 h driving days"
+msgstr "dnevi z 10 h vožnje"
+
+msgid "weekly driving"
+msgstr "tedenska vožnja"
+
+msgid "driving over two weeks"
+msgstr "vožnja v dveh tednih"
+
+msgid "daily rest"
+msgstr "dnevni počitek"
+
+msgid "reduced daily rests"
+msgstr "skrajšani dnevni počitki"
+
+msgid "weekly rest"
+msgstr "tedenski počitek"
+
+msgid "weekly rests over two weeks"
+msgstr "tedenski počitki v dveh tednih"
+
+msgid "Break after 4h30 of driving"
+msgstr "Odmor po 4 h 30 min vožnje"
+
+msgid "Daily driving time"
+msgstr "Dnevni čas vožnje"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Dnevi s podaljšano vožnjo (10 h) v tednu"
+
+msgid "Weekly driving time"
+msgstr "Tedenski čas vožnje"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Čas vožnje v dveh zaporednih tednih"
+
+msgid "Daily rest within 24 hours"
+msgstr "Dnevni počitek v 24 urah"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Skrajšani dnevni počitki med tedenskimi počitki"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Tedenski počitek v šestih 24-urnih obdobjih"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Tedenski počitki v dveh zaporednih tednih"
+
+msgid "Art. 7"
+msgstr "čl. 7"
+
+msgid "Art. 6(1)"
+msgstr "čl. 6(1)"
+
+msgid "Art. 6(2)"
+msgstr "čl. 6(2)"
+
+msgid "Art. 6(3)"
+msgstr "čl. 6(3)"
+
+msgid "Art. 8(1)-(2)"
+msgstr "čl. 8(1) in (2)"
+
+msgid "Art. 8(4)"
+msgstr "čl. 8(4)"
+
+msgid "Art. 8(6)"
+msgstr "čl. 8(6)"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "čl. 8(6) in (9)"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Za preverjanje (nedoločen rezultat) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Kršitev — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Zabeleženo: {measured}. Omejitev: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Najdaljši počitek v časovnem oknu: {measured}. Najmanj: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Tedenski počitki v dveh tednih: {measured}. Zahtevana sta dva redna tedenska časa počitka ali en reden in en skrajšan, dolg najmanj 24 h."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Obdobje brez zapisov: {duration} (kartica ni bila vstavljena ali manjkajo dnevi). Če je voznik v tem času počival, je pravilo izpolnjeno; sicer ni. Na podlagi podatkov s kartice tega ni mogoče ugotoviti: preverite z drugimi dokazi (na primer z ročnim vnosom ali izjavo voznika)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Obdobje brez zapisov: {duration} (kartica ni bila vstavljena ali manjkajo dnevi). Če je voznik v tem času počival, je počitek zadosten; sicer ni. Na podlagi podatkov s kartice tega ni mogoče ugotoviti: preverite z drugimi dokazi (na primer z ročnim vnosom ali izjavo voznika)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Rezultat je odvisen od tega, kako se razlaga obdobje brez zapisov ({duration}): če se šteje kot počitek, da ta rezultat; če kot druga dejavnost, ga ne da. Na podlagi podatkov s kartice tega ni mogoče ugotoviti: preverite z drugimi dokazi."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "V tem obdobju je zabeležena vožnja z drugim voznikom (vožnja z več vozniki). Ta program ne ocenjuje pravil za dva voznika: rezultat preverite glede na ta pravila."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Zabeležena je vožnja zunaj področja uporabe Uredbe (OUT). To ni čas vožnje; kartica ne beleži, ali šteje kot drugo delo ali kot prosti čas. Preverite, za kakšno vožnjo je šlo."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Zabeležen je prehod s trajektom ali vlakom. Redni dnevni čas počitka (ali skrajšani tedenski čas počitka), izrabljen na krovu, se lahko prekine največ dvakrat, skupaj za največ 1 h, če ima voznik dostop do spalne kabine, ležišča na ladji ali ležalnega vagona; redni tedenski čas počitka pa le pri prehodu, ki traja 8 h ali več, s spalno kabino. Kartica tega ne beleži. Preverite dokumente o prehodu."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Pri občasnem prevozu potnikov se lahko odmor razdeli na dva odmora po najmanj 15 min, skupaj 45 min (od 22. maja 2024). Kartica ne beleži vrste prevoza: če je šlo za tak prevoz, je odmor lahko skladen s pravili."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Pri posamičnem občasnem prevozu potnikov, ki traja najmanj 6 zaporednih 24-urnih obdobij, se lahko dnevni čas počitka izrabi v 25 urah namesto v 24, in sicer enkrat (dvakrat pri prevozu, ki traja najmanj 8 zaporednih 24-urnih obdobij), če vožnja tisti dan ne presega 7 h (od 22. maja 2024). Kartica ne beleži vrste prevoza niti njegovega trajanja."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "V mednarodnem prevozu blaga se lahko izrabita dva zaporedna skrajšana tedenska časa počitka, če se začneta zunaj države članice sedeža delodajalca in zunaj države prebivališča voznika; nobeno štiritedensko obdobje v datoteki ne krši pogoja štirih tednov. Kartica ne beleži, kje sta bila počitka izrabljena, niti vrste prevoza, nadomestitev skrajšanj pa se ne preverja."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Pri posamičnem občasnem prevozu potnikov se lahko tedenski čas počitka odloži za največ 12 zaporednih 24-urnih obdobij po rednem tedenskem času počitka, pod pogoji, ki jih kartica ne beleži."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Časi vožnje in počitka se analizirajo samo pri prenosih s kartice voznika."
+
+msgid "Transport type:"
+msgstr "Vrsta prevoza:"
+
+msgid "Goods"
+msgstr "Prevoz blaga"
+
+msgid "Passengers"
+msgstr "Prevoz potnikov"
+
+msgid "Not specified"
+msgstr "Ni določeno"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Kartica ne beleži vrste prevoza. Izbira izključi le odstopanja, ki veljajo za drugi sektor; ne dokazuje, da se kakšno odstopanje uporablja."
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"

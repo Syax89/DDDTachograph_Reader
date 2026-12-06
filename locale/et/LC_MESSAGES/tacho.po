@@ -2796,3 +2796,189 @@ msgstr "Allkirjad kontrollitud"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Tehniline kontroll, mitte ametlik kontroll; sertifikaatide tühistamist ei kontrollita."
+
+msgid "Reg. 561/2006"
+msgstr "Määrus 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Rikkumine · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Kontrollida · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Määrus 561/2006 · rikkumised"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Määrus 561/2006 · kontrollida"
+
+msgid "{n} infringement"
+msgstr "{n} rikkumine"
+
+msgid "{n} infringements"
+msgstr "{n} rikkumist"
+
+msgid "{n} to be checked"
+msgstr "Kontrollida: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Ainult indikatiivne; ei ole õiguslik otsus."
+
+msgid "break"
+msgstr "vaheaeg"
+
+msgid "daily driving"
+msgstr "ööpäevane sõit"
+
+msgid "10 h driving days"
+msgstr "10 h sõidupäevad"
+
+msgid "weekly driving"
+msgstr "iganädalane sõit"
+
+msgid "driving over two weeks"
+msgstr "sõit kahe nädala jooksul"
+
+msgid "daily rest"
+msgstr "ööpäevane puhkeperiood"
+
+msgid "reduced daily rests"
+msgstr "lühendatud ööpäevased puhkeperioodid"
+
+msgid "weekly rest"
+msgstr "iganädalane puhkeperiood"
+
+msgid "weekly rests over two weeks"
+msgstr "iganädalased puhkeperioodid kahe nädala jooksul"
+
+msgid "Break after 4h30 of driving"
+msgstr "Vaheaeg pärast 4 h 30 min sõitu"
+
+msgid "Daily driving time"
+msgstr "Ööpäevane sõiduaeg"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Pikendatud (10 h) sõidupäevad nädalas"
+
+msgid "Weekly driving time"
+msgstr "Iganädalane sõiduaeg"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Sõiduaeg kahel järjestikusel nädalal"
+
+msgid "Daily rest within 24 hours"
+msgstr "Ööpäevane puhkeperiood 24 tunni jooksul"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Lühendatud ööpäevased puhkeperioodid kahe iganädalase puhkeperioodi vahel"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Iganädalane puhkeperiood kuue 24-tunnise ajavahemiku jooksul"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Iganädalased puhkeperioodid kahel järjestikusel nädalal"
+
+msgid "Art. 7"
+msgstr "art 7"
+
+msgid "Art. 6(1)"
+msgstr "art 6 lg 1"
+
+msgid "Art. 6(2)"
+msgstr "art 6 lg 2"
+
+msgid "Art. 6(3)"
+msgstr "art 6 lg 3"
+
+msgid "Art. 8(1)-(2)"
+msgstr "art 8 lg 1 ja 2"
+
+msgid "Art. 8(4)"
+msgstr "art 8 lg 4"
+
+msgid "Art. 8(6)"
+msgstr "art 8 lg 6"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "art 8 lg 6 ja 9"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Kontrollida (määramatu tulemus) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Rikkumine — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Salvestatud: {measured}. Piir: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Pikim puhkeperiood ajavahemikus: {measured}. Miinimum: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Iganädalased puhkeperioodid kahe nädala jooksul: {measured}. Nõutav: kaks regulaarset iganädalast puhkeperioodi või üks regulaarne ja üks vähemalt 24 h pikkune lühendatud puhkeperiood."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või päevi puudub). Kui juht puhkas sel ajal, on reegel täidetud; vastasel juhul mitte. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega (näiteks käsitsi kande või juhi selgitusega)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või päevi puudub). Kui juht puhkas sel ajal, on puhkeperiood piisav; vastasel juhul mitte. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega (näiteks käsitsi kande või juhi selgitusega)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Tulemus sõltub sellest, kuidas tõlgendada salvestisteta ajavahemikku ({duration}): puhkusena tõlgendatuna annab see selle tulemuse, muu tegevusena tõlgendatuna mitte. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Selles ajavahemikus on salvestatud sõit koos teise juhiga (mitme juhiga vedu). See programm ei hinda kahe juhi kohta kehtivaid reegleid: kontrollige tulemust nende reeglite alusel."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Salvestatud on sõit väljaspool määruse reguleerimisala (OUT). See ei ole sõiduaeg; kas seda arvestatakse muu tööna või vaba ajana, ei salvestata. Kontrollige, mis sõiduga oli tegemist."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Salvestatud on praami- või rongiületus. Pardal veedetavat regulaarset ööpäevast puhkeperioodi (või lühendatud iganädalast puhkeperioodi) võib katkestada kõige rohkem kaks korda, kokku 1 h ulatuses, kui juhil on juurdepääs magamiskajutile, magamisasemele või lamamisasemele; regulaarset iganädalast puhkeperioodi ainult vähemalt 8 h kestval ületusel, kui on olemas magamiskajut. Kaart seda ei salvesta. Kontrollige ületuse dokumente."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Reisijate juhuveo puhul võib vaheaja jagada kaheks vähemalt 15 min pikkuseks vaheajaks, kokku 45 min (alates 22. maist 2024). Kaart ei salvesta veoteenuse liiki: kui tegemist oli sellise veoga, võib vaheaeg olla nõuetekohane."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Ühe reisijate juhuveoteenuse puhul, mis kestab vähemalt 6 järjestikust 24-tunnist ajavahemikku, võib ööpäevase puhkeperioodi võtta 24 tunni asemel 25 tunni jooksul üks kord (kaks korda veoteenuse puhul, mis kestab vähemalt 8 järjestikust 24-tunnist ajavahemikku), kui selle päeva sõiduaeg on kõige rohkem 7 h (alates 22. maist 2024). Kaart ei salvesta veoteenuse liiki ega kestust."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Rahvusvahelises kaubaveos võib võtta kaks järjestikust lühendatud iganädalast puhkeperioodi, kui need algavad väljaspool nii tööandja asukohaliikmesriiki kui ka juhi elukohariiki; ükski failis olev nelja nädala ajavahemik ei riku nelja nädala tingimust. Kaart ei salvesta, kus puhkeperioode veedeti, ega veo liiki ning lühenduste kompenseerimist ei kontrollita."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Ühe reisijate juhuveoteenuse puhul võib iganädalase puhkeperioodi pärast regulaarset iganädalast puhkeperioodi edasi lükata kuni 12 järjestikuse 24-tunnise ajavahemiku võrra tingimustel, mida kaart ei salvesta."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Sõidu- ja puhkeaegu analüüsitakse ainult juhikaardilt alla laaditud andmete puhul."
+
+msgid "Transport type:"
+msgstr "Veo liik:"
+
+msgid "Goods"
+msgstr "Kaubavedu"
+
+msgid "Passengers"
+msgstr "Reisijatevedu"
+
+msgid "Not specified"
+msgstr "Määramata"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Kaart ei salvesta veo liiki. Selle valimine välistab ainult teise sektori erandid; see ei tõenda, et mõni erand kehtib."
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"

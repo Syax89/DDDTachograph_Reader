@@ -2796,3 +2796,189 @@ msgstr "Signaturer verifierade"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Teknisk kontroll, inte en officiell verifiering; återkallelse av certifikat kontrolleras inte."
+
+msgid "Reg. 561/2006"
+msgstr "Förordn. 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Överträdelse · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Ska kontrolleras · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Förordn. 561/2006 · överträdelser"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Förordn. 561/2006 · ska kontrolleras"
+
+msgid "{n} infringement"
+msgstr "{n} överträdelse"
+
+msgid "{n} infringements"
+msgstr "{n} överträdelser"
+
+msgid "{n} to be checked"
+msgstr "{n} att kontrollera"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Endast vägledande; inte ett rättsligt avgörande."
+
+msgid "break"
+msgstr "rast"
+
+msgid "daily driving"
+msgstr "daglig körtid"
+
+msgid "10 h driving days"
+msgstr "dagar med 10 h körtid"
+
+msgid "weekly driving"
+msgstr "veckokörtid"
+
+msgid "driving over two weeks"
+msgstr "körtid under två veckor"
+
+msgid "daily rest"
+msgstr "dygnsvila"
+
+msgid "reduced daily rests"
+msgstr "reducerade dygnsvilor"
+
+msgid "weekly rest"
+msgstr "veckovila"
+
+msgid "weekly rests over two weeks"
+msgstr "veckovilor under två veckor"
+
+msgid "Break after 4h30 of driving"
+msgstr "Rast efter 4 h 30 min körning"
+
+msgid "Daily driving time"
+msgstr "Daglig körtid"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Dagar med förlängd körtid (10 h) per vecka"
+
+msgid "Weekly driving time"
+msgstr "Veckokörtid"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Körtid under två på varandra följande veckor"
+
+msgid "Daily rest within 24 hours"
+msgstr "Dygnsvila inom 24 timmar"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Reducerade dygnsvilor mellan veckovilor"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Veckovila inom sex 24-timmarsperioder"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Veckovilor under två på varandra följande veckor"
+
+msgid "Art. 7"
+msgstr "art. 7"
+
+msgid "Art. 6(1)"
+msgstr "art. 6.1"
+
+msgid "Art. 6(2)"
+msgstr "art. 6.2"
+
+msgid "Art. 6(3)"
+msgstr "art. 6.3"
+
+msgid "Art. 8(1)-(2)"
+msgstr "art. 8.1–8.2"
+
+msgid "Art. 8(4)"
+msgstr "art. 8.4"
+
+msgid "Art. 8(6)"
+msgstr "art. 8.6"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "art. 8.6 och 8.9"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Ska kontrolleras (obestämt resultat) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Överträdelse — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Registrerat: {measured}. Gräns: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Längsta vila i tidsfönstret: {measured}. Minimum: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Veckovilor under de två veckorna: {measured}. Krävs: två normala veckovilor, eller en normal och en reducerad på minst 24 h."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} utan registreringar (kortet inte isatt, eller dagar saknas). Om föraren vilade under den tiden är regeln uppfylld; annars inte. Kortets data kan inte avgöra detta: kontrollera med andra underlag (till exempel en manuell inmatning eller förarens uppgifter)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} utan registreringar (kortet inte isatt, eller dagar saknas). Om föraren vilade under den tiden räcker vilan; annars inte. Kortets data kan inte avgöra detta: kontrollera med andra underlag (till exempel en manuell inmatning eller förarens uppgifter)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Resultatet beror på hur {duration} utan registreringar tolkas: tolkade som vila ger de detta resultat; tolkade som annan aktivitet gör de det inte. Kortets data kan inte avgöra detta: kontrollera med andra underlag."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Körning med en andra förare (multibemanning) har registrerats under den här perioden. Reglerna för två förare bedöms inte av det här programmet: kontrollera resultatet mot dem."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Körning utanför förordningens tillämpningsområde (OUT) har registrerats. Det är inte körtid; kortet registrerar inte om det räknas som annat arbete eller som fritid. Kontrollera vad det var för resa."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "En överfart med färja eller tåg har registrerats. En normal dygnsvila (eller en reducerad veckovila) som tas ombord får avbrytas högst två gånger, sammanlagt högst 1 h, om föraren har tillgång till sovhytt, sovbrits eller liggplats; en normal veckovila endast vid en överfart på 8 h eller mer med tillgång till sovhytt. Kortet registrerar inte detta. Kontrollera handlingarna för överfarten."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Vid tillfällig persontrafik får rasten delas upp i två raster på minst 15 min vardera, totalt 45 min (från och med den 22 maj 2024). Kortet registrerar inte typen av trafik: om det var sådan trafik kan rasten vara korrekt."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Vid en enstaka tillfällig persontrafik som omfattar minst 6 på varandra följande 24-timmarsperioder får dygnsvilan tas inom 25 timmar i stället för 24, en gång (två gånger vid trafik som omfattar minst 8 på varandra följande 24-timmarsperioder), om körtiden den dagen är högst 7 h (från och med den 22 maj 2024). Kortet registrerar inte typen av trafik eller dess längd."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Vid internationella godstransporter får två reducerade veckovilor i följd tas om de inleds utanför både den medlemsstat där arbetsgivaren är etablerad och det land där förarens bostad ligger; ingen fyraveckorsperiod i filen bryter mot villkoret om fyra veckor. Kortet registrerar inte var vilorna togs eller typen av transport, och kompensationen för reduceringarna kontrolleras inte."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Vid en enstaka tillfällig persontrafik får veckovilan skjutas upp i upp till 12 på varandra följande 24-timmarsperioder efter en normal veckovila, på villkor som kortet inte registrerar."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Kör- och vilotider analyseras endast för nedladdningar från förarkort."
+
+msgid "Transport type:"
+msgstr "Typ av transport:"
+
+msgid "Goods"
+msgstr "Gods"
+
+msgid "Passengers"
+msgstr "Passagerare"
+
+msgid "Not specified"
+msgstr "Ej angivet"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Kortet registrerar inte typen av transport. Valet tar bara bort undantagen för den andra sektorn; det bevisar inte att ett undantag gäller."
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"

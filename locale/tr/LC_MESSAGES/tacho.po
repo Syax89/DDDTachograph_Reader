@@ -2796,3 +2796,189 @@ msgstr "İmzalar doğrulandı"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Teknik kontrol, resmî doğrulama değildir; sertifika iptali kontrol edilmez."
+
+msgid "Reg. 561/2006"
+msgstr "561/2006 sayılı Tüzük"
+
+msgid "Infringement · {rule}"
+msgstr "İhlal · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Kontrol edilmeli · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "561/2006 sayılı Tüzük · ihlaller"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "561/2006 sayılı Tüzük · kontrol edilmeli"
+
+msgid "{n} infringement"
+msgstr "{n} ihlal"
+
+msgid "{n} infringements"
+msgstr "{n} ihlal"
+
+msgid "{n} to be checked"
+msgstr "{n} kontrol edilmeli"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Yalnızca gösterge niteliğindedir; hukuki bir tespit değildir."
+
+msgid "break"
+msgstr "mola"
+
+msgid "daily driving"
+msgstr "günlük sürüş"
+
+msgid "10 h driving days"
+msgstr "10 saatlik sürüş günleri"
+
+msgid "weekly driving"
+msgstr "haftalık sürüş"
+
+msgid "driving over two weeks"
+msgstr "iki haftalık sürüş"
+
+msgid "daily rest"
+msgstr "günlük dinlenme"
+
+msgid "reduced daily rests"
+msgstr "kısaltılmış günlük dinlenmeler"
+
+msgid "weekly rest"
+msgstr "haftalık dinlenme"
+
+msgid "weekly rests over two weeks"
+msgstr "iki haftadaki haftalık dinlenmeler"
+
+msgid "Break after 4h30 of driving"
+msgstr "4 sa 30 dk sürüşten sonra mola"
+
+msgid "Daily driving time"
+msgstr "Günlük sürüş süresi"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Haftalık uzatılmış (10 saatlik) sürüş günleri"
+
+msgid "Weekly driving time"
+msgstr "Haftalık sürüş süresi"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Art arda iki haftadaki sürüş süresi"
+
+msgid "Daily rest within 24 hours"
+msgstr "24 saat içinde günlük dinlenme"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Haftalık dinlenmeler arasındaki kısaltılmış günlük dinlenmeler"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Altı adet 24 saatlik dönem içinde haftalık dinlenme"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Art arda iki haftadaki haftalık dinlenmeler"
+
+msgid "Art. 7"
+msgstr "md. 7"
+
+msgid "Art. 6(1)"
+msgstr "md. 6/1"
+
+msgid "Art. 6(2)"
+msgstr "md. 6/2"
+
+msgid "Art. 6(3)"
+msgstr "md. 6/3"
+
+msgid "Art. 8(1)-(2)"
+msgstr "md. 8/1-2"
+
+msgid "Art. 8(4)"
+msgstr "md. 8/4"
+
+msgid "Art. 8(6)"
+msgstr "md. 8/6"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "md. 8/6 ve 8/9"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Kontrol edilmeli (belirsiz sonuç) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "İhlal — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Kaydedilen: {measured}. Sınır: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Zaman aralığındaki en uzun dinlenme: {measured}. En az: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "İki haftadaki haftalık dinlenmeler: {measured}. Gerekli: iki düzenli haftalık dinlenme veya bir düzenli ve en az 24 saatlik bir kısaltılmış haftalık dinlenme."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Sürücü bu sürede dinlendiyse kurala uyulmuştur; aksi halde uyulmamıştır. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Sürücü bu sürede dinlendiyse dinlenme yeterlidir; aksi halde yeterli değildir. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Sonuç, kayıt bulunmayan sürenin ({duration}) nasıl yorumlandığına bağlıdır: dinlenme olarak yorumlanırsa bu sonuç çıkar, başka bir faaliyet olarak yorumlanırsa çıkmaz. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Bu dönemde ikinci bir sürücüyle sürüş (ekip modu) kaydedilmiş. İki sürücüye ilişkin kurallar bu program tarafından değerlendirilmez: sonucu bu kurallara göre kontrol edin."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Tüzüğün kapsamı dışında sürüş (OUT) kaydedilmiş. Bu, sürüş süresi değildir; başka iş mi yoksa serbest zaman mı sayılacağı kaydedilmez. Yolculuğun ne olduğunu kontrol edin."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Bir feribot veya tren geçişi kaydedilmiş. Gemide veya trende yapılan düzenli günlük dinlenme (veya kısaltılmış haftalık dinlenme), sürücünün yataklı kabine, ranzaya veya kuşete erişimi varsa en fazla iki kez ve toplam 1 saat kesintiye uğratılabilir; düzenli haftalık dinlenme ise yalnızca 8 saat veya daha uzun süren ve yataklı kabin bulunan bir geçişte. Kart bunu kaydetmez. Geçiş belgelerini kontrol edin."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Arızi yolcu taşıma hizmetinde mola, her biri en az 15 dk olan iki molaya bölünebilir, toplam 45 dk (22 Mayıs 2024'ten itibaren). Kart hizmetin türünü kaydetmez: böyle bir hizmet idiyse mola kurallara uygun olabilir."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "En az ardışık 6 adet 24 saatlik dönem süren tek bir arızi yolcu taşıma hizmetinde, o günkü sürüş en fazla 7 saat ise, günlük dinlenme 24 yerine 25 saat içinde bir kez (en az ardışık 8 adet 24 saatlik dönem süren bir hizmette iki kez) yapılabilir (22 Mayıs 2024'ten itibaren). Kart, hizmetin türünü ve süresini kaydetmez."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Uluslararası yük taşımacılığında, işverenin yerleşik olduğu Üye Devletin ve sürücünün ikamet ettiği ülkenin her ikisinin de dışında başlıyorlarsa art arda iki kısaltılmış haftalık dinlenme yapılabilir; dosyadaki hiçbir dört haftalık dönem dört hafta koşulunu ihlal etmiyor. Kart, dinlenmelerin nerede yapıldığını ve taşımacılık türünü kaydetmez; kısaltmaların telafisi de kontrol edilmez."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Tek bir arızi yolcu taşıma hizmetinde haftalık dinlenme, düzenli bir haftalık dinlenmeden sonra ardışık 12 adet 24 saatlik döneme kadar, kartın kaydetmediği koşullarla ertelenebilir."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Sürüş ve dinlenme süreleri yalnızca sürücü kartı indirmeleri için analiz edilir."
+
+msgid "Transport type:"
+msgstr "Taşımacılık türü:"
+
+msgid "Goods"
+msgstr "Yük"
+
+msgid "Passengers"
+msgstr "Yolcu"
+
+msgid "Not specified"
+msgstr "Belirtilmemiş"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Kart taşımacılık türünü kaydetmez. Bunu seçmek yalnızca diğer sektöre ait istisnaları devre dışı bırakır; bir istisnanın uygulandığını kanıtlamaz."
+
+msgid "{hours} h"
+msgstr "{hours} sa"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} sa {minutes} dk"
+
+msgid "{minutes} min"
+msgstr "{minutes} dk"

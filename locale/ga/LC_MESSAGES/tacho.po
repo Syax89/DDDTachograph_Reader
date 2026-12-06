@@ -2796,3 +2796,189 @@ msgstr "Fíoraíodh na sínithe"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Seiceáil theicniúil, ní fíorú oifigiúil; ní sheiceáiltear cúlghairm teastas."
+
+msgid "Reg. 561/2006"
+msgstr "Rial. 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Sárú · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Le seiceáil · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Rial. 561/2006 · sáruithe"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Rial. 561/2006 · le seiceáil"
+
+msgid "{n} infringement"
+msgstr "{n} sárú"
+
+msgid "{n} infringements"
+msgstr "Sáruithe: {n}"
+
+msgid "{n} to be checked"
+msgstr "Le seiceáil: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Táscach amháin; ní cinneadh dlíthiúil é."
+
+msgid "break"
+msgstr "sos"
+
+msgid "daily driving"
+msgstr "tiomáint laethúil"
+
+msgid "10 h driving days"
+msgstr "laethanta tiomána 10 h"
+
+msgid "weekly driving"
+msgstr "tiomáint sheachtainiúil"
+
+msgid "driving over two weeks"
+msgstr "tiomáint thar dhá sheachtain"
+
+msgid "daily rest"
+msgstr "scíth laethúil"
+
+msgid "reduced daily rests"
+msgstr "scíthe laethúla laghdaithe"
+
+msgid "weekly rest"
+msgstr "scíth sheachtainiúil"
+
+msgid "weekly rests over two weeks"
+msgstr "scíthe seachtainiúla thar dhá sheachtain"
+
+msgid "Break after 4h30 of driving"
+msgstr "Sos tar éis 4 h 30 min tiomána"
+
+msgid "Daily driving time"
+msgstr "Am tiomána laethúil"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Laethanta tiomána fadaithe (10 h) in aghaidh na seachtaine"
+
+msgid "Weekly driving time"
+msgstr "Am tiomána seachtainiúil"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Am tiomána i ndá sheachtain as a chéile"
+
+msgid "Daily rest within 24 hours"
+msgstr "Tréimhse scíthe laethúil laistigh de 24 uair an chloig"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Tréimhsí scíthe laethúla laghdaithe idir dhá thréimhse scíthe sheachtainiúla"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Tréimhse scíthe sheachtainiúil laistigh de shé thréimhse 24 uair an chloig"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Tréimhsí scíthe seachtainiúla i ndá sheachtain as a chéile"
+
+msgid "Art. 7"
+msgstr "Airt. 7"
+
+msgid "Art. 6(1)"
+msgstr "Airt. 6(1)"
+
+msgid "Art. 6(2)"
+msgstr "Airt. 6(2)"
+
+msgid "Art. 6(3)"
+msgstr "Airt. 6(3)"
+
+msgid "Art. 8(1)-(2)"
+msgstr "Airt. 8(1) agus (2)"
+
+msgid "Art. 8(4)"
+msgstr "Airt. 8(4)"
+
+msgid "Art. 8(6)"
+msgstr "Airt. 8(6)"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "Airt. 8(6) agus 8(9)"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Le seiceáil (toradh éiginnte) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Sárú — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Taifeadta: {measured}. Teorainn: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "An scíth is faide san fhuinneog: {measured}. Íosmhéid: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Tréimhsí scíthe seachtainiúla sa dá sheachtain: {measured}. Riachtanach: dhá thréimhse scíthe sheachtainiúla rialta, nó ceann rialta amháin agus ceann laghdaithe amháin de 24 h ar a laghad."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} gan taifid (níl an cárta curtha isteach, nó tá laethanta ar iarraidh). Má ghlac an tiománaí scíth le linn an ama sin, comhlíontar an riail; mura ndearna, ní chomhlíontar í. Ní féidir le sonraí an chárta é seo a chinneadh: seiceáil le fianaise eile (mar shampla iontráil láimhe nó ráiteas an tiománaí)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} gan taifid (níl an cárta curtha isteach, nó tá laethanta ar iarraidh). Má ghlac an tiománaí scíth le linn an ama sin, is leor an scíth; mura ndearna, ní leor í. Ní féidir le sonraí an chárta é seo a chinneadh: seiceáil le fianaise eile (mar shampla iontráil láimhe nó ráiteas an tiománaí)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Braitheann an toradh ar conas a léitear an tréimhse {duration} gan taifid: má léitear mar scíth í, tugann sí an toradh seo; má léitear mar ghníomhaíocht eile í, ní thugann. Ní féidir le sonraí an chárta é seo a chinneadh: seiceáil le fianaise eile."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Taifeadadh tiomáint le dara tiománaí (sealaíocht) sa tréimhse seo. Ní dhéanann an ríomhchlár seo measúnú ar na rialacha do bheirt tiománaithe: seiceáil an toradh i gcomparáid leo."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Taifeadadh tiomáint lasmuigh de raon feidhme an Rialacháin (OUT). Ní am tiomána é; ní thaifeadtar an áirítear é mar obair eile nó mar am saor. Seiceáil cén turas a bhí ann."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Taifeadadh trasnú ar bhád farantóireachta nó ar thraein. Féadfar tréimhse scíthe laethúil rialta (nó tréimhse scíthe sheachtainiúil laghdaithe) a ghlactar ar bord a bhriseadh dhá uair ar a mhéad, 1 h san iomlán, má tá rochtain ag an tiománaí ar chábán codlata, ar bhunc nó ar leaba shuíocháin; i gcás tréimhse scíthe sheachtainiúil rialta, ní féidir é sin ach ar thrasnú 8 h nó níos faide le cábán codlata. Ní thaifeadann an cárta é seo. Seiceáil doiciméid an trasnaithe."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "I seirbhís ócáideach paisinéirí, féadfar an sos a roinnt ina dhá shos de 15 min ar a laghad an ceann, 45 min san iomlán (ó 22 Bealtaine 2024). Ní thaifeadann an cárta cineál na seirbhíse: más seirbhís den sórt sin a bhí ann, d'fhéadfadh an sos a bheith comhlíontach."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "In aon seirbhís ócáideach paisinéirí amháin de 6 thréimhse 24 uair an chloig as a chéile ar a laghad, féadfar an tréimhse scíthe laethúil a ghlacadh laistigh de 25 uair an chloig in ionad 24, uair amháin (dhá uair i seirbhís de 8 dtréimhse 24 uair an chloig as a chéile ar a laghad), nuair nach mó ná 7 h an tiomáint an lá sin (ó 22 Bealtaine 2024). Ní thaifeadann an cárta cineál na seirbhíse ná a fad."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "In iompar idirnáisiúnta earraí, féadfar dhá thréimhse scíthe sheachtainiúla laghdaithe as a chéile a ghlacadh má thosaíonn siad lasmuigh de Bhallstát bunaíochta an fhostóra agus lasmuigh de thír chónaithe an tiománaí araon; ní sháraíonn aon tréimhse ceithre seachtaine sa chomhad an coinníoll ceithre seachtaine. Ní thaifeadann an cárta cá háit ar glacadh na tréimhsí scíthe ná cineál an iompair, agus ní sheiceáiltear cúiteamh na laghduithe."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "In aon seirbhís ócáideach paisinéirí amháin, féadfar an tréimhse scíthe sheachtainiúil a chur siar suas le 12 thréimhse 24 uair an chloig as a chéile tar éis tréimhse scíthe sheachtainiúil rialta, faoi choinníollacha nach dtaifeadann an cárta."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Ní dhéantar anailís ar amanna tiomána agus scíthe ach i gcás íoslódálacha cárta tiománaí."
+
+msgid "Transport type:"
+msgstr "Cineál iompair:"
+
+msgid "Goods"
+msgstr "Earraí"
+
+msgid "Passengers"
+msgstr "Paisinéirí"
+
+msgid "Not specified"
+msgstr "Gan sonrú"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Ní thaifeadann an cárta cineál an iompair. Ní dhéanann é a roghnú ach maoluithe na hearnála eile a bhaint; ní chruthaíonn sé go bhfuil feidhm ag maolú."
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"

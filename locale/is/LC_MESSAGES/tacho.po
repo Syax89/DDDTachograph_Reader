@@ -2796,3 +2796,189 @@ msgstr "Undirskriftir staðfestar"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Tæknileg athugun, ekki opinber sannprófun; afturköllun skilríkja er ekki athuguð."
+
+msgid "Reg. 561/2006"
+msgstr "Rg. 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Brot · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Þarf að athuga · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Rg. 561/2006 · brot"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Rg. 561/2006 · þarf að athuga"
+
+msgid "{n} infringement"
+msgstr "{n} brot"
+
+msgid "{n} infringements"
+msgstr "{n} brot"
+
+msgid "{n} to be checked"
+msgstr "Þarf að athuga: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Aðeins leiðbeinandi; ekki lagalegur úrskurður."
+
+msgid "break"
+msgstr "hlé"
+
+msgid "daily driving"
+msgstr "daglegur akstur"
+
+msgid "10 h driving days"
+msgstr "10 klst. akstursdagar"
+
+msgid "weekly driving"
+msgstr "vikulegur akstur"
+
+msgid "driving over two weeks"
+msgstr "akstur á tveimur vikum"
+
+msgid "daily rest"
+msgstr "dagleg hvíld"
+
+msgid "reduced daily rests"
+msgstr "skertar daglegar hvíldir"
+
+msgid "weekly rest"
+msgstr "vikuleg hvíld"
+
+msgid "weekly rests over two weeks"
+msgstr "vikulegar hvíldir á tveimur vikum"
+
+msgid "Break after 4h30 of driving"
+msgstr "Hlé eftir 4 klst. og 30 mín. akstur"
+
+msgid "Daily driving time"
+msgstr "Daglegur aksturstími"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Lengdir akstursdagar (10 klst.) á viku"
+
+msgid "Weekly driving time"
+msgstr "Vikulegur aksturstími"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Aksturstími á tveimur samliggjandi vikum"
+
+msgid "Daily rest within 24 hours"
+msgstr "Daglegur hvíldartími innan 24 klukkustunda"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Skertir daglegir hvíldartímar milli tveggja vikulegra hvíldartíma"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Vikulegur hvíldartími innan sex 24 klukkustunda tímabila"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Vikulegir hvíldartímar á tveimur samliggjandi vikum"
+
+msgid "Art. 7"
+msgstr "7. gr."
+
+msgid "Art. 6(1)"
+msgstr "1. mgr. 6. gr."
+
+msgid "Art. 6(2)"
+msgstr "2. mgr. 6. gr."
+
+msgid "Art. 6(3)"
+msgstr "3. mgr. 6. gr."
+
+msgid "Art. 8(1)-(2)"
+msgstr "1. og 2. mgr. 8. gr."
+
+msgid "Art. 8(4)"
+msgstr "4. mgr. 8. gr."
+
+msgid "Art. 8(6)"
+msgstr "6. mgr. 8. gr."
+
+msgid "Art. 8(6), 8(9)"
+msgstr "6. og 9. mgr. 8. gr."
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Þarf að athuga (óákveðin niðurstaða) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Brot — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Skráð: {measured}. Hámark: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Lengsta hvíld í glugganum: {measured}. Lágmark: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Vikulegir hvíldartímar á vikunum tveimur: {measured}. Krafa: tveir reglulegir vikulegir hvíldartímar, eða einn reglulegur og einn skertur sem er a.m.k. 24 klst."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef ökumaðurinn hvíldist á þeim tíma er reglan uppfyllt; annars ekki. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum (til dæmis handvirkri færslu eða yfirlýsingu ökumannsins)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef ökumaðurinn hvíldist á þeim tíma er hvíldin nægileg; annars ekki. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum (til dæmis handvirkri færslu eða yfirlýsingu ökumannsins)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Niðurstaðan ræðst af því hvernig tímabilið {duration} án skráninga er túlkað: sé það talið hvíld fæst þessi niðurstaða; sé það talið önnur starfsemi fæst hún ekki. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Akstur með öðrum ökumanni (fjölmönnun) var skráður á þessu tímabili. Forritið metur ekki reglurnar sem gilda um tvo ökumenn: athugaðu niðurstöðuna með tilliti til þeirra."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Akstur utan gildissviðs reglugerðarinnar (OUT) var skráður. Hann er ekki aksturstími; ekki er skráð hvort hann telst önnur störf eða frítími. Athugaðu hvers konar ferð þetta var."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Ferju- eða lestaryfirferð var skráð. Reglulegan daglegan hvíldartíma (eða skertan vikulegan hvíldartíma) sem tekinn er um borð má rjúfa í mesta lagi tvisvar, samtals 1 klst., ef ökumaðurinn hefur aðgang að svefnklefa, koju eða svefnbekk; reglulegan vikulegan hvíldartíma aðeins í yfirferð sem varir 8 klst. eða lengur og með svefnklefa. Kortið skráir þetta ekki. Athugaðu gögn um yfirferðina."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Í tilfallandi farþegaflutningum má skipta hléinu í tvö hlé, hvort a.m.k. 15 mín., samtals 45 mín. (frá 22. maí 2024). Kortið skráir ekki tegund þjónustunnar: ef um slíka þjónustu var að ræða getur hléið verið í samræmi við reglurnar."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Í einni tilfallandi farþegaflutningaþjónustu sem varir a.m.k. 6 samfelld 24 klukkustunda tímabil má taka daglegan hvíldartíma innan 25 klukkustunda í stað 24, einu sinni (tvisvar í þjónustu sem varir a.m.k. 8 samfelld 24 klukkustunda tímabil), ef akstur þann dag er ekki meiri en 7 klst. (frá 22. maí 2024). Kortið skráir hvorki tegund þjónustunnar né lengd hennar."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Í alþjóðlegum vöruflutningum má taka tvo skerta vikulega hvíldartíma í röð ef þeir hefjast utan bæði staðfesturíkis vinnuveitandans og búsetulands ökumannsins; ekkert fjögurra vikna tímabil í skránni brýtur gegn fjögurra vikna skilyrðinu. Kortið skráir hvorki hvar hvíldirnar voru teknar né tegund flutninga og uppbót fyrir skerðingarnar er ekki athuguð."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Í einni tilfallandi farþegaflutningaþjónustu má fresta vikulegum hvíldartíma um allt að 12 samfelld 24 klukkustunda tímabil eftir reglulegan vikulegan hvíldartíma, með skilyrðum sem kortið skráir ekki."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Aksturs- og hvíldartímar eru aðeins greindir í niðurhölum af ökumannskortum."
+
+msgid "Transport type:"
+msgstr "Tegund flutninga:"
+
+msgid "Goods"
+msgstr "Vörur"
+
+msgid "Passengers"
+msgstr "Farþegar"
+
+msgid "Not specified"
+msgstr "Ekki tilgreint"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Kortið skráir ekki tegund flutninga. Valið útilokar aðeins undanþágur hins geirans; það sannar ekki að undanþága eigi við."
+
+msgid "{hours} h"
+msgstr "{hours} klst."
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} klst. {minutes} mín."
+
+msgid "{minutes} min"
+msgstr "{minutes} mín."

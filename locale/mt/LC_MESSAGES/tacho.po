@@ -2796,3 +2796,189 @@ msgstr "Firem ivverifikati"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Kontroll tekniku, mhux verifika uffiċjali; ir-revoka taċ-ċertifikati mhix iċċekkjata."
+
+msgid "Reg. 561/2006"
+msgstr "Reg. 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Ksur · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Għall-verifika · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Reg. 561/2006 · ksur"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Reg. 561/2006 · għall-verifika"
+
+msgid "{n} infringement"
+msgstr "{n} ksur"
+
+msgid "{n} infringements"
+msgstr "Ksur: {n}"
+
+msgid "{n} to be checked"
+msgstr "Għall-verifika: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Indikattiv biss; mhux determinazzjoni legali."
+
+msgid "break"
+msgstr "pawża"
+
+msgid "daily driving"
+msgstr "sewqan ta' kuljum"
+
+msgid "10 h driving days"
+msgstr "ġranet ta' sewqan ta' 10 h"
+
+msgid "weekly driving"
+msgstr "sewqan ta' kull ġimgħa"
+
+msgid "driving over two weeks"
+msgstr "sewqan f'ġimagħtejn"
+
+msgid "daily rest"
+msgstr "mistrieħ ta' kuljum"
+
+msgid "reduced daily rests"
+msgstr "mistrieħ imnaqqas ta' kuljum"
+
+msgid "weekly rest"
+msgstr "mistrieħ ta' kull ġimgħa"
+
+msgid "weekly rests over two weeks"
+msgstr "mistrieħ ta' kull ġimgħa f'ġimagħtejn"
+
+msgid "Break after 4h30 of driving"
+msgstr "Pawża wara 4 h 30 min sewqan"
+
+msgid "Daily driving time"
+msgstr "Ħin ta' sewqan ta' kuljum"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Ġranet ta' sewqan estiżi (10 h) fil-ġimgħa"
+
+msgid "Weekly driving time"
+msgstr "Ħin ta' sewqan ta' kull ġimgħa"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Ħin ta' sewqan f'ġimagħtejn konsekuttivi"
+
+msgid "Daily rest within 24 hours"
+msgstr "Mistrieħ ta' kuljum fi żmien 24 siegħa"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Perijodi mnaqqsa ta' mistrieħ ta' kuljum bejn il-perijodi ta' mistrieħ ta' kull ġimgħa"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Mistrieħ ta' kull ġimgħa fi żmien sitt perijodi ta' 24 siegħa"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Perijodi ta' mistrieħ ta' kull ġimgħa f'ġimagħtejn konsekuttivi"
+
+msgid "Art. 7"
+msgstr "Art. 7"
+
+msgid "Art. 6(1)"
+msgstr "Art. 6(1)"
+
+msgid "Art. 6(2)"
+msgstr "Art. 6(2)"
+
+msgid "Art. 6(3)"
+msgstr "Art. 6(3)"
+
+msgid "Art. 8(1)-(2)"
+msgstr "Art. 8(1) u (2)"
+
+msgid "Art. 8(4)"
+msgstr "Art. 8(4)"
+
+msgid "Art. 8(6)"
+msgstr "Art. 8(6)"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "Art. 8(6) u (9)"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Għall-verifika (riżultat indeterminat) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Ksur — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Irreġistrat: {measured}. Limitu: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "L-itwal mistrieħ fit-tieqa: {measured}. Minimu: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Perijodi ta' mistrieħ ta' kull ġimgħa fil-ġimagħtejn: {measured}. Meħtieġ: żewġ perijodi regolari ta' mistrieħ ta' kull ġimgħa, jew wieħed regolari u wieħed imnaqqas ta' mill-inqas 24 siegħa."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix mdaħħla, jew ġranet nieqsa). Jekk is-sewwieq strieħ f'dak il-ħin, ir-regola hija osservata; inkella le. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix mdaħħla, jew ġranet nieqsa). Jekk is-sewwieq strieħ f'dak il-ħin, il-mistrieħ huwa biżżejjed; inkella le. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Ir-riżultat jiddependi minn kif jinqraw {duration} mingħajr reġistrazzjonijiet: jekk jinqraw bħala mistrieħ, jagħtu dan ir-riżultat; jekk jinqraw bħala attività oħra, le. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "F'dan il-perijodu ġie rreġistrat sewqan ma' sewwieq ieħor (multi-manning). Ir-regoli għal żewġ sewwieqa mhumiex ivvalutati minn dan il-programm: ivverifika r-riżultat skont dawk ir-regoli."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Ġie rreġistrat sewqan barra mill-kamp ta' applikazzjoni tar-Regolament (OUT). Mhuwiex ħin ta' sewqan; mhux irreġistrat jekk jgħoddx bħala xogħol ieħor jew bħala ħin liberu. Ivverifika x'kien il-vjaġġ."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Ġie rreġistrat qsim bil-lanċa jew bil-ferrovija. Perijodu regolari ta' mistrieħ ta' kuljum (jew perijodu mnaqqas ta' mistrieħ ta' kull ġimgħa) meħud abbord jista' jiġi interrott mhux aktar minn darbtejn, għal 1 h b'kollox, jekk is-sewwieq ikollu aċċess għal kabina tal-irqad, sodda jew couchette; għal perijodu regolari ta' mistrieħ ta' kull ġimgħa, dan japplika biss f'qsim ta' 8 h jew aktar b'kabina tal-irqad. Il-karta ma tirreġistrax dan. Ivverifika d-dokumenti tal-qsim."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "F'servizz okkażjonali tal-passiġġieri, il-pawża tista' tinqasam f'żewġ pawżi ta' mill-inqas 15 min kull waħda, 45 min b'kollox (mit-22 ta' Mejju 2024). Il-karta ma tirreġistrax it-tip ta' servizz: jekk kien servizz bħal dan, il-pawża tista' tkun konformi."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "F'servizz okkażjonali wieħed tal-passiġġieri ta' mill-inqas 6 perijodi konsekuttivi ta' 24 siegħa, il-perijodu ta' mistrieħ ta' kuljum jista' jittieħed fi żmien 25 siegħa minflok 24, darba (darbtejn f'servizz ta' mill-inqas 8 perijodi konsekuttivi ta' 24 siegħa), meta s-sewqan ta' dak il-jum ma jaqbiżx 7 h (mit-22 ta' Mejju 2024). Il-karta ma tirreġistrax it-tip ta' servizz jew it-tul tiegħu."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Fit-trasport internazzjonali ta' merkanzija jistgħu jittieħdu żewġ perijodi mnaqqsa ta' mistrieħ ta' kull ġimgħa wieħed wara l-ieħor jekk jibdew barra kemm mill-Istat Membru ta' stabbiliment tal-impjegatur kif ukoll mill-pajjiż ta' residenza tas-sewwieq; l-ebda perijodu ta' erba' ġimgħat fil-fajl ma jikser il-kundizzjoni tal-erba' ġimgħat. Il-karta ma tirreġistrax fejn ittieħdu l-perijodi ta' mistrieħ jew it-tip ta' trasport, u l-kumpens għat-tnaqqis mhuwiex ivverifikat."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "F'servizz okkażjonali wieħed tal-passiġġieri, il-perijodu ta' mistrieħ ta' kull ġimgħa jista' jiġi pospost sa 12-il perijodu konsekuttiv ta' 24 siegħa wara perijodu regolari ta' mistrieħ ta' kull ġimgħa, b'kundizzjonijiet li l-karta ma tirreġistrahomx."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Il-ħinijiet tas-sewqan u tal-mistrieħ jiġu analizzati biss għal downloads tal-karta tas-sewwieq."
+
+msgid "Transport type:"
+msgstr "Tip ta' trasport:"
+
+msgid "Goods"
+msgstr "Merkanzija"
+
+msgid "Passengers"
+msgstr "Passiġġieri"
+
+msgid "Not specified"
+msgstr "Mhux speċifikat"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Il-karta ma tirreġistrax it-tip ta' trasport. L-għażla tiegħu tneħħi biss id-derogi tas-settur l-ieħor; ma tippruvax li tapplika deroga."
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"

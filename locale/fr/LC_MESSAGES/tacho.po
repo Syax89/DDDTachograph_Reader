@@ -2796,3 +2796,189 @@ msgstr "Signatures vérifiées"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Contrôle technique, pas une vérification officielle ; révocation des certificats non contrôlée."
+
+msgid "Reg. 561/2006"
+msgstr "Règl. 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Infraction · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "À vérifier · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Règl. 561/2006 · infractions"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Règl. 561/2006 · à vérifier"
+
+msgid "{n} infringement"
+msgstr "{n} infraction"
+
+msgid "{n} infringements"
+msgstr "{n} infractions"
+
+msgid "{n} to be checked"
+msgstr "{n} à vérifier"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Résultat indicatif ; ce n'est pas une constatation juridique."
+
+msgid "break"
+msgstr "pause"
+
+msgid "daily driving"
+msgstr "conduite journalière"
+
+msgid "10 h driving days"
+msgstr "jours de conduite de 10 h"
+
+msgid "weekly driving"
+msgstr "conduite hebdomadaire"
+
+msgid "driving over two weeks"
+msgstr "conduite sur deux semaines"
+
+msgid "daily rest"
+msgstr "repos journalier"
+
+msgid "reduced daily rests"
+msgstr "repos journaliers réduits"
+
+msgid "weekly rest"
+msgstr "repos hebdomadaire"
+
+msgid "weekly rests over two weeks"
+msgstr "repos hebdomadaires sur deux semaines"
+
+msgid "Break after 4h30 of driving"
+msgstr "Pause après 4 h 30 de conduite"
+
+msgid "Daily driving time"
+msgstr "Durée de conduite journalière"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Jours de conduite prolongés (10 h) par semaine"
+
+msgid "Weekly driving time"
+msgstr "Durée de conduite hebdomadaire"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Durée de conduite sur deux semaines consécutives"
+
+msgid "Daily rest within 24 hours"
+msgstr "Temps de repos journalier dans les 24 heures"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Temps de repos journaliers réduits entre deux repos hebdomadaires"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Temps de repos hebdomadaire dans les six périodes de 24 heures"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Temps de repos hebdomadaires sur deux semaines consécutives"
+
+msgid "Art. 7"
+msgstr "art. 7"
+
+msgid "Art. 6(1)"
+msgstr "art. 6, par. 1"
+
+msgid "Art. 6(2)"
+msgstr "art. 6, par. 2"
+
+msgid "Art. 6(3)"
+msgstr "art. 6, par. 3"
+
+msgid "Art. 8(1)-(2)"
+msgstr "art. 8, par. 1 et 2"
+
+msgid "Art. 8(4)"
+msgstr "art. 8, par. 4"
+
+msgid "Art. 8(6)"
+msgstr "art. 8, par. 6"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "art. 8, par. 6 et 9"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "À vérifier (résultat indéterminé) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Infraction — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Enregistré : {measured}. Limite : {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Repos le plus long dans la fenêtre : {measured}. Minimum : {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Repos hebdomadaires sur les deux semaines : {measured}. Requis : deux temps de repos hebdomadaires normaux, ou un normal et un réduit d'au moins 24 h."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} sans enregistrement (carte non insérée ou jours manquants). Si le conducteur s'est reposé pendant ce temps, la règle est respectée ; sinon, elle ne l'est pas. Les données de la carte ne permettent pas de trancher : vérifiez avec d'autres éléments (par exemple une saisie manuelle ou la déclaration du conducteur)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} sans enregistrement (carte non insérée ou jours manquants). Si le conducteur s'est reposé pendant ce temps, le repos est suffisant ; sinon, il ne l'est pas. Les données de la carte ne permettent pas de trancher : vérifiez avec d'autres éléments (par exemple une saisie manuelle ou la déclaration du conducteur)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Le résultat dépend de l'interprétation de la période de {duration} sans enregistrement : comptée comme repos, elle donne ce résultat ; comptée comme autre activité, non. Les données de la carte ne permettent pas de trancher : vérifiez avec d'autres éléments."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Une conduite avec un second conducteur (conduite en équipage) a été enregistrée pendant cette période. Les règles applicables à deux conducteurs ne sont pas évaluées par ce programme : vérifiez le résultat au regard de ces règles."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Une conduite hors du champ d'application du règlement (OUT) a été enregistrée. Ce n'est pas du temps de conduite ; la carte n'enregistre pas si elle compte comme autres tâches ou comme temps libre. Vérifiez de quel trajet il s'agissait."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Une traversée en ferry ou en train a été enregistrée. Un temps de repos journalier normal (ou un temps de repos hebdomadaire réduit) pris à bord peut être interrompu au maximum deux fois, pour 1 h au total, si le conducteur a accès à une cabine couchette, à un lit ou à une couchette ; pour un temps de repos hebdomadaire normal, seulement lors d'une traversée de 8 h ou plus avec accès à une cabine couchette. La carte ne l'enregistre pas. Vérifiez les documents de la traversée."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Dans un service occasionnel de transport de voyageurs, la pause peut être fractionnée en deux pauses d'au moins 15 min chacune, 45 min au total (à partir du 22 mai 2024). La carte n'enregistre pas le type de service : si c'était un tel service, la pause peut être conforme."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Dans un service occasionnel unique de transport de voyageurs d'au moins 6 périodes consécutives de 24 heures, le temps de repos journalier peut être pris dans les 25 heures au lieu de 24, une fois (deux fois dans un service d'au moins 8 périodes consécutives de 24 heures), lorsque la conduite de ce jour-là ne dépasse pas 7 h (à partir du 22 mai 2024). La carte n'enregistre ni le type de service ni sa durée."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Dans le transport international de marchandises, deux temps de repos hebdomadaires réduits consécutifs peuvent être pris s'ils commencent en dehors à la fois de l'État membre d'établissement de l'employeur et du pays de résidence du conducteur ; aucune période de quatre semaines du fichier n'enfreint la condition sur quatre semaines. La carte n'enregistre ni le lieu où les repos ont été pris ni le type de transport, et la compensation des réductions n'est pas vérifiée."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Dans un service occasionnel unique de transport de voyageurs, le temps de repos hebdomadaire peut être reporté jusqu'à 12 périodes consécutives de 24 heures après un temps de repos hebdomadaire normal, à des conditions que la carte n'enregistre pas."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Les temps de conduite et de repos ne sont analysés que pour les téléchargements de carte de conducteur."
+
+msgid "Transport type:"
+msgstr "Type de transport :"
+
+msgid "Goods"
+msgstr "Marchandises"
+
+msgid "Passengers"
+msgstr "Voyageurs"
+
+msgid "Not specified"
+msgstr "Non précisé"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "La carte n'enregistre pas le type de transport. Le choisir écarte seulement les dérogations de l'autre secteur ; cela ne prouve pas qu'une dérogation s'applique."
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"

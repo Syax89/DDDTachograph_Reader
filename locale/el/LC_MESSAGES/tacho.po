@@ -2796,3 +2796,189 @@ msgstr "Οι υπογραφές επαληθεύτηκαν"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Τεχνικός έλεγχος, όχι επίσημη επαλήθευση· η ανάκληση πιστοποιητικών δεν ελέγχεται."
+
+msgid "Reg. 561/2006"
+msgstr "Καν. 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Παράβαση · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Προς έλεγχο · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Καν. 561/2006 · παραβάσεις"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Καν. 561/2006 · προς έλεγχο"
+
+msgid "{n} infringement"
+msgstr "{n} παράβαση"
+
+msgid "{n} infringements"
+msgstr "{n} παραβάσεις"
+
+msgid "{n} to be checked"
+msgstr "{n} προς έλεγχο"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Μόνο ενδεικτικό· δεν αποτελεί νομική κρίση."
+
+msgid "break"
+msgstr "διάλειμμα"
+
+msgid "daily driving"
+msgstr "ημερήσια οδήγηση"
+
+msgid "10 h driving days"
+msgstr "ημέρες οδήγησης 10 ωρών"
+
+msgid "weekly driving"
+msgstr "εβδομαδιαία οδήγηση"
+
+msgid "driving over two weeks"
+msgstr "οδήγηση σε δύο εβδομάδες"
+
+msgid "daily rest"
+msgstr "ημερήσια ανάπαυση"
+
+msgid "reduced daily rests"
+msgstr "μειωμένες ημερήσιες αναπαύσεις"
+
+msgid "weekly rest"
+msgstr "εβδομαδιαία ανάπαυση"
+
+msgid "weekly rests over two weeks"
+msgstr "εβδομαδιαίες αναπαύσεις σε δύο εβδομάδες"
+
+msgid "Break after 4h30 of driving"
+msgstr "Διάλειμμα μετά από 4 ώρ. 30 λεπ. οδήγησης"
+
+msgid "Daily driving time"
+msgstr "Ημερήσιος χρόνος οδήγησης"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Παρατεταμένες ημέρες οδήγησης (10 ώρες) ανά εβδομάδα"
+
+msgid "Weekly driving time"
+msgstr "Εβδομαδιαίος χρόνος οδήγησης"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Χρόνος οδήγησης σε δύο διαδοχικές εβδομάδες"
+
+msgid "Daily rest within 24 hours"
+msgstr "Ημερήσια ανάπαυση εντός 24 ωρών"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Μειωμένες ημερήσιες αναπαύσεις μεταξύ δύο εβδομαδιαίων αναπαύσεων"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Εβδομαδιαία ανάπαυση εντός έξι περιόδων 24 ωρών"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Εβδομαδιαίες αναπαύσεις σε δύο διαδοχικές εβδομάδες"
+
+msgid "Art. 7"
+msgstr "άρθ. 7"
+
+msgid "Art. 6(1)"
+msgstr "άρθ. 6 παρ. 1"
+
+msgid "Art. 6(2)"
+msgstr "άρθ. 6 παρ. 2"
+
+msgid "Art. 6(3)"
+msgstr "άρθ. 6 παρ. 3"
+
+msgid "Art. 8(1)-(2)"
+msgstr "άρθ. 8 παρ. 1 και 2"
+
+msgid "Art. 8(4)"
+msgstr "άρθ. 8 παρ. 4"
+
+msgid "Art. 8(6)"
+msgstr "άρθ. 8 παρ. 6"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "άρθ. 8 παρ. 6 και 9"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Προς έλεγχο (απροσδιόριστο αποτέλεσμα) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Παράβαση — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Καταγράφηκε: {measured}. Όριο: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Μεγαλύτερη ανάπαυση στο διάστημα: {measured}. Ελάχιστο: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Περίοδοι εβδομαδιαίας ανάπαυσης στις δύο εβδομάδες: {measured}. Απαιτούνται δύο κανονικές περίοδοι εβδομαδιαίας ανάπαυσης ή μία κανονική και μία μειωμένη τουλάχιστον 24 ωρών."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} χωρίς καταγραφές (κάρτα μη τοποθετημένη ή ημέρες που λείπουν). Αν ο οδηγός αναπαύθηκε σε αυτό το διάστημα, ο κανόνας τηρείται· διαφορετικά δεν τηρείται. Τα δεδομένα της κάρτας δεν επιτρέπουν να κριθεί αυτό: ελέγξτε με άλλα αποδεικτικά στοιχεία (για παράδειγμα μια χειροκίνητη καταχώριση ή τη δήλωση του οδηγού)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} χωρίς καταγραφές (κάρτα μη τοποθετημένη ή ημέρες που λείπουν). Αν ο οδηγός αναπαύθηκε σε αυτό το διάστημα, η ανάπαυση είναι επαρκής· διαφορετικά δεν είναι. Τα δεδομένα της κάρτας δεν επιτρέπουν να κριθεί αυτό: ελέγξτε με άλλα αποδεικτικά στοιχεία (για παράδειγμα μια χειροκίνητη καταχώριση ή τη δήλωση του οδηγού)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Το αποτέλεσμα εξαρτάται από το πώς ερμηνεύεται το διάστημα {duration} χωρίς καταγραφές: αν θεωρηθεί ανάπαυση, δίνει αυτό το αποτέλεσμα· αν θεωρηθεί άλλη δραστηριότητα, όχι. Τα δεδομένα της κάρτας δεν επιτρέπουν να κριθεί αυτό: ελέγξτε με άλλα αποδεικτικά στοιχεία."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Σε αυτή την περίοδο καταγράφηκε οδήγηση με δεύτερο οδηγό (πολλαπλή επάνδρωση). Οι κανόνες για δύο οδηγούς δεν αξιολογούνται από αυτό το πρόγραμμα: ελέγξτε το αποτέλεσμα με βάση αυτούς τους κανόνες."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Καταγράφηκε οδήγηση εκτός του πεδίου εφαρμογής του κανονισμού (OUT). Δεν είναι χρόνος οδήγησης· δεν καταγράφεται αν λογίζεται ως άλλη εργασία ή ως ελεύθερος χρόνος. Ελέγξτε ποιο ήταν το ταξίδι."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Καταγράφηκε διέλευση με πορθμείο ή τρένο. Μια κανονική περίοδος ημερήσιας ανάπαυσης (ή μια μειωμένη περίοδος εβδομαδιαίας ανάπαυσης) που λαμβάνεται επί του πορθμείου ή του τρένου μπορεί να διακοπεί το πολύ δύο φορές, για 1 ώρα συνολικά, αν ο οδηγός έχει πρόσβαση σε καμπίνα ύπνου, κλίνη ή κουκέτα· μια κανονική περίοδος εβδομαδιαίας ανάπαυσης μόνο σε διαδρομή 8 ωρών ή περισσότερο με καμπίνα ύπνου. Η κάρτα δεν το καταγράφει αυτό. Ελέγξτε τα έγγραφα της διέλευσης."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Σε έκτακτη υπηρεσία επιβατικών μεταφορών, το διάλειμμα μπορεί να κατανεμηθεί σε δύο διαλείμματα τουλάχιστον 15 λεπ. το καθένα, 45 λεπ. συνολικά (από τις 22 Μαΐου 2024). Η κάρτα δεν καταγράφει το είδος της υπηρεσίας: αν επρόκειτο για τέτοια υπηρεσία, το διάλειμμα μπορεί να είναι σύμφωνο με τους κανόνες."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Σε μία μόνο έκτακτη υπηρεσία επιβατικών μεταφορών τουλάχιστον 6 διαδοχικών περιόδων 24 ωρών, η ημερήσια ανάπαυση μπορεί να ληφθεί εντός 25 ωρών αντί για 24, μία φορά (δύο φορές σε υπηρεσία τουλάχιστον 8 διαδοχικών περιόδων 24 ωρών), όταν η οδήγηση εκείνης της ημέρας δεν υπερβαίνει τις 7 ώρες (από τις 22 Μαΐου 2024). Η κάρτα δεν καταγράφει το είδος της υπηρεσίας ούτε τη διάρκειά της."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Στις διεθνείς εμπορευματικές μεταφορές μπορούν να ληφθούν δύο διαδοχικές μειωμένες περίοδοι εβδομαδιαίας ανάπαυσης, αν αρχίζουν εκτός τόσο του κράτους μέλους εγκατάστασης του εργοδότη όσο και της χώρας διαμονής του οδηγού· καμία περίοδος τεσσάρων εβδομάδων στο αρχείο δεν παραβιάζει την προϋπόθεση των τεσσάρων εβδομάδων. Η κάρτα δεν καταγράφει πού λήφθηκαν οι περίοδοι ανάπαυσης ούτε το είδος της μεταφοράς, και η αντιστάθμιση των μειώσεων δεν ελέγχεται."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Σε μία μόνο έκτακτη υπηρεσία επιβατικών μεταφορών, η εβδομαδιαία ανάπαυση μπορεί να αναβληθεί έως και 12 διαδοχικές περιόδους 24 ωρών μετά από κανονική περίοδο εβδομαδιαίας ανάπαυσης, υπό προϋποθέσεις που η κάρτα δεν καταγράφει."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Οι χρόνοι οδήγησης και ανάπαυσης αναλύονται μόνο για λήψεις από κάρτα οδηγού."
+
+msgid "Transport type:"
+msgstr "Είδος μεταφοράς:"
+
+msgid "Goods"
+msgstr "Εμπορεύματα"
+
+msgid "Passengers"
+msgstr "Επιβάτες"
+
+msgid "Not specified"
+msgstr "Μη καθορισμένο"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Η κάρτα δεν καταγράφει το είδος της μεταφοράς. Η επιλογή του αποκλείει μόνο τις παρεκκλίσεις του άλλου τομέα· δεν αποδεικνύει ότι ισχύει κάποια παρέκκλιση."
+
+msgid "{hours} h"
+msgstr "{hours} ώρ."
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ώρ. {minutes} λεπ."
+
+msgid "{minutes} min"
+msgstr "{minutes} λεπ."

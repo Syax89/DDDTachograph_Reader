@@ -113,6 +113,10 @@ DANGER_BAND = "#ffcdd2"
 #: Warnings (partial/incomplete data). The hue is the shipped one, darkened
 #: from #e65100 (3.50:1 on :data:`SURFACE`) so the verdict reads at 4.7:1.
 WARNING = "#c14400"
+#: Pale amber band behind a day whose Reg. 561/2006 result is "to be checked"
+#: (the infringement's band is :data:`DANGER_BAND`). Body text on it keeps
+#: well over 4.5:1.
+WARNING_BAND = "#ffe0b2"
 #: Softer warning (unverified but not failed). Darkened from #f57c00
 #: (2.50:1) to 4.7:1, same hue.
 CAUTION = "#ad5700"

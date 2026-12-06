@@ -2796,3 +2796,189 @@ msgstr "Handtekeningen geverifieerd"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Technische controle, geen officiële verificatie; intrekking van certificaten niet gecontroleerd."
+
+msgid "Reg. 561/2006"
+msgstr "Vo. 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Overtreding · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Te controleren · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Vo. 561/2006 · overtredingen"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Vo. 561/2006 · te controleren"
+
+msgid "{n} infringement"
+msgstr "{n} overtreding"
+
+msgid "{n} infringements"
+msgstr "{n} overtredingen"
+
+msgid "{n} to be checked"
+msgstr "{n} te controleren"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Alleen indicatief; geen juridische vaststelling."
+
+msgid "break"
+msgstr "onderbreking"
+
+msgid "daily driving"
+msgstr "dagelijkse rijtijd"
+
+msgid "10 h driving days"
+msgstr "rijdagen van 10 u"
+
+msgid "weekly driving"
+msgstr "wekelijkse rijtijd"
+
+msgid "driving over two weeks"
+msgstr "rijtijd over twee weken"
+
+msgid "daily rest"
+msgstr "dagelijkse rusttijd"
+
+msgid "reduced daily rests"
+msgstr "verkorte dagelijkse rusttijden"
+
+msgid "weekly rest"
+msgstr "wekelijkse rusttijd"
+
+msgid "weekly rests over two weeks"
+msgstr "wekelijkse rusttijden over twee weken"
+
+msgid "Break after 4h30 of driving"
+msgstr "Onderbreking na 4 u 30 min rijden"
+
+msgid "Daily driving time"
+msgstr "Dagelijkse rijtijd"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Verlengde rijdagen (10 u) per week"
+
+msgid "Weekly driving time"
+msgstr "Wekelijkse rijtijd"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Rijtijd in twee opeenvolgende weken"
+
+msgid "Daily rest within 24 hours"
+msgstr "Dagelijkse rusttijd binnen 24 uur"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Verkorte dagelijkse rusttijden tussen wekelijkse rusttijden"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Wekelijkse rusttijd binnen zes perioden van 24 uur"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Wekelijkse rusttijden in twee opeenvolgende weken"
+
+msgid "Art. 7"
+msgstr "art. 7"
+
+msgid "Art. 6(1)"
+msgstr "art. 6, lid 1"
+
+msgid "Art. 6(2)"
+msgstr "art. 6, lid 2"
+
+msgid "Art. 6(3)"
+msgstr "art. 6, lid 3"
+
+msgid "Art. 8(1)-(2)"
+msgstr "art. 8, leden 1 en 2"
+
+msgid "Art. 8(4)"
+msgstr "art. 8, lid 4"
+
+msgid "Art. 8(6)"
+msgstr "art. 8, lid 6"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "art. 8, leden 6 en 9"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Te controleren (onbepaald resultaat) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Overtreding — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Geregistreerd: {measured}. Limiet: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Langste rusttijd in het venster: {measured}. Minimum: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Wekelijkse rusttijden in de twee weken: {measured}. Vereist: twee normale wekelijkse rusttijden, of één normale en één verkorte van ten minste 24 uur."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} zonder registraties (kaart niet ingevoerd, of ontbrekende dagen). Als de bestuurder in die tijd heeft gerust, wordt aan de regel voldaan; anders niet. De kaartgegevens kunnen dit niet beslissen: controleer met ander bewijs (bijvoorbeeld een handmatige invoer of de verklaring van de bestuurder)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} zonder registraties (kaart niet ingevoerd, of ontbrekende dagen). Als de bestuurder in die tijd heeft gerust, is de rusttijd voldoende; anders niet. De kaartgegevens kunnen dit niet beslissen: controleer met ander bewijs (bijvoorbeeld een handmatige invoer of de verklaring van de bestuurder)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Het resultaat hangt af van hoe {duration} zonder registraties worden gelezen: gelezen als rust geven ze dit resultaat, gelezen als andere activiteit niet. De kaartgegevens kunnen dit niet beslissen: controleer met ander bewijs."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "In deze periode is rijden met een tweede bestuurder (meervoudige bemanning) geregistreerd. De regels voor twee bestuurders worden door dit programma niet beoordeeld: controleer het resultaat aan de hand van die regels."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Er is rijden buiten het toepassingsgebied van de Verordening (OUT) geregistreerd. Dat is geen rijtijd; of het als andere werkzaamheden of als vrije tijd telt, wordt niet geregistreerd. Controleer wat voor rit het was."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Er is een overtocht per veerboot of trein geregistreerd. Een normale dagelijkse rusttijd (of een verkorte wekelijkse rusttijd) aan boord mag ten hoogste twee keer worden onderbroken, in totaal 1 uur, als de bestuurder toegang heeft tot een slaapcabine, bed of slaapbank; een normale wekelijkse rusttijd alleen bij een overtocht van 8 uur of meer met een slaapcabine. De kaart registreert dit niet. Controleer de documenten van de overtocht."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Bij ongeregeld personenvervoer mag de onderbreking worden verdeeld over twee onderbrekingen van elk ten minste 15 min, in totaal 45 min (vanaf 22 mei 2024). De kaart registreert niet de aard van de dienst: als het zo'n dienst was, kan de onderbreking aan de regels voldoen."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Bij één enkele ongeregelde personenvervoerdienst van ten minste 6 opeenvolgende perioden van 24 uur mag de dagelijkse rusttijd binnen 25 uur in plaats van 24 uur worden genomen, één keer (twee keer bij een dienst van ten minste 8 opeenvolgende perioden van 24 uur), als de rijtijd van die dag ten hoogste 7 uur bedraagt (vanaf 22 mei 2024). De kaart registreert niet de aard van de dienst en ook niet de duur ervan."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Bij internationaal goederenvervoer mogen twee verkorte wekelijkse rusttijden na elkaar worden genomen als ze beginnen buiten zowel de lidstaat van vestiging van de werkgever als het land van de woonplaats van de bestuurder; alle perioden van vier weken in het bestand voldoen aan de voorwaarde over vier weken. De kaart registreert niet waar de rusttijden zijn genomen of om welk soort vervoer het ging, en de compensatie van de verkortingen wordt niet gecontroleerd."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Bij één enkele ongeregelde personenvervoerdienst mag de wekelijkse rusttijd worden uitgesteld tot maximaal 12 opeenvolgende perioden van 24 uur na een normale wekelijkse rusttijd, onder voorwaarden die de kaart niet registreert."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Rij- en rusttijden worden alleen geanalyseerd voor downloads van bestuurderskaarten."
+
+msgid "Transport type:"
+msgstr "Soort vervoer:"
+
+msgid "Goods"
+msgstr "Goederen"
+
+msgid "Passengers"
+msgstr "Personen"
+
+msgid "Not specified"
+msgstr "Niet opgegeven"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "De kaart registreert niet de soort vervoer. Een keuze sluit alleen de afwijkingen van de andere sector uit; ze bewijst niet dat een afwijking van toepassing is."
+
+msgid "{hours} h"
+msgstr "{hours} u"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} u {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"
