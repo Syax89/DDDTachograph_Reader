@@ -416,6 +416,7 @@ NOT_PERSONAL = {
     "company_holders": "a container", "company_info": "a container",
     "company_locks": "a container", "inserted_drivers": "a container",
     "seal_data_vu": "a container", "vu_identifications": "a container",
+    "seals": "a container (seal_identifier inside)",
     "trailer_registrations": "a container (trailer_plate inside)",
     "vehicle_registration": "a container (plate inside)",
     "driver": "a container (card_number, surname… inside); as a text it is a name",
@@ -650,3 +651,28 @@ def test_a_vehicle_unit_of_a_real_size_is_done_in_seconds():
         assert secret.lower() not in text.lower(), secret
     assert re.fullmatch(r"seen on PLATE-\d{4} by Driver \d+, card CARD-\d{4}",
                         copied["events"][7]["note"]), copied["events"][7]["note"]
+
+
+def test_the_control_and_workshop_card_fields_of_f09_are_replaced():
+    """#101: a control card's Controls Performed, a workshop card's calibrations."""
+    data = _minimal(
+        controller_activities=[{"control_type": 192, "controlled_card_type": 1,
+                                "controlled_card_nation": "I",
+                                "controlled_card_number": "I999100000000000",
+                                "controlled_vehicle_nation": "I",
+                                "controlled_vehicle_plate": "ZZ999ZZ"}],
+        calibrations=[{"vin": "TESTVIN0000123456", "sensor_gnss_serial_number": "5E5E5E5E07210307",
+                       "rcm_serial_number": "6F6F6F6F07210308",
+                       "seals": [{"equipment_type": 6, "seal_identifier": "0a0b0c0d01020304"}]}],
+        events=[{"note": "controlled I999100000000000 on ZZ999ZZ, seal 0a0b0c0d01020304"}])
+    copied = pseudonymise(data)
+    control = copied["controller_activities"][0]
+    assert control["controlled_card_number"].startswith("CARD-")
+    assert control["controlled_vehicle_plate"].startswith("PLATE-")
+    assert control["controlled_card_nation"] == "I" and control["control_type"] == 192
+    calibration = copied["calibrations"][0]
+    assert calibration["seals"][0]["seal_identifier"].startswith("SEAL-")
+    assert calibration["sensor_gnss_serial_number"].startswith("GNSS-")
+    assert calibration["rcm_serial_number"].startswith("RCM-")
+    note = copied["events"][0]["note"]
+    assert "I999" not in note and "ZZ999ZZ" not in note and "0a0b0c0d" not in note, note
