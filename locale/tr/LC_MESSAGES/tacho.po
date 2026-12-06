@@ -211,9 +211,6 @@ msgstr "(değişiklik yok)"
 msgid "(not a semantic decoding rate)"
 msgstr "(anlamsal kod çözme oranı değil)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Etkinlik"
 
@@ -655,9 +652,6 @@ msgstr "Kapsam dışı — Başlangıç"
 msgid "Out of scope — End"
 msgstr "Kapsam dışı — Bitiş"
 
-msgid "Overspeed events"
-msgstr "Aşırı hız olayları"
-
 msgid "Overspeeding"
 msgstr "Aşırı hız"
 
@@ -783,9 +777,6 @@ msgstr "Dosya eksik veya bozuk olabilir.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Zaman"
-
-msgid "Time >90 km/h"
-msgstr "Zaman >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Yazılım sürümü"
 
 msgid "Specific Conditions"
 msgstr "Özel koşullar"
-
-msgid "Speed Limit"
-msgstr "Hız sınırı"
 
 msgid "Speeds Sample"
 msgstr "Hız örneği"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} dk"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Bu süre tek bir uzun dinlenme ya da hiç dinlenme olarak okunursa kurala uyulmamış olur; arada kısa bir faaliyet bulunan iki haftalık dinlenme olarak okunursa kurala uyulmuş olabilir. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."
+
+msgid "Legal notice"
+msgstr "Yasal uyarı"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Bu program resmî denetim yazılımı değildir ve gösterdiklerinin hukuki değeri yoktur. Esas alınacak olan, orijinal .ddd indirmesidir."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader açık kaynaklı bir yazılımdır. Resmî denetim yazılımı değildir ve gösterdiklerinin hukuki değeri yoktur: programın dosyadan çözdüğü verileri gösterir. Esas alınacak olan, orijinal .ddd indirmesidir."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Programın verileri değerlendirdiği yerlerde sonucu yalnızca gösterge niteliğindedir ve hukuki bir tespit değildir. Bazı hükümler değerlendirilmez ve kaydedilmemiş dönemler bir sonucu belirsiz hâle getirebilir (“Kontrol edilmeli”)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Hukuki sorular için EUR-Lex'teki resmî metinlere bakın: (AT) 561/2006 sayılı Tüzük ve (AB) 165/2014 sayılı Tüzük."
+
+msgid "Time above 90 km/h"
+msgstr "90 km/h üzerinde süre"
+
+msgid "Periods above 90 km/h"
+msgstr "90 km/h üzerindeki dönemler"
+
+msgid "Above 90 km/h"
+msgstr "90 km/h üzeri"
+
+msgid "Periods"
+msgstr "Dönemler"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Cihaz tarafından kaydedilen aşırı hız olayları"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "İzin verilen hız {speed} km/h (kalibrasyon)"
+
+msgid "Reference {speed} km/h"
+msgstr "Referans {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Programın seçtiği sabit 90 km/h eşiği; bu aracın veya bu yolun hız sınırı değildir."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Son kalibrasyonda ayarlanan hız; yolun hız sınırı değildir."

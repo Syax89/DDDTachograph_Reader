@@ -14,6 +14,7 @@ import queue
 import threading
 
 from app import gui_regulation as reg
+from app.gui_notice import DAILY_ACTIVITIES, note_shown
 from app.gui_base import (
     BORDER,
     DANGER,
@@ -23,7 +24,6 @@ from app.gui_base import (
     SURFACE,
     SURFACE_RAISED,
     TEXT_PRIMARY,
-    TEXT_SECONDARY,
     TOOLTIP_BG,
     TOOLTIP_BORDER,
     TOOLTIP_FG,
@@ -167,8 +167,8 @@ class RegulationMixin:
         frame = tk.Frame(self.table, bg=SURFACE_RAISED, highlightthickness=1,
                          highlightbackground=BORDER, highlightcolor=BORDER)
         # Packed at the bottom *before* the table's body: the packer serves
-        # the panel first, so a short window shrinks the table, never the
-        # panel's last line (P5-11).
+        # the panel before the table, so a short window shrinks the table.
+        # (The note under it, P5-11, is served before both.)
         frame.pack(side=tk.BOTTOM, fill=tk.X, padx=8, pady=(0, 8),
                    before=self.table.tv.master)
         text = tk.Text(frame, height=PANEL_MIN_LINES, wrap=tk.WORD, relief=tk.FLAT,
@@ -185,15 +185,17 @@ class RegulationMixin:
                            spacing1=_px(2))
         text.tag_configure("body", spacing1=_px(2))
         text.tag_configure("gap", spacing1=_px(8))
-        text.tag_configure("notice", font=FONT_SMALL, foreground=TEXT_SECONDARY,
-                           spacing1=_px(6))
         text.configure(state=tk.DISABLED)
         text.bind("<Configure>", lambda _e: self._fit_regulation_panel(), add="+")
         self._regulation_frame = frame
         self._regulation_text = text
 
     def _show_regulation_panel(self, found):
-        """Fill the panel with *found* (one row's results), then P5-11."""
+        """Fill the panel with *found* (one row's results).
+
+        P5-11 is not in the text, which can scroll: it is the fixed note under
+        the view (``_show_judgment_note``), in view with or without a selection.
+        """
         text = self.__dict__.get("_regulation_text")
         if text is None or not found:
             return
@@ -205,7 +207,6 @@ class RegulationMixin:
             text.insert(tk.END, heading, (status, "gap") if i else (status,))
             for paragraph in paragraphs:
                 text.insert(tk.END, "\n" + paragraph, ("body",))
-        text.insert(tk.END, "\n" + reg.notice(), ("notice",))
         text.configure(state=tk.DISABLED)
         text.yview_moveto(0)
         self._regulation_shown = found
@@ -242,7 +243,7 @@ class RegulationMixin:
                 return
 
     def _attach_regulation_view(self, rows, first):
-        """After the dashboard is drawn: menu, panel, selection, notice bar.
+        """After the dashboard is drawn: note, menu, panel, selection.
 
         *rows* maps a row key to the results on that row; *first* is the
         results the panel shows before a row is selected (the first row of the
@@ -260,7 +261,10 @@ class RegulationMixin:
             self._show_regulation_panel(first)
             self._regulation_select_bind = self.table.tv.bind(
                 "<<TreeviewSelect>>", self._on_regulation_select, add="+")
-        self._show_analysis_notice(True)
+        # One fixed note under the view, with "—" and 0 too (P-2b).
+        report = self._regulation_report(self._dashboard_data)
+        if note_shown(DAILY_ACTIVITIES, report=report):
+            self._show_judgment_note(self.table)
 
     def _cleanup_regulation_view(self):
         """Drop the 561 widgets with the dashboard they belong to."""
@@ -283,5 +287,3 @@ class RegulationMixin:
         self._regulation_text = None
         self._regulation_rows = {}
         self._regulation_shown = None
-        if self.__dict__.get("notice_bar") is not None:
-            self._show_analysis_notice(False)

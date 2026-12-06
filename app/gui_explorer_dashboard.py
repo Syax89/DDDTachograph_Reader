@@ -22,6 +22,7 @@ from app.gui_base import (  # noqa: F401
     SLATE,
     SURFACE,
     SURFACE_SUNKEN,
+    TEXT_PRIMARY,
     TEXT_SECONDARY,
     TOGGLE_BG,
     WARNING,
@@ -47,6 +48,8 @@ from app.gui_base import (  # noqa: F401
 )
 from app import gui_regulation as reg
 from app.gui_keys import make_keyboard_button
+from app.gui_notice import DETAILED_SPEED, SPEED_DAY, note_shown
+from app.gui_speed_chart import threshold_tip
 from app.theme import (
     ACTIVITY_AVAILABLE_TEXT,
     ACTIVITY_REST_TEXT,
@@ -59,7 +62,7 @@ class DashboardMixin:
 
     def _show_dashboard(self, title, date_range, kpis, columns, rows,
                         row_tags=None, tooltips=None, ev_tooltips=None,
-                        rule_tips=None):
+                        rule_tips=None, heading_tips=None):
         """Render a summary dashboard with KPI cards and sortable table.
 
         ``tooltips`` (driver/vehicle column), ``ev_tooltips`` (Ev column) and
@@ -67,7 +70,10 @@ class DashboardMixin:
         keyed by *row key*, not by display position: the table is sortable and
         filterable, and a positional key handed the tooltip of the day that
         happened to sit at that index after the reorder. ``rule_tips`` is empty
-        while :data:`SHOW_DRIVING_INFRACTIONS` is off.
+        while :data:`SHOW_DRIVING_INFRACTIONS` is off. ``heading_tips`` maps a
+        column title to the tip its heading shows on hover; a KPI given as
+        ``(label, value, colour, tip)`` shows *tip* on hover and keyboard
+        focus.
         """
         self._cleanup_dashboard()
         self._hide_empty_state()
@@ -102,10 +108,11 @@ class DashboardMixin:
         # card with its two Reg. 561/2006 cards), so they take two rows, not
         # three, and the table and the 561 panel keep their height.
         num_cols = min(len(kpis), 5 if len(kpis) > 8 else 4)
-        for i, (label, value, accent) in enumerate(kpis):
+        for i, (label, value, accent, *tip) in enumerate(kpis):
             row_idx = i // num_cols
             col_idx = i % num_cols
-            card, _caption, _value = _kpi_card(kpi_frame, label, value, accent)
+            card, _caption, _value = _kpi_card(kpi_frame, label, value, accent,
+                                               *tip)
             card.grid(row=row_idx, column=col_idx, padx=5, pady=5,
                       sticky="nsew")
 
@@ -164,6 +171,9 @@ class DashboardMixin:
         self._dashboard_drive_col = (columns.index(drive_column)
                                      if drive_column in columns else -1)
         self._dashboard_rule_tips = rule_tips or {}
+        self._dashboard_heading_tips = {columns.index(name): tip
+                                        for name, tip in (heading_tips or {}).items()
+                                        if name in columns}
         self._dashboard_motion_bind = self.table.tv.bind(
             "<Motion>", self._on_dashboard_motion, add="+")
         self._tooltip_lbl = tk.Label(self.table.tv, text="", bg=DASHBOARD_TOOLTIP_BG,
@@ -311,7 +321,8 @@ class DashboardMixin:
         drv_col = getattr(self, "_dashboard_drv_col", -1)
         ev_col = getattr(self, "_dashboard_ev_col", -1)
         drive_col = getattr(self, "_dashboard_drive_col", -1)
-        if drv_col < 0 and ev_col < 0 and drive_col < 0:
+        heading_tips = getattr(self, "_dashboard_heading_tips", {}) or {}
+        if drv_col < 0 and ev_col < 0 and drive_col < 0 and not heading_tips:
             return
         # The label is owned by the current dashboard and destroyed when that
         # view goes away (see _cleanup_dashboard): a motion event delivered
@@ -322,6 +333,15 @@ class DashboardMixin:
         row_id = self.table.tv.identify_row(event.y)
         col_id = self.table.tv.identify_column(event.x)
         col_idx = int(col_id.replace("#", "")) - 1 if col_id else -1
+        if self.table.tv.identify_region(event.x, event.y) == "heading":
+            # A heading that names a threshold says what the threshold is.
+            tip = heading_tips.get(col_idx, "")
+            if tip:
+                tooltip_lbl.config(text=tip, justify=tk.LEFT, wraplength=380)
+                tooltip_lbl.place(x=event.x + 16, y=event.y + 16)
+            else:
+                tooltip_lbl.place_forget()
+            return
         if not row_id or col_idx not in (drv_col, ev_col, drive_col):
             tooltip_lbl.place_forget()
             return
@@ -387,6 +407,7 @@ class DashboardMixin:
                                  ("_dashboard_tooltips", {}),
                                  ("_dashboard_ev_tips", {}),
                                  ("_dashboard_rule_tips", {}),
+                                 ("_dashboard_heading_tips", {}),
                                  ("_dashboard_card_day_km", {}),
                                  ("_dashboard_drv_col", -1),
                                  ("_dashboard_ev_col", -1),
@@ -397,6 +418,7 @@ class DashboardMixin:
         # reveal label (and its bindings on the table) is dropped here too.
         self._cleanup_summary_tooltip()
         self._cleanup_regulation_view()
+        self._drop_judgment_note()
 
     def _show_daily_summary(self, activity_list, data, _fast_refresh=False):
         """Dashboard for the 'Daily Activities' parent node.
@@ -912,12 +934,13 @@ class DashboardMixin:
             if day_avg < min_daily_avg:
                 min_daily_avg = day_avg
 
-            # Overspeed (>90 km/h)
+            # Time above the fixed 90 km/h reference (not a speed limit)
             over_secs = sum(1 for _s, sample in samples
                             if isinstance(sample, (int, float)) and sample > 90)
             overspeed_seconds += over_secs
 
-            # Overspeed events (contiguous runs > 90)
+            # Periods above 90 km/h (contiguous runs); not the overspeeding
+            # events the unit records, which have their own threshold
             events = 0
             in_over = False
             for _s, s in samples:
@@ -959,16 +982,26 @@ class DashboardMixin:
             (_("Max speed"), f"{global_max:.0f} km/h", ACCENT),
             (_("Avg speed"), f"{global_avg:.1f} km/h", TEXT_SECONDARY),
             (_("Samples"), f"{total_samples:,}".replace(",", " "), TEXT_SECONDARY),
-            (_("Time >90 km/h"), _fmt_seconds_duration(overspeed_seconds), DANGER_STRONG),
-            (_("Overspeed events"), str(overspeed_events), DANGER_STRONG),
+            # A fixed 90 km/h the program picked, not this vehicle's or this
+            # road's limit: no red (kept for a Reg. 561/2006 infringement)
+            # and a tip that says so (P-2b).
+            (_("Time above 90 km/h"), _fmt_seconds_duration(overspeed_seconds),
+             TEXT_PRIMARY, threshold_tip()),
+            (_("Periods above 90 km/h"), str(overspeed_events), TEXT_PRIMARY,
+             threshold_tip()),
             (_("Max avg / day"), f"{max_daily_avg:.1f} km/h", ACCENT),
             (_("Min avg / day"), f"{min_daily_avg:.1f} km/h", SLATE),
         ]
 
+        above, periods = _("Above 90 km/h"), _("Periods")
         columns = [_("Date"), _("Max km/h"), _("Avg km/h"), _("Samples"),
-                   _(">90 km/h"), _("Events")]
+                   above, periods]
         self._show_dashboard(_("Detailed Speed"),
-                             date_range, kpis, columns, table_rows)
+                             date_range, kpis, columns, table_rows,
+                             heading_tips={above: threshold_tip(),
+                                           periods: threshold_tip()})
+        if note_shown(DETAILED_SPEED):
+            self._show_judgment_note(self.table)
 
     def _show_table(self, title, cols, rows, meta="", alternate=None):
         self._cleanup_dashboard()
@@ -1004,6 +1037,8 @@ class DashboardMixin:
         self.speed_chart.pack(fill=tk.BOTH, expand=True)
         self.speed_chart.show(day, samples, overspeeding_events,
                               speed_limit=self._authorised_speed_limit())
+        if note_shown(SPEED_DAY):
+            self._show_judgment_note(self.speed_chart)
 
     def _show_activity_chart(self, day, is_vu, activities, day_km,
                              changes_count, driver_info, slot_schedule, markers,

@@ -211,9 +211,6 @@ msgstr "(brak zmian)"
 msgid "(not a semantic decoding rate)"
 msgstr "(to nie jest współczynnik dekodowania semantycznego)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Aktywność"
 
@@ -655,9 +652,6 @@ msgstr "Poza zakresem — początek"
 msgid "Out of scope — End"
 msgstr "Poza zakresem — koniec"
 
-msgid "Overspeed events"
-msgstr "Zdarzenia przekroczenia prędkości"
-
 msgid "Overspeeding"
 msgstr "Przekroczenie prędkości"
 
@@ -783,9 +777,6 @@ msgstr "Plik może być niekompletny lub uszkodzony.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Czas"
-
-msgid "Time >90 km/h"
-msgstr "Czas >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Wersja oprogramowania"
 
 msgid "Specific Conditions"
 msgstr "Warunki szczególne"
-
-msgid "Speed Limit"
-msgstr "Limit prędkości"
 
 msgid "Speeds Sample"
 msgstr "Próbka prędkości"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} bez zapisów (karta niewłożona lub brakujące dni). Jeżeli ten czas uznać za jeden długi odpoczynek albo za brak odpoczynku, przepis nie jest spełniony; jeżeli uznać go za dwa odpoczynki tygodniowe przedzielone krótką czynnością, może być spełniony. Dane z karty nie pozwalają tego rozstrzygnąć: sprawdź na podstawie innych dowodów (na przykład wpisu ręcznego lub oświadczenia kierowcy)."
+
+msgid "Legal notice"
+msgstr "Nota prawna"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Ten program nie jest oficjalnym oprogramowaniem kontrolnym, a to, co pokazuje, nie ma mocy prawnej. Punktem odniesienia jest oryginalne pobranie .ddd."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader to oprogramowanie open source. Nie jest to oficjalne oprogramowanie kontrolne, a to, co pokazuje, nie ma mocy prawnej: pokazuje, co program odczytał z pliku. Punktem odniesienia jest oryginalne pobranie .ddd."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Gdy program ocenia dane, jego wynik jest orientacyjny i nie jest rozstrzygnięciem prawnym. Niektóre przepisy nie są oceniane, a niezarejestrowane okresy mogą sprawić, że wynik będzie nieokreślony („Do sprawdzenia”)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "W sprawach prawnych należy korzystać z oficjalnych tekstów w EUR-Lex: rozporządzenie (WE) nr 561/2006 i rozporządzenie (UE) nr 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Czas powyżej 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Okresy powyżej 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Powyżej 90 km/h"
+
+msgid "Periods"
+msgstr "Okresy"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Przekroczenia prędkości zarejestrowane przez urządzenie"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Prędkość dopuszczalna {speed} km/h (kalibracja)"
+
+msgid "Reference {speed} km/h"
+msgstr "Odniesienie {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Stały próg 90 km/h wybrany przez program; nie jest to limit prędkości tego pojazdu ani tej drogi."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Prędkość ustawiona przy ostatniej kalibracji; nie jest to limit prędkości na drodze."

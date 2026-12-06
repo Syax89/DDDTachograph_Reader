@@ -211,9 +211,6 @@ msgstr "(pakeitimų nėra)"
 msgid "(not a semantic decoding rate)"
 msgstr "(ne semantinis dekodavimo lygis)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Veikla"
 
@@ -655,9 +652,6 @@ msgstr "Už taikymo srities — pradžia"
 msgid "Out of scope — End"
 msgstr "Už taikymo srities — pabaiga"
 
-msgid "Overspeed events"
-msgstr "Greičio viršijimo įvykiai"
-
 msgid "Overspeeding"
 msgstr "Greičio viršijimas"
 
@@ -783,9 +777,6 @@ msgstr "Failas gali būti nepilnas arba sugadintas.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Laikas"
-
-msgid "Time >90 km/h"
-msgstr "Laikas >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Programinės įrangos versija"
 
 msgid "Specific Conditions"
 msgstr "Specialiosios sąlygos"
-
-msgid "Speed Limit"
-msgstr "Greičio apribojimas"
 
 msgid "Speeds Sample"
 msgstr "Greičio pavyzdžiai"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} min."
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} be įrašų (kortelė neįdėta arba trūksta dienų). Jei šis laikas laikomas vienu ilgu poilsiu arba visai ne poilsiu, taisyklė neįvykdyta; jei jis laikomas dviem savaitės poilsio laikotarpiais, kuriuos skiria trumpa veikla, ji gali būti įvykdyta. Kortelės duomenimis to nustatyti negalima: patikrinkite kitais įrodymais (pavyzdžiui, rankiniu įrašu arba vairuotojo paaiškinimu)."
+
+msgid "Legal notice"
+msgstr "Teisinis pranešimas"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Ši programa nėra oficiali kontrolės programinė įranga, o tai, ką ji rodo, neturi teisinės galios. Atskaitos šaltinis yra originalus .ddd atsisiuntimas."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader yra atvirojo kodo programinė įranga. Tai nėra oficiali kontrolės programinė įranga, o tai, ką ji rodo, neturi teisinės galios: ji rodo, ką programa iškodavo iš failo. Atskaitos šaltinis yra originalus .ddd atsisiuntimas."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Kai programa vertina duomenis, jos rezultatas yra tik orientacinis ir nėra teisinis sprendimas. Kai kurios nuostatos nevertinamos, o neužregistruoti laikotarpiai gali padaryti rezultatą neapibrėžtą („Reikia patikrinti“)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Teisiniais klausimais žr. oficialius tekstus EUR-Lex: Reglamentas (EB) Nr. 561/2006 ir Reglamentas (ES) Nr. 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Laikas virš 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Laikotarpiai virš 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Virš 90 km/h"
+
+msgid "Periods"
+msgstr "Laikotarpiai"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Prietaiso užregistruoti greičio viršijimo įvykiai"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Leidžiamas greitis {speed} km/h (kalibravimas)"
+
+msgid "Reference {speed} km/h"
+msgstr "Atskaita {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Programos pasirinkta fiksuota 90 km/h riba; tai nėra šios transporto priemonės ar šio kelio greičio apribojimas."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Per paskutinį kalibravimą nustatytas greitis; tai nėra kelio greičio apribojimas."

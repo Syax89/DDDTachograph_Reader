@@ -211,9 +211,6 @@ msgstr "(l-ebda bidla)"
 msgid "(not a semantic decoding rate)"
 msgstr "(mhix rata semantika ta' dekodifikazzjoni)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Attività"
 
@@ -655,9 +652,6 @@ msgstr "Barra mill-kamp — Bidu"
 msgid "Out of scope — End"
 msgstr "Barra mill-kamp — Tmiem"
 
-msgid "Overspeed events"
-msgstr "Avvenimenti ta' veloċità eċċessiva"
-
 msgid "Overspeeding"
 msgstr "Veloċità eċċessiva"
 
@@ -783,9 +777,6 @@ msgstr "Il-fajl jista' jkun mhux komplet jew korrott.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Ħin"
-
-msgid "Time >90 km/h"
-msgstr "Ħin >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Verżjoni tas-software"
 
 msgid "Specific Conditions"
 msgstr "Kundizzjonijiet speċifiċi"
-
-msgid "Speed Limit"
-msgstr "Limitu tal-veloċità"
 
 msgid "Speeds Sample"
 msgstr "Kampjuni tal-veloċità"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix mdaħħla, jew ġranet nieqsa). Jekk dan il-ħin jinqara bħala mistrieħ twil wieħed, jew bħala l-ebda mistrieħ, ir-regola mhix osservata; jekk jinqara bħala żewġ perjodi ta' mistrieħ ta' kull ġimgħa mifruda b'attività qasira, tista' tkun osservata. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
+
+msgid "Legal notice"
+msgstr "Avviż legali"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Dan il-programm mhuwiex softwer uffiċjali ta' kontroll, u dak li juri m'għandu l-ebda valur legali. Ir-referenza hija d-download oriġinali .ddd."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader huwa softwer b'kodiċi miftuħ. Mhuwiex softwer uffiċjali ta' kontroll, u dak li juri m'għandu l-ebda valur legali: juri dak li l-programm iddekodifika mill-fajl. Ir-referenza hija d-download oriġinali .ddd."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Fejn il-programm jiġġudika d-data, ir-riżultat tiegħu huwa indikattiv biss u mhuwiex determinazzjoni legali. Xi dispożizzjonijiet ma jiġux ivvalutati, u perijodi mhux irreġistrati jistgħu jagħmlu riżultat indeterminat (“Għall-verifika”)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Għal kwistjonijiet legali ara t-testi uffiċjali fuq EUR-Lex: Regolament (KE) Nru 561/2006 u Regolament (UE) Nru 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Ħin fuq 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Perijodi fuq 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Fuq 90 km/h"
+
+msgid "Periods"
+msgstr "Perijodi"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Veloċità eċċessiva rreġistrata mill-apparat"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Veloċità awtorizzata {speed} km/h (kalibrazzjoni)"
+
+msgid "Reference {speed} km/h"
+msgstr "Referenza {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Limitu fiss ta' 90 km/h magħżul mill-programm; mhuwiex il-limitu tal-veloċità ta' din il-vettura jew ta' din it-triq."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Veloċità ssettjata fl-aħħar kalibrazzjoni; mhuwiex limitu tal-veloċità tat-triq."

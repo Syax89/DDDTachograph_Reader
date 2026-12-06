@@ -46,7 +46,13 @@ from app.gui_base import (  # noqa: F401
     ui_text,
 )
 from app.gui_keys import ACTIVATE_KEYS, FOCUS_RING, in_text_field, shortcut_sequences
-from app.gui_notice import LegalNoticeBar, show_not_assessed
+from app.gui_regulation import notice as analysis_notice
+from app.gui_notice import (
+    AnalysisNote,
+    legal_notice_label,
+    show_legal_notice,
+    show_not_assessed,
+)
 
 
 class ShellMixin:
@@ -146,6 +152,8 @@ class ShellMixin:
         for label, url in _live.help_links():
             help_menu.add_command(label=label,
                                   command=lambda target=url: open_url(target))
+        help_menu.add_separator()
+        help_menu.add_command(label=legal_notice_label(), command=self._show_legal_notice)
         menubar.add_cascade(label=_("Help"), menu=help_menu)
         self.createcommand("tk::mac::standardAboutPanel", lambda: show_help(self))
         # Tk 8.6 Aqua runs the Tcl proc `tkAboutDialog` for the application menu's
@@ -154,17 +162,39 @@ class ShellMixin:
         self.createcommand("tk::mac::ShowHelp", lambda: show_help(self))
 
     def _show_not_assessed(self):
-        """The bar's link: what the 561 analysis does not assess."""
+        """The note's link (P2-3): P2-5b and what the 561 analysis does not assess."""
         show_not_assessed(self)
 
-    def _show_analysis_notice(self, shown):
-        """Switch the notice to its 561 variant while 561 results are shown.
+    def _show_legal_notice(self):
+        """Help › Legal notice (the macOS menu item, the Help window's button)."""
+        show_legal_notice(self)
 
-        Nothing calls it with ``True`` yet: the 561 results come back to the
-        window with P-5, which calls it when it shows them and with ``False``
-        for a vehicle-unit file or a new file.
+    def _show_judgment_note(self, container, background=SURFACE):
+        """The note (P5-11 and P2-3) at the bottom of *container*; one per screen.
+
+        Packed at the bottom ahead of *container*'s other children: the packer
+        serves it first, so a short window shrinks the cards, the table or the
+        chart, never the note. Which screens get it is
+        :func:`app.gui_notice.note_shown`; it goes with the view
+        (:meth:`_drop_judgment_note`, from ``_cleanup_dashboard``).
         """
-        self.notice_bar.show_analysis(shown)
+        self._drop_judgment_note()
+        note = AnalysisNote(container, analysis_notice(), self._show_not_assessed,
+                            background=background)
+        slaves = container.pack_slaves()
+        options = {"before": slaves[0]} if slaves else {}
+        note.pack(side=tk.BOTTOM, fill=tk.X, padx=8, pady=(0, 6), **options)
+        self._judgment_note = note
+        return note
+
+    def _drop_judgment_note(self):
+        note = self.__dict__.get("_judgment_note")
+        if note is not None:
+            try:
+                note.destroy()
+            except tk.TclError:
+                pass
+        self._judgment_note = None
 
     def _show_help(self):
         """Open the Help / About dialog (the Windows and Linux entry point)."""
@@ -283,13 +313,6 @@ class ShellMixin:
         self.lbl_status.bind("<Leave>", lambda _e: self._hide_status_tip())
         self.lbl_gen = ttk.Label(top, text="")
         self.lbl_gen.pack(side=tk.RIGHT, padx=8)
-
-        # The legal notice (A05), always shown: the program is not official
-        # control software, whatever file is open. Its text grows to the
-        # Regulation 561/2006 variant while 561 results are on screen
-        # (_show_analysis_notice). Texts agreed with DDD Normativa.
-        self.notice_bar = LegalNoticeBar(self, self._show_not_assessed)
-        self.notice_bar.pack(fill=tk.X, padx=8, pady=(0, 8))
 
         pw = ttk.PanedWindow(self, orient=tk.HORIZONTAL)
         pw.pack(fill=tk.BOTH, expand=True, padx=8, pady=(0, 8))
@@ -590,6 +613,7 @@ class ShellMixin:
 
     def _show_empty_state(self):
         """Show the no-file placeholder instead of the table/charts."""
+        self._drop_judgment_note()
         for widget in (self.table, self.speed_chart, self.activity_chart):
             widget.pack_forget()
         self._refresh_recent_files()

@@ -211,9 +211,6 @@ msgstr "(nicio modificare)"
 msgid "(not a semantic decoding rate)"
 msgstr "(nu este o rată de decodare semantică)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Activitate"
 
@@ -655,9 +652,6 @@ msgstr "În afara domeniului — Început"
 msgid "Out of scope — End"
 msgstr "În afara domeniului — Sfârșit"
 
-msgid "Overspeed events"
-msgstr "Evenimente de depășire a vitezei"
-
 msgid "Overspeeding"
 msgstr "Depășire viteză"
 
@@ -783,9 +777,6 @@ msgstr "Fișierul poate fi incomplet sau corupt.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Oră"
-
-msgid "Time >90 km/h"
-msgstr "Timp >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Versiune software"
 
 msgid "Specific Conditions"
 msgstr "Condiții specifice"
-
-msgid "Speed Limit"
-msgstr "Limită de viteză"
 
 msgid "Speeds Sample"
 msgstr "Eșantion de viteze"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} fără înregistrări (card neintrodus sau zile lipsă). Dacă acest timp este considerat o singură perioadă lungă de repaus sau lipsă de repaus, regula nu este respectată; dacă este considerat două perioade de repaus săptămânal separate de o activitate scurtă, poate fi respectată. Datele de pe card nu permit stabilirea acestui lucru: verificați cu alte dovezi (de exemplu, o introducere manuală sau declarația conducătorului auto)."
+
+msgid "Legal notice"
+msgstr "Notă juridică"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Acest program nu este un software oficial de control, iar ceea ce afișează nu are valoare juridică. Referința este descărcarea .ddd originală."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader este software open source. Nu este un software oficial de control, iar ceea ce afișează nu are valoare juridică: arată ce a decodat programul din fișier. Referința este descărcarea .ddd originală."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Acolo unde programul evaluează datele, rezultatul este doar orientativ și nu este o constatare juridică. Unele dispoziții nu sunt evaluate, iar perioadele neînregistrate pot face un rezultat nedeterminat („De verificat”)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Pentru chestiuni juridice, consultați textele oficiale pe EUR-Lex: Regulamentul (CE) nr. 561/2006 și Regulamentul (UE) nr. 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Timp peste 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Perioade peste 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Peste 90 km/h"
+
+msgid "Periods"
+msgstr "Perioade"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Depășiri de viteză înregistrate de aparat"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Viteză autorizată {speed} km/h (calibrare)"
+
+msgid "Reference {speed} km/h"
+msgstr "Referință {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Prag fix de 90 km/h ales de program; nu este limita de viteză a acestui vehicul sau a acestui drum."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Viteză setată la ultima calibrare; nu este o limită de viteză a drumului."

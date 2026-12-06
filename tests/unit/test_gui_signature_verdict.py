@@ -4,7 +4,8 @@
   as the integrity window's plain sentences: a mismatch, data incomplete,
   not all signatures checked, signatures verified. The most serious wins.
 * The top label, File Info, the overview and the PDF show the same words; the
-  fixed scope note follows the verdict in File Info and in the PDF.
+  fixed scope note follows the verdict in File Info, the overview, the
+  signature sections and the PDF (P-2b).
 * The words (EN and IT) and the note are the ones agreed with DDD Normativa.
 """
 import os
@@ -294,11 +295,42 @@ def test_file_info_shows_the_same_words_and_the_note(explorer, name):
         < explorer.table.tv.winfo_rooty()
 
 
-def test_the_note_belongs_to_file_info_only(explorer):
+#: Every view that shows the integrity verdict or the signature results
+#: carries the scope note (P-2b, testi-avviso-legale.md §2 row 3).
+SCOPED_VIEWS = {
+    "card verified": ("File Info", "Summary", "EF Signatures (Card Data Integrity)",
+                      "EF Signature Details"),
+    "vu verified": ("File Info", "Summary", "Signature Verification",
+                    "Section Signatures (TREP)"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(SCOPED_VIEWS))
+def test_the_note_goes_with_the_verdict_and_the_signatures(explorer, name):
+    _open(explorer, CASES[name][0])
+    for title in SCOPED_VIEWS[name]:
+        _select(explorer, gui._(title))
+        assert explorer.table.note_lbl.winfo_ismapped(), title
+        assert explorer.table.note_lbl.cget("text") == NOTE_EN, title
+
+
+def test_the_generation_security_node_has_the_note_too(explorer):
+    """The node built from the generation's "Security" item (EF verification)."""
+    from tests.unit.test_gui_regulation_561 import _mock
+    from tests.unit.test_gui_summary_default import open_file
+    open_file(explorer, _mock("mock_g1_card.ddd"), path="/tmp/esempio_carta.ddd")
+    for title in ("EF Signature Verification", "EF Signatures (Card Data Integrity)"):
+        _select(explorer, gui._(title))
+        assert explorer.table.note_lbl.winfo_ismapped(), title
+        assert explorer.table.note_lbl.cget("text") == NOTE_EN, title
+
+
+def test_the_note_belongs_to_those_views_only(explorer):
     _open(explorer, CASES["card verified"][0])
     _select(explorer, gui._("File Info"))
     assert explorer.table.note_lbl.winfo_ismapped()
-    _select(explorer, gui._("Summary"))
+    # The group above the signature sections only lists them: no verdict.
+    _select(explorer, gui._("Security & Certificates"))
     assert not explorer.table.note_lbl.winfo_ismapped()
     assert explorer.table.note_lbl.cget("text") == ""
     _select(explorer, gui._("File Info"))

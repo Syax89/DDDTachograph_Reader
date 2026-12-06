@@ -16,6 +16,7 @@ from app.gui_base import (  # noqa: F401
     _log,
     _parse_iso,
     _rows_for,
+    _shows_judgment,
     datetime,
     detailed_speed_blocks_by_day,
     fmt_val,
@@ -29,6 +30,7 @@ from app.gui_base import (  # noqa: F401
     traceback,
     ui_text,
 )
+from app.gui_notice import SUMMARY, note_shown
 from app.integrity_findings import SCOPE_NOTE
 
 
@@ -40,7 +42,9 @@ class TreeMixin:
         """Add a tree node for a section; *icon* names its row icon.
 
         *note* is a fixed sentence shown under the section's title, wrapped
-        (:meth:`DataTable.set_note`).
+        (:meth:`DataTable.set_note`). A summary whose rows carry a computed
+        judgment (the calibration status) is remembered in
+        ``_judged_sections``: it gets the note under the results (P-2b).
         """
         text = label
         iid = self.tree.insert(parent, tk.END, text=text,
@@ -48,6 +52,8 @@ class TreeMixin:
         self._payloads[iid] = (label, columns, rows, meta, summary)
         if note:
             self._section_notes[iid] = note
+        if summary and _shows_judgment(rows):
+            self._judged_sections = self._judged_sections | {iid}
         return iid
 
     def _add_speed_chart_day(self, parent, day, samples, oes=None):
@@ -446,6 +452,7 @@ class TreeMixin:
             self.tree.delete(*self.tree.get_children())
         self._payloads.clear()
         self._section_notes = {}
+        self._judged_sections = frozenset()
         self._auto_select_iid = None
         self._opened_data = data
         meta = data.get("metadata", {})
@@ -461,8 +468,11 @@ class TreeMixin:
         except Exception:
             _log.debug("Summary section render failed: %s", traceback.format_exc())
         else:
+            # Its INTEGRITY block repeats the verdict: the scope of the check
+            # goes under the title, as in File Info (P-2b).
             summary_iid = self._add_section(
-                "", _("Summary"), cols, rows, summary=True, icon="summary")
+                "", _("Summary"), cols, rows, summary=True, icon="summary",
+                note=_(SCOPE_NOTE))
 
         # ── File Info (key/value) ──
         is_vu = meta.get("is_vu", False)
@@ -618,9 +628,12 @@ class TreeMixin:
                     # Not the shield of the "Security & Certificates" group
                     # above: this node reports the data-integrity check, and the
                     # set's integrity glyph says so. (The overview's INTEGRITY
-                    # block carries the same one, for the same reason.)
+                    # block carries the same one, for the same reason.) Its
+                    # verdict gets the scope of the check under the title, as
+                    # File Info does (P-2b).
                     self._add_section("", ui_text.label(item_name),
-                                      cols, rows, icon="integrity-locked")
+                                      cols, rows, icon="integrity-locked",
+                                      note=_(SCOPE_NOTE))
 
         # The overview is the view a freshly parsed file opens on — for a card
         # and for a VU alike. It is set last on purpose: the section-specific
@@ -736,11 +749,14 @@ class TreeMixin:
                 _("Total"): efv.get("total"),
             }
             cols, rows = _kv_rows(ef_summary)
-            self._add_section(gnode, _("EF Signatures (Card Data Integrity)"), cols, rows)
+            # The signature results carry the scope of the check (P-2b).
+            self._add_section(gnode, _("EF Signatures (Card Data Integrity)"), cols, rows,
+                              note=_(SCOPE_NOTE))
             ef_results = efv.get("ef_results") or []
             if ef_results:
                 cols, rows = _rows_for(ef_results, None)
-                self._add_section(gnode, _("EF Signature Details"), cols, rows)
+                self._add_section(gnode, _("EF Signature Details"), cols, rows,
+                                  note=_(SCOPE_NOTE))
         if cvc:
             cols, rows = _rows_for(cvc, None)
             self._add_section(gnode, _("CVC Certificates (decoded)"), cols, rows,
@@ -755,11 +771,13 @@ class TreeMixin:
                 _("Summary"): sv.get("summary", ""),
             }
             cols, rows = _kv_rows(summary)
-            self._add_section(gnode, _("Signature Verification"), cols, rows)
+            self._add_section(gnode, _("Signature Verification"), cols, rows,
+                              note=_(SCOPE_NOTE))
             treps = sv.get("treps") or []
             if treps:
                 cols, rows = _rows_for(treps, None)
-                self._add_section(gnode, _("Section Signatures (TREP)"), cols, rows)
+                self._add_section(gnode, _("Section Signatures (TREP)"), cols, rows,
+                                  note=_(SCOPE_NOTE))
         if certs:
             cols, rows = _rows_for(certs, None)
             self._add_section(gnode, _("Certificates"), cols, rows)
@@ -861,6 +879,8 @@ class TreeMixin:
             if len(payload) >= 5 and payload[4]:
                 label, cols, rows, meta, _unused = payload
                 self._show_summary(label, cols, rows, meta)
+                if note_shown(SUMMARY, calibration=sel[0] in self._judged_sections):
+                    self._show_judgment_note(self.table)
             else:
                 label, cols, rows, meta = payload[:4]
                 self._show_table(label, cols, rows, meta)

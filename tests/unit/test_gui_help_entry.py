@@ -26,6 +26,7 @@ pytest.importorskip("tkinter")
 import tkinter as tk  # noqa: E402
 
 import app.gui as gui  # noqa: E402
+from app.gui_notice import legal_notice_label  # noqa: E402
 from core.utils.version import APP_NAME, __version__  # noqa: E402
 from tests.unit.test_empty_state import close, new_explorer  # noqa: E402
 
@@ -189,8 +190,27 @@ def test_macos_installs_a_menubar_with_a_menu_named_help(macos, monkeypatch):
         help_menu = app.nametowidget(str(menubar) + ".help")
         assert isinstance(help_menu, tk.Menu)
         labels = [help_menu.entrycget(index, "label")
-                  for index in range(help_menu.index("end") + 1)]
-        assert labels == [label for label, _url in gui.help_links()]
+                  for index in range(help_menu.index("end") + 1)
+                  if help_menu.type(index) == "command"]
+        # The links, then Help › Legal notice (P-2b), after a separator.
+        assert labels == [label for label, _url in gui.help_links()] + [legal_notice_label()]
+        assert help_menu.type(len(gui.help_links())) == "separator"
+    finally:
+        close(app)
+
+
+def test_the_macos_legal_notice_item_opens_the_notice(macos, monkeypatch):
+    from app.gui_notice import LegalNoticeWindow
+    app = new_explorer(monkeypatch)
+    try:
+        menubar = app.nametowidget(app.cget("menu"))
+        help_menu = app.nametowidget(str(menubar) + ".help")
+        help_menu.invoke(help_menu.index("end"))
+        app.update()
+        window = LegalNoticeWindow._open_window
+        assert window is not None and window.title() == legal_notice_label()
+        window.destroy()
+        LegalNoticeWindow._open_window = None
     finally:
         close(app)
 
@@ -200,7 +220,7 @@ def test_the_macos_help_entries_open_their_urls(macos, monkeypatch, launcher):
     try:
         menubar = app.nametowidget(app.cget("menu"))
         help_menu = app.nametowidget(str(menubar) + ".help")
-        for index in range(help_menu.index("end") + 1):
+        for index in range(len(gui.help_links())):
             help_menu.invoke(index)
     finally:
         close(app)

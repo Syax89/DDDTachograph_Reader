@@ -211,9 +211,6 @@ msgstr "(няма змен)"
 msgid "(not a semantic decoding rate)"
 msgstr "(не семантычная доля дэкадавання)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Актыўнасць"
 
@@ -655,9 +652,6 @@ msgstr "Па-за сферай дзеяння — пачатак"
 msgid "Out of scope — End"
 msgstr "Па-за сферай дзеяння — канец"
 
-msgid "Overspeed events"
-msgstr "Падзеі перавышэння хуткасці"
-
 msgid "Overspeeding"
 msgstr "Перавышэнне хуткасці"
 
@@ -783,9 +777,6 @@ msgstr "Файл можа быць няпоўным або пашкоджаны�
 
 msgid "Time"
 msgstr "Час"
-
-msgid "Time >90 km/h"
-msgstr "Час >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Версія ПЗ"
 
 msgid "Specific Conditions"
 msgstr "Асаблівыя ўмовы"
-
-msgid "Speed Limit"
-msgstr "Абмежаванне хуткасці"
 
 msgid "Speeds Sample"
 msgstr "Выбарка хуткасцей"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} хв"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} без запісаў (картка не ўстаўлена або адсутнічаюць дні). Калі лічыць гэты час адным доўгім адпачынкам або зусім не адпачынкам, правіла не выконваецца; калі лічыць яго двума штотыднёвымі адпачынкамі, падзеленымі кароткай дзейнасцю, яно можа выконвацца. Даныя карткі не дазваляюць гэта вырашыць: праверце па іншых доказах (напрыклад, па ручным запісе або тлумачэнні кіроўцы)."
+
+msgid "Legal notice"
+msgstr "Прававое паведамленне"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Гэтая праграма не з'яўляецца афіцыйным праграмным забеспячэннем для кантролю, і тое, што яна паказвае, не мае юрыдычнай сілы. Эталонам з'яўляецца зыходная выгрузка .ddd."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader — праграмнае забеспячэнне з адкрытым зыходным кодам. Гэта не афіцыйнае праграмнае забеспячэнне для кантролю, і тое, што яно паказвае, не мае юрыдычнай сілы: яно паказвае, што праграма дэкадавала з файла. Эталонам з'яўляецца зыходная выгрузка .ddd."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Там, дзе праграма ацэньвае даныя, яе вынік толькі арыенціровачны і не з'яўляецца юрыдычным заключэннем. Некаторыя палажэнні не ацэньваюцца, а незапісаныя перыяды могуць зрабіць вынік нявызначаным («Патрабуе праверкі»)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Па прававых пытаннях гл. афіцыйныя тэксты на EUR-Lex: Рэгламент (ЕС) № 561/2006 і Рэгламент (ЕС) № 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Час звыш 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Перыяды звыш 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Звыш 90 km/h"
+
+msgid "Periods"
+msgstr "Перыяды"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Перавышэнні хуткасці, запісаныя прыладай"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Дазволеная хуткасць {speed} km/h (каліброўка)"
+
+msgid "Reference {speed} km/h"
+msgstr "Арыенцір {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Фіксаваны парог 90 km/h, выбраны праграмай; гэта не абмежаванне хуткасці для гэтага транспартнага сродку ці гэтай дарогі."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Хуткасць, устаноўленая пры апошняй каліброўцы; гэта не абмежаванне хуткасці на дарозе."
