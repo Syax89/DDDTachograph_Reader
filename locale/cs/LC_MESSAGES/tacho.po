@@ -3049,3 +3049,6 @@ msgstr "Program neposuzuje níže uvedené body."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Program kontroluje limity doby řízení a odpočinku podle nařízení (ES) č. 561/2006 na základě dat zaznamenaných na kartě řidiče. Pokud by některý z níže uvedených bodů mohl změnit výsledek, výsledek se zobrazí jako „K ověření“, nikoli jako porušení."
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} bez záznamů (karta nevložena nebo chybějící dny). Pokud se tato doba považuje za odpočinek nebo za žádný odpočinek, vychází mezi dvěma týdenními odpočinky více než tři zkrácené denní odpočinky; pokud se v ní předpokládá krátká činnost, denní odpočinky vycházejí jinak a více než tři jich není. Z dat karty to nelze rozhodnout: ověřte to pomocí jiných důkazů (například ručního záznamu nebo prohlášení řidiče)."
