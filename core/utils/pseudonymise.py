@@ -269,6 +269,33 @@ def _removed(value):
     return REMOVED
 
 
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
+           "September", "October", "November", "December")
+
+
+def _date_spellings(day, month, year):
+    """The ways a date (a birth date) is written: never its year alone.
+
+    Day, month and year with "/", ".", "-" or a space, with or without the
+    leading zeros, the year in 4 or 2 digits; year first; the 8 digits
+    together; the month by its English name, whole or in 3 letters. The year
+    alone ("since 1980") is not the date and is kept.
+    """
+    found = []
+    days, months = {day, str(int(day))}, {month, str(int(month))}
+    for sep in ("/", ".", "-", " "):
+        for d in days:
+            for m in months:
+                found += [f"{d}{sep}{m}{sep}{year}", f"{d}{sep}{m}{sep}{year[2:]}",
+                          f"{year}{sep}{m}{sep}{d}"]
+    found += [f"{day}{month}{year}", f"{year}{month}{day}"]
+    name = _MONTHS[int(month) - 1]
+    for d in days:
+        for written in (name, name[:3]):
+            found += [f"{d} {written} {year}", f"{written} {d}, {year}", f"{written} {d} {year}"]
+    return [(text, False) for text in found]
+
+
 def _removed_spellings(original):
     """The forms of a removed value searched in the texts: ``(text, loose)``."""
     spellings = [(original, False)]
@@ -282,15 +309,14 @@ def _removed_spellings(original):
             spellings.append((f"{value:.{places}f}", False))
             spellings.append((f"{whole}.{decimals[:places]}", False))
         spellings += [(text.replace(".", ","), False) for text, _loose in list(spellings)]
-    date = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", original) or None
+    date = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", original)
     if date:
         year, month, day = date.groups()
-        spellings += [(f"{day}/{month}/{year}", False), (f"{day}.{month}.{year}", False)]
+        spellings += _date_spellings(day, month, year)
     date = re.fullmatch(r"(\d{2})[/.](\d{2})[/.](\d{4})", original)
     if date:
         day, month, year = date.groups()
-        spellings += [(f"{year}-{month}-{day}", False), (f"{day}/{month}/{year}", False),
-                      (f"{day}.{month}.{year}", False)]
+        spellings += _date_spellings(day, month, year)
     seen = []
     for text, loose in spellings:
         if len(text) >= _MIN_SEARCHED and (text, loose) not in seen:
@@ -465,8 +491,12 @@ class _Pseudonymiser:
                 self._note_removed(item)
         elif isinstance(value, float) and value:
             self.originals.setdefault(repr(value), ("removed", REMOVED))
-        elif isinstance(value, int) and not isinstance(value, bool) and value >= 10000:
-            self.originals.setdefault(str(value), ("removed", REMOVED))
+        elif isinstance(value, int) and not isinstance(value, bool) and abs(value) >= 1000:
+            # A raw coordinate (±DDMM.M × 10: 9°12.5' E is 9125). From 4
+            # digits, as a word of its own in a text; one of 1 to 3 digits is
+            # within 1°40' of the equator or of Greenwich and places nobody
+            # alone, and the position in degrees is searched anyway.
+            self.originals.setdefault(str(abs(value)), ("removed", REMOVED))
         elif isinstance(value, str) and _meaningful(value) \
                 and len(value.strip()) >= _MIN_SEARCHED:
             text = value.strip()
