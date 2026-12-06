@@ -4,6 +4,9 @@ Methods moved unchanged out of ``app/gui.py``; ``TachoExplorer`` inherits them
 from :class:`DashboardMixin`. Names the test-suite replaces on ``app.gui`` are read
 through ``_live`` (see ``app.gui_base._LiveGuiNames``).
 """
+import queue
+import threading
+
 from app.gui_base import (  # noqa: F401
     ACCENT,
     ACTIVE_BG,
@@ -38,6 +41,7 @@ from app.gui_base import (  # noqa: F401
     _fmt_seconds_duration,
     _kpi_card,
     _live,
+    _log,
     _parse_iso,
     _px,
     datetime,
@@ -45,16 +49,13 @@ from app.gui_base import (  # noqa: F401
     timedelta,
     timezone,
     tk,
+    ttk,
 )
+from app import gui_daily_summary
 from app import gui_regulation as reg
 from app.gui_keys import make_keyboard_button
 from app.gui_notice import DETAILED_SPEED, SPEED_DAY, note_shown
 from app.gui_speed_chart import compact_kpi_card, threshold_tip
-from app.theme import (
-    ACTIVITY_AVAILABLE_TEXT,
-    ACTIVITY_REST_TEXT,
-    ACTIVITY_WORK_TEXT,
-)
 
 
 #: Below this table height (px, before scaling) the KPI cards go compact.
@@ -458,6 +459,9 @@ class DashboardMixin:
             except Exception:
                 pass
             self._dashboard_double_click_bound = False
+        # A daily-totals computation still running belongs to the view that
+        # asked for it: its result is not drawn over the next one (E03).
+        self._daily_request = None
         for attribute, empty in (("_dashboard_activity_list", None),
                                  ("_dashboard_data", None),
                                  ("_dashboard_is_vu", None),
@@ -479,379 +483,159 @@ class DashboardMixin:
 
     def _show_daily_summary(self, activity_list, data, _fast_refresh=False):
         """Dashboard for the 'Daily Activities' parent node.
+
+        The figures (:func:`app.gui_daily_summary.build`) and, when it is not
+        there yet, the Reg. 561/2006 analysis for the chosen transport type
+        are computed on a worker thread (E03): a long file no longer freezes
+        the window while its days are added up. Until they are back the pane
+        says "Loading…", or, when this dashboard is already on screen (slot
+        toggle, transport type), it stays with its controls disabled. A result
+        already computed for this file, slot and transport type is drawn at
+        once.
+
         When ``_fast_refresh=True``, skips the full layout rebuild and only
         updates table rows and KPI labels in place (used by the slot toggle)."""
-        valid = [d for d in activity_list if isinstance(d, dict)]
-        if not valid:
+        slot_label = getattr(self, "_vu_slot_filter", "Slot 1")
+        is_vu = bool((data.get("metadata") or {}).get("is_vu", False))
+        show_infractions = bool(_live.SHOW_DRIVING_INFRACTIONS)
+        state = (self._regulation_state(data)
+                 if show_infractions and not is_vu else None)
+        transport = state["transport"] if state is not None else None
+        key = (slot_label, transport, show_infractions)
+
+        cache = self.__dict__.get("_daily_cache")
+        if (cache is None or cache["data"] is not data
+                or cache["activities"] is not activity_list):
+            cache = {"data": data, "activities": activity_list, "summaries": {}}
+            self._daily_cache = cache
+        if key in cache["summaries"]:
+            self._draw_daily_summary(cache["summaries"][key], activity_list,
+                                     data, _fast_refresh)
+            return
+
+        on_screen = (self.__dict__.get("_dashboard_data") is data
+                     and self.__dict__.get("_dashboard_activity_list") is activity_list)
+        had_focus = self._daily_control_with_focus()
+        if on_screen:
+            self._set_daily_controls(False)
+            self.table.count_lbl.config(text=_("Loading\u2026"))
+        else:
+            self._show_empty(_("Daily Activities"), _("Loading\u2026"))
+            _fast_refresh = False
+        token = object()
+        self._daily_request = token
+        selection = tuple(self.tree.selection())
+
+        known = state is not None and transport in state["reports"]
+        report = state["reports"].get(transport) if known else None
+
+        def job():
+            found = report if known or state is None else reg.analyse(data, transport)
+            return found, gui_daily_summary.build(
+                activity_list, data, slot_label, found, show_infractions)
+
+        results = queue.Queue()
+
+        def work():
+            try:
+                results.put((True, job()))
+            except Exception as error:  # drawn as an empty pane, logged
+                results.put((False, error))
+
+        threading.Thread(target=work, daemon=True).start()
+
+        def poll():
+            if self._destroyed:
+                return
+            try:
+                ok, value = results.get_nowait()
+            except queue.Empty:
+                self.after(30, poll)
+                return
+            current = (self.__dict__.get("_daily_request") is token
+                       and tuple(self.tree.selection()) == selection)
+            if current:
+                self._daily_request = None
+            if not ok:
+                _log.error("Daily totals failed: %s", value)
+                if current:
+                    self._show_empty(_("Daily Activities"),
+                                     _("No activity data available."))
+                return
+            found, summary = value
+            if state is not None and not known:
+                state["reports"][transport] = found
+            if self.__dict__.get("_daily_cache") is cache:
+                cache["summaries"][key] = summary
+            if not current:
+                return
+            self._draw_daily_summary(summary, activity_list, data,
+                                     _fast_refresh and on_screen)
+            self._restore_daily_focus(had_focus)
+        self.after(30, poll)
+
+    def _set_daily_controls(self, enabled):
+        """Enable or disable the dashboard's slot toggle and transport menu."""
+        toggle = self.__dict__.get("_slot_toggle_button")
+        if toggle is not None:
+            try:
+                toggle.config(state=tk.NORMAL if enabled else tk.DISABLED)
+            except tk.TclError:
+                pass
+        menu = self.__dict__.get("_transport_menu")
+        if menu is not None:
+            try:
+                menu.state(["!disabled"] if enabled else ["disabled"])
+            except tk.TclError:
+                pass
+
+    def _daily_control_with_focus(self):
+        """The name of the dashboard control that has the focus, or ``None``."""
+        try:
+            focus = self.focus_get()
+        except (KeyError, tk.TclError):
+            return None
+        for name in ("_transport_menu", "_slot_toggle_button"):
+            widget = self.__dict__.get(name)
+            if focus is not None and widget is not None and focus is widget:
+                return name
+        return None
+
+    def _restore_daily_focus(self, name):
+        """Give the focus back to the control *name* had before the redraw.
+
+        A full redraw builds a new transport menu, and the toggle was disabled
+        while the totals were computed: without this the keyboard user would
+        land nowhere after choosing a transport type or switching the slot.
+        """
+        widget = self.__dict__.get(name) if name else None
+        if widget is not None:
+            try:
+                widget.focus_set()
+            except tk.TclError:
+                pass
+
+    def _draw_daily_summary(self, summary, activity_list, data, _fast_refresh=False):
+        """Draw a :class:`app.gui_daily_summary.DailySummary` (window thread)."""
+        if summary is None:
             self._show_empty(_("Daily Activities"), _("No activity data available."))
             return
-        is_vu = (data.get("metadata") or {}).get("is_vu", False)
-
-        # ── Slot filter for VU files ──
-        slot_label = getattr(self, "_vu_slot_filter", "Slot 1")
-        slot_name = "First" if slot_label == "Slot 1" else "Second"
-
-        # Build a filtered view: each day's changes limited to the chosen slot.
-        # Changes that carry no slot at all (heuristic G1 VU TREP 02 activities,
-        # see core/decoders/vu_g1.py) are kept in every slot view rather than
-        # dropped: excluding them zeroed every activity total of the day while
-        # the same rows stayed visible in the day tree. No slot is invented for
-        # them; they are simply treated as unassigned and still counted.
-        if is_vu:
-            filtered = []
-            for day_data in valid:
-                all_changes = day_data.get("changes") or []
-                # Keep the selected slot's changes and any change that carries
-                # no slot at all (heuristic G1 VU TREP 02, see
-                # core/decoders/vu_g1.py): dropping the slot-less ones zeroed
-                # every activity total of the day. Handled by the shared helper
-                # so the day-detail view filters identically.
-                filtered_changes = _changes_for_slot(all_changes, slot_name)
-                copy = dict(day_data)
-                copy["changes"] = filtered_changes
-                filtered.append(copy)
-            valid = filtered
-
-        # Per-day driver names from card_iw, filtered by selected slot
-        iw_by_date = (_driver_names_by_date(activity_list,
-                                            data.get("card_iw_records") or [],
-                                            slot_name)
-                      if is_vu else {})
-
-        # Global driver names for KPI count
-        driver_names = set()
-        for names in iw_by_date.values():
-            driver_names.update(names)
-        slot_idx = 0 if slot_name == "First" else 1
-        if not driver_names:
-            inserted = data.get("inserted_drivers") or []
-            if slot_idx < len(inserted):
-                d = inserted[slot_idx]
-                name = f"{d.get('firstname','')} {d.get('surname','')}".strip()
-                if name and name != "N/A N/A":
-                    driver_names.add(name)
-            else:
-                for d in inserted:
-                    name = f"{d.get('firstname','')} {d.get('surname','')}".strip()
-                    if name and name != "N/A N/A":
-                        driver_names.add(name)
-        if not driver_names:
-            drv = data.get("driver") or {}
-            name = f"{drv.get('firstname','')} {drv.get('surname','')}".strip()
-            if name and name != "N/A N/A":
-                driver_names.add(name)
-        if not driver_names:
-            card_recs = data.get("card_records") or []
-            if is_vu and slot_idx < len(card_recs):
-                cn = card_recs[slot_idx].get("card_number", "") if isinstance(card_recs[slot_idx], dict) else ""
-                if cn:
-                    driver_names.add(cn)
-            else:
-                for cr in card_recs[:2]:
-                    cn = cr.get("card_number", "") if isinstance(cr, dict) else ""
-                    if cn:
-                        driver_names.add(cn)
-
-        # Vehicle info for card files
-        card_vehicle_plate = ""
-        card_vehicle_tip = ""
-        if not is_vu:
-            veh = data.get("vehicle") or {}
-            plate = (veh.get("plate") or "").strip()
-            nation = (veh.get("registration_nation") or "").strip()
-            vin = (veh.get("vin") or "").strip()
-            if plate and plate != "N/A":
-                card_vehicle_plate = plate
-                parts = [f"{nation} {plate}" if nation else plate]
-                if vin and vin != "N/A":
-                    parts.append(f"VIN {vin}")
-                card_vehicle_tip = "  ·  ".join(parts)
-        n_veh = 1 if card_vehicle_plate else 0
-
-        # Per-day events for warning indicator and tooltips
-        event_dates = set()
-        events_by_date = {}  # iso_date -> [list of descriptions]
-        for ev in (data.get("events") or []):
-            if not isinstance(ev, dict):
-                continue
-            begin_ts = ev.get("begin") or ev.get("begin_time") or ""
-            dt = _parse_iso(begin_ts)
-            if not dt:
-                continue
-            iso = dt.date().isoformat()
-            event_dates.add(iso)
-            desc = ev.get("description", _("Unknown event"))
-            time_str = dt.strftime("%H:%M")
-            events_by_date.setdefault(iso, []).append(f"{time_str}  {desc}")
-
-        # Per-day vehicles from vehicle_sessions (driver cards)
-        veh_by_date = {}
-        if not is_vu:
-            for sess in (data.get("vehicle_sessions") or []):
-                if not isinstance(sess, dict):
-                    continue
-                plate = (sess.get("vehicle_plate") or "").strip()
-                if not plate:
-                    continue
-                start_dt = _parse_iso(sess.get("start"))
-                end_dt = _parse_iso(sess.get("end"))
-                if start_dt:
-                    veh_by_date.setdefault(start_dt.date().isoformat(), set()).add(plate)
-                if end_dt:
-                    veh_by_date.setdefault(end_dt.date().isoformat(), set()).add(plate)
-            # Fill gaps: a session spans from start date to end date
-            for sess in (data.get("vehicle_sessions") or []):
-                if not isinstance(sess, dict):
-                    continue
-                plate = (sess.get("vehicle_plate") or "").strip()
-                if not plate:
-                    continue
-                start_dt = _parse_iso(sess.get("start"))
-                end_dt = _parse_iso(sess.get("end"))
-                if start_dt and end_dt and start_dt.date() != end_dt.date():
-                    current = start_dt.date() + timedelta(days=1)
-                    while current <= end_dt.date():
-                        veh_by_date.setdefault(current.isoformat(), set()).add(plate)
-                        current += timedelta(days=1)
-
-        # Monthly grouping
-        MONTH_NAMES = {1: _("Jan"), 2: _("Feb"), 3: _("Mar"), 4: _("Apr"),
-                       5: _("May"), 6: _("Jun"), 7: _("Jul"), 8: _("Aug"),
-                       9: _("Sep"), 10: _("Oct"), 11: _("Nov"), 12: _("Dec")}
-
-        sort_key = lambda d: _activity_to_iso(str(d.get("date", "")))
-        sorted_asc = sorted(valid, key=sort_key)
-
-        # Daily km (chronological). The tree has already stored the same figure
-        # on every day ("_day_km"): a VU day's distance is the delta of its
-        # midnight odometer readings, while a driver-card day carries the
-        # kilometres driven that day itself.
-        card_day_km = {}
-        if not is_vu:
-            card_day_km = _attach_day_distance(sorted_asc, is_vu)
+        is_vu = summary.is_vu
         # GUI-DISTANCE-FALLBACK (XG-F9): expose the per-day card distance the
         # dashboard shows, so the day-detail popup (opened by double-click) can
         # display the SAME number instead of falling back to the absolute
         # odometer.
-        self._dashboard_card_day_km = card_day_km
-
-        months = {}
-        for day_data in sorted_asc:
-            date_str = str(day_data.get("date", ""))
-            try:
-                day, month, year = date_str.split("/")
-                month_key = f"{year}-{int(month):02d}"
-            except ValueError:
-                month_key = "unknown"
-            months.setdefault(month_key, []).append(day_data)
-
-        totals_global = {"DRIVE": 0, "WORK": 0, "REST": 0, "AVAILABLE": 0}
-        max_drive = 0
-        # The Regulation (EC) No 561/2006 results of a driver card (P-5), from
-        # the analysis of the CLI and the exports (app.gui_regulation), each on
-        # the row of the last day of its period: ``{ISO day: [results]}``.
-        # ``None`` — no column, no cards, no panel — for a vehicle unit, a file
-        # without dated activity, or with :data:`SHOW_DRIVING_INFRACTIONS` off.
-        regulation = None
-        if _live.SHOW_DRIVING_INFRACTIONS and not is_vu:
-            report = self._regulation_report(data)
-            if reg.is_analysed(report):
-                regulation = reg.place(
-                    report.get("findings") or [],
-                    {reg.row_day(day.get("date", "")) for day in sorted_asc},
-                    reg.file_days(data))
-        # Row key -> the results on that row (the panel explains them), and
-        # the results of the first such row, which the panel shows at first.
-        regulation_rows = {}
-        regulation_first = None
-        table_rows = []
-        row_tags = []
-        tooltips = {}
-        ev_tooltips = {}
-        # Drive-cell tooltips: nothing fills them since the driving-time
-        # results moved to their own column (P-5); kept for the handler.
-        rule_tips = {}
-        row_idx = 0
-
-        for month_key in reversed(list(months.keys())):
-            m_days = months[month_key]
-            m_tot = {"DRIVE": 0, "WORK": 0, "REST": 0, "AVAILABLE": 0, "KM": 0,
-                     "drivers": set()}
-            m_found = []
-            try:
-                y, m = month_key.split("-")
-                m_label = f"\u25b8 {MONTH_NAMES.get(int(m), m)} {y}"
-            except ValueError:
-                m_label = month_key
-
-            for day_data in reversed(m_days):
-                date_str = str(day_data.get("date", day_data.get("timestamp", "?")))
-                changes = day_data.get("changes") or []
-                if is_vu:
-                    day_km = day_data.get("_day_km", 0) or 0
-                    odo = day_data.get("odometer_km", 0) or 0
-                else:
-                    day_km = card_day_km.get(id(day_data), 0)
-                    odo = 0
-                day_cut = recorded_until_seconds(day_data)
-                day_tots = _compute_activity_totals(changes, day_cut,
-                                                    one_driver=not is_vu)
-                for act in totals_global:
-                    totals_global[act] += day_tots[act]
-                for act in m_tot:
-                    if act in day_tots:
-                        m_tot[act] += day_tots[act]
-                m_tot["KM"] += day_km
-                if day_tots["DRIVE"] > max_drive:
-                    max_drive = day_tots["DRIVE"]
-                iso_date = _activity_to_iso(date_str)
-                drivers = iw_by_date.get(iso_date, set())
-                if not drivers and not is_vu:
-                    drivers = driver_names
-                m_tot["drivers"].update(drivers)
-                names = ", ".join(sorted(drivers))
-                n_drv = len(drivers) if drivers else 0
-
-                km_str = f"{day_km:,}".replace(",", " ") if day_km else ""
-                # A table cell cannot hold an image (this is a headings-only
-                # Treeview), so the event marker is ASCII: "!" for a day with
-                # an event. The 561 results have a column of their own, in
-                # words (P-5).
-                ev_str = "!" if iso_date in event_dates else ""
-                drive_str = _fmt_duration_minutes(day_tots["DRIVE"])
-                found = (regulation.get(reg.row_day(date_str)) or []
-                         if regulation is not None else [])
-                if is_vu:
-                    odo_str = f"{odo:,}".replace(",", " ") if odo else ""
-                    table_rows.append([
-                        date_str, f"{n_drv}\u2002\u25be", ev_str, km_str, odo_str,
-                        drive_str,
-                        _fmt_duration_minutes(day_tots["WORK"]),
-                        _fmt_duration_minutes(day_tots["REST"]),
-                        _fmt_duration_minutes(day_tots["AVAILABLE"]),
-                    ])
-                else:
-                    day_vehicles = veh_by_date.get(iso_date, set())
-                    n_day_veh = len(day_vehicles) or n_veh
-                    table_rows.append([
-                        date_str, f"{n_day_veh}\u2002\u25be", ev_str, km_str,
-                        drive_str,
-                        _fmt_duration_minutes(day_tots["WORK"]),
-                        _fmt_duration_minutes(day_tots["REST"]),
-                        _fmt_duration_minutes(day_tots["AVAILABLE"]),
-                    ])
-                    if regulation is not None:
-                        table_rows[-1].append(reg.cell_text(found))
-                if found:
-                    infringement = found[0].get("status") == reg.INFRINGEMENT
-                    row_tags.append("flagged" if infringement else "tocheck")
-                    regulation_rows[row_idx] = found
-                    m_found.extend(found)
-                    if regulation_first is None:
-                        regulation_first = found
-                else:
-                    row_tags.append(None)
-                if is_vu and names:
-                    tooltips[row_idx] = names
-                elif not is_vu and card_vehicle_tip:
-                    tooltips[row_idx] = card_vehicle_tip
-                if iso_date in event_dates:
-                    ev_list = events_by_date.get(iso_date, [])
-                    ev_text = "\n".join(ev_list)
-                    # No info icon in the set: a tooltip is plain text
-                    # anyway, and "Double-click for full details" needs no
-                    # decoration to be understood.
-                    ev_text += "\n\n" + _("Double-click for full details")
-                    ev_tooltips[row_idx] = ev_text
-                row_idx += 1
-
-            # Monthly total row
-            km_month = f"{m_tot['KM']:,}".replace(",", " ") if m_tot["KM"] else ""
-            if is_vu:
-                table_rows.append([
-                    m_label, str(len(m_tot["drivers"])), "", km_month, "",
-                    _fmt_duration_minutes(m_tot["DRIVE"]),
-                    _fmt_duration_minutes(m_tot["WORK"]),
-                    _fmt_duration_minutes(m_tot["REST"]),
-                    _fmt_duration_minutes(m_tot["AVAILABLE"]),
-                ])
-            else:
-                m_veh = len({p for day in m_days
-                              for p in veh_by_date.get(
-                                  _activity_to_iso(str(day.get("date", ""))), set())})
-                m_n_veh = m_veh or n_veh
-                table_rows.append([
-                    m_label, str(m_n_veh) if m_n_veh else "", "", km_month,
-                    _fmt_duration_minutes(m_tot["DRIVE"]),
-                    _fmt_duration_minutes(m_tot["WORK"]),
-                    _fmt_duration_minutes(m_tot["REST"]),
-                    _fmt_duration_minutes(m_tot["AVAILABLE"]),
-                ])
-                if regulation is not None:
-                    table_rows[-1].append(reg.count_text(m_found))
-            row_tags.append("total")
-            row_idx += 1
-
-            num_cols = 9 if is_vu else (9 if regulation is not None else 8)
-            table_rows.append([""] * num_cols)
-            row_tags.append("separator")
-            row_idx += 1
-
-        # Remove trailing separator
-        if table_rows and row_tags and row_tags[-1] == "separator":
-            table_rows.pop()
-            row_tags.pop()
-
-        day_count = len(sorted_asc)
-        avg_drive = totals_global["DRIVE"] // day_count if day_count else 0
-        driver_count = len(driver_names)
-
-        date_range = _("{first}  \u2192  {last}  \u00b7  {days} days").format(
-            first=sorted_asc[0].get("date", "?"),
-            last=sorted_asc[-1].get("date", "?"), days=day_count)
-
-        kpis = [
-            (_("Drive"), _fmt_duration_minutes(totals_global["DRIVE"]), ACTIVITY_DRIVE),
-            # KPI values are text: the *_TEXT twins of the bar fills, which
-            # clear WCAG AA where the fills (1.9–3.2:1) do not.
-            (_("Work"), _fmt_duration_minutes(totals_global["WORK"]), ACTIVITY_WORK_TEXT),
-            (_("Rest"), _fmt_duration_minutes(totals_global["REST"]), ACTIVITY_REST_TEXT),
-            (_("Available"), _fmt_duration_minutes(totals_global["AVAILABLE"]),
-             ACTIVITY_AVAILABLE_TEXT),
-            (_("Days"), str(day_count), TEXT_SECONDARY),
-            (_("Avg Drive / day"), _fmt_duration_minutes(avg_drive), ACTIVITY_DRIVE),
-            (_("Max Drive / day"), _fmt_duration_minutes(max_drive), ACTIVITY_DRIVE),
-        ]
-        if regulation is not None:
-            # The two 561 cards (P5-6, P5-7): the results this table shows.
-            infringements, to_check = reg.counts(
-                [f for found in regulation.values() for f in found])
-            caption_infringements, caption_to_check = reg.card_titles()
-            kpis.append((caption_infringements, str(infringements),
-                         DANGER if infringements else TEXT_SECONDARY))
-            kpis.append((caption_to_check, str(to_check),
-                         WARNING if to_check else TEXT_SECONDARY))
-        if is_vu:
-            kpis.append((_("Drivers"), str(driver_count), TEXT_SECONDARY))
-        else:
-            all_vehicles = set()
-            for plates in veh_by_date.values():
-                all_vehicles.update(plates)
-            kpis.append((_("Vehicles"), str(len(all_vehicles) or n_veh), TEXT_SECONDARY))
-
-        if is_vu:
-            columns = [_("Date"), _("# Drivers"), _("Ev"), _("Km"), _("Odometer"),
-                       _("Drive"), _("Work"), _("Rest"), _("Available")]
-        else:
-            columns = [_("Date"), _("# Vehicles"), _("Ev"), _("Km"),
-                       _("Drive"), _("Work"), _("Rest"), _("Available")]
-            if regulation is not None:
-                columns.append(reg.column_title())
+        self._dashboard_card_day_km = summary.card_day_km
+        date_range, kpis = summary.date_range, summary.kpis
+        columns, table_rows, row_tags = summary.columns, summary.table_rows, summary.row_tags
+        tooltips, ev_tooltips = summary.tooltips, summary.ev_tooltips
+        rule_tips = summary.rule_tips
         if _fast_refresh:
             self._update_dashboard_in_place(
                 date_range, kpis, table_rows, row_tags,
                 columns, tooltips, ev_tooltips, activity_list, data,
                 rule_tips=rule_tips)
+            self._set_daily_controls(True)
         else:
             self._show_dashboard(_("Daily Activities"),
                                  date_range, kpis, columns, table_rows,
@@ -873,8 +657,9 @@ class DashboardMixin:
                 self._build_vu_slot_toggle(activity_list, data)
 
             # ── Reg. 561/2006 (P-5) ──
-            if regulation is not None:
-                self._attach_regulation_view(regulation_rows, regulation_first)
+            if summary.analysed:
+                self._attach_regulation_view(summary.regulation_rows,
+                                             summary.regulation_first)
             elif is_vu and _live.SHOW_DRIVING_INFRACTIONS:
                 # A vehicle unit's activity is per vehicle and card slot, not
                 # one driver's: not analysed, and the window says so (P5-15).

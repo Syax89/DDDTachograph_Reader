@@ -41,6 +41,7 @@ from tkinter import ttk  # noqa: E402
 
 import app.gui as gui  # noqa: E402
 from app.engine import TachoParser  # noqa: E402
+from tests.unit.gui_wait import wait_for_daily_summary  # noqa: E402
 from tests.unit.test_gui_summary_default import (  # noqa: E402
     MINIMUM_SIZE, close, new_explorer)
 
@@ -507,7 +508,7 @@ def test_the_dashboard_anchors_a_heading_like_its_column(explorer):
             {"activity": "DRIVE", "time": "08:00", "slot": "First"},
             {"activity": "REST", "time": "12:00", "slot": "First"}]}],
         {"metadata": {"is_vu": False}})
-    explorer.update()
+    wait_for_daily_summary(explorer)
     _assert_headings_match_columns(explorer)
 
 

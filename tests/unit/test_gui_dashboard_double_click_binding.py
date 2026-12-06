@@ -19,6 +19,7 @@ import tkinter as tk
 import app.gui as gui
 from app.gui import TachoExplorer
 from tests.unit.dashboard_days import CARD_DATA, CLEAN_DAY, FLAGGED_DAY
+from tests.unit.gui_wait import wait_for_daily_summary  # noqa: E402
 
 pytestmark = pytest.mark.skipif(
     not __import__("os").environ.get("DISPLAY"), reason="needs a display")
@@ -53,7 +54,7 @@ def explorer():
 
 def _render_dashboard(app):
     app._show_daily_summary([FLAGGED_DAY, CLEAN_DAY], CARD_DATA)
-    app.update()
+    wait_for_daily_summary(app)
 
 
 def test_the_dashboard_binds_the_double_click(explorer):

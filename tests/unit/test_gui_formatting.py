@@ -8,6 +8,7 @@ pytest.importorskip("tkinter")
 import tkinter as tk
 
 from app.gui import DayDetailWindow, TachoExplorer, _changes_for_slot, _columns_for, fmt_val
+from tests.unit.gui_wait import draw_daily_summary_now  # noqa: E402
 
 
 def test_gui_scalar_formatting_matches_existing_display_output():
@@ -57,8 +58,7 @@ def test_dashboard_slot_view_keeps_slotless_changes():
         ],
     }]
 
-    app._show_daily_summary(activities, {"metadata": {"is_vu": True}},
-                            _fast_refresh=True)
+    draw_daily_summary_now(app, activities, {"metadata": {"is_vu": True}})
 
     assert not app._show_empty.called, "slotless day must not be treated as empty"
     _date_range, kpis, table_rows = captured[0][:3]
@@ -75,8 +75,7 @@ def _slot_view(activities, slot_label):
     captured = []
     app._update_dashboard_in_place = Mock(
         side_effect=lambda *a, **kw: captured.append(a))
-    app._show_daily_summary(activities, {"metadata": {"is_vu": True}},
-                            _fast_refresh=True)
+    draw_daily_summary_now(app, activities, {"metadata": {"is_vu": True}})
     return captured[0][2]  # table_rows
 
 
