@@ -3013,3 +3013,9 @@ msgstr "Umbral fijo de 90 km/h elegido por el programa; no es el límite de velo
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Velocidad ajustada en la última calibración; no es un límite de velocidad de la vía."
+
+msgid "Clear recent files"
+msgstr "Borrar archivos recientes"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "No se ha podido borrar la lista de archivos recientes: no se puede escribir el archivo de configuración."

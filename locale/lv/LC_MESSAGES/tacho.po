@@ -3015,3 +3015,9 @@ msgstr "Programmas izvēlēts fiksēts 90 km/h slieksnis; tas nav šā transport
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Pēdējā kalibrēšanā iestatītais ātrums; tas nav ceļa ātruma ierobežojums."
+
+msgid "Clear recent files"
+msgstr "Notīrīt nesenos failus"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Neseno failu sarakstu neizdevās notīrīt: iestatījumu failu nevar ierakstīt."

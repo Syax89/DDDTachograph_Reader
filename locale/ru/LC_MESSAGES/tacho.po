@@ -3015,3 +3015,9 @@ msgstr "Фиксированный порог 90 km/h, выбранный про
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Скорость, установленная при последней калибровке; это не ограничение скорости на дороге."
+
+msgid "Clear recent files"
+msgstr "Очистить недавние файлы"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Не удалось очистить список недавних файлов: файл настроек нельзя записать."

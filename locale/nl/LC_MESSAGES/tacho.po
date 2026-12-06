@@ -3013,3 +3013,9 @@ msgstr "Vaste drempel van 90 km/h gekozen door het programma; niet de snelheidsl
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Snelheid ingesteld bij de laatste kalibratie; geen snelheidslimiet van de weg."
+
+msgid "Clear recent files"
+msgstr "Recente bestanden wissen"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "De lijst met recente bestanden kon niet worden gewist: het instellingenbestand kan niet worden geschreven."

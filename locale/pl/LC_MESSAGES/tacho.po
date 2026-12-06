@@ -3015,3 +3015,9 @@ msgstr "Stały próg 90 km/h wybrany przez program; nie jest to limit prędkośc
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Prędkość ustawiona przy ostatniej kalibracji; nie jest to limit prędkości na drodze."
+
+msgid "Clear recent files"
+msgstr "Wyczyść ostatnie pliki"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Nie udało się wyczyścić listy ostatnich plików: nie można zapisać pliku ustawień."

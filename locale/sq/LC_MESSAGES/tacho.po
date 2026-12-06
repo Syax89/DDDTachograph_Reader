@@ -3013,3 +3013,9 @@ msgstr "Prag fiks prej 90 km/h i zgjedhur nga programi; nuk është kufiri i shp
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Shpejtësi e vendosur në kalibrimin e fundit; nuk është kufi shpejtësie i rrugës."
+
+msgid "Clear recent files"
+msgstr "Pastro skedarët e fundit"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Lista e skedarëve të fundit nuk mund të pastrohej: skedari i cilësimeve nuk mund të shkruhet."
