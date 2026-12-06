@@ -20,7 +20,7 @@ import pytest
 from core.analysis import regulation_561 as r561
 from core.analysis.regulation_561 import STATUS_INDETERMINATE, STATUS_INFRINGEMENT, analyse_result
 from tests.unit.test_regulation_561 import (
-    CROSSING_BEGIN, CROSSING_END, LEAD, MONDAY_2024_1258, OUT_END, SUNDAY_BEFORE, condition, cycle,
+    CROSSING_BEGIN, CROSSING_END, LEAD, MONDAY_2024_1258, OUT_END, SUNDAY_BEFORE, _fill, condition, cycle,
     day_cycle, duty, length, make_days,
 )
 
@@ -75,6 +75,10 @@ SCENARIOS = {
     "infringements_only": (_card(make_days(LEAD + [("DRIVE", 271)])), None, set()),
     "goods_transport": (_card(_weekly_interval()), "goods", set()),
     "passenger_transport": (_card(_two_reduced()), "passenger", set()),
+    # 20 h rest, 30 h unrecorded, 25 h rest: one 75 h rest, or 45 h + 29 h (art. 8(6), 8(9)).
+    "unrecorded_split": (_card(make_days(_fill(9 * 1440) + [("REST", 1200), ("UNKNOWN", 1800), ("REST", 1500)]
+                                         + _fill(5 * 1440 - 4500), pad="WORK")), "goods",
+                         {r561.REASON_UNRECORDED, r561.REASON_SPLIT_REST}),
     "five_crossing_interruptions": (
         _card(make_days(LEAD + duty(540) + [("REST", 220), ("DRIVE", 20)] * 5 + [("REST", 220)] + duty(540)
                         + [("REST", 3000)]),
