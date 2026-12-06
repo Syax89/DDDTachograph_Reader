@@ -15,7 +15,6 @@ from app.engine import TachoParser
 from core.utils.activity_stats import (
     compute_activity_totals,
     day_segments,
-    evaluate_driving_rules,
     recorded_until_seconds,
 )
 
@@ -44,12 +43,9 @@ def test_a_cut_inside_a_segment_splits_it():
     assert totals["DRIVE"] == 240 + 60 and totals["UNKNOWN"] == 12 * 60
 
 
-def test_segments_and_rules_follow_the_cut():
+def test_segments_follow_the_cut():
     segments = day_segments(DAY, 11 * 3600)["First"]
     assert segments[-1] == (11 * 3600, 86400, "UNKNOWN")
-    report = evaluate_driving_rules(DAY, 11 * 3600)
-    assert report.drive_min == 240
-    assert not report.flagged          # 17 h of driving without the cut
 
 
 def test_recorded_until_seconds_reads_the_day_record():

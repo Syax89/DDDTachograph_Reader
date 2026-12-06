@@ -86,7 +86,7 @@
 
 ## Regulations
 
-**EU 561/2006** — The main driving and rest time regulation (4.5h continuous driving limit, daily/weekly rest minimums). Background context: this project parses recorded activities, and computes per-day breaches of the two rules it models (`core/utils/activity_stats.evaluate_driving_rules`), but does **not** report them anywhere: every UI surface that could show a breach is behind `app.gui.SHOW_DRIVING_INFRACTIONS` (shipped off), and the exports carry no compliance verdict.
+**EU 561/2006** — The main driving and rest time regulation (4.5h continuous driving limit, daily/weekly rest minimums). The project's one analysis of it is `core/analysis/regulation_561.py`, used by the CLI (`--rules`), the exports and the Daily Activities dashboard (behind `app.gui.SHOW_DRIVING_INFRACTIONS`, shipped on). Its results are indicative, not a legal determination.
 
 ## Other Terms
 

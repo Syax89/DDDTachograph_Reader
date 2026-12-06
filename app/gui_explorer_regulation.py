@@ -39,6 +39,8 @@ from app.gui_base import (
 #: which it scrolls (the table keeps the rest of the window).
 PANEL_MIN_LINES = 3
 PANEL_MAX_LINES = 10
+#: The panel's height on a short window (compact KPI cards): it scrolls.
+PANEL_COMPACT_LINES = 2
 
 
 class RegulationMixin:
@@ -231,7 +233,14 @@ class RegulationMixin:
         # The headings' spacing is in pixels, so the height is measured in
         # pixels and rounded up to whole lines of the body font.
         lines = -(-int(pixels) // linespace)
-        text.configure(height=max(PANEL_MIN_LINES, min(PANEL_MAX_LINES, int(lines))))
+        if self.__dict__.get("_dashboard_compact"):
+            # A short window: the table keeps its rows, the panel scrolls.
+            low = high = PANEL_COMPACT_LINES
+        else:
+            low, high = PANEL_MIN_LINES, PANEL_MAX_LINES
+        height = max(low, min(high, int(lines)))
+        if int(text.cget("height")) != height:
+            text.configure(height=height)
 
     def _on_regulation_select(self, _event=None):
         """A row with results selected: the panel explains them."""

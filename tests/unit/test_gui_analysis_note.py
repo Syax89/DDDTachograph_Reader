@@ -152,7 +152,6 @@ def test_the_rule_per_surface():
     assert note_shown(DAILY_ACTIVITIES, report=analysed)
     assert not note_shown(DAILY_ACTIVITIES, report=None)
     assert not note_shown(DAILY_ACTIVITIES, report={"status": "not_applicable"})
-    assert note_shown(DAILY_ACTIVITIES, report=None, daily_rules=True)
     assert note_shown(DETAILED_SPEED)
     assert note_shown(SPEED_DAY)
     assert note_shown(SUMMARY, calibration=True)

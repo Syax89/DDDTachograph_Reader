@@ -95,4 +95,3 @@ def test_a_194_byte_cvc_on_c108_is_a_cvc_not_an_rsa_certificate(g2_identity):
     result = DeterministicParser().parse(data, is_vu=False)
 
     assert _formats(result) == ["CVC"]
-

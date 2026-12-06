@@ -13,7 +13,7 @@ The Daily Activities dashboard of a driver card shows the results of
   worker thread;
 * a vehicle-unit file gets the P5-15 sentence and no column;
 * the analysis runs on the load thread; the older per-day check
-  (``evaluate_driving_rules``) is not used;
+  (``evaluate_driving_rules``) is gone;
 * ``app.gui.SHOW_DRIVING_INFRACTIONS`` (shipped on) is the one switch;
 * the integrity warnings are not driving-time results: they stay either way.
 
@@ -279,13 +279,28 @@ def test_the_results_are_shipped_on():
     assert gui.SHOW_DRIVING_INFRACTIONS is True
 
 
-def test_the_old_per_day_check_is_not_used(explorer, monkeypatch):
-    """The window never calls ``evaluate_driving_rules`` (column or cards)."""
-    def refuse(*_args, **_kwargs):
-        raise AssertionError("the GUI must use core.analysis.regulation_561")
-    monkeypatch.setattr(gui, "evaluate_driving_rules", refuse)
+OLD_CHECK = ("evaluate_driving_rules", "_driving_rule_explanation", "DrivingRuleReport",
+             "DrivingRuleBreach", "DAILY_DRIVE_LIMIT_MIN", "CONTINUOUS_DRIVE_LIMIT_MIN",
+             "QUALIFYING_BREAK_MIN")
+OLD_MSGIDS = ("Daily driving {driven} \u2014 limit {limit}",
+              "Continuous driving {driven} without a {pause} min break \u2014 limit {limit}")
+
+
+def test_the_old_per_day_check_is_gone():
+    """P-5 replaced it: one 561 analysis (core.analysis.regulation_561), no second."""
+    import app.gui_base as gui_base
+    import app.gui_data as gui_data
     import core.utils.activity_stats as stats
-    monkeypatch.setattr(stats, "evaluate_driving_rules", refuse)
+    for module in (stats, gui, gui_base, gui_data):
+        left = [name for name in OLD_CHECK if hasattr(module, name)]
+        assert not left, f"{module.__name__}: {left}"
+    for po in sorted(Path(gui.__file__).parents[1].glob("locale/*/LC_MESSAGES/tacho.po")):
+        text = po.read_text(encoding="utf-8")
+        for msgid in OLD_MSGIDS:
+            assert f'msgid "{msgid}"' not in text, f"{po.parent.parent.name}: {msgid!r}"
+
+
+def test_the_window_uses_the_shared_analysis(explorer):
     _open_daily(explorer, _card(samples.FLEET_WEEK))
     assert reg.column_title() in explorer.table._cols
 
@@ -450,6 +465,56 @@ def test_a_result_on_a_missing_day_goes_to_the_row_before():
     assert placed == {"2024-01-05": [finding]}
     # Outside the table's days: another table's result (one per generation).
     assert reg.place([finding], {"2024-01-09", "2024-01-10"}) == {}
+
+
+GEN1_DAYS = {"2024-01-08", "2024-01-09", "2024-01-10"}
+GEN2_DAYS = {"2024-01-12", "2024-01-13"}
+
+
+def test_a_missing_day_between_the_generations_keeps_its_result():
+    """The day after the last Gen1 row and before the first Gen2 row is missing:
+    the result goes on the last Gen1 row, and on that table only."""
+    finding = {"rule": "daily_rest", "status": reg.INFRINGEMENT,
+               "start": "2024-01-11T02:00Z", "end": "2024-01-11T20:00Z"}
+    every = GEN1_DAYS | GEN2_DAYS
+    assert reg.place([finding], GEN1_DAYS, every) == {"2024-01-10": [finding]}
+    assert reg.place([finding], GEN2_DAYS, every) == {}
+
+
+@pytest.mark.parametrize(("end", "table"), [
+    ("2024-01-10T20:00Z", "gen1"), ("2024-01-12T20:00Z", "gen2"),
+    ("2024-01-13T20:00Z", "gen2"), ("2024-01-14T20:00Z", None),
+    ("2024-01-07T20:00Z", None),
+])
+def test_every_result_is_on_one_table_at_most(end, table):
+    finding = {"rule": "daily_rest", "status": reg.TO_BE_CHECKED,
+               "start": end[:11] + "02:00Z", "end": end}
+    every = GEN1_DAYS | GEN2_DAYS
+    found = {name: bool(reg.place([finding], days, every))
+             for name, days in (("gen1", GEN1_DAYS), ("gen2", GEN2_DAYS))}
+    assert found == {"gen1": table == "gen1", "gen2": table == "gen2"}
+
+
+def test_the_file_days_cover_every_generations_table():
+    data = {"activities": [{"date": "08/01/2024"}],
+            "generations": {"Generation 1": {"DriverActivityData": [{"date": "10/01/2024"}]},
+                            "Generation 2": {"Daily Activities": [{"date": "12/01/2024"}]},
+                            "Security": None}}
+    assert reg.file_days(data) == {"2024-01-08", "2024-01-10", "2024-01-12"}
+
+
+def test_the_dashboard_places_against_the_whole_file(explorer, monkeypatch):
+    calls = []
+    real = reg.place
+
+    def spy(findings, row_days, file_days=None):
+        calls.append((set(row_days), set(file_days or ())))
+        return real(findings, row_days, file_days)
+    monkeypatch.setattr(reg, "place", spy)
+    data = _card(samples.FLEET_WEEK)
+    _open_daily(explorer, data)
+    assert calls and calls[-1][1] == reg.file_days(data)
+    assert calls[-1][0] <= calls[-1][1]
 
 
 def test_the_last_day_of_a_period_ending_at_midnight_is_the_day_before():

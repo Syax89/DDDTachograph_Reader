@@ -1,5 +1,5 @@
 """Data preparation behind the GUI views: activity days, distances, totals,
-detailed-speed blocks, driver names per date, calibration and driving-rule text.
+detailed-speed blocks, driver names per date and calibration.
 
 Pure functions (no Tk), moved out of ``app/gui.py`` unchanged; ``app.gui``
 re-exports every name, so callers and tests that use ``app.gui.<name>`` are
@@ -7,8 +7,6 @@ unaffected.
 """
 
 from app.gui_day_detail import _activity_to_iso
-from app.i18n import _
-from core.utils.activity_stats import QUALIFYING_BREAK_MIN, RULE_CONTINUOUS_DRIVING, RULE_DAILY_DRIVING
 from datetime import datetime, timedelta, timezone
 
 
@@ -218,31 +216,6 @@ def _calibration_days_left(next_date, now=None):
 def _fmt_duration_minutes(mins):
     """Render a minute count as 'Xh Ym'."""
     return f"{mins // 60}h {mins % 60:02d}m"
-
-
-def _driving_rule_explanation(breaches):
-    """One tooltip line per broken driving-time rule, with the measured value.
-
-    The rules come from Regulation (EC) 561/2006 — art. 6(1) (daily driving)
-    and art. 7 (continuous driving) — see
-    :func:`core.utils.activity_stats.evaluate_driving_rules`. Each line states
-    what was measured and against which limit, in the same duration format the
-    Drive column uses, so the flag can be checked against the numbers on
-    screen instead of being taken on trust.
-    """
-    lines = []
-    for breach in breaches:
-        if breach.rule == RULE_DAILY_DRIVING:
-            lines.append(_("Daily driving {driven} \u2014 limit {limit}").format(
-                driven=_fmt_duration_minutes(breach.measured_min),
-                limit=_fmt_duration_minutes(breach.limit_min)))
-        elif breach.rule == RULE_CONTINUOUS_DRIVING:
-            lines.append(_("Continuous driving {driven} without a {pause} min "
-                           "break \u2014 limit {limit}").format(
-                driven=_fmt_duration_minutes(breach.measured_min),
-                pause=QUALIFYING_BREAK_MIN,
-                limit=_fmt_duration_minutes(breach.limit_min)))
-    return "\n".join(lines)
 
 
 def detailed_speed_by_day(data, on_progress=None):

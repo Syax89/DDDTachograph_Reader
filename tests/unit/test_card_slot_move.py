@@ -7,8 +7,7 @@ before the move were counted twice, once as activity in slot 1 and once as the
 UNKNOWN lead-in of slot 2, and a real day added up to 33 h 40.
 """
 from core.analysis.period_report import build_period_report
-from core.utils.activity_stats import (compute_activity_totals, day_segments,
-                                       evaluate_driving_rules)
+from core.utils.activity_stats import compute_activity_totals, day_segments
 from core.utils.report_format import build_monthly_activity_report
 
 
@@ -37,9 +36,7 @@ def test_the_vehicle_unit_reading_is_unchanged():
     assert set(day_segments(MOVED, one_driver=True)) == {"First"}
 
 
-def test_rules_and_reports_take_the_card_reading():
-    report = evaluate_driving_rules(MOVED, one_driver=True)
-    assert report.drive_min == 240
+def test_reports_take_the_card_reading():
     day = {"date": "04/07/2025", "changes": MOVED}
     headers, rows = build_monthly_activity_report([day], one_driver=True)
     assert rows[0][headers.index("Total (h)")] == "24:00"
