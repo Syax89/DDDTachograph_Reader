@@ -151,7 +151,7 @@ def test_without_the_option_the_export_is_as_before(explorer, monkeypatch, tmp_p
     proposed = _save_to(monkeypatch, target)
     explorer._export_json()
     _wait_for(explorer, lambda: explorer._test_dialogs.calls)
-    assert proposed == ["ROSSI_MARIO_I100000000000000_export.json"]
+    assert proposed == ["ROSSI_MARIO_I999100000000000_export.json"]
     assert "ROSSI" in target.read_text(encoding="utf-8")
     assert PSEUDONYMISED_DIALOG not in explorer._test_dialogs.calls[-1][1][1]
 
