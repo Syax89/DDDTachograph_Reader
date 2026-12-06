@@ -219,3 +219,12 @@ def test_only_the_c01_samples_folder_is_excepted(tmp_path):
     for rel in ("DDD/C01-X.ddd", "tests/c01/C01-X.ddd", "tests/c01/samples/sub/C01-X.ddd",
                 "tests/c01/samples/C01-Y.ddd", "tests/mock_data/C01-X.ddd"):
         assert not guard.reviewed_c01_sample(rel, manifest), rel
+
+
+def test_the_committed_c01_samples_pass_the_guard():
+    import json
+    manifest = json.loads((ROOT / "tests" / "c01" / "manifest.json").read_text("utf-8"))
+    files = [entry["file"] for entry in manifest["samples"]]
+    assert len(files) == 6
+    for name in files:
+        assert guard.reviewed_c01_sample("tests/c01/" + name)

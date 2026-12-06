@@ -1,0 +1,522 @@
+{
+ "plan": "C01",
+ "master": "3fa4759",
+ "description": "Anonymised derivatives of real downloads (DDD QA, reviewed before commit), re-signed with synthetic test chains. Not real verified files: 'Verified' only with the test roots in roots/<code>/, never with certs/.",
+ "anonymisation": {
+  "date_shift": "random per file, not published; a multiple of 7 days (weekday preserved)",
+  "odometer_offset": "random per file, not published",
+  "certificates": "DER/CVC value zeroed, headers kept; to be replaced by the test chain when signing",
+  "coordinates": "every position slot replaced by a synthetic South Atlantic track"
+ },
+ "signing": {
+  "vehicle_unit": "tests.unit.vu_crypto.resign (G1 RSA-1024 / G2 CVC P-256)",
+  "driver_card": "tests.unit.card_crypto.resign_card (G1 RSA-1024 / G2 CVC P-256)",
+  "replaced": "certificate records and signature records only; all other bytes as anonymised"
+ },
+ "samples": [
+  {
+   "code": "C01-G1-C1",
+   "generation": "G1 (Digital)",
+   "type": "driver_card",
+   "file": "samples/C01-G1-C1.ddd",
+   "structure_preserved": true,
+   "residual_check": "clean",
+   "counts": {
+    "text_replacements": 225,
+    "timestamps": 705,
+    "time_replacements": 800,
+    "coordinate_replacements": 0,
+    "odometer_replacements": 511,
+    "serial_replacements": 2,
+    "certificates_zeroed": 2
+   },
+   "coordinate_check": {
+    "by_type": {},
+    "records": {
+     "places": {
+      "records": 112,
+      "unchanged": 0
+     },
+     "gnss_ad_records": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "border_crossings": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "load_unload_records": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "gnss_places": {
+      "records": 0,
+      "unchanged": 0
+     }
+    },
+    "unchanged_fields": 0,
+    "same_value": 0
+   },
+   "field_check": {
+    "unexpected": 0
+   },
+   "odometer_check": {
+    "constant": true,
+    "unchanged": 0,
+    "distance_changed": 0,
+    "offset": "not published"
+   },
+   "date_check": {
+    "constant": true,
+    "weekday_preserved": true,
+    "unchanged": 0,
+    "shift": "not published"
+   },
+   "anonymised": true,
+   "bytes": 24859,
+   "sha256": "ac252aec41b38866bd50bde44442979b5a359f155fee5753d5a06e2d90238349",
+   "anonymised_sha256": "d4c90a98eeeb2b729573301299771de78cb43431b218224cc5faba2a44d67bcc",
+   "roots": "roots/C01-G1-C1",
+   "roots_files": [
+    "erca_root.bin",
+    "root.bin"
+   ],
+   "expected": {
+    "test_roots": {
+     "integrity_check": "Verified",
+     "verdict": "verified"
+    },
+    "default_roots": {
+     "integrity_check": "Invalid Certificate Chain",
+     "verdict": "corrupt"
+    }
+   }
+  },
+  {
+   "code": "C01-G1-V1",
+   "generation": "G1 (Digital)",
+   "type": "vehicle_unit",
+   "file": "samples/C01-G1-V1.ddd",
+   "structure_preserved": true,
+   "residual_check": "clean",
+   "counts": {
+    "text_replacements": 449,
+    "timestamps": 1675,
+    "time_replacements": 1976,
+    "coordinate_replacements": 0,
+    "odometer_replacements": 253,
+    "serial_replacements": 2,
+    "certificates_zeroed": 2
+   },
+   "coordinate_check": {
+    "by_type": {},
+    "records": {
+     "places": {
+      "records": 7,
+      "unchanged": 0
+     },
+     "gnss_ad_records": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "border_crossings": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "load_unload_records": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "gnss_places": {
+      "records": 0,
+      "unchanged": 0
+     }
+    },
+    "unchanged_fields": 0,
+    "same_value": 0
+   },
+   "field_check": {
+    "unexpected": 0
+   },
+   "odometer_check": {
+    "constant": true,
+    "unchanged": 0,
+    "distance_changed": 0,
+    "offset": "not published"
+   },
+   "date_check": {
+    "constant": true,
+    "weekday_preserved": true,
+    "unchanged": 0,
+    "shift": "not published"
+   },
+   "anonymised": true,
+   "bytes": 131676,
+   "sha256": "4cc6c62c6518047b1c0b365102af49fc3e5ad7d4e97002479e4b3bf72cda7eae",
+   "anonymised_sha256": "833c9128ad7223cdf5aec6b9ee75a85106ab3228079d9f3635ae1beda88add21",
+   "roots": "roots/C01-G1-V1",
+   "roots_files": [
+    "root.bin"
+   ],
+   "expected": {
+    "test_roots": {
+     "integrity_check": "Verified (G1 VU chain and TREP signatures)",
+     "verdict": "verified"
+    },
+    "default_roots": {
+     "integrity_check": "Invalid Certificate Chain",
+     "verdict": "corrupt"
+    }
+   }
+  },
+  {
+   "code": "C01-G2-C1",
+   "generation": "G2 (Smart)",
+   "type": "driver_card",
+   "file": "samples/C01-G2-C1.ddd",
+   "structure_preserved": true,
+   "residual_check": "clean",
+   "counts": {
+    "text_replacements": 685,
+    "timestamps": 1115,
+    "time_replacements": 2344,
+    "coordinate_replacements": 896,
+    "odometer_replacements": 1358,
+    "serial_replacements": 5,
+    "certificates_zeroed": 5
+   },
+   "coordinate_check": {
+    "by_type": {
+     "places": {
+      "original": 224,
+      "unchanged": 0
+     },
+     "gnss_ad_records": {
+      "original": 672,
+      "unchanged": 0
+     }
+    },
+    "records": {
+     "places": {
+      "records": 112,
+      "unchanged": 0
+     },
+     "gnss_ad_records": {
+      "records": 336,
+      "unchanged": 0
+     },
+     "border_crossings": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "load_unload_records": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "gnss_places": {
+      "records": 0,
+      "unchanged": 0
+     }
+    },
+    "unchanged_fields": 0,
+    "same_value": 0
+   },
+   "field_check": {
+    "unexpected": 0
+   },
+   "odometer_check": {
+    "constant": true,
+    "unchanged": 0,
+    "distance_changed": 0,
+    "offset": "not published"
+   },
+   "date_check": {
+    "constant": true,
+    "weekday_preserved": true,
+    "unchanged": 0,
+    "shift": "not published"
+   },
+   "anonymised": true,
+   "bytes": 67278,
+   "sha256": "452144fc9fac8fb571a946e72bb7ee134d90ca8b68e74fad5e845e4dfb95bd95",
+   "anonymised_sha256": "b4118a961743b8e69b0c0476c6ea6d4a4f9118ab5f0c1c02bd9cb06a8d4b8370",
+   "roots": "roots/C01-G2-C1",
+   "roots_files": [
+    "erca_root.bin",
+    "root.bin"
+   ],
+   "expected": {
+    "test_roots": {
+     "integrity_check": "Verified",
+     "verdict": "verified"
+    },
+    "default_roots": {
+     "integrity_check": "Unverified (CVC MSCA→Card ok, ERCA anchor failed)",
+     "verdict": "unverified"
+    }
+   }
+  },
+  {
+   "code": "C01-G2-V1",
+   "generation": "G2 (Smart)",
+   "type": "vehicle_unit",
+   "file": "samples/C01-G2-V1.ddd",
+   "structure_preserved": true,
+   "residual_check": "clean",
+   "counts": {
+    "text_replacements": 1667,
+    "timestamps": 1719,
+    "time_replacements": 2890,
+    "coordinate_replacements": 1418,
+    "odometer_replacements": 1453,
+    "serial_replacements": 24,
+    "certificates_zeroed": 2
+   },
+   "coordinate_check": {
+    "by_type": {
+     "places": {
+      "original": 1360,
+      "unchanged": 0
+     },
+     "gnss_ad_records": {
+      "original": 1476,
+      "unchanged": 0
+     }
+    },
+    "records": {
+     "places": {
+      "records": 340,
+      "unchanged": 0
+     },
+     "gnss_ad_records": {
+      "records": 369,
+      "unchanged": 0
+     },
+     "border_crossings": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "load_unload_records": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "gnss_places": {
+      "records": 0,
+      "unchanged": 0
+     }
+    },
+    "unchanged_fields": 0,
+    "same_value": 0
+   },
+   "field_check": {
+    "unexpected": 0
+   },
+   "odometer_check": {
+    "constant": true,
+    "unchanged": 0,
+    "distance_changed": 0,
+    "offset": "not published"
+   },
+   "date_check": {
+    "constant": true,
+    "weekday_preserved": true,
+    "unchanged": 0,
+    "shift": "not published"
+   },
+   "anonymised": true,
+   "bytes": 128767,
+   "sha256": "f7c3add79351622bf260e3268566be2c095ab9e12c83c8996ba1f2fa81224d95",
+   "anonymised_sha256": "f1471678e267b9f2c19953caff5324a77b492625e416507e9fdbe11e763fa3e3",
+   "roots": "roots/C01-G2-V1",
+   "roots_files": [
+    "test_erca_root.bin"
+   ],
+   "expected": {
+    "test_roots": {
+     "integrity_check": "Verified (VU Chain)",
+     "verdict": "verified"
+    },
+    "default_roots": {
+     "integrity_check": "Unverified (VU — TREP ok, no ERCA anchor)",
+     "verdict": "partial"
+    }
+   }
+  },
+  {
+   "code": "C01-G22-V1",
+   "generation": "G2.2 (Smart V2)",
+   "type": "vehicle_unit",
+   "file": "samples/C01-G22-V1.ddd",
+   "structure_preserved": true,
+   "residual_check": "clean",
+   "counts": {
+    "text_replacements": 278,
+    "timestamps": 1738,
+    "time_replacements": 1906,
+    "coordinate_replacements": 270,
+    "odometer_replacements": 217,
+    "serial_replacements": 17,
+    "certificates_zeroed": 2
+   },
+   "coordinate_check": {
+    "by_type": {
+     "places": {
+      "original": 268,
+      "unchanged": 0
+     },
+     "gnss_ad_records": {
+      "original": 220,
+      "unchanged": 0
+     },
+     "border_crossings": {
+      "original": 52,
+      "unchanged": 0
+     }
+    },
+    "records": {
+     "places": {
+      "records": 67,
+      "unchanged": 0
+     },
+     "gnss_ad_records": {
+      "records": 55,
+      "unchanged": 0
+     },
+     "border_crossings": {
+      "records": 13,
+      "unchanged": 0
+     },
+     "load_unload_records": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "gnss_places": {
+      "records": 0,
+      "unchanged": 0
+     }
+    },
+    "unchanged_fields": 0,
+    "same_value": 0
+   },
+   "field_check": {
+    "unexpected": 0
+   },
+   "odometer_check": {
+    "constant": true,
+    "unchanged": 0,
+    "distance_changed": 0,
+    "offset": "not published"
+   },
+   "date_check": {
+    "constant": true,
+    "weekday_preserved": true,
+    "unchanged": 0,
+    "shift": "not published"
+   },
+   "anonymised": true,
+   "bytes": 112402,
+   "sha256": "0cd7b33e09fd5a25ce0d12b445fb94c1250a561c3ada9b151cfadb41ca451817",
+   "anonymised_sha256": "a20b0486de610ee2a236d609bd7213c663a397587097cdabf39dc5288f78fd06",
+   "roots": "roots/C01-G22-V1",
+   "roots_files": [
+    "test_erca_root.bin"
+   ],
+   "expected": {
+    "test_roots": {
+     "integrity_check": "Verified (VU Chain)",
+     "verdict": "verified"
+    },
+    "default_roots": {
+     "integrity_check": "Unverified (VU — TREP ok, no ERCA anchor)",
+     "verdict": "partial"
+    }
+   }
+  },
+  {
+   "code": "C01-G22-V2",
+   "generation": "G2.2 (Smart V2)",
+   "type": "vehicle_unit",
+   "file": "samples/C01-G22-V2.ddd",
+   "structure_preserved": true,
+   "residual_check": "clean",
+   "counts": {
+    "text_replacements": 74,
+    "timestamps": 624,
+    "time_replacements": 701,
+    "coordinate_replacements": 22,
+    "odometer_replacements": 80,
+    "serial_replacements": 22,
+    "certificates_zeroed": 2
+   },
+   "coordinate_check": {
+    "by_type": {
+     "places": {
+      "original": 40,
+      "unchanged": 0
+     },
+     "gnss_ad_records": {
+      "original": 4,
+      "unchanged": 0
+     }
+    },
+    "records": {
+     "places": {
+      "records": 10,
+      "unchanged": 0
+     },
+     "gnss_ad_records": {
+      "records": 1,
+      "unchanged": 0
+     },
+     "border_crossings": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "load_unload_records": {
+      "records": 0,
+      "unchanged": 0
+     },
+     "gnss_places": {
+      "records": 0,
+      "unchanged": 0
+     }
+    },
+    "unchanged_fields": 0,
+    "same_value": 0
+   },
+   "field_check": {
+    "unexpected": 0
+   },
+   "odometer_check": {
+    "constant": true,
+    "unchanged": 0,
+    "distance_changed": 0,
+    "offset": "not published"
+   },
+   "date_check": {
+    "constant": true,
+    "weekday_preserved": true,
+    "unchanged": 0,
+    "shift": "not published"
+   },
+   "anonymised": true,
+   "bytes": 45290,
+   "sha256": "00dee174d353053ade1f09dc63c3fc36e58474ac8ef4c2d05ad4c522f8b6c903",
+   "anonymised_sha256": "c819dfcea455f893805631f0ccc1d0ba9118130c446e17a7b41a45d615c6428c",
+   "roots": "roots/C01-G22-V2",
+   "roots_files": [
+    "test_erca_root.bin"
+   ],
+   "expected": {
+    "test_roots": {
+     "integrity_check": "Verified (VU Chain)",
+     "verdict": "verified"
+    },
+    "default_roots": {
+     "integrity_check": "Unverified (VU — TREP ok, no ERCA anchor)",
+     "verdict": "partial"
+    }
+   }
+  }
+ ]
+}
