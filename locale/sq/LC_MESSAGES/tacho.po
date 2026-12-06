@@ -2796,3 +2796,189 @@ msgstr "Nënshkrimet u verifikuan"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Kontroll teknik, jo verifikim zyrtar; revokimi i certifikatave nuk kontrollohet."
+
+msgid "Reg. 561/2006"
+msgstr "Rregullorja 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Shkelje · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Për verifikim · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Rregullorja 561/2006 · shkelje"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Rregullorja 561/2006 · për verifikim"
+
+msgid "{n} infringement"
+msgstr "{n} shkelje"
+
+msgid "{n} infringements"
+msgstr "{n} shkelje"
+
+msgid "{n} to be checked"
+msgstr "{n} për verifikim"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Vetëm treguese; nuk është përcaktim ligjor."
+
+msgid "break"
+msgstr "pauzë"
+
+msgid "daily driving"
+msgstr "drejtim ditor"
+
+msgid "10 h driving days"
+msgstr "ditë drejtimi 10 orë"
+
+msgid "weekly driving"
+msgstr "drejtim javor"
+
+msgid "driving over two weeks"
+msgstr "drejtim në dy javë"
+
+msgid "daily rest"
+msgstr "pushim ditor"
+
+msgid "reduced daily rests"
+msgstr "pushime ditore të reduktuara"
+
+msgid "weekly rest"
+msgstr "pushim javor"
+
+msgid "weekly rests over two weeks"
+msgstr "pushime javore në dy javë"
+
+msgid "Break after 4h30 of driving"
+msgstr "Pauzë pas 4 orë 30 min drejtimi"
+
+msgid "Daily driving time"
+msgstr "Koha ditore e drejtimit"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Ditë drejtimi të zgjatura (10 orë) në javë"
+
+msgid "Weekly driving time"
+msgstr "Koha javore e drejtimit"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Koha e drejtimit në dy javë të njëpasnjëshme"
+
+msgid "Daily rest within 24 hours"
+msgstr "Pushimi ditor brenda 24 orëve"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Pushime ditore të reduktuara ndërmjet pushimeve javore"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Pushimi javor brenda gjashtë periudhave 24-orëshe"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Pushimet javore në dy javë të njëpasnjëshme"
+
+msgid "Art. 7"
+msgstr "neni 7"
+
+msgid "Art. 6(1)"
+msgstr "neni 6, par. 1"
+
+msgid "Art. 6(2)"
+msgstr "neni 6, par. 2"
+
+msgid "Art. 6(3)"
+msgstr "neni 6, par. 3"
+
+msgid "Art. 8(1)-(2)"
+msgstr "neni 8, par. 1 dhe 2"
+
+msgid "Art. 8(4)"
+msgstr "neni 8, par. 4"
+
+msgid "Art. 8(6)"
+msgstr "neni 8, par. 6"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "neni 8, par. 6 dhe 9"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Për verifikim (rezultat i papërcaktuar) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Shkelje — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Regjistruar: {measured}. Kufiri: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Pushimi më i gjatë në intervalin kohor: {measured}. Minimumi: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Pushimet javore në dy javët: {measured}. Kërkohen dy pushime javore të rregullta, ose një i rregullt dhe një i reduktuar prej të paktën 24 orësh."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Periudhë pa regjistrime: {duration} (karta nuk ishte e vendosur ose mungojnë ditë). Nëse drejtuesi ka pushuar gjatë asaj kohe, rregulla respektohet; përndryshe jo. Të dhënat e kartës nuk mund ta përcaktojnë këtë: kontrolloni me prova të tjera (për shembull një regjistrim manual ose deklaratën e drejtuesit)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Periudhë pa regjistrime: {duration} (karta nuk ishte e vendosur ose mungojnë ditë). Nëse drejtuesi ka pushuar gjatë asaj kohe, pushimi është i mjaftueshëm; përndryshe jo. Të dhënat e kartës nuk mund ta përcaktojnë këtë: kontrolloni me prova të tjera (për shembull një regjistrim manual ose deklaratën e drejtuesit)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Rezultati varet nga mënyra si lexohet periudha pa regjistrime ({duration}): e lexuar si pushim, jep këtë rezultat; e lexuar si veprimtari tjetër, jo. Të dhënat e kartës nuk mund ta përcaktojnë këtë: kontrolloni me prova të tjera."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Në këtë periudhë është regjistruar drejtim me një drejtues të dytë (regjimi i ekuipazhit). Rregullat për dy drejtues nuk vlerësohen nga ky program: kontrolloni rezultatin sipas tyre."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Është regjistruar drejtim jashtë fushës së zbatimit të Rregullores (OUT). Nuk është kohë drejtimi; karta nuk regjistron nëse llogaritet si punë tjetër apo si kohë e lirë. Kontrolloni çfarë udhëtimi ishte."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Është regjistruar një kalim me traget ose me tren. Një pushim ditor i rregullt (ose një pushim javor i reduktuar) i bërë në bord mund të ndërpritet jo më shumë se dy herë, gjithsej për 1 orë, nëse drejtuesi ka akses në një kabinë fjetjeje, shtrat ose kuçetë; një pushim javor i rregullt vetëm gjatë një kalimi prej 8 orësh ose më shumë me kabinë fjetjeje. Karta nuk e regjistron këtë. Kontrolloni dokumentet e kalimit."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Në një shërbim të rastit për pasagjerë, pauza mund të ndahet në dy pauza prej të paktën 15 min secila, gjithsej 45 min (nga 22 maji 2024). Karta nuk regjistron llojin e shërbimit: nëse ishte një shërbim i tillë, pauza mund të jetë në rregull."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Në një shërbim të vetëm të rastit për pasagjerë prej të paktën 6 periudhash të njëpasnjëshme 24-orëshe, pushimi ditor mund të bëhet brenda 25 orëve në vend të 24, një herë (dy herë në një shërbim prej të paktën 8 periudhash të njëpasnjëshme 24-orëshe), kur drejtimi i asaj dite nuk i kalon 7 orë (nga 22 maji 2024). Karta nuk regjistron llojin e shërbimit as kohëzgjatjen e tij."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Në transportin ndërkombëtar të mallrave mund të bëhen dy pushime javore të reduktuara radhazi, nëse fillojnë jashtë si Shtetit Anëtar ku është themeluar punëdhënësi, ashtu edhe vendit të banimit të drejtuesit; asnjë periudhë katërjavore në skedar nuk e shkel kushtin e katër javëve. Karta nuk regjistron se ku janë bërë pushimet as llojin e transportit, dhe kompensimi i reduktimeve nuk kontrollohet."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Në një shërbim të vetëm të rastit për pasagjerë, pushimi javor mund të shtyhet deri në 12 periudha të njëpasnjëshme 24-orëshe pas një pushimi javor të rregullt, me kushte që karta nuk i regjistron."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Kohët e drejtimit dhe të pushimit analizohen vetëm për shkarkimet e kartës së drejtuesit."
+
+msgid "Transport type:"
+msgstr "Lloji i transportit:"
+
+msgid "Goods"
+msgstr "Mallra"
+
+msgid "Passengers"
+msgstr "Pasagjerë"
+
+msgid "Not specified"
+msgstr "E papërcaktuar"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Karta nuk regjistron llojin e transportit. Zgjedhja e tij vetëm përjashton derogimet e sektorit tjetër; nuk provon se zbatohet ndonjë derogim."
+
+msgid "{hours} h"
+msgstr "{hours} orë"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} orë {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"

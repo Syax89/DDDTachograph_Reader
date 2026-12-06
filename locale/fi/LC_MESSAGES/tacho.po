@@ -2796,3 +2796,189 @@ msgstr "Allekirjoitukset varmennettu"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Tekninen tarkistus, ei virallinen todentaminen; varmenteiden peruutusta ei tarkisteta."
+
+msgid "Reg. 561/2006"
+msgstr "Asetus 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Rikkomus · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Tarkistettava · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Asetus 561/2006 · rikkomukset"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Asetus 561/2006 · tarkistettavat"
+
+msgid "{n} infringement"
+msgstr "{n} rikkomus"
+
+msgid "{n} infringements"
+msgstr "{n} rikkomusta"
+
+msgid "{n} to be checked"
+msgstr "Tarkistettavia: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Vain ohjeellinen; ei oikeudellinen ratkaisu."
+
+msgid "break"
+msgstr "tauko"
+
+msgid "daily driving"
+msgstr "vuorokautinen ajo"
+
+msgid "10 h driving days"
+msgstr "10 h:n ajopäivät"
+
+msgid "weekly driving"
+msgstr "viikoittainen ajo"
+
+msgid "driving over two weeks"
+msgstr "ajo kahden viikon aikana"
+
+msgid "daily rest"
+msgstr "vuorokautinen lepo"
+
+msgid "reduced daily rests"
+msgstr "lyhennetyt vuorokautiset lepoajat"
+
+msgid "weekly rest"
+msgstr "viikoittainen lepo"
+
+msgid "weekly rests over two weeks"
+msgstr "viikoittaiset lepoajat kahden viikon aikana"
+
+msgid "Break after 4h30 of driving"
+msgstr "Tauko 4 h 30 min:n ajon jälkeen"
+
+msgid "Daily driving time"
+msgstr "Vuorokautinen ajoaika"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Pidennetyt (10 h) ajopäivät viikossa"
+
+msgid "Weekly driving time"
+msgstr "Viikoittainen ajoaika"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Ajoaika kahden peräkkäisen viikon aikana"
+
+msgid "Daily rest within 24 hours"
+msgstr "Vuorokautinen lepoaika 24 tunnin kuluessa"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Lyhennetyt vuorokautiset lepoajat kahden viikoittaisen lepoajan välillä"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Viikoittainen lepoaika kuuden 24 tunnin jakson kuluessa"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Viikoittaiset lepoajat kahden peräkkäisen viikon aikana"
+
+msgid "Art. 7"
+msgstr "7 art."
+
+msgid "Art. 6(1)"
+msgstr "6 art. 1 kohta"
+
+msgid "Art. 6(2)"
+msgstr "6 art. 2 kohta"
+
+msgid "Art. 6(3)"
+msgstr "6 art. 3 kohta"
+
+msgid "Art. 8(1)-(2)"
+msgstr "8 art. 1 ja 2 kohta"
+
+msgid "Art. 8(4)"
+msgstr "8 art. 4 kohta"
+
+msgid "Art. 8(6)"
+msgstr "8 art. 6 kohta"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "8 art. 6 ja 9 kohta"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Tarkistettava (määrittämätön tulos) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Rikkomus — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Tallennettu: {measured}. Raja: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Pisin lepo tarkastelujaksolla: {measured}. Vähintään: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Viikoittaiset lepoajat kahden viikon aikana: {measured}. Vaaditaan kaksi säännöllistä viikoittaista lepoaikaa tai yksi säännöllinen ja yksi vähintään 24 h:n lyhennetty."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos kuljettaja lepäsi tuona aikana, sääntöä on noudatettu; muuten ei. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos kuljettaja lepäsi tuona aikana, lepoaika riittää; muuten ei. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Tulos riippuu siitä, miten {duration} ilman tallennuksia tulkitaan: lepona tulkittuna se antaa tämän tuloksen, muuna toimintana tulkittuna ei. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Tällä jaksolla on tallennettu ajoa toisen kuljettajan kanssa (monimiehitys). Tämä ohjelma ei arvioi kahden kuljettajan sääntöjä: tarkista tulos niiden perusteella."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Asetuksen soveltamisalan ulkopuolista ajoa (OUT) on tallennettu. Se ei ole ajoaikaa; sitä, lasketaanko se muuksi työksi vai vapaa-ajaksi, ei tallenneta. Tarkista, mistä matkasta oli kyse."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Lautta- tai junamatka on tallennettu. Lautalla tai junassa pidettävä säännöllinen vuorokautinen lepoaika (tai lyhennetty viikoittainen lepoaika) voidaan keskeyttää enintään kaksi kertaa, yhteensä 1 tunnin ajaksi, jos kuljettajalla on käytettävissään lepohytti, vuode tai makuusija; säännöllinen viikoittainen lepoaika vain vähintään 8 tunnin matkalla, jolla on käytettävissä lepohytti. Kortti ei tallenna tätä. Tarkista matkan asiakirjat."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Satunnaisessa henkilöliikenteessä tauko voidaan jakaa kahteen vähintään 15 min:n taukoon, yhteensä 45 min (22. toukokuuta 2024 alkaen). Kortti ei tallenna liikenteen tyyppiä: jos kyse oli tällaisesta liikenteestä, tauko voi olla sääntöjen mukainen."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Yksittäisessä satunnaisessa henkilöliikennepalvelussa, joka kestää vähintään 6 peräkkäistä 24 tunnin jaksoa, vuorokautinen lepoaika voidaan pitää 25 tunnin kuluessa 24 tunnin sijaan kerran (kahdesti palvelussa, joka kestää vähintään 8 peräkkäistä 24 tunnin jaksoa), kun kyseisen päivän ajoaika on enintään 7 h (22. toukokuuta 2024 alkaen). Kortti ei tallenna palvelun tyyppiä eikä sen kestoa."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Kansainvälisessä tavaraliikenteessä voidaan pitää kaksi peräkkäistä lyhennettyä viikoittaista lepoaikaa, jos ne alkavat sekä työnantajan sijoittautumisjäsenvaltion että kuljettajan asuinmaan ulkopuolella; mikään tiedoston neljän viikon jakso ei riko neljän viikon ehtoa. Kortti ei tallenna, missä lepoajat pidettiin, eikä kuljetuksen tyyppiä, eikä lyhennysten korvaamista tarkisteta."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Yksittäisessä satunnaisessa henkilöliikennepalvelussa viikoittaista lepoaikaa voidaan lykätä enintään 12 peräkkäisen 24 tunnin jakson ajan säännöllisen viikoittaisen lepoajan jälkeen edellytyksin, joita kortti ei tallenna."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Ajo- ja lepoaikoja analysoidaan vain kuljettajakortilta ladatuista tiedoista."
+
+msgid "Transport type:"
+msgstr "Kuljetuksen tyyppi:"
+
+msgid "Goods"
+msgstr "Tavaraliikenne"
+
+msgid "Passengers"
+msgstr "Henkilöliikenne"
+
+msgid "Not specified"
+msgstr "Ei määritetty"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Kortti ei tallenna kuljetuksen tyyppiä. Valinta sulkee pois vain toisen alan poikkeukset; se ei osoita, että jokin poikkeus soveltuu."
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"

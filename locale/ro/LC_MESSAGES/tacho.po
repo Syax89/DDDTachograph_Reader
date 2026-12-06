@@ -2796,3 +2796,189 @@ msgstr "Semnături verificate"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Verificare tehnică, nu verificare oficială; revocarea certificatelor nu este verificată."
+
+msgid "Reg. 561/2006"
+msgstr "Reg. 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Încălcare · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "De verificat · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Reg. 561/2006 · încălcări"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Reg. 561/2006 · de verificat"
+
+msgid "{n} infringement"
+msgstr "{n} încălcare"
+
+msgid "{n} infringements"
+msgstr "Încălcări: {n}"
+
+msgid "{n} to be checked"
+msgstr "De verificat: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Doar orientativ; nu este o constatare juridică."
+
+msgid "break"
+msgstr "pauză"
+
+msgid "daily driving"
+msgstr "conducere zilnică"
+
+msgid "10 h driving days"
+msgstr "zile de conducere de 10 h"
+
+msgid "weekly driving"
+msgstr "conducere săptămânală"
+
+msgid "driving over two weeks"
+msgstr "conducere în două săptămâni"
+
+msgid "daily rest"
+msgstr "repaus zilnic"
+
+msgid "reduced daily rests"
+msgstr "repausuri zilnice reduse"
+
+msgid "weekly rest"
+msgstr "repaus săptămânal"
+
+msgid "weekly rests over two weeks"
+msgstr "repausuri săptămânale în două săptămâni"
+
+msgid "Break after 4h30 of driving"
+msgstr "Pauză după 4 h 30 min de conducere"
+
+msgid "Daily driving time"
+msgstr "Durata zilnică de conducere"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Zile de conducere prelungite (10 h) pe săptămână"
+
+msgid "Weekly driving time"
+msgstr "Durata săptămânală de conducere"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Durata de conducere în două săptămâni consecutive"
+
+msgid "Daily rest within 24 hours"
+msgstr "Repaus zilnic în interval de 24 de ore"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Repausuri zilnice reduse între repausurile săptămânale"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Repaus săptămânal în interval de șase perioade de 24 de ore"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Repausuri săptămânale în două săptămâni consecutive"
+
+msgid "Art. 7"
+msgstr "art. 7"
+
+msgid "Art. 6(1)"
+msgstr "art. 6 alin. (1)"
+
+msgid "Art. 6(2)"
+msgstr "art. 6 alin. (2)"
+
+msgid "Art. 6(3)"
+msgstr "art. 6 alin. (3)"
+
+msgid "Art. 8(1)-(2)"
+msgstr "art. 8 alin. (1) și (2)"
+
+msgid "Art. 8(4)"
+msgstr "art. 8 alin. (4)"
+
+msgid "Art. 8(6)"
+msgstr "art. 8 alin. (6)"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "art. 8 alin. (6) și (9)"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "De verificat (rezultat nedeterminat) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Încălcare — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Înregistrat: {measured}. Limită: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Cel mai lung repaus din interval: {measured}. Minim: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Repausuri săptămânale în cele două săptămâni: {measured}. Necesar: două perioade de repaus săptămânal normale sau una normală și una redusă de cel puțin 24 de ore."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} fără înregistrări (card neintrodus sau zile lipsă). Dacă în acest timp conducătorul auto s-a odihnit, regula este respectată; altfel, nu. Datele de pe card nu permit stabilirea acestui lucru: verificați cu alte dovezi (de exemplu, o introducere manuală sau declarația conducătorului auto)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} fără înregistrări (card neintrodus sau zile lipsă). Dacă în acest timp conducătorul auto s-a odihnit, repausul este suficient; altfel, nu. Datele de pe card nu permit stabilirea acestui lucru: verificați cu alte dovezi (de exemplu, o introducere manuală sau declarația conducătorului auto)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Rezultatul depinde de modul în care sunt interpretate {duration} fără înregistrări: considerate repaus, dau acest rezultat; considerate altă activitate, nu. Datele de pe card nu permit stabilirea acestui lucru: verificați cu alte dovezi."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "În această perioadă s-a înregistrat conducere cu un al doilea conducător auto (conducere în echipaj). Regulile pentru doi conducători auto nu sunt evaluate de acest program: verificați rezultatul în raport cu acestea."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "S-a înregistrat conducere în afara domeniului de aplicare al Regulamentului (OUT). Nu este durată de conducere; nu se înregistrează dacă se socotește drept altă muncă sau drept timp liber. Verificați ce fel de deplasare a fost."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "S-a înregistrat o traversare cu feribotul sau cu trenul. O perioadă de repaus zilnic normală (sau o perioadă de repaus săptămânal redusă) efectuată la bord poate fi întreruptă de cel mult două ori, cu o durată totală de 1 oră, dacă conducătorul auto are acces la o cabină de dormit, un pat sau o cușetă; o perioadă de repaus săptămânal normală, doar la o traversare de cel puțin 8 ore cu cabină de dormit. Cardul nu înregistrează acest lucru. Verificați documentele traversării."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Într-un serviciu ocazional de transport de călători, pauza poate fi împărțită în două pauze de cel puțin 15 min fiecare, 45 min în total (începând cu 22 mai 2024). Cardul nu înregistrează tipul serviciului: dacă a fost un astfel de serviciu, pauza poate fi conformă."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "În cadrul unui singur serviciu ocazional de transport de călători de cel puțin 6 perioade consecutive de 24 de ore, perioada de repaus zilnic poate fi efectuată în interval de 25 de ore în loc de 24, o dată (de două ori într-un serviciu de cel puțin 8 perioade consecutive de 24 de ore), atunci când durata de conducere din ziua respectivă este de cel mult 7 ore (începând cu 22 mai 2024). Cardul nu înregistrează tipul serviciului și nici durata acestuia."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "În transportul internațional de mărfuri pot fi efectuate două perioade de repaus săptămânal reduse consecutive dacă încep în afara statului membru de stabilire al angajatorului și în afara țării de reședință a conducătorului auto; nicio perioadă de patru săptămâni din fișier nu încalcă condiția privind cele patru săptămâni. Cardul nu înregistrează unde au fost efectuate perioadele de repaus și nici tipul de transport, iar compensarea reducerilor nu este verificată."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "În cadrul unui singur serviciu ocazional de transport de călători, perioada de repaus săptămânal poate fi amânată cu cel mult 12 perioade consecutive de 24 de ore după o perioadă de repaus săptămânal normală, în condiții pe care cardul nu le înregistrează."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Duratele de conducere și de repaus sunt analizate numai pentru descărcările de pe cardul de conducător."
+
+msgid "Transport type:"
+msgstr "Tip de transport:"
+
+msgid "Goods"
+msgstr "Mărfuri"
+
+msgid "Passengers"
+msgstr "Călători"
+
+msgid "Not specified"
+msgstr "Nespecificat"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Cardul nu înregistrează tipul de transport. Alegerea lui elimină doar derogările celuilalt sector; nu dovedește că se aplică o derogare."
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"

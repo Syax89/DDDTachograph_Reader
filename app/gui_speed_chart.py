@@ -111,8 +111,16 @@ def _kpi_card(parent, caption, value, colour):
                     highlightthickness=_KPI_CARD_BORDER,
                     padx=_KPI_CARD_PADX, pady=_KPI_CARD_PADY)
     caption_lbl = tk.Label(card, text=caption, font=FONT_SMALL, fg=TEXT_LABEL,
-                           bg=SURFACE_RAISED, anchor=tk.W)
+                           bg=SURFACE_RAISED, anchor=tk.W, justify=tk.LEFT)
     caption_lbl.pack(anchor=tk.W)
+
+    # A caption longer than its card (a narrow window, a long language) wraps
+    # inside the card instead of being cut at its edge.
+    def wrap(event):
+        free = event.width - 2 * (_KPI_CARD_PADX + _KPI_CARD_BORDER)
+        if free > 0 and caption_lbl.cget("wraplength") != free:
+            caption_lbl.configure(wraplength=free)
+    card.bind("<Configure>", wrap, add="+")
     value_lbl = tk.Label(card, text=value, font=FONT_KPI_VALUE, fg=colour,
                          bg=SURFACE_RAISED, anchor=tk.W)
     value_lbl.pack(anchor=tk.W)

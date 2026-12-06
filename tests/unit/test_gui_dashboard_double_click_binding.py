@@ -18,7 +18,7 @@ import tkinter as tk
 
 import app.gui as gui
 from app.gui import TachoExplorer
-from tests.unit.test_gui_driving_rules import CARD_DATA, CLEAN_DAY, FLAGGED_DAY
+from tests.unit.dashboard_days import CARD_DATA, CLEAN_DAY, FLAGGED_DAY
 
 pytestmark = pytest.mark.skipif(
     not __import__("os").environ.get("DISPLAY"), reason="needs a display")

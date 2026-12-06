@@ -9,7 +9,7 @@ Driver/Cardholder and Vehicle sections use), and points ``_auto_select_iid`` at
 it for cards and VUs alike.
 
 What is pinned here, against a real ``TachoExplorer`` (skipped cleanly when no
-display is available, the same pattern as ``test_gui_driving_rules.py``):
+display is available, the same pattern as ``test_gui_regulation_561.py``):
 
 * the node is first, keeps the summary renderer, and is what a parse selects;
 * its rows carry the file period and the activity totals — the totals are
