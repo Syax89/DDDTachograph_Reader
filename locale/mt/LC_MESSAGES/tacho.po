@@ -3051,3 +3051,12 @@ msgstr "Il-programm ma jivvalutax il-punti ta' hawn taħt."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Il-programm jivverifika l-limiti tas-sewqan u tal-mistrieħ tar-Regolament (KE) Nru 561/2006 fuq id-data rreġistrata fil-karta tas-sewwieq. Fejn wieħed mill-punti ta' hawn taħt jista' jbiddel riżultat, ir-riżultat jintwera bħala “Għall-verifika”, mhux bħala ksur."
+
+msgid "Pseudonymise personal data"
+msgstr "Agħmel id-dejta personali psewdonimizzata"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Il-fajl huwa psewdonimizzat, mhux anonimizzat: l-ismijiet, in-numri tal-karti, in-numri tar-reġistrazzjoni, il-VIN u n-numri tas-serje ġew sostitwiti b'valuri temporanji, iżda d-dati u l-attivitajiet xorta jistgħu jidentifikaw persuna."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "L-esportazzjoni psewdonimizzata ma nkitbitx: valur personali ma setax jiġi sostitwit. L-ebda fajl ma ġie ssejvjat."

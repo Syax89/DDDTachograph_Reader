@@ -3049,3 +3049,12 @@ msgstr "Праграма не ацэньвае пералічаныя ніжэй
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Праграма правярае межы кіравання і адпачынку паводле Рэгламенту (ЕС) № 561/2006 на аснове даных, запісаных на картцы кіроўцы. Калі адзін з пералічаных ніжэй пунктаў можа змяніць вынік, вынік паказваецца як «Патрабуе праверкі», а не як парушэнне."
+
+msgid "Pseudonymise personal data"
+msgstr "Псеўданімізаваць асабістыя даныя"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Файл псеўданімізаваны, а не ананімізаваны: імёны, нумары картак, нумарныя знакі, VIN і серыйныя нумары заменены на запаўняльнікі, але даты і дзейнасць усё яшчэ могуць ідэнтыфікаваць чалавека."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Псеўданімізаваны экспарт не запісаны: не ўдалося замяніць асабістае значэнне. Файл не захаваны."

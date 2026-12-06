@@ -30,7 +30,7 @@ The packaged builds also answer `--version` (on Linux:
 | Control | Action |
 |---------|--------|
 | **Open DDD file** | Opens a file dialog to select a `.ddd` file |
-| **Export** | Drop-down menu: PDF (.pdf), Excel (.xlsx), CSV (.csv), JSON (.json) |
+| **Export** | Drop-down menu: *Pseudonymise personal data*, PDF (.pdf), Excel (.xlsx), CSV (.csv), JSON (.json), GPX (.gpx), KML (.kml) |
 | **Language** (globe) | Shows the active language; opens the language menu (see [Languages](#languages)) |
 | **Help** | Opens the Help window with the **Legal notice** and the project's links (Windows and Linux only — on macOS it is a menu, see [Help and About](#help-and-about)) |
 | File label | Name of the currently loaded file |
@@ -348,3 +348,9 @@ location, and the file is produced; the previously loaded file stays exportable
 even after a failed re-open. For details on each format — including the row
 limits, the typed-cell rules and what each format is best at — see the
 [Export Guide](export_guide.md).
+
+**Pseudonymise personal data**, the first entry of the menu, makes PDF, Excel,
+CSV and JSON replace names, card numbers, plates, VINs and serial numbers with
+placeholders and leave out the birth date, addresses and GNSS positions (GPX
+and KML are greyed out meanwhile). It is a pseudonymisation, not an
+anonymisation: see [Pseudonymised Export](export_guide.md#pseudonymised-export).

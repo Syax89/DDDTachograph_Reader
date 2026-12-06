@@ -3047,3 +3047,12 @@ msgstr "Forritið metur ekki atriðin hér að neðan."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Forritið athugar mörk aksturs og hvíldar samkvæmt reglugerð (EB) nr. 561/2006 í gögnum sem skráð eru á ökumannskortið. Ef eitthvert atriðanna hér að neðan gæti breytt niðurstöðu er niðurstaðan sýnd sem „Þarf að athuga“, ekki sem brot."
+
+msgid "Pseudonymise personal data"
+msgstr "Gera persónuupplýsingar að gerviauðkennum"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Skráin er gerviauðkennd, ekki nafnlaus: nöfnum, kortanúmerum, skráningarnúmerum, VIN og raðnúmerum hefur verið skipt út fyrir staðgengla, en dagsetningar og athafnir geta samt borið kennsl á einstakling."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Gerviauðkennda útflutningurinn var ekki skrifaður: ekki tókst að skipta út persónulegu gildi. Engin skrá var vistuð."

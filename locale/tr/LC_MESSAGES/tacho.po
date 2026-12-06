@@ -3047,3 +3047,12 @@ msgstr "Program aşağıdaki noktaları değerlendirmez."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Program, sürücü kartına kaydedilen veriler üzerinde (AT) 561/2006 sayılı Tüzüğün sürüş ve dinlenme sınırlarını kontrol eder. Aşağıdaki noktalardan biri bir sonucu değiştirebilecekse, sonuç ihlal olarak değil, “Kontrol edilmeli” olarak gösterilir."
+
+msgid "Pseudonymise personal data"
+msgstr "Kişisel verileri takma adlandır"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Dosya anonimleştirilmedi, takma adlandırıldı: adlar, kart numaraları, plakalar, VIN ve seri numaraları yer tutucularla değiştirildi, ancak tarihler ve faaliyetler bir kişiyi hâlâ tanımlayabilir."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Takma adlandırılmış dışa aktarma yazılmadı: kişisel bir değer değiştirilemedi. Hiçbir dosya kaydedilmedi."

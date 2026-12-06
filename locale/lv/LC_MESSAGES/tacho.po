@@ -3049,3 +3049,12 @@ msgstr "Programma nevērtē turpmāk minētos punktus."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Programma pārbauda Regulas (EK) Nr. 561/2006 transportlīdzekļa vadīšanas un atpūtas ierobežojumus, izmantojot vadītāja kartē reģistrētos datus. Ja kāds no turpmāk minētajiem punktiem varētu mainīt rezultātu, rezultāts tiek parādīts kā „Jāpārbauda”, nevis kā pārkāpums."
+
+msgid "Pseudonymise personal data"
+msgstr "Pseidonimizēt personas datus"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Fails ir pseidonimizēts, nevis anonimizēts: vārdi, karšu numuri, numurzīmes, VIN un sērijas numuri ir aizstāti ar vietturiem, taču datumi un darbības joprojām var identificēt personu."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Pseidonimizētais eksports netika ierakstīts: vienu personas vērtību neizdevās aizstāt. Neviens fails netika saglabāts."
