@@ -3091,10 +3091,10 @@ msgid "The pseudonymised export was not written: a personal value could not be r
 msgstr "Eksporti i pseudonimizuar nuk u shkrua: një vlerë personale nuk mund të zëvendësohej. Asnjë skedar nuk u ruajt."
 
 msgid "Trusted roots"
-msgstr "Rrënjë të besueshme"
+msgstr "Rrënjë të besuara"
 
 msgid "  Trusted roots"
-msgstr "  Rrënjë të besueshme"
+msgstr "  Rrënjë të besuara"
 
 msgid "Test roots, not ERCA"
 msgstr "Rrënjë testimi, jo ERCA"

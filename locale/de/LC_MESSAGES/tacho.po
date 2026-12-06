@@ -3091,10 +3091,10 @@ msgid "The pseudonymised export was not written: a personal value could not be r
 msgstr "Der pseudonymisierte Export wurde nicht geschrieben: Ein personenbezogener Wert konnte nicht ersetzt werden. Es wurde keine Datei gespeichert."
 
 msgid "Trusted roots"
-msgstr "Vertrauenswürdige Wurzeln"
+msgstr "Vertrauenswurzeln"
 
 msgid "  Trusted roots"
-msgstr "  Vertrauenswürdige Wurzeln"
+msgstr "  Vertrauenswurzeln"
 
 msgid "Test roots, not ERCA"
 msgstr "Testwurzeln, nicht ERCA"

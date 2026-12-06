@@ -3099,4 +3099,4 @@ msgid "  Trusted roots"
 msgstr "  Patikimos šaknys"
 
 msgid "Test roots, not ERCA"
-msgstr "Bandomosios šaknys, ne ERCA"
+msgstr "Testinės šaknys, ne ERCA"
