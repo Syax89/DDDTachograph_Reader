@@ -16,7 +16,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from core.utils.constants import MAX_TLV_LENGTH, MAX_RECURSION_DEPTH, looks_like_g2_certificate
-from core.utils.coverage import KNOWN_PADDING_BYTES
+from core.utils.coverage import KNOWN_PADDING_BYTES, coverage_pct
 from core.registry.registry import DecoderRegistry
 from core.utils.ber_tlv import read_ber_tlv_header
 from core.utils.logger import get_logger
@@ -84,6 +84,8 @@ _FILL_BYTES = {value: bytes([value]) for value in KNOWN_PADDING_BYTES}
 #: signature: 0x00 is the generation-1 data appendix (signed by 0x01), 0x02 the
 #: generation-2 one (signed by 0x03).
 _CARD_DATA_DTYPES = frozenset({0x00, 0x02})
+#: Type bytes of card EF records: data and signature, generation 1 and 2.
+_CARD_RECORD_DTYPES = frozenset({0x00, 0x01, 0x02, 0x03})
 #: Type bytes the walk treats as signature blocks (never decoded as data).
 _CARD_SIGNATURE_DTYPES = frozenset({0x01, 0x03, 0x0B, 0x0F})
 
@@ -310,6 +312,8 @@ class DeterministicParser:
         self._ef_signatures: List[Tuple[int, int, bytes]] = []
         self._card_records: List[Dict[str, Any]] = []
         self._card_unsigned_dtype_records: List[Dict[str, Any]] = []
+        # The top-level record the file ends inside of (issue #55), if any.
+        self._cut: Optional[Dict[str, Any]] = None
 
     def parse(self, raw_data: bytes, is_vu: bool) -> Dict[str, Any]:
         """Structural pass: walk the whole file and account for every byte.
@@ -323,6 +327,7 @@ class DeterministicParser:
         self._ef_signatures = []
         self._card_records = []
         self._card_unsigned_dtype_records = []
+        self._cut = None
 
         from core.registry.models import TachoResult
         self.results = TachoResult().to_dict()
@@ -350,6 +355,10 @@ class DeterministicParser:
         else:
             # Top-level mode is 'stap' for G1, 'ber' for G2/G2.2
             mode = 'stap' if self.generation == 'G1' else 'ber'
+            # True while the walk stands where the previous record or padding
+            # run ended (from the start of the file on): only there can a
+            # record header be trusted to say the file was cut short.
+            aligned = True
 
             while pos < file_size:
                 pos = self._skip_padding(raw_data, pos, file_size)
@@ -363,9 +372,13 @@ class DeterministicParser:
                     result = self._try_read_ber_tlv(raw_data, pos, file_size)
 
                 if result is None:
+                    if aligned and not is_vu and self._read_cut_record(raw_data, pos, mode):
+                        break       # the rest of the file belongs to the cut record
                     self.coverage.mark_unknown(pos, pos + 1, raw_data[pos:pos + 1])
+                    aligned = False
                     pos += 1
                     continue
+                aligned = True
 
                 tag, length, hdr_size, payload, dtype = result
                 self.coverage.mark_classified(pos, pos + hdr_size + length, f"Tag_{tag:04X}")
@@ -430,11 +443,25 @@ class DeterministicParser:
             self.results["is_partial"] = True
             self.results["partial_reason"] = "coverage range cap reached"
 
+        if self._cut is not None:
+            self._report_cut()
+
         classifications = self.coverage.get_non_overlapping_classifications()
         from core.utils.coverage import coverage_metrics
         metrics = coverage_metrics(
             file_size, self.coverage.get_accounted_bytes(), classifications
         )
+        if self._cut is not None:
+            # The file holds only part of what its records declare: the
+            # accounted share is measured against the declared extent, so a
+            # cut download never reads as fully accounted for. The bytes after
+            # the cut record are unknown, so this is an upper bound.
+            declared = self._cut["declared_end"]
+            metrics["byte_accounted_pct"] = coverage_pct(
+                self.coverage.get_accounted_bytes(), declared)
+            metrics["declared_bytes_at_least"] = declared
+            metrics["missing_bytes_at_least"] = declared - file_size
+            metrics["truncated"] = True
         self.results["coverage"] = {
             "total_bytes": file_size,
             # Legacy name retained for API compatibility. It is byte-accounted
@@ -467,6 +494,10 @@ class DeterministicParser:
         from core.utils.coverage import merge_intervals
         ranges = [(start, end) for start, end, _sample in self.coverage.unknown_ranges]
         ranges.extend(self.coverage.get_uncovered_ranges())
+        if self._cut is not None:
+            # A record cut short is not a framed record: no signature in the
+            # file covers it (its signature, if any, would follow it).
+            ranges.append((self._cut["offset"], self.coverage.total_size))
         return [(start, end) for start, end in merge_intervals(ranges) if start < end]
 
     def _finalize_specific_conditions(self):
@@ -821,6 +852,164 @@ class DeterministicParser:
         payload = raw_data[pos + hdr_size:pos + hdr_size + length]
         return (tag_val, length, hdr_size, payload, None)
 
+    def _read_cut_record(self, raw_data: bytes, pos: int, mode: str) -> bool:
+        """Handle a top-level card record the file ends inside of (issue #55).
+
+        Called where the walk is aligned on a record boundary and no complete
+        record starts. When the bytes at *pos* are the header of a record with
+        a registered decoder (a card data or signature type byte, a length
+        within bounds) whose value runs past the end of the file, or the first
+        three or four bytes of such a header, the file was cut short inside
+        that record: the complete records in it are decoded
+        (:meth:`decode_cut_record`), its bytes are classified as the cut
+        record and the walk stops, as nothing after it is in the file. Returns
+        ``False`` when *pos* is not such a record, so the caller
+        resynchronises as before. Card records carry a type byte (STAP); the
+        rare top-level BER walk is left as it was.
+        """
+        if mode != 'stap':
+            return False
+        end = len(raw_data)
+        left = end - pos
+        declared: Optional[int] = None
+        hdr_size = 0
+        if left >= 5:
+            tag, dtype, declared = struct.unpack(">HBH", raw_data[pos:pos + 5])
+            hdr_size = 5
+        elif left >= 3:
+            tag, dtype = struct.unpack(">HB", raw_data[pos:pos + 3])
+        else:
+            return False    # too little to tell a record from stray bytes
+        # A card record carries a data or signature type byte (00-03); other
+        # values the walk tolerates are no evidence of a cut record.
+        if tag in (0x0000, 0xFFFF, 0x5555) or dtype not in _CARD_RECORD_DTYPES:
+            return False
+        if declared is not None and (declared > MAX_TLV_LENGTH
+                                     or pos + hdr_size + declared <= end):
+            return False
+        if self.registry.get_decoder(tag, generation=self.generation, is_vu=self.is_vu,
+                                     dtype=dtype) is None:
+            return False
+
+        present = raw_data[pos + hdr_size:end] if declared is not None else b""
+        cut: Dict[str, Any] = {
+            "tag": tag, "dtype": dtype, "offset": pos,
+            "header_complete": declared is not None,
+            "declared_length": declared,
+            "present_length": len(present),
+            # Without a complete header the declared end is unknown: the file
+            # misses at least the rest of the header.
+            "declared_end": (pos + hdr_size + declared if declared is not None
+                             else pos + 5),
+            "records_decoded": False,
+        }
+        self._cut = cut
+        self.coverage.mark_classified(pos, end, f"Cut_Tag_{tag:04X}")
+        if declared is None:
+            return True
+
+        dec = self.registry.get_decoder(tag, generation=self.generation, is_vu=self.is_vu,
+                                        dtype=dtype)
+        tag_name = dec.name if dec else f"BER_{tag:04X}"
+        dtype_str = f"0x{dtype:02X}"
+        # Listed with the bytes that are present; never handed to the
+        # certificate capture of _record_tag (a cut certificate is no
+        # certificate) nor to the EF signature pairing (a cut value is not the
+        # value its signature was computed over).
+        self.results.setdefault("raw_tags", {}).setdefault(f"{tag:04X}_{tag_name}", []).append({
+            "offset": f"0x{pos:08X}",
+            "tag_id": f"0x{tag:04X}",
+            "tag_name": tag_name,
+            "data_type": dtype_str,
+            "length": len(present),
+            "declared_length": declared,
+            "truncated": True,
+            "depth": 0,
+            "is_spec_verified": dec is not None and dec.decoder_fn is not None,
+            "annex_ref": dec.annex_ref if dec else "",
+            "generation": dec.generation if dec else "Unknown",
+            "data_hex": present.hex() if len(present) <= 128 else f"{present[:128].hex()}...",
+        })
+        decoded = self.decode_cut_record(tag, dtype, present, declared, pos)
+        cut["records_decoded"] = decoded
+        # Kept with the other top-level records so the signature-coverage
+        # check sees decoded data that no signature covers.
+        self._card_records.append({
+            "tag": tag, "dtype": dtype, "offset": pos, "length": len(present),
+            "decoded": decoded, "truncated": True,
+            "digest": hashlib.sha256(present).hexdigest()})
+        return True
+
+    def decode_cut_record(self, tag: int, dtype: Optional[int], present: bytes,
+                          declared_length: int, offset: Optional[int] = None) -> bool:
+        """Decode the complete records of a card EF the file cuts short.
+
+        *present* is the part of the value that the file holds, out of
+        *declared_length*. See :mod:`core.parser.truncation` for what counts
+        as complete. Returns ``True`` when a decoder ran.
+        """
+        from core.parser.truncation import CYCLIC_ACTIVITY_TAGS, complete_records
+        if self.is_vu or (dtype is not None and dtype not in _CARD_DATA_DTYPES):
+            return False
+        dec = self.registry.get_decoder(tag, generation=self.generation, is_vu=self.is_vu,
+                                        dtype=dtype)
+        if dec is None or dec.decoder_fn is None:
+            return False
+        if tag in CYCLIC_ACTIVITY_TAGS:
+            from core.decoders.common import (parse_cut_cyclic_buffer_activities,
+                                              parse_cyclic_buffer_activities)
+            if dec.decoder_fn is not parse_cyclic_buffer_activities:
+                return False
+            try:
+                parse_cut_cyclic_buffer_activities(present, declared_length, self.results)
+            except Exception:
+                _log.warning("Decoder 0x%04X (%s) dispatch failed", tag, dec.name,
+                             exc_info=True)
+            return True
+        trimmed = complete_records(tag, dtype, present, declared_length)
+        if trimmed is None:
+            return False
+        if self._validate_decoder_payload(dec, trimmed, tag, offset) is not None:
+            return False
+        self._invoke_decoder(dec, trimmed, tag)
+        return True
+
+    def _report_cut(self) -> None:
+        """File-level signal for a card download cut short (issue #55)."""
+        cut = self._cut or {}
+        tag, offset = cut["tag"], cut["offset"]
+        dtype = cut.get("dtype")
+        where = f"record 0x{tag:04X} (type 0x{dtype:02X}) at offset 0x{offset:08X}"
+        if cut["header_complete"]:
+            size = (f"{cut['declared_length']} bytes declared, "
+                    f"{cut['present_length']} present")
+            records = ("the complete records before the cut are decoded"
+                       if cut["records_decoded"] else "none of its records is decoded")
+        else:
+            size = "the file ends inside its header"
+            records = "none of its records is decoded"
+        reason = (f"The download is cut short inside {where}: {size}; {records}. "
+                  "Every record after it is missing.")
+        detail = {
+            "tag": f"0x{tag:04X}",
+            "dtype": f"0x{dtype:02X}",
+            "offset": f"0x{offset:08X}",
+            "header_complete": cut["header_complete"],
+            "declared_length": cut["declared_length"],
+            "present_length": cut["present_length"],
+            "missing_bytes_at_least": cut["declared_end"] - self.coverage.total_size,
+            "records_decoded": cut["records_decoded"],
+        }
+        self.results["is_partial"] = True
+        self.results["partial_reason"] = reason
+        self.results["metadata"]["truncated_record"] = detail
+        self.results.setdefault("integrity_findings", []).append({
+            "severity": "error",
+            "code": "CARD_DOWNLOAD_TRUNCATED",
+            "message": reason,
+            **{key: detail[key] for key in ("tag", "offset")},
+        })
+
     def _parse_at_position(self, raw_data: bytes, pos: int, end: int) -> Optional[Tuple[int, int, int, bytes, Any]]:
         """Read whichever encoding yields a registered tag at *pos* (STAP first)."""
         stap = self._try_read_stap(raw_data, pos, end)
@@ -972,17 +1161,21 @@ class DeterministicParser:
                 return
             if card_record is not None:
                 card_record["decoded"] = True
-            try:
-                if _decoder_arity(dec.decoder_fn) == 3:
-                    dec.decoder_fn(payload, self.results, tag)
-                else:
-                    dec.decoder_fn(payload, self.results)
-            except Exception:
-                # Not silent: the shared logger's failure counter tallies this
-                # line, so it reaches metadata.decoder_failures and the
-                # "Decoder failures" row of the summary and reports.
-                _log.warning("Decoder 0x%04X (%s) dispatch failed", tag,
-                           dec.name if dec else "unknown", exc_info=True)
+            self._invoke_decoder(dec, payload, tag)
+
+    def _invoke_decoder(self, dec, payload: bytes, tag: int) -> None:
+        """Run *dec* on *payload*; an exception is logged, never propagated."""
+        try:
+            if _decoder_arity(dec.decoder_fn) == 3:
+                dec.decoder_fn(payload, self.results, tag)
+            else:
+                dec.decoder_fn(payload, self.results)
+        except Exception:
+            # Not silent: the shared logger's failure counter tallies this
+            # line, so it reaches metadata.decoder_failures and the
+            # "Decoder failures" row of the summary and reports.
+            _log.warning("Decoder 0x%04X (%s) dispatch failed", tag,
+                         dec.name if dec else "unknown", exc_info=True)
 
     @staticmethod
     def _validate_decoder_payload(dec, payload: bytes, tag: int, offset: Optional[int]) -> Optional[Dict[str, Any]]:

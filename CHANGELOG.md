@@ -15,6 +15,7 @@
 - The card chip identification (EF_ICC) is read at the right offsets.
 - In File Structure, the last vehicle-unit day stops at the recorded end of the download instead of counting time through midnight.
 - If a file is replaced during loading, File Structure no longer mixes the original summary with bytes from the replacement.
+- A driver-card file that ends in the middle of a record is reported as cut short, and the complete records before the cut are still shown.
 
 [Full changelog](https://github.com/Syax89/DDDTachograph_Reader/blob/v2.11.0/CHANGELOG.md).
 <!-- release-notes:end -->
@@ -90,6 +91,13 @@
   *Notes* sheet and comments on the two 561 headings). The table is unchanged.
 
 ### Fixed
+
+- **Driver-card downloads cut short (#55).** When a card file ends inside one
+  of its records, the download is now reported as partial, naming the record
+  and its offset; the complete records before the cut are still decoded; the
+  byte coverage is measured against what the records declare, so it no longer
+  reads 100%; and the integrity text names the cut after the signature
+  verdict, which never reads as verified for such a file.
 
 - **Weekly rests over two weeks.** The analysis no longer reports an
   infringement of art. 8(6) and 8(9) when unrecorded time, read as two weekly

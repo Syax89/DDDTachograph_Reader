@@ -121,6 +121,7 @@ a = Analysis(
         'core.parser.record_array',
         'core.parser.salvage',
         'core.parser.trep_inventory',
+        'core.parser.truncation',
         'core.parser.vu_dispatcher',
         'core.registry.registry',
         'core.structure.layout',

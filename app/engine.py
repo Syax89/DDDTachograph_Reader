@@ -262,6 +262,7 @@ class TachoParser:
             # verdict before it is published (an EF failure must not keep the
             # file looking identical to a clean one).
             self._apply_ef_verdict(ef_phase_ok, chain_phase_ok)
+            self._note_cut_download()
 
             self.results["metadata"]["integrity_check"] = self.validation_status
             self.results["metadata"]["decoder_failure_count"] = decoder_failure_count()
@@ -1391,6 +1392,24 @@ class TachoParser:
             # download with bytes outside its signed sections.
             self.validation_status = (
                 "Partial ({} byte(s) outside signed EFs)".format(efv["unsigned_bytes"]))
+
+    def _note_cut_download(self):
+        """Name a card download cut short in the integrity text (issue #55).
+
+        The chain/EF verdict is kept as it is, first, so every reading of it
+        (the canonical verdict, the GUI categories) stays the same; the cut is
+        added after it. On a cut card the verdict is never "Verified": the cut
+        record's bytes are covered by no signature (DeterministicParser's
+        unframed ranges), and records decoded from it are unsigned data.
+        """
+        if self.is_vu:
+            return
+        cut = self.results["metadata"].get("truncated_record")
+        if not isinstance(cut, dict):
+            return
+        self.validation_status = (
+            f"{self.validation_status}; download cut short in record "
+            f"{cut.get('tag')} at offset {cut.get('offset')}")
 
     def _verify_g1_vu_signatures(self):
         """Verify every signed G1 VU TREP after recovering the VU public key.
