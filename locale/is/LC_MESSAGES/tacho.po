@@ -3098,3 +3098,6 @@ msgstr "  Treystar rætur"
 
 msgid "Test roots, not ERCA"
 msgstr "Prófunarrætur, ekki ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef þessi tími er talinn hvíld, eða engin hvíld, verða fleiri en þrjár skertar daglegar hvíldir milli tveggja vikulegra hvílda; ef talið er að stutt athöfn hafi verið innan hans falla daglegu hvíldirnar öðruvísi og verða ekki fleiri en þrjár. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum (til dæmis handvirkri færslu eða yfirlýsingu ökumannsins)."

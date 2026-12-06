@@ -3098,3 +3098,6 @@ msgstr "  Klarerte røtter"
 
 msgid "Test roots, not ERCA"
 msgstr "Testrøtter, ikke ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} uten registreringer (kortet ikke satt inn, eller manglende dager). Lest som hvile, eller som ingen hvile, gir tiden mer enn tre reduserte døgnhviler mellom to ukehviler; lest med en kort aktivitet inni, faller døgnhvilene annerledes, og det blir ikke mer enn tre. Kortdataene kan ikke avgjøre dette: kontroller med annen dokumentasjon (for eksempel en manuell registrering eller førerens forklaring)."

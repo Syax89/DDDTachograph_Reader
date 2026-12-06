@@ -3098,3 +3098,6 @@ msgstr "  Αξιόπιστες ρίζες"
 
 msgid "Test roots, not ERCA"
 msgstr "Ρίζες δοκιμής, όχι ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} χωρίς καταγραφές (κάρτα μη τοποθετημένη ή ημέρες που λείπουν). Αν αυτό το διάστημα θεωρηθεί ανάπαυση ή καθόλου ανάπαυση, προκύπτουν περισσότερες από τρεις μειωμένες ημερήσιες αναπαύσεις μεταξύ δύο εβδομαδιαίων αναπαύσεων· αν θεωρηθεί ότι περιέχει μια σύντομη δραστηριότητα, οι ημερήσιες αναπαύσεις κατανέμονται διαφορετικά και δεν είναι περισσότερες από τρεις. Τα δεδομένα της κάρτας δεν επιτρέπουν να κριθεί αυτό: ελέγξτε με άλλα αποδεικτικά στοιχεία (για παράδειγμα μια χειροκίνητη καταχώριση ή τη δήλωση του οδηγού)."

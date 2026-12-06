@@ -3098,3 +3098,6 @@ msgstr "  Radici attendibili"
 
 msgid "Test roots, not ERCA"
 msgstr "Radici di test, non ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Ci sono {duration} senza registrazioni (carta non inserita o giorni mancanti). Lette come riposo, o come nessun riposo, danno più di tre riposi giornalieri ridotti fra due riposi settimanali; lette con una breve attività al loro interno, i riposi giornalieri cadono in modo diverso e non ne danno più di tre. I dati della carta non permettono di deciderlo: serve un controllo con altre prove (per esempio un inserimento manuale o la dichiarazione del conducente)."

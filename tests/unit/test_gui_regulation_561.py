@@ -762,6 +762,65 @@ def test_w10_is_translated_in_every_catalog():
         i18n.install(i18n.DEFAULT_LANGUAGE)
 
 
+#: W11 (code ``unrecorded_split_daily``, art. 8(4)) as agreed with DDD Normativa.
+W11_EN = ("2 h 10 min without records (card not inserted, or days missing). Read as rest, or "
+          "as no rest, they give more than three reduced daily rests between two weekly "
+          "rests; read with a short activity inside them, the daily rests fall differently "
+          "and they do not. The card data cannot decide this: check with other evidence (for "
+          "example a manual entry or the driver's statement).")
+W11_IT = ("Ci sono 2 h 10 min senza registrazioni (carta non inserita o giorni mancanti). Lette "
+          "come riposo, o come nessun riposo, danno più di tre riposi giornalieri ridotti fra "
+          "due riposi settimanali; lette con una breve attività al loro interno, i riposi "
+          "giornalieri cadono in modo diverso e non ne danno più di tre. I dati della carta non "
+          "permettono di deciderlo: serve un controllo con altre prove (per esempio un "
+          "inserimento manuale o la dichiarazione del conducente).")
+
+
+def _reduced_to_check(*reasons):
+    return dict(_to_check(*reasons), rule="reduced_daily_rest_count")
+
+
+def test_w11_has_its_own_paragraph():
+    """Not the analysis's English text for the code: the window's own paragraph."""
+    body = reg.panel_body(_reduced_to_check("unrecorded_split_daily"))
+    assert body == [W11_EN]
+    assert body[0] != reg.r561.REASONS["unrecorded_split_daily"]
+
+
+def test_w11_in_italian(italian):
+    assert reg.panel_body(_reduced_to_check("unrecorded_split_daily")) == [W11_IT]
+
+
+def test_w11_is_translated_in_every_catalog():
+    import app.i18n as i18n
+    try:
+        for code in i18n.LANGUAGES:
+            if code == i18n.DEFAULT_LANGUAGE:
+                continue
+            assert i18n.install(code) == code
+            text = reg.panel_body(_reduced_to_check("unrecorded_split_daily"))[0]
+            assert text != W11_EN and "2" in text, code
+    finally:
+        i18n.install(i18n.DEFAULT_LANGUAGE)
+
+
+def test_the_window_explains_a_split_daily_rest_result(explorer):
+    data, _transport, _codes = SCENARIOS["unrecorded_split_daily"]
+    _open_daily(explorer, _card(data["activities"], data.get("specific_conditions") or []))
+    report = explorer._regulation["reports"][None]
+    split = [f for f in report["findings"] if "unrecorded_split_daily" in f["reasons"]]
+    assert split, "the sample must give a W11 result"
+    date = "/".join(reversed(reg.last_day(split[0]).split("-")))
+    _select(explorer, date)
+    text = _panel_text(explorer)
+    assert "they give more than three reduced daily rests" in text
+    # The time without records between the two weekly rests (#102), never "0 min".
+    assert split[0]["unrecorded_min"] > 0
+    assert f"{reg.duration(split[0]['unrecorded_min'])} without records" in text
+    assert "0 min without records" not in text
+    assert _panel_ends_with_the_note(explorer)
+
+
 def test_an_unknown_code_never_hides_a_known_cause():
     """A code with no paragraph: the core's explanation, with the known cause kept."""
     body = reg.panel_body(_to_check("a_future_code", "twelve_days"))

@@ -3098,3 +3098,6 @@ msgstr "  Usaldusväärsed juured"
 
 msgid "Test roots, not ERCA"
 msgstr "Testjuured, mitte ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või päevi puudub). Kui seda aega lugeda puhkeajaks või mitte puhkeajaks, tuleb kahe iganädalase puhkeaja vahele rohkem kui kolm lühendatud ööpäevast puhkeperioodi; kui lugeda, et selle sees oli lühike tegevus, jaotuvad ööpäevased puhkeperioodid teisiti ja neid ei ole rohkem kui kolm. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega (näiteks käsitsi kande või juhi selgitusega)."
