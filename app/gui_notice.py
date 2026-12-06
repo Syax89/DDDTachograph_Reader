@@ -19,6 +19,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from app import gui_regulation as reg
+from app.gui_keys import press_on_enter
 from app.gui_base import (
     ACCENT,
     FONT_BODY,
@@ -224,7 +225,8 @@ class _NoticeWindow(tk.Toplevel):
 
         self.body = tk.Frame(self, background=SURFACE_ALT, padx=_px(18), pady=_px(16))
         self.body.pack(fill=tk.BOTH, expand=True)
-        self.close_button = ttk.Button(self.body, text=_("Close"), command=self._on_close)
+        self.close_button = press_on_enter(
+            ttk.Button(self.body, text=_("Close"), command=self._on_close))
         self.close_button.pack(side=tk.BOTTOM, anchor=tk.E, pady=(_px(12), 0))
 
     def _text(self, height):
