@@ -2796,3 +2796,192 @@ msgstr "Підписи перевірено"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Технічна перевірка, а не офіційна; відкликання сертифікатів не перевіряється."
+
+msgid "Reg. 561/2006"
+msgstr "Регламент 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Порушення · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Потребує перевірки · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Регламент 561/2006 · порушення"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Регламент 561/2006 · потребує перевірки"
+
+msgid "{n} infringement"
+msgstr "{n} порушення"
+
+msgid "{n} infringements"
+msgstr "Порушень: {n}"
+
+msgid "{n} to be checked"
+msgstr "Потребує перевірки: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Лише орієнтовно; не є юридичним висновком."
+
+msgid "break"
+msgstr "перерва"
+
+msgid "daily driving"
+msgstr "щоденне керування"
+
+msgid "10 h driving days"
+msgstr "дні з 10 год керування"
+
+msgid "weekly driving"
+msgstr "щотижневе керування"
+
+msgid "driving over two weeks"
+msgstr "керування за два тижні"
+
+msgid "daily rest"
+msgstr "щоденний відпочинок"
+
+msgid "reduced daily rests"
+msgstr "скорочені щоденні відпочинки"
+
+msgid "weekly rest"
+msgstr "щотижневий відпочинок"
+
+msgid "weekly rests over two weeks"
+msgstr "щотижневі відпочинки за два тижні"
+
+msgid "Break after 4h30 of driving"
+msgstr "Перерва після 4 год 30 хв керування"
+
+msgid "Daily driving time"
+msgstr "Щоденний час керування"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Дні подовженого (10 год) керування за тиждень"
+
+msgid "Weekly driving time"
+msgstr "Щотижневий час керування"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Час керування за два послідовні тижні"
+
+msgid "Daily rest within 24 hours"
+msgstr "Щоденний відпочинок протягом 24 годин"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Скорочені щоденні відпочинки між щотижневими відпочинками"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Щотижневий відпочинок протягом шести 24-годинних періодів"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Щотижневі відпочинки за два послідовні тижні"
+
+msgid "Art. 7"
+msgstr "ст. 7"
+
+msgid "Art. 6(1)"
+msgstr "п. 1 ст. 6"
+
+msgid "Art. 6(2)"
+msgstr "п. 2 ст. 6"
+
+msgid "Art. 6(3)"
+msgstr "п. 3 ст. 6"
+
+msgid "Art. 8(1)-(2)"
+msgstr "пп. 1 і 2 ст. 8"
+
+msgid "Art. 8(4)"
+msgstr "п. 4 ст. 8"
+
+msgid "Art. 8(6)"
+msgstr "п. 6 ст. 8"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "пп. 6 і 9 ст. 8"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Потребує перевірки (невизначений результат) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Порушення — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Записано: {measured}. Межа: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Найдовший відпочинок у часовому вікні: {measured}. Мінімум: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Щотижневі відпочинки за два тижні: {measured}. Потрібно: два регулярні щотижневі відпочинки або один регулярний і один скорочений тривалістю щонайменше 24 год."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Період без записів: {duration} (картку не було вставлено або бракує днів). Якщо водій у цей час відпочивав, правило дотримано; інакше — ні. Дані картки не дають змоги це вирішити: перевірте за іншими доказами (наприклад, ручним введенням або поясненням водія)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Період без записів: {duration} (картку не було вставлено або бракує днів). Якщо водій у цей час відпочивав, відпочинок достатній; інакше — ні. Дані картки не дають змоги це вирішити: перевірте за іншими доказами (наприклад, ручним введенням або поясненням водія)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Результат залежить від того, як тлумачити період без записів ({duration}): якщо вважати його відпочинком, отримуємо цей результат; якщо іншою діяльністю — ні. Дані картки не дають змоги це вирішити: перевірте за іншими доказами."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "У цьому періоді записано керування з другим водієм (режим екіпажу). Правила для двох водіїв ця програма не оцінює: перевірте результат відповідно до них."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Записано керування поза сферою дії Регламенту (OUT). Це не час керування; картка не записує, чи вважається воно іншою роботою, чи вільним часом. Перевірте, що це була за поїздка."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Записано перетин поромом або поїздом. Регулярний щоденний відпочинок (або скорочений щотижневий відпочинок), використаний на борту, можна переривати не більше двох разів, загалом не більше ніж на 1 год, якщо водій має доступ до спальної каюти, спального місця чи кушетки; регулярний щотижневий відпочинок — лише під час перетину тривалістю 8 год або більше зі спальною каютою. Картка цього не записує. Перевірте документи щодо перетину."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Під час нерегулярного пасажирського перевезення перерву можна розділити на дві перерви тривалістю щонайменше 15 хв кожна, усього 45 хв (з 22 травня 2024 р.). Картка не записує вид перевезення: якщо це було таке перевезення, перерва може відповідати вимогам."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Під час одного нерегулярного пасажирського перевезення тривалістю щонайменше 6 послідовних 24-годинних періодів щоденний відпочинок можна використати протягом 25 годин замість 24 один раз (двічі — під час перевезення тривалістю щонайменше 8 послідовних 24-годинних періодів), якщо керування того дня не перевищує 7 год (з 22 травня 2024 р.). Картка не записує вид перевезення та його тривалість."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "У міжнародних вантажних перевезеннях можна використати два скорочені щотижневі відпочинки поспіль, якщо вони починаються за межами як держави-члена, в якій заснований роботодавець, так і країни проживання водія; жоден чотиритижневий період у файлі не порушує умову чотирьох тижнів. Картка не записує, де було використано відпочинки, і вид перевезення, а компенсація скорочень не перевіряється."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Під час одного нерегулярного пасажирського перевезення щотижневий відпочинок можна відкласти не більше ніж на 12 послідовних 24-годинних періодів після регулярного щотижневого відпочинку за умов, які картка не записує."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Час керування та відпочинку аналізується лише для вивантажень з картки водія."
+
+msgid "Transport type:"
+msgstr "Вид перевезення:"
+
+msgid "Goods"
+msgstr "Вантажні перевезення"
+
+msgid "Passengers"
+msgstr "Пасажирські перевезення"
+
+msgid "Not specified"
+msgstr "Не зазначено"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Картка не записує вид перевезення. Його вибір лише виключає відступи, що стосуються іншого сектору; він не доводить, що якийсь відступ застосовується."
+
+msgid "{hours} h"
+msgstr "{hours} год"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} год {minutes} хв"
+
+msgid "{minutes} min"
+msgstr "{minutes} хв"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Період без записів: {duration} (картку не було вставлено або бракує днів). Якщо вважати цей час одним довгим відпочинком або відсутністю відпочинку, правило не дотримано; якщо вважати його двома щотижневими відпочинками, розділеними короткою діяльністю, його може бути дотримано. Дані картки не дають змоги це вирішити: перевірте за іншими доказами (наприклад, ручним введенням або поясненням водія)."

@@ -25,6 +25,7 @@ from app.gui_base import (  # noqa: F401
     tk,
     traceback,
 )
+from app import gui_regulation
 from app.gui_errors import read_error_message, render_error_message
 from core.parser.origin_detector import has_tachograph_content
 
@@ -113,6 +114,10 @@ class LoadMixin:
         try:
             with load_trace.span("worker_parse"):
                 data = _live.TachoParser(path).parse()
+            # The Regulation 561/2006 analysis (P-5) runs here too, off the
+            # window's thread: the result travels with the parse, tied to it.
+            with load_trace.span("worker_regulation_561"):
+                self._regulation_from_worker = (data, gui_regulation.analyse(data))
             self._parse_queue.put((path, data, None))
         except Exception as e:
             _log.error("Parse failed: %s\n%s", e, traceback.format_exc())
@@ -301,6 +306,7 @@ class LoadMixin:
         try:
             self.current_data = data
             self.current_file = path
+            self._set_regulation(data)
             # Only a *successful* parse reaches this line (a fatal parse error
             # returned above): a mistyped or truncated file must never appear
             # under "Recent files". The path here is the one actually parsed,

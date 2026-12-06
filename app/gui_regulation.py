@@ -1,0 +1,433 @@
+"""Regulation (EC) No 561/2006 results in the window (P-5): data and texts, no Tk.
+
+The window shows the analysis the CLI (``--rules``) and the exports run,
+:func:`core.analysis.regulation_561.analyse_result`, never a check of its own:
+
+* :func:`analyse` runs it (the load thread calls it, and again when the
+  transport type changes);
+* :func:`place` puts each result on one row of the Daily Activities table: the
+  last day of its period (a week or two weeks included), or the nearest
+  earlier day the file has when that day has no row;
+* :func:`shown` is what a table shows, as data: one entry per result, with
+  the row it sits on; :func:`results` is the same over all the file's days.
+  Neither needs a display, so the results can be compared with
+  ``cli --json --rules`` file by file;
+* the other functions build the texts: the column cell, the month total, the
+  KPI captions and the explanation panel.
+
+Every text here was agreed with DDD Normativa (``testi-gui-P2-P5.md``, P-5);
+a change of wording goes through them first.
+"""
+import logging
+from datetime import datetime, timedelta, timezone
+
+from app.i18n import _
+from core.analysis import regulation_561 as r561
+
+_log = logging.getLogger(__name__)
+
+INFRINGEMENT = r561.STATUS_INFRINGEMENT
+TO_BE_CHECKED = r561.STATUS_INDETERMINATE
+
+#: The transport types of the menu, in its order; ``None`` is "Not specified",
+#: the default, as the CLI without ``--transport``.
+TRANSPORTS = (None, r561.TRANSPORT_GOODS, r561.TRANSPORT_PASSENGER)
+
+
+# ── The analysis ─────────────────────────────────────────────────────────────
+def analyse(data, transport=None):
+    """The report of ``analyse_result`` for a parsed file, or ``None`` if it fails.
+
+    The same call as ``cli --rules [--transport]``. A failure is logged and
+    leaves the window without results rather than stopping the load.
+    """
+    try:
+        return r561.analyse_result(data, transport=transport)
+    except Exception:
+        _log.exception("Regulation 561/2006 analysis failed")
+        return None
+
+
+def is_analysed(report):
+    """Whether *report* holds a driver-card analysis (results can be shown)."""
+    return bool(report) and report.get("status") == "analysed"
+
+
+def is_vehicle_unit(report):
+    """Whether *report* is the "not analysed" answer for a vehicle-unit file."""
+    return bool(report) and report.get("status") == "not_applicable"
+
+
+# ── Where a result goes ──────────────────────────────────────────────────────
+def _when(text):
+    """``'YYYY-MM-DDTHH:MMZ'`` → aware datetime, or ``None``."""
+    try:
+        return datetime.strptime(text, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def first_day(finding):
+    """The ISO date the result's period starts on (UTC)."""
+    start = _when(finding.get("start"))
+    return start.date().isoformat() if start else ""
+
+
+def last_day(finding):
+    """The ISO date of the last day the result's period covers (UTC).
+
+    A period that ends at 00:00 ends with the day before.
+    """
+    start, end = _when(finding.get("start")), _when(finding.get("end"))
+    if end is None:
+        return first_day(finding)
+    if start is not None and end > start:
+        end -= timedelta(minutes=1)
+    return end.date().isoformat()
+
+
+def row_day(date_text):
+    """``dd/mm/yyyy`` (the table's Date) → ISO date, or the text unchanged."""
+    try:
+        day, month, year = str(date_text).split("/")
+        return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
+    except ValueError:
+        return str(date_text)
+
+
+def rows_of(activities):
+    """The ISO days a list of day records (``data["activities"]``) has rows for."""
+    return {row_day(day.get("date", "")) for day in activities or [] if isinstance(day, dict)}
+
+
+def place(findings, row_days):
+    """``{ISO day: [results]}``: each result on the row of its last day.
+
+    *row_days* are the ISO days the table has rows for. When the last day has
+    no row (a day missing from the file), the result goes on the nearest
+    earlier row. A result whose last day is outside the table's first and last
+    day is not this table's: a card can hold one Daily Activities table per
+    generation, each over its own days. On each day the infringements come
+    first, then the results to be checked, each group in the analysis's order.
+    """
+    days = sorted(set(row_days))
+    placed = {}
+    if not days:
+        return placed
+    for finding in findings or []:
+        day = last_day(finding)
+        if not days[0] <= day <= days[-1]:
+            continue
+        if day not in days:
+            day = [d for d in days if d <= day][-1]
+        placed.setdefault(day, []).append(finding)
+    for day, found in placed.items():
+        placed[day] = ([f for f in found if f.get("status") == INFRINGEMENT]
+                       + [f for f in found if f.get("status") != INFRINGEMENT])
+    return placed
+
+
+def shown(report, row_days):
+    """What a Daily Activities table shows for *report*, as data (no display needed).
+
+    One dict per result: ``rule``, ``start``, ``end``, ``status``, ``reasons``
+    (as in ``cli --json --rules``) and ``row``, the ISO day of the table row it
+    is shown on. *row_days*: the table's days (:func:`rows_of`).
+    """
+    if not is_analysed(report):
+        return []
+    out = []
+    for day, found in sorted(place(report.get("findings") or [], row_days).items()):
+        for f in found:
+            out.append({"rule": f.get("rule"), "start": f.get("start"), "end": f.get("end"),
+                        "status": f.get("status"), "reasons": list(f.get("reasons") or []),
+                        "row": day})
+    return out
+
+
+def results(data, transport=None):
+    """The results the window shows for a parsed file, over all its days.
+
+    The pure function the load thread runs (through :func:`analyse`), for a
+    comparison with ``cli --json --rules [--transport]`` without a display.
+    A vehicle-unit file has none (the window shows the P5-15 sentence).
+    """
+    report = analyse(data, transport)
+    return shown(report, rows_of((data or {}).get("activities")))
+
+
+def counts(findings):
+    """``(infringements, to be checked)`` among *findings*."""
+    infringements = sum(1 for f in findings if f.get("status") == INFRINGEMENT)
+    return infringements, len(findings) - infringements
+
+
+# ── Texts ────────────────────────────────────────────────────────────────────
+def column_title():
+    return _("Reg. 561/2006")                                        # P5-1
+
+
+def card_titles():
+    """The captions of the two KPI cards (P5-6, P5-7)."""
+    return _("Reg. 561/2006 · infringements"), _("Reg. 561/2006 · to be checked")
+
+
+def notice():
+    """The fixed sentence that always ends the panel (P5-11)."""
+    return _("Indicative only; not a legal determination.")
+
+
+def vehicle_unit_note():
+    """Shown on a vehicle-unit file instead of the column (P5-15)."""
+    return _("Driving and rest times are analysed only for driver-card downloads.")
+
+
+def transport_label():
+    return _("Transport type:")                                      # P5-16
+
+
+def transport_names():
+    """The menu's entries, in :data:`TRANSPORTS` order (P5-16)."""
+    return (_("Not specified"), _("Goods"), _("Passengers"))
+
+
+def transport_tip():
+    return _("The card does not record the kind of transport. Choosing it only "  # P5-17
+             "removes the derogations of the other sector; it does not prove that "
+             "a derogation applies.")
+
+
+def short_name(rule):
+    """The rule's short name, for the column (P5-2, P5-3)."""
+    names = {
+        r561.RULE_BREAK: _("break"),
+        r561.RULE_DAILY_DRIVING: _("daily driving"),
+        r561.RULE_DAILY_EXTENSIONS: _("10 h driving days"),
+        r561.RULE_WEEKLY_DRIVING: _("weekly driving"),
+        r561.RULE_FORTNIGHTLY_DRIVING: _("driving over two weeks"),
+        r561.RULE_DAILY_REST: _("daily rest"),
+        r561.RULE_REDUCED_REST_COUNT: _("reduced daily rests"),
+        r561.RULE_WEEKLY_REST_START: _("weekly rest"),
+        r561.RULE_WEEKLY_REST_TWO_WEEKS: _("weekly rests over two weeks"),
+    }
+    return names.get(rule, rule)
+
+
+def full_title(rule):
+    """The rule's full title and article, for the panel (P5-12)."""
+    titles = {
+        r561.RULE_BREAK: (_("Break after 4h30 of driving"), _("Art. 7")),
+        r561.RULE_DAILY_DRIVING: (_("Daily driving time"), _("Art. 6(1)")),
+        r561.RULE_DAILY_EXTENSIONS: (_("Extended (10 h) driving days per week"), _("Art. 6(1)")),
+        r561.RULE_WEEKLY_DRIVING: (_("Weekly driving time"), _("Art. 6(2)")),
+        r561.RULE_FORTNIGHTLY_DRIVING: (_("Driving time in two consecutive weeks"), _("Art. 6(3)")),
+        r561.RULE_DAILY_REST: (_("Daily rest within 24 hours"), _("Art. 8(1)-(2)")),
+        r561.RULE_REDUCED_REST_COUNT: (_("Reduced daily rests between weekly rests"),
+                                       _("Art. 8(4)")),
+        r561.RULE_WEEKLY_REST_START: (_("Weekly rest within six 24-hour periods"),
+                                      _("Art. 8(6)")),
+        r561.RULE_WEEKLY_REST_TWO_WEEKS: (_("Weekly rests in two consecutive weeks"),
+                                          _("Art. 8(6), 8(9)")),
+    }
+    if rule in titles:
+        return titles[rule]
+    article, title = r561.RULES.get(rule, ("", rule))
+    return title, article
+
+
+def _status_text(finding):
+    name = short_name(finding.get("rule"))
+    if finding.get("status") == INFRINGEMENT:
+        return _("Infringement · {rule}").format(rule=name)             # P5-2
+    return _("To be checked · {rule}").format(rule=name)               # P5-3
+
+
+def cell_text(found):
+    """The column cell of one row: the first result, then how many others (P5-4/5)."""
+    if not found:
+        return "—"                                                     # P5-5
+    text = _status_text(found[0])
+    if len(found) > 1:
+        text = _("{text} (+{n})").format(text=text, n=len(found) - 1)
+    return text
+
+
+def count_text(found):
+    """The month-total cell: infringements · to be checked (P5-8, P5-9, P5-10)."""
+    infringements, to_check = counts(found)
+    parts = []
+    if infringements:
+        # The catalogs have no plural forms: two msgids, chosen for n == 1.
+        parts.append((_("{n} infringement") if infringements == 1
+                      else _("{n} infringements")).format(n=infringements))
+    if to_check:
+        parts.append(_("{n} to be checked").format(n=to_check))
+    if len(parts) == 2:
+        return _("{a} · {b}").format(a=parts[0], b=parts[1])
+    return parts[0] if parts else "—"
+
+
+def duration(minutes):
+    """``130`` → ``'2 h 10 min'`` (the format of the panel's texts)."""
+    minutes = max(0, int(minutes or 0))
+    hours, rest = divmod(minutes, 60)
+    if hours and rest:
+        return _("{hours} h {minutes} min").format(hours=hours, minutes=rest)
+    if hours:
+        return _("{hours} h").format(hours=hours)
+    return _("{minutes} min").format(minutes=rest)
+
+
+def _value(amount, unit):
+    if unit == "minutes":
+        return duration(amount)
+    return str(amount)
+
+
+def _date(iso_day):
+    """ISO date → ``dd/mm/yyyy``, like the table's Date column."""
+    try:
+        return datetime.strptime(iso_day, "%Y-%m-%d").strftime("%d/%m/%Y")
+    except (TypeError, ValueError):
+        return iso_day or ""
+
+
+def period_text(finding):
+    """One day, or ``start → end`` when the result covers several (P5-13)."""
+    start, end = first_day(finding), last_day(finding)
+    if start and end and start != end:
+        return _("{start} → {end}").format(start=_date(start), end=_date(end))
+    return _date(end or start)
+
+
+def panel_title(finding):
+    """The heading of one result in the panel (P5-12, P5-13)."""
+    title, article = full_title(finding.get("rule"))
+    if finding.get("status") == INFRINGEMENT:
+        text = _("Infringement — {date} · {title} ({article})")
+    else:
+        text = _("To be checked (indeterminate result) — {date} · {title} ({article})")
+    return text.format(date=period_text(finding), title=title, article=article)
+
+
+def _infringement_body(finding):
+    """P5-14: what was recorded against the limit."""
+    unit = finding.get("unit")
+    measured = _value(finding.get("measured"), unit)
+    limit = _value(finding.get("limit"), unit)
+    rule = finding.get("rule")
+    if rule == r561.RULE_DAILY_REST:
+        return [_("Longest rest in the window: {measured}. Minimum: {limit}.").format(
+            measured=measured, limit=limit)]
+    if rule == r561.RULE_WEEKLY_REST_TWO_WEEKS:
+        return [_("Weekly rests in the two weeks: {measured}. Required: two regular "
+                  "weekly rests, or one regular and one reduced of at least 24 h.").format(
+            measured=measured)]
+    return [_("Recorded: {measured}. Limit: {limit}.").format(measured=measured, limit=limit)]
+
+
+def _cause(code, finding):
+    """One paragraph for one cause of a result to be checked (W1–W10), or ``None``."""
+    gap = duration(finding.get("unrecorded_min"))
+    if code == r561.REASON_UNRECORDED:
+        if finding.get("rule") == r561.RULE_DAILY_REST:                 # W1b
+            return _("{duration} without records (card not inserted, or days missing). "
+                     "If the driver rested during that time, the rest is sufficient; "
+                     "otherwise it is not. The card data cannot decide this: check with "
+                     "other evidence (for example a manual entry or the driver's "
+                     "statement).").format(duration=gap)
+        return _("{duration} without records (card not inserted, or days missing). "  # W1
+                 "If the driver rested during that time, the rule is met; otherwise it "
+                 "is not. The card data cannot decide this: check with other evidence "
+                 "(for example a manual entry or the driver's statement).").format(
+            duration=gap)
+    if code == r561.REASON_SPLIT_REST:                                   # W10
+        return _("{duration} without records (card not inserted, or days missing). Read "
+                 "as one long rest, or as no rest, they do not meet the rule; read as two "
+                 "weekly rests with a short activity between them, they can. The card data "
+                 "cannot decide this: check with other evidence (for example a manual entry "
+                 "or the driver's statement).").format(duration=gap)
+    if code == r561.REASON_FAVOURABLE_ONLY:                              # W2
+        return _("The result depends on how {duration} without records are read: read "
+                 "as rest, they give this result; read as other activity, they do not. "
+                 "The card data cannot decide this: check with other evidence.").format(
+            duration=gap)
+    if code == r561.REASON_CREW:                                         # W3
+        return _("Driving with a second driver (crew mode) was recorded in this period. "
+                 "The rules for two drivers are not assessed by this program: check the "
+                 "result against them.")
+    if code == r561.REASON_OUT_OF_SCOPE:                                 # W4
+        return _("Driving outside the scope of the Regulation (OUT) was recorded. It is "
+                 "not driving time; whether it counts as other work or as free time is "
+                 "not recorded. Check what the trip was.")
+    if code == r561.REASON_CROSSING:                                     # W5
+        return _("A ferry or train crossing was recorded. A regular daily rest (or a "
+                 "reduced weekly rest) taken on board may be interrupted at most twice, "
+                 "for 1 h in total, if the driver has access to a sleeper cabin, bunk or "
+                 "couchette; a regular weekly rest only on a crossing of 8 h or more with "
+                 "a sleeper cabin. The card does not record this. Check the crossing "
+                 "documents.")
+    if code == r561.REASON_PASSENGER_BREAK:                              # W6
+        return _("In an occasional passenger service the break may be split into two "
+                 "breaks of at least 15 min each, 45 min in total (from 22 May 2024). The "
+                 "card does not record the kind of service: if it was one, the break may "
+                 "be compliant.")
+    if code == r561.REASON_PASSENGER_DAILY_REST:                         # W7
+        return _("In a single occasional passenger service of at least 6 consecutive "
+                 "24-hour periods the daily rest may be taken within 25 hours instead of "
+                 "24, once (twice in a service of at least 8 consecutive 24-hour periods), "
+                 "when that day's driving is at most 7 h (from 22 May 2024). The card does "
+                 "not record the kind of service or its length.")
+    if code == r561.REASON_TWO_REDUCED:                                  # W8
+        return _("In international goods transport two reduced weekly rests in a row may "
+                 "be taken if they start outside both the employer's Member State of "
+                 "establishment and the country of the driver's residence; no four-week "
+                 "window in the file fails the four-week condition. The card does not "
+                 "record where the rests were taken or the kind of transport, and the "
+                 "compensation of the reductions is not checked.")
+    if code == r561.REASON_TWELVE_DAYS:                                  # W9
+        return _("In a single occasional passenger service the weekly rest may be "
+                 "postponed for up to 12 consecutive 24-hour periods after a regular "
+                 "weekly rest, under conditions the card does not record.")
+    return None
+
+
+def panel_body(finding):
+    """The paragraphs under one result's heading (P5-14, or one per cause W1–W10).
+
+    A cause the window has no text for never hides the others: it gets the
+    analysis's own English text for that cause, or, for a code the analysis
+    does not name either, its whole English explanation (once).
+    """
+    if finding.get("status") == INFRINGEMENT:
+        return _infringement_body(finding)
+    paragraphs = []
+    explanation_shown = False
+    for code in finding.get("reasons") or []:
+        text = _cause(code, finding)
+        if text is None:
+            text = r561.REASONS.get(code)
+        if text is None and not explanation_shown:
+            text = _explanation(finding)
+            explanation_shown = True
+        if text and text not in paragraphs:
+            paragraphs.append(text)
+    if not paragraphs:
+        explanation = _explanation(finding)
+        if explanation:
+            paragraphs = [explanation]
+    return paragraphs
+
+
+def _explanation(finding):
+    """The analysis's English explanation, without its closing sentence (the panel adds it)."""
+    explanation = str(finding.get("explanation") or "")
+    return explanation.replace(r561.FINDING_NOTICE, "").strip()
+
+
+def panel(found):
+    """The panel for one row: ``[(status, heading, [paragraphs]), ...]``.
+
+    The panel adds :func:`notice` after the last result, always.
+    """
+    return [(f.get("status"), panel_title(f), panel_body(f)) for f in found]

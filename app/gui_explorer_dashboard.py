@@ -11,7 +11,6 @@ from app.gui_base import (  # noqa: F401
     ACTIVITY_DRIVE,
     ACTIVITY_REST,
     ACTIVITY_WORK,
-    DAILY_DRIVE_LIMIT_MIN,
     DANGER,
     DANGER_BAND,
     DANGER_STRONG,
@@ -25,13 +24,14 @@ from app.gui_base import (  # noqa: F401
     SURFACE_SUNKEN,
     TEXT_SECONDARY,
     TOGGLE_BG,
+    WARNING,
+    WARNING_BAND,
     _,
     _activity_to_iso,
     _attach_day_distance,
     _changes_for_slot,
     _compute_activity_totals,
     _driver_names_by_date,
-    _driving_rule_explanation,
     _flush,
     _fmt_duration_minutes,
     _fmt_seconds_duration,
@@ -45,6 +45,7 @@ from app.gui_base import (  # noqa: F401
     timezone,
     tk,
 )
+from app import gui_regulation as reg
 from app.gui_keys import make_keyboard_button
 from app.theme import (
     ACTIVITY_AVAILABLE_TEXT,
@@ -97,7 +98,10 @@ class DashboardMixin:
         kpi_frame.pack(fill=tk.X, padx=8, pady=(4, 12), before=self.table.tv.master)
         self._kpi_frame = kpi_frame
 
-        num_cols = min(len(kpis), 4)
+        # Four cards a row; five when there are more than eight (a driver
+        # card with its two Reg. 561/2006 cards), so they take two rows, not
+        # three, and the table and the 561 panel keep their height.
+        num_cols = min(len(kpis), 5 if len(kpis) > 8 else 4)
         for i, (label, value, accent) in enumerate(kpis):
             row_idx = i // num_cols
             col_idx = i % num_cols
@@ -112,7 +116,8 @@ class DashboardMixin:
 
         self.table.tv["columns"] = self.table._cols
         for c in self.table._cols:
-            anchor = tk.W if c == _("Date") else tk.CENTER
+            # Text columns read from the left: the Date and the 561 results.
+            anchor = tk.W if c in (_("Date"), reg.column_title()) else tk.CENTER
             self.table.tv.heading(c, text=str(c), anchor=anchor,
                                   command=lambda col=c: self.table._sort_by(col))
             min_w = max(len(str(c)) * _px(9) + _px(20), _px(60))
@@ -123,14 +128,15 @@ class DashboardMixin:
                                     foreground=ACCENT,
                                     background=HEADER_BG)
         self.table.tv.tag_configure("separator", background=SURFACE_SUNKEN)
-        # A day that breaks a driving-time rule (Reg. (EC) 561/2006 art. 6(1)
-        # or art. 7). ttk.Treeview can only style a whole row, so the violation
-        # tints the row; the Drive cell additionally carries the warning glyph
-        # so the day is recognisable without relying on colour. Both are hidden
-        # while :data:`SHOW_DRIVING_INFRACTIONS` is off — the tag is not even
-        # configured then, so the tint cannot reappear on a stale row either.
+        # A day with a Reg. (EC) 561/2006 result (P-5): an infringement, or a
+        # result to be checked. ttk.Treeview can only style a whole row, so
+        # the result tints the row; the "Reg. 561/2006" cell says it in words,
+        # so the day is recognisable without relying on colour. Neither tag is
+        # configured while :data:`SHOW_DRIVING_INFRACTIONS` is off, so a tint
+        # cannot reappear on a stale row either.
         if _live.SHOW_DRIVING_INFRACTIONS:
             self.table.tv.tag_configure("flagged", background=DANGER_BAND)
+            self.table.tv.tag_configure("tocheck", background=WARNING_BAND)
 
         # Render with row tags. The rows carry their tag and a stable key from
         # here on, so a header click or a filter change cannot drop the tint of
@@ -390,6 +396,7 @@ class DashboardMixin:
         # Every view switch comes through here, so the summary panel's own
         # reveal label (and its bindings on the table) is dropped here too.
         self._cleanup_summary_tooltip()
+        self._cleanup_regulation_view()
 
     def _show_daily_summary(self, activity_list, data, _fast_refresh=False):
         """Dashboard for the 'Daily Activities' parent node.
@@ -561,19 +568,28 @@ class DashboardMixin:
 
         totals_global = {"DRIVE": 0, "WORK": 0, "REST": 0, "AVAILABLE": 0}
         max_drive = 0
-        # Days of the file that break a driving-time rule (see day_rules below).
-        # Counted only while the infractions are shown: the count exists for the
-        # "Days over {hours} h" KPI card, which :data:`SHOW_DRIVING_INFRACTIONS`
-        # hides as a whole (the evaluation itself still runs, every day).
-        flagged_days = 0
+        # The Regulation (EC) No 561/2006 results of a driver card (P-5), from
+        # the analysis of the CLI and the exports (app.gui_regulation), each on
+        # the row of the last day of its period: ``{ISO day: [results]}``.
+        # ``None`` — no column, no cards, no panel — for a vehicle unit, a file
+        # without dated activity, or with :data:`SHOW_DRIVING_INFRACTIONS` off.
+        regulation = None
+        if _live.SHOW_DRIVING_INFRACTIONS and not is_vu:
+            report = self._regulation_report(data)
+            if reg.is_analysed(report):
+                regulation = reg.place(
+                    report.get("findings") or [],
+                    {reg.row_day(day.get("date", "")) for day in sorted_asc})
+        # Row key -> the results on that row (the panel explains them), and
+        # the results of the first such row, which the panel shows at first.
+        regulation_rows = {}
+        regulation_first = None
         table_rows = []
         row_tags = []
         tooltips = {}
         ev_tooltips = {}
-        # Drive-cell tooltips: the driving-time-rule explanation, keyed like the
-        # others by row key so it follows the day through sorting/filtering.
-        # Empty while :data:`SHOW_DRIVING_INFRACTIONS` is off — the Drive cell
-        # then has nothing to explain, and the tooltip handler finds no text.
+        # Drive-cell tooltips: nothing fills them since the driving-time
+        # results moved to their own column (P-5); kept for the handler.
         rule_tips = {}
         row_idx = 0
 
@@ -581,6 +597,7 @@ class DashboardMixin:
             m_days = months[month_key]
             m_tot = {"DRIVE": 0, "WORK": 0, "REST": 0, "AVAILABLE": 0, "KM": 0,
                      "drivers": set()}
+            m_found = []
             try:
                 y, m = month_key.split("-")
                 m_label = f"\u25b8 {MONTH_NAMES.get(int(m), m)} {y}"
@@ -599,17 +616,6 @@ class DashboardMixin:
                 day_cut = recorded_until_seconds(day_data)
                 day_tots = _compute_activity_totals(changes, day_cut,
                                                     one_driver=not is_vu)
-                # Driving-time rules of Reg. (EC) 561/2006: art. 6(1) (more than
-                # 9 h of daily driving) and art. 7 (more than 4 h 30 min of
-                # continuous driving without a qualifying break). A crew day is
-                # judged per driver inside the helper, so the flag never comes
-                # from summing two drivers' independent driving time.
-                # Evaluated unconditionally — hiding the infractions
-                # (:data:`SHOW_DRIVING_INFRACTIONS`) must not stop the
-                # computation, so flipping the switch back is one line and the
-                # verdict is already there.
-                day_rules = _live.evaluate_driving_rules(changes, day_cut,
-                                                         one_driver=not is_vu)
                 for act in totals_global:
                     totals_global[act] += day_tots[act]
                 for act in m_tot:
@@ -628,20 +634,13 @@ class DashboardMixin:
 
                 km_str = f"{day_km:,}".replace(",", " ") if day_km else ""
                 # A table cell cannot hold an image (this is a headings-only
-                # Treeview), so both markers are ASCII: "!" for a day with an
-                # event and "!" next to the Drive total of a day that breaks a
-                # driving-time rule. The tooltip on the cell still explains
-                # which rule and by how much, and the flagged row keeps its
-                # tint — the mark is the shape signal for a colour-blind user.
-                # The driving-rule half of that is behind
-                # :data:`SHOW_DRIVING_INFRACTIONS` (off: the rule's thresholds
-                # are not final yet); the event marker is not, it is about the
-                # file's own events.
+                # Treeview), so the event marker is ASCII: "!" for a day with
+                # an event. The 561 results have a column of their own, in
+                # words (P-5).
                 ev_str = "!" if iso_date in event_dates else ""
                 drive_str = _fmt_duration_minutes(day_tots["DRIVE"])
-                if _live.SHOW_DRIVING_INFRACTIONS and day_rules.flagged:
-                    drive_str += "  !"
-                    flagged_days += 1
+                found = (regulation.get(reg.row_day(date_str)) or []
+                         if regulation is not None else [])
                 if is_vu:
                     odo_str = f"{odo:,}".replace(",", " ") if odo else ""
                     table_rows.append([
@@ -661,23 +660,21 @@ class DashboardMixin:
                         _fmt_duration_minutes(day_tots["REST"]),
                         _fmt_duration_minutes(day_tots["AVAILABLE"]),
                     ])
-                row_tags.append("flagged"
-                                if _live.SHOW_DRIVING_INFRACTIONS and day_rules.flagged
-                                else None)
+                    if regulation is not None:
+                        table_rows[-1].append(reg.cell_text(found))
+                if found:
+                    infringement = found[0].get("status") == reg.INFRINGEMENT
+                    row_tags.append("flagged" if infringement else "tocheck")
+                    regulation_rows[row_idx] = found
+                    m_found.extend(found)
+                    if regulation_first is None:
+                        regulation_first = found
+                else:
+                    row_tags.append(None)
                 if is_vu and names:
                     tooltips[row_idx] = names
                 elif not is_vu and card_vehicle_tip:
                     tooltips[row_idx] = card_vehicle_tip
-                if _live.SHOW_DRIVING_INFRACTIONS and day_rules.flagged:
-                    # Say which rule and by how much, on the row's own tooltip
-                    # (driver/vehicle column) and on the Drive cell that carries
-                    # the marker in the Drive cell: a red row alone tells the user nothing they
-                    # can verify.
-                    explanation = _driving_rule_explanation(day_rules.breaches)
-                    rule_tips[row_idx] = explanation
-                    existing_tip = tooltips.get(row_idx)
-                    tooltips[row_idx] = (f"{existing_tip}\n\n{explanation}"
-                                         if existing_tip else explanation)
                 if iso_date in event_dates:
                     ev_list = events_by_date.get(iso_date, [])
                     ev_text = "\n".join(ev_list)
@@ -710,10 +707,12 @@ class DashboardMixin:
                     _fmt_duration_minutes(m_tot["REST"]),
                     _fmt_duration_minutes(m_tot["AVAILABLE"]),
                 ])
+                if regulation is not None:
+                    table_rows[-1].append(reg.count_text(m_found))
             row_tags.append("total")
             row_idx += 1
 
-            num_cols = 9 if is_vu else 8
+            num_cols = 9 if is_vu else (9 if regulation is not None else 8)
             table_rows.append([""] * num_cols)
             row_tags.append("separator")
             row_idx += 1
@@ -743,17 +742,15 @@ class DashboardMixin:
             (_("Avg Drive / day"), _fmt_duration_minutes(avg_drive), ACTIVITY_DRIVE),
             (_("Max Drive / day"), _fmt_duration_minutes(max_drive), ACTIVITY_DRIVE),
         ]
-        if _live.SHOW_DRIVING_INFRACTIONS:
-            # Days over the daily driving limit of Reg. (EC) 561/2006 art. 6(1).
-            # The count is of every *flagged* day, so a day flagged by art. 7
-            # alone (continuous driving, with a daily total under 9 h) is
-            # counted too: it broke the driving-time rules, and its own tooltip
-            # names the rule that fired rather than this caption.
-            kpis.append(
-                (_("Days over {hours} h").format(
-                    hours=DAILY_DRIVE_LIMIT_MIN // 60),
-                 str(flagged_days),
-                 DANGER if flagged_days else TEXT_SECONDARY))
+        if regulation is not None:
+            # The two 561 cards (P5-6, P5-7): the results this table shows.
+            infringements, to_check = reg.counts(
+                [f for found in regulation.values() for f in found])
+            caption_infringements, caption_to_check = reg.card_titles()
+            kpis.append((caption_infringements, str(infringements),
+                         DANGER if infringements else TEXT_SECONDARY))
+            kpis.append((caption_to_check, str(to_check),
+                         WARNING if to_check else TEXT_SECONDARY))
         if is_vu:
             kpis.append((_("Drivers"), str(driver_count), TEXT_SECONDARY))
         else:
@@ -768,6 +765,8 @@ class DashboardMixin:
         else:
             columns = [_("Date"), _("# Vehicles"), _("Ev"), _("Km"),
                        _("Drive"), _("Work"), _("Rest"), _("Available")]
+            if regulation is not None:
+                columns.append(reg.column_title())
         if _fast_refresh:
             self._update_dashboard_in_place(
                 date_range, kpis, table_rows, row_tags,
@@ -792,6 +791,14 @@ class DashboardMixin:
             # ── Slot toggle for VU files ──
             if is_vu:
                 self._build_vu_slot_toggle(activity_list, data)
+
+            # ── Reg. 561/2006 (P-5) ──
+            if regulation is not None:
+                self._attach_regulation_view(regulation_rows, regulation_first)
+            elif is_vu and _live.SHOW_DRIVING_INFRACTIONS:
+                # A vehicle unit's activity is per vehicle and card slot, not
+                # one driver's: not analysed, and the window says so (P5-15).
+                self.table.set_note(reg.vehicle_unit_note())
 
     def _update_dashboard_in_place(
             self, date_range, kpis, table_rows, row_tags,

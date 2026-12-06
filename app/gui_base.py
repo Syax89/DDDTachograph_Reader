@@ -201,7 +201,7 @@ from app.theme import (  # noqa: E402,F401  (re-exported: GEN_COLORS/ROW_*/HEADE
     ACTIVITY_FERRY, ACTIVITY_REST, ACTIVITY_UNKNOWN, ACTIVITY_WORK,
     ACTIVE_BG, BORDER,
     BUTTON_PRESSED_BG, CAUTION, CARD_BORDER, CHART_GRID_MAJOR, CHART_GRID_MINOR, GAP_BAND,
-    CONTROL_HOVER_BG, DANGER, DANGER_BAND, DANGER_STRONG,
+    CONTROL_HOVER_BG, DANGER, DANGER_BAND, DANGER_STRONG, WARNING_BAND,
     DASHBOARD_TOOLTIP_BG, FIELD_BG, FONT_BADGE, FONT_BODY, FONT_CANVAS_TITLE,
     FONT_CAPTION, FONT_CAPTION_BOLD, FONT_HEADING, FONT_KPI_VALUE, FONT_MONO,
     FONT_MONO_BOLD, FONT_MONO_ITALIC, FONT_MONO_LARGE, FONT_MONO_NORMAL,
@@ -427,38 +427,28 @@ _BADGE_WORDS = {
 
 
 
-#: Whether the driving-time infractions are *shown*. **False by default.**
+#: Whether the Regulation (EC) No 561/2006 results are *shown*. **On** (P-5).
 #:
-#: This is the one switch for every infraction surface of the UI: the red row
-#: tint on a flagged day of the Daily-Activities dashboard, the ``!`` marker in
-#: that day's Drive cell, the tooltip that names the broken rule with the
-#: measured value, and the "Days over {hours} h" KPI card. Turning those back on
-#: is flipping this single name — no other change is needed for *them*.
+#: The one switch for every 561 surface of the Daily Activities dashboard of a
+#: driver card: the "Reg. 561/2006" column, the row tints (an infringement, a
+#: result to be checked), the two KPI cards, the transport type menu and the
+#: explanation panel under the table; and, on a vehicle-unit file, the sentence
+#: that says it is not analysed. While they are on screen the notice bar shows
+#: its 561 text (P2-2).
 #:
-#: It does **not** bring back the file overview's "DRIVING-TIME RULES" block.
-#: That block (the flagged-day count and the three limits) was removed from
-#: ``_build_overview_summary`` outright, not put behind this switch, so
-#: restoring it would mean writing the code again — its msgids (the title, the
-#: count and the three limits) are gone from the catalogs too.
+#: The results come from :func:`core.analysis.regulation_561.analyse_result`,
+#: the analysis of the CLI (``--rules``) and the exports, run on the load
+#: thread (:mod:`app.gui_regulation`). The older per-day check
+#: (``core.utils.activity_stats.evaluate_driving_rules``, art. 6(1) and 7 only)
+#: is not used by the window any more.
 #:
-#: Why off: the owner reviewed the build and decided that, for a *file
-#: analyzer*, the driving-time rules of Reg. (EC) 561/2006 are not needed yet.
-#: Their thresholds (9 h of daily driving, 4 h 30 min of continuous driving, the
-#: 45 min break that resets it) are still being decided, and a red row painted
-#: on a rule whose limits are not final reads as a verdict the product does not
-#: stand behind.
+#: The file overview's "DRIVING-TIME RULES" block, removed earlier, does not
+#: come back with this switch.
 #:
-#: Hide, do not destroy: the evaluation is untouched and still runs on every day
-#: (``core.utils.activity_stats.evaluate_driving_rules``, called in
-#: :meth:`TachoExplorer._show_daily_summary`), so the numbers behind the switch
-#: are already computed when it flips.
-#:
-#: It deliberately does **not** hide anything about the file itself: the
-#: integrity warnings (the ``status-warning`` triangles on the banner, on the
-#: status badge, on ``Decoder Failures`` and on ``CORRUPTED / PARTIAL FILE``),
-#: the calibration "due in N days" text and the chart event markers all stay
-#: visible — a damaged or expiring file is not a driving-time breach.
-SHOW_DRIVING_INFRACTIONS = False
+#: It hides nothing about the file itself: the integrity warnings, the
+#: calibration "due in N days" text and the chart event markers are shown
+#: either way — a damaged or expiring file is not a driving-time breach.
+SHOW_DRIVING_INFRACTIONS = True
 
 
 # ── Section definitions ──

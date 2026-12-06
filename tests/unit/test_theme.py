@@ -53,6 +53,10 @@ SHIPPED_COLOURS = {
     # (ACTIVITY_WORK_TEXT, ACTIVITY_AVAILABLE_TEXT; Rest's twin is SLATE). The
     # fills kept their values; test_theme_contrast.py pins the new pairs.
     "#b04700", "#8a5c00",
+    # P-5: WARNING_BAND, the pale amber row band of a Reg. 561/2006 result
+    # "to be checked" (an infringement has DANGER_BAND). No light amber was in
+    # a fill's role, and the tooltip yellows would read as a hover.
+    "#ffe0b2",
     "#c62828",
     "#cdd7e4", "#d0d0d0", "#d2ddec", "#d32f2f", "#d9e1ea", "#dbe4f0",
     "#e3e9f2", "#e3f2fd", "#e8edf2", "#edf1f5", "#ef6c00",

@@ -2796,3 +2796,192 @@ msgstr "Потписи проверени"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Техничка провера, а не службена; опозив сертификата се не проверава."
+
+msgid "Reg. 561/2006"
+msgstr "Уредба 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Прекршај · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "За проверу · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Уредба 561/2006 · прекршаји"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Уредба 561/2006 · за проверу"
+
+msgid "{n} infringement"
+msgstr "{n} прекршај"
+
+msgid "{n} infringements"
+msgstr "Прекршаји: {n}"
+
+msgid "{n} to be checked"
+msgstr "За проверу: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Само оквирно; није правно утврђење."
+
+msgid "break"
+msgstr "пауза"
+
+msgid "daily driving"
+msgstr "дневна вожња"
+
+msgid "10 h driving days"
+msgstr "дани са 10 ч вожње"
+
+msgid "weekly driving"
+msgstr "недељна вожња"
+
+msgid "driving over two weeks"
+msgstr "вожња у две недеље"
+
+msgid "daily rest"
+msgstr "дневни одмор"
+
+msgid "reduced daily rests"
+msgstr "скраћени дневни одмори"
+
+msgid "weekly rest"
+msgstr "недељни одмор"
+
+msgid "weekly rests over two weeks"
+msgstr "недељни одмори у две недеље"
+
+msgid "Break after 4h30 of driving"
+msgstr "Пауза после 4 ч 30 мин вожње"
+
+msgid "Daily driving time"
+msgstr "Дневно време вожње"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Дани продужене вожње (10 ч) у недељи"
+
+msgid "Weekly driving time"
+msgstr "Недељно време вожње"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Време вожње у две узастопне недеље"
+
+msgid "Daily rest within 24 hours"
+msgstr "Дневни одмор у оквиру 24 часа"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Скраћени дневни одмори између недељних одмора"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Недељни одмор у оквиру шест 24-часовних периода"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Недељни одмори у две узастопне недеље"
+
+msgid "Art. 7"
+msgstr "чл. 7"
+
+msgid "Art. 6(1)"
+msgstr "чл. 6 ст. 1"
+
+msgid "Art. 6(2)"
+msgstr "чл. 6 ст. 2"
+
+msgid "Art. 6(3)"
+msgstr "чл. 6 ст. 3"
+
+msgid "Art. 8(1)-(2)"
+msgstr "чл. 8 ст. 1 и 2"
+
+msgid "Art. 8(4)"
+msgstr "чл. 8 ст. 4"
+
+msgid "Art. 8(6)"
+msgstr "чл. 8 ст. 6"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "чл. 8 ст. 6 и 9"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "За проверу (неодређен резултат) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Прекршај — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Забележено: {measured}. Ограничење: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Најдужи одмор у временском прозору: {measured}. Минимум: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Недељни одмори у две недеље: {measured}. Потребна су два редовна недељна одмора, или један редован и један скраћени од најмање 24 ч."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Период без записа: {duration} (картица није била убачена или недостају дани). Ако је возач у том времену одмарао, правило је испуњено; у супротном није. На основу података са картице то није могуће утврдити: проверите другим доказима (на пример ручним уносом или изјавом возача)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Период без записа: {duration} (картица није била убачена или недостају дани). Ако је возач у том времену одмарао, одмор је довољан; у супротном није. На основу података са картице то није могуће утврдити: проверите другим доказима (на пример ручним уносом или изјавом возача)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Резултат зависи од тога како се тумачи период без записа ({duration}): ако се сматра одмором, даје овај резултат; ако се сматра другом активношћу, не даје. На основу података са картице то није могуће утврдити: проверите другим доказима."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "У овом периоду забележена је вожња са другим возачем (режим посаде). Овај програм не оцењује правила за два возача: проверите резултат према њима."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Забележена је вожња ван обима примене Уредбе (OUT). То није време вожње; картица не бележи да ли се рачуна као други рад или као слободно време. Проверите о каквој вожњи се радило."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Забележен је прелазак трајектом или возом. Редовни дневни одмор (или скраћени недељни одмор) коришћен на трајекту или у возу може се прекинути највише два пута, укупно највише 1 ч, ако возач има приступ кабини за спавање, лежају или кушету; редовни недељни одмор само при преласку који траје 8 ч или дуже, уз кабину за спавање. Картица то не бележи. Проверите документе о преласку."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "У повременом превозу путника пауза се може поделити на две паузе од најмање 15 мин свака, укупно 45 мин (од 22. маја 2024). Картица не бележи врсту превоза: ако је у питању био такав превоз, пауза може бити у складу са правилима."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "У појединачном повременом превозу путника од најмање 6 узастопних 24-часовних периода дневни одмор може се искористити у оквиру 25 часова уместо 24, једном (двапут у превозу од најмање 8 узастопних 24-часовних периода), ако вожња тог дана не прелази 7 ч (од 22. маја 2024). Картица не бележи врсту превоза ни његово трајање."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "У међународном превозу робе могу се користити два скраћена недељна одмора заредом ако почињу ван државе чланице у којој је послодавац основан и ван земље пребивалишта возача; ниједан период од четири недеље у датотеци не крши услов од четири недеље. Картица не бележи где су одмори коришћени ни врсту превоза, а надокнада скраћења се не проверава."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "У појединачном повременом превозу путника недељни одмор може се одложити за највише 12 узастопних 24-часовних периода након редовног недељног одмора, под условима које картица не бележи."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Време вожње и одмора анализира се само за преузимања са возачке картице."
+
+msgid "Transport type:"
+msgstr "Врста превоза:"
+
+msgid "Goods"
+msgstr "Превоз робе"
+
+msgid "Passengers"
+msgstr "Превоз путника"
+
+msgid "Not specified"
+msgstr "Није наведено"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Картица не бележи врсту превоза. Њен избор само искључује одступања која важе за други сектор; не доказује да се неко одступање примењује."
+
+msgid "{hours} h"
+msgstr "{hours} ч"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ч {minutes} мин"
+
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Период без записа: {duration} (картица није била убачена или недостају дани). Ако се то време посматра као један дуги одмор или као изостанак одмора, правило није испуњено; ако се посматра као два недељна одмора раздвојена кратком активношћу, може бити испуњено. На основу података са картице то није могуће утврдити: проверите другим доказима (на пример ручним уносом или изјавом возача)."

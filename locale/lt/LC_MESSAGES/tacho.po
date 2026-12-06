@@ -2796,3 +2796,192 @@ msgstr "Parašai patikrinti"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Techninis patikrinimas, o ne oficialus patvirtinimas; sertifikatų atšaukimas netikrinamas."
+
+msgid "Reg. 561/2006"
+msgstr "Reglamentas 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Pažeidimas · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Reikia patikrinti · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Reglamentas 561/2006 · pažeidimai"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Reglamentas 561/2006 · reikia patikrinti"
+
+msgid "{n} infringement"
+msgstr "{n} pažeidimas"
+
+msgid "{n} infringements"
+msgstr "Pažeidimų: {n}"
+
+msgid "{n} to be checked"
+msgstr "Reikia patikrinti: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Tik orientacinis rezultatas; tai nėra teisinis sprendimas."
+
+msgid "break"
+msgstr "pertrauka"
+
+msgid "daily driving"
+msgstr "kasdienis vairavimas"
+
+msgid "10 h driving days"
+msgstr "10 val. vairavimo dienos"
+
+msgid "weekly driving"
+msgstr "kassavaitinis vairavimas"
+
+msgid "driving over two weeks"
+msgstr "vairavimas per dvi savaites"
+
+msgid "daily rest"
+msgstr "kasdienis poilsis"
+
+msgid "reduced daily rests"
+msgstr "sutrumpintas kasdienis poilsis"
+
+msgid "weekly rest"
+msgstr "kassavaitinis poilsis"
+
+msgid "weekly rests over two weeks"
+msgstr "kassavaitinis poilsis per dvi savaites"
+
+msgid "Break after 4h30 of driving"
+msgstr "Pertrauka po 4 val. 30 min. vairavimo"
+
+msgid "Daily driving time"
+msgstr "Kasdienė vairavimo trukmė"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Pratęstos (10 val.) vairavimo dienos per savaitę"
+
+msgid "Weekly driving time"
+msgstr "Kassavaitinė vairavimo trukmė"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Vairavimo trukmė per dvi iš eilės einančias savaites"
+
+msgid "Daily rest within 24 hours"
+msgstr "Kasdienio poilsio laikotarpis per 24 valandas"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Sutrumpinti kasdienio poilsio laikotarpiai tarp dviejų kassavaitinio poilsio laikotarpių"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Kassavaitinio poilsio laikotarpis per šešis 24 valandų laikotarpius"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Kassavaitinio poilsio laikotarpiai per dvi iš eilės einančias savaites"
+
+msgid "Art. 7"
+msgstr "7 str."
+
+msgid "Art. 6(1)"
+msgstr "6 str. 1 d."
+
+msgid "Art. 6(2)"
+msgstr "6 str. 2 d."
+
+msgid "Art. 6(3)"
+msgstr "6 str. 3 d."
+
+msgid "Art. 8(1)-(2)"
+msgstr "8 str. 1–2 d."
+
+msgid "Art. 8(4)"
+msgstr "8 str. 4 d."
+
+msgid "Art. 8(6)"
+msgstr "8 str. 6 d."
+
+msgid "Art. 8(6), 8(9)"
+msgstr "8 str. 6 ir 9 d."
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Reikia patikrinti (neapibrėžtas rezultatas) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Pažeidimas — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Užregistruota: {measured}. Riba: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Ilgiausias poilsis intervale: {measured}. Minimumas: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Kassavaitinio poilsio laikotarpiai per abi savaites: {measured}. Reikalaujama: du normalūs kassavaitinio poilsio laikotarpiai arba vienas normalus ir vienas sutrumpintas, ne trumpesnis kaip 24 val."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} be įrašų (kortelė neįdėta arba trūksta dienų). Jei vairuotojas tuo metu ilsėjosi, taisyklė įvykdyta; jei ne – neįvykdyta. Kortelės duomenimis to nustatyti negalima: patikrinkite kitais įrodymais (pavyzdžiui, rankiniu įrašu arba vairuotojo paaiškinimu)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} be įrašų (kortelė neįdėta arba trūksta dienų). Jei vairuotojas tuo metu ilsėjosi, poilsio pakanka; jei ne – nepakanka. Kortelės duomenimis to nustatyti negalima: patikrinkite kitais įrodymais (pavyzdžiui, rankiniu įrašu arba vairuotojo paaiškinimu)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Rezultatas priklauso nuo to, kaip vertinamas {duration} laikotarpis be įrašų: laikant jį poilsiu, gaunamas šis rezultatas; laikant kita veikla – ne. Kortelės duomenimis to nustatyti negalima: patikrinkite kitais įrodymais."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Šiuo laikotarpiu užregistruotas vairavimas su antruoju vairuotoju (darbas su porininkais). Ši programa nevertina dviem vairuotojams taikomų taisyklių: patikrinkite rezultatą pagal jas."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Užregistruotas vairavimas, kuriam Reglamentas netaikomas (OUT). Tai nėra vairavimo laikas; neužregistruota, ar jis laikomas kitu darbu, ar laisvu laiku. Patikrinkite, kokia tai buvo kelionė."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Užregistruotas kėlimasis keltu arba traukiniu. Normalų kasdienio poilsio laikotarpį (arba sutrumpintą kassavaitinio poilsio laikotarpį), praleidžiamą kelte ar traukinyje, galima nutraukti ne daugiau kaip du kartus, iš viso 1 val., jei vairuotojas gali naudotis miegamąja kajute, gultu ar lova; normalų kassavaitinio poilsio laikotarpį – tik ne trumpesnio kaip 8 val. kėlimosi metu ir turint miegamąją kajutę. Kortelė to neregistruoja. Patikrinkite kėlimosi dokumentus."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Vykdant užsakomąjį keleivių vežimą pertrauką galima padalyti į dvi ne trumpesnes kaip 15 min. pertraukas, iš viso 45 min. (nuo 2024 m. gegužės 22 d.). Kortelė neregistruoja paslaugos rūšies: jei tai buvo tokia paslauga, pertrauka gali atitikti reikalavimus."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Teikiant vieną užsakomąją keleivių vežimo paslaugą, trunkančią ne mažiau kaip 6 iš eilės einančius 24 valandų laikotarpius, kasdienio poilsio laikotarpis gali būti išnaudotas per 25 valandas vietoj 24 vieną kartą (du kartus, jei paslauga trunka ne mažiau kaip 8 iš eilės einančius 24 valandų laikotarpius), jei tą dieną vairuojama ne daugiau kaip 7 val. (nuo 2024 m. gegužės 22 d.). Kortelė neregistruoja nei paslaugos rūšies, nei jos trukmės."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Vykdant tarptautinį krovinių vežimą galima iš eilės išnaudoti du sutrumpintus kassavaitinio poilsio laikotarpius, jei jie prasideda už darbdavio įsisteigimo valstybės narės ir už vairuotojo gyvenamosios vietos šalies ribų; nė vienas faile esantis keturių savaičių laikotarpis nepažeidžia keturių savaičių sąlygos. Kortelė neregistruoja nei to, kur buvo praleisti poilsio laikotarpiai, nei vežimo rūšies, o sutrumpinimų kompensavimas netikrinamas."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Teikiant vieną užsakomąją keleivių vežimo paslaugą kassavaitinio poilsio laikotarpis gali būti atidėtas iki 12 iš eilės einančių 24 valandų laikotarpių po normalaus kassavaitinio poilsio laikotarpio, laikantis sąlygų, kurių kortelė neregistruoja."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Vairavimo ir poilsio laikas analizuojamas tik vairuotojo kortelės atsisiuntimams."
+
+msgid "Transport type:"
+msgstr "Vežimo rūšis:"
+
+msgid "Goods"
+msgstr "Kroviniai"
+
+msgid "Passengers"
+msgstr "Keleiviai"
+
+msgid "Not specified"
+msgstr "Nenurodyta"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Kortelė neregistruoja vežimo rūšies. Ją pasirinkus tik atmetamos kito sektoriaus nukrypti leidžiančios nuostatos; tai neįrodo, kad kuri nors nukrypti leidžianti nuostata taikoma."
+
+msgid "{hours} h"
+msgstr "{hours} val."
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} val. {minutes} min."
+
+msgid "{minutes} min"
+msgstr "{minutes} min."
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} be įrašų (kortelė neįdėta arba trūksta dienų). Jei šis laikas laikomas vienu ilgu poilsiu arba visai ne poilsiu, taisyklė neįvykdyta; jei jis laikomas dviem savaitės poilsio laikotarpiais, kuriuos skiria trumpa veikla, ji gali būti įvykdyta. Kortelės duomenimis to nustatyti negalima: patikrinkite kitais įrodymais (pavyzdžiui, rankiniu įrašu arba vairuotojo paaiškinimu)."

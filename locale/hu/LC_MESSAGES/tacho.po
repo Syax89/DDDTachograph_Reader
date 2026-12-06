@@ -2796,3 +2796,192 @@ msgstr "Aláírások ellenőrizve"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Műszaki ellenőrzés, nem hivatalos hitelesítés; a tanúsítványok visszavonása nincs ellenőrizve."
+
+msgid "Reg. 561/2006"
+msgstr "561/2006/EK rendelet"
+
+msgid "Infringement · {rule}"
+msgstr "Jogsértés · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Ellenőrizendő · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "561/2006/EK rendelet · jogsértések"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "561/2006/EK rendelet · ellenőrizendő"
+
+msgid "{n} infringement"
+msgstr "{n} jogsértés"
+
+msgid "{n} infringements"
+msgstr "{n} jogsértés"
+
+msgid "{n} to be checked"
+msgstr "{n} ellenőrizendő"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Csak tájékoztató jellegű; nem jogi megállapítás."
+
+msgid "break"
+msgstr "szünet"
+
+msgid "daily driving"
+msgstr "napi vezetés"
+
+msgid "10 h driving days"
+msgstr "10 órás vezetési napok"
+
+msgid "weekly driving"
+msgstr "heti vezetés"
+
+msgid "driving over two weeks"
+msgstr "vezetés két hét alatt"
+
+msgid "daily rest"
+msgstr "napi pihenő"
+
+msgid "reduced daily rests"
+msgstr "csökkentett napi pihenők"
+
+msgid "weekly rest"
+msgstr "heti pihenő"
+
+msgid "weekly rests over two weeks"
+msgstr "heti pihenők két hét alatt"
+
+msgid "Break after 4h30 of driving"
+msgstr "Szünet 4 h 30 min vezetés után"
+
+msgid "Daily driving time"
+msgstr "Napi vezetési idő"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Meghosszabbított (10 órás) vezetési napok hetente"
+
+msgid "Weekly driving time"
+msgstr "Heti vezetési idő"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Vezetési idő két egymást követő héten"
+
+msgid "Daily rest within 24 hours"
+msgstr "Napi pihenőidő 24 órán belül"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Csökkentett napi pihenőidők két heti pihenőidő között"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Heti pihenőidő hat 24 órás időszakon belül"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Heti pihenőidők két egymást követő héten"
+
+msgid "Art. 7"
+msgstr "7. cikk"
+
+msgid "Art. 6(1)"
+msgstr "6. cikk (1) bek."
+
+msgid "Art. 6(2)"
+msgstr "6. cikk (2) bek."
+
+msgid "Art. 6(3)"
+msgstr "6. cikk (3) bek."
+
+msgid "Art. 8(1)-(2)"
+msgstr "8. cikk (1)–(2) bek."
+
+msgid "Art. 8(4)"
+msgstr "8. cikk (4) bek."
+
+msgid "Art. 8(6)"
+msgstr "8. cikk (6) bek."
+
+msgid "Art. 8(6), 8(9)"
+msgstr "8. cikk (6) és (9) bek."
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Ellenőrizendő (meghatározhatatlan eredmény) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Jogsértés — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Rögzítve: {measured}. Határérték: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Leghosszabb pihenő az időablakban: {measured}. Minimum: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Heti pihenőidők a két héten: {measured}. Előírás: két rendszeres heti pihenőidő, vagy egy rendszeres és egy legalább 24 h időtartamú csökkentett."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} rögzítés nélkül (a kártya nem volt behelyezve, vagy napok hiányoznak). Ha a járművezető ez idő alatt pihent, a szabály teljesül; ha nem, nem teljesül. A kártyaadatok alapján ez nem dönthető el: ellenőrizze más bizonyítékkal (például kézi bejegyzéssel vagy a járművezető nyilatkozatával)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} rögzítés nélkül (a kártya nem volt behelyezve, vagy napok hiányoznak). Ha a járművezető ez idő alatt pihent, a pihenő elegendő; ha nem, nem elegendő. A kártyaadatok alapján ez nem dönthető el: ellenőrizze más bizonyítékkal (például kézi bejegyzéssel vagy a járművezető nyilatkozatával)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Az eredmény attól függ, hogyan értelmezzük a rögzítés nélküli {duration} időtartamot: pihenőként ez az eredmény adódik, egyéb tevékenységként nem. A kártyaadatok alapján ez nem dönthető el: ellenőrizze más bizonyítékkal."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Ebben az időszakban második járművezetővel történő vezetést (több fős személyzet) rögzítettek. A két járművezetőre vonatkozó szabályokat ez a program nem értékeli: ellenőrizze az eredményt ezek alapján."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "A rendelet hatályán kívüli vezetést (OUT) rögzítettek. Ez nem vezetési idő; az nincs rögzítve, hogy egyéb munkának vagy szabadidőnek számít-e. Ellenőrizze, milyen út volt."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Komppal vagy vonattal való átkelést rögzítettek. A fedélzeten tartott rendszeres napi pihenőidő (vagy csökkentett heti pihenőidő) legfeljebb két alkalommal, összesen 1 h időtartamra szakítható meg, ha a járművezető hálókabint, hálóhelyet vagy fekvőhelyet vehet igénybe; rendszeres heti pihenőidő esetében ez csak legalább 8 h időtartamú átkelésen, hálókabinnal lehetséges. A kártya ezt nem rögzíti. Ellenőrizze az átkelés dokumentumait."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Alkalmi személyszállító szolgáltatás esetén a szünet két, egyenként legalább 15 min-es szünetre osztható, összesen 45 min (2024. május 22-től). A kártya nem rögzíti a szolgáltatás jellegét: ha ilyen szolgáltatásról volt szó, a szünet megfelelő lehet."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Egyetlen, legalább 6 egymást követő 24 órás időszakig tartó alkalmi személyszállító szolgáltatás során a napi pihenőidő 24 helyett 25 órán belül is kivehető, egy alkalommal (legalább 8 egymást követő 24 órás időszakig tartó szolgáltatás esetén két alkalommal), ha az adott napi vezetés legfeljebb 7 h (2024. május 22-től). A kártya nem rögzíti a szolgáltatás jellegét és időtartamát."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Nemzetközi árufuvarozásban két egymást követő csökkentett heti pihenőidő tartható, ha azok a munkáltató székhelye szerinti tagállamon és a járművezető lakóhelye szerinti országon kívül kezdődnek; a fájlban egyetlen négyhetes időszak sem sérti a négyhetes feltételt. A kártya nem rögzíti, hol tartották a pihenőket, sem a fuvarozás jellegét, és a csökkentések kompenzálása nincs ellenőrizve."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Egyetlen alkalmi személyszállító szolgáltatás során a heti pihenőidő egy rendszeres heti pihenőidőt követően legfeljebb 12 egymást követő 24 órás időszakkal elhalasztható, olyan feltételekkel, amelyeket a kártya nem rögzít."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "A vezetési és pihenőidők elemzése csak járművezetői kártyáról történt letöltéseknél történik."
+
+msgid "Transport type:"
+msgstr "Fuvarozás típusa:"
+
+msgid "Goods"
+msgstr "Áruszállítás"
+
+msgid "Passengers"
+msgstr "Személyszállítás"
+
+msgid "Not specified"
+msgstr "Nincs megadva"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "A kártya nem rögzíti a fuvarozás jellegét. A kiválasztása csak a másik ágazatra vonatkozó eltéréseket zárja ki; nem bizonyítja, hogy valamely eltérés alkalmazandó."
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} rögzítés nélkül (a kártya nem volt behelyezve, vagy napok hiányoznak). Ha ezt az időt egyetlen hosszú pihenőnek vagy pihenő hiányának tekintjük, a szabály nem teljesül; ha két, rövid tevékenységgel elválasztott heti pihenőnek tekintjük, teljesülhet. A kártyaadatok alapján ez nem dönthető el: ellenőrizze más bizonyítékkal (például kézi bejegyzéssel vagy a járművezető nyilatkozatával)."
