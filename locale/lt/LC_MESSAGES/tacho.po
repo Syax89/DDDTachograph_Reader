@@ -1488,6 +1488,39 @@ msgstr "Vairuotojo kortelės programos identifikavimas"
 msgid "Driver Card Application Identification V 2"
 msgstr "Vairuotojo kortelės programos identifikavimas V 2"
 
+msgid "Application Identification V2"
+msgstr "Programos identifikavimas V2"
+
+msgid "Application Identification"
+msgstr "Programos identifikavimas"
+
+msgid "Company Card Application Identification"
+msgstr "Įmonės kortelės programos identifikavimas"
+
+msgid "Control Card Application Identification"
+msgstr "Kontrolės kortelės programos identifikavimas"
+
+msgid "Workshop Card Application Identification"
+msgstr "Dirbtuvių kortelės programos identifikavimas"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Patikrintos transporto priemonės valstybinis numeris"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Patikrintos transporto priemonės šalis"
+
+msgid "Controlled Card Number"
+msgstr "Patikrintos kortelės numeris"
+
+msgid "Controlled Card Nation"
+msgstr "Patikrintos kortelės šalis"
+
+msgid "Controlled Card Type"
+msgstr "Patikrintos kortelės tipas"
+
+msgid "Controls Performed"
+msgstr "Atlikti patikrinimai"
+
 msgid "Driver Card Holder Identification"
 msgstr "Vairuotojo kortelės turėtojo identifikavimas"
 

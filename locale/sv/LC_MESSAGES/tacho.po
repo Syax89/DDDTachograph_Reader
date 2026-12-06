@@ -1486,6 +1486,39 @@ msgstr "Förarkortets applikationsidentifiering"
 msgid "Driver Card Application Identification V 2"
 msgstr "Förarkortets applikationsidentifiering V 2"
 
+msgid "Application Identification V2"
+msgstr "Applikationsidentifiering V2"
+
+msgid "Application Identification"
+msgstr "Applikationsidentifiering"
+
+msgid "Company Card Application Identification"
+msgstr "Företagskortets applikationsidentifiering"
+
+msgid "Control Card Application Identification"
+msgstr "Kontrollkortets applikationsidentifiering"
+
+msgid "Workshop Card Application Identification"
+msgstr "Verkstadskortets applikationsidentifiering"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Det kontrollerade fordonets registreringsskylt"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Det kontrollerade fordonets land"
+
+msgid "Controlled Card Number"
+msgstr "Det kontrollerade kortets nummer"
+
+msgid "Controlled Card Nation"
+msgstr "Det kontrollerade kortets land"
+
+msgid "Controlled Card Type"
+msgstr "Det kontrollerade kortets typ"
+
+msgid "Controls Performed"
+msgstr "Utförda kontroller"
+
 msgid "Driver Card Holder Identification"
 msgstr "Förarkortsinnehavarens identifiering"
 

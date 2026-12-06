@@ -1486,6 +1486,39 @@ msgstr "Vezetői kártya alkalmazásának azonosítása"
 msgid "Driver Card Application Identification V 2"
 msgstr "Vezetői kártya alkalmazásának azonosítása V 2"
 
+msgid "Application Identification V2"
+msgstr "Alkalmazás azonosítása V2"
+
+msgid "Application Identification"
+msgstr "Alkalmazás azonosítása"
+
+msgid "Company Card Application Identification"
+msgstr "Vállalkozási kártya alkalmazásának azonosítása"
+
+msgid "Control Card Application Identification"
+msgstr "Ellenőri kártya alkalmazásának azonosítása"
+
+msgid "Workshop Card Application Identification"
+msgstr "Műhelykártya alkalmazásának azonosítása"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Az ellenőrzött jármű rendszáma"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Az ellenőrzött jármű országa"
+
+msgid "Controlled Card Number"
+msgstr "Az ellenőrzött kártya száma"
+
+msgid "Controlled Card Nation"
+msgstr "Az ellenőrzött kártya országa"
+
+msgid "Controlled Card Type"
+msgstr "Az ellenőrzött kártya típusa"
+
+msgid "Controls Performed"
+msgstr "Elvégzett ellenőrzések"
+
 msgid "Driver Card Holder Identification"
 msgstr "Vezetői kártya tulajdonosának azonosítása"
 

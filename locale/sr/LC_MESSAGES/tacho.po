@@ -1488,6 +1488,39 @@ msgstr "Идентификација апликације возачке кар�
 msgid "Driver Card Application Identification V 2"
 msgstr "Идентификација апликације возачке картице V 2"
 
+msgid "Application Identification V2"
+msgstr "Идентификација апликације V2"
+
+msgid "Application Identification"
+msgstr "Идентификација апликације"
+
+msgid "Company Card Application Identification"
+msgstr "Идентификација апликације картице предузећа"
+
+msgid "Control Card Application Identification"
+msgstr "Идентификација апликације контролне картице"
+
+msgid "Workshop Card Application Identification"
+msgstr "Идентификација апликације радионичке картице"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Регистарска таблица контролисаног возила"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Држава контролисаног возила"
+
+msgid "Controlled Card Number"
+msgstr "Број контролисане картице"
+
+msgid "Controlled Card Nation"
+msgstr "Држава контролисане картице"
+
+msgid "Controlled Card Type"
+msgstr "Тип контролисане картице"
+
+msgid "Controls Performed"
+msgstr "Обављене контроле"
+
 msgid "Driver Card Holder Identification"
 msgstr "Идентификација имаоца возачке картице"
 

@@ -1486,6 +1486,39 @@ msgstr "Sürücü kartı uygulama kimliği"
 msgid "Driver Card Application Identification V 2"
 msgstr "Sürücü kartı uygulama kimliği V 2"
 
+msgid "Application Identification V2"
+msgstr "Uygulama kimliği V2"
+
+msgid "Application Identification"
+msgstr "Uygulama kimliği"
+
+msgid "Company Card Application Identification"
+msgstr "Şirket kartı uygulama kimliği"
+
+msgid "Control Card Application Identification"
+msgstr "Denetim kartı uygulama kimliği"
+
+msgid "Workshop Card Application Identification"
+msgstr "Atölye kartı uygulama kimliği"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Denetlenen aracın plakası"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Denetlenen aracın ülkesi"
+
+msgid "Controlled Card Number"
+msgstr "Denetlenen kartın numarası"
+
+msgid "Controlled Card Nation"
+msgstr "Denetlenen kartın ülkesi"
+
+msgid "Controlled Card Type"
+msgstr "Denetlenen kartın tipi"
+
+msgid "Controls Performed"
+msgstr "Yapılan denetimler"
+
 msgid "Driver Card Holder Identification"
 msgstr "Sürücü kartı sahibi kimliği"
 

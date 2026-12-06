@@ -1490,6 +1490,39 @@ msgstr "Identifikazzjoni tal-applikazzjoni tal-karta tas-sewwieq"
 msgid "Driver Card Application Identification V 2"
 msgstr "Identifikazzjoni tal-applikazzjoni tal-karta tas-sewwieq V 2"
 
+msgid "Application Identification V2"
+msgstr "Identifikazzjoni tal-applikazzjoni V2"
+
+msgid "Application Identification"
+msgstr "Identifikazzjoni tal-applikazzjoni"
+
+msgid "Company Card Application Identification"
+msgstr "Identifikazzjoni tal-applikazzjoni tal-karta tal-kumpanija"
+
+msgid "Control Card Application Identification"
+msgstr "Identifikazzjoni tal-applikazzjoni tal-karta tal-kontroll"
+
+msgid "Workshop Card Application Identification"
+msgstr "Identifikazzjoni tal-applikazzjoni tal-karta tal-workshop"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Pjanċa tal-vettura kkontrollata"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Pajjiż tal-vettura kkontrollata"
+
+msgid "Controlled Card Number"
+msgstr "Numru tal-karta kkontrollata"
+
+msgid "Controlled Card Nation"
+msgstr "Pajjiż tal-karta kkontrollata"
+
+msgid "Controlled Card Type"
+msgstr "Tip tal-karta kkontrollata"
+
+msgid "Controls Performed"
+msgstr "Kontrolli mwettqa"
+
 msgid "Driver Card Holder Identification"
 msgstr "Identifikazzjoni tad-detentur tal-karta tas-sewwieq"
 
