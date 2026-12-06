@@ -67,6 +67,22 @@ ui_fonts = os.path.join(base_path, "assets", "fonts")
 if os.path.isdir(ui_fonts):
     added_files.append((ui_fonts, os.path.join("assets", "fonts")))
 
+# Licence texts, bundled as licenses/ at the bundle root: the project LICENSE,
+# every runtime Python distribution's licence files, CPython, Tcl/Tk, the PDF
+# font and a THIRD_PARTY_NOTICES.txt index. The collector runs here, with the
+# interpreter that freezes the app, so it sees exactly the installed versions;
+# it exits nonzero, naming the component, when one has no licence file, and the
+# build stops instead of shipping without it. The Flatpak copies dist/TachoReader
+# verbatim and the macOS .app is made from COLLECT, so both carry it too.
+import subprocess  # noqa: E402
+
+licenses_dir = os.path.join(base_path, "build", "licenses")
+_collector = subprocess.run(
+    [sys.executable, os.path.join(base_path, "scripts", "collect_licenses.py"), "--out", licenses_dir])
+if _collector.returncode != 0:
+    raise SystemExit("build.spec: licence collection failed (see the errors above)")
+added_files.append((licenses_dir, "licenses"))
+
 # NOTE: core/ must NOT go in datas — PyInstaller collects it automatically
 # from hiddenimports; listing it in datas duplicates every module in the
 # dist build. reportlab is needed for the PDF export (lazy import in

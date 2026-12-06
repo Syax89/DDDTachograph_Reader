@@ -152,6 +152,11 @@
 - pytest requirement updated to 9.2.0 (Dependabot).
 - The per-day driving-time check that the 561 results replaced is removed from
   the code (`evaluate_driving_rules` and its texts).
+- The Windows, macOS and Linux packages now carry a `licenses/` folder: the
+  project's MIT licence, the licence files of every bundled Python package,
+  CPython, Tcl/Tk and the PDF font, indexed in `THIRD_PARTY_NOTICES.txt`
+  (`scripts/collect_licenses.py`, run by `build.spec`; the build stops when a
+  component has no licence file).
 
 ## [2.10.0] - 2026-11-13
 
