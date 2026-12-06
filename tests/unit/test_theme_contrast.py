@@ -94,6 +94,14 @@ PAIRS = (
     # The speed chart's axis labels, on its white canvas.
     ("TEXT_MUTED", "WHITE", 4.5),
     ("DANGER_STRONG", "WHITE", 4.5),
+    # P-5: the Reg. 561/2006 row bands under the row text, and the panel's
+    # headings, body and closing sentence on the panel (also the KPI values).
+    ("TEXT_PRIMARY", "DANGER_BAND", 4.5),
+    ("TEXT_PRIMARY", "WARNING_BAND", 4.5),
+    ("DANGER", "SURFACE_RAISED", 4.5),
+    ("WARNING", "SURFACE_RAISED", 4.5),
+    ("TEXT_PRIMARY", "SURFACE_RAISED", 4.5),
+    ("TEXT_SECONDARY", "SURFACE_RAISED", 4.5),
 )
 
 

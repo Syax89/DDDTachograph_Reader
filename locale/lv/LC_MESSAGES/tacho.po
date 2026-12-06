@@ -2796,3 +2796,192 @@ msgstr "Paraksti pārbaudīti"
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Tehniska pārbaude, nevis oficiāla verifikācija; sertifikātu atsaukšana netiek pārbaudīta."
+
+msgid "Reg. 561/2006"
+msgstr "Regula 561/2006"
+
+msgid "Infringement · {rule}"
+msgstr "Pārkāpums · {rule}"
+
+msgid "To be checked · {rule}"
+msgstr "Jāpārbauda · {rule}"
+
+msgid "{text} (+{n})"
+msgstr "{text} (+{n})"
+
+msgid "Reg. 561/2006 · infringements"
+msgstr "Regula 561/2006 · pārkāpumi"
+
+msgid "Reg. 561/2006 · to be checked"
+msgstr "Regula 561/2006 · jāpārbauda"
+
+msgid "{n} infringement"
+msgstr "{n} pārkāpums"
+
+msgid "{n} infringements"
+msgstr "Pārkāpumi: {n}"
+
+msgid "{n} to be checked"
+msgstr "Jāpārbauda: {n}"
+
+msgid "{a} · {b}"
+msgstr "{a} · {b}"
+
+msgid "Indicative only; not a legal determination."
+msgstr "Tikai indikatīvi; tas nav juridisks lēmums."
+
+msgid "break"
+msgstr "pārtraukums"
+
+msgid "daily driving"
+msgstr "ikdienas vadīšana"
+
+msgid "10 h driving days"
+msgstr "10 h vadīšanas dienas"
+
+msgid "weekly driving"
+msgstr "iknedēļas vadīšana"
+
+msgid "driving over two weeks"
+msgstr "vadīšana divās nedēļās"
+
+msgid "daily rest"
+msgstr "ikdienas atpūta"
+
+msgid "reduced daily rests"
+msgstr "saīsināta ikdienas atpūta"
+
+msgid "weekly rest"
+msgstr "iknedēļas atpūta"
+
+msgid "weekly rests over two weeks"
+msgstr "iknedēļas atpūta divās nedēļās"
+
+msgid "Break after 4h30 of driving"
+msgstr "Pārtraukums pēc 4 h 30 min transportlīdzekļa vadīšanas"
+
+msgid "Daily driving time"
+msgstr "Transportlīdzekļa ikdienas vadīšanas laiks"
+
+msgid "Extended (10 h) driving days per week"
+msgstr "Pagarinātas (10 h) vadīšanas dienas nedēļā"
+
+msgid "Weekly driving time"
+msgstr "Transportlīdzekļa iknedēļas vadīšanas laiks"
+
+msgid "Driving time in two consecutive weeks"
+msgstr "Vadīšanas laiks divās secīgās nedēļās"
+
+msgid "Daily rest within 24 hours"
+msgstr "Ikdienas atpūtas laikposms 24 stundu laikā"
+
+msgid "Reduced daily rests between weekly rests"
+msgstr "Saīsināti ikdienas atpūtas laikposmi starp diviem iknedēļas atpūtas laikposmiem"
+
+msgid "Weekly rest within six 24-hour periods"
+msgstr "Iknedēļas atpūtas laikposms sešu 24 stundu laikposmu laikā"
+
+msgid "Weekly rests in two consecutive weeks"
+msgstr "Iknedēļas atpūtas laikposmi divās secīgās nedēļās"
+
+msgid "Art. 7"
+msgstr "7. pants"
+
+msgid "Art. 6(1)"
+msgstr "6. panta 1. punkts"
+
+msgid "Art. 6(2)"
+msgstr "6. panta 2. punkts"
+
+msgid "Art. 6(3)"
+msgstr "6. panta 3. punkts"
+
+msgid "Art. 8(1)-(2)"
+msgstr "8. panta 1. un 2. punkts"
+
+msgid "Art. 8(4)"
+msgstr "8. panta 4. punkts"
+
+msgid "Art. 8(6)"
+msgstr "8. panta 6. punkts"
+
+msgid "Art. 8(6), 8(9)"
+msgstr "8. panta 6. un 9. punkts"
+
+msgid "To be checked (indeterminate result) — {date} · {title} ({article})"
+msgstr "Jāpārbauda (nenoteikts rezultāts) — {date} · {title} ({article})"
+
+msgid "Infringement — {date} · {title} ({article})"
+msgstr "Pārkāpums — {date} · {title} ({article})"
+
+msgid "{start} → {end}"
+msgstr "{start} → {end}"
+
+msgid "Recorded: {measured}. Limit: {limit}."
+msgstr "Reģistrēts: {measured}. Limits: {limit}."
+
+msgid "Longest rest in the window: {measured}. Minimum: {limit}."
+msgstr "Garākā atpūta laika logā: {measured}. Minimums: {limit}."
+
+msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
+msgstr "Iknedēļas atpūtas laikposmi abās nedēļās: {measured}. Nepieciešams: divi regulāri iknedēļas atpūtas laikposmi vai viens regulārs un viens saīsināts, kas ilgst vismaz 24 h."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} bez ierakstiem (karte nav ievietota vai trūkst dienu). Ja vadītājs šajā laikā atpūtās, noteikums ir izpildīts; pretējā gadījumā nav. Kartes dati to nevar noteikt: pārbaudiet ar citiem pierādījumiem (piemēram, manuālu ierakstu vai vadītāja paskaidrojumu)."
+
+msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} bez ierakstiem (karte nav ievietota vai trūkst dienu). Ja vadītājs šajā laikā atpūtās, atpūta ir pietiekama; pretējā gadījumā nav. Kartes dati to nevar noteikt: pārbaudiet ar citiem pierādījumiem (piemēram, manuālu ierakstu vai vadītāja paskaidrojumu)."
+
+msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
+msgstr "Rezultāts ir atkarīgs no tā, kā tiek vērtēts {duration} ilgais laikposms bez ierakstiem: ja to uzskata par atpūtu, iegūst šo rezultātu; ja par citu darbību, tad ne. Kartes dati to nevar noteikt: pārbaudiet ar citiem pierādījumiem."
+
+msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
+msgstr "Šajā laikposmā reģistrēta transportlīdzekļa vadīšana ar otru vadītāju (pārvadājums ar vairākiem transportlīdzekļa vadītājiem). Šī programma nevērtē noteikumus diviem vadītājiem: pārbaudiet rezultātu atbilstoši tiem."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
+msgstr "Reģistrēta braukšana ārpus Regulas darbības jomas (OUT). Tas nav transportlīdzekļa vadīšanas laiks; nav reģistrēts, vai tas uzskatāms par citu darbu vai brīvo laiku. Pārbaudiet, kāds bija brauciens."
+
+msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
+msgstr "Reģistrēta šķērsošana ar prāmi vai vilcienu. Regulāro ikdienas atpūtas laikposmu (vai saīsinātu iknedēļas atpūtas laikposmu), ko izmanto prāmī vai vilcienā, var pārtraukt ne vairāk kā divas reizes, kopā uz 1 h, ja vadītājam ir pieejama guļamkajīte, guļasvieta vai kušete; regulāro iknedēļas atpūtas laikposmu — tikai šķērsošanā, kas ilgst 8 h vai vairāk, un ar guļamkajīti. Karte to nereģistrē. Pārbaudiet šķērsošanas dokumentus."
+
+msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
+msgstr "Neregulāros pasažieru pārvadājumos pārtraukumu var sadalīt divos pārtraukumos, katrs vismaz 15 min, kopā 45 min (no 2024. gada 22. maija). Karte nereģistrē pārvadājuma veidu: ja tas bija šāds pārvadājums, pārtraukums var būt atbilstošs."
+
+msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
+msgstr "Vienā neregulārā pasažieru pārvadājumā, kas ilgst vismaz 6 secīgus 24 stundu laikposmus, ikdienas atpūtas laikposmu var izmantot 25 stundu laikā, nevis 24 stundu laikā, vienu reizi (divas reizes pārvadājumā, kas ilgst vismaz 8 secīgus 24 stundu laikposmus), ja transportlīdzekļa vadīšanas laiks tajā dienā nepārsniedz 7 h (no 2024. gada 22. maija). Karte nereģistrē pārvadājuma veidu un tā ilgumu."
+
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
+msgstr "Starptautiskajos kravu pārvadājumos var izmantot divus saīsinātus iknedēļas atpūtas laikposmus pēc kārtas, ja tie sākas gan ārpus dalībvalsts, kurā darba devējs veic uzņēmējdarbību, gan ārpus vadītāja dzīvesvietas valsts; neviens četru nedēļu laikposms failā nepārkāpj četru nedēļu nosacījumu. Karte nereģistrē ne to, kur atpūtas laikposmi izmantoti, ne pārvadājuma veidu, un saīsinājumu kompensēšana netiek pārbaudīta."
+
+msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
+msgstr "Vienā neregulārā pasažieru pārvadājumā iknedēļas atpūtas laikposmu var atlikt līdz 12 secīgiem 24 stundu laikposmiem pēc regulārā iknedēļas atpūtas laikposma, ievērojot nosacījumus, ko karte nereģistrē."
+
+msgid "Driving and rest times are analysed only for driver-card downloads."
+msgstr "Transportlīdzekļa vadīšanas un atpūtas laiki tiek analizēti tikai vadītāja kartes lejupielādēm."
+
+msgid "Transport type:"
+msgstr "Pārvadājuma veids:"
+
+msgid "Goods"
+msgstr "Kravas"
+
+msgid "Passengers"
+msgstr "Pasažieri"
+
+msgid "Not specified"
+msgstr "Nav norādīts"
+
+msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
+msgstr "Karte nereģistrē pārvadājuma veidu. Tā izvēle tikai izslēdz otras nozares atkāpes; tā nepierāda, ka kāda atkāpe ir piemērojama."
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} bez ierakstiem (karte nav ievietota vai trūkst dienu). Ja šo laiku uzskata par vienu garu atpūtu vai par atpūtas neesamību, noteikums nav izpildīts; ja to uzskata par divām iknedēļas atpūtām, kuras atdala īsa darbība, tas var būt izpildīts. Kartes dati to nevar noteikt: pārbaudiet ar citiem pierādījumiem (piemēram, manuālu ierakstu vai vadītāja paskaidrojumu)."
