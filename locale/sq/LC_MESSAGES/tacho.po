@@ -3080,3 +3080,12 @@ msgstr "Programi nuk vlerëson pikat më poshtë."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Programi kontrollon kufijtë e drejtimit dhe të pushimit të Rregullores (KE) nr. 561/2006 mbi të dhënat e regjistruara në kartën e drejtuesit. Kur njëra prej pikave më poshtë mund të ndryshojë një rezultat, rezultati shfaqet si «Për verifikim», jo si shkelje."
+
+msgid "Pseudonymise personal data"
+msgstr "Pseudonimizo të dhënat personale"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Skedari është i pseudonimizuar, jo i anonimizuar: emrat, numrat e kartave, targat, VIN dhe numrat serialë janë zëvendësuar me vlera zëvendësuese, por datat dhe aktivitetet mund të identifikojnë ende një person."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Eksporti i pseudonimizuar nuk u shkrua: një vlerë personale nuk mund të zëvendësohej. Asnjë skedar nuk u ruajt."

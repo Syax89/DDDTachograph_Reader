@@ -3080,3 +3080,12 @@ msgstr "Programm ei hinda allpool loetletud punkte."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Programm kontrollib juhikaardile salvestatud andmete põhjal määruse (EÜ) nr 561/2006 sõidu- ja puhkeaja piirmäärasid. Kui mõni allpool loetletud punktidest võib tulemust muuta, kuvatakse tulemus kui „Kontrollida“, mitte rikkumisena."
+
+msgid "Pseudonymise personal data"
+msgstr "Pseudonüümi isikuandmed"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Fail on pseudonüümitud, mitte anonüümitud: nimed, kaardinumbrid, numbrimärgid, VIN ja seerianumbrid on asendatud kohatäidetega, kuid kuupäevad ja tegevused võivad inimest siiski tuvastada."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Pseudonüümitud eksporti ei kirjutatud: üht isikuandmete väärtust ei õnnestunud asendada. Faili ei salvestatud."

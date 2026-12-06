@@ -22,6 +22,7 @@ from core.utils.report_format import (
 )
 from core.utils.activity_stats import is_card_result, compute_activity_totals, recorded_until_seconds
 from core.utils.legal_notice import LABEL_NOTICE, LEGAL_NOTICE, SHORT_NOTICE, legal_notice_rows
+from core.utils import pseudonymise
 from app.integrity_findings import (
     CATEGORY_LABELS, CATEGORY_UNCHECKED, SCOPE_NOTE, signature_category,
 )
@@ -971,6 +972,8 @@ class ExportManager:
         summary.column_dimensions["C"].width = 9
         summary.cell(row=1, column=1, value="DDD Tachograph Report").font = TITLE_FONT
         scope_note = f"{LEGAL_NOTICE} {_EXCEL_SCOPE_NOTE}"
+        if pseudonymise.is_pseudonymised(data):
+            scope_note = f"{pseudonymise.NOTE} {scope_note}"
         note = summary.cell(row=2, column=1, value=_excel_text(scope_note))
         note.font = SUBTITLE_FONT
         note.alignment = Alignment(wrap_text=True, vertical="top")
@@ -1058,7 +1061,8 @@ class ExportManager:
         summary.cell(row=row, column=1, value="Warnings and limits").font = SECTION_FONT
         row += 1
         # The legal notice is already in the scope note under the title.
-        legal_rows = [(label, text) for label, text in legal_notice_rows(data) if label != LABEL_NOTICE]
+        legal_rows = [(label, text) for label, text in legal_notice_rows(data)
+                      if label not in (LABEL_NOTICE, pseudonymise.LABEL)]
         limit_rows = legal_rows + [
             (f"Row limit — {label}",
              f"{_excel_count(exported)} of {_excel_count(available)} rows exported. "
@@ -1710,6 +1714,8 @@ class ExportManager:
             + "PDF summary report — the JSON export carries the complete decoded structure"),
             subtitle_style))
         legal = legal_notice_rows(data)
+        if pseudonymise.is_pseudonymised(data):
+            story.append(Paragraph(_pdf_text(pseudonymise.NOTE), cover_note_style))
         story.append(Paragraph(_pdf_text(LEGAL_NOTICE), cover_note_style))
         story.append(HRFlowable(width="100%", thickness=1, color=PRIMARY,
                                 spaceBefore=3, spaceAfter=5))
@@ -1739,7 +1745,8 @@ class ExportManager:
             story.append(_pair_table(identity))
 
         story.append(Paragraph("File State", cover_heading_style))
-        state = state + [(label, text) for label, text in legal if label != LABEL_NOTICE]
+        state = state + [(label, text) for label, text in legal
+                         if label not in (LABEL_NOTICE, pseudonymise.LABEL)]
         if state:
             story.append(_pair_table(state, own_row=("Note",)))
         else:

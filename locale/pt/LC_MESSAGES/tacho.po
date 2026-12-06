@@ -3080,3 +3080,12 @@ msgstr "O programa não avalia os pontos abaixo."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "O programa verifica os limites de condução e de repouso do Regulamento (CE) n.º 561/2006 nos dados registados no cartão de condutor. Quando um dos pontos abaixo puder alterar um resultado, o resultado é apresentado como «A verificar», e não como infração."
+
+msgid "Pseudonymise personal data"
+msgstr "Pseudonimizar os dados pessoais"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "O ficheiro está pseudonimizado, não anonimizado: os nomes, números de cartão, matrículas, VIN e números de série foram substituídos por marcadores, mas as datas e as atividades ainda podem identificar uma pessoa."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "A exportação pseudonimizada não foi escrita: não foi possível substituir um valor pessoal. Nenhum ficheiro foi guardado."

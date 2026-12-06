@@ -3082,3 +3082,12 @@ msgstr "Програм не оцењује доле наведене тачке.
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
 msgstr "Програм проверава ограничења вожње и одмора из Уредбе (ЕЗ) бр. 561/2006 на подацима забележеним на возачкој картици. Када би нека од доле наведених тачака могла да промени резултат, резултат се приказује као „За проверу“, а не као прекршај."
+
+msgid "Pseudonymise personal data"
+msgstr "Псеудонимизуј личне податке"
+
+msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
+msgstr "Датотека је псеудонимизована, а не анонимизована: имена, бројеви картица, регистарске таблице, VIN и серијски бројеви замењени су ознакама, али датуми и активности и даље могу да идентификују особу."
+
+msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
+msgstr "Псеудонимизовани извоз није уписан: једна лична вредност није могла да се замени. Ниједна датотека није сачувана."
