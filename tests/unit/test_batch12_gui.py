@@ -21,6 +21,7 @@ pytest.importorskip("tkinter")
 import tkinter as tk
 
 from app.gui import DayDetailWindow, DetailedSpeedChart, TachoExplorer
+from tests.unit.gui_wait import draw_daily_summary_now  # noqa: E402
 
 
 @pytest.fixture
@@ -69,7 +70,7 @@ def _fast_dashboard(activities, data, slot_label="Slot 1"):
     captured = []
     app._update_dashboard_in_place = Mock(
         side_effect=lambda *a, **kw: captured.append(a))
-    app._show_daily_summary(activities, data, _fast_refresh=True)
+    draw_daily_summary_now(app, activities, data)
     return app, captured
 
 

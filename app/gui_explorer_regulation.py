@@ -10,8 +10,6 @@ vehicle-unit file gets one sentence instead (P5-15).
 The data and the texts are in :mod:`app.gui_regulation` (no Tk); this mixin
 builds the widgets. ``TachoExplorer`` inherits it from :class:`RegulationMixin`.
 """
-import queue
-import threading
 
 from app import gui_regulation as reg
 from app.gui_notice import DAILY_ACTIVITIES, note_shown
@@ -50,23 +48,32 @@ class RegulationMixin:
     def _set_regulation(self, data):
         """Hold the 561 analysis of a newly loaded file, transport "Not specified".
 
-        The load thread has normally run it already (``_parse_worker``); a
-        result loaded another way is analysed here.
+        The load thread has normally run it already (``_parse_worker``). For
+        a result loaded another way nothing is analysed here, on the window's
+        thread: the Daily Activities dashboard runs the analysis on its own
+        worker thread when it needs it (E03).
         """
         pending = self.__dict__.get("_regulation_from_worker")
         self._regulation_from_worker = None
+        reports = {}
         if pending is not None and pending[0] is data:
-            report = pending[1]
-        else:
-            report = reg.analyse(data)
-        self._regulation = {"data": data, "transport": None, "reports": {None: report}}
+            reports[None] = pending[1]
+        self._regulation = {"data": data, "transport": None, "reports": reports}
 
-    def _regulation_report(self, data):
-        """The report for *data* with the chosen transport type (``None`` if none)."""
+    def _regulation_state(self, data):
+        """The 561 state of *data* (reports by transport type, the chosen one)."""
         state = self.__dict__.get("_regulation")
         if state is None or state["data"] is not data:
             self._set_regulation(data)
             state = self._regulation
+        return state
+
+    def _regulation_report(self, data):
+        """The report for *data* with the chosen transport type.
+
+        ``None`` when there is none, or when it has not been computed yet.
+        """
+        state = self._regulation_state(data)
         return state["reports"].get(state["transport"])
 
     def _regulation_transport(self):
@@ -74,10 +81,12 @@ class RegulationMixin:
         return state["transport"] if state else None
 
     def _choose_transport(self, transport):
-        """Analyse again for *transport*, on a worker thread, then redraw.
+        """Show the dashboard again for *transport*.
 
-        The window stays responsive: the menu is disabled until the result is
-        back. A report already computed for that transport is reused.
+        A report not computed yet is computed with the dashboard's figures,
+        on a worker thread (:meth:`_show_daily_summary`): the window stays
+        responsive and the menu is disabled until the result is drawn. A
+        report already computed for that transport is reused.
         """
         state = self.__dict__.get("_regulation")
         if state is None or transport not in reg.TRANSPORTS:
@@ -85,30 +94,7 @@ class RegulationMixin:
         if transport == state["transport"]:
             return
         state["transport"] = transport
-        if transport in state["reports"]:
-            self._redraw_regulation(state)
-            return
-        menu = self.__dict__.get("_transport_menu")
-        if menu is not None:
-            menu.state(["disabled"])
-        results = queue.Queue()
-        data = state["data"]
-        worker = threading.Thread(
-            target=lambda: results.put(reg.analyse(data, transport)), daemon=True)
-        worker.start()
-
-        def poll():
-            if self._destroyed:
-                return
-            try:
-                report = results.get_nowait()
-            except queue.Empty:
-                self.after(50, poll)
-                return
-            state["reports"][transport] = report
-            if self.__dict__.get("_regulation") is state and state["transport"] == transport:
-                self._redraw_regulation(state)
-        self.after(50, poll)
+        self._redraw_regulation(state)
 
     def _redraw_regulation(self, state):
         """Rebuild the dashboard if it shows the file *state* belongs to."""

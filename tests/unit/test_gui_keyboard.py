@@ -25,6 +25,7 @@ from app.engine import TachoParser  # noqa: E402
 from app.gui_keys import ACTIVATE_KEYS, FOCUS_RING, shortcut_sequences  # noqa: E402
 from tests.unit.test_gui_summary_default import close, new_explorer  # noqa: E402
 from tests.unit.test_theme_contrast import contrast_ratio  # noqa: E402
+from tests.unit.gui_wait import wait_for_daily_summary  # noqa: E402
 
 MOCK_DIR = Path(__file__).resolve().parents[2] / "tests" / "mock_data"
 
@@ -321,20 +322,20 @@ VU_DAY = {"date": "01/05/2025", "changes": [
 
 def test_the_dashboard_slot_toggle_answers_enter(explorer):
     explorer._show_daily_summary([VU_DAY], {"metadata": {"is_vu": True}})
-    explorer.update()
+    wait_for_daily_summary(explorer)
     toggle = explorer._slot_toggle_button
     assert str(toggle) in _tab_chain(explorer), "Tab cannot reach the Slot toggle"
     assert str(toggle.cget("highlightcolor")) == theme.ACCENT
     before = explorer._vu_slot_filter if hasattr(explorer, "_vu_slot_filter") else "Slot 1"
     _focus(explorer, toggle)
     toggle.event_generate("<Return>")
-    explorer.update()
+    wait_for_daily_summary(explorer)
     assert explorer._vu_slot_filter != before
     # The toggle is rebuilt with the dashboard: the new one answers too.
     toggle = explorer._slot_toggle_button
     _focus(explorer, toggle)
     toggle.event_generate("<KP_Enter>")
-    explorer.update()
+    wait_for_daily_summary(explorer)
     assert explorer._vu_slot_filter == before
 
 

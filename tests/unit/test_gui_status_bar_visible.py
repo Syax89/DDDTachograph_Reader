@@ -22,6 +22,7 @@ import app.gui_explorer_regulation as regulation_view
 from tests.unit import regulation_561_samples as samples
 from tests.unit.test_regulation_561 import make_days
 from tests.unit.test_regulation_561_split import CASE_C
+from tests.unit.gui_wait import wait_for_daily_summary  # noqa: E402
 
 MOCK = Path(__file__).resolve().parents[1] / "mock_data" / "mock_g1_card.ddd"
 
@@ -71,6 +72,7 @@ def _tallest_panel(app):
     app.update()
     app.tree.selection_set(_daily_node(app))     # its <<TreeviewSelect>> draws the view
     app.update()
+    wait_for_daily_summary(app)
     assert app.__dict__.get("_regulation_rows"), "the Daily Activities view is not drawn"
     found = [result for row in app._regulation_rows.values() for result in row]
     assert found, "the sample has no 561 results"

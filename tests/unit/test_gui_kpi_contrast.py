@@ -20,6 +20,7 @@ import tkinter as tk  # noqa: E402
 import app.gui as gui  # noqa: E402
 from app.gui import DetailedSpeedChart, TachoExplorer  # noqa: E402
 from tests.unit.test_theme_contrast import contrast_ratio  # noqa: E402
+from tests.unit.gui_wait import wait_for_daily_summary  # noqa: E402
 
 AA = 4.5
 
@@ -91,6 +92,7 @@ def _card_labels(frame):
 
 def test_every_daily_kpi_card_reads_at_aa(explorer):
     explorer._show_daily_summary(DAYS, CARD_DATA)
+    wait_for_daily_summary(explorer)
     explorer.update_idletasks()
     labels = _card_labels(explorer._kpi_frame)
     # Captions and values of at least Drive, Work, Rest, Available, Days.
@@ -105,6 +107,7 @@ def test_the_activity_values_use_the_text_tokens_not_the_fills(explorer):
     import app.theme as theme
     from app.i18n import _
     explorer._show_daily_summary(DAYS, CARD_DATA)
+    wait_for_daily_summary(explorer)
     explorer.update_idletasks()
     by_caption = {}
     for card in explorer._kpi_frame.winfo_children():

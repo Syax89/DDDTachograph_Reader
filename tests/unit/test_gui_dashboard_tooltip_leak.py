@@ -19,6 +19,7 @@ import tkinter as tk
 
 from app.gui import TachoExplorer
 from tests.unit.dashboard_days import CARD_DATA, CLEAN_DAY, FLAGGED_DAY
+from tests.unit.gui_wait import wait_for_daily_summary  # noqa: E402
 
 pytestmark = pytest.mark.skipif(
     not __import__("os").environ.get("DISPLAY"), reason="needs a display")
@@ -52,7 +53,7 @@ def _labels_in_table(app):
 
 def _render_days(app, days=(FLAGGED_DAY, CLEAN_DAY)):
     app._show_daily_summary(list(days), CARD_DATA)
-    app.update()
+    wait_for_daily_summary(app)
 
 
 def test_a_dashboard_render_leaves_exactly_one_tooltip_label(explorer):

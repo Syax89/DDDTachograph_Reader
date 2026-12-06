@@ -21,6 +21,7 @@ import app.theme as theme
 REPO_ROOT = Path(__file__).resolve().parents[2]
 GUI_PATH = REPO_ROOT / "app" / "gui.py"
 from tests.unit.gui_sources import gui_source  # noqa: E402
+from tests.unit.gui_wait import draw_daily_summary_now  # noqa: E402
 THEME_PATH = REPO_ROOT / "app" / "theme.py"
 
 HEX_RE = re.compile(r"#[0-9a-fA-F]{6}\b")
@@ -285,11 +286,12 @@ def test_dashboard_drive_cards_use_the_activity_colours():
     app._update_dashboard_in_place = Mock(
         side_effect=lambda _range, kpis, *args, **kw: captured.setdefault("kpis", kpis))
 
-    app._show_daily_summary(
+    draw_daily_summary_now(
+        app,
         [{"date": "01/05/2025", "changes": [
             {"activity": "DRIVE", "time": "08:00", "slot": "First"},
             {"activity": "REST", "time": "12:00", "slot": "First"}]}],
-        {"metadata": {"is_vu": True}}, _fast_refresh=True)
+        {"metadata": {"is_vu": True}})
 
     colours = {label: colour for label, _value, colour in captured["kpis"]}
     assert colours["Drive"] == theme.ACTIVITY_DRIVE

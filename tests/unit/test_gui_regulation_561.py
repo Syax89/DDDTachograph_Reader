@@ -40,6 +40,7 @@ from app.theme import DANGER, DANGER_BAND, TEXT_SECONDARY, WARNING, WARNING_BAND
 from tests.unit import regulation_561_samples as samples
 from tests.unit.test_regulation_561 import make_days
 from tests.unit.test_regulation_561_reasons import SCENARIOS
+from tests.unit.gui_wait import wait_for_daily_summary  # noqa: E402
 
 MOCK_DIR = Path(__file__).resolve().parents[1] / "mock_data"
 
@@ -226,6 +227,7 @@ def _open_daily(app, data, path="/tmp/esempio_carta.ddd"):
     app.tree.selection_set(_node_by_title(app, _("Daily Activities")))
     app._on_tree_select(SimpleNamespace())
     app.update()
+    wait_for_daily_summary(app)
     return app
 
 
@@ -608,7 +610,10 @@ def test_the_menu_tooltip_shows_on_keyboard_focus(explorer):
 def test_a_vehicle_unit_says_it_is_not_analysed(explorer):
     data = samples.vehicle_unit(_mock("mock_g2_vu.ddd"), samples.FLEET_WEEK)
     _open_daily(explorer, data, "/tmp/esempio_veicolo.ddd")
-    assert reg.is_vehicle_unit(explorer._regulation["reports"][None])
+    # Opened without the load thread: the window does not analyse a vehicle
+    # unit at all (E03); the load thread's report says the same.
+    report = explorer._regulation["reports"].get(None)
+    assert report is None or reg.is_vehicle_unit(report)
     assert reg.column_title() not in explorer.table._cols
     assert explorer.table.note_lbl.cget("text") == reg.vehicle_unit_note()
     assert explorer.table.note_lbl.winfo_manager()
