@@ -82,7 +82,7 @@ Belarusian, Turkish, Serbian, Bosnian, Albanian and Macedonian (34 in total).
 ## Code Conventions
 - Google-style docstrings on all public functions/classes
 - Specific exception handling (no bare `except: pass`)
-- 100% byte coverage on all test .ddd files
+- Every byte of every test `.ddd` file is accounted for (tracked coverage 100%: decoded, padding or tracked unknown). How much is decoded into fields is checked by `scripts/semantic_coverage_audit.py` against `scripts/mock_semantic_baseline.json` and must not fall below that baseline
 - Python 3.10+ compatibility
 
 ## CI and Releases

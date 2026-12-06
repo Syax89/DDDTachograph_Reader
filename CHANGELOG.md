@@ -55,12 +55,47 @@
   - codes read as words: equipment type, code page, nation under every key,
     position authentication, no-card slots, a bare manufacturer code (from
     the JRC registry), the card chip's serial number, approval number,
-    personaliser and assembler; a single record reads down (Field / Value).
+    personaliser and assembler; a group that holds one record by structure
+    (the single-record RecordArrays of Annex IC, a card's certificate EF, the
+    vehicle unit's identification, downloadable period and previous download)
+    reads down (Field / Value), and every other list is a table with the same
+    columns, also when it has one record.
   Summary, Daily Activities and Detailed Speed stay as views at the top.
   Exports and the JSON are unchanged.
 
+- **Regulation (EC) No 561/2006 results in the window.** The Daily Activities
+  of a driver card show the indicative analysis the command line (`--rules`)
+  already ran: a *Reg. 561/2006* column (an infringement, *To be checked*, or
+  "—" for nothing found, on the last day of the period), the month totals, two
+  cards, and an explanation panel that says, in plain words, what was recorded
+  against the limit or why the card cannot decide. A *Transport type* menu
+  (*Not specified*, *Goods*, *Passengers*) is `--transport`. A vehicle-unit
+  download is not analysed, and says so. The analysis is the same code as the
+  command line and the period report; the window has no check of its own.
+- **Legal notice, and a small note instead of a banner.** The window has no
+  banner across the top. Where it shows a result the program computed — the
+  561 results, the Detailed Speed figures, the calibration status — one small
+  line sits under it, always visible and not closable: *Indicative only; not a
+  legal determination.*, with a link, *What is not assessed ›*, to the list of
+  provisions the 561 analysis does not cover and to the statement that the
+  program is not official control software. **Help › Legal notice** opens the
+  full notice. The integrity verdict, the signature results and the SIGNATURES
+  block of the Driver / Cardholder page carry the scope of the check
+  (*Technical check, not an official verification; certificate revocation not
+  checked*). Ctrl+C on rows of the Daily Activities table adds the indicative-
+  result line after the rows.
+- **Notices in the period report files.** The `.csv` and `.xlsx` period reports
+  carried the 561 counts without saying they are indicative; they now carry the
+  561 note and the legal notice (CSV: after the data, past a blank row; XLSX: a
+  *Notes* sheet and comments on the two 561 headings). The table is unchanged.
+
 ### Fixed
 
+- **Weekly rests over two weeks.** The analysis no longer reports an
+  infringement of art. 8(6) and 8(9) when unrecorded time, read as two weekly
+  rests with a short activity between them, would meet the rule: the result is
+  indeterminate (cause "unrecorded_split"), and the explanation says so. No
+  other status changes.
 - **Partial vehicle-unit days in File Structure.** The daily overview now
   uses the same recorded cutoff as Daily Activities, instead of counting
   activity past the end of the last recorded day.
@@ -86,6 +121,16 @@
 
 ### Changed
 
+- **Detailed Speed no longer reads as an infringement.** *Time above 90 km/h*
+  and *Periods above 90 km/h* name what they measure — a fixed 90 km/h the
+  program chose, which is not the speed limit of the vehicle or the road (a tip
+  on the cards and the column headings says so); the day chart's line is
+  *Authorised speed N km/h (calibration)* or *Reference 90 km/h*, the stretches
+  above it are grey-blue, not red, and "overspeeding" is kept only for the events
+  the tachograph recorded. Red is kept for a 561 infringement.
+- **Calibration status counted from today.** "EXPIRED (N days ago, as of today)"
+  and "Due in N days (from today)", with the language's plural form: the count
+  runs from today's date, not from the download, and the text now says so.
 - **Record tables are easier to read.**
   - Technical columns — raw values (`*_raw`, `*_hex`) and codes that a
     description already spells out (`event_type_code` beside the description,
@@ -105,6 +150,8 @@
 ### Maintenance
 
 - pytest requirement updated to 9.2.0 (Dependabot).
+- The per-day driving-time check that the 561 results replaced is removed from
+  the code (`evaluate_driving_rules` and its texts).
 
 ## [2.10.0] - 2026-11-13
 

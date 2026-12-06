@@ -69,7 +69,25 @@ The parser is deterministic-first and resilient: it decodes according to the EU 
 
 ### Does the tool check driving-time rules (EU 561/2006)?
 
-Only as an option, and only indicatively. The tool is first a **parser and integrity validator**. The command line adds an indicative analysis of a driver card against the driving-time, break and rest rules of Regulation (EC) No 561/2006 (`--rules`, and the monthly `--period-report`): see the [CLI guide](cli_guide.md). Results the card cannot decide — for example periods it did not record, or driving in crew (multi-manning) mode — are reported as *indeterminate*, never as infringements; the report lists the provisions it does not model. It is not type-approved control software, its results have no legal value, and it does not estimate fines. The window does not show this analysis.
+Only indicatively. The tool is first a **parser and integrity validator**, and it adds an indicative analysis of a driver card against the driving-time, break and rest rules of Regulation (EC) No 561/2006. The window shows it in the **Daily Activities** of a driver card (a *Reg. 561/2006* column, two cards and an explanation panel; see the [GUI guide](gui_guide.md#driving-and-rest-times-regulation-ec-no-5612006)); the command line has `--rules` and the monthly `--period-report` (see the [CLI guide](cli_guide.md)). Results the card cannot decide — for example periods it did not record, or driving in crew (multi-manning) mode — are reported as *indeterminate*, never as infringements; the report lists the provisions it does not model. It is not type-approved control software, its results have no legal value, and it does not estimate fines. Vehicle-unit downloads are not analysed. Under the results the window shows a small line, *Indicative only; not a legal determination.*, and a link, *What is not assessed ›*, that opens the list of provisions the analysis does not cover.
+
+---
+
+### Why does a result say "To be checked" and not "Infringement"?
+
+Because the card cannot decide it. The program never assumes driving: a period the card did not record (card not inserted, missing days) can only make a result *To be checked*, and so can crew mode, driving recorded as out of scope, a ferry or train crossing, or a derogation that depends on facts the card does not hold (the kind of transport, where a rest was taken). Select the day: the panel under the table says which of these applies and what to check. The *Transport type* menu above the table only removes the derogations of the other sector; it does not prove that one applies.
+
+---
+
+### Is the program official control software?
+
+No. It is open-source software, not official or type-approved control software; what it shows has no legal value, and the original `.ddd` download is the reference. Where the program judges the data (the 561 results, the speed figures, the calibration status) it says so in a small line under the result, and **Help › Legal notice** (an item of the Help menu on macOS, a button of the Help window elsewhere) holds the full notice. For legal questions, use the official texts on EUR-Lex. These are the program's own statements, not legal advice.
+
+---
+
+### Why does the vehicle say "EXPIRED" for a file downloaded long ago? And what is the 90 km/h?
+
+The calibration status is counted from **today's date**, not from the day the file was downloaded, and the page says so ("EXPIRED (N days ago, as of today)", "Due in N days (from today)"). In *Detailed Speed*, *Time above 90 km/h* and *Periods above 90 km/h* are measured against a fixed 90 km/h chosen by the program; it is not the speed limit of the vehicle or of the road. The chart's line is the authorised speed set at the last calibration when the file holds one, and "Reference 90 km/h" otherwise. The *Overspeeding events recorded by the unit* are the tachograph's own, with its own threshold and duration.
 
 ---
 
@@ -96,7 +114,7 @@ Open an issue on the [GitHub repository](https://github.com/Syax89/DDDTachograph
 - **Implementing Reg. (EU) 2016/799, Annex IC**: Smart Tachograph specification
 - **Implementing Reg. (EU) 2021/1228**: Smart Tachograph version 2 (amends Annex IC)
 - **Implementing Reg. (EU) 2023/980**: transitional version 2 tachograph and Galileo OSNMA (amends Annex IC and 2021/1228)
-- **Reg. (EC) No 561/2006**: driving and rest times, for the indicative `--rules` analysis only
+- **Reg. (EC) No 561/2006**: driving and rest times, for the indicative analysis only (the Daily Activities results of a driver card, `--rules` and `--period-report`)
 
 ---
 
