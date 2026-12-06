@@ -3091,3 +3091,12 @@ msgstr "Súbor je pseudonymizovaný, nie anonymizovaný: mená, čísla kariet, 
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Pseudonymizovaný export sa nezapísal: jednu osobnú hodnotu nebolo možné nahradiť. Nebol uložený žiadny súbor."
+
+msgid "Trusted roots"
+msgstr "Dôveryhodné korene"
+
+msgid "  Trusted roots"
+msgstr "  Dôveryhodné korene"
+
+msgid "Test roots, not ERCA"
+msgstr "Testové korene, nie ERCA"

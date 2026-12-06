@@ -3089,3 +3089,12 @@ msgstr "Tiedosto on pseudonymisoitu, ei anonymisoitu: nimet, korttien numerot, r
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Pseudonymisoitua vientiä ei kirjoitettu: yhtä henkilötietoa ei voitu korvata. Tiedostoa ei tallennettu."
+
+msgid "Trusted roots"
+msgstr "Luotetut juuret"
+
+msgid "  Trusted roots"
+msgstr "  Luotetut juuret"
+
+msgid "Test roots, not ERCA"
+msgstr "Testijuuret, ei ERCA"

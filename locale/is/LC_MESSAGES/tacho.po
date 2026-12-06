@@ -3089,3 +3089,12 @@ msgstr "Skráin er gerviauðkennd, ekki nafnlaus: nöfnum, kortanúmerum, skrán
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Gerviauðkennda útflutningurinn var ekki skrifaður: ekki tókst að skipta út persónulegu gildi. Engin skrá var vistuð."
+
+msgid "Trusted roots"
+msgstr "Treystar rætur"
+
+msgid "  Trusted roots"
+msgstr "  Treystar rætur"
+
+msgid "Test roots, not ERCA"
+msgstr "Prófunarrætur, ekki ERCA"

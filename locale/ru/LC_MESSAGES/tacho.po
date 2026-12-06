@@ -3091,3 +3091,12 @@ msgstr "Файл псевдонимизирован, а не анонимизи�
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Псевдонимизированный экспорт не записан: не удалось заменить персональное значение. Файл не сохранён."
+
+msgid "Trusted roots"
+msgstr "Доверенные корни"
+
+msgid "  Trusted roots"
+msgstr "  Доверенные корни"
+
+msgid "Test roots, not ERCA"
+msgstr "Тестовые корни, не ERCA"

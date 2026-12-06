@@ -3089,3 +3089,12 @@ msgstr "Filen er pseudonymisert, ikke anonymisert: navn, kortnumre, skilt, VIN o
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Den pseudonymiserte eksporten ble ikke skrevet: en personlig verdi kunne ikke erstattes. Ingen fil ble lagret."
+
+msgid "Trusted roots"
+msgstr "Klarerte røtter"
+
+msgid "  Trusted roots"
+msgstr "  Klarerte røtter"
+
+msgid "Test roots, not ERCA"
+msgstr "Testrøtter, ikke ERCA"

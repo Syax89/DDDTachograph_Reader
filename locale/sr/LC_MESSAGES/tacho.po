@@ -3091,3 +3091,12 @@ msgstr "Датотека је псеудонимизована, а не анон
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Псеудонимизовани извоз није уписан: једна лична вредност није могла да се замени. Ниједна датотека није сачувана."
+
+msgid "Trusted roots"
+msgstr "Поуздани корени"
+
+msgid "  Trusted roots"
+msgstr "  Поуздани корени"
+
+msgid "Test roots, not ERCA"
+msgstr "Тестни корени, не ERCA"

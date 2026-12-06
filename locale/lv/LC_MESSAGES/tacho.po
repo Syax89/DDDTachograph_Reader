@@ -3091,3 +3091,12 @@ msgstr "Fails ir pseidonimizēts, nevis anonimizēts: vārdi, karšu numuri, num
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Pseidonimizētais eksports netika ierakstīts: vienu personas vērtību neizdevās aizstāt. Neviens fails netika saglabāts."
+
+msgid "Trusted roots"
+msgstr "Uzticamās saknes"
+
+msgid "  Trusted roots"
+msgstr "  Uzticamās saknes"
+
+msgid "Test roots, not ERCA"
+msgstr "Testa saknes, nevis ERCA"

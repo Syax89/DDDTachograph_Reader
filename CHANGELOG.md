@@ -214,6 +214,11 @@
 
 ### Maintenance
 
+- Tests can sign or re-sign a whole vehicle-unit download with a test chain
+  (`tests/unit/vu_crypto.py`, generation 1 and 2/2.2) and give the parser its
+  test root (`TachoParser(..., trust_dir=...)`). The program itself always uses
+  `certs/`; a parse with test roots says so in its report, in the CLI summary
+  and in the window (File Info and Summary: "Trusted roots").
 - pytest requirement updated to 9.2.0 (Dependabot).
 - The per-day driving-time check that the 561 results replaced is removed from
   the code (`evaluate_driving_rules` and its texts).
