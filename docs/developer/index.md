@@ -10,6 +10,7 @@ Cross-platform (Windows/macOS/Linux) application for parsing, analyzing and visu
 | [Adding a Decoder](./adding_decoder.md) | Step-by-step guide for implementing new tag decoders |
 | [Parsing Pipeline](./parsing_pipeline.md) | Deep dive into STAP, BER-TLV, RecordArray formats and coverage tracking |
 | [Testing](./testing.md) | How to run tests, write new tests, generate mock DDD files, fuzz, and how CI builds/releases all three platforms |
+| [Release Checklist](./release-checklist.md) | What to check before tagging a release (version, CHANGELOG, open PRs, green `master`, maintainer approval) and after it is published |
 | [Specs References](./specs.md) | How to use the specification documentation and verification statuses |
 | [Normative Completion](./normative-completion.md) | Which VU structures are spec-verified (with the Annex reference and the byte map), which are empirically inferred and how the parser marks the difference |
 | [Glossary](./glossary.md) | Terminology: tachograph concepts, layers, EU regulations |
