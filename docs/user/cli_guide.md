@@ -188,7 +188,10 @@ end of a week can differ. `--week-timezone NAME` counts the weeks in an IANA
 zone instead (for example `--week-timezone Europe/Rome`); a week is then 167 or
 169 hours long around a change of the clock. It applies to `--rules` and to
 `--period-report`; a name that does not exist is an error. Instants in the
-results stay in UTC, and the report says which zone the weeks were counted in.
+results stay in UTC; a weekly result (weekly or two-week driving, weekly rests in two
+weeks) also gives its week as `local_start` / `local_end`, Monday 00:00 in the zone with
+the offset, and the text report prints those. The report says which zone the weeks were
+counted in.
 
 Vehicle-unit downloads are not analysed: a vehicle unit records per vehicle and
 card slot, not per driver, so the report only says so. Analyse the driver card.

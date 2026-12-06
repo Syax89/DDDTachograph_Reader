@@ -172,3 +172,72 @@ def test_a_period_report_refuses_an_unknown_zone_even_with_nothing_to_report():
     from core.analysis.period_report import build_period_report
     with pytest.raises(ValueError):
         build_period_report([], "Mars/Nowhere")
+
+
+_OVERWORKED = ([("WORK", 60), ("REST", 600)]
+               + [("DRIVE", 270), ("REST", 45), ("DRIVE", 270), ("REST", 600)] * 12 + [("WORK", 60)])
+_WEEK_RULES = (r561.RULE_WEEKLY_DRIVING, r561.RULE_FORTNIGHTLY_DRIVING, r561.RULE_WEEKLY_REST_TWO_WEEKS)
+
+
+@pytest.mark.parametrize("name", ["Europe/Rome", "Pacific/Auckland", "America/New_York"])
+def test_a_week_finding_gives_its_week_in_the_zone_and_keeps_the_instants_utc(name):
+    days = make_days(_OVERWORKED, pad="WORK")
+    utc = analyse_days(days)
+    zoned = analyse_days(days, week_timezone=name)
+    weekly = [f for f in zoned["findings"] if f["rule"] in _WEEK_RULES]
+    assert weekly
+    for finding in weekly:
+        local_start, local_end = finding["local_start"], finding["local_end"]
+        assert datetime.fromisoformat(local_start).strftime("%a %H:%M") == "Mon 00:00"
+        assert datetime.fromisoformat(local_end).strftime("%a %H:%M") == "Mon 00:00"
+        # the same instants as start and end, written in the zone
+        assert datetime.fromisoformat(local_start) == datetime.fromisoformat(finding["start"].replace("Z", "+00:00"))
+        assert datetime.fromisoformat(local_end) == datetime.fromisoformat(finding["end"].replace("Z", "+00:00"))
+        assert finding["local_start"][:10] in finding["explanation"]      # the date the text names
+    assert all("local_start" not in f and "local_end" not in f
+               for f in zoned["findings"] if f["rule"] not in _WEEK_RULES)
+    # UTC: no new key, as before
+    assert all("local_start" not in f for f in utc["findings"])
+
+
+def test_the_local_dates_follow_the_clock_change():
+    zone = r561._Zone("Europe/Rome")
+    monday = _utc(2024, 3, 24, 23)                      # Monday 25 March 2024, 00:00 in Rome (+01:00)
+    weeks = zone.weeks(monday, monday + 14 * D)
+    raw = r561._Raw(RULE_WEEKLY_DRIVING, weeks[0], weeks.after(0), 3400, 3360, "minutes", "x")
+    finding = r561._finding(raw, r561.STATUS_INFRINGEMENT, "", _timeline_of(raw), None, zone)
+    assert (finding["local_start"], finding["local_end"]) == ("2024-03-25T00:00+01:00", "2024-04-01T00:00+02:00")
+    assert (finding["start"], finding["end"]) == ("2024-03-24T23:00Z", "2024-03-31T22:00Z")   # 167 h
+    auckland = r561._Zone("Pacific/Auckland")
+    start = auckland.week_start(_utc(2024, 4, 3))        # the clock goes back on 7 April 2024
+    raw = r561._Raw(RULE_WEEKLY_DRIVING, start, auckland.weeks(start, start + 1)[0] + 0, 1, 1, "minutes", "x")
+    end = auckland.weeks(start, start + 8 * D).after(0)
+    raw = raw._replace(end=end)
+    finding = r561._finding(raw, r561.STATUS_INFRINGEMENT, "", _timeline_of(raw), None, auckland)
+    assert (finding["local_start"], finding["local_end"]) == ("2024-04-01T00:00+13:00", "2024-04-08T00:00+12:00")
+    assert (end - start) // H == 169
+
+
+def _timeline_of(raw):
+    return r561.build_timeline(make_days([("WORK", 60)], pad="WORK"), None, None)
+
+
+def test_the_text_report_shows_the_week_in_the_zone():
+    days = make_days(_OVERWORKED, pad="WORK")
+    lines = format_report(analyse_days(days, week_timezone="Europe/Rome"))
+    assert any(" -> " in line and "T00:00+0" in line and line.startswith("[") for line in lines)
+    assert not any(line.startswith("[") and "T23:00Z" in line for line in lines if "Art. 6(2)" in line)
+
+
+def test_the_period_report_counts_a_week_in_the_month_it_starts_in_the_zone(monkeypatch):
+    """A Rome week that starts on Monday 1 April 00:00 begins on 31 March at 22:00 UTC."""
+    from core.analysis import period_report
+    finding = {"status": "infringement", "start": "2024-03-31T22:00Z", "local_start": "2024-04-01T00:00+02:00"}
+    monkeypatch.setattr(r561, "analyse_days", lambda *a, **k: {"findings": [finding]})
+    rows = {"2024-03": {}, "2024-04": {}}
+    period_report._add_561_counts(rows, [], None, None, "Europe/Rome")
+    assert (rows["2024-03"]["infringements_561"], rows["2024-04"]["infringements_561"]) == (0, 1)
+    rows = {"2024-03": {}, "2024-04": {}}
+    finding = {"status": "infringement", "start": "2024-03-31T22:00Z"}              # UTC: no local key
+    period_report._add_561_counts(rows, [], None, None, "UTC")
+    assert (rows["2024-03"]["infringements_561"], rows["2024-04"]["infringements_561"]) == (1, 0)
