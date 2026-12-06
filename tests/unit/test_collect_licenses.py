@@ -11,13 +11,20 @@ The collector is run for real against this environment. The failure is
 simulated with a real ``*.dist-info`` on the search path that shadows an
 installed distribution and has no licence file; importlib.metadata itself is
 not mocked.
+
+On Linux the collector also copies the Debian/Ubuntu copyright file of every
+system package a bundled shared library comes from (best effort: without dpkg
+it warns and goes on), and build.spec excludes readline, whose libreadline is
+GPL.
 """
 from __future__ import annotations
 
 import ast
 import importlib.util
+import shutil
 import subprocess
 import sys
+import types
 from pathlib import Path
 
 import pytest
@@ -193,14 +200,109 @@ def test_tcl_and_tk_terms_are_told_apart_in_a_combined_licence():
     assert collect_licenses._extract_tcltk_terms(combined, "Tk") == tk
 
 
-def test_build_spec_bundles_the_licence_folder():
-    text = SPEC.read_text(encoding="utf-8")
-    assert '"collect_licenses.py"' in text
-    destinations = [
-        node.args[0].elts[1].value
-        for node in ast.walk(ast.parse(text))
-        if isinstance(node, ast.Call) and getattr(node.func, "attr", None) == "append"
-        and node.args and isinstance(node.args[0], ast.Tuple)
-        and isinstance(node.args[0].elts[1], ast.Constant)
-    ]
-    assert "licenses" in destinations
+def _spec_list(keyword: str) -> list[str]:
+    """A list literal passed as ``keyword=`` in build.spec."""
+    for node in ast.walk(ast.parse(SPEC.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Call):
+            for kw in node.keywords:
+                if kw.arg == keyword and isinstance(kw.value, ast.List):
+                    return [str(e.value) for e in kw.value.elts if isinstance(e, ast.Constant)]
+    raise AssertionError(f"build.spec has no {keyword}= list")
+
+
+def test_build_spec_excludes_readline():
+    """readline links the GPL libreadline/libhistory: an MIT bundle must not carry it."""
+    assert "readline" in _spec_list("excludes")
+
+
+def _libc_path() -> str | None:
+    """The C library this process really loaded (Linux), from /proc/self/maps."""
+    try:
+        maps = Path("/proc/self/maps").read_text(encoding="utf-8")
+    except OSError:
+        return None
+    for line in maps.splitlines():
+        path = line.split()[-1]
+        if Path(path).name.startswith("libc.so"):
+            return path
+    return None
+
+
+def test_system_libraries_warn_without_dpkg(tmp_path, monkeypatch):
+    """Windows and macOS have no dpkg: a warning, never a failure."""
+    empty = tmp_path / "empty-bin"
+    empty.mkdir()
+    monkeypatch.setenv("PATH", str(empty))
+    warnings: list[str] = []
+    components = collect_licenses.system_libraries(["/usr/lib/libexample.so.1"], tmp_path, warnings.append)
+    assert components == []
+    assert len(warnings) == 1 and warnings[0].startswith("dpkg not found")
+
+
+@pytest.mark.skipif(not (sys.platform.startswith("linux") and _libc_path()
+                         and shutil.which("dpkg")),
+                    reason="needs Linux with dpkg (Debian/Ubuntu)")
+def test_system_libraries_copy_the_owning_package_copyright(tmp_path):
+    libc = _libc_path()
+    assert libc
+    owners = collect_licenses.dpkg_owners([libc], shutil.which("dpkg"))
+    if libc not in owners:
+        pytest.skip("the C library is not owned by a dpkg package here")
+    package = owners[libc]
+    site_binary = next(p for p in sys.path if "site-packages" in p) + "/example/_ext.so"
+    warnings: list[str] = []
+    components = collect_licenses.system_libraries([libc, site_binary], tmp_path, warnings.append)
+    names = [c.name for c in components]
+    assert names == [f"{package} (system package)"]
+    assert components[0].files == [f"system/{package}.copyright"]
+    copied = tmp_path / "system" / f"{package}.copyright"
+    assert copied.read_bytes() == (Path("/usr/share/doc") / package / "copyright").read_bytes()
+    assert Path(libc).name in components[0].note
+    assert warnings == [], "a binary inside site-packages is covered by its distribution"
+
+
+def _spec_tree(tmp_path: Path) -> Path:
+    """What build.spec reads from its folder, copied into a scratch build folder."""
+    shutil.copytree(ROOT / "locale", tmp_path / "locale", ignore=shutil.ignore_patterns("*.mo"))
+    shutil.copytree(ROOT / "scripts" / "licenses", tmp_path / "scripts" / "licenses")
+    for name in ("compile_translations.py", "collect_licenses.py"):
+        shutil.copy(ROOT / "scripts" / name, tmp_path / "scripts" / name)
+    shutil.copy(ROOT / "LICENSE", tmp_path / "LICENSE")
+    (tmp_path / "core" / "utils").mkdir(parents=True)
+    shutil.copy(ROOT / "core" / "utils" / "version.py", tmp_path / "core" / "utils")
+    return tmp_path
+
+
+def test_build_spec_bundles_the_licence_folder(tmp_path, monkeypatch):
+    """Run build.spec with PyInstaller stubbed: the collector gets a.binaries and
+    every file it writes reaches COLLECT under licenses/."""
+    base = _spec_tree(tmp_path)
+    libc = _libc_path() or sys.executable
+    recorded: dict[str, tuple] = {}
+
+    def analysis(*_args, **_kwargs):
+        # The other datas are not under test; a real Analysis would expand them.
+        return types.SimpleNamespace(pure=[], zipped_data=[], scripts=[], zipfiles=[],
+                                     binaries=[("libc.so.6", libc, "BINARY")], datas=[])
+
+    def stub(name):
+        def _record(*args, **_kwargs):
+            recorded[name] = args
+            return object()
+        return _record
+
+    namespace = {name: stub(name) for name in ("PYZ", "EXE", "COLLECT", "BUNDLE")}
+    namespace["Analysis"] = analysis
+    monkeypatch.chdir(base)
+    monkeypatch.syspath_prepend(str(ROOT))
+    exec(compile(SPEC.read_text(encoding="utf-8"), "build.spec", "exec"), namespace)
+
+    assert (base / "build" / "bundled-binaries.txt").read_text(encoding="utf-8").split() == [libc]
+    collected = recorded["COLLECT"][3]
+    targets = {dest.replace("\\", "/"): src for dest, src, kind in collected if kind == "DATA"}
+    assert "licenses/THIRD_PARTY_NOTICES.txt" in targets
+    assert "licenses/TachoReader/LICENSE" in targets
+    licences = base / "build" / "licenses"
+    on_disk = {"licenses/" + p.relative_to(licences).as_posix()
+               for p in licences.rglob("*") if p.is_file()}
+    assert on_disk <= set(targets), "a collected licence file is missing from COLLECT"

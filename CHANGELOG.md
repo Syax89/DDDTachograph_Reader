@@ -156,7 +156,10 @@
   project's MIT licence, the licence files of every bundled Python package,
   CPython, Tcl/Tk and the PDF font, indexed in `THIRD_PARTY_NOTICES.txt`
   (`scripts/collect_licenses.py`, run by `build.spec`; the build stops when a
-  component has no licence file).
+  component has no licence file). On Linux it also holds the Debian/Ubuntu
+  copyright file of every system library the bundle carries.
+- The packages no longer include Python's `readline` module, and so no longer
+  ship the GPL-licensed libreadline; the app never used it.
 
 ## [2.10.0] - 2026-11-13
 

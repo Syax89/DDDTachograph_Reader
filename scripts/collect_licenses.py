@@ -16,6 +16,11 @@ verbatim, the macOS ``.app`` gets it through COLLECT/BUNDLE). The folder holds:
   ``sys.base_prefix``);
 * the Tcl and Tk licences, found through tkinter (see :func:`_tcl_tk_licence`);
 * the licence of the bundled PDF font (``assets/fonts``);
+* best effort, Linux only: for the shared libraries PyInstaller bundles
+  (``--binaries``, the source paths of ``a.binaries``), the Debian/Ubuntu
+  package that owns each one (``dpkg -S``) and its
+  ``/usr/share/doc/<package>/copyright``, as ``system/<package>.copyright``.
+  Without dpkg (Windows, macOS) this step only prints a warning;
 * ``THIRD_PARTY_NOTICES.txt``, an index of every component, its version, its
   licence and the files copied for it.
 
@@ -26,7 +31,10 @@ build machine.
 
 Usage::
 
-    python scripts/collect_licenses.py [--out build/licenses]
+    python scripts/collect_licenses.py [--out build/licenses] [--binaries LIST]
+
+``LIST`` is a text file with one bundled binary path per line; build.spec
+writes it from ``a.binaries`` after the PyInstaller analysis.
 """
 from __future__ import annotations
 
@@ -471,9 +479,153 @@ def font_version(path: Path) -> str:
     return "unknown"
 
 
+# ── system shared libraries (Linux, best effort) ─────────────────────────────
+
+def _warn(message: str) -> None:
+    print(f"collect_licenses: warning: {message}", file=sys.stderr)
+
+
+def _path_variants(path: str) -> list[str]:
+    """The path, its real path, and their /lib <-> /usr/lib twins.
+
+    On a merged-/usr system dpkg may have recorded either spelling.
+    """
+    variants: list[str] = []
+    for candidate in (path, os.path.realpath(path)):
+        twins = [candidate]
+        for short, long in (("/lib/", "/usr/lib/"), ("/lib64/", "/usr/lib64/")):
+            if candidate.startswith(long):
+                twins.append(short + candidate[len(long):])
+            elif candidate.startswith(short):
+                twins.append(long + candidate[len(short):])
+        variants.extend(t for t in twins if t not in variants)
+    return variants
+
+
+def dpkg_owners(paths: list[str], dpkg: str) -> dict[str, str]:
+    """Map each path ``dpkg -S`` knows to its package (architecture dropped)."""
+    candidates = sorted({v for p in paths for v in _path_variants(p)})
+    if not candidates:
+        return {}
+    result = subprocess.run([dpkg, "-S", *candidates], capture_output=True, text=True,
+                            timeout=120, env={**os.environ, "LC_ALL": "C"})
+    found: dict[str, str] = {}
+    for line in result.stdout.splitlines():
+        if line.startswith("diversion "):
+            continue
+        packages, sep, owned = line.partition(": ")
+        if sep and owned.startswith("/"):
+            found[owned.strip()] = packages.split(",")[0].strip().split(":")[0]
+    owners: dict[str, str] = {}
+    for path in paths:
+        for variant in _path_variants(path):
+            if variant in found:
+                owners[path] = found[variant]
+                break
+    return owners
+
+
+def _package_versions(packages: list[str], dpkg: str) -> dict[str, str]:
+    query = shutil.which("dpkg-query") or dpkg  # dpkg -W forwards to dpkg-query
+    result = subprocess.run([query, "-W", "-f=${Package}\t${Version}\n", *packages],
+                            capture_output=True, text=True, timeout=120)
+    versions: dict[str, str] = {}
+    for line in result.stdout.splitlines():
+        name, _, version = line.partition("\t")
+        versions[name.split(":")[0]] = version.strip()
+    return versions
+
+
+def _copyright_licences(text: str) -> str:
+    """The ``License:`` short names of a machine-readable (DEP-5) copyright file.
+
+    They cover the whole source package, build tools included, so they are
+    reported as what the file lists, not as the licence of the library alone.
+    """
+    if not re.match(r"\s*Format:", text):
+        return "see the copyright file"
+    names: list[str] = []
+    for match in re.finditer(r"^License:[ \t]*(\S[^\n]*)$", text, re.MULTILINE):
+        name = match.group(1).strip()
+        if name not in names:
+            names.append(name)
+    if not names:
+        return "see the copyright file"
+    shown = "; ".join(names[:6])
+    if len(names) > 6:
+        shown += f"; ... ({len(names)} in total)"
+    return f"copyright file lists: {shown}"
+
+
+def _is_python_package_file(path: str) -> bool:
+    parts = Path(path).parts
+    return "site-packages" in parts or "dist-packages" in parts
+
+
+def _under(path: str, prefix: str) -> bool:
+    try:
+        Path(os.path.realpath(path)).relative_to(os.path.realpath(prefix))
+    except ValueError:
+        return False
+    return True
+
+
+def system_libraries(binaries: list[str], out: Path, warn=_warn) -> list[Component]:
+    """Copy the Debian/Ubuntu copyright file of every package owning a bundled binary.
+
+    Best effort: never raises for a missing dpkg or copyright file, warns instead.
+    Binaries inside a Python distribution are covered by that distribution's
+    licence files, and binaries of a Python that no package owns (python.org,
+    actions/setup-python) by the CPython licence.
+    """
+    if not binaries:
+        return []
+    dpkg = shutil.which("dpkg")
+    if dpkg is None:
+        warn("dpkg not found: the licences of the bundled system shared libraries "
+             "were not collected (expected on Windows and macOS)")
+        return []
+    try:
+        owners = dpkg_owners(binaries, dpkg)
+    except (OSError, subprocess.SubprocessError) as exc:
+        warn(f"dpkg -S failed ({exc}); system library licences not collected")
+        return []
+
+    by_package: dict[str, list[str]] = {}
+    untraced: list[str] = []
+    for path in binaries:
+        if path in owners:
+            by_package.setdefault(owners[path], []).append(os.path.basename(path))
+        elif not (_is_python_package_file(path) or _under(path, sys.base_prefix)):
+            untraced.append(os.path.basename(path))
+    if untraced:
+        warn("no package owns these bundled libraries, so no licence was collected "
+             f"for them: {', '.join(sorted(set(untraced)))}")
+
+    versions = _package_versions(sorted(by_package), dpkg) if by_package else {}
+    components: list[Component] = []
+    for package in sorted(by_package):
+        names = sorted(set(by_package[package]))
+        shown = ", ".join(names) if len(names) <= 4 else f"{len(names)} files, e.g. {', '.join(names[:3])}"
+        component = Component(f"{package} (system package)", versions.get(package, "unknown"),
+                              "see the copyright file",
+                              note=f"Debian/Ubuntu package of the build machine; bundled: {shown}")
+        source = Path("/usr/share/doc") / package / "copyright"
+        if source.is_file():
+            dest = PurePosixPath("system") / f"{package}.copyright"
+            _copy(source, out, dest)
+            component.files.append(str(dest))
+            component.licence = _copyright_licences(source.read_text(encoding="utf-8", errors="replace"))
+        else:
+            warn(f"{package}: no /usr/share/doc/{package}/copyright on this machine")
+        components.append(component)
+    return components
+
+
 # ── main entry points ─────────────────────────────────────────────────────────
 
-def _collect_into(out: Path, packages, path) -> list[Component]:
+def _collect_into(out: Path, packages, path, binaries: list[str] | None = None,
+                  warn=_warn) -> list[Component]:
     components: list[Component] = []
     problems: list[str] = []
     version = project_version()
@@ -530,6 +682,8 @@ def _collect_into(out: Path, packages, path) -> list[Component]:
             problems.append("DejaVu Sans font: assets/fonts/DejaVuSans.LICENSE is missing")
         components.append(dejavu)
 
+    components.extend(system_libraries(binaries or [], out, warn))
+
     # assets/icons/README.md is the designer's note for a set commissioned for
     # this project; no author or licence is written anywhere, so none is
     # claimed here until the maintainer states it.
@@ -564,12 +718,14 @@ def render_index(components: list[Component], version: str) -> str:
     return "\n".join(lines)
 
 
-def collect(out: Path, packages=RUNTIME_PACKAGES, path: list[str] | None = None) -> list[Component]:
+def collect(out: Path, packages=RUNTIME_PACKAGES, path: list[str] | None = None,
+            binaries: list[str] | None = None, warn=_warn) -> list[Component]:
     """Write the licence folder to ``out``; raise :class:`LicenceError` if incomplete.
 
     Everything is assembled in a temporary folder beside ``out`` and moved in
     place only when complete, so a failed run never leaves a partial folder.
     ``out`` is replaced only if it is empty or was written by this script.
+    ``binaries`` are the bundled shared libraries (see :func:`system_libraries`).
     """
     out = Path(out).resolve()
     if out.exists() and any(out.iterdir()) and not (out / INDEX_NAME).is_file():
@@ -577,7 +733,7 @@ def collect(out: Path, packages=RUNTIME_PACKAGES, path: list[str] | None = None)
     out.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=".licenses-", dir=out.parent))
     try:
-        components = _collect_into(staging, packages, path)
+        components = _collect_into(staging, packages, path, binaries, warn)
         if out.exists():
             shutil.rmtree(out)
         staging.rename(out)
@@ -590,9 +746,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT,
                         help="output folder (default: build/licenses)")
+    parser.add_argument("--binaries", type=Path,
+                        help="file listing the bundled shared libraries, one path per line")
     args = parser.parse_args(argv)
+    binaries = None
+    if args.binaries:
+        lines = args.binaries.read_text(encoding="utf-8").splitlines()
+        binaries = [line.strip() for line in lines if line.strip()]
     try:
-        components = collect(args.out)
+        components = collect(args.out, binaries=binaries)
     except LicenceError as exc:
         for problem in exc.problems:
             print(f"collect_licenses: error: {problem}", file=sys.stderr)
