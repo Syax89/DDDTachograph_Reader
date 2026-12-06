@@ -2752,8 +2752,8 @@ msgstr "Δεν αναλύονται: τα δεδομένα τους ανήκου
 msgid "Week and time zone."
 msgstr "Εβδομάδα και ζώνη ώρας."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Οι εβδομάδες διαρκούν από Δευτέρα 00:00 έως Κυριακή 24:00 σε UTC, την ώρα που καταγράφει ο ταχογράφος· ο κανονισμός δεν ορίζει ζώνη ώρας, επομένως τα αποτελέσματα κοντά στην αρχή ή στο τέλος μιας εβδομάδας μπορεί να διαφέρουν."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Οι εβδομάδες διαρκούν από Δευτέρα 00:00 έως Κυριακή 24:00 στη ζώνη ώρας που επιλέχθηκε για την ανάλυση (UTC, την ώρα που καταγράφει ο ταχογράφος, εκτός αν αλλάξει). Ο κανονισμός δεν ορίζει ζώνη ώρας και το πρόγραμμα δεν γνωρίζει ποια χρησιμοποιεί ένας έλεγχος: τα αποτελέσματα κοντά στην αρχή ή στο τέλος μιας εβδομάδας μπορεί να διαφέρουν."
 
 msgid "Severity and penalties."
 msgstr "Σοβαρότητα και κυρώσεις."

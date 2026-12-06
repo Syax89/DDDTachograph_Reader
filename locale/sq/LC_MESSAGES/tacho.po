@@ -2752,8 +2752,8 @@ msgstr "Nuk analizohen: të dhënat e tyre i përkasin një automjeti dhe slotev
 msgid "Week and time zone."
 msgstr "Java dhe zona kohore."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Javët zgjasin nga e hëna 00:00 deri të dielën 24:00 në UTC, ora që regjistron tahografi; Rregullorja nuk përcakton zonë kohore, prandaj rezultatet pranë fillimit ose fundit të një jave mund të ndryshojnë."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Javët zgjasin nga e hëna 00:00 deri të dielën 24:00 në zonën kohore të zgjedhur për analizën (UTC, ora që regjistron tahografi, nëse nuk ndryshohet). Rregullorja nuk përcakton zonë kohore dhe programi nuk e di cilën zonë përdor një kontroll: rezultatet pranë fillimit ose fundit të një jave mund të ndryshojnë."
 
 msgid "Severity and penalties."
 msgstr "Rëndesa dhe sanksionet."

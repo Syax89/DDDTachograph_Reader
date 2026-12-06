@@ -2754,8 +2754,8 @@ msgstr "Jie neanalizuojami: jų duomenys priklauso transporto priemonei ir jos k
 msgid "Week and time zone."
 msgstr "Savaitė ir laiko juosta."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Savaitės trunka nuo pirmadienio 00:00 iki sekmadienio 24:00 UTC laiku, kurį registruoja tachografas; reglamente laiko juosta nenurodyta, todėl rezultatai savaitės pradžioje ar pabaigoje gali skirtis."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Savaitės trunka nuo pirmadienio 00:00 iki sekmadienio 24:00 analizei pasirinktoje laiko juostoje (UTC – laikas, kurį registruoja tachografas, jei nepakeista). Reglamente laiko juosta nenurodyta, o programa nežino, kurią juostą naudoja patikrinimas: rezultatai savaitės pradžioje ar pabaigoje gali skirtis."
 
 msgid "Severity and penalties."
 msgstr "Sunkumas ir sankcijos."
