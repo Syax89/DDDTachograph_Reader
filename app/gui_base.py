@@ -856,7 +856,7 @@ def _wrap_at_underscores(text, font, width):
     """Break a name with no spaces after its underscores, to fit *width* px.
 
     Tk wraps only at whitespace, so a long file name such as
-    ``VU_FW000FB_XLRTEM4300G000000_VERIFIED_05BC0642C1.ddd`` was cut mid-word
+    ``VU_ZZ902ZZ_TESTVIN0000000006_VERIFIED_05BC0642C1.ddd`` was cut mid-word
     ("VERIFIE" / "D_05BC..."). A part longer than the width is left to Tk.
     """
     measure = tkfont.Font(font=font).measure

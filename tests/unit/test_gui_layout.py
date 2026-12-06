@@ -108,7 +108,7 @@ def test_scrollbars_appear_only_when_the_content_overflows(window):
 
 
 def test_a_long_recent_file_name_wraps_between_its_parts(window):
-    name = "VU_FW000FB_XLRTEM4300G000000_VERIFIED_05BC0642C1_SECOND_COPY_OF_THE_FILE.ddd"
+    name = "VU_ZZ902ZZ_TESTVIN0000000006_VERIFIED_05BC0642C1_SECOND_COPY_OF_THE_FILE.ddd"
     window.geometry(MINIMUM_SIZE)
     window.update()
     window._add_recent_row("/data/" + name)

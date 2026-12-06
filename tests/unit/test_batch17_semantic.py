@@ -95,12 +95,12 @@ def test_summary_real_driver_still_printed(capsys):
     data = {
         "metadata": {},
         "driver": {"surname": "ROSSI", "firstname": "MARIO",
-                   "card_number": "I100000000000000"},
+                   "card_number": "I999000000000100"},
     }
     print_summary(data)
     out = capsys.readouterr().out
     assert "Driver: MARIO ROSSI" in out
-    assert "Card: I100000000000000" in out
+    assert "Card: I999000000000100" in out
 
 
 @pytest.mark.parametrize("is_vu, expected", [(True, "Vehicle Unit"),
@@ -167,7 +167,7 @@ def test_cli_verbose_raises_parser_logger():
 
 
 def test_redact_masks_non_empty_values():
-    assert redact("I100000000000000") == "<redacted>"
+    assert redact("I999000000000100") == "<redacted>"
     assert redact("ROSSI") == "<redacted>"
 
 

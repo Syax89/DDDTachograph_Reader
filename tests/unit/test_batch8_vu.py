@@ -222,7 +222,7 @@ class TestG2VuCodepageAsNation:
 
     def test_xb_f1_standard_codepage_yields_no_spurious_nation(self):
         """The real-file code page 0x01 must not surface as "A" (Austria)."""
-        out = _decode_record(0x0B, bytes([0x01]) + b"FW000FB" + b"\x00" * 6)
+        out = _decode_record(0x0B, bytes([0x01]) + b"ZZ902ZZ" + b"\x00" * 6)
         assert out.get("nation") != "A"
         assert "nation" not in out
 

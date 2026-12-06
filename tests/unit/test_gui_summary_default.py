@@ -234,7 +234,7 @@ def card_data(**overrides):
         "driver": {
             "surname": "BIANCHI",
             "firstname": "LUCA",
-            "card_number": "I100000000000000",
+            "card_number": "I999000000000100",
             "issuing_nation": "I",
             "expiry_date": "2027-04-30",
         },
@@ -1244,7 +1244,7 @@ def test_the_previously_auto_selected_card_section_still_renders(explorer):
     select(explorer, node_by_title(explorer, DRIVER_TITLE))
     assert explorer.table.title_lbl.cget("text") == DRIVER_TITLE
     assert rendered_value(explorer, i18n._("  Name")) == "LUCA BIANCHI"
-    assert rendered_value(explorer, i18n._("  Card number")) == "I100000000000000"
+    assert rendered_value(explorer, i18n._("  Card number")) == "I999000000000100"
     assert i18n._("CARD DETAILS") in [row[0] for row in rendered(explorer)]
 
 
@@ -1295,7 +1295,7 @@ def test_an_unbuildable_overview_falls_back_to_the_previous_default(
     # the pane is rendered — never blank.
     selection = explorer.tree.selection()
     assert explorer.tree.item(selection[0], "text") == DRIVER_TITLE
-    assert rendered_value(explorer, i18n._("  Card number")) == "I100000000000000"
+    assert rendered_value(explorer, i18n._("  Card number")) == "I999000000000100"
 
 
 def test_the_no_file_empty_state_is_untouched(explorer):

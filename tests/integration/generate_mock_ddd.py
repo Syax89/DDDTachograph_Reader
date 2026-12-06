@@ -66,7 +66,7 @@ def build_ef_ic():
 
 def build_g1_id():
     return (bytes([get_nation_byte("I")])
-            + s("I100000000000000", 16)
+            + s("I999000000000100", 16)
             + s("MINISTERO INFRASTRUTTURE", 36)
             + datef(2020, 6, 15) + datef(2020, 6, 15) + datef(2025, 6, 15)
             + s("ROSSI", 36) + s("MARIO", 36)
@@ -127,7 +127,7 @@ def build_g1_controls():
     """
     ptr = struct.pack(">H", 0)
     rec = (struct.pack(">IB", ts(2025,4,15,10), 0x01)  # controlTime + controlType
-           + s("I100000000000000", 16) + bytes([get_nation_byte("I"), 0x00])  # controlCardNumber (16 + nation + padding)
+           + s("I999000000000100", 16) + bytes([get_nation_byte("I"), 0x00])  # controlCardNumber (16 + nation + padding)
            + s("AB123CD", 14) + bytes([get_nation_byte("I")])  # controlVehicleRegistration (14 + nation)
            + struct.pack(">I", ts(2025,4,1))  # controlDownloadPeriodBegin
            + struct.pack(">I", ts(2025,4,15)))  # controlDownloadPeriodEnd
@@ -194,7 +194,7 @@ def build_g2_card_id():
     cardIssueDate(4) + cardValidityBegin(4) + cardExpiryDate(4) = 65 bytes.
     """
     rec = (bytes([get_nation_byte("I")])  # cardIssuingMemberState
-           + s("I100000000000000", 16)  # cardNumber
+           + s("I999000000000100", 16)  # cardNumber
            + s("MINISTERO INFRASTRUTTURE", 36)  # cardIssuingAuthorityName
            + datef(2022, 3, 1)  # cardIssueDate
            + datef(2022, 3, 1)  # cardValidityBegin

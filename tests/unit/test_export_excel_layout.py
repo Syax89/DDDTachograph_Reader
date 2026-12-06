@@ -59,7 +59,7 @@ def _data():
             "card_number": "0000000123456789",
             "licence_number": "0000000000AB1234",
         },
-        "vehicle": {"plate": "AA123BB", "vin": "YV2RTY0C9HB000000"},
+        "vehicle": {"plate": "AA123BB", "vin": "TESTVIN0000000007"},
         "activities": [
             _day("29/06/2026", 1500),
             _day("30/06/2026", 1600),

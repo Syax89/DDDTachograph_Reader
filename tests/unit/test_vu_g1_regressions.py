@@ -25,14 +25,14 @@ def _results_with_vehicle():
 
 def test_vu_vehicle_identification_spec_field_order():
     """VIN(17) + nation(1) + plate(14) must decode in spec order."""
-    payload = b"YV2RTY0C9HB000000" + b"\x1a" + b"FG000JH" + b" " * 7
+    payload = b"TESTVIN0000000007" + b"\x1a" + b"ZZ901ZZ" + b" " * 7
     assert len(payload) == 32
 
     results = _results_with_vehicle()
     parse_vu_vehicle_identification(payload, results)
 
-    assert results["vehicle"]["vin"] == "YV2RTY0C9HB000000"
-    assert results["vehicle"]["plate"] == "FG000JH"
+    assert results["vehicle"]["vin"] == "TESTVIN0000000007"
+    assert results["vehicle"]["plate"] == "ZZ901ZZ"
     assert results["vehicle"]["registration_nation"] == "I"
 
 

@@ -840,12 +840,12 @@ def test_section_intro_stays_with_the_first_card_of_a_tall_record(tmp_path):
 def test_placeholder_driver_name_is_dropped_even_with_a_real_card_number(tmp_path):
     data = minimal_data()
     data["driver"] = {"firstname": "N/A", "surname": "N/A",
-                      "card_number": "I100000000000000"}
+                      "card_number": "I999000000000100"}
 
     _path, spy = render(tmp_path, data)
     assert not any("N/A N/A" in entry for entry in spy.texts)
     assert "Driver" not in spy.texts                # the name row says nothing
-    assert spy.pairs()["Card Number"] == "I100000000000000"
+    assert spy.pairs()["Card Number"] == "I999000000000100"
 
 
 def test_one_over_page_card_value_is_split_not_dropped(tmp_path):

@@ -61,10 +61,10 @@ def test_summary_vehicle_na_defaults_do_not_print_vehicle_line(capsys):
 
 def test_summary_vehicle_real_plate_prints_vehicle_line(capsys):
     """A real plate/VIN must still print the Vehicle line (L6)."""
-    data = {"metadata": {}, "vehicle": {"vin": "YV2RTY0C9HB000000", "plate": "FG000JH"}}
+    data = {"metadata": {}, "vehicle": {"vin": "TESTVIN0000000007", "plate": "ZZ901ZZ"}}
     print_summary(data)
     out = capsys.readouterr().out
-    assert "Vehicle: FG000JH (VIN: YV2RTY0C9HB000000)" in out
+    assert "Vehicle: ZZ901ZZ (VIN: TESTVIN0000000007)" in out
 
 
 def test_summary_absent_vin_is_not_rendered_as_data(capsys):
@@ -83,8 +83,8 @@ def test_summary_absent_vin_is_not_rendered_as_data(capsys):
 
 def test_summary_absent_plate_prints_only_the_vin(capsys):
     """The mirror case: a VIN without a plate must still print the vehicle."""
-    data = {"metadata": {}, "vehicle": {"vin": "YV2RTY0C9HB000000", "plate": "N/A"}}
+    data = {"metadata": {}, "vehicle": {"vin": "TESTVIN0000000007", "plate": "N/A"}}
     print_summary(data)
     out = capsys.readouterr().out
-    assert "Vehicle: VIN: YV2RTY0C9HB000000" in out
+    assert "Vehicle: VIN: TESTVIN0000000007" in out
     assert "N/A" not in out

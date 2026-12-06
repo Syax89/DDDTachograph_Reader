@@ -348,7 +348,7 @@ class TestExportManager(unittest.TestCase):
         column header used to abort the whole workbook export.
         """
         data = deepcopy(self.mock_data)
-        data["driver"]["firstname"] = "Io\x01an"
+        data["driver"]["firstname"] = "TEST\x01NAME_D"
         data["events"][0]["description"] = "Over \x02speeding"
         data["events"][0]["\x01untrusted_header"] = "value"
 
@@ -360,7 +360,7 @@ class TestExportManager(unittest.TestCase):
                   for row in sheet.iter_rows() for cell in row
                   if isinstance(cell.value, str)]
 
-        self.assertIn("Ioan Rossi", "\n".join(values))
+        self.assertIn("TESTNAME_D Rossi", "\n".join(values))
         self.assertIn("Over speeding", values)
         self.assertIn("untrusted Header", values)
         self.assertFalse([value for value in values if "\x01" in value or "\x02" in value])

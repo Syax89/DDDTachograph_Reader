@@ -105,7 +105,7 @@ crittografico è del layer `signature_validator`).
 
 ## VuBorderCrossingRecord — struttura confermata (recordType 0x22, 55 byte)
 
-Decodifica reale di un record da `V600625842504021733...ddd` (offset 0x5AF):
+Decodifica reale di un record da `SYNTHETIC_SAMPLE_07.ddd` (offset 0x5AF):
 
 ```
 cardNumberAndGenDriverSlot    19 byte  FullCardNumberAndGeneration
@@ -122,7 +122,7 @@ Totale: 19+19+1+1+12+3 = **55 byte**. ✓
 
 ## Bug confermato
 
-`V600625842504021733...ddd` contiene **13 record VuBorderCrossingRecord**
+`SYNTHETIC_SAMPLE_07.ddd` contiene **13 record VuBorderCrossingRecord**
 (recordType 0x22) ma il parser produce `border_crossings: []`. Il decoder
 attuale `parse_g22_border_crossings` stima record di 10-14 byte e dispatcha per
 tag `0x052A`, mai raggiunto dal path RecordArray-per-recordType dei file VU.
