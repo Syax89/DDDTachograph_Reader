@@ -101,9 +101,18 @@ _NAME_KEYS = {"surname", "firstname", "holder_surname", "holder_first_names",
 #: ``display_name``, ``last_name``, ``co_driver_name``…): the parser does not
 #: publish these today, a later one may.
 _PERSON_NAME_KEY = re.compile(
-    r"(?:sur|first|last|middle|given|family|full|display|birth|maiden|nick|user|"
+    r"(?:^|_)(?:sur|first|last|middle|given|family|full|display|birth|maiden|nick|user|"
     r"owner|holder|driver|co_?driver|person|people|cardholder|controller|officer|"
-    r"technician|fitter|employee|contact|signatory)_?(?:first_?)?names?")
+    r"technician|fitter|employee|contact|signatory)_?(?:first_?)?names?$")
+#: Fields whose value is a code of the file (the activity REST, the slot First):
+#: a whole value equal to a one-word name is that code there, not the person.
+_CODE_KEY = re.compile(
+    r"(?:^|_)(?:activity|activities|slot|status|state|type|kind|code|purpose|mode|unit|"
+    r"direction|category|generation|result|origin|source|level|reasons?|rule|verdict|"
+    r"condition|crew|manning)$")
+#: A field name as the parsers write it ("day_distance_km"): never rewritten.
+#: Any other key (a name, a plate, a date used as a key) is a value.
+_FIELD_NAME = re.compile(r"[a-z][a-z0-9_]*")
 #: The (surname, first names) fields of one person.
 _PAIRS = (("surname", "firstname"), ("holder_surname", "holder_first_names"))
 _COMPANY_KEYS = {"company_name", "company_or_workshop_name"}
@@ -155,6 +164,8 @@ def _letters(word):
         ch = word[index]
         accents = _ACCENTS.get(ch.upper())
         out.append(f"[{accents}]" if accents else re.escape(ch))
+        if ch.upper() in "AOU" and word[index + 1:index + 2].upper() != "E":
+            out.append("E?")        # "MULLER" is also "MUELLER" (Ü written out)
         index += 1
     return "".join(out)
 
@@ -178,6 +189,39 @@ def _serial_core(text):
     if match:
         return str(int(match.group(1)))
     return _compact(text).upper()
+
+
+def _serial_spellings(original):
+    """The other renderings of one device's ExtendedSerialNumber.
+
+    Its 8 bytes are the serial (4 bytes), the month and year (BCD), the
+    equipment type and the maker. It is printed as the 16 hex digits, as the
+    decimal of the serial, or as ``"<decimal> · MM/YY · maker"``. From any of
+    them: the decimal, the serial's 8 hex digits and, with the month and year,
+    the first 12. The month, the year and the maker alone identify nobody and
+    are kept (the maker is also a field of its own).
+    """
+    text = str(original).strip()
+    compact = _compact(text)
+    month_year = None
+    match = re.fullmatch(r"(?:0x)?([0-9A-Fa-f]{16}|[0-9A-Fa-f]{8})", compact)
+    if match and not compact.isdigit():
+        number = int(match.group(1)[:8], 16)
+        if len(match.group(1)) == 16:
+            month_year = match.group(1)[8:12]
+    else:
+        match = re.match(r"(\d{3,})(?!\w)(?:\D*?(\d{2})/(\d{2}))?", text)
+        if not match:
+            return []
+        number = int(match.group(1))
+        if match.group(2):
+            month_year = match.group(2) + match.group(3)
+    found = [(f"{number:08X}", False)]
+    if number >= 10000:
+        found.append((str(number), False))
+    if month_year:
+        found.append((f"{number:08X}{month_year}", False))
+    return found
 
 
 def _removed(value):
@@ -252,7 +296,7 @@ def _category(key, context, value):
         return "removed"
     if key == "signature" and isinstance(value, (str, bytes, bytearray)):
         return "removed"
-    if key in _NAME_KEYS or _PERSON_NAME_KEY.fullmatch(key):
+    if key in _NAME_KEYS or _PERSON_NAME_KEY.search(key):
         return "name"
     if key in {"driver", "co_driver", "codriver"} and isinstance(value, str):
         return "name"           # the G1 vehicle unit's "SURNAME FIRSTNAME" of a record
@@ -463,6 +507,9 @@ class _Pseudonymiser:
                 written_out = written_out.replace(umlaut, letters)
             if written_out != original:                   # "Müller" is also "Mueller"
                 spellings.append((_ascii(written_out), False))
+            folded = re.sub(r"(?i)([aou])e", r"\1", _ascii(original))
+            if folded != _ascii(original):                # "MUELLER" is also "Müller"
+                spellings.append((folded, False))
             return spellings
         if kind == "removed":
             return _removed_spellings(original)
@@ -482,13 +529,8 @@ class _Pseudonymiser:
             spellings.append((compact[2:], True))
             if number >= 10000:
                 spellings.append((str(number), False))
-        if kind in _SERIAL_KINDS and not compact.isdigit() \
-                and re.fullmatch(r"[0-9A-Fa-f]{16}|[0-9A-Fa-f]{8}", compact):
-            # An ExtendedSerialNumber printed as hex, met as the decimal of its
-            # serial (the first 4 bytes) elsewhere: "1A2B3C4D…" is 439041101.
-            number = int(compact[:8], 16)
-            if number >= 10000:
-                spellings.append((str(number), False))
+        if kind in _SERIAL_KINDS:
+            spellings += _serial_spellings(original)
         return [(text, loose) for text, loose in spellings if len(text) >= 4]
 
     @staticmethod
@@ -500,7 +542,14 @@ class _Pseudonymiser:
             body = r"[\s._-]*".join(_letters(word) for word in text.split())
         else:
             body = r"\s+".join(re.escape(word) for word in text.split())
-        if text.isdigit() or re.fullmatch(r"-?\d+[.,]\d+", text):
+        if kind in _SERIAL_KINDS and not loose and not text.isdigit() \
+                and re.fullmatch(r"[0-9A-Fa-f]{8}|[0-9A-Fa-f]{12}", text):
+            # The serial's first hex digits, also at the start of the 16; after
+            # the month and year, the type and maker go with them.
+            body = rf"(?<![0-9A-Za-z]){body}"
+            if len(text) == 12:
+                body += r"(?:[0-9A-Fa-f]{4}(?![0-9A-Za-z]))?"
+        elif text.isdigit() or re.fullmatch(r"-?\d+[.,]\d+", text):
             # A number is not part of a longer number.
             body = rf"(?<![0-9]){body}(?![0-9])"
         elif kind in ("name", "company", "workshop", "removed") or len(text) < 8:
@@ -539,32 +588,44 @@ class _Pseudonymiser:
     def single_words(self):
         """One-word names ("REST", "FIRST"), upper case, without accents.
 
-        A value that is nothing but one of them is a code of the file (the
-        activity REST, the slot First), not the person: the fields that hold
-        a name were replaced by their key. In a longer text the word is
-        replaced.
+        Under a field that holds a code of the file (:data:`_CODE_KEY`: the
+        activity REST, the slot First), a value that is nothing but one of
+        them is that code, not the person, and is kept. Under any other field
+        ("note": "BIANCHI"), and inside a longer text, it is replaced.
         """
         return {_ascii(original).upper() for original, (kind, _label) in self.originals.items()
                 if kind in ("name", "company", "workshop") and len(original.split()) == 1}
 
-    def scrub(self, node, matcher):
-        """Every text of *node* with the forms replaced; the keys are left as they are."""
+    def scrub(self, node, matcher, key=None):
+        """Every text of *node* with the forms replaced.
+
+        A field name ("day_distance_km") is left as it is; a key that is a
+        value (a name, a plate) is scrubbed like any text.
+        """
         if isinstance(node, dict):
-            return {key: self.scrub(value, matcher) for key, value in node.items()}
+            return {(self._scrub_text(k, matcher) if isinstance(k, str) and not _FIELD_NAME.fullmatch(k)
+                     else k): self.scrub(value, matcher, str(k).lower())
+                    for k, value in node.items()}
         if isinstance(node, list):
-            return [self.scrub(item, matcher) for item in node]
+            return [self.scrub(item, matcher, key) for item in node]
         if isinstance(node, tuple):
-            return tuple(self.scrub(item, matcher) for item in node)
+            return tuple(self.scrub(item, matcher, key) for item in node)
         if isinstance(node, set):
-            return {self.scrub(item, matcher) for item in node}
+            return {self.scrub(item, matcher, key) for item in node}
         if isinstance(node, str):
-            return self._scrub_text(node, matcher)
+            return self._scrub_text(node, matcher, key)
         return node
 
     @staticmethod
-    def _scrub_text(text, matcher):
-        pattern, replacement, single_words = matcher
-        if _ascii(text.strip()).upper() in single_words:
+    def _a_code(text, matcher, key):
+        """Whether *text* is a code of the file that equals a one-word name."""
+        return bool(key) and bool(_CODE_KEY.search(key)) \
+            and _ascii(text.strip()).upper() in matcher[2]
+
+    @classmethod
+    def _scrub_text(cls, text, matcher, key=None):
+        pattern, replacement, _single_words = matcher
+        if cls._a_code(text, matcher, key):
             return text
 
         def _swap(match):
@@ -572,31 +633,42 @@ class _Pseudonymiser:
             return match.group(0) if label is None else label
         return pattern.sub(_swap, text)
 
-    def leftovers(self, node, matcher, path="$"):
+    def leftovers(self, node, matcher, path="$", key=None):
         """Paths where an original value is still found (empty when clean).
 
-        A key is reported only when it *is* an identifier of the file (a
-        record keyed by a card number or a plate): field names are never
-        rewritten, and "day_distance_km" is not a person called Day.
+        A key is reported when it is an identifier of the file (a record keyed
+        by a card number or a plate), when it is a value that still holds a
+        personal one, or when a field name is nothing but a name
+        ("rossi_mario"). A field name that only contains one as a word is not:
+        "day_distance_km" is not a person called Day.
         """
         found = []
         if isinstance(node, dict):
-            for key, value in node.items():
-                if isinstance(key, str) and _compact(key).upper() in self.identifiers:
+            for k, value in node.items():
+                if isinstance(k, str) and self._key_left(k, matcher):
                     found.append(f"{path} (key)")
-                found += self.leftovers(value, matcher, f"{path}.{key}")
+                found += self.leftovers(value, matcher, f"{path}.{k}", str(k).lower())
         elif isinstance(node, (list, tuple, set)):
             for index, item in enumerate(node):
-                found += self.leftovers(item, matcher, f"{path}[{index}]")
+                found += self.leftovers(item, matcher, f"{path}[{index}]", key)
         elif isinstance(node, (str, int)) and not isinstance(node, bool):
-            if self._hit(str(node), matcher):
+            if self._hit(str(node), matcher, key):
                 found.append(path)
         return found
 
-    @staticmethod
-    def _hit(text, matcher):
-        pattern, replacement, single_words = matcher
-        if _ascii(text.strip()).upper() in single_words:
+    def _key_left(self, k, matcher):
+        if _compact(k).upper() in self.identifiers:
+            return True
+        if not _FIELD_NAME.fullmatch(k):
+            return self._hit(k, matcher)
+        pattern, replacement, _single_words = matcher
+        whole = pattern.fullmatch(k)
+        return bool(whole) and replacement[int(whole.lastgroup[1:])] is not None
+
+    @classmethod
+    def _hit(cls, text, matcher, key=None):
+        pattern, replacement, _single_words = matcher
+        if cls._a_code(text, matcher, key):
             return False
         return any(replacement[int(match.lastgroup[1:])] is not None
                    for match in pattern.finditer(text))
