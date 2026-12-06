@@ -1486,6 +1486,39 @@ msgstr "Applicatie-identificatie bestuurderskaart"
 msgid "Driver Card Application Identification V 2"
 msgstr "Applicatie-identificatie bestuurderskaart V 2"
 
+msgid "Application Identification V2"
+msgstr "Applicatie-identificatie V2"
+
+msgid "Application Identification"
+msgstr "Applicatie-identificatie"
+
+msgid "Company Card Application Identification"
+msgstr "Applicatie-identificatie bedrijfskaart"
+
+msgid "Control Card Application Identification"
+msgstr "Applicatie-identificatie controlekaart"
+
+msgid "Workshop Card Application Identification"
+msgstr "Applicatie-identificatie werkplaatskaart"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Kenteken van het gecontroleerde voertuig"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Land van het gecontroleerde voertuig"
+
+msgid "Controlled Card Number"
+msgstr "Nummer van de gecontroleerde kaart"
+
+msgid "Controlled Card Nation"
+msgstr "Land van de gecontroleerde kaart"
+
+msgid "Controlled Card Type"
+msgstr "Type van de gecontroleerde kaart"
+
+msgid "Controls Performed"
+msgstr "Uitgevoerde controles"
+
 msgid "Driver Card Holder Identification"
 msgstr "Identificatie houder bestuurderskaart"
 

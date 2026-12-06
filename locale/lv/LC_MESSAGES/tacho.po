@@ -1488,6 +1488,39 @@ msgstr "Vadītāja kartes lietojumprogrammas identifikācija"
 msgid "Driver Card Application Identification V 2"
 msgstr "Vadītāja kartes lietojumprogrammas identifikācija V 2"
 
+msgid "Application Identification V2"
+msgstr "Lietojumprogrammas identifikācija V2"
+
+msgid "Application Identification"
+msgstr "Lietojumprogrammas identifikācija"
+
+msgid "Company Card Application Identification"
+msgstr "Uzņēmuma kartes lietojumprogrammas identifikācija"
+
+msgid "Control Card Application Identification"
+msgstr "Kontroles kartes lietojumprogrammas identifikācija"
+
+msgid "Workshop Card Application Identification"
+msgstr "Darbnīcas kartes lietojumprogrammas identifikācija"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Kontrolētā transportlīdzekļa numura zīme"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Kontrolētā transportlīdzekļa valsts"
+
+msgid "Controlled Card Number"
+msgstr "Kontrolētās kartes numurs"
+
+msgid "Controlled Card Nation"
+msgstr "Kontrolētās kartes valsts"
+
+msgid "Controlled Card Type"
+msgstr "Kontrolētās kartes veids"
+
+msgid "Controls Performed"
+msgstr "Veiktās kontroles"
+
 msgid "Driver Card Holder Identification"
 msgstr "Vadītāja kartes turētāja identifikācija"
 

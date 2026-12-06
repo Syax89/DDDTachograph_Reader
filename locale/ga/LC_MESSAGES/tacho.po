@@ -1492,6 +1492,39 @@ msgstr "Aithint fheidhmchláir an chárta tiománaí"
 msgid "Driver Card Application Identification V 2"
 msgstr "Aithint fheidhmchláir an chárta tiománaí V 2"
 
+msgid "Application Identification V2"
+msgstr "Aithint fheidhmchláir V2"
+
+msgid "Application Identification"
+msgstr "Aithint fheidhmchláir"
+
+msgid "Company Card Application Identification"
+msgstr "Aithint fheidhmchláir an chárta cuideachta"
+
+msgid "Control Card Application Identification"
+msgstr "Aithint fheidhmchláir an chárta rialaithe"
+
+msgid "Workshop Card Application Identification"
+msgstr "Aithint fheidhmchláir an chárta ceardlainne"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Pláta na feithicle a rialaíodh"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Tír na feithicle a rialaíodh"
+
+msgid "Controlled Card Number"
+msgstr "Uimhir an chárta a rialaíodh"
+
+msgid "Controlled Card Nation"
+msgstr "Tír an chárta a rialaíodh"
+
+msgid "Controlled Card Type"
+msgstr "Cineál an chárta a rialaíodh"
+
+msgid "Controls Performed"
+msgstr "Rialuithe a rinneadh"
+
 msgid "Driver Card Holder Identification"
 msgstr "Aithint sealbhóir an chárta tiománaí"
 

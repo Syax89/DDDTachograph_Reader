@@ -115,7 +115,7 @@ from core.utils import load_trace  # noqa: E402
 from core.utils import report_format  # noqa: E402
 from core.utils.report_format import (  # noqa: E402
     NATION_COLS, VERDICT_CORRUPT, VERDICT_PARTIAL, VERDICT_VERIFIED,
-    fmt_known_structure, fmt_scalar, integrity_verdict)
+    decoded_label, fmt_known_structure, fmt_scalar, integrity_verdict)
 from core.utils.activity_stats import (  # noqa: E402
     recorded_until_seconds)
 from core.decoders.common import nation_full_name  # noqa: E402
@@ -478,10 +478,60 @@ def _fmt_dict(d):
 
 
 #: EquipmentType (Annex 1C §2.67): the kind of card or device a number names.
-_EQUIPMENT_TYPES = {1: "Driver card", 2: "Workshop card", 3: "Control card",
-                    4: "Company card", 5: "Manufacturing card", 6: "Vehicle unit",
-                    7: "Motion sensor", 8: "GNSS facility",
-                    9: "Remote communication device"}
+#: A card's application identification, named by the card it is on (Annex 1C
+#: §2.61: DriverCardApplicationIdentification, WorkshopCard..., ControlCard...,
+#: CompanyCard...), by typeOfTachographCardId.
+_CARD_APPLICATION_TITLES = {1: "Driver Card Application Identification",
+                            2: "Workshop Card Application Identification",
+                            3: "Control Card Application Identification",
+                            4: "Company Card Application Identification"}
+
+#: The tree's keys (generation groups) and EF tags (file structure) whose title
+#: follows the card type.
+_APPLICATION_KEYS = {"ApplicationIdentification", "DriverCardApplicationIdentification"}
+_APPLICATION_V2_KEYS = {"ApplicationIdentificationV2", "DriverCardApplicationIdentificationV2"}
+_CONTROLS_KEYS = {"ControllerActivityData"}
+_CONTROLS_PERFORMED = "Controls Performed"
+
+
+def _card_type_of(data):
+    application = (data or {}).get("card_application")
+    card_type = application.get("type") if isinstance(application, dict) else None
+    return card_type if isinstance(card_type, int) and not isinstance(card_type, bool) else None
+
+
+def card_section_title(name, data):
+    """The English tree title of a card section, by the type of the card.
+
+    *name* is a generation-group key (``ControllerActivityData``) or the
+    file-structure tag of an EF (``EF 0x050C``). The controls a control card
+    carried out are "Controls Performed", the name of their export section;
+    the application identification says which card it is on (a control card's
+    is not a "driver card" one). Any other *name*, or a card of unknown type,
+    gives None: the caller keeps its own title.
+    """
+    card_type = _card_type_of(data)
+    if name in _CONTROLS_KEYS:          # decoded only on a control card
+        return _CONTROLS_PERFORMED
+    if name == "EF 0x050C":             # the same EF id is another file elsewhere
+        return _CONTROLS_PERFORMED if card_type == 3 else None
+    if name in _APPLICATION_KEYS or name == "EF 0x0501":
+        return _CARD_APPLICATION_TITLES.get(card_type, "Application Identification")
+    if name in _APPLICATION_V2_KEYS:
+        return ("Driver Card Application Identification V 2" if card_type in (1, None)
+                else "Application Identification V2")
+    return None
+
+
+def retitle_card_units(units, data):
+    """Give the file structure's card EFs the titles of :func:`card_section_title`."""
+    for top in units or ():
+        for unit in top.walk():
+            if unit.kind != "ef":
+                continue
+            title = card_section_title(unit.tag, data)
+            if title:
+                unit.title = title
 
 
 def fmt_val(v, key=None):
@@ -510,13 +560,11 @@ def fmt_val(v, key=None):
         return ui_text.data_text("Driver slot" if v == 0 else "Co-driver slot")
     name = str(key or "")
     is_int = isinstance(v, int) and not isinstance(v, bool)
-    if is_int and name.endswith("card_type") and v == 0:
-        # A FullCardNumber of type 0 with no nation: no card was inserted.
-        return ui_text.data_text("No card")
-    if is_int and (name.endswith("card_type") or name.endswith("equipment_type")) \
-            and v in _EQUIPMENT_TYPES:
-        # EquipmentType (Annex 1C §2.67), also the type of a FullCardNumber.
-        return ui_text.data_text(_EQUIPMENT_TYPES[v])
+    # A card type ("Driver card"; 0 is "No card") or a nation code under a key
+    # NATION_COLS does not list: the same decoding as the exports.
+    label = decoded_label(v, key)
+    if label is not None:
+        return ui_text.data_text(label)
     if is_int and name.endswith("generation") and v in (1, 2):
         return ui_text.data_text(f"Generation {v}")
     if is_int and name.endswith("code_page") and (1 <= v <= 16 or v in (80, 85)):
@@ -532,10 +580,6 @@ def fmt_val(v, key=None):
             return f"{registered} (0x{v:02X})"
     if is_int and name in ("fault_purpose", "event_purpose"):
         name = "record_purpose"
-    if isinstance(v, str) and name.endswith("nation") and name not in NATION_COLS \
-            and 0 < len(v.strip()) <= 3:
-        # A nation code under another key (card_driver_nation, card_nation...).
-        return fmt_scalar(v, key="nation", label_translator=ui_text.data_text)
     if name == "record_purpose" and isinstance(v, int) and not isinstance(v, bool):
         # EventFaultRecordPurpose is a code (Annex 1B §2.72); the reader wants
         # the sentence, e.g. "the longest event for one of the last 10 days".

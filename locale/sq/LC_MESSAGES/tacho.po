@@ -1486,6 +1486,39 @@ msgstr "Identifikimi i aplikacionit të kartës së shoferit"
 msgid "Driver Card Application Identification V 2"
 msgstr "Identifikimi i aplikacionit të kartës së shoferit V 2"
 
+msgid "Application Identification V2"
+msgstr "Identifikimi i aplikacionit V2"
+
+msgid "Application Identification"
+msgstr "Identifikimi i aplikacionit"
+
+msgid "Company Card Application Identification"
+msgstr "Identifikimi i aplikacionit të kartës së kompanisë"
+
+msgid "Control Card Application Identification"
+msgstr "Identifikimi i aplikacionit të kartës së kontrollit"
+
+msgid "Workshop Card Application Identification"
+msgstr "Identifikimi i aplikacionit të kartës së punishtes"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Targa e automjetit të kontrolluar"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Vendi i automjetit të kontrolluar"
+
+msgid "Controlled Card Number"
+msgstr "Numri i kartës së kontrolluar"
+
+msgid "Controlled Card Nation"
+msgstr "Vendi i kartës së kontrolluar"
+
+msgid "Controlled Card Type"
+msgstr "Lloji i kartës së kontrolluar"
+
+msgid "Controls Performed"
+msgstr "Kontrollet e kryera"
+
 msgid "Driver Card Holder Identification"
 msgstr "Identifikimi i mbajtësit të kartës së shoferit"
 

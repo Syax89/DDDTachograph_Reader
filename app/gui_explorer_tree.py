@@ -18,6 +18,7 @@ from app.gui_base import (  # noqa: F401
     _rows_for,
     _judgment_kinds,
     _shows_judgment,
+    card_section_title,
     datetime,
     detailed_speed_blocks_by_day,
     fmt_val,
@@ -619,7 +620,8 @@ class TreeMixin:
                 else:
                     continue
 
-                self._add_section(gnode, ui_text.label(item_name), cols, rows)
+                title = card_section_title(item_name, data) or item_name
+                self._add_section(gnode, ui_text.label(title), cols, rows)
 
         # ── Security ──
         self._pump_render()
