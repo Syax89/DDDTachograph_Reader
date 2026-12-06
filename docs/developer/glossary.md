@@ -98,7 +98,7 @@
 
 **SID** (Service Identifier) — Byte marker used in VU download message format. `0x76` = VU download data.
 
-**TACHO_TAGS** — Default tag name dictionary loaded from `core/utils/tag_defs.py`. Maps tag IDs to human-readable names. Can be extended via `all_tacho_tags.json`.
+**TACHO_TAGS** — Default tag name dictionary loaded from `core/utils/tag_defs.py`. Maps tag IDs to human-readable names. Can be extended via `app/all_tacho_tags.json` (only the file next to `app/engine.py`, never one in the current folder; it can only name tags the registry does not know).
 
 **DType** — Data type byte in STAP headers. Values: 0=raw, 1=certificate/signature, 3=encrypted, 6=G2 daily activity, 11/15=signature blocks.
 

@@ -162,6 +162,38 @@ Key methods:
 
 After the walk, `_classify_gaps()` sweeps the uncovered ranges: runs of `0x00`/`0xFF`/`0x55` become `Padding`, a short `0x76 0x00` trailer at EOF becomes `DownloadTrailer`, anything else is marked `Unknown` and surfaced as "Unparsed Data" in `raw_tags`.
 
+## Input and Decoded-Size Limits
+
+The input limits bound what a parse reads: 32 MB for any file
+(`MAX_FILE_SIZE_BYTES`), 1 MB for a card (`MAX_CARD_FILE_BYTES`), 4 096 VU
+sections and 500 000 RecordArray records (`VU_MAX_TOTAL_RECORDS`).
+
+`core/utils/decode_budget.py` bounds what a parse builds. Before a unit is
+decoded, its walk charges an estimate of the decoded size:
+
+| Walk | Unit | Estimate |
+|---|---|---|
+| G2/G2.2 VU (`walk_vu_record_arrays`) | one RecordArray record of *n* bytes | 768 + 12·*n* |
+| G1 VU (`walk_g1_vu`) | one message body of *n* bytes | 128·*n* (TREP 04: 64·*n*) |
+| Card (`DeterministicParser._dispatch_decoder`) | one EF value of *n* bytes | 128·*n* |
+
+A file may use 128 MB estimated, of which 48 MB for card records (a card
+embedded in a VU download shares its file's budget). The first refused charge
+stops decoding for the rest of the file. The bytes keep their coverage
+classification and are not scanned by the heuristic or the salvage pass. The
+engine then sets `metadata.decoded_data_limit`, `is_partial`,
+`partial_reason` and a `DECODED_DATA_LIMIT` integrity finding. A card verdict
+never stays "Verified": nobody checked that an EF signature covers the records
+after the stop, so it becomes "Partial (decoding stopped at the decoded-data
+limit)". Any other card verdict keeps its words and gets the suffix "; decoding
+stopped at the decoded-data limit". The VU walk is
+incomplete, a G1 message that was not decoded is a `not_decoded` unit, and a
+G2 section stopped part way carries `dropped_reason`.
+
+The budget is held in a context variable for the duration of
+`TachoParser.parse()`. Decoders run outside a parse (File Structure) are not
+limited.
+
 ## Padding Handling
 
 Three padding byte values are recognized: `0x00`, `0xFF`, `0x55` (see `core/utils/coverage.py`). Consecutive identical padding bytes are aggregated into a single `Padding` raw_tag entry, both at the top level (`_skip_padding`) and inside containers (`_skip_padding_inner`).

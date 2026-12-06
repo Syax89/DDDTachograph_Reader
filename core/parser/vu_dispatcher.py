@@ -35,6 +35,7 @@ from core.decoders.common import (
     with_serial_text)
 from core.utils.constants import (
     RECORD_ARRAY_MAX_RECORDS, RECORD_ARRAY_MAX_SIZE, VU_MAX_TOTAL_RECORDS)
+from core.utils import decode_budget
 from core.utils.event_codes import (
     EVENT_FAULT_VERSION_1, EVENT_FAULT_VERSION_2, EVENT_FAULT_VERSION_UNKNOWN,
     EVENT_FAULT_VERSIONS, describe_event_fault_type,
@@ -2030,13 +2031,15 @@ def walk_vu_record_arrays(data, results):
     stream). Completeness is derived from the real walk outcome: if the bound is
     hit or any declared array exceeds EOF, ``results['_vu_walk_complete']`` is
     False so the caller fails the stream closed as partial rather than reporting
-    it complete.
+    it complete. The decoded-size budget (``core.utils.decode_budget``) stops the
+    walk the same way, and the engine reports where.
     """
     data = bytes(data)
     sections = []
     state = {}
     total_records = 0
     capped = False
+    budget_spent = False
     unmapped = {}
     # Published up-front as the live list (and the walk declared incomplete):
     # sections are emitted as they are walked, so a failure mid-walk must leave
@@ -2098,6 +2101,14 @@ def walk_vu_record_arrays(data, results):
                 if total_records >= VU_MAX_TOTAL_RECORDS:
                     capped = True
                     break
+                if not decode_budget.charge(
+                        decode_budget.vu_record_cost(rs), scope="vu_record_arrays",
+                        offset=rpos, length=len(data) - rpos):
+                    # The decoded-size budget (core.utils.decode_budget) is
+                    # spent: the rest of the stream is not decoded, exactly as
+                    # at the record cap, and the walk is incomplete.
+                    capped = budget_spent = True
+                    break
                 rec = data[rpos:rpos + rs]
                 decoded = decode_vu_record(rt, rec, version=section_version,
                                            trep=sec["trep"])
@@ -2147,7 +2158,14 @@ def walk_vu_record_arrays(data, results):
         schema_report["stored_records"] = stored
         schema_report["emitted_records"] = emitted_counts
         schema_report["dropped_records"] = dropped
-        if dropped:
+        if dropped and capped:
+            # The walk stopped decoding inside this section (the record cap or
+            # the decoded-data limit): the records after the stop were not
+            # decoded by design, not lost by a decoder.
+            schema_report["status"] = "incomplete"
+            schema_report["dropped_reason"] = ("decoded-data limit" if budget_spent
+                                               else "record cap")
+        elif dropped:
             schema_report["status"] = "incomplete"
             _log.warning(
                 "VU section 0x%02X emitted %s of its stored records (%s)",
@@ -2331,7 +2349,7 @@ def walk_vu_record_arrays(data, results):
         # the array claimed but the bytes do not hold.
         results.setdefault("metadata", {}).setdefault(
             "vu_walk_truncated_bytes", int(state.get("trailing_bytes") or 0))
-    if capped:
+    if capped and not budget_spent:
         results["_vu_walk_record_cap"] = VU_MAX_TOTAL_RECORDS
     _cover_units_with_zones(data, results)
     if unmapped:

@@ -16,6 +16,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from core.utils.constants import MAX_TLV_LENGTH, MAX_RECURSION_DEPTH, looks_like_g2_certificate
+from core.utils import decode_budget
 from core.utils.coverage import KNOWN_PADDING_BYTES, coverage_pct
 from core.registry.registry import DecoderRegistry
 from core.utils.ber_tlv import read_ber_tlv_header
@@ -973,6 +974,11 @@ class DeterministicParser:
         if dec.card_types is not None and self._card_type not in dec.card_types:
             # An EF of another card type is never decoded (see _dispatch_decoder).
             return False
+        if not decode_budget.charge(decode_budget.byte_cost(len(present)),
+                                    scope="card_records", offset=offset,
+                                    length=len(present)):
+            # The decoded-size budget (core.utils.decode_budget) is spent.
+            return False
         if tag in CYCLIC_ACTIVITY_TAGS:
             from core.decoders.common import (parse_cut_cyclic_buffer_activities,
                                               parse_cyclic_buffer_activities)
@@ -1190,6 +1196,13 @@ class DeterministicParser:
                 self.results["metadata"].setdefault("decoder_validation_warnings", []).append(
                     validation_warning
                 )
+                return
+            if not decode_budget.charge(
+                    decode_budget.byte_cost(len(payload)),
+                    scope="g1_vu_messages" if self.is_vu else "card_records",
+                    offset=offset, length=len(payload)):
+                # The decoded-size budget (core.utils.decode_budget) is spent:
+                # the record keeps its place in the file but is not decoded.
                 return
             if card_record is not None:
                 card_record["decoded"] = True

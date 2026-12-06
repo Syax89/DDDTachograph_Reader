@@ -15,6 +15,7 @@ the compliance review (DDD Normativa); a change of wording goes through them.
 """
 from app.gui_text import _envelope_notice, _header_notice, _integrity_bullets
 from app.i18n import _
+from core.utils.decode_budget import describe as describe_decoded_data_limit
 from core.utils.report_format import (
     VERDICT_PARTIAL,
     VERDICT_VERIFIED,
@@ -202,6 +203,11 @@ def integrity_findings(data):
             f"{cut.get('offset', '?')}: every record after it is missing"
             + ("; the complete records before the cut are shown"
                if cut.get("records_decoded") else ""))
+
+    limit = meta.get("decoded_data_limit")
+    if isinstance(limit, dict):
+        kinds.add(KIND_INCOMPLETE)
+        warnings.append("• " + describe_decoded_data_limit(limit))
 
     salvaged = meta.get("salvage_recovered")
     if salvaged:
