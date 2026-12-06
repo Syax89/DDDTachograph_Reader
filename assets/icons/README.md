@@ -78,3 +78,8 @@ The four status icons are told apart by shape, not only by colour:
   intentional, for legibility at 16 px.
 - **`tachograph`** is an open gauge arc with a needle. It is deliberately not a
   full clock face.
+
+## Licence
+
+These icons and the application icon were made for this project and are released
+under the project's MIT licence (see `LICENSE` in the repository root).

@@ -122,10 +122,11 @@ def test_cpython_tcl_and_tk_licences_are_shipped(collected):
         assert collect_licenses._TCLTK_START in text, which
 
 
-def test_icons_are_listed_without_an_invented_licence(collected):
+def test_icons_carry_the_project_licence(collected):
     _, index = collected
     block = _entries(index)["Interface icons and application icon"]
-    assert "Licence: not yet stated; to be confirmed by the maintainer" in block
+    assert "Licence: MIT, the same licence as the application (see TachoReader/LICENSE)" in block
+    assert "to be confirmed" not in index
     assert "Files:   (none)" in block
 
 
