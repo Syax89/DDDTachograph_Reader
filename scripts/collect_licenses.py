@@ -684,14 +684,12 @@ def _collect_into(out: Path, packages, path, binaries: list[str] | None = None,
 
     components.extend(system_libraries(binaries or [], out, warn))
 
-    # assets/icons/README.md is the designer's note for a set commissioned for
-    # this project; no author or licence is written anywhere, so none is
-    # claimed here until the maintainer states it.
+    # The icons were made for this project; the maintainer confirmed that
+    # they are released under the project's own MIT licence (TachoReader/LICENSE).
     components.append(Component(
         "Interface icons and application icon", version,
-        "not yet stated; to be confirmed by the maintainer",
-        note=("made for this project (assets/icons/png, AppIcons); their author "
-              "and licence are not written down yet")))
+        "MIT, the same licence as the application (see TachoReader/LICENSE)",
+        note="made for this project (assets/icons/png, AppIcons)"))
 
     if problems:
         raise LicenceError(problems)
