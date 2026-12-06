@@ -19,6 +19,7 @@ import tkinter as tk  # noqa: E402
 import app.gui as gui  # noqa: E402
 from app.i18n import _  # noqa: E402
 from tests.unit import regulation_561_samples as samples  # noqa: E402
+from tests.unit.gui_wait import wait_for_daily_summary  # noqa: E402
 from tests.unit.test_gui_regulation_561 import (  # noqa: E402
     _card,
     _Dialogs,
@@ -67,6 +68,7 @@ def test_a_draw_inside_a_draw_leaves_one_menu_and_one_panel(explorer, draws):
     for _i in range(draws - 1):
         explorer._on_tree_select(SimpleNamespace())
     explorer.update()
+    wait_for_daily_summary(explorer)
     menus, panels = _regulation_widgets(explorer)
     assert menus == [explorer._transport_frame]
     assert panels == [explorer._regulation_frame]

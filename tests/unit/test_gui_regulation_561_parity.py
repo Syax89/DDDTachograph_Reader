@@ -37,6 +37,7 @@ import app.gui_regulation as reg
 from app.i18n import _
 from tests.unit import regulation_561_samples as samples
 from tests.unit.test_regulation_561_reasons import SCENARIOS
+from tests.unit.gui_wait import wait_for_daily_summary  # noqa: E402
 
 MOCK = Path(__file__).resolve().parents[1] / "mock_data" / "mock_g1_card.ddd"
 TRANSPORTS = (None, "goods", "passenger")
@@ -183,6 +184,7 @@ def test_the_window_shows_the_cli_results(name, explorer, monkeypatch, tmp_path)
     explorer.tree.selection_set(_daily_node(explorer))
     explorer._on_tree_select(SimpleNamespace())
     explorer.update()
+    wait_for_daily_summary(explorer)
     assert explorer._transport_menu.get() == _("Not specified")
 
     for transport in TRANSPORTS:

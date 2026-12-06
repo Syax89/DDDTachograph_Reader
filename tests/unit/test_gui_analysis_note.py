@@ -53,6 +53,7 @@ from tests.unit.test_gui_regulation_561 import (  # noqa: E402
 )
 from tests.unit.test_regulation_561 import make_days  # noqa: E402
 from tests.unit.test_theme_contrast import contrast_ratio  # noqa: E402
+from tests.unit.gui_wait import wait_for_daily_summary  # noqa: E402
 
 DAY = "2025-05-01"
 #: Ten synthetic minutes, a stretch of them above 90 km/h.
@@ -113,6 +114,7 @@ def _select(app, title):
     app.tree.selection_set(_node_by_title(app, title))
     app._on_tree_select(SimpleNamespace())
     app.update()
+    wait_for_daily_summary(app)
 
 
 def _assert_whole_on_screen(app, widget, what):
