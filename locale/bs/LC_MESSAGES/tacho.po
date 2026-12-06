@@ -3100,3 +3100,6 @@ msgstr "  Pouzdani korijeni"
 
 msgid "Test roots, not ERCA"
 msgstr "Testni korijeni, ne ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Period bez zapisa: {duration} (kartica nije bila umetnuta ili nedostaju dani). Ako se to vrijeme posmatra kao odmor ili kao izostanak odmora, dobija se više od tri skraćena dnevna odmora između dva sedmična odmora; ako se posmatra s kratkom aktivnošću unutar njega, dnevni odmori padaju drugačije i nema ih više od tri. Na osnovu podataka s kartice to nije moguće utvrditi: provjerite drugim dokazima (na primjer ručnim unosom ili izjavom vozača)."

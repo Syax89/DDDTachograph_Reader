@@ -3098,3 +3098,6 @@ msgstr "  Megbízható gyökerek"
 
 msgid "Test roots, not ERCA"
 msgstr "Tesztgyökerek, nem ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} rögzítés nélkül (a kártya nem volt behelyezve, vagy napok hiányoznak). Ha ezt az időt pihenőnek vagy pihenő hiányának tekintjük, két heti pihenő között háromnál több csökkentett napi pihenő adódik; ha úgy tekintjük, hogy rövid tevékenység volt benne, a napi pihenők másként esnek, és nincs belőlük háromnál több. A kártyaadatok alapján ez nem dönthető el: ellenőrizze más bizonyítékkal (például kézi bejegyzéssel vagy a járművezető nyilatkozatával)."

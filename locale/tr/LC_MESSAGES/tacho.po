@@ -3098,3 +3098,6 @@ msgstr "  Güvenilir kökler"
 
 msgid "Test roots, not ERCA"
 msgstr "Test kökleri, ERCA değil"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Bu süre dinlenme ya da hiç dinlenme olarak okunursa, iki ayrı haftalık dinlenme arasında üçten fazla kısaltılmış günlük dinlenme çıkar; içinde kısa bir faaliyet olduğu kabul edilirse, günlük dinlenmeler farklı düşer ve üçü geçmez. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."

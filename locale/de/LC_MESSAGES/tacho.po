@@ -3098,3 +3098,6 @@ msgstr "  Vertrauenswurzeln"
 
 msgid "Test roots, not ERCA"
 msgstr "Testwurzeln, nicht ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} ohne Aufzeichnungen (Karte nicht eingesteckt oder fehlende Tage). Als Ruhezeit oder als keine Ruhezeit gelesen, ergeben sie mehr als drei reduzierte tägliche Ruhezeiten zwischen zwei wöchentlichen Ruhezeiten; mit einer kurzen Tätigkeit darin gelesen, fallen die täglichen Ruhezeiten anders, und es sind nicht mehr als drei. Die Kartendaten können das nicht entscheiden: Prüfen Sie es anhand anderer Nachweise (zum Beispiel eines manuellen Nachtrags oder der Aussage des Fahrers)."
