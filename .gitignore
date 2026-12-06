@@ -31,6 +31,11 @@ reference/
 *.ddd
 *.DDD
 *.bin
+# C01: anonymised samples re-signed with test chains, and their test roots.
+# Reviewed before every change; the privacy guard admits only the samples the
+# manifest lists with their SHA-256 (scripts/check_personal_data.py).
+!/tests/c01/samples/C01-*.ddd
+!/tests/c01/roots/C01-*/*.bin
 DDD/
 tests/golden/
 # EU regulation (external document, not source)
