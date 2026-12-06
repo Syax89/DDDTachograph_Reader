@@ -3089,3 +3089,12 @@ msgstr "Το αρχείο είναι ψευδωνυμοποιημένο, όχι 
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Η ψευδωνυμοποιημένη εξαγωγή δεν γράφτηκε: μια προσωπική τιμή δεν ήταν δυνατό να αντικατασταθεί. Δεν αποθηκεύτηκε κανένα αρχείο."
+
+msgid "Trusted roots"
+msgstr "Αξιόπιστες ρίζες"
+
+msgid "  Trusted roots"
+msgstr "  Αξιόπιστες ρίζες"
+
+msgid "Test roots, not ERCA"
+msgstr "Δοκιμαστικές ρίζες, όχι ERCA"

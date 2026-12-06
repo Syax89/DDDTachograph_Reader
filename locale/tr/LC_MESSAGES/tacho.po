@@ -3089,3 +3089,12 @@ msgstr "Dosya anonimleştirilmedi, takma adlandırıldı: adlar, kart numaralar�
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Takma adlandırılmış dışa aktarma yazılmadı: kişisel bir değer değiştirilemedi. Hiçbir dosya kaydedilmedi."
+
+msgid "Trusted roots"
+msgstr "Güvenilen kökler"
+
+msgid "  Trusted roots"
+msgstr "  Güvenilen kökler"
+
+msgid "Test roots, not ERCA"
+msgstr "Test kökleri, ERCA değil"

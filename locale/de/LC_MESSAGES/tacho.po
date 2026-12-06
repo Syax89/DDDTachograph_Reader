@@ -3089,3 +3089,12 @@ msgstr "Die Datei ist pseudonymisiert, nicht anonymisiert: Namen, Kartennummern,
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Der pseudonymisierte Export wurde nicht geschrieben: Ein personenbezogener Wert konnte nicht ersetzt werden. Es wurde keine Datei gespeichert."
+
+msgid "Trusted roots"
+msgstr "Vertrauenswürdige Wurzeln"
+
+msgid "  Trusted roots"
+msgstr "  Vertrauenswürdige Wurzeln"
+
+msgid "Test roots, not ERCA"
+msgstr "Testwurzeln, nicht ERCA"

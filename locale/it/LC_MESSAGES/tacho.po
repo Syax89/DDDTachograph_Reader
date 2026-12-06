@@ -3089,3 +3089,12 @@ msgstr "Il file è pseudonimizzato, non anonimizzato: nomi, numeri di carta, tar
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "L'esportazione pseudonimizzata non è stata scritta: un dato personale non si è potuto sostituire. Nessun file è stato salvato."
+
+msgid "Trusted roots"
+msgstr "Radici attendibili"
+
+msgid "  Trusted roots"
+msgstr "  Radici attendibili"
+
+msgid "Test roots, not ERCA"
+msgstr "Radici di test, non ERCA"

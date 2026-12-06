@@ -424,6 +424,12 @@ class TreeMixin:
             _("Generation"): meta.get("generation", "?"),
             _("Integrity"): self._integrity_label(data),
         }
+        # C01: a parse given test roots (TachoParser(trust_dir=...)) says so
+        # next to the verdict, as the exports' "Trusted roots" row does. The
+        # GUI never injects roots itself, so this only shows on data built
+        # elsewhere; with the program's own certs/ the dict is unchanged.
+        if meta.get("trust_roots") == "injected":
+            info[_("Trusted roots")] = _("Test roots, not ERCA")
         coverage = data.get("coverage") or {}
         if "byte_accounted_pct" in coverage:
             info[_("Byte-accounted coverage")] = (

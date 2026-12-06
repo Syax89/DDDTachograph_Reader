@@ -27,7 +27,7 @@ def from_bytes(cls, data: bytes, name: str = "memory.ddd",
 | `file_path` | `str` | (required) | Path to the `.ddd` file to parse; with `data`, only the name shown in `metadata.filename` |
 | `use_deterministic` | `bool` | `True` | Deprecated. The legacy parser has been removed; passing `False` emits a `DeprecationWarning` and the deterministic parser is used regardless |
 | `data` | `bytes` or `None` | `None` | The download held in memory. No file is opened or written; the same input limits apply |
-| `trust_dir` | `str` or `None` | `None` | Folder of trusted ERCA roots in place of `certs/`, for tests and signed synthetic samples only (the GUI and CLI never pass it). The results then carry `metadata.trust_roots = "injected"`; an embedded card uses the same roots |
+| `trust_dir` | `str` or `None` | `None` | Folder of trusted ERCA roots in place of `certs/`, for tests and signed synthetic samples only (the GUI and CLI never pass it). The results then carry `metadata.trust_roots = "injected"`, shown as a "Trusted roots" row in every output; an embedded card uses the same roots |
 
 `TachoParser.from_bytes(data, name)` is the same as `TachoParser(name, data=data)`.
 A card embedded in a vehicle-unit download is parsed this way, so its bytes

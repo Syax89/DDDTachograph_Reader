@@ -3089,3 +3089,12 @@ msgstr "Датотеката е псевдонимизирана, а не ано
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Псевдонимизираниот извоз не е запишан: една лична вредност не можеше да се замени. Не е зачувана датотека."
+
+msgid "Trusted roots"
+msgstr "Доверливи корени"
+
+msgid "  Trusted roots"
+msgstr "  Доверливи корени"
+
+msgid "Test roots, not ERCA"
+msgstr "Тест корени, не ERCA"
