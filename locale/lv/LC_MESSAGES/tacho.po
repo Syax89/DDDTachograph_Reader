@@ -211,9 +211,6 @@ msgstr "(nav izmaiņu)"
 msgid "(not a semantic decoding rate)"
 msgstr "(nav semantiskā dekodēšanas līmenis)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Aktivitāte"
 
@@ -655,9 +652,6 @@ msgstr "Ārpus darbības jomas — sākums"
 msgid "Out of scope — End"
 msgstr "Ārpus darbības jomas — beigas"
 
-msgid "Overspeed events"
-msgstr "Ātruma pārsniegšanas notikumi"
-
 msgid "Overspeeding"
 msgstr "Ātruma pārsniegšana"
 
@@ -783,9 +777,6 @@ msgstr "Fails var būt nepilnīgs vai bojāts.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Laiks"
-
-msgid "Time >90 km/h"
-msgstr "Laiks >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Programmatūras versija"
 
 msgid "Specific Conditions"
 msgstr "Īpašie nosacījumi"
-
-msgid "Speed Limit"
-msgstr "Ātruma ierobežojums"
 
 msgid "Speeds Sample"
 msgstr "Ātruma paraugi"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} bez ierakstiem (karte nav ievietota vai trūkst dienu). Ja šo laiku uzskata par vienu garu atpūtu vai par atpūtas neesamību, noteikums nav izpildīts; ja to uzskata par divām iknedēļas atpūtām, kuras atdala īsa darbība, tas var būt izpildīts. Kartes dati to nevar noteikt: pārbaudiet ar citiem pierādījumiem (piemēram, manuālu ierakstu vai vadītāja paskaidrojumu)."
+
+msgid "Legal notice"
+msgstr "Juridisks paziņojums"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Šī programma nav oficiāla kontroles programmatūra, un tās attēlotajam nav juridiska spēka. Atsauces avots ir oriģinālā .ddd lejupielāde."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader ir atvērtā pirmkoda programmatūra. Tā nav oficiāla kontroles programmatūra, un tās attēlotajam nav juridiska spēka: tā parāda, ko programma ir atkodējusi no faila. Atsauces avots ir oriģinālā .ddd lejupielāde."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Kur programma vērtē datus, tās rezultāts ir tikai indikatīvs un nav juridisks lēmums. Daži noteikumi netiek vērtēti, un neierakstīti laikposmi var padarīt rezultātu nenoteiktu („Jāpārbauda”)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Juridiskos jautājumos skatiet oficiālos tekstus EUR-Lex: Regula (EK) Nr. 561/2006 un Regula (ES) Nr. 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Laiks virs 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Laikposmi virs 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Virs 90 km/h"
+
+msgid "Periods"
+msgstr "Laikposmi"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Iekārtas ierakstītie ātruma pārsniegšanas notikumi"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Atļautais ātrums {speed} km/h (kalibrēšana)"
+
+msgid "Reference {speed} km/h"
+msgstr "Atsauce {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Programmas izvēlēts fiksēts 90 km/h slieksnis; tas nav šā transportlīdzekļa vai šā ceļa ātruma ierobežojums."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Pēdējā kalibrēšanā iestatītais ātrums; tas nav ceļa ātruma ierobežojums."

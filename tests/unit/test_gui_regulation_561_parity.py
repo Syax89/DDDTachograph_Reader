@@ -155,7 +155,9 @@ def _on_screen(app):
             text = app._regulation_text.get("1.0", "end-1c")
             for finding in found:
                 assert reg.panel_title(finding) in text
-            assert text.endswith(reg.notice())
+            note = app._judgment_note
+            assert note.master is app.table and note.winfo_ismapped()
+            assert note.text.cget("text") == reg.notice()
         found_all.extend(found)
     return found_all
 

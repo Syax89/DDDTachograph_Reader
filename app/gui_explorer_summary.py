@@ -10,6 +10,7 @@ from app.gui_base import (  # noqa: F401
     FONT_SMALL,
     TEXT_SECONDARY,
     _,
+    _JudgedValue,
     _SummaryHeader,
     _activity_days,
     _calibration_days_left,
@@ -388,6 +389,9 @@ class SummaryMixin:
                     date_str += _("  EXPIRED ({days} days ago)").format(days=abs(days_left))
                 elif cal_soon:
                     date_str += _("  Due in {days} days").format(days=days_left)
+                if cal_expired or cal_soon:
+                    # Computed against today: the section gets the note (P-2b).
+                    date_str = _JudgedValue(date_str)
                 rows.append((_("  Next calibration"), date_str, False))
             tyre = cal.get("tyre_size", "")
             speed = cal.get("authorised_speed_kmh", "")

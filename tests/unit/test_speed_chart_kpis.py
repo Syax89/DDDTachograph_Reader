@@ -90,21 +90,57 @@ def test_cards_carry_the_numbers_the_grey_line_used_to_hold(root):
     assert _value(chart, "above") == "1 min"
     assert _caption(chart, "moving") == "Time moving"
     assert _value(chart, "moving") == "120 min"
-    assert _caption(chart, "events") == "Overspeed events"
+    # The tachograph's own events: "overspeeding" is the unit's word (P-2b).
+    assert _caption(chart, "events") == "Overspeeding events recorded by the unit"
     assert _value(chart, "events") == "1"
 
 
-def test_the_cards_are_coloured_by_what_they_mean(root):
-    """Over the limit and overspeeding are red; the rest is ordinary text."""
+def test_no_card_is_red(root):
+    """P-2b: red is kept for a Reg. 561/2006 infringement.
+
+    A speed over the chart's threshold, the peak and the unit's events are
+    values, not findings: ordinary text. Blue belongs to the trace.
+    """
     chart = _chart(root, events=EVENTS)
 
-    assert _colour(chart, "above") == theme.DANGER
-    assert _colour(chart, "events") == theme.DANGER
+    assert _colour(chart, "above") == theme.TEXT_PRIMARY
+    assert _colour(chart, "events") == theme.TEXT_PRIMARY
     assert _colour(chart, "moving") == theme.TEXT_PRIMARY
-    # Max speed is red only when the peak really broke the limit (100 here);
-    # blue belongs to the trace, not to a KPI value.
-    assert _colour(chart, "max") == theme.DANGER
+    assert _colour(chart, "max") == theme.TEXT_PRIMARY           # 100 km/h here
     assert _colour(chart, "avg") == theme.TEXT_SECONDARY
+
+
+@pytest.mark.parametrize(("limit", "tip"), [
+    (None, "Fixed threshold of 90 km/h chosen by the program; not the speed limit "
+           "of this vehicle or road."),
+    (80, "Speed set at the last calibration; it is not a speed limit of the road."),
+])
+def test_the_threshold_says_what_it_is(root, limit, tip):
+    """The "above" card and the line's legend explain the threshold (P-2b).
+
+    On hover and on keyboard focus alike: both take the focus with Tab.
+    """
+    chart = DetailedSpeedChart(root)
+    chart.pack(fill=tk.BOTH, expand=True)
+    root.update()
+    chart.show(DAY, SAMPLES, speed_limit=limit)
+    root.update()
+    line_label = chart._legend_labels[0]
+    assert line_label.cget("text") == (
+        "Reference 90 km/h" if limit is None
+        else "Authorised speed 80 km/h (calibration)")
+    for widget in (chart.kpi["above"]["card"], line_label):
+        assert widget.tip.cget("text") == tip
+        assert int(widget.cget("takefocus")) == 1
+        root.focus_force()
+        widget.focus_set()
+        root.update()
+        assert widget.tip.winfo_ismapped()
+        widget.event_generate("<Escape>")
+        root.update()
+        assert not widget.tip.winfo_ismapped()
+    # Only those two: the other cards explain nothing.
+    assert not hasattr(chart.kpi["max"]["card"], "tip")
 
 
 def test_zero_seconds_above_the_limit_is_not_red(root):
@@ -199,8 +235,8 @@ def test_the_limit_line_is_always_explained(root):
     chart = _chart(root, events=None)
 
     assert [label.cget("text") for label in chart._legend_labels] == [
-        "Speed Limit", "Speed range"]
-    assert _glyph_items(chart) == [("line", theme.DANGER_STRONG, "6 4"),
+        "Reference 90 km/h", "Speed range"]
+    assert _glyph_items(chart) == [("line", theme.SLATE, "6 4"),
                                    ("rectangle", theme.ACTIVITY_DRIVE_TINT, "")]
 
 
@@ -208,11 +244,11 @@ def test_the_event_dot_is_explained_only_when_the_day_has_events(root):
     chart = _chart(root, events=EVENTS)
 
     assert [label.cget("text") for label in chart._legend_labels] == [
-        "Speed Limit", "Speed range", "Overspeeding event (recorded by the unit)"]
+        "Reference 90 km/h", "Speed range", "Overspeeding event (recorded by the unit)"]
     assert _glyph_items(chart) == [
-        ("line", theme.DANGER_STRONG, "6 4"),
+        ("line", theme.SLATE, "6 4"),
         ("rectangle", theme.ACTIVITY_DRIVE_TINT, ""),
-        ("oval", theme.DANGER_STRONG, ""),
+        ("oval", theme.WARNING, ""),
     ]
 
 
@@ -224,5 +260,5 @@ def test_the_legend_follows_the_language_of_the_ui(root, monkeypatch):
     chart = _chart(root, events=EVENTS)
 
     assert [label.cget("text") for label in chart._legend_labels] == [
-        "<Speed Limit>", "<Speed range>",
+        "<Reference 90 km/h>", "<Speed range>",
         "<Overspeeding event (recorded by the unit)>"]

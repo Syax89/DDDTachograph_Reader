@@ -211,9 +211,6 @@ msgstr "(немає змін)"
 msgid "(not a semantic decoding rate)"
 msgstr "(не семантична частка декодування)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Активність"
 
@@ -655,9 +652,6 @@ msgstr "Поза сферою дії — початок"
 msgid "Out of scope — End"
 msgstr "Поза сферою дії — кінець"
 
-msgid "Overspeed events"
-msgstr "Події перевищення швидкості"
-
 msgid "Overspeeding"
 msgstr "Перевищення швидкості"
 
@@ -783,9 +777,6 @@ msgstr "Файл може бути неповним або пошкоджени�
 
 msgid "Time"
 msgstr "Час"
-
-msgid "Time >90 km/h"
-msgstr "Час >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Версія ПЗ"
 
 msgid "Specific Conditions"
 msgstr "Особливі умови"
-
-msgid "Speed Limit"
-msgstr "Обмеження швидкості"
 
 msgid "Speeds Sample"
 msgstr "Вибірка швидкостей"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} хв"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Період без записів: {duration} (картку не було вставлено або бракує днів). Якщо вважати цей час одним довгим відпочинком або відсутністю відпочинку, правило не дотримано; якщо вважати його двома щотижневими відпочинками, розділеними короткою діяльністю, його може бути дотримано. Дані картки не дають змоги це вирішити: перевірте за іншими доказами (наприклад, ручним введенням або поясненням водія)."
+
+msgid "Legal notice"
+msgstr "Правове повідомлення"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Ця програма не є офіційним програмним забезпеченням для контролю, і те, що вона показує, не має юридичної сили. Еталоном є початкове вивантаження .ddd."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader — програмне забезпечення з відкритим кодом. Це не офіційне програмне забезпечення для контролю, і те, що воно показує, не має юридичної сили: воно показує, що програма декодувала з файлу. Еталоном є початкове вивантаження .ddd."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Там, де програма оцінює дані, її результат лише орієнтовний і не є юридичним висновком. Деякі положення не оцінюються, а незаписані періоди можуть зробити результат невизначеним («Потребує перевірки»)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "З правових питань див. офіційні тексти на EUR-Lex: Регламент (ЄС) № 561/2006 і Регламент (ЄС) № 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Час вище 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Періоди вище 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Вище 90 km/h"
+
+msgid "Periods"
+msgstr "Періоди"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Перевищення швидкості, записані пристроєм"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Дозволена швидкість {speed} km/h (калібрування)"
+
+msgid "Reference {speed} km/h"
+msgstr "Орієнтир {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Фіксований поріг 90 km/h, обраний програмою; це не обмеження швидкості для цього транспортного засобу чи цієї дороги."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Швидкість, встановлена під час останнього калібрування; це не обмеження швидкості на дорозі."

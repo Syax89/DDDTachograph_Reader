@@ -102,6 +102,14 @@ PAIRS = (
     ("WARNING", "SURFACE_RAISED", 4.5),
     ("TEXT_PRIMARY", "SURFACE_RAISED", 4.5),
     ("TEXT_SECONDARY", "SURFACE_RAISED", 4.5),
+    # P-2b: the note under computed judgments (P5-11 and its link) on the
+    # window's surface; the link's focus ring and a focused KPI card's border.
+    ("TEXT_SECONDARY", "SURFACE", 4.5),
+    ("ACCENT", "SURFACE_RAISED", 4.5),
+    ("ACCENT", "SURFACE", 4.5),
+    # P-2b: the speed chart's threshold label (no red: SLATE on the white plot,
+    # pinned above) and the threshold tips.
+    ("TOOLTIP_FG", "TOOLTIP_BG", 4.5),
 )
 
 

@@ -211,9 +211,6 @@ msgstr "(ei muutoksia)"
 msgid "(not a semantic decoding rate)"
 msgstr "(ei ole semanttinen purkuaste)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Aktiviteetti"
 
@@ -655,9 +652,6 @@ msgstr "Soveltamisalan ulkopuolella — alku"
 msgid "Out of scope — End"
 msgstr "Soveltamisalan ulkopuolella — loppu"
 
-msgid "Overspeed events"
-msgstr "Ylinopeustapahtumat"
-
 msgid "Overspeeding"
 msgstr "Ylinopeus"
 
@@ -783,9 +777,6 @@ msgstr "Tiedosto voi olla puutteellinen tai vioittunut.\n\n{filename}\n\n"
 
 msgid "Time"
 msgstr "Aika"
-
-msgid "Time >90 km/h"
-msgstr "Aika >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Ohjelmistoversio"
 
 msgid "Specific Conditions"
 msgstr "Erityisehdot"
-
-msgid "Speed Limit"
-msgstr "Nopeusrajoitus"
 
 msgid "Speeds Sample"
 msgstr "Nopeusnäytteet"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos aika luetaan yhdeksi pitkäksi lepoajaksi tai ei lepoajaksi lainkaan, sääntöä ei noudateta; jos se luetaan kahdeksi viikoittaiseksi lepoajaksi, joiden välissä on lyhyt toiminta, sääntöä voidaan noudattaa. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."
+
+msgid "Legal notice"
+msgstr "Oikeudellinen huomautus"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Tämä ohjelma ei ole virallinen tarkastusohjelmisto, eikä sen näyttämällä ole oikeudellista arvoa. Viitteenä on alkuperäinen .ddd-lataus."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader on avoimen lähdekoodin ohjelmisto. Se ei ole virallinen tarkastusohjelmisto, eikä sen näyttämällä ole oikeudellista arvoa: se näyttää, mitä ohjelma on purkanut tiedostosta. Viitteenä on alkuperäinen .ddd-lataus."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Kun ohjelma arvioi tietoja, sen tulos on vain ohjeellinen eikä oikeudellinen ratkaisu. Joitakin säännöksiä ei arvioida, ja tallentamattomat jaksot voivat tehdä tuloksesta ratkaisemattoman (”Tarkistettava”)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "Oikeudellisissa kysymyksissä katso viralliset tekstit EUR-Lexistä: asetus (EY) N:o 561/2006 ja asetus (EU) N:o 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Aika yli 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Jaksot yli 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Yli 90 km/h"
+
+msgid "Periods"
+msgstr "Jaksot"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Laitteen tallentamat ylinopeustapahtumat"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Sallittu nopeus {speed} km/h (kalibrointi)"
+
+msgid "Reference {speed} km/h"
+msgstr "Viite {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Ohjelman valitsema kiinteä 90 km/h:n raja; ei tämän ajoneuvon eikä tämän tien nopeusrajoitus."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Viimeisimmässä kalibroinnissa asetettu nopeus; se ei ole tien nopeusrajoitus."

@@ -288,6 +288,8 @@ class TachoExplorer(ShellMixin, LoadMixin, ExportMixin, StatusMixin, TreeMixin,
     _regulation = None          # the open file's 561 reports (see RegulationMixin)
 
     _regulation_from_worker = None   # (data, report) handed over by the load thread
+    _judgment_note = None       # the note under a computed judgment (P-2b)
+    _judged_sections = frozenset()   # summary nodes that show the calibration status
 
     def __init__(self, initial_file=None):
         super().__init__()

@@ -5,8 +5,8 @@ The Daily Activities dashboard of a driver card shows the results of
 ``cli --rules`` and of the exports — never a check of its own:
 
 * a "Reg. 561/2006" column, the row tints, the two KPI cards and the
-  explanation panel, which always ends with the P5-11 sentence while the
-  notice bar shows its 561 text (P2-2);
+  explanation panel, whose last line is the note: the P5-11 sentence and the
+  link P2-3 (P-2b; the note itself is in ``test_gui_analysis_note.py``);
 * a result over a week or two weeks sits on the last day of its period, with
   the period in the panel's title (P5-13);
 * the transport type menu starts on "Not specified" and analyses again on a
@@ -237,6 +237,26 @@ def _panel_text(app):
     return app._regulation_text.get("1.0", "end-1c")
 
 
+def _note(app):
+    """The note under the results (P5-11 and the link), if it is on screen."""
+    note = app.__dict__.get("_judgment_note")
+    if note is None or not note.winfo_exists() or not note.winfo_ismapped():
+        return None
+    return note
+
+
+def _panel_ends_with_the_note(app):
+    """The panel explains the row; the fixed note (P-2b) sits right under it."""
+    note = _note(app)
+    if note is None or note.master is not app.table:
+        return False
+    app.update_idletasks()
+    panel = app._regulation_frame
+    return (note.text.cget("text") == reg.notice()
+            and note.winfo_y() >= panel.winfo_y() + panel.winfo_height()
+            and reg.notice() not in _panel_text(app))
+
+
 def _select(app, date):
     iid = _row(app, date)[0]
     app.table.tv.selection_set(iid)
@@ -354,7 +374,7 @@ def test_a_file_without_results_still_has_the_column(explorer):
     _open_daily(explorer, _card(make_days([("REST", 2 * 1440)])))
     assert all(values[_column(explorer)] in ("—", "") for _d, values, _t in _rows(explorer))
     assert explorer.__dict__.get("_regulation_text") is None
-    assert explorer.notice_bar.analysis_shown
+    assert _note(explorer) is not None and _note(explorer).master is explorer.table
 
 
 # ── the panel ─────────────────────────────────────────────────────────────
@@ -366,8 +386,7 @@ def test_the_panel_explains_the_first_row_and_ends_with_the_notice(explorer):
         date="09/05/2025", title=_("Daily driving time"), article=_("Art. 6(1)")))
     assert _("Recorded: {measured}. Limit: {limit}.").format(
         measured="10 h 25 min", limit="10 h") in text
-    assert text.endswith(reg.notice())
-    assert explorer.notice_bar.analysis_shown
+    assert _panel_ends_with_the_note(explorer)
 
 
 def test_selecting_a_row_explains_all_its_results_once(explorer):
@@ -381,8 +400,8 @@ def test_selecting_a_row_explains_all_its_results_once(explorer):
     assert text.count(heading.split(" — ")[0]) == 2       # both results
     assert "2 h 10 min" in text                            # W1b, {duration}
     assert "the rest is sufficient" in text
-    assert text.count(reg.notice()) == 1 and text.endswith(reg.notice())
-    # The panel grows to its text, so the closing sentence is on screen.
+    assert _panel_ends_with_the_note(explorer)
+    # The panel grows to its text, so its last line is on screen.
     explorer.geometry("1360x900")
     explorer.update()
     assert explorer._regulation_text.yview()[1] == 1.0
@@ -531,16 +550,16 @@ def test_a_vehicle_unit_says_it_is_not_analysed(explorer):
     captions = _kpi_captions(explorer)
     assert not set(reg.card_titles()) & set(captions)
     assert explorer.__dict__.get("_transport_menu") is None
-    assert not explorer.notice_bar.analysis_shown
+    assert _note(explorer) is None
 
 
-def test_another_view_drops_the_results_and_the_bar_text(explorer):
+def test_another_view_drops_the_results_and_the_note(explorer):
     _open_daily(explorer, _card(samples.FLEET_WEEK))
-    assert explorer.notice_bar.analysis_shown
+    assert _note(explorer) is not None
     explorer.tree.selection_set(_node_by_title(explorer, _("Summary")))
     explorer._on_tree_select(SimpleNamespace())
     explorer.update()
-    assert not explorer.notice_bar.analysis_shown
+    assert _note(explorer) is None
     assert explorer.__dict__.get("_regulation_text") is None
     assert explorer.__dict__.get("_transport_menu") is None
 
@@ -553,7 +572,7 @@ def test_the_switch_off_hides_every_result(explorer, monkeypatch):
                for _d, _v, tags in _rows(explorer))
     assert not set(reg.card_titles()) & set(_kpi_captions(explorer))
     assert explorer.__dict__.get("_regulation_text") is None
-    assert not explorer.notice_bar.analysis_shown
+    assert _note(explorer) is None
 
 
 # ── the integrity warnings are not driving-time results: they stay ───────
@@ -700,4 +719,4 @@ def test_the_window_explains_a_split_rest_result(explorer):
     _select(explorer, date)
     text = _panel_text(explorer)
     assert "Read as one long rest, or as no rest" in text
-    assert text.endswith(reg.notice())
+    assert _panel_ends_with_the_note(explorer)

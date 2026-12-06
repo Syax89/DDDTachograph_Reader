@@ -211,9 +211,6 @@ msgstr "(нет изменений)"
 msgid "(not a semantic decoding rate)"
 msgstr "(не семантическая доля декодирования)"
 
-msgid ">90 km/h"
-msgstr ">90 km/h"
-
 msgid "Activity"
 msgstr "Активность"
 
@@ -655,9 +652,6 @@ msgstr "Вне области действия — начало"
 msgid "Out of scope — End"
 msgstr "Вне области действия — конец"
 
-msgid "Overspeed events"
-msgstr "События превышения скорости"
-
 msgid "Overspeeding"
 msgstr "Превышение скорости"
 
@@ -783,9 +777,6 @@ msgstr "Файл может быть неполным или повреждён�
 
 msgid "Time"
 msgstr "Время"
-
-msgid "Time >90 km/h"
-msgstr "Время >90 km/h"
 
 #, python-brace-format
 msgid "Time above {limit} km/h"
@@ -1301,9 +1292,6 @@ msgstr "Версия ПО"
 
 msgid "Specific Conditions"
 msgstr "Особые условия"
-
-msgid "Speed Limit"
-msgstr "Ограничение скорости"
 
 msgid "Speeds Sample"
 msgstr "Выборка скоростей"
@@ -2985,3 +2973,45 @@ msgstr "{minutes} мин"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} без записей (карта не вставлена или отсутствуют дни). Если считать это время одним длинным отдыхом или отсутствием отдыха, правило не соблюдено; если считать его двумя еженедельными отдыхами, разделёнными короткой деятельностью, оно может быть соблюдено. Данные карты не позволяют это решить: проверьте по другим доказательствам (например, по ручной записи или объяснению водителя)."
+
+msgid "Legal notice"
+msgstr "Правовое уведомление"
+
+msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
+msgstr "Эта программа не является официальным программным обеспечением для контроля, и то, что она показывает, не имеет юридической силы. Эталоном является исходная выгрузка .ddd."
+
+msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
+msgstr "DDD Tachograph Reader — программное обеспечение с открытым исходным кодом. Это не официальное программное обеспечение для контроля, и то, что оно показывает, не имеет юридической силы: оно показывает, что программа декодировала из файла. Эталоном является исходная выгрузка .ddd."
+
+msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
+msgstr "Там, где программа оценивает данные, её результат только ориентировочный и не является юридическим заключением. Некоторые положения не оцениваются, а незаписанные периоды могут сделать результат неопределённым («Требует проверки»)."
+
+msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
+msgstr "По правовым вопросам см. официальные тексты на EUR-Lex: Регламент (ЕС) № 561/2006 и Регламент (ЕС) № 165/2014."
+
+msgid "Time above 90 km/h"
+msgstr "Время выше 90 km/h"
+
+msgid "Periods above 90 km/h"
+msgstr "Периоды выше 90 km/h"
+
+msgid "Above 90 km/h"
+msgstr "Выше 90 km/h"
+
+msgid "Periods"
+msgstr "Периоды"
+
+msgid "Overspeeding events recorded by the unit"
+msgstr "Превышения скорости, записанные устройством"
+
+msgid "Authorised speed {speed} km/h (calibration)"
+msgstr "Разрешённая скорость {speed} km/h (калибровка)"
+
+msgid "Reference {speed} km/h"
+msgstr "Ориентир {speed} km/h"
+
+msgid "Fixed threshold of 90 km/h chosen by the program; not the speed limit of this vehicle or road."
+msgstr "Фиксированный порог 90 km/h, выбранный программой; это не ограничение скорости для этого транспортного средства или этой дороги."
+
+msgid "Speed set at the last calibration; it is not a speed limit of the road."
+msgstr "Скорость, установленная при последней калибровке; это не ограничение скорости на дороге."

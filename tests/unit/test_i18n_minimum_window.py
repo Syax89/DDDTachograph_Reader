@@ -292,7 +292,7 @@ class TestTooltipAtTheMinimumWindow:
 # ── the detailed-speed KPI row and legend ─────────────────────────────────
 
 #: 7 200 s of samples with one minute over the limit: the busiest KPI row
-#: (over the limit → red, moving, max/avg) plus a recorded event dot.
+#: (time above the threshold, moving, max/avg) plus a recorded event dot.
 SPEED_SAMPLES = [(second, 100 if 3600 <= second < 3660 else 50)
                  for second in range(0, 7200)]
 SPEED_EVENTS = [{"begin": "2025-05-01T01:00:00+00:00",
@@ -330,7 +330,7 @@ class TestSpeedSummaryAtTheMinimumWindow:
         assert chart.summary_lbl.cget("text") == "7,200 s recorded | 0 s internal gaps"
         assert sorted(chart.kpi) == ["above", "avg", "events", "max", "moving"]
         assert [label.cget("text") for label in chart._legend_labels] == [
-            "Speed Limit", "Speed range",
+            "Reference 90 km/h", "Speed range",
             "Overspeeding event (recorded by the unit)"]
         # The plot keeps a usable height under the new rows.
         assert chart.canvas.winfo_height() >= 120
@@ -343,9 +343,9 @@ class TestSpeedSummaryAtTheMinimumWindow:
         labels = [chart.kpi[key]["caption"].cget("text") for key in
                   ("max", "avg", "above", "moving")]
         assert labels == ["Velocità massima", "Velocità media",
-                          "Tempo oltre 90 km/h", "Tempo in movimento"]
+                          "Tempo sopra 90 km/h", "Tempo in movimento"]
         assert [label.cget("text") for label in chart._legend_labels] == [
-            "Limite di velocità", "Intervallo di velocità",
+            "Riferimento 90 km/h", "Intervallo di velocità",
             "Eccesso di velocità (registrato dall'apparecchio)"]
 
     def test_every_catalog_fits_the_cards_and_the_legend(self, app):
