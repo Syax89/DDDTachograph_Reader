@@ -3015,3 +3015,9 @@ msgstr "Pevný prah 90 km/h zvolený programom; nejde o rýchlostný limit tohto
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Rýchlosť nastavená pri poslednej kalibrácii; nejde o rýchlostný limit cesty."
+
+msgid "Clear recent files"
+msgstr "Vymazať nedávne súbory"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Zoznam nedávnych súborov sa nepodarilo vymazať: súbor nastavení nemožno zapísať."

@@ -3013,3 +3013,9 @@ msgstr "Fast tærskel på 90 km/h valgt af programmet; ikke hastighedsgrænsen f
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Hastighed indstillet ved seneste kalibrering; det er ikke en hastighedsgrænse for vejen."
+
+msgid "Clear recent files"
+msgstr "Ryd seneste filer"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Listen over seneste filer kunne ikke ryddes: indstillingsfilen kan ikke skrives."

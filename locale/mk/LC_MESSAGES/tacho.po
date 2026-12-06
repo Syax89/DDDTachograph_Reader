@@ -3013,3 +3013,9 @@ msgstr "Фиксен праг од 90 km/h избран од програмат�
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Брзина поставена при последната калибрација; не е ограничување на брзината на патот."
+
+msgid "Clear recent files"
+msgstr "Исчисти ги неодамнешните датотеки"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Списокот на неодамнешни датотеки не може да се исчисти: датотеката со поставки не може да се запише."

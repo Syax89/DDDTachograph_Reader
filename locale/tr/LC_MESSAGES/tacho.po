@@ -3013,3 +3013,9 @@ msgstr "Programın seçtiği sabit 90 km/h eşiği; bu aracın veya bu yolun hı
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Son kalibrasyonda ayarlanan hız; yolun hız sınırı değildir."
+
+msgid "Clear recent files"
+msgstr "Son dosyaları temizle"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Son dosyalar listesi temizlenemedi: ayarlar dosyasına yazılamıyor."

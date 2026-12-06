@@ -45,6 +45,7 @@ from app.gui_base import (  # noqa: F401
     ttk,
     ui_text,
 )
+from app.i18n import clear_recent_files
 from app.gui_keys import ACTIVATE_KEYS, FOCUS_RING, in_text_field, shortcut_sequences
 from app.gui_regulation import notice as analysis_notice
 from app.gui_notice import (
@@ -584,6 +585,18 @@ class ShellMixin:
         self.recent_heading.pack(fill=tk.X, pady=(0, _px(4)))
         self.recent_list = ttk.Frame(self.recent_section)
         self.recent_list.pack(fill=tk.X)
+        # The paths often name a driver, a card or a plate (F03): one click
+        # forgets them all. A link like "What is not assessed", reachable
+        # with Tab and pressed with Enter, keypad Enter or Space.
+        self.recent_clear = tk.Label(
+            self.recent_section, text=_("Clear recent files"),
+            font=FONT_SMALL + ("underline",), foreground=ACCENT, background=SURFACE,
+            cursor="hand2", takefocus=1, highlightthickness=FOCUS_RING,
+            highlightcolor=ACCENT, highlightbackground=SURFACE)
+        self.recent_clear.pack(anchor=tk.W, pady=(_px(6), 0))
+        self.recent_clear.bind("<Button-1>", self._clear_recent_files)
+        for sequence in ACTIVATE_KEYS:
+            self.recent_clear.bind(sequence, self._clear_recent_files)
 
         # German/Finnish/Greek titles and long paths are wider than the pane at
         # the minimum window size, so every text block wraps to the space it
@@ -592,6 +605,7 @@ class ShellMixin:
         if self.drop_hint is not None:
             self._wrap_labels.append(self.drop_hint)
         self._wrap_labels.append(self.recent_heading)
+        self._wrap_labels.append(self.recent_clear)
         # What comes after this is rebuilt by _refresh_recent_files().
         self._fixed_wrap_labels = len(self._wrap_labels)
         outer.bind("<Configure>", self._wrap_empty_state)
@@ -689,6 +703,26 @@ class ShellMixin:
             row.bind(sequence, _activate)
         row.bind("<FocusIn>", lambda _event: _focus(True))
         row.bind("<FocusOut>", lambda _event: _focus(False))
+
+    def _clear_recent_files(self, _event=None):
+        """Forget the recent files and hide the list at once (F03).
+
+        No confirmation: it is only the history, and nothing is deleted from
+        the disk. The keyboard focus moves to the open button, since the link
+        it was on is hidden with the list. A settings file that cannot be
+        written keeps the history, and the user is told.
+        """
+        if not clear_recent_files():
+            _live.messagebox.showwarning(
+                _("Recent files"),
+                _("The list of recent files could not be cleared: the settings "
+                  "file cannot be written."))
+            return "break"
+        had_focus = self.focus_get() is self.recent_clear
+        self._refresh_recent_files()
+        if had_focus:
+            self.btn_open_empty.focus_set()
+        return "break"
 
     def _open_recent(self, path):
         """Open a recent file through the very same route as the file picker.

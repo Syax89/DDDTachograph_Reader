@@ -3013,3 +3013,9 @@ msgstr "Ohjelman valitsema kiinteä 90 km/h:n raja; ei tämän ajoneuvon eikä t
 
 msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Viimeisimmässä kalibroinnissa asetettu nopeus; se ei ole tien nopeusrajoitus."
+
+msgid "Clear recent files"
+msgstr "Tyhjennä viimeisimmät tiedostot"
+
+msgid "The list of recent files could not be cleared: the settings file cannot be written."
+msgstr "Viimeisimpien tiedostojen luetteloa ei voitu tyhjentää: asetustiedostoon ei voi kirjoittaa."
