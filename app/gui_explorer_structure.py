@@ -15,6 +15,7 @@ from app.gui_base import (  # noqa: F401
     _kv_rows,
     _log,
     _rows_for,
+    retitle_card_units,
     fmt_val,
     load_trace,
     tk,
@@ -398,6 +399,7 @@ class StructureMixin:
             return []
         with load_trace.span("build_layout", size=len(raw)):
             units = build_layout(raw, data)
+        retitle_card_units(units, data)
         if units:
             self._layout_bytes = raw
         return units

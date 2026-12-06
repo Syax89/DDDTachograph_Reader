@@ -1486,6 +1486,39 @@ msgstr "Kuljettajakortin sovelluksen tunnistus"
 msgid "Driver Card Application Identification V 2"
 msgstr "Kuljettajakortin sovelluksen tunnistus V 2"
 
+msgid "Application Identification V2"
+msgstr "Sovelluksen tunnistus V2"
+
+msgid "Application Identification"
+msgstr "Sovelluksen tunnistus"
+
+msgid "Company Card Application Identification"
+msgstr "Yrityskortin sovelluksen tunnistus"
+
+msgid "Control Card Application Identification"
+msgstr "Valvontakortin sovelluksen tunnistus"
+
+msgid "Workshop Card Application Identification"
+msgstr "Korjaamokortin sovelluksen tunnistus"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Tarkastetun ajoneuvon rekisterikilpi"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Tarkastetun ajoneuvon maa"
+
+msgid "Controlled Card Number"
+msgstr "Tarkastetun kortin numero"
+
+msgid "Controlled Card Nation"
+msgstr "Tarkastetun kortin maa"
+
+msgid "Controlled Card Type"
+msgstr "Tarkastetun kortin tyyppi"
+
+msgid "Controls Performed"
+msgstr "Suoritetut tarkastukset"
+
 msgid "Driver Card Holder Identification"
 msgstr "Kuljettajakortin haltijan tunnistus"
 

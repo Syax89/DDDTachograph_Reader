@@ -1486,6 +1486,39 @@ msgstr "Ταυτοποίηση εφαρμογής κάρτας οδηγού"
 msgid "Driver Card Application Identification V 2"
 msgstr "Ταυτοποίηση εφαρμογής κάρτας οδηγού V 2"
 
+msgid "Application Identification V2"
+msgstr "Ταυτοποίηση εφαρμογής V2"
+
+msgid "Application Identification"
+msgstr "Ταυτοποίηση εφαρμογής"
+
+msgid "Company Card Application Identification"
+msgstr "Ταυτοποίηση εφαρμογής κάρτας επιχείρησης"
+
+msgid "Control Card Application Identification"
+msgstr "Ταυτοποίηση εφαρμογής κάρτας ελέγχου"
+
+msgid "Workshop Card Application Identification"
+msgstr "Ταυτοποίηση εφαρμογής κάρτας συνεργείου"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Πινακίδα κυκλοφορίας ελεγχθέντος οχήματος"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Χώρα ελεγχθέντος οχήματος"
+
+msgid "Controlled Card Number"
+msgstr "Αριθμός ελεγχθείσας κάρτας"
+
+msgid "Controlled Card Nation"
+msgstr "Χώρα ελεγχθείσας κάρτας"
+
+msgid "Controlled Card Type"
+msgstr "Τύπος ελεγχθείσας κάρτας"
+
+msgid "Controls Performed"
+msgstr "Έλεγχοι που διενεργήθηκαν"
+
 msgid "Driver Card Holder Identification"
 msgstr "Ταυτοποίηση κατόχου κάρτας οδηγού"
 

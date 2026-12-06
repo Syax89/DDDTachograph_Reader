@@ -1486,6 +1486,39 @@ msgstr "Identificação da aplicação do cartão de condutor"
 msgid "Driver Card Application Identification V 2"
 msgstr "Identificação da aplicação do cartão de condutor V 2"
 
+msgid "Application Identification V2"
+msgstr "Identificação da aplicação V2"
+
+msgid "Application Identification"
+msgstr "Identificação da aplicação"
+
+msgid "Company Card Application Identification"
+msgstr "Identificação da aplicação do cartão de empresa"
+
+msgid "Control Card Application Identification"
+msgstr "Identificação da aplicação do cartão de controlo"
+
+msgid "Workshop Card Application Identification"
+msgstr "Identificação da aplicação do cartão de centro de ensaio"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Matrícula do veículo controlado"
+
+msgid "Controlled Vehicle Nation"
+msgstr "País do veículo controlado"
+
+msgid "Controlled Card Number"
+msgstr "Número do cartão controlado"
+
+msgid "Controlled Card Nation"
+msgstr "País do cartão controlado"
+
+msgid "Controlled Card Type"
+msgstr "Tipo do cartão controlado"
+
+msgid "Controls Performed"
+msgstr "Controlos efetuados"
+
 msgid "Driver Card Holder Identification"
 msgstr "Identificação do titular do cartão de condutor"
 

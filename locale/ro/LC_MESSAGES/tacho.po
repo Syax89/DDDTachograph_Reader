@@ -1488,6 +1488,39 @@ msgstr "Identificare aplicație card de conducător"
 msgid "Driver Card Application Identification V 2"
 msgstr "Identificare aplicație card de conducător V 2"
 
+msgid "Application Identification V2"
+msgstr "Identificare aplicație V2"
+
+msgid "Application Identification"
+msgstr "Identificare aplicație"
+
+msgid "Company Card Application Identification"
+msgstr "Identificare aplicație card de întreprindere"
+
+msgid "Control Card Application Identification"
+msgstr "Identificare aplicație card de control"
+
+msgid "Workshop Card Application Identification"
+msgstr "Identificare aplicație card de atelier"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Numărul de înmatriculare al vehiculului controlat"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Țara vehiculului controlat"
+
+msgid "Controlled Card Number"
+msgstr "Numărul cardului controlat"
+
+msgid "Controlled Card Nation"
+msgstr "Țara cardului controlat"
+
+msgid "Controlled Card Type"
+msgstr "Tipul cardului controlat"
+
+msgid "Controls Performed"
+msgstr "Controale efectuate"
+
 msgid "Driver Card Holder Identification"
 msgstr "Identificare deținător card de conducător"
 

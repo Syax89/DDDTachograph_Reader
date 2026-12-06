@@ -255,6 +255,37 @@ NATION_COLS = {"nation", "vehicle_nation", "issuing_nation", "registration_natio
                "approval_nation", "member_state", "card_issuing_member_state",
                "nation_code"}
 
+#: EquipmentType (Annex 1C §2.67), also the type of a FullCardNumber.
+EQUIPMENT_TYPES = {1: "Driver card", 2: "Workshop card", 3: "Control card",
+                   4: "Company card", 5: "Manufacturing card", 6: "Vehicle unit",
+                   7: "Motion sensor", 8: "GNSS facility",
+                   9: "Remote communication device"}
+
+
+def decoded_label(value, key):
+    """The English name of a card type or of a nation code under *key*, else None.
+
+    One decoding for the window and the exports: a ``*card_type`` or
+    ``*equipment_type`` number is the equipment it names ("Driver card"; 0 is
+    "No card", a FullCardNumber with no card), and a short code under a key
+    ending in ``nation`` that :data:`NATION_COLS` does not list
+    (``controlled_card_nation``, ``card_nation``...) is the country ("Italy").
+    """
+    name = str(key or "")
+    if isinstance(value, int) and not isinstance(value, bool):
+        if name.endswith("card_type") and value == 0:
+            return "No card"
+        if (name.endswith("card_type") or name.endswith("equipment_type")) \
+                and value in EQUIPMENT_TYPES:
+            return EQUIPMENT_TYPES[value]
+        return None
+    if isinstance(value, str) and name.endswith("nation") and name not in NATION_COLS \
+            and 0 < len(value.strip()) <= 3:
+        from core.decoders.common import nation_full_name
+        return nation_full_name(value)
+    return None
+
+
 # Values in these fields can include a known tachograph record-code label.
 _CODE_LABEL_KEYS = {"trep", "tag_id", "data_type"}
 
@@ -615,7 +646,8 @@ def visible_columns(records, *, hidden_keys=HIDDEN_KEYS, leading_keys=LEADING_KE
 def records_to_table(records):
     """Convert a list of record dicts to (header_labels, rows) of formatted
     strings, hiding internal keys and humanising the column names. Nation code
-    columns are expanded to full English country names."""
+    columns are expanded to full English country names, and card types and
+    other nation codes are named as the window names them (:func:`decoded_label`)."""
     records = [r for r in records if isinstance(r, dict)]
     if not records:
         return [], []
@@ -627,7 +659,8 @@ def records_to_table(records):
         value = rec.get(col)
         if col in NATION_COLS and value not in (None, ""):
             return nation_full_name(value)
-        return fmt_value(value)
+        label = decoded_label(value, col)     # as the window shows it
+        return fmt_value(value) if label is None else label
 
     rows = [[_cell(c, rec) for c in cols] for rec in records]
     return headers, rows
