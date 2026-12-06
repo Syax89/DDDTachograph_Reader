@@ -115,6 +115,11 @@
 
 ### Fixed
 
+- **Weeks in a chosen time zone: dates of weekly results.** With `week_timezone` (or `--week-timezone`) other
+  than UTC, a weekly result (`weekly_driving`, `fortnightly_driving`, `weekly_rests_two_weeks`) now also
+  gives its week as `local_start` / `local_end` (Monday 00:00 in the zone, with the offset); the text report
+  prints them and the period report counts the result in the month its week starts in the zone. `start` and
+  `end` stay in UTC; with UTC nothing changes.
 - **Declared change count of a cut generation-1 day.** When a vehicle-unit
   download ends inside the activity-change list of a day, the day reported as
   "declared" the number of complete changes (for example 48) instead of the
