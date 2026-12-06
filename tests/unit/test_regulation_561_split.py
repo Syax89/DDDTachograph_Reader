@@ -241,7 +241,7 @@ def _oracle(split, p):
         chosen = dict(zip(cut, combo, strict=True))
         weekly = [w for k, base in enumerate(split.base)
                   for w in (split._options(k)[chosen[k]] if k in chosen else base)]
-        found, _ = r561._weekly_rest((), split.t0, split.t1, split.transport, weekly=weekly)
+        found, _ = r561._weekly_rest((), split.t0, split.t1, split.transport, weekly=weekly, zone=split.zone)
         own = [f for f in found if f.rule == RULE_WEEKLY_REST_TWO_WEEKS and f.start == split.weeks[p]]
         if not own:
             return r561._SPLIT_CLEARED, set()
@@ -259,11 +259,13 @@ def test_the_split_reading_matches_trying_every_combination():
         days = make_days(_long_rests(seed, days=rnd.choice([28, 35, 42]), share=rnd.choice([0.1, 0.2]),
                                      hours=(26, 30, 48, 60, 80, 100), pieces=(120, 300, 600, 1200)), pad="WORK")
         timeline = r561.build_timeline(days)
+        # Weeks in UTC, and in zones whose weeks start at other hours (and 167 or 169 h long at a clock change).
+        zone = r561._Zone(("UTC", "UTC", "Europe/Rome", "Pacific/Auckland")[seed % 4])
         for transport in TRANSPORTS:
-            split = r561._SplitReading(timeline, transport)
+            split = r561._SplitReading(timeline, transport, zone)
             if prod(len(split._options(k)) for k in range(len(split.runs))) > 1000:
                 continue
-            for raw in r561._evaluate(timeline, True, transport)[0]:
+            for raw in r561._evaluate(timeline, True, transport, zone)[0]:
                 if raw.rule != RULE_WEEKLY_REST_TWO_WEEKS:
                     continue
                 p = split.weeks.index(raw.start)
@@ -271,7 +273,7 @@ def test_the_split_reading_matches_trying_every_combination():
                 expected, whys = _oracle(split, p)
                 if raw.why and expected != r561._SPLIT_CLEARED:
                     expected = r561._SPLIT_KEPT      # a derogation is known: only clearing is asked
-                assert got == expected, (seed, transport, r561.iso_utc(raw.start))
+                assert got == expected, (seed, transport, zone.name, r561.iso_utc(raw.start))
                 assert got != r561._SPLIT_DEROGATION or why in whys, (seed, transport, r561.iso_utc(raw.start))
                 seen[got] += 1
     assert min(seen[k] for k in (r561._SPLIT_CLEARED, r561._SPLIT_DEROGATION, r561._SPLIT_KEPT)) >= 10, seen

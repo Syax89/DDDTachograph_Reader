@@ -60,6 +60,11 @@ Examples:
                         help="With --rules: the kind of transport, which rules out the other sector's "
                              "derogations (art. 7, 8(2a), 8(6), 8(6a)); unknown by default, so findings "
                              "a derogation could lift are reported as indeterminate")
+    parser.add_argument("--week-timezone", default="UTC", metavar="NAME",
+                        help="With --rules or --period-report: the time zone the weeks of art. 4(i) "
+                             "run in, from Monday 00:00 to Monday 00:00 (an IANA name such as "
+                             "Europe/Rome; default UTC, the time the tachograph records). The "
+                             "Regulation names no zone: results near a week boundary can differ")
     parser.add_argument("--period-report", nargs="?", const="-", metavar="FILE",
                         help="Monthly totals per driver card / vehicle over every input, "
                              "overlapping downloads merged (FILE: .csv or .xlsx; "
@@ -70,6 +75,13 @@ Examples:
     parser.add_argument("-q", "--quiet", action="store_true", help="No screen output (files only)")
 
     args = parser.parse_args()
+
+    # A zone name that does not exist is an error, never a silent fallback to UTC.
+    try:
+        from core.analysis.regulation_561 import _Zone
+        _Zone(args.week_timezone)
+    except ValueError as error:
+        parser.error(str(error))
 
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.WARNING,
@@ -102,14 +114,14 @@ def _period_report(args, results):
     from core.analysis.period_report import (
         build_period_report, format_table, write_period_report)
     sources = [(os.path.basename(path), result) for path, result in results if result]
-    rows = build_period_report(sources)
+    rows = build_period_report(sources, args.week_timezone)
     if args.period_report == "-":
         if not args.quiet:
             print("\n".join(["", "PERIOD REPORT (per driver card / vehicle and month)"]
-                            + format_table(rows)))
+                            + format_table(rows, args.week_timezone)))
         return 0
     try:
-        write_period_report(rows, args.period_report)
+        write_period_report(rows, args.period_report, args.week_timezone)
     except Exception as e:
         print(f"Error: period report failed: {e}", file=sys.stderr)
         return 1
@@ -253,7 +265,7 @@ def _process_file(args, path, batch=False):
     json_result = result
     if args.rules:
         from core.analysis.regulation_561 import analyse_result
-        rules_report = analyse_result(result, transport=args.transport)
+        rules_report = analyse_result(result, transport=args.transport, week_timezone=args.week_timezone)
         json_result = {**result, "regulation_561": rules_report}
 
     # JSON output

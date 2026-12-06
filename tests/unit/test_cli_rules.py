@@ -85,3 +85,28 @@ def test_quiet_rules_prints_nothing(run, tmp_path):
     out = run("-q", "--rules", "--json", str(target))
     assert out.out == "" and out.err == ""
     assert "regulation_561" in json.loads(target.read_text(encoding="utf-8"))
+
+
+def test_week_timezone_reaches_the_report_and_the_text(run):
+    parsed = json.loads(run("--rules", "--json", "-", "--week-timezone", "Europe/Rome").out)
+    assert parsed["regulation_561"]["week_timezone"] == "Europe/Rome"
+    out = run("--rules", "--week-timezone", "Europe/Rome")
+    assert "Weeks: Monday 00:00 to Sunday 24:00, time zone Europe/Rome" in out.out
+    assert json.loads(run("--rules", "--json", "-").out)["regulation_561"]["week_timezone"] == "UTC"
+
+
+def test_a_week_timezone_that_does_not_exist_is_an_error(run, monkeypatch, capsys, tmp_path):
+    source = tmp_path / "x.ddd"
+    source.write_bytes(b"\x00")
+    monkeypatch.setattr(sys, "argv", ["tacho-cli", str(source), "--rules", "--week-timezone", "Europe/Nowhere"])
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+    assert exc.value.code == 2
+    assert "time zone" in capsys.readouterr().err
+
+
+def test_the_period_report_follows_the_week_timezone(run):
+    plain = run("--period-report")
+    assert "Weeks counted in" not in plain.out
+    rome = run("--period-report", "--week-timezone", "Europe/Rome")
+    assert "Weeks counted in Europe/Rome." in rome.out

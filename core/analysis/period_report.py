@@ -61,6 +61,13 @@ COLUMNS = (
 LABEL_561 = "561 counts"
 NOTES = ((LABEL_561, FINDING_NOTICE), (LABEL_NOTICE, LEGAL_NOTICE))
 
+
+def _notes(week_timezone="UTC"):
+    """:data:`NOTES`; with a time zone other than UTC the 561 note says the weeks are counted in it."""
+    if week_timezone == "UTC":
+        return NOTES
+    return ((LABEL_561, f"{FINDING_NOTICE} Weeks counted in {week_timezone}."),) + NOTES[1:]
+
 _TOTAL_KEYS = {"DRIVE": "drive_min", "WORK": "work_min", "REST": "rest_min",
                "AVAILABLE": "available_min", "UNKNOWN": "unknown_min"}
 
@@ -157,12 +164,16 @@ def _distances(kind: str, days: dict) -> dict:
     return out
 
 
-def build_period_report(results: list[tuple[str, dict]]) -> list[dict]:
+def build_period_report(results: list[tuple[str, dict]], week_timezone: str = "UTC") -> list[dict]:
     """One row per entity and month, sorted by type, entity and month.
 
     ``results`` is ``[(source_name, parsed_result), ...]``. Inputs whose driver
-    card number or vehicle plate/VIN is unknown are left out.
+    card number or vehicle plate/VIN is unknown are left out. ``week_timezone``:
+    the zone the weeks of the 561 counts run in (``"UTC"``, or an IANA name; an
+    unknown name raises ``ValueError``).
     """
+    from core.analysis.regulation_561 import _Zone
+    _Zone(week_timezone)                      # an unknown name fails even with no driver rows
     rows: list[dict] = []
     for (kind, ident), slot in sorted(merge_days(results).items()):
         days = slot["days"]
@@ -189,14 +200,15 @@ def build_period_report(results: list[tuple[str, dict]]) -> list[dict]:
             row["distance_km"] += distances[when]
         if kind == "driver" and days:
             _add_561_counts(months, [days[when] for when in sorted(days)],
-                            list(slot["conditions"].values()), slot["generation"])
+                            list(slot["conditions"].values()), slot["generation"], week_timezone)
         rows.extend(months[month] for month in sorted(months))
     return rows
 
 
-def _add_561_counts(months: dict, days: list[dict], conditions=None, generation=None) -> None:
+def _add_561_counts(months: dict, days: list[dict], conditions=None, generation=None,
+                    week_timezone="UTC") -> None:
     from core.analysis.regulation_561 import analyse_days
-    report = analyse_days(days, conditions, generation=generation)
+    report = analyse_days(days, conditions, generation=generation, week_timezone=week_timezone)
     for row in months.values():
         row["infringements_561"] = 0
         row["indeterminate_561"] = 0
@@ -215,7 +227,7 @@ def _hm(minutes) -> str:
     return f"{int(minutes) // 60}:{int(minutes) % 60:02d}"
 
 
-def format_table(rows: list[dict]) -> list[str]:
+def format_table(rows: list[dict], week_timezone: str = "UTC") -> list[str]:
     """Plain-text table for the terminal (durations as h:mm)."""
     header = ("Type", "Card / vehicle", "Month", "Days", "Drv days", "Drive", "Work",
               "Rest", "Avail", "Unknown", "km", "561 inf.", "561 ind.")
@@ -228,11 +240,11 @@ def format_table(rows: list[dict]) -> list[str]:
             r["distance_km"], r["infringements_561"], r["indeterminate_561"])))
     if not rows:
         lines.append("(no driver card or vehicle unit with a known identity)")
-    lines.append(f"{LABEL_561}: {FINDING_NOTICE}")
+    lines.append(f"{LABEL_561}: {_notes(week_timezone)[0][1]}")
     return lines
 
 
-def write_period_report(rows: list[dict], path: str) -> None:
+def write_period_report(rows: list[dict], path: str, week_timezone: str = "UTC") -> None:
     """Write ``rows`` as ``.csv`` (semicolon, UTF-8 with BOM) or ``.xlsx``.
 
     The data come first, header in the first row, one row per entity and
@@ -252,9 +264,9 @@ def write_period_report(rows: list[dict], path: str) -> None:
         for column, (key, _label) in enumerate(COLUMNS, start=1):
             if key in ("infringements_561", "indeterminate_561"):
                 sheet.cell(row=1, column=column).comment = Comment(
-                    f"{LABEL_561}: {FINDING_NOTICE}", "DDD Tachograph Reader")
+                    f"{LABEL_561}: {_notes(week_timezone)[0][1]}", "DDD Tachograph Reader")
         notes = book.create_sheet("Notes")
-        for label, text in NOTES:
+        for label, text in _notes(week_timezone):
             notes.append([label, text])
         notes.column_dimensions["A"].width = 16
         notes.column_dimensions["B"].width = 120
@@ -266,7 +278,7 @@ def write_period_report(rows: list[dict], path: str) -> None:
         for r in rows:
             writer.writerow([_csv_safe(r[key]) for key, _label in COLUMNS])
         writer.writerow([])
-        for label, text in NOTES:
+        for label, text in _notes(week_timezone):
             writer.writerow([_csv_safe(label), _csv_safe(text)])
 
 
