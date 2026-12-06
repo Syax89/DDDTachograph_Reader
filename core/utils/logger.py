@@ -1,6 +1,8 @@
 """Centralized logging configuration for DDD Tachograph Reader."""
 import logging
 import threading
+from contextvars import ContextVar
+from typing import Optional
 
 _logger = None
 _console_handler = None
@@ -34,6 +36,31 @@ def redact(value):
     return "<redacted>" if text else ""
 
 
+class _FailureTally:
+    """The decoder failures counted during one parse (see :func:`begin_failure_tally`)."""
+
+    def __init__(self, parent: Optional["_FailureTally"] = None):
+        self.parent = parent
+        self.failure_count = 0
+        self.failures: list[str] = []
+
+    def add(self, message: str, count: int = 1) -> None:
+        self.failure_count += count
+        if len(self.failures) < 500:
+            self.failures.append(message)
+
+    def reset(self) -> None:
+        self.failure_count = 0
+        self.failures.clear()
+
+
+#: The tally of the running parse. A context variable, so a parse on another
+#: thread and a nested parse (a card embedded in a vehicle-unit download)
+#: each count their own failures instead of resetting a shared counter.
+_TALLY: ContextVar[Optional[_FailureTally]] = ContextVar(
+    "tacho_decoder_failures", default=None)
+
+
 class _CountingHandler(logging.Handler):
     """Counts decoder failure events without emitting them to the console.
 
@@ -56,6 +83,12 @@ class _CountingHandler(logging.Handler):
             return
         lowered = message.lower()
         if any(marker in lowered for marker in _FAILURE_MARKERS):
+            # Handlers run on the thread that logged, so the context variable
+            # is the tally of the parse that logged this line.
+            tally = _TALLY.get()
+            if tally is not None:
+                tally.add(message)
+                return
             self.failure_count += 1
             if len(self.failures) < 500:
                 self.failures.append(message)
@@ -129,23 +162,59 @@ def enable_debug() -> None:
     set_level(logging.DEBUG)
 
 
-def decoder_failure_count() -> int:
-    """Number of decoder failure events recorded since the last reset."""
+def begin_failure_tally():
+    """Start counting decoder failures for one parse; returns a token for
+    :func:`end_failure_tally`.
+
+    Inside, :func:`decoder_failure_count` and :func:`decoder_failures` read
+    this parse's tally only. A parse started inside another one (a card
+    embedded in a vehicle-unit download) has its own tally, added to the outer
+    one when it ends, so the file's count includes the card's.
+    """
     get_logger()
+    return _TALLY.set(_FailureTally(parent=_TALLY.get()))
+
+
+def end_failure_tally(token) -> None:
+    """End the tally started by :func:`begin_failure_tally`."""
+    tally = _TALLY.get()
+    _TALLY.reset(token)
+    if tally is not None and tally.parent is not None:
+        tally.parent.failure_count += tally.failure_count
+        room = 500 - len(tally.parent.failures)
+        if room > 0:
+            tally.parent.failures.extend(tally.failures[:room])
+
+
+def decoder_failure_count() -> int:
+    """Number of decoder failure events recorded since the last reset (in a
+    parse: the running parse's tally)."""
+    get_logger()
+    tally = _TALLY.get()
+    if tally is not None:
+        return tally.failure_count
     with _lock:
         return _counter.failure_count if _counter else 0
 
 
 def decoder_failures() -> list:
-    """Captured decoder failure messages (capped) since the last reset."""
+    """Captured decoder failure messages (capped) since the last reset (in a
+    parse: the running parse's tally)."""
     get_logger()
+    tally = _TALLY.get()
+    if tally is not None:
+        return list(tally.failures)
     with _lock:
         return list(_counter.failures) if _counter else []
 
 
 def reset_decoder_failures() -> None:
-    """Reset the decoder failure tally; call at the start of each parse."""
+    """Reset the decoder failure tally (in a parse: the running parse's)."""
     get_logger()
+    tally = _TALLY.get()
+    if tally is not None:
+        tally.reset()
+        return
     with _lock:
         if _counter is not None:
             _counter.reset()
