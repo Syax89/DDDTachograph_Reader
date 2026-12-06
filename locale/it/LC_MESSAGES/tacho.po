@@ -2752,8 +2752,8 @@ msgstr "Non sono analizzati: i dati appartengono a un veicolo e ai suoi lettori 
 msgid "Week and time zone."
 msgstr "Settimana e fuso orario."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Le settimane vanno da lunedì 00:00 a domenica 24:00 in UTC, l'ora registrata dal tachigrafo; il Regolamento non indica un fuso orario, quindi i risultati a inizio o fine settimana possono cambiare."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Le settimane vanno dal lunedì alle 00:00 alla domenica alle 24:00 nel fuso scelto per l'analisi (UTC, l'ora registrata dal tachigrafo, se non cambiato). Il Regolamento non indica un fuso e il programma non sa quale usi un controllo: i risultati vicini all'inizio o alla fine di una settimana possono cambiare."
 
 msgid "Severity and penalties."
 msgstr "Gravità e sanzioni."

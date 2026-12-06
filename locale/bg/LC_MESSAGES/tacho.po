@@ -2752,8 +2752,8 @@ msgstr "Не се анализират: данните им принадлежа
 msgid "Week and time zone."
 msgstr "Седмица и часова зона."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Седмиците продължават от понеделник 00:00 до неделя 24:00 по UTC, времето, което записва тахографът; Регламентът не посочва часова зона, затова резултатите близо до началото или края на седмицата може да се различават."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Седмиците продължават от понеделник 00:00 до неделя 24:00 в часовата зона, избрана за анализа (UTC, времето, което записва тахографът, ако не е променена). Регламентът не посочва часова зона и програмата не знае коя се използва при проверка: резултатите близо до началото или края на седмицата може да се различават."
 
 msgid "Severity and penalties."
 msgstr "Тежест и санкции."

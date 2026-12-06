@@ -2754,8 +2754,8 @@ msgstr "Nu sunt analizate: datele lor aparțin unui vehicul și sloturilor sale 
 msgid "Week and time zone."
 msgstr "Săptămâna și fusul orar."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Săptămânile durează de luni 00:00 până duminică 24:00 în UTC, ora pe care o înregistrează tahograful; Regulamentul nu precizează un fus orar, astfel încât rezultatele din apropierea începutului sau sfârșitului unei săptămâni pot diferi."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Săptămânile durează de luni 00:00 până duminică 24:00 în fusul orar ales pentru analiză (UTC, ora pe care o înregistrează tahograful, dacă nu a fost schimbat). Regulamentul nu precizează un fus orar, iar programul nu știe ce fus folosește un control: rezultatele din apropierea începutului sau sfârșitului unei săptămâni pot diferi."
 
 msgid "Severity and penalties."
 msgstr "Gravitate și sancțiuni."

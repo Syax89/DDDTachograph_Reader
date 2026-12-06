@@ -2752,8 +2752,8 @@ msgstr "Þau eru ekki greind: gögn þeirra tilheyra ökutæki og kortaraufum þ
 msgid "Week and time zone."
 msgstr "Vika og tímabelti."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Vikur ná frá mánudegi kl. 00:00 til sunnudags kl. 24:00 í UTC, þeim tíma sem ökuritinn skráir; reglugerðin tilgreinir ekki tímabelti, svo niðurstöður nálægt upphafi eða lokum viku geta verið aðrar."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Vikur ná frá mánudegi kl. 00:00 til sunnudags kl. 24:00 á tímabeltinu sem valið er fyrir greininguna (UTC, tíminn sem ökuritinn skráir, nema honum sé breytt). Reglugerðin tilgreinir ekki tímabelti og forritið veit ekki hvaða tímabelti eftirlit notar: niðurstöður nálægt upphafi eða lokum viku geta verið aðrar."
 
 msgid "Severity and penalties."
 msgstr "Alvarleiki og viðurlög."

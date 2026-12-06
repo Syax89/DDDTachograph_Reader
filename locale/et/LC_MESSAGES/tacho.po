@@ -2752,8 +2752,8 @@ msgstr "Neid ei analüüsita: nende andmed kuuluvad sõidukile ja selle kaardipe
 msgid "Week and time zone."
 msgstr "Nädal ja ajavöönd."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Nädal kestab esmaspäeval kell 00:00 kuni pühapäeval kell 24:00 UTC järgi, mis on sõidumeeriku salvestatav aeg; määrus ei määra ajavööndit, seega võivad nädala alguse või lõpu lähedased tulemused erineda."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Nädal kestab esmaspäeval kell 00:00 kuni pühapäeval kell 24:00 analüüsiks valitud ajavööndis (UTC ehk sõidumeeriku salvestatav aeg, kui seda pole muudetud). Määrus ei määra ajavööndit ja programm ei tea, millist ajavööndit kontroll kasutab: nädala alguse või lõpu lähedased tulemused võivad erineda."
 
 msgid "Severity and penalties."
 msgstr "Raskusaste ja karistused."

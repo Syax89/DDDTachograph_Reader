@@ -300,3 +300,46 @@ def test_n6_names_the_places_of_rest_as_article_9(code):
 def test_n8_title_uses_the_wording_of_article_12(code):
     i18n.install(code)
     assert i18n._("Exceptional departures.") == N8_TITLE[code]
+
+
+# ── N14: the week's time zone (F05, #100) ─────────────────────────────────
+
+N14_IT = ("Le settimane vanno dal lunedì alle 00:00 alla domenica alle 24:00 nel fuso "
+          "scelto per l'analisi (UTC, l'ora registrata dal tachigrafo, se non cambiato). "
+          "Il Regolamento non indica un fuso e il programma non sa quale usi un "
+          "controllo: i risultati vicini all'inizio o alla fine di una settimana "
+          "possono cambiare.")
+
+
+def _n14():
+    """N14's sentence in the installed language (the item titled "Week and time zone.")."""
+    items = not_assessed_items()
+    return items[-2][1] if i18n._("Week and time zone.") == items[-2][0] else None
+
+
+def test_n14_says_what_the_core_says():
+    """The window and the analysis's own list name the same rule: the zone is a choice."""
+    from core.analysis.regulation_561 import NOT_MODELLED
+    i18n.install("en")
+    core = [entry for entry in NOT_MODELLED if entry.startswith("Art. 4(i) week: ")]
+    assert len(core) == 1
+    expected = core[0][len("Art. 4(i) week: "):]
+    assert _n14() == expected[0].upper() + expected[1:]
+
+
+def test_n14_in_italian_is_the_agreed_one():
+    assert i18n.install("it") == "it"
+    assert _n14() == N14_IT
+
+
+def test_n14_is_translated_in_every_catalog():
+    for code in i18n.LANGUAGES:
+        if code == i18n.DEFAULT_LANGUAGE:
+            continue
+        i18n.install(code)
+        shown = _n14()
+        assert shown and "UTC" in shown and "00:00" in shown, code
+        i18n.install("en")
+        english = _n14()
+        i18n.install(code)
+        assert shown != english, code

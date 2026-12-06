@@ -217,9 +217,12 @@ def not_assessed_items():
          _("They are not analysed: their data belong to a vehicle and its card "
            "slots, not to one driver.")),
         (_("Week and time zone."),
-         _("Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the "
-           "tachograph records; the Regulation does not state a time zone, so "
-           "results near the start or end of a week may differ.")),
+         # The same words as the core's NOT_MODELLED entry (F05, #100).
+         _("Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen "
+           "for the analysis (UTC, the time the tachograph records, unless "
+           "changed). The Regulation does not state a time zone, and the program "
+           "does not know which one a check uses: results near the start or end "
+           "of a week may differ.")),
         (_("Severity and penalties."),
          _("Infringements are not classified by seriousness and no penalty is "
            "indicated.")),

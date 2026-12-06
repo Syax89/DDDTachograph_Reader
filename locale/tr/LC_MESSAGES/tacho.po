@@ -2752,8 +2752,8 @@ msgstr "Analiz edilmezler: verileri tek bir sürücüye değil, bir araca ve onu
 msgid "Week and time zone."
 msgstr "Hafta ve saat dilimi."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Haftalar, takografın kaydettiği saat olan UTC'ye göre pazartesi 00:00'dan pazar 24:00'e kadar sürer; Tüzük bir saat dilimi belirtmez, bu nedenle haftanın başına veya sonuna yakın sonuçlar farklılık gösterebilir."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Haftalar, analiz için seçilen saat diliminde pazartesi 00:00'dan pazar 24:00'e kadar sürer (değiştirilmedikçe takografın kaydettiği saat olan UTC). Tüzük bir saat dilimi belirtmez ve program bir denetimin hangi saat dilimini kullandığını bilmez: haftanın başına veya sonuna yakın sonuçlar farklılık gösterebilir."
 
 msgid "Severity and penalties."
 msgstr "Ciddiyet ve cezalar."

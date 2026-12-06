@@ -2758,8 +2758,8 @@ msgstr "Ní dhéantar anailís orthu: baineann a sonraí le feithicil agus lena 
 msgid "Week and time zone."
 msgstr "Seachtain agus crios ama."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Ritheann seachtainí ó 00:00 Dé Luain go 24:00 Dé Domhnaigh in UTC, an t-am a thaifeadann an tacagraf; ní shonraíonn an Rialachán crios ama, mar sin d'fhéadfadh torthaí gar do thús nó do dheireadh seachtaine a bheith difriúil."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Ritheann seachtainí ó 00:00 Dé Luain go 24:00 Dé Domhnaigh sa chrios ama a roghnaíodh don anailís (UTC, an t-am a thaifeadann an tacagraf, mura n-athraítear é). Ní shonraíonn an Rialachán crios ama, agus níl a fhios ag an ríomhchlár cén crios a úsáideann seiceáil: d'fhéadfadh torthaí gar do thús nó do dheireadh seachtaine a bheith difriúil."
 
 msgid "Severity and penalties."
 msgstr "Tromchúis agus pionóis."
