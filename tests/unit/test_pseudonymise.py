@@ -585,3 +585,68 @@ def test_umlauts_written_out_are_found_both_ways():
 def test_a_name_field_with_a_prefix_is_a_name(key):
     data = _minimal(controls=[{key: "Luigi Bianchi"}])
     assert pseudonymise(data)["controls"][0][key] == "Driver 1"
+
+
+# ── a vehicle unit of a real download's size (QA, bbee6af) ────────────────
+
+def big_vu(cards=300, days=365, changes_per_day=60, events=3000, places=5000):
+    """A synthetic G2 vehicle-unit result of a real VU's size: about 4.5 MB as JSON.
+
+    Hundreds of cards, names and plates, a year of activity changes, thousands
+    of events naming them in free text, and thousands of GNSS positions.
+    """
+    surnames = ["ROSSI", "BIANCHI", "VERDI", "MÜLLER", "WEISS", "NOWAK", "LI", "SILVA",
+                "PAPADOPOULOS", "JANSEN", "DUBOIS", "HORVAT", "KOVAC", "NIELSEN", "POPESCU"]
+    firsts = ["MARIO", "ANNA", "JAN", "LUCA", "ELENA", "PIOTR", "SOFIA", "IVAN", "EVA"]
+    people = [{"holder_surname": f"{surnames[n % 15]}{'' if n < 15 else n}",
+               "holder_first_names": firsts[n % 9],
+               "card": {"card_type": 1, "nation": "Italy", "card_number": f"I999{n:09d}00"},
+               "card_expiry": "2030-01-01",
+               "previous_vehicle": {"plate": f"ZZ9{n % 100:02d}ZZ", "nation": "Italy"}}
+              for n in range(cards)]
+    kinds = ["DRIVE", "REST", "WORK", "AVAILABLE"]
+    activities = [{"date": f"{1 + d % 28:02d}/{1 + d // 28 % 12:02d}/2025",
+                   "odometer_midnight_km": 100000 + d * 400,
+                   "changes": [{"time": f"{(m * 24) // changes_per_day:02d}:{m % 60:02d}",
+                                "activity": kinds[(d + m) % 4], "slot": ("First", "Second")[m % 2],
+                                "card_status": "inserted", "driving_status": "single"}
+                               for m in range(changes_per_day)]}
+                  for d in range(days)]
+    return {
+        "metadata": {"generation": "G2", "is_vu": True, "file_size_bytes": 3_000_000},
+        "vehicle": {"plate": "ZZ999ZZ", "vin": "TESTVIN0000123456"},
+        "vu_info": {"serial_number": "1A2B3C4D05230107", "vu_serial": "439041101 · 05/23 · VDO"},
+        "card_iw_records": people,
+        "activities": activities,
+        "events": [{"description": "Card conflict", "event_type": 1 + e % 40,
+                    "card_driver_begin": people[e % cards]["card"],
+                    "note": f"seen on {people[e % cards]['previous_vehicle']['plate']} "
+                            f"by {people[e % cards]['holder_first_names']} "
+                            f"{people[e % cards]['holder_surname']}, "
+                            f"card {people[e % cards]['card']['card_number']}"}
+                   for e in range(events)],
+        "places": [{"timestamp": f"2025-05-02T08:{p % 60:02d}:00+00:00", "country": "Italy",
+                    "gnss_place": {"geo": {"latitude_deg": 45 + p / 1e4,
+                                           "longitude_deg": 9 + p / 1e4}},
+                    "odometer_km": 120000 + p} for p in range(places)],
+        "detailed_speed": [{"timestamp": f"2025-05-02T{h % 24:02d}:00:00Z",
+                            "speeds": [(h * 7 + s) % 90 for s in range(60)]}
+                           for h in range(2000)],
+    }
+
+
+def test_a_vehicle_unit_of_a_real_size_is_done_in_seconds():
+    """QA: a real G2 VU did not finish in 90 s. Target 5 s; the limit is wide for slow CI."""
+    import time
+    data = big_vu()
+    assert len(json.dumps(data, cls=BytesEncoder)) > 4_000_000
+    started = time.perf_counter()
+    copied = pseudonymise(data)
+    elapsed = time.perf_counter() - started
+    assert elapsed < 20, f"{elapsed:.1f} s"
+    text = json.dumps(copied, cls=BytesEncoder, ensure_ascii=False)
+    for secret in ("ROSSI", "MÜLLER", "I99900000000700", "ZZ907ZZ", "TESTVIN0000123456",
+                   "439041101", "1A2B3C4D", "45.0123"):
+        assert secret.lower() not in text.lower(), secret
+    assert re.fullmatch(r"seen on PLATE-\d{4} by Driver \d+, card CARD-\d{4}",
+                        copied["events"][7]["note"]), copied["events"][7]["note"]
