@@ -231,6 +231,30 @@ def _tag_name_for_context(tag_id: int, tags: Dict[int, str], fallback: str,
     return _clean_tag_name(tags.get(tag_id, fallback))
 
 
+def _add_calibrations(g: Dict[str, Any], results: Dict[str, Any],
+                      tags: Dict[int, str], generation: str) -> None:
+    """The calibration and control sections, named by the file kind.
+
+    A vehicle unit's calibration records (VuCalibrationData, TREP 05) keep the
+    section name "CalibrationData". A card's come from EF Calibration (050Ah,
+    workshop card) and its controls from EF Controller_Activity_Data (050Ch,
+    control card); both are named by the card decoder of their tag. The
+    tag-only index cannot be used: 050Ah is also the VU record VuCardIWRecord.
+    """
+    is_vu = bool((results.get("metadata") or {}).get("is_vu"))
+    calibrations = results.get("calibrations")
+    if is_vu:
+        if _non_empty(calibrations):
+            g[_clean_tag_name("CalibrationData")] = calibrations
+        return
+    for tag_id, fallback, value in (
+            (0x050A, "Calibration", calibrations),
+            (0x050C, "ControllerActivityData", results.get("controller_activities"))):
+        if _non_empty(value):
+            g[_tag_name_for_context(tag_id, tags, fallback,
+                                    generation=generation, is_vu=False)] = value
+
+
 def _driver_card_id(driver: Dict[str, Any]) -> Dict[str, Any]:
     """G1 Identification (0x0520) fields from driver dict."""
     return {
@@ -323,7 +347,7 @@ def _build_gen1(results: Dict[str, Any], driver: Dict[str, Any],
     _add(0x0505, "VehiclesUsed",             results.get("vehicle_sessions"))
     _add(0x0506, "Places",                   results.get("places"))
     _add(0x0508, "ControlActivityData",      results.get("control_activities"))
-    _add(0x050C, "CalibrationData",          results.get("calibrations"))
+    _add_calibrations(g, results, tags, "G1")
     _add(0x050E, "CardDownload",             results.get("card_downloads"))
 
     if _is_valid(driver, "card_number"):
@@ -458,7 +482,7 @@ def _build_gen2(results: Dict[str, Any], driver: Dict[str, Any],
     _add(0x0502, "EventsData",         results.get("events"))
     _add(0x0503, "FaultsData",         results.get("faults"))
     _add(0x0504, "DriverActivityData", results.get("activities"))
-    _add(0x050C, "CalibrationData",    results.get("calibrations"))
+    _add_calibrations(g, results, tags, "G2")
     _add(0x0508, "ControlActivityData", results.get("control_activities"))
 
     # Speed blocks (G2 VU RecordArray / TREP 04)

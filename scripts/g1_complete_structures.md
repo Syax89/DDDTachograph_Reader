@@ -428,41 +428,24 @@ CardFaultData ::= SEQUENCE (SIZE(2)) OF {       -- 2 gruppi di guasti
 
 ---
 
-### Tag 0x050C — CalibrationData
+### Tag 0x050A / 0x050C — EF Calibration (carta officina) / EF Controller_Activity_Data (carta di controllo)
 
-- **Nome**: G1_CalibrationData
-- **Annex reference**: Annex 1B §2.25
-- **Dimensione record**: 105 byte (G1) o 161 byte (G2)
-- **Numero record**: variabile
-- **Stato decoder**: ⚠️ PARZIALE — campi mancanti, ordine potenzialmente errato
-- **Decoder function**: `parse_calibration_data()` — `core/decoders/card_ef.py`
+Corretto con F09 secondo l'Allegato IC (Reg. (UE) 2016/799), 4.3 e 4.4. Prima il registro
+decodificava 0x050C come CalibrationData (layout da 105/167 byte senza riscontro nella norma).
 
-**Struttura G1** (105 byte, da C# `VehicleUnitData.config`):
-| Offset | Size | Nome | Tipo | Note |
-|--------|------|------|------|------|
-| 0 | 2 | Header/Pointer | — | Saltato dal decoder (skip 2 byte) |
-| +0 | 1 | CalibrationPurpose | UInt8 | 0x01=Activation, 0x04=Inspection, etc. |
-| +1 | 36 | WorkshopName | Name(36) | CodePage + 35 chars |
-| +37 | 36 | WorkshopAddress | Name(36) | CodePage + 35 chars |
-| +73 | 18 | WorkshopCardNumber | FullCardNumber(18) | |
-| +91 | 4 | WorkshopCardExpiryDate | TimeReal | |
-| +95 | 17 | VehicleIdentificationNumber | SimpleString(17) | VIN |
-| +112 | 1 | VehicleRegistrationNation | NationNumeric | |
-| +113 | 14 | VehicleRegistrationNumber | InternationalString(13) | |
-| +127 | 2 | VehicleCharacteristicConstant | UInt16 | W |
-| +129 | 2 | ConstantOfRecordingEquipment | UInt16 | K |
-| +131 | 2 | TyreCircumference | UInt16 | L |
-| +133 | 15 | TyreSize | SimpleString(15) | |
-| +148 | 1 | AuthorisedSpeed | UInt8 | Speed limit |
-| +149 | 3 | OldOdometerValue | UInt24 | |
-| +152 | 3 | NewOdometerValue | UInt24 | |
-| +155 | 4 | OldTimeValue | TimeReal | |
-| +159 | 4 | NewTimeValue | TimeReal | |
-| +163 | 4 | NextCalibrationDate | TimeReal | |
-
-**Totale**: 105 byte (dalla struttura C#) o 167 byte (con tutti i campi).
-
-**BUG**: Il decoder attuale usa `rec_size = 105` o `161`, parte da offset 2 (salta header pointer) e legge solo: purpose(1), vin(17, da +1), nation(1, da +18), plate(14, da +19), W(2, da +33), K(2, da +35), L(2, da +37), tyre(15, da +39), speed(1, da +54), odo(3, da +55). Molti campi sono mancanti (workshop name/address/card, expiry, old/new odo, timestamps). L'ordine sembra derivare da un layout diverso da quello del config C#.
+- **0x050A — EF Calibration** (carta officina), `parse_workshop_card_calibration()`:
+  - G1: calibrationTotalNumber (2) + calibrationPointerNewestRecord (1) + n × WorkshopCardCalibrationRecord da 105 byte;
+  - G2: calibrationTotalNumber (2) + calibrationPointerNewestRecord (2) + n × 168 byte.
+  - Record G1: calibrationPurpose 1, vehicleIdentificationNumber 17, vehicleRegistration 15
+    (nation 1 + number 14), w 2, k 2, l 2, tyreSize 15, authorisedSpeed 1, oldOdometerValue 3,
+    newOdometerValue 3, oldTimeValue 4, newTimeValue 4, nextCalibrationDate 4, vuPartNumber 16,
+    vuSerialNumber 8, sensorSerialNumber 8. G2 aggiunge sensorGNSSSerialNumber 8, rcmSerialNumber 8,
+    vuAbility 1, sealDataCard 46 (noOfSealRecords 1 + 5 × SealRecord 9).
+- **0x050C — EF Controller_Activity_Data** (carta di controllo), `parse_controller_activity_data()`:
+  controlPointerNewestRecord (2) + n × controlActivityRecord da 46 byte: controlType 1, controlTime 4,
+  controlledCardNumber 18, controlledVehicleRegistration 15, controlDownloadPeriodBegin 4,
+  controlDownloadPeriodEnd 4. Risultati in `controller_activities` (controlli eseguiti), separati da
+  `control_activities` (0x0508, controlli subiti dalla carta conducente).
 
 ---
 
@@ -840,7 +823,8 @@ Il container 0x7601 contiene record sequenziali (NON STAP, NON BER-TLV) in ordin
 | 0x0504 | DriverActivityData (cyclic) | variabile |
 | 0x0505/0x0523 | VehiclesUsed (G1/G2) | 31/35 byte × N |
 | 0x0507 | CurrentUsage | 19 byte |
-| 0x050C | CalibrationData | 105/161 byte × N |
+| 0x050A | Calibration (carta officina) | 3/4 + 105/168 byte × N |
+| 0x050C | Controller_Activity_Data (carta di controllo) | 2 + 46 byte × N |
 | 0x050E | CardDownload | 4 byte × N |
 | 0x0520 | CardIdentification + DriverID | 143 byte |
 | 0x0521 | DrivingLicenceInfo | 53 byte |
@@ -883,7 +867,7 @@ Il container 0x7601 contiene record sequenziali (NON STAP, NON BER-TLV) in ordin
 
 ### GAP Critici (Bloccano il parsing deterministico)
 1. **Tag 0x0508 (ControlActivityData)**: dimensione record errata (24 vs 46 byte corretti), mancano 5 campi su 7.
-3. **Tag 0x050C (CalibrationData)**: ordine campi non corrisponde al config C# di riferimento, molti campi workshop mancanti.
+3. ~~**Tag 0x050C (CalibrationData)**~~: risolto con F09 (0x050C è Controller_Activity_Data, 0x050A è Calibration).
 
 ### GAP Significativi (Dati incompleti)
 4. **Container 0x7601-0x7604 (G1 VU)**: parsing non strutturato, basato su regex/pattern matching. Impossibile garantire 100% byte coverage deterministico.
@@ -953,6 +937,6 @@ Il container 0x7601 contiene record sequenziali (NON STAP, NON BER-TLV) in ordin
 
 3. **RecordArray G2 vs Sequential G1**: I tag 0x0509-0x0512 in G2 hanno header RecordArray (5 byte: recordType+recordSize+noOfRecords). In G1 questi dati sono record sequenziali all'interno dei container TREP. Il codebase attuale li tratta uniformemente come RecordArray, il che funziona per G2 ma non per G1 puro.
 
-4. **Ambiguità 0x050C (CalibrationData)**: La struttura esatta dipende dalla versione VU. Il config C# di riferimento mostra 105 byte con workshop info inclusi, ma il decoder attuale usa un layout diverso (apparentemente derivato da reverse-engineering di file reali).
+4. ~~**Ambiguità 0x050C (CalibrationData)**~~: risolto con F09, vedi la sezione 0x050A / 0x050C.
 
 5. **Signature validation**: La catena di validazione firme (CardCert → MSCA → ERCA) è implementata in `core/crypto/signature.py` (non analizzato in questo documento). I certificati (C100, C108, etc.) non hanno decoder strutturati ma vengono usati dal signature validator.

@@ -58,9 +58,10 @@ _EF_NAMES = {
     0x0501: "Application Identification", 0x0502: "Events Data",
     0x0503: "Faults Data", 0x0504: "Driver Activity Data",
     0x0505: "Vehicles Used", 0x0506: "Places", 0x0507: "Current Usage",
-    0x0508: "Control Activity Data", 0x0509: "Company Activity Data",
+    0x0508: "Control Activity Data", 0x0509: "Card Download",
     0x050A: "Workshop Calibration Data", 0x050B: "Sensor Installation Data",
-    0x050C: "Controller Activity Data", 0x050E: "Card Download",
+    0x050C: "Controller Activity Data", 0x050D: "Company Activity Data",
+    0x050E: "Card Download",
     0x0520: "Identification", 0x0521: "Driving Licence Info",
     0x0522: "Specific Conditions", 0x0523: "Vehicle Units Used",
     0x0524: "GNSS Places", 0x0525: "Application Identification V2",
@@ -443,6 +444,7 @@ def _card_units(raw: bytes, results: dict, raw_tags: dict, base: int = 0,
     """The EF elements of a card stream; *raw* is the card's own bytes."""
     statuses = _ef_statuses(results)
     elements = []
+    card_type = _card_type(raw, raw_tags)
     for occ in _occurrences(raw_tags):
         hdr = _header_size(raw, occ)
         start = occ["offset"]
@@ -459,7 +461,7 @@ def _card_units(raw: bytes, results: dict, raw_tags: dict, base: int = 0,
         else:
             unit.decoder = _card_decoder(occ["tag"], payload, dtype,
                                          generation_source or raw, base + start,
-                                         occ["declared_length"])
+                                         occ["declared_length"], card_type)
             if payload and all(b in (0x00, 0x20, 0xFF) for b in payload):
                 unit.empty = "blank"
         unit._dtype = dtype                  # type: ignore[attr-defined]
@@ -530,12 +532,25 @@ def _ef_index(group: Unit) -> Callable[[], dict]:
     return decode
 
 
-def _card_decoder(tag, payload, dtype, generation_source, offset, declared_length=None):
+def _card_type(raw: bytes, raw_tags: dict):
+    """typeOfTachographCardId: first byte of the first top-level EF 0501h."""
+    for occ in _occurrences(raw_tags):
+        if (occ["tag"] == 0x0501 and not occ["depth"] and occ["length"]
+                and occ["dtype"] in ("0x00", "0x02")):
+            start = occ["offset"] + _header_size(raw, occ)
+            if start < len(raw):
+                return raw[start]
+    return None
+
+
+def _card_decoder(tag, payload, dtype, generation_source, offset, declared_length=None,
+                  card_type=None):
     def decode():
         from core.parser.deterministic import DeterministicParser
         dp = DeterministicParser()
         dp.results = _fresh_results()
         dp.is_vu = False
+        dp._card_type = card_type
         dp.generation = dp._detect_generation(generation_source)
         if declared_length is not None:
             # Cut short: only its complete records, as the parser decoded them.
