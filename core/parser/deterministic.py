@@ -314,6 +314,9 @@ class DeterministicParser:
         self._card_unsigned_dtype_records: List[Dict[str, Any]] = []
         # The top-level record the file ends inside of (issue #55), if any.
         self._cut: Optional[Dict[str, Any]] = None
+        #: typeOfTachographCardId of the card being walked (first byte of the
+        #: first top-level EF Application_Identification, 0501h), or None.
+        self._card_type: Optional[int] = None
 
     def parse(self, raw_data: bytes, is_vu: bool) -> Dict[str, Any]:
         """Structural pass: walk the whole file and account for every byte.
@@ -328,6 +331,7 @@ class DeterministicParser:
         self._card_records = []
         self._card_unsigned_dtype_records = []
         self._cut = None
+        self._card_type = None
 
         from core.registry.models import TachoResult
         self.results = TachoResult().to_dict()
@@ -966,6 +970,9 @@ class DeterministicParser:
                                         dtype=dtype)
         if dec is None or dec.decoder_fn is None:
             return False
+        if dec.card_types is not None and self._card_type not in dec.card_types:
+            # An EF of another card type is never decoded (see _dispatch_decoder).
+            return False
         if tag in CYCLIC_ACTIVITY_TAGS:
             from core.decoders.common import (parse_cut_cyclic_buffer_activities,
                                               parse_cyclic_buffer_activities)
@@ -1161,8 +1168,22 @@ class DeterministicParser:
         if dtype in (1, 3, 11, 15):
             return
 
+        if (tag == 0x0501 and not self.is_vu and parent_tag is None
+                and self._card_type is None and payload):
+            self._card_type = payload[0]
+
         dec = self.registry.get_decoder(tag, generation=self.generation, is_vu=self.is_vu,
                                        dtype=dtype, parent_tag=parent_tag)
+        if dec and dec.card_types is not None and self._card_type not in dec.card_types:
+            # An EF of another card type (050Ah is EF Calibration only on a
+            # workshop card, 050Ch EF Controller_Activity_Data only on a
+            # control card) is not decoded into the results. For the signature
+            # coverage check it still counts as decoded data: an unsigned copy
+            # keeps the card "Unverified", as it did when 050Ch was decoded on
+            # every card, and is never silently left out of the verdict.
+            if card_record is not None:
+                card_record["decoded"] = True
+            return
         if dec and dec.decoder_fn:
             validation_warning = self._validate_decoder_payload(dec, payload, tag, offset)
             if validation_warning:

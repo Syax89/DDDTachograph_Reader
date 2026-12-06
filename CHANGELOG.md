@@ -105,8 +105,11 @@
   vehicle, the downloaded period), apart from the controls a driver card
   underwent; 050Ah is EF Calibration of a workshop card, now decoded with the
   generation-1 (105-byte) and generation-2 (168-byte) records of the Annex.
-  File Structure names 0509h *Card Download* (workshop card) and 050Dh
-  *Company Activity Data*.
+  Each is decoded only on its own card type (typeOfTachographCardId in EF
+  Application_Identification). On any other card it stays raw bytes, and it
+  still counts for the signature check. A vehicle unit's calibration records
+  keep their *CalibrationData* section. File Structure names 0509h *Card
+  Download* (workshop card) and 050Dh *Company Activity Data*.
 
 - **Weekly rests over two weeks.** The analysis no longer reports an
   infringement of art. 8(6) and 8(9) when unrecorded time, read as two weekly

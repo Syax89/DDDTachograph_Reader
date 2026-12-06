@@ -27,6 +27,11 @@ class TagDecoder:
     priority: int = 0
     dtypes: Optional[Tuple[int, ...]] = None
     parent_tags: Optional[Tuple[int, ...]] = None
+    #: Card types (typeOfTachographCardId, first byte of EF
+    #: Application_Identification 0501h: 1 driver, 2 workshop, 3 control,
+    #: 4 company card) whose files this decoder reads. ``None``: every card.
+    #: On any other card, or when the type is not known, the EF is not decoded.
+    card_types: Optional[Tuple[int, ...]] = None
 
 
 # Valid VU download section markers: a VU message is ``SID 0x76 + TREP``
@@ -190,14 +195,14 @@ class DecoderRegistry:
             TagDecoder(0x050A, "Calibration",
                        decoders.parse_workshop_card_calibration,
                        annex_ref="Annex IC 4.3 (EF Calibration, WorkshopCardCalibrationData)",
-                       generation="all", card_only=True,
+                       generation="all", card_only=True, card_types=(0x02,),
                        # header (3 in G1, 4 in G2) + one 105/168-byte record
                        min_length=3 + 105),
 
             TagDecoder(0x050C, "ControllerActivityData",
                        decoders.parse_controller_activity_data,
                        annex_ref="Annex IC 4.4 (EF Controller_Activity_Data)",
-                       generation="all", card_only=True,
+                       generation="all", card_only=True, card_types=(0x03,),
                        min_length=2 + 46, record_size=46, record_layout="pointer"),
 
             TagDecoder(0x050D, "VuTimeAdjustmentData",

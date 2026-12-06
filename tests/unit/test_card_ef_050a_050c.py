@@ -246,3 +246,90 @@ def test_a_control_card_names_its_controls_section_by_the_card_ef(tmp_path):
             + _stap(0x050C, 0x00, _controller_ef([_control_record(T0)])))
     section = _parse(tmp_path, data)["generations"]["Generation 1"]
     assert "ControllerActivityData" in section
+
+
+# ── the card type decides (typeOfTachographCardId in EF 0501h) ───────────────
+
+CARD_TYPES = {0x01: "driver", 0x02: "workshop", 0x03: "control", 0x04: "company"}
+
+
+@pytest.mark.parametrize("card_type", sorted(CARD_TYPES))
+def test_050a_is_calibration_only_on_a_workshop_card(tmp_path, card_type):
+    data = (_stap(0x0501, 0x00, _app_identification(card_type))
+            + _stap(0x050A, 0x00, _workshop_calibration_ef(1, [_calibration_g1(T0)])))
+    result = _parse(tmp_path, data)
+    sections = {name for generation in result["generations"].values()
+                if isinstance(generation, dict) for name in generation}
+    if card_type == 0x02:
+        assert len(result["calibrations"]) == 1
+        assert "Calibration" in sections
+    else:
+        # as on master: the bytes stay a raw element, no new section
+        assert result["calibrations"] == []
+        assert "Calibration" not in sections
+        assert any(key.startswith("050A") for key in result["raw_tags"])
+    assert not result.get("controller_activities")
+
+
+@pytest.mark.parametrize("card_type", sorted(CARD_TYPES))
+def test_050c_is_controller_activity_only_on_a_control_card(tmp_path, card_type):
+    data = (_stap(0x0501, 0x00, _app_identification(card_type))
+            + _stap(0x050C, 0x00, _controller_ef([_control_record(T0)])))
+    result = _parse(tmp_path, data)
+    sections = {name for generation in result["generations"].values()
+                if isinstance(generation, dict) for name in generation}
+    if card_type == 0x03:
+        assert len(result["controller_activities"]) == 1
+        assert "ControllerActivityData" in sections
+    else:
+        assert not result.get("controller_activities")
+        assert "ControllerActivityData" not in sections
+        assert any(key.startswith("050C") for key in result["raw_tags"])
+    assert result["calibrations"] == []
+
+
+def test_without_an_application_identification_neither_ef_is_decoded(tmp_path):
+    data = (_stap(0x050A, 0x00, _workshop_calibration_ef(1, [_calibration_g1(T0)]))
+            + _stap(0x050C, 0x00, _controller_ef([_control_record(T0)])))
+    result = _parse(tmp_path, data)
+    assert result["calibrations"] == []
+    assert not result.get("controller_activities")
+
+
+@pytest.mark.parametrize("card_type, tag, decoded", [
+    (0x02, 0x050A, True), (0x01, 0x050A, False),
+    (0x03, 0x050C, True), (0x04, 0x050C, False),
+])
+def test_file_structure_follows_the_card_type(tmp_path, card_type, tag, decoded):
+    from core.structure.layout import build_layout
+    value = (_workshop_calibration_ef(1, [_calibration_g1(T0)]) if tag == 0x050A
+             else _controller_ef([_control_record(T0)]))
+    data = _stap(0x0501, 0x00, _app_identification(card_type)) + _stap(tag, 0x00, value)
+    result = _parse(tmp_path, data)
+    def walk(units):
+        for unit in units:
+            yield unit
+            yield from walk(unit.children)
+    units = [unit for unit in walk(build_layout(data, result)) if unit.tag == f"EF 0x{tag:04X}"]
+    assert len(units) == 1
+    content = units[0].decoder()
+    key = "calibrations" if tag == 0x050A else "controller_activities"
+    assert bool(content.get(key)) is decoded
+
+
+@pytest.mark.parametrize("card_type", sorted(CARD_TYPES))
+@pytest.mark.parametrize("tag", [0x050A, 0x050C])
+def test_a_cut_050a_or_050c_decodes_nothing_and_is_never_verified(tmp_path, card_type, tag):
+    """A file that ends inside 050Ah/050Ch (#55): the record is reported cut,
+    and nothing of it is decoded on any card type (neither EF has a
+    fixed-record layout for a cut, and the card-type rule applies as well)."""
+    value = (_workshop_calibration_ef(1, [_calibration_g1(T0), _calibration_g1(T0 + 86400)])
+             if tag == 0x050A
+             else _controller_ef([_control_record(T0), _control_record(T0 + 3600)]))
+    data = (_stap(0x0501, 0x00, _app_identification(card_type))
+            + _stap(tag, 0x00, value))[:-20]
+    result = _parse(tmp_path, data)
+    assert result["metadata"]["truncated_record"]["tag"] == f"0x{tag:04X}"
+    assert result["calibrations"] == []
+    assert not result.get("controller_activities")
+    assert not result["metadata"]["integrity_check"].startswith("Verified")

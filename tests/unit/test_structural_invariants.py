@@ -157,8 +157,10 @@ def test_workshop_calibration_accepts_the_generation_1_layout():
 
     record = bytes([5]) + b"\x00" * 64 + (1_700_000_000).to_bytes(4, "big") + b"\x00" * 36
     payload = b"\x00\x01\x00" + record
+    # a workshop card: typeOfTachographCardId 02 in EF Application_Identification
+    workshop = bytes([0x02, 0x01, 0x00]) + bytes(7)
     result = DeterministicParser(registry=registry).parse(
-        _stap(0x050A, payload), is_vu=False
+        _stap(0x0501, workshop) + _stap(0x050A, payload), is_vu=False
     )
 
     assert "decoder_validation_warnings" not in result["metadata"]
