@@ -23,6 +23,7 @@ changes) in the same shape the rest of the app consumes via ``results['activitie
 which the legacy heuristic TREP parser failed to produce for Gen2/2.2 VU files.
 """
 import struct
+from collections import Counter
 from datetime import datetime, timezone
 
 from core.utils.logger import get_logger
@@ -34,7 +35,9 @@ from core.decoders.common import (
     describe_manual_input_flag, is_known_nation, odometer_km, serial_text,
     with_serial_text)
 from core.utils.constants import (
-    RECORD_ARRAY_MAX_RECORDS, RECORD_ARRAY_MAX_SIZE, VU_MAX_TOTAL_RECORDS)
+    RECORD_ARRAY_MAX_RECORDS, RECORD_ARRAY_MAX_SIZE, VU_MAX_RECORD_ARRAYS,
+    VU_MAX_TOTAL_RECORDS)
+from core.utils import decode_budget
 from core.utils.event_codes import (
     EVENT_FAULT_VERSION_1, EVENT_FAULT_VERSION_2, EVENT_FAULT_VERSION_UNKNOWN,
     EVENT_FAULT_VERSIONS, describe_event_fault_type,
@@ -188,7 +191,10 @@ def validate_section_schema(trep, observed, signature_size=None):
     unexpected = [f"0x{rt:02X}" for rt in types if rt not in allowed]
     # An array type appears at most once per section: two 0x15 arrays are not the
     # "events" the standard prescribes.
-    duplicates = sorted({f"0x{rt:02X}" for rt in types if types.count(rt) > 1})
+    # (Counted once: ``types.count`` per entry was quadratic in the arrays of
+    # a section, minutes for a crafted section of 800 000 empty arrays.)
+    type_counts = Counter(types)
+    duplicates = sorted({f"0x{rt:02X}" for rt, n in type_counts.items() if n > 1})
     signature_problem = None
     if 0x08 in types:
         sig_counts = [nr for rt, nr in observed if rt == 0x08]
@@ -1852,6 +1858,7 @@ def iter_vu_sections(data, state=None):
     n = len(data)
     pos = 0
     cur = None
+    arrays = 0
     # Valid TREP bytes following a 0x76 section marker (G1/G2/G2.2 + card download).
     # `06` is the only card-download TREP in every generation (DDP_029..DDP_035);
     # `26`/`36` have no transfer definition in any of them, so they are not
@@ -2003,6 +2010,15 @@ def iter_vu_sections(data, state=None):
             pos = marker if marker is not None else cut_start
             continue
         if cur is not None:
+            arrays += 1
+            if arrays > VU_MAX_RECORD_ARRAYS:
+                # Structural cap: a real download holds at most a few thousand
+                # arrays, a crafted run of empty ones millions. The iteration
+                # ends here for every caller, and the bytes after it are not
+                # read; walk_vu_record_arrays reports the stop.
+                if state is not None:
+                    state["array_cap"] = pos
+                break
             cur["records"].append((pos, rt, rs, nr, pos + 5 + rs * nr))
         pos += 5 + rs * nr
     if cur:
@@ -2030,13 +2046,15 @@ def walk_vu_record_arrays(data, results):
     stream). Completeness is derived from the real walk outcome: if the bound is
     hit or any declared array exceeds EOF, ``results['_vu_walk_complete']`` is
     False so the caller fails the stream closed as partial rather than reporting
-    it complete.
+    it complete. The decoded-size budget (``core.utils.decode_budget``) stops the
+    walk the same way, and the engine reports where.
     """
     data = bytes(data)
     sections = []
     state = {}
     total_records = 0
     capped = False
+    budget_spent = False
     unmapped = {}
     # Published up-front as the live list (and the walk declared incomplete):
     # sections are emitted as they are walked, so a failure mid-walk must leave
@@ -2098,6 +2116,14 @@ def walk_vu_record_arrays(data, results):
                 if total_records >= VU_MAX_TOTAL_RECORDS:
                     capped = True
                     break
+                if not decode_budget.charge(
+                        decode_budget.vu_record_cost(rs), scope="vu_record_arrays",
+                        offset=rpos, length=len(data) - rpos):
+                    # The decoded-size budget (core.utils.decode_budget) is
+                    # spent: the rest of the stream is not decoded, exactly as
+                    # at the record cap, and the walk is incomplete.
+                    capped = budget_spent = True
+                    break
                 rec = data[rpos:rpos + rs]
                 decoded = decode_vu_record(rt, rec, version=section_version,
                                            trep=sec["trep"])
@@ -2147,7 +2173,14 @@ def walk_vu_record_arrays(data, results):
         schema_report["stored_records"] = stored
         schema_report["emitted_records"] = emitted_counts
         schema_report["dropped_records"] = dropped
-        if dropped:
+        if dropped and capped:
+            # The walk stopped decoding inside this section (the record cap or
+            # the decoded-data limit): the records after the stop were not
+            # decoded by design, not lost by a decoder.
+            schema_report["status"] = "incomplete"
+            schema_report["dropped_reason"] = ("decoded-data limit" if budget_spent
+                                               else "record cap")
+        elif dropped:
             schema_report["status"] = "incomplete"
             _log.warning(
                 "VU section 0x%02X emitted %s of its stored records (%s)",
@@ -2275,9 +2308,16 @@ def walk_vu_record_arrays(data, results):
         if capped:
             break
 
+    if state.get("array_cap") is not None:
+        # The iteration stopped at VU_MAX_RECORD_ARRAYS: reported like the
+        # decoded-data limit, naming this cap, at the first array not read.
+        decode_budget.stop(scope="vu_record_arrays", offset=state["array_cap"],
+                           length=len(data) - state["array_cap"],
+                           cap={"name": "RecordArray", "count": VU_MAX_RECORD_ARRAYS})
     if schema_reports:
         results.setdefault("metadata", {})["vu_section_schema"] = schema_reports
     results["_vu_walk_complete"] = (not capped
+                                   and state.get("array_cap") is None
                                    and not state.get("truncated", False)
                                    and not state.get("trailing_bytes")
                                    and not state.get("resync_bytes"))
@@ -2331,7 +2371,7 @@ def walk_vu_record_arrays(data, results):
         # the array claimed but the bytes do not hold.
         results.setdefault("metadata", {}).setdefault(
             "vu_walk_truncated_bytes", int(state.get("trailing_bytes") or 0))
-    if capped:
+    if capped and not budget_spent:
         results["_vu_walk_record_cap"] = VU_MAX_TOTAL_RECORDS
     _cover_units_with_zones(data, results)
     if unmapped:

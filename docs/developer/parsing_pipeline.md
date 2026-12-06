@@ -162,6 +162,56 @@ Key methods:
 
 After the walk, `_classify_gaps()` sweeps the uncovered ranges: runs of `0x00`/`0xFF`/`0x55` become `Padding`, a short `0x76 0x00` trailer at EOF becomes `DownloadTrailer`, anything else is marked `Unknown` and surfaced as "Unparsed Data" in `raw_tags`.
 
+## Input and Decoded-Size Limits
+
+The input limits bound what a parse reads: 32 MB for any file
+(`MAX_FILE_SIZE_BYTES`), 1 MB for a card (`MAX_CARD_FILE_BYTES`), 4 096 VU
+sections, 65 536 RecordArrays (`VU_MAX_RECORD_ARRAYS`, 4 096 sections times
+16 arrays, against at most 11 prescribed per section; a stream with more stops
+there and is reported like the decoded-data limit below, with
+`stopped_by: "RecordArray"` and its own wording, "the RecordArray limit") and
+500 000 RecordArray records (`VU_MAX_TOTAL_RECORDS`).
+
+`core/utils/decode_budget.py` bounds what a parse builds. Before a unit is
+decoded, its walk charges an estimate of the decoded size:
+
+| Walk | Unit | Estimate |
+|---|---|---|
+| G2/G2.2 VU (`walk_vu_record_arrays`) | one RecordArray record of *n* bytes | 768 + 12·*n* |
+| G1 VU (`walk_g1_vu`) | one message body of *n* bytes | 128·*n* (TREP 04: 64·*n*) |
+| Card (`DeterministicParser._dispatch_decoder`) | one EF value of *n* bytes | 128·*n* |
+| Structural walk (`DeterministicParser`: card/TLV elements, container children, G1 messages, VU section markers and RecordArrays) | one element keeping *k* bytes as hex (*k* ≤ 128, a G1 message also keeps its signature) | 1 024 + 2·*k* |
+
+The structural walk is charged because an element costs about 1 kB even when
+it is empty or its tag is not registered: 209 000 empty card elements took
+266 MB, 840 000 empty RecordArrays 799 MB. When it is refused the walk stops;
+the rest of a card or TLV file is marked `Unknown`, the rest of a VU stream
+goes through `_classify_gaps()`.
+
+A file may use 128 MB estimated, of which 48 MB for card records (a card
+embedded in a VU download shares its file's budget). The first refused charge
+stops decoding for the rest of the file. The bytes keep their coverage
+classification and are not scanned by the heuristic or the salvage pass. The
+engine then sets `metadata.decoded_data_limit`, `is_partial`,
+`partial_reason` and a `DECODED_DATA_LIMIT` integrity finding. A card or VU
+verdict never stays "Verified": nobody checked what follows the stop, so it
+becomes "Partial (decoding stopped at the decoded-data limit)", and
+`integrity_verdict()` returns `partial` for any result that carries
+`metadata.decoded_data_limit`. Any other verdict keeps its words and gets the
+suffix "; decoding stopped at the decoded-data limit". A signed card usually
+reads "Unverified (EF Signature Mismatch); …": the stop also leaves the last
+EF's signature record unread, and an EF without its signature is reported as
+for any card whose last signature is missing. The VU signature check
+(`signature_verification`) reads the raw bytes, not the decoded records, so it
+is not limited and its outcome is kept; it gets `decoding_stopped` (the
+reason) and its summary says where the data shown stops. The VU walk is
+incomplete, a G1 message that was not decoded is a `not_decoded` unit, and a
+G2 section stopped part way carries `dropped_reason`.
+
+The budget is held in a context variable for the duration of
+`TachoParser.parse()`. Decoders run outside a parse (File Structure) are not
+limited.
+
 ## Padding Handling
 
 Three padding byte values are recognized: `0x00`, `0xFF`, `0x55` (see `core/utils/coverage.py`). Consecutive identical padding bytes are aggregated into a single `Padding` raw_tag entry, both at the top level (`_skip_padding`) and inside containers (`_skip_padding_inner`).

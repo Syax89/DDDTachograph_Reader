@@ -198,6 +198,18 @@ def integrity_verdict(result):
     only ever returned when the whole download is cryptographically anchored
     **and** every card EF signature verified; anything else fails closed.
     """
+    verdict = _integrity_verdict(result)
+    if verdict == VERDICT_VERIFIED and (result.get("metadata") or {}).get(
+            "decoded_data_limit"):
+        # Decoding stopped at the decoded-data limit (core.utils.decode_budget):
+        # what follows the stop was not checked, so the file is verified in
+        # part only, whatever its signatures say.
+        return VERDICT_PARTIAL
+    return verdict
+
+
+def _integrity_verdict(result):
+    """:func:`integrity_verdict` before the decoded-data limit is applied."""
     meta = result.get("metadata") or {}
     integrity = str(meta.get("integrity_check") or "")
     if meta.get("parse_error") or integrity.startswith(("Error", "Invalid")):
@@ -403,7 +415,8 @@ SECTION_DESCRIPTIONS = {
     "vu_units": (
         "One row per decoded unit (TREP or RecordArray section): where it starts, how "
         "long it is and whether it was read by the normative decoder, recovered by the "
-        "byte scan inside its own range, or could not be read. The units are ordered, "
+        "byte scan inside its own range, could not be read, or was not decoded because "
+        "the decoded-data limit was reached. The units are ordered, "
         "never overlap and cover every byte of the file. This is information."),
     "co_driver_activities": (
         "Co-driver ActivityChangeInfo records of the Activities section. The record "
@@ -709,6 +722,10 @@ def _parse_state_rows(meta):
         rows.append(("Download cut short",
                      f"inside record {cut.get('tag', '?')} at offset "
                      f"{cut.get('offset', '?')}; the records after it are missing"))
+    limit = meta.get("decoded_data_limit")
+    if isinstance(limit, dict):
+        from core.utils.decode_budget import describe
+        rows.append(("Decoding stopped", describe(limit)))
     salvaged = meta.get("salvage_recovered") or []
     if salvaged:
         rows.append(("Recovered data (low confidence)",

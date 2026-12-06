@@ -12,6 +12,7 @@
 
 **Fixes**
 - A driver-card day on which the card moved to the other slot no longer adds up to more than 24 hours.
+- Very large or unusually packed files no longer use hundreds of MB of memory: decoding stops at a set limit, and the file is shown as partial with the reason.
 - The card chip identification (EF_ICC) is read at the right offsets.
 - In File Structure, the last vehicle-unit day stops at the recorded end of the download instead of counting time through midnight.
 - If a file is replaced during loading, File Structure no longer mixes the original summary with bytes from the replacement.
@@ -118,6 +119,24 @@
   keep their *CalibrationData* section. File Structure names 0509h *Card
   Download* (workshop card) and 050Dh *Company Activity Data*.
 
+- **Memory for large downloads.** A parse now stops decoding when the
+  estimated size of the data it builds passes a limit: 128 MB for a file, of
+  which 48 MB for card records (`core/utils/decode_budget.py`). A densely
+  packed 32 MB vehicle-unit file could take 740-810 MB before; it now stays
+  under 300 MB. The bytes after the stop keep their place in File Structure,
+  are not decoded and are not scanned again; the file is reported partial
+  (`metadata.decoded_data_limit`, the "Decoding stopped" row of the reports,
+  the integrity warnings and the command line say where it stopped). A
+  signed card or vehicle unit that reaches the limit never reads "Verified".
+  Every element the structural walk records is counted too, also when its tag
+  is not registered, and a vehicle-unit stream stops after 65 536
+  RecordArrays (the message names that limit). The vehicle-unit signature
+  report says when decoding stopped. Checking the RecordArray types of a section no longer takes
+  time proportional to the square of their number. Real downloads stay well
+  below the limit.
+- **Tag names file.** Extra tag names are read only from
+  `app/all_tacho_tags.json`, no longer from an `all_tacho_tags.json` in the
+  folder the program was started from.
 - **Weekly rests over two weeks.** The analysis no longer reports an
   infringement of art. 8(6) and 8(9) when unrecorded time, read as two weekly
   rests with a short activity between them, would meet the rule: the result is
