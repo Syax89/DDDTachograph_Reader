@@ -1187,6 +1187,10 @@ class TachoParser:
         temporal = {}
 
         status, pubkey = False, None
+        # Roles and broken-link reasons of every chain checked here: the
+        # validator keeps only its last chain's, and a G2 card runs its G2
+        # chain and then its G1 one.
+        chain_roles, chain_problems = {}, []
         if self.card_cert_raw and self.msca_cert_raw:
             # The last certificates seen in the file may be the G2 copies; a
             # file can also carry distinct G1 (194-byte) certificates whose
@@ -1203,6 +1207,8 @@ class TachoParser:
             if status is True:
                 chain_trust[raw_gen] = True
             temporal.update(self.validator.last_chain_temporal_validity)
+            chain_roles.update(getattr(self.validator, "last_chain_roles", None) or {})
+            chain_problems.extend(getattr(self.validator, "last_chain_problems", None) or [])
 
             if self.card_cert_g1 and self.msca_cert_g1 and \
                     (self.card_cert_g1 != self.card_cert_raw
@@ -1213,6 +1219,14 @@ class TachoParser:
                 chain_present["G1"] = True
                 if g1_status is True:
                     chain_trust["G1"] = True
+                # The second chain's roles under their own keys ("msca_g1",
+                # "card_g1"), so they never replace the first chain's.
+                for key, value in (getattr(self.validator, "last_chain_roles", None)
+                                   or {}).items():
+                    chain_roles[f"{key}_g1"] = value
+                chain_problems.extend(
+                    "G1 chain: " + problem for problem in
+                    getattr(self.validator, "last_chain_problems", None) or [])
                 # Keep the temporal status already reported by the G2 chain;
                 # the G1 path does not populate it.
                 for key, value in self.validator.last_chain_temporal_validity.items():
@@ -1238,6 +1252,8 @@ class TachoParser:
             if status is True:
                 chain_trust["G1"] = True
             temporal.update(self.validator.last_chain_temporal_validity)
+            chain_roles.update(getattr(self.validator, "last_chain_roles", None) or {})
+            chain_problems.extend(getattr(self.validator, "last_chain_problems", None) or [])
 
         # Certificate dates are judged at the moment the download was signed
         # (see _signature_timestamp), never against today's clock. The G2 CVC
@@ -1261,13 +1277,11 @@ class TachoParser:
         if temporal:
             self.results["certificate_temporal_validity"] = temporal
             self.validator.last_chain_temporal_validity = temporal
-        roles = getattr(self.validator, "last_chain_roles", None)
-        if roles:
+        if chain_roles:
             # The role each certificate states (CHA), and why a link broke.
-            self.results["certificate_roles"] = dict(roles)
-        problems = getattr(self.validator, "last_chain_problems", None)
-        if problems:
-            self.results["certificate_chain_problems"] = list(problems)
+            self.results["certificate_roles"] = chain_roles
+        if chain_problems:
+            self.results["certificate_chain_problems"] = chain_problems
         # A generation-2 VU chain is checked by verify_vu_download, which
         # reports its roles and problems under signature_verification. Give
         # them the same top-level keys as a card chain, so one place says
