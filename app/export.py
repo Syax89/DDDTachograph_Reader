@@ -1219,6 +1219,7 @@ class ExportManager:
         from reportlab.lib.pagesizes import A4, landscape
         from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
         from reportlab.lib.units import mm
+        from reportlab.pdfbase.pdfmetrics import stringWidth
         from reportlab.platypus import (
             CondPageBreak, HRFlowable, KeepTogether, LongTable, Paragraph,
             SimpleDocTemplate, TableStyle,
@@ -1366,7 +1367,8 @@ class ExportManager:
 
         # ── column sizing (record tables) ─────────────────────────────────
 
-        def _compute_col_widths(headers, rows, max_chars_per_col=42):
+        def _compute_col_widths(headers, rows, max_chars_per_col=42, pad=3,
+                                cell=None, head=None):
             ncols = len(headers)
             if ncols == 0:
                 return []
@@ -1381,7 +1383,42 @@ class ExportManager:
             if total == 0:
                 return [avail_width / ncols] * ncols
             scale = avail_width / total
-            return [max(w * scale, 30) for w in widths]
+            widths = [max(w * scale, 30) for w in widths]
+            return _fit_unbroken(widths, headers, rows, pad, cell or cell_style,
+                                 head or head_style)
+
+        def _fit_unbroken(widths, headers, rows, pad, cell, head):
+            """Keep short values on one line, taking the room from long texts.
+
+            A cell wraps at spaces only, so a card number, a VIN or a plate
+            filled its column to the border, and a date and time broke in two
+            in one column and not in the next (F09, Controls Performed). A
+            column is made at least as wide as its short values (up to
+            :data:`one_line` characters: dates, numbers, identifiers) and as
+            the longest word of its header and of its long texts. The room
+            comes from the columns wider than that, in proportion, so the
+            table keeps its width; when there is not enough, nothing changes.
+            """
+            one_line = 20
+
+            def needed(text, style):
+                text = str(text)
+                words = [text] if len(text) <= one_line else text.split()
+                return max((stringWidth(word, style.fontName, style.fontSize)
+                            for word in words), default=0)
+
+            floors = [needed(word, head) for word in
+                      (max(str(h).split() or [""], key=len) for h in headers)]
+            for row in rows[:300]:
+                for i, value in enumerate(row[:len(widths)]):
+                    floors[i] = max(floors[i], needed(_cell_text(value), cell))
+            floors = [f + 2 * pad + 2 for f in floors]
+            need = sum(max(0.0, f - w) for f, w in zip(floors, widths, strict=True))
+            room = sum(max(0.0, w - f) for f, w in zip(floors, widths, strict=True))
+            if not need or room < need:
+                return widths
+            return [f if w < f else w - (w - f) * need / room
+                    for f, w in zip(floors, widths, strict=True)]
 
         def _is_total_row(row):
             return bool(row) and isinstance(row[0], str) and row[0].endswith(" TOTAL")
@@ -1392,11 +1429,12 @@ class ExportManager:
 
         def _table(headers, rows, is_activity=False):
             """A record/activity table with a repeating header row."""
-            col_widths = _compute_col_widths(headers, rows)
-            if not col_widths:
-                return None
             h_style = act_head_style if is_activity else head_style
             c_style = act_cell_style if is_activity else cell_style
+            col_widths = _compute_col_widths(headers, rows, pad=1.6 if is_activity else 3,
+                                             cell=c_style, head=h_style)
+            if not col_widths:
+                return None
             t_style = act_total_style if is_activity else total_style
             right_from = 1 if is_activity else None
 

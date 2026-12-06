@@ -1488,6 +1488,39 @@ msgstr "Identifikácia aplikácie karty vodiča"
 msgid "Driver Card Application Identification V 2"
 msgstr "Identifikácia aplikácie karty vodiča V 2"
 
+msgid "Application Identification V2"
+msgstr "Identifikácia aplikácie V2"
+
+msgid "Application Identification"
+msgstr "Identifikácia aplikácie"
+
+msgid "Company Card Application Identification"
+msgstr "Identifikácia aplikácie karty podniku"
+
+msgid "Control Card Application Identification"
+msgstr "Identifikácia aplikácie kontrolnej karty"
+
+msgid "Workshop Card Application Identification"
+msgstr "Identifikácia aplikácie karty dielne"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Evidenčné číslo kontrolovaného vozidla"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Štát kontrolovaného vozidla"
+
+msgid "Controlled Card Number"
+msgstr "Číslo kontrolovanej karty"
+
+msgid "Controlled Card Nation"
+msgstr "Štát kontrolovanej karty"
+
+msgid "Controlled Card Type"
+msgstr "Typ kontrolovanej karty"
+
+msgid "Controls Performed"
+msgstr "Vykonané kontroly"
+
 msgid "Driver Card Holder Identification"
 msgstr "Identifikácia držiteľa karty vodiča"
 

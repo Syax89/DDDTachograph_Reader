@@ -1486,6 +1486,39 @@ msgstr "Juhikaardi rakenduse identifitseerimine"
 msgid "Driver Card Application Identification V 2"
 msgstr "Juhikaardi rakenduse identifitseerimine V 2"
 
+msgid "Application Identification V2"
+msgstr "Rakenduse identifitseerimine V2"
+
+msgid "Application Identification"
+msgstr "Rakenduse identifitseerimine"
+
+msgid "Company Card Application Identification"
+msgstr "Ettevõttekaardi rakenduse identifitseerimine"
+
+msgid "Control Card Application Identification"
+msgstr "Kontrollkaardi rakenduse identifitseerimine"
+
+msgid "Workshop Card Application Identification"
+msgstr "Töökojakaardi rakenduse identifitseerimine"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Kontrollitud sõiduki numbrimärk"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Kontrollitud sõiduki riik"
+
+msgid "Controlled Card Number"
+msgstr "Kontrollitud kaardi number"
+
+msgid "Controlled Card Nation"
+msgstr "Kontrollitud kaardi riik"
+
+msgid "Controlled Card Type"
+msgstr "Kontrollitud kaardi tüüp"
+
+msgid "Controls Performed"
+msgstr "Tehtud kontrollid"
+
 msgid "Driver Card Holder Identification"
 msgstr "Juhikaardi valdaja identifitseerimine"
 

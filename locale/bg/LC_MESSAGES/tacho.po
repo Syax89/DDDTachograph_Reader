@@ -1486,6 +1486,39 @@ msgstr "Идентификация на приложението на карта
 msgid "Driver Card Application Identification V 2"
 msgstr "Идентификация на приложението на картата на водача V 2"
 
+msgid "Application Identification V2"
+msgstr "Идентификация на приложението V2"
+
+msgid "Application Identification"
+msgstr "Идентификация на приложението"
+
+msgid "Company Card Application Identification"
+msgstr "Идентификация на приложението на картата на предприятие"
+
+msgid "Control Card Application Identification"
+msgstr "Идентификация на приложението на контролната карта"
+
+msgid "Workshop Card Application Identification"
+msgstr "Идентификация на приложението на картата на работилница"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Регистрационен номер на провереното превозно средство"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Държава на провереното превозно средство"
+
+msgid "Controlled Card Number"
+msgstr "Номер на проверената карта"
+
+msgid "Controlled Card Nation"
+msgstr "Държава на проверената карта"
+
+msgid "Controlled Card Type"
+msgstr "Вид на проверената карта"
+
+msgid "Controls Performed"
+msgstr "Извършени проверки"
+
 msgid "Driver Card Holder Identification"
 msgstr "Идентификация на притежателя на картата на водача"
 

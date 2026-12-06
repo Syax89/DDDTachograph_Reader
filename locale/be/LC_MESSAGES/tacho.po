@@ -1488,6 +1488,39 @@ msgstr "Ідэнтыфікацыя праграмы карткі кіроўцы"
 msgid "Driver Card Application Identification V 2"
 msgstr "Ідэнтыфікацыя праграмы карткі кіроўцы V 2"
 
+msgid "Application Identification V2"
+msgstr "Ідэнтыфікацыя праграмы V2"
+
+msgid "Application Identification"
+msgstr "Ідэнтыфікацыя праграмы"
+
+msgid "Company Card Application Identification"
+msgstr "Ідэнтыфікацыя праграмы карткі прадпрыемства"
+
+msgid "Control Card Application Identification"
+msgstr "Ідэнтыфікацыя праграмы кантрольнай карткі"
+
+msgid "Workshop Card Application Identification"
+msgstr "Ідэнтыфікацыя праграмы карткі майстэрні"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Нумарны знак праверанага транспартнага сродку"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Краіна праверанага транспартнага сродку"
+
+msgid "Controlled Card Number"
+msgstr "Нумар праверанай карткі"
+
+msgid "Controlled Card Nation"
+msgstr "Краіна праверанай карткі"
+
+msgid "Controlled Card Type"
+msgstr "Тып праверанай карткі"
+
+msgid "Controls Performed"
+msgstr "Праведзеныя кантролі"
+
 msgid "Driver Card Holder Identification"
 msgstr "Ідэнтыфікацыя ўладальніка карткі кіроўцы"
 

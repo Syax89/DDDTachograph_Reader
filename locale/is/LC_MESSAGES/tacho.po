@@ -1486,6 +1486,39 @@ msgstr "Auðkenning ökumannskortaforrits"
 msgid "Driver Card Application Identification V 2"
 msgstr "Auðkenning ökumannskortaforrits V 2"
 
+msgid "Application Identification V2"
+msgstr "Auðkenning forrits V2"
+
+msgid "Application Identification"
+msgstr "Auðkenning forrits"
+
+msgid "Company Card Application Identification"
+msgstr "Auðkenning fyrirtækiskortaforrits"
+
+msgid "Control Card Application Identification"
+msgstr "Auðkenning eftirlitskortaforrits"
+
+msgid "Workshop Card Application Identification"
+msgstr "Auðkenning verkstæðiskortaforrits"
+
+msgid "Controlled Vehicle Plate"
+msgstr "Númeraplata ökutækis sem var skoðað"
+
+msgid "Controlled Vehicle Nation"
+msgstr "Þjóð ökutækis sem var skoðað"
+
+msgid "Controlled Card Number"
+msgstr "Númer korts sem var skoðað"
+
+msgid "Controlled Card Nation"
+msgstr "Þjóð korts sem var skoðað"
+
+msgid "Controlled Card Type"
+msgstr "Tegund korts sem var skoðað"
+
+msgid "Controls Performed"
+msgstr "Framkvæmt eftirlit"
+
 msgid "Driver Card Holder Identification"
 msgstr "Auðkenning korthafa ökumannskorts"
 
