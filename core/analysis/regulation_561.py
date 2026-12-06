@@ -129,6 +129,8 @@ from __future__ import annotations
 
 from bisect import bisect_right
 from datetime import date, datetime, timezone
+from itertools import product
+from math import prod
 from typing import Iterable, NamedTuple
 
 from core.utils.activity_stats import UNKNOWN_ACTIVITY, day_segments, parse_time, recorded_until_seconds
@@ -1082,6 +1084,116 @@ def _weekly_rest(runs, t0, t1, transport=None):
     return found, {RULE_WEEKLY_REST_START: assessed, RULE_WEEKLY_REST_TWO_WEEKS: len(judged)}
 
 
+#: The least activity that separates two rests in the split reading: one
+#: minute. Art. 8(6) sets no minimum gap between two weekly rests (inference).
+_SPLIT_GAP = 60
+#: Combinations of cuts tried for one finding; beyond this it is left undecided.
+_SPLIT_LIMIT = 4096
+_SPLIT_CLEARED, _SPLIT_DEROGATION, _SPLIT_KEPT = "cleared", "derogation", "kept"
+
+
+class _SplitReading:
+    """Art. 8(6) first subparagraph and 8(9): a third reading, for the two-week rule only.
+
+    The favourable reading makes a rest of every unrecorded period, and a long
+    one joins the rests around it into one weekly rest. The same time could
+    also hold two weekly rests with a short activity between them: each then
+    counts on its own, and each may fall in one week instead of across two.
+    This reading cuts the favourable rests, only inside their unrecorded part,
+    at the points that matter (24 h and 45 h from either end, the week
+    boundaries) and keeps a two-week failure only if every combination of
+    cuts still fails there.
+    """
+
+    def __init__(self, timeline, transport=None):
+        segments, _, bridges = _interpret(timeline, favourable=True)
+        self.t0, self.t1 = timeline.start, timeline.end
+        self.transport = transport
+        self.runs = _rest_runs(segments, bridges, self.t0, self.t1)
+        self.unknown = [(s, e) for s, e, k in timeline.segments if k == UNKNOWN]
+        self.weeks = _weeks(self.t0, self.t1)
+
+    def _cut(self, run, cuts):
+        """``run`` split by a ``_SPLIT_GAP`` of activity at each of ``cuts``."""
+        pieces, start = [], run.start
+        for k, cut in enumerate(cuts + (None,)):
+            end = run.end if cut is None else cut
+            if end > start:
+                pieces.append(_Run(start, end, run.open_start and k == 0, run.open_end and cut is None,
+                                   tuple(b for b in run.bridges if start <= b[0] and b[1] <= end)))
+            if cut is not None:
+                start = cut + _SPLIT_GAP
+        return tuple(pieces)
+
+    def _profile(self, pieces):
+        """What the two-week rule sees of ``pieces``: weeks touched, regular, weeks covered."""
+        key = []
+        for run in pieces:
+            if run.length < REDUCED_WEEKLY_REST_MIN * 60 and not (run.open_start or run.open_end):
+                continue
+            touched = tuple(k for k, w in enumerate(self.weeks) if run.start < w + _WEEK and run.end > w)
+            whole = tuple(k for k in touched if run.start <= self.weeks[k] and run.end >= self.weeks[k] + _WEEK)
+            key.append((touched, _is_regular_weekly(run), whole))
+        return tuple(key)
+
+    def _options(self, run):
+        """The distinct ways to cut ``run`` inside its unrecorded part (unsplit first)."""
+        parts = [(max(s, run.start), min(e, run.end)) for s, e in self.unknown if s < run.end and e > run.start]
+        parts = [(a, b) for a, b in parts if b - a >= _SPLIT_GAP]
+        if not parts:
+            return [(run,)]
+
+        def inside(points):
+            out = set()
+            for p in points:
+                for a, b in parts:
+                    out.add(min(max(p, a), b - _SPLIT_GAP))
+            return out
+
+        weekly, regular = REDUCED_WEEKLY_REST_MIN * 60, REGULAR_WEEKLY_REST_MIN * 60
+        points = {run.start + weekly, run.start + regular,
+                  run.end - weekly - _SPLIT_GAP, run.end - regular - _SPLIT_GAP}
+        points.update(p for w in self.weeks[1:] if run.start < w < run.end for p in (w - _SPLIT_GAP, w))
+        firsts = sorted(inside(points))
+        cut_sets = [()] + [(c,) for c in firsts]
+        for c in firsts:
+            seconds = inside(points | {c + _SPLIT_GAP + weekly, c + _SPLIT_GAP + regular})
+            cut_sets += [(c, d) for d in sorted(seconds) if d >= c + _SPLIT_GAP]
+        options, seen = [], set()
+        for cuts in cut_sets:
+            pieces = self._cut(run, cuts)
+            key = self._profile(pieces)
+            if key not in seen:
+                seen.add(key)
+                options.append(pieces)
+        return options
+
+    def outcome(self, raw):
+        """``(outcome, why)`` of the best combination of cuts for a two-week ``raw``.
+
+        ``cleared``: some combination meets the rule around ``raw``;
+        ``derogation``: some combination fails there only where a derogation
+        may apply (``why`` names it); ``kept``: every combination fails.
+        """
+        lo, hi = raw.start - _WEEK, raw.end + _WEEK
+        choices = [(k, self._options(run)) for k, run in enumerate(self.runs) if run.start < hi and run.end > lo]
+        choices = [(k, options) for k, options in choices if len(options) > 1]
+        if not choices:
+            return _SPLIT_KEPT, ""
+        if prod(len(options) for _, options in choices) > _SPLIT_LIMIT:
+            return _SPLIT_CLEARED, ""            # too many to try: left undecided
+        best = (_SPLIT_KEPT, "")
+        for combo in product(*(options for _, options in choices)):
+            replaced = dict(zip((k for k, _ in choices), combo, strict=True))
+            runs = [piece for k, run in enumerate(self.runs) for piece in replaced.get(k, (run,))]
+            found, _ = _weekly_rest(runs, self.t0, self.t1, self.transport)
+            meeting = [f for f in found if f.rule == RULE_WEEKLY_REST_TWO_WEEKS and _periods_meet(raw, f)]
+            if not meeting:
+                return _SPLIT_CLEARED, ""
+            if best[0] == _SPLIT_KEPT and all(f.why for f in meeting):
+                best = (_SPLIT_DEROGATION, meeting[0].why)
+        return best
+
 def _evaluate(timeline, favourable, transport=None):
     """Every rule failure of one reading, and how many units each rule judged."""
     segments, drive_segments, bridges = _interpret(timeline, favourable)
@@ -1134,6 +1246,10 @@ _WHY_TWO_REDUCED = (
     "In international transport of goods two consecutive reduced weekly rests may be taken outside "
     "the Member State of establishment, with four weekly rests, two of them regular, in any four "
     "consecutive weeks (art. 8(6) third subparagraph); the card does not record that context.")
+_WHY_SPLIT_REST = (
+    "Reached when the unrecorded periods (card not inserted, missing days) are read all as rest or all as "
+    "not rest; read as two weekly rests with a short activity between them, they can meet the rule "
+    "(art. 8(6), 8(9)). The record cannot tell, so no infringement is claimed.")
 _WHY_TWELVE_DAYS = (
     "In a single occasional passenger service the weekly rest may be postponed for up to twelve "
     "24-hour periods after a regular weekly rest (art. 8(6a), as amended by Regulation (EU) 2024/1258); "
@@ -1151,6 +1267,7 @@ REASON_PASSENGER_BREAK = "passenger_break"
 REASON_PASSENGER_DAILY_REST = "passenger_daily_rest"
 REASON_TWO_REDUCED = "two_reduced"
 REASON_TWELVE_DAYS = "twelve_days"
+REASON_SPLIT_REST = "unrecorded_split"
 
 #: ``cause code -> English text`` the explanation carries for it.
 REASONS = {
@@ -1163,6 +1280,7 @@ REASONS = {
     REASON_PASSENGER_DAILY_REST: _WHY_PASSENGER_DAILY_REST,
     REASON_TWO_REDUCED: _WHY_TWO_REDUCED,
     REASON_TWELVE_DAYS: _WHY_TWELVE_DAYS,
+    REASON_SPLIT_REST: _WHY_SPLIT_REST,
 }
 
 
@@ -1173,7 +1291,11 @@ def _reason_codes(why):
 
 
 def _why_uncertain(raw, timeline, default):
-    """Why one reading alone produced ``raw``: the record's gaps, OUT driving, crossings."""
+    """Why one reading alone produced ``raw``: the record's gaps, OUT driving, crossings.
+
+    A derogation ``raw`` carries comes after them: the gaps still decide
+    whether the reading that produced ``raw`` is the true one.
+    """
     reasons = []
     if any(_overlap(s, e, raw.start, raw.end) for s, e, k in timeline.segments if k == UNKNOWN):
         reasons.append(default)
@@ -1181,6 +1303,8 @@ def _why_uncertain(raw, timeline, default):
         reasons.append(_WHY_OUT_OF_SCOPE)
     if any(_overlap(s - _HOUR, e + _HOUR, raw.start, raw.end) for s, e in timeline.crossings):
         reasons.append(_WHY_CROSSING)
+    if raw.why:
+        return " ".join(reasons + [raw.why])
     return " ".join(reasons) or default
 
 
@@ -1205,7 +1329,8 @@ def _finding(raw, status, why, timeline):
     }
 
 
-def _combine(timeline, favourable, unfavourable):
+def _combine(timeline, favourable, unfavourable, split=None):
+    """One finding per failure; ``split`` is the third reading of the two-week rule."""
     matched: set[int] = set()
     combined: list[tuple[_Raw, str, str]] = []
     for raw in favourable:
@@ -1213,15 +1338,22 @@ def _combine(timeline, favourable, unfavourable):
                 if other.rule == raw.rule and _periods_meet(raw, other)]
         matched.update(hits)
         derogation = raw.why or next((unfavourable[k].why for k in hits if unfavourable[k].why), "")
-        if hits and derogation:
+        outcome, split_why = _SPLIT_KEPT, ""
+        if hits and split is not None and raw.rule == RULE_WEEKLY_REST_TWO_WEEKS:
+            outcome, split_why = split.outcome(raw)
+        if outcome == _SPLIT_CLEARED:
+            combined.append((raw, STATUS_INDETERMINATE, " ".join(filter(None, (_WHY_SPLIT_REST, derogation)))))
+        elif outcome == _SPLIT_DEROGATION and not derogation:
+            combined.append((raw, STATUS_INDETERMINATE, f"{_WHY_SPLIT_REST} {split_why}"))
+        elif hits and derogation:
             combined.append((raw, STATUS_INDETERMINATE, derogation))
         elif hits:
             combined.append((raw, STATUS_INFRINGEMENT, ""))
         else:
-            combined.append((raw, STATUS_INDETERMINATE, raw.why or _why_uncertain(raw, timeline, _WHY_FAVOURABLE_ONLY)))
+            combined.append((raw, STATUS_INDETERMINATE, _why_uncertain(raw, timeline, _WHY_FAVOURABLE_ONLY)))
     for k, raw in enumerate(unfavourable):
         if k not in matched:
-            combined.append((raw, STATUS_INDETERMINATE, raw.why or _why_uncertain(raw, timeline, _WHY_UNRECORDED)))
+            combined.append((raw, STATUS_INDETERMINATE, _why_uncertain(raw, timeline, _WHY_UNRECORDED)))
     out = []
     for raw, status, why in combined:
         if status == STATUS_INFRINGEMENT and raw.rule in _CREW_SENSITIVE and any(
@@ -1268,7 +1400,7 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None) -> d
             "infringements": 0, "indeterminate": 0, "by_rule": {}})
     favourable, assessed = _evaluate(timeline, favourable=True, transport=transport)
     unfavourable, _ = _evaluate(timeline, favourable=False, transport=transport)
-    findings = _combine(timeline, favourable, unfavourable)
+    findings = _combine(timeline, favourable, unfavourable, _SplitReading(timeline, transport))
     by_rule = {}
     for rule, (article, title) in RULES.items():
         by_rule[rule] = {
