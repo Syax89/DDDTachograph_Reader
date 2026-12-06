@@ -2754,8 +2754,8 @@ msgstr "Nie są analizowane: ich dane należą do pojazdu i jego gniazd kart, a 
 msgid "Week and time zone."
 msgstr "Tydzień i strefa czasowa."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Tygodnie trwają od poniedziałku 00:00 do niedzieli 24:00 w czasie UTC, czyli w czasie rejestrowanym przez tachograf; rozporządzenie nie określa strefy czasowej, więc wyniki blisko początku lub końca tygodnia mogą się różnić."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Tygodnie trwają od poniedziałku 00:00 do niedzieli 24:00 w strefie czasowej wybranej do analizy (UTC, czyli czas rejestrowany przez tachograf, o ile jej nie zmieniono). Rozporządzenie nie określa strefy czasowej, a program nie wie, której strefy używa kontrola: wyniki blisko początku lub końca tygodnia mogą się różnić."
 
 msgid "Severity and penalties."
 msgstr "Waga naruszeń i kary."

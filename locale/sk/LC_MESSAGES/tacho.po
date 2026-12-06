@@ -2754,8 +2754,8 @@ msgstr "Neanalyzujú sa: ich údaje patria vozidlu a jeho zásuvkám na karty, n
 msgid "Week and time zone."
 msgstr "Týždeň a časové pásmo."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in UTC, the time the tachograph records; the Regulation does not state a time zone, so results near the start or end of a week may differ."
-msgstr "Týždne trvajú od pondelka 00:00 do nedele 24:00 v UTC, teda v čase, ktorý zaznamenáva tachograf; nariadenie neuvádza časové pásmo, preto sa výsledky blízko začiatku alebo konca týždňa môžu líšiť."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
+msgstr "Týždne trvajú od pondelka 00:00 do nedele 24:00 v časovom pásme zvolenom pre analýzu (UTC, teda čas, ktorý zaznamenáva tachograf, ak sa nezmenilo). Nariadenie neuvádza časové pásmo a program nevie, ktoré pásmo používa kontrola: výsledky blízko začiatku alebo konca týždňa sa môžu líšiť."
 
 msgid "Severity and penalties."
 msgstr "Závažnosť a sankcie."
