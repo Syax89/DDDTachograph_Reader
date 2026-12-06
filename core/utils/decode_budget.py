@@ -59,6 +59,12 @@ BYTE_COST = 128
 #: 60 one-byte speeds per block stay small integers in one list.
 G1_SPEED_BYTE_COST = 64
 
+#: Estimated cost of one structural element the walk records (a raw-tag
+#: entry, its coverage interval and card-record bookkeeping), plus 2 bytes per
+#: byte of the hex copy it keeps: 209 000 empty card elements peaked at 266 MB,
+#: 840 000 empty RecordArrays at 799 MB (~1 kB each).
+ELEMENT_COST = 1024
+
 #: Where the decoding stopped, by the walk that charged the budget.
 SCOPE_LABELS = {
     "vu_record_arrays": "vehicle-unit records",
@@ -75,6 +81,11 @@ def vu_record_cost(record_size: int) -> int:
 def byte_cost(length: int) -> int:
     """Estimated decoded size of a generation-1 message body or card EF value."""
     return BYTE_COST * max(0, int(length))
+
+
+def element_cost(kept_bytes: int = 0) -> int:
+    """Estimated size of one structural element keeping *kept_bytes* as hex."""
+    return ELEMENT_COST + 2 * max(0, int(kept_bytes))
 
 
 def g1_message_cost(trep: int, length: int) -> int:
@@ -128,6 +139,12 @@ class DecodeBudget:
         self.skipped_bytes += max(0, int(length))
         return False
 
+    def stop(self, *, scope: str, offset: Optional[int] = None,
+             length: int = 0) -> None:
+        """Stop decoding without a charge (a structural cap was reached)."""
+        self.charge(self.limit + self.card_limit + 1, scope=scope, offset=offset,
+                    length=length)
+
     def report(self) -> Optional[Dict[str, Any]]:
         """``metadata.decoded_data_limit``, or ``None`` when never reached."""
         if self.stopped is None:
@@ -167,6 +184,13 @@ _CURRENT: ContextVar[Optional[DecodeBudget]] = ContextVar(
 def current() -> Optional[DecodeBudget]:
     """The budget of the running parse, ``None`` outside a parse."""
     return _CURRENT.get()
+
+
+def stop(*, scope: str, offset: Optional[int] = None, length: int = 0) -> None:
+    """Stop the running parse's decoding at *offset* (nothing outside a parse)."""
+    budget = _CURRENT.get()
+    if budget is not None:
+        budget.stop(scope=scope, offset=offset, length=length)
 
 
 def charge(cost: int, *, scope: str, offset: Optional[int] = None,

@@ -121,10 +121,21 @@ def test_the_estimates_follow_the_measured_costs():
 
 
 # ── the three walks ──────────────────────────────────────────────────────────
+#
+# The structural walk runs first and charges every element it records (the
+# section marker, each RecordArray, each message or EF with the hex it keeps);
+# the budgets below add those charges so the decoding stops where it is meant to.
+
+#: One generation-2 section (marker) and its one RecordArray (128 bytes kept).
+_G2_STRUCTURE = decode_budget.element_cost(2) + decode_budget.element_cost(128)
+#: One generation-1 message: 128 body bytes and the 128-byte signature kept.
+_G1_MESSAGE_STRUCTURE = decode_budget.element_cost(128 + 128)
+#: The card: identification (10 bytes) and two event files (128 bytes kept each).
+_CARD_STRUCTURE = decode_budget.element_cost(10) + 2 * decode_budget.element_cost(128)
 
 def test_a_generation_2_download_stops_at_the_budget(tmp_path, monkeypatch):
-    monkeypatch.setattr(decode_budget, "DECODED_SIZE_BUDGET",
-                        4 * decode_budget.vu_record_cost(64))
+    monkeypatch.setattr(decode_budget, "DECODED_SIZE_BUDGET", _G2_STRUCTURE
+                        + 4 * decode_budget.vu_record_cost(64))
     result = _parse(tmp_path, _g2_speed_download(10))
     assert len(result["speed_blocks"]) == 4
     limit = result["metadata"]["decoded_data_limit"]
@@ -142,8 +153,8 @@ def test_a_generation_2_download_stops_at_the_budget(tmp_path, monkeypatch):
 
 def test_a_generation_1_download_stops_at_the_budget(tmp_path, monkeypatch):
     data = _g1_speed_download(2, 10)
-    monkeypatch.setattr(decode_budget, "DECODED_SIZE_BUDGET",
-                        decode_budget.g1_message_cost(0x04, 2 + 10 * 64))
+    monkeypatch.setattr(decode_budget, "DECODED_SIZE_BUDGET", 2 * _G1_MESSAGE_STRUCTURE
+                        + decode_budget.g1_message_cost(0x04, 2 + 10 * 64))
     result = _parse(tmp_path, data)
     assert len(result["speed_blocks"]) == 1
     units = result["vu_units"]
@@ -160,8 +171,8 @@ def test_a_generation_1_download_stops_at_the_budget(tmp_path, monkeypatch):
 
 def test_a_card_stops_at_the_card_budget(tmp_path, monkeypatch):
     data, ident_length, first_length = _card_with_two_event_files()
-    monkeypatch.setattr(decode_budget, "CARD_DECODED_SIZE_BUDGET",
-                        decode_budget.byte_cost(ident_length + first_length))
+    monkeypatch.setattr(decode_budget, "CARD_DECODED_SIZE_BUDGET", _CARD_STRUCTURE
+                        + decode_budget.byte_cost(ident_length + first_length))
     result = _parse(tmp_path, data)
     assert len(result["events"]) == 6
     limit = result["metadata"]["decoded_data_limit"]
@@ -206,8 +217,8 @@ def test_the_mock_downloads_stay_far_below_the_budget():
 # ── what a reader is shown ───────────────────────────────────────────────────
 
 def test_the_reports_name_the_limit(tmp_path, monkeypatch):
-    monkeypatch.setattr(decode_budget, "DECODED_SIZE_BUDGET",
-                        4 * decode_budget.vu_record_cost(64))
+    monkeypatch.setattr(decode_budget, "DECODED_SIZE_BUDGET", _G2_STRUCTURE
+                        + 4 * decode_budget.vu_record_cost(64))
     result = _parse(tmp_path, _g2_speed_download(10))
     meta = result["metadata"]
     from app.integrity_findings import KIND_INCOMPLETE, integrity_findings
@@ -260,9 +271,14 @@ def test_the_tag_names_file_cannot_rename_a_registered_tag(tmp_path, monkeypatch
 
 def test_a_signed_card_that_reaches_the_limit_is_partial_not_verified(monkeypatch):
     """Records after the stop are not decoded, so nobody checked that an EF
-    signature covers them: the card verdict cannot stay "Verified"."""
+    signature covers them: the card verdict cannot stay "Verified".
+
+    The structural walk is charged too, so the stop also leaves the last EF's
+    signature record unread: that EF reads as having no signature, which the
+    EF check reports as on master for a card whose last signature is missing
+    ("EF Signature Mismatch"), and the verdict is unverified, not partial."""
     import logging
-    from core.utils.report_format import VERDICT_PARTIAL, integrity_verdict
+    from core.utils.report_format import VERDICT_UNVERIFIED, integrity_verdict
     from tests.unit.card_crypto import (
         g1_cert_records, g1_core_payloads, g1_identity, parse_bytes,
         signed_pairs, stap, trust_store)
@@ -286,9 +302,13 @@ def test_a_signed_card_that_reaches_the_limit_is_partial_not_verified(monkeypatc
         logging.disable(logging.NOTSET)
     assert stopped["metadata"]["decoded_data_limit"]["stopped_in"] == "card_records"
     assert stopped["metadata"]["integrity_check"] == (
-        "Partial (decoding stopped at the decoded-data limit)")
-    assert integrity_verdict(stopped) == VERDICT_PARTIAL
+        "Unverified (EF Signature Mismatch); decoding stopped at the decoded-data limit")
+    assert integrity_verdict(stopped) == VERDICT_UNVERIFIED
     assert stopped["is_partial"] is True
+    efv = stopped["ef_signature_verification"]
+    assert [r["reason"] for r in efv["ef_results"] if r["status"] != "verified"] == [
+        "missing signature"]
+    assert efv["unsigned_bytes"] > 0          # the unread tail is outside every EF
 
 
 def test_a_record_the_file_cuts_short_is_charged_too(tmp_path, monkeypatch):
@@ -297,8 +317,8 @@ def test_a_record_the_file_cuts_short_is_charged_too(tmp_path, monkeypatch):
     data, ident_length, first_length = _card_with_two_event_files()
     # cut the second event file in its last record: 5 complete records remain
     data = data[:-10]
-    monkeypatch.setattr(decode_budget, "CARD_DECODED_SIZE_BUDGET",
-                        decode_budget.byte_cost(ident_length + first_length))
+    monkeypatch.setattr(decode_budget, "CARD_DECODED_SIZE_BUDGET", _CARD_STRUCTURE
+                        + decode_budget.byte_cost(ident_length + first_length))
     result = _parse(tmp_path, data)
     assert len(result["events"]) == 6                 # only the first file
     assert result["metadata"]["decoded_data_limit"]["stopped_in"] == "card_records"
@@ -307,3 +327,105 @@ def test_a_record_the_file_cuts_short_is_charged_too(tmp_path, monkeypatch):
     whole = _parse(tmp_path, data, "again.ddd")
     assert len(whole["events"]) == 6 + 5
     assert "decoded_data_limit" not in whole["metadata"]
+
+
+# ── a signed vehicle unit that reaches the limit (signature verdict) ─────────
+#
+# No synthetic vehicle-unit signer exists yet (C01), so the signature outcome
+# is set the way a fully verified, root-anchored download sets it; the limit
+# must cap the verdict whatever the signatures say.
+
+def _as_verified_vu(monkeypatch):
+    def verified_chain(self):
+        self.results["signature_verification"] = {
+            "available": True, "msca_to_vu": True, "all_treps_valid": True,
+            "root_anchored": True}
+        self.validation_status = "Verified (VU Chain)"
+    monkeypatch.setattr(TachoParser, "_validate_certificate_chain", verified_chain)
+    monkeypatch.setattr(TachoParser, "_verify_g1_vu_signatures", lambda self: None)
+    import core.crypto.vu_signature as vu_signature
+    monkeypatch.setattr(vu_signature, "verify_vu_download", lambda *a, **k: {
+        "available": True, "msca_to_vu": True, "all_treps_valid": True,
+        "root_anchored": True})
+
+
+@pytest.mark.parametrize("build, scope", [
+    (lambda: _g1_speed_download(2, 10), "g1_vu_messages"),
+    (lambda: _g2_speed_download(10), "vu_record_arrays"),
+])
+def test_a_signed_vehicle_unit_that_reaches_the_limit_is_partial(tmp_path, monkeypatch,
+                                                                 build, scope):
+    from core.utils.report_format import (VERDICT_PARTIAL, VERDICT_VERIFIED,
+                                          _parse_state_rows, integrity_verdict)
+    _as_verified_vu(monkeypatch)
+    whole = _parse(tmp_path, build(), "whole.ddd")
+    assert whole["metadata"]["integrity_check"] == "Verified (VU Chain)"
+    assert integrity_verdict(whole) == VERDICT_VERIFIED
+
+    budget, token = decode_budget.begin()
+    try:
+        _parse(tmp_path, build(), "measure.ddd")
+    finally:
+        decode_budget.end(token)
+    monkeypatch.setattr(decode_budget, "DECODED_SIZE_BUDGET", budget.used - 1)
+    stopped = _parse(tmp_path, build(), "stopped.ddd")
+    meta = stopped["metadata"]
+    assert meta["decoded_data_limit"]["stopped_in"] == scope
+    assert meta["integrity_check"] == "Partial (decoding stopped at the decoded-data limit)"
+    assert integrity_verdict(stopped) == VERDICT_PARTIAL
+    assert stopped["is_partial"] is True
+    assert "Decoding stopped" in dict(_parse_state_rows(meta))
+
+
+def test_the_core_verdict_is_never_verified_once_the_limit_is_reached():
+    from core.utils.report_format import VERDICT_PARTIAL, integrity_verdict
+    result = {"metadata": {"is_vu": True, "integrity_check": "Verified (VU Chain)",
+                           "decoded_data_limit": {"stopped_in": "vu_record_arrays"}},
+              "signature_verification": {"msca_to_vu": True, "all_treps_valid": True,
+                                         "root_anchored": True}}
+    assert integrity_verdict(result) == VERDICT_PARTIAL
+
+
+# ── structural elements are charged too ──────────────────────────────────────
+
+def test_a_flood_of_unregistered_card_elements_stops_at_the_card_budget(tmp_path, monkeypatch):
+    ident = bytes([0x01, 0x00, 0x00]) + bytes(7)
+    data = _stap(0x0501, 0x00, ident) + _stap(0x9999, 0x00, b"") * 5000
+    monkeypatch.setattr(decode_budget, "CARD_DECODED_SIZE_BUDGET",
+                        1000 * decode_budget.element_cost(0))
+    result = _parse(tmp_path, data)
+    limit = result["metadata"]["decoded_data_limit"]
+    assert limit["stopped_in"] == "card_records"
+    recorded = sum(len(v) for k, v in result["raw_tags"].items() if k.startswith("9999"))
+    assert recorded < 1000
+    # the bytes after the stop are unread, never presented as framed records
+    assert result["coverage"]["classifications"].get("Unknown", 0) >= 5 * (5000 - 1000)
+    assert result["is_partial"] is True
+
+
+def test_a_vehicle_unit_stream_stops_at_the_record_array_cap(tmp_path, monkeypatch):
+    import core.parser.vu_dispatcher as vu_dispatcher
+    monkeypatch.setattr(vu_dispatcher, "VU_MAX_RECORD_ARRAYS", 100)
+    data = b"\x76\x21" + struct.pack(">BHH", 0x01, 2, 0) * 1000
+    result = _parse(tmp_path, data)
+    limit = result["metadata"]["decoded_data_limit"]
+    assert limit["stopped_in"] == "vu_record_arrays"
+    assert limit["stopped_at_offset"] == f"0x{2 + 5 * 100:08X}"
+    assert result["metadata"]["trep_report"]["complete_walk"] is False
+    arrays = sum(len(v) for k, v in result["raw_tags"].items() if "RecordType" in k
+                 or k.startswith("7621_VU_Overview >"))
+    assert arrays <= 100
+    from core.utils.report_format import VERDICT_VERIFIED, integrity_verdict
+    assert integrity_verdict(result) != VERDICT_VERIFIED
+    assert result["is_partial"] is True
+
+
+def test_a_section_of_many_arrays_is_walked_in_linear_time(tmp_path):
+    """validate_section_schema counted each array type once per array
+    (quadratic): 80 000 empty arrays took seconds, 840 000 minutes."""
+    import time
+    from core.parser.vu_dispatcher import validate_section_schema
+    observed = [(0x01, 0)] * 200_000
+    start = time.perf_counter()
+    validate_section_schema(0x21, observed)
+    assert time.perf_counter() - start < 2.0

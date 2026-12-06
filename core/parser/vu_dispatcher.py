@@ -23,6 +23,7 @@ changes) in the same shape the rest of the app consumes via ``results['activitie
 which the legacy heuristic TREP parser failed to produce for Gen2/2.2 VU files.
 """
 import struct
+from collections import Counter
 from datetime import datetime, timezone
 
 from core.utils.logger import get_logger
@@ -34,7 +35,8 @@ from core.decoders.common import (
     describe_manual_input_flag, is_known_nation, odometer_km, serial_text,
     with_serial_text)
 from core.utils.constants import (
-    RECORD_ARRAY_MAX_RECORDS, RECORD_ARRAY_MAX_SIZE, VU_MAX_TOTAL_RECORDS)
+    RECORD_ARRAY_MAX_RECORDS, RECORD_ARRAY_MAX_SIZE, VU_MAX_RECORD_ARRAYS,
+    VU_MAX_TOTAL_RECORDS)
 from core.utils import decode_budget
 from core.utils.event_codes import (
     EVENT_FAULT_VERSION_1, EVENT_FAULT_VERSION_2, EVENT_FAULT_VERSION_UNKNOWN,
@@ -189,7 +191,10 @@ def validate_section_schema(trep, observed, signature_size=None):
     unexpected = [f"0x{rt:02X}" for rt in types if rt not in allowed]
     # An array type appears at most once per section: two 0x15 arrays are not the
     # "events" the standard prescribes.
-    duplicates = sorted({f"0x{rt:02X}" for rt in types if types.count(rt) > 1})
+    # (Counted once: ``types.count`` per entry was quadratic in the arrays of
+    # a section, minutes for a crafted section of 800 000 empty arrays.)
+    type_counts = Counter(types)
+    duplicates = sorted({f"0x{rt:02X}" for rt, n in type_counts.items() if n > 1})
     signature_problem = None
     if 0x08 in types:
         sig_counts = [nr for rt, nr in observed if rt == 0x08]
@@ -1853,6 +1858,7 @@ def iter_vu_sections(data, state=None):
     n = len(data)
     pos = 0
     cur = None
+    arrays = 0
     # Valid TREP bytes following a 0x76 section marker (G1/G2/G2.2 + card download).
     # `06` is the only card-download TREP in every generation (DDP_029..DDP_035);
     # `26`/`36` have no transfer definition in any of them, so they are not
@@ -2004,6 +2010,15 @@ def iter_vu_sections(data, state=None):
             pos = marker if marker is not None else cut_start
             continue
         if cur is not None:
+            arrays += 1
+            if arrays > VU_MAX_RECORD_ARRAYS:
+                # Structural cap: a real download holds at most a few thousand
+                # arrays, a crafted run of empty ones millions. The iteration
+                # ends here for every caller, and the bytes after it are not
+                # read; walk_vu_record_arrays reports the stop.
+                if state is not None:
+                    state["array_cap"] = pos
+                break
             cur["records"].append((pos, rt, rs, nr, pos + 5 + rs * nr))
         pos += 5 + rs * nr
     if cur:
@@ -2293,9 +2308,15 @@ def walk_vu_record_arrays(data, results):
         if capped:
             break
 
+    if state.get("array_cap") is not None:
+        # The iteration stopped at VU_MAX_RECORD_ARRAYS: reported as the
+        # decoded-data limit, at the first array that was not read.
+        decode_budget.stop(scope="vu_record_arrays", offset=state["array_cap"],
+                           length=len(data) - state["array_cap"])
     if schema_reports:
         results.setdefault("metadata", {})["vu_section_schema"] = schema_reports
     results["_vu_walk_complete"] = (not capped
+                                   and state.get("array_cap") is None
                                    and not state.get("truncated", False)
                                    and not state.get("trailing_bytes")
                                    and not state.get("resync_bytes"))

@@ -10,6 +10,11 @@ RECORD_ARRAY_MAX_SIZE = 4096
 # cap above does not bound the stream, so a small densely-packed file could
 # otherwise amplify into hundreds of MB of per-record dicts.
 VU_MAX_TOTAL_RECORDS = 500000
+# Cap on RecordArrays in one VU stream. A real download holds a few fixed
+# sections plus one activity section per day, about ten arrays each (a year:
+# a few thousand); the 4 096-section cap times 16 arrays leaves a wide margin.
+# A crafted run of empty 5-byte arrays (840 000 in 4 MB) took 799 MB.
+VU_MAX_RECORD_ARRAYS = 65536
 MAX_ODO_DISTANCE_KM = 1000000
 
 # CVC validity fields: 0x5F25 is effective/not-before; 0x5F24 is

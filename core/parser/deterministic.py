@@ -386,6 +386,15 @@ class DeterministicParser:
                 aligned = True
 
                 tag, length, hdr_size, payload, dtype = result
+                if not decode_budget.charge(
+                        decode_budget.element_cost(min(length, 128)),
+                        scope="g1_vu_messages" if is_vu else "card_records",
+                        offset=pos, length=file_size - pos):
+                    # The decoded-size budget (core.utils.decode_budget) is
+                    # spent: the rest of the file is not walked. Its bytes are
+                    # unread, so they stay outside every record.
+                    self.coverage.mark_unknown(pos, file_size, raw_data[pos:file_size])
+                    break
                 self.coverage.mark_classified(pos, pos + hdr_size + length, f"Tag_{tag:04X}")
                 self._record_tag(tag, length, payload, pos, hdr_size, depth=0, parent_path="", dtype=dtype)
                 self._dispatch_decoder(tag, payload, dtype=dtype, offset=pos)
@@ -610,6 +619,12 @@ class DeterministicParser:
             trep = sec["trep"]
             sec_name = TREP_SECTIONS.get(trep, f"TREP_0x{trep:02X}")
             marker_pos = sec["marker"]
+            card = sec.get("card_tlv") or {}
+            if not decode_budget.charge(
+                    decode_budget.element_cost(2 + int(card.get("bytes") or 0)),
+                    scope="vu_record_arrays", offset=marker_pos,
+                    length=len(data) - marker_pos):
+                break       # the budget is spent: the rest is classified below
             sec_key = f"76{trep:02X}_VU_{sec_name}"
             self.coverage.mark_classified(marker_pos, marker_pos + 2, f"Tag_76{trep:02X}")
             # TREP 00 (DDP_028a) carries the two DownloadInterfaceVersion octets
@@ -620,7 +635,6 @@ class DeterministicParser:
                 self.coverage.mark_classified(
                     marker_pos + 2, marker_pos + 2 + len(body),
                     f"Tag_76{trep:02X} > DownloadInterfaceVersion")
-            card = sec.get("card_tlv") or {}
             if card:
                 # A card-download region is an EF image: covered as one bounded
                 # region whose extent came from the card's own STAP framing.
@@ -643,7 +657,13 @@ class DeterministicParser:
                 "annex_ref": "Annex 1C Appendix 7", "generation": self.generation,
                 "data_hex": data[marker_pos:marker_pos + 2].hex(),
             })
+            spent = False
             for (pos, rt, rs, nr, end) in sec["records"]:
+                if not decode_budget.charge(
+                        decode_budget.element_cost(min(end - pos - 5, 128)),
+                        scope="vu_record_arrays", offset=pos, length=len(data) - pos):
+                    spent = True
+                    break
                 name, confidence = RECORD_TYPES.get(rt, (f"Unknown_0x{rt:02X}", "low"))
                 self.coverage.mark_classified(pos, end, f"Tag_76{trep:02X} > RecordType_{rt:02X}")
                 payload = data[pos + 5:end]
@@ -658,6 +678,8 @@ class DeterministicParser:
                     "annex_ref": "Annex 1C Appendix 7", "generation": self.generation,
                     "data_hex": payload.hex() if len(payload) <= 128 else f"{payload[:128].hex()}..."
                 })
+            if spent:
+                break       # the rest is classified below
 
         self._classify_gaps(data)
 
@@ -710,6 +732,11 @@ class DeterministicParser:
             name = f"G1_VU_{TREP_NAMES[trep]}"
             key = f"76{trep:02X}_{name}"
             body = data[msg["body_start"]:msg["body_end"]]
+            if not decode_budget.charge(
+                    decode_budget.element_cost(min(len(body), 128) + msg["sig_len"]),
+                    scope="g1_vu_messages", offset=msg["pos"],
+                    length=len(data) - msg["pos"]):
+                break       # the budget is spent: the rest is classified below
             self.coverage.mark_classified(msg["pos"], msg["body_end"], f"Tag_76{trep:02X}")
             self.results.setdefault("raw_tags", {}).setdefault(key, []).append({
                 "offset": f"0x{msg['pos']:08X}", "tag_id": f"0x76{trep:02X}",
@@ -1327,6 +1354,11 @@ class DeterministicParser:
 
             inner_tag, inner_length, hdr_size, inner_payload, inner_dtype = result
             abs_start = container_offset + pos
+            if not decode_budget.charge(
+                    decode_budget.element_cost(min(inner_length, 128)),
+                    scope="g1_vu_messages" if self.is_vu else "card_records",
+                    offset=abs_start, length=end - pos):
+                break       # the budget is spent: the container is not walked further
             self.coverage.mark_classified(
                 abs_start,
                 abs_start + hdr_size + inner_length,

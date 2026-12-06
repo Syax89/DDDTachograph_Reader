@@ -300,10 +300,10 @@ class TachoParser:
         """Report a parse that stopped decoding at the decoded-data limit.
 
         The bytes left undecoded keep their place in the file structure; the
-        file is partial and says why. A card verdict never stays "Verified":
-        the records after the stop were not decoded, so nobody checked whether
-        an EF signature covers them. It becomes "Partial (…)"; any other
-        verdict keeps its words and says that decoding stopped.
+        file is partial and says why. The verdict of a card or a vehicle unit
+        never stays "Verified": what follows the stop was not decoded, so no
+        one checked that a signature covers it. It becomes "Partial (…)"; any
+        other verdict keeps its words and says that decoding stopped.
         """
         report = budget.report() if budget is not None else None
         if not report:
@@ -315,7 +315,7 @@ class TachoParser:
         self.results.setdefault("integrity_findings", []).append({
             "severity": "error", "code": "DECODED_DATA_LIMIT", "message": reason})
         status = str(self.validation_status)
-        if self.is_vu or "decoded-data limit" in status:
+        if "decoded-data limit" in status:
             return
         if status.startswith("Verified"):
             self.validation_status = "Partial (decoding stopped at the decoded-data limit)"

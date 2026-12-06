@@ -127,8 +127,12 @@
   are not decoded and are not scanned again; the file is reported partial
   (`metadata.decoded_data_limit`, the "Decoding stopped" row of the reports,
   the integrity warnings and the command line say where it stopped). A
-  signed card that reaches the limit reads "Partial", never "Verified". Real
-  downloads stay well below the limit.
+  signed card or vehicle unit that reaches the limit never reads "Verified".
+  Every element the structural walk records is counted too, also when its tag
+  is not registered, and a vehicle-unit stream stops after 65 536
+  RecordArrays. Checking the RecordArray types of a section no longer takes
+  time proportional to the square of their number. Real downloads stay well
+  below the limit.
 - **Tag names file.** Extra tag names are read only from
   `app/all_tacho_tags.json`, no longer from an `all_tacho_tags.json` in the
   folder the program was started from.

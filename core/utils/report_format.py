@@ -198,6 +198,18 @@ def integrity_verdict(result):
     only ever returned when the whole download is cryptographically anchored
     **and** every card EF signature verified; anything else fails closed.
     """
+    verdict = _integrity_verdict(result)
+    if verdict == VERDICT_VERIFIED and (result.get("metadata") or {}).get(
+            "decoded_data_limit"):
+        # Decoding stopped at the decoded-data limit (core.utils.decode_budget):
+        # what follows the stop was not checked, so the file is verified in
+        # part only, whatever its signatures say.
+        return VERDICT_PARTIAL
+    return verdict
+
+
+def _integrity_verdict(result):
+    """:func:`integrity_verdict` before the decoded-data limit is applied."""
     meta = result.get("metadata") or {}
     integrity = str(meta.get("integrity_check") or "")
     if meta.get("parse_error") or integrity.startswith(("Error", "Invalid")):
