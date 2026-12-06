@@ -261,6 +261,49 @@ def test_the_speed_chart_has_the_note_and_the_next_view_drops_it(explorer):
     assert _notes(explorer) == []
 
 
+# ── Ctrl+C in Daily Activities (Normativa §4.3) ───────────────────────────
+
+def _copy_rows(app, count):
+    """Select the first *count* rows, press Ctrl+C; return (rows, clipboard)."""
+    tv = app.table.tv
+    chosen = tv.get_children()[:count]
+    tv.selection_set(chosen)
+    app.focus_force()
+    tv.focus_set()
+    app.update()
+    tv.event_generate("<Control-c>")
+    app.update()
+    rows = ["\t".join(str(cell) for cell in tv.item(iid, "values")) for iid in chosen]
+    return rows, app.clipboard_get()
+
+
+@pytest.mark.parametrize("count", [1, 3])
+def test_copied_561_rows_end_with_the_note(explorer, count):
+    _open_daily(explorer, _card(samples.FLEET_WEEK))
+    rows, copied = _copy_rows(explorer, count)
+    # The rows are copied as they are; the note is one more line after them.
+    assert copied == "\n".join(rows + ["Indicative only; not a legal determination."])
+
+
+def test_the_copied_note_is_in_the_interface_language(explorer):
+    from app import i18n
+    try:
+        i18n.install("it")
+        _open_daily(explorer, _card(samples.FLEET_WEEK))
+        assert reg.column_title() in explorer.table._cols
+        rows, copied = _copy_rows(explorer, 2)
+    finally:
+        i18n.install("en")
+    assert copied.split("\n") == rows + ["Risultato indicativo, non un accertamento legale."]
+
+
+def test_rows_without_a_561_cell_are_copied_alone(explorer):
+    data = samples.vehicle_unit(_mock("mock_g2_vu.ddd"), samples.FLEET_WEEK)
+    _open_daily(explorer, data, "/tmp/esempio_veicolo.ddd")
+    rows, copied = _copy_rows(explorer, 2)
+    assert copied == "\n".join(rows)
+
+
 # ── the calibration status ────────────────────────────────────────────────
 
 @pytest.mark.parametrize(("next_date", "shown"), [

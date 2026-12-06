@@ -192,12 +192,18 @@ msgid "  ·  {percent:.2f}% of file"
 msgstr "  ·  {percent:.2f}% файла"
 
 #, python-brace-format
-msgid "  Due in {days} days"
-msgstr "  Срок через {days} дн."
+msgid "  Due in {days} day (from today)"
+msgid_plural "  Due in {days} days (from today)"
+msgstr[0] "  Срок через {days} день (считая с сегодня)"
+msgstr[1] "  Срок через {days} дня (считая с сегодня)"
+msgstr[2] "  Срок через {days} дней (считая с сегодня)"
 
 #, python-brace-format
-msgid "  EXPIRED ({days} days ago)"
-msgstr "  ПРОСРОЧЕНО ({days} дн. назад)"
+msgid "  EXPIRED ({days} day ago, as of today)"
+msgid_plural "  EXPIRED ({days} days ago, as of today)"
+msgstr[0] "  ПРОСРОЧЕНО ({days} день назад, на сегодня)"
+msgstr[1] "  ПРОСРОЧЕНО ({days} дня назад, на сегодня)"
+msgstr[2] "  ПРОСРОЧЕНО ({days} дней назад, на сегодня)"
 
 msgid "# Drivers"
 msgstr "# Водителей"

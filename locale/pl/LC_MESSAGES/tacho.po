@@ -192,12 +192,18 @@ msgid "  ·  {percent:.2f}% of file"
 msgstr "  ·  {percent:.2f}% pliku"
 
 #, python-brace-format
-msgid "  Due in {days} days"
-msgstr "  Termin za {days} dni"
+msgid "  Due in {days} day (from today)"
+msgid_plural "  Due in {days} days (from today)"
+msgstr[0] "  Termin za {days} dzień (od dziś)"
+msgstr[1] "  Termin za {days} dni (od dziś)"
+msgstr[2] "  Termin za {days} dni (od dziś)"
 
 #, python-brace-format
-msgid "  EXPIRED ({days} days ago)"
-msgstr "  PRZETERMINOWANA ({days} dni temu)"
+msgid "  EXPIRED ({days} day ago, as of today)"
+msgid_plural "  EXPIRED ({days} days ago, as of today)"
+msgstr[0] "  PRZETERMINOWANA ({days} dzień temu, na dzień dzisiejszy)"
+msgstr[1] "  PRZETERMINOWANA ({days} dni temu, na dzień dzisiejszy)"
+msgstr[2] "  PRZETERMINOWANA ({days} dni temu, na dzień dzisiejszy)"
 
 msgid "# Drivers"
 msgstr "# Kierowcy"

@@ -10,6 +10,7 @@ from a scratch file, so these tests are self-contained in a fresh checkout.
 import ast
 import gettext
 import importlib.util
+import io
 import json
 import os
 import re
@@ -99,6 +100,19 @@ def _literal_msgids():
                 and isinstance(node.args[0], ast.Constant)
                 and isinstance(node.args[0].value, str)):
             found.add(node.args[0].value)
+    return found
+
+
+def _literal_plurals():
+    """Every ``ngettext("singular", "plural", n)`` pair of literals in gui.py."""
+    tree = ast.parse(gui_source())
+    found = set()
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id == "ngettext" and len(node.args) == 3
+                and all(isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+                        for arg in node.args[:2])):
+            found.add((node.args[0].value, node.args[1].value))
     return found
 
 
@@ -352,8 +366,20 @@ def test_parse_po_handles_separators_fuzzy_and_escapes(compiler, tmp_path):
 
 @pytest.mark.parametrize("body,expected", [
     ('msgctxt "menu"\nmsgid "a"\nmsgstr "b"\n', "msgctxt"),
-    ('msgid "a"\nmsgid_plural "b"\nmsgstr "c"\n', "msgid_plural"),
-    ('msgid "a"\nmsgstr[0] "b"\n', "msgstr["),
+    ('msgid "a"\nmsgid_plural "b"\nmsgstr "c"\n', "needs 'msgstr[0]'"),
+    ('msgid "a"\nmsgstr[0] "b"\n', "without a 'msgid_plural'"),
+    ('msgid "a"\nmsgid_plural "b"\n', "no 'msgstr[0]'"),
+    ('msgid "a"\nmsgid_plural "b"\nmsgstr[0] "c"\n', "needs 2"),
+    ('msgid "a"\nmsgid_plural "b"\nmsgstr[0] "c"\nmsgstr[1] "d"\nmsgstr[2] "e"\n',
+     "needs 2"),
+    ('msgid "a"\nmsgid_plural "b"\nmsgstr[1] "c"\nmsgstr[0] "d"\n', "out of order"),
+    ('msgid "a"\nmsgid_plural "b"\nmsgstr[0] "c"\nmsgstr[1] ""\n', "untranslated"),
+    ('msgid "{n} a"\nmsgid_plural "{n} b"\nmsgstr[0] "{n} c"\nmsgstr[1] "d"\n',
+     "placeholders differ"),
+    ('msgid "a"\nmsgid_plural "{n} b"\nmsgstr[0] "{n} c"\nmsgstr[1] "{n} d"\n',
+     "placeholders differ between"),
+    ('msgid "a"\nmsgstr "b"\nmsgid_plural "c"\n', "after a 'msgstr'"),
+    ('msgid_plural "b"\nmsgstr[0] "c"\n', "without a 'msgid'"),
     ('msgid "a"\nmsgstr "b"\nmsgid "a"\nmsgstr "c"\n', "duplicate"),
     ('msgid 42\nmsgstr "b"\n', "non-string"),
     ('msgid "a"\nmsgstr ""\n', "untranslated"),
@@ -372,6 +398,52 @@ def test_compiler_rejects_broken_catalogs(compiler, tmp_path, body, expected):
 
     assert expected in str(excinfo.value)
     assert "tacho.po:" in str(excinfo.value)
+
+
+PLURAL_PO = """\
+#, python-brace-format
+msgid "{days} day ago"
+msgid_plural "{days} days ago"
+msgstr[0] "{days} dzień temu"
+msgstr[1] "{days} dni temu"
+msgstr[2] "{days} dni temu."
+"""
+
+
+def test_plural_entries_compile_with_the_languages_forms(compiler, tmp_path):
+    """A plural entry is stored the .mo way and read back through ngettext."""
+    path = _write_po(tmp_path / "pl" / "LC_MESSAGES" / "tacho.po", PLURAL_PO)
+
+    pairs = compiler.parse_po(str(path))
+
+    assert pairs == [("{days} day ago\0{days} days ago",
+                      "{days} dzień temu\0{days} dni temu\0{days} dni temu.")]
+    data, _count = compiler.build_catalog(str(path))
+    catalog = gettext.GNUTranslations(io.BytesIO(data))
+    forms = {n: catalog.ngettext("{days} day ago", "{days} days ago", n)
+             for n in (1, 2, 5, 22, 25)}
+    assert forms == {1: "{days} dzień temu", 2: "{days} dni temu",
+                     5: "{days} dni temu.", 22: "{days} dni temu", 25: "{days} dni temu."}
+
+
+def test_a_plural_entry_needs_a_language_with_a_plural_rule(compiler, tmp_path):
+    path = _write_po(tmp_path / "xx" / "LC_MESSAGES" / "tacho.po", PLURAL_PO)
+
+    with pytest.raises(compiler.CatalogError, match="no Plural-Forms"):
+        compiler.parse_po(str(path))
+
+
+def test_every_plural_rule_is_valid_and_uses_every_form(compiler):
+    for lang, forms in compiler.PLURAL_FORMS.items():
+        rule = gettext.c2py(forms.split("plural=")[1].rstrip(";"))
+        used = {rule(n) for n in range(250)}
+        assert used == set(range(compiler.nplurals(lang))), lang
+
+
+def test_english_ngettext_picks_singular_for_one_only():
+    i18n.install("en")
+    assert [i18n.ngettext("{n} day", "{n} days", n) for n in (0, 1, 2)] == [
+        "{n} days", "{n} day", "{n} days"]
 
 
 def test_check_mode_validates_without_writing(compiler, tmp_path, monkeypatch):
@@ -470,6 +542,14 @@ def test_shipped_catalog_covers_every_msgid(compiler, code):
     for msgid in expected:
         assert pairs[msgid].strip(), f"{code}: empty translation for {msgid!r}"
         assert compiler._placeholders(pairs[msgid]) == compiler._placeholders(msgid)
+    for singular, plural in _literal_plurals():
+        key = singular + "\0" + plural
+        assert key in pairs, f"{code}: missing plural entry {singular!r}"
+        forms = pairs[key].split("\0")
+        assert len(forms) == compiler.nplurals(code), f"{code}: {singular!r}"
+        for form in forms:
+            assert form.strip(), f"{code}: empty plural form for {singular!r}"
+            assert compiler._placeholders(form) == compiler._placeholders(plural)
 
 
 @pytest.mark.parametrize("code", EXPECTED_CATALOG_CODES)
@@ -498,6 +578,12 @@ def test_compiled_catalogs_read_back_exactly_as_their_po(compiler, tmp_path):
         with open(tmp_path / code / "LC_MESSAGES" / "tacho.mo", "rb") as fh:
             catalog = gettext.GNUTranslations(fh)
         for msgid, msgstr in pairs:
+            if "\0" in msgid:  # plural: every form comes back for its numbers
+                singular, plural = msgid.split("\0")
+                forms = msgstr.split("\0")
+                got = {catalog.ngettext(singular, plural, n) for n in range(250)}
+                assert got == set(forms), f"{code}: {singular!r}"
+                continue
             assert catalog.gettext(msgid) == msgstr, f"{code}: {msgid!r}"
 
 

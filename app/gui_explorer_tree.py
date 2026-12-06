@@ -527,9 +527,12 @@ class TreeMixin:
         # "N/A" filter _build_driver_summary already applies to the other fields.
         if not is_vu and any(v and v != "N/A" for v in drv.values()):
             cols, rows = self._build_driver_summary(data)
+            # Its SIGNATURES block ("EF verification") is a signature result:
+            # the scope note goes with it, and only with it (Normativa §4.2).
+            efv = data.get("ef_signature_verification") or {}
             self._auto_select_iid = self._add_section(
                 "", _("Driver / Cardholder"), cols, rows, summary=True,
-                icon="driver")
+                icon="driver", note=_(SCOPE_NOTE) if efv.get("summary") else "")
 
         if is_vu:
             try:
