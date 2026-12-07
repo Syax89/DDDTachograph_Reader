@@ -2779,7 +2779,7 @@ msgid "When the card was not inserted, or days are missing, the program never as
 msgstr "Pokud karta nebyla vložena nebo chybějí dny, program nikdy nepředpokládá řízení: tato období mohou pouze způsobit, že výsledek bude „K ověření“."
 
 msgid "Vehicle-unit downloads."
-msgstr "Stažení z jednotky vozidla."
+msgstr "Stažení z palubní jednotky."
 
 msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
 msgstr "Neanalyzují se: jejich data patří k vozidlu a jeho zdířkám pro karty, nikoli k jednomu řidiči."
@@ -2877,7 +2877,7 @@ msgid "weekly rests over two weeks"
 msgstr "týdenní odpočinky za dva týdny"
 
 msgid "Break after 4h30 of driving"
-msgstr "Přestávka v řízení po 4 h 30 min řízení"
+msgstr "Přestávka po 4 h 30 min řízení"
 
 msgid "Daily driving time"
 msgstr "Denní doba řízení"

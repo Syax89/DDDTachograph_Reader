@@ -1503,7 +1503,7 @@ msgid "Control Card Application Identification"
 msgstr "Identifikazzjoni tal-applikazzjoni tal-karta tal-kontroll"
 
 msgid "Workshop Card Application Identification"
-msgstr "Identifikazzjoni tal-applikazzjoni tal-karta tal-workshop"
+msgstr "Identifikazzjoni tal-applikazzjoni tal-karta tal-garaxx"
 
 msgid "Controlled Vehicle Plate"
 msgstr "Pjanċa tal-vettura kkontrollata"
@@ -2389,7 +2389,7 @@ msgid "Close"
 msgstr "Agħlaq"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Rikonoxximenti: it-tqassim tal-oqsma u l-verifiki kriptografiċi jsegwu r-Regolament (UE) Nru 165/2014, r-Regolament (UE) 2016/799 (Anness 1C), ir-Regolament (KEE) 3821/85 (Anness 1B) u r-Regolamenti (UE) 2021/1228 u 2023/980."
+msgstr "Rikonoxximenti: it-tqassim tal-oqsma u l-verifiki kriptografiċi jsegwu r-Regolament (UE) Nru 165/2014, ir-Regolament tal-Kummissjoni (UE) 2016/799 (Anness 1C), ir-Regolament (KEE) 3821/85 (Anness 1B) u r-Regolamenti (UE) 2021/1228 u 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader fuq GitHub"
@@ -2489,13 +2489,13 @@ msgid "Detailed speed"
 msgstr "Veloċità dettaljata"
 
 msgid "Technical data"
-msgstr "Data teknika"
+msgstr "Dejta teknika"
 
 msgid "Card download"
 msgstr "Tniżżil tal-karta"
 
 msgid "Sensor data"
-msgstr "Data tas-sensur"
+msgstr "Dejta tas-sensur"
 
 msgid "Download interface version"
 msgstr "Verżjoni tal-interfaċċja tat-tniżżil"
@@ -2571,13 +2571,13 @@ msgstr "L-ebda rekord: dan l-array huwa vojt u fih biss l-intestatura tiegħu."
 
 
 msgid "No data: this part only marks the end of the sensor download."
-msgstr "L-ebda data: din il-parti timmarka biss it-tmiem tat-tniżżil tas-sensur."
+msgstr "L-ebda dejta: din il-parti timmarka biss it-tmiem tat-tniżżil tas-sensur."
 
 msgid "Non-standard header: vehicle unit card download marker"
 msgstr "Intestatura mhux standard: marker tat-tniżżil tal-karta tal-VU"
 
 msgid "Not standard: the file starts with the vehicle unit's card download marker (76 06) instead of the card's first file. The card data are intact, but some programs may not open this file."
-msgstr "Mhux standard: il-fajl jibda bil-marker tat-tniżżil tal-karta tal-unità tal-vettura (76 06) minflok bl-ewwel fajl tal-karta. Id-data tal-karta hija intatta, iżda xi programmi jistgħu ma jiftħux dan il-fajl."
+msgstr "Mhux standard: il-fajl jibda bil-marker tat-tniżżil tal-karta tal-unità tal-vettura (76 06) minflok bl-ewwel fajl tal-karta. Id-dejta tal-karta hija intatta, iżda xi programmi jistgħu ma jiftħux dan il-fajl."
 
 msgid "No records: every slot holds the empty value the regulation defines (nothing was recorded)."
 msgstr "L-ebda rekord: il-postijiet kollha fihom il-valur vojt li jiddefinixxi r-regolament (xejn ma ġie rreġistrat)."
@@ -2592,7 +2592,7 @@ msgid "What it means"
 msgstr "Xi jfisser"
 
 msgid "Signed data"
-msgstr "Data ffirmata"
+msgstr "Dejta ffirmata"
 
 msgid "Algorithm"
 msgstr "Algoritmu"
@@ -2622,13 +2622,13 @@ msgid "not verified"
 msgstr "mhux ivverifikat"
 
 msgid "The signed data have not been changed since they were signed."
-msgstr "Id-data ffirmata ma nbidlitx minn meta ġiet iffirmata."
+msgstr "Id-dejta ffirmata ma nbidlitx minn meta ġiet iffirmata."
 
 msgid "The signed data were changed after signing, or the signature is damaged."
-msgstr "Id-data ffirmata nbidlet wara l-firma, jew il-firma hija bil-ħsara."
+msgstr "Id-dejta ffirmata nbidlet wara l-firma, jew il-firma hija bil-ħsara."
 
 msgid "The regulation leaves this file out of the signed card data, so its signature is not part of the integrity check."
-msgstr "Ir-regolament jeskludi dan il-fajl mid-data ffirmata tal-karta, għalhekk il-firma tiegħu mhix parti mill-kontroll tal-integrità."
+msgstr "Ir-regolament jeskludi dan il-fajl mid-dejta ffirmata tal-karta, għalhekk il-firma tiegħu mhix parti mill-kontroll tal-integrità."
 
 msgid "No key was available to check this signature."
 msgstr "Ma kienet disponibbli l-ebda ċavetta biex tiġi kkontrollata din il-firma."
@@ -2652,13 +2652,13 @@ msgid "Technical details:"
 msgstr "Dettalji tekniċi:"
 
 msgid "Part of the file could not be read or is missing. The data shown may be incomplete."
-msgstr "Parti mill-fajl ma setgħetx tinqara jew nieqsa. Id-data murija tista' tkun mhux kompluta."
+msgstr "Parti mill-fajl ma setgħetx tinqara jew nieqsa. Id-dejta murija tista' tkun mhux kompluta."
 
 msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
-msgstr "Xi data ma taqbilx mal-firma diġitali tagħha: setgħet inbidlet jew saritilha l-ħsara wara t-tniżżil, jew dan il-programm jista' ma jittrattahiex sew. Tistrieħx fuqha mingħajr ma tiċċekkja t-tniżżil oriġinali."
+msgstr "Xi dejta ma taqbilx mal-firma diġitali tagħha: setgħet inbidlet jew saritilha l-ħsara wara t-tniżżil, jew dan il-programm jista' ma jittrattahiex sew. Tistrieħx fuqha mingħajr ma tiċċekkja t-tniżżil oriġinali."
 
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
-msgstr "Xi firem diġitali ma setgħux jiġu ċċekkjati, għalhekk dan il-programm ma jistax jikkonferma li d-data hija awtentika."
+msgstr "Xi firem diġitali ma setgħux jiġu ċċekkjati, għalhekk dan il-programm ma jistax jikkonferma li d-dejta hija awtentika."
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
 msgstr "Dan huwa kontroll tekniku magħmul minn dan il-programm, mhux verifika uffiċjali jew legali. Ir-revoka taċ-ċertifikati mhix iċċekkjata."
@@ -2709,10 +2709,10 @@ msgid "The texts in the exported file are in English."
 msgstr "It-testi fil-fajl esportat huma bl-Ingliż."
 
 msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
-msgstr "Mhux softwer uffiċjali ta' kontroll: dak li jintwera hawn m'għandu l-ebda valur legali. Ir-referenza hija d-download oriġinali .ddd."
+msgstr "Mhux softwer uffiċjali ta' kontroll: dak li jintwera hawn m'għandu l-ebda valur legali. Ir-referenza hija t-tniżżil oriġinali .ddd."
 
 msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
-msgstr "Analiżi indikattiva tad-data rreġistrata mit-takografu biss; mhix determinazzjoni legali u mhix softwer uffiċjali ta' kontroll. Xi dispożizzjonijiet tar-Regolament (KE) Nru 561/2006 mhumiex ivvalutati, u perijodi mhux irreġistrati jistgħu jagħmlu riżultat indeterminat."
+msgstr "Analiżi indikattiva tad-dejta rreġistrata mit-takografu biss; mhix determinazzjoni legali u mhix softwer uffiċjali ta' kontroll. Xi dispożizzjonijiet tar-Regolament (KE) Nru 561/2006 mhumiex ivvalutati, u perijodi mhux irreġistrati jistgħu jagħmlu riżultat indeterminat."
 
 msgid "Two drivers (crew mode)."
 msgstr "Żewġ sewwieqa (multi-manning)."
@@ -2745,7 +2745,7 @@ msgid "The card does not record where a rest was taken: whether a regular weekly
 msgstr "Il-karta ma tirreġistrax fejn ittieħed perijodu ta' mistrieħ: jekk perijodu regolari ta' mistrieħ ta' kull ġimgħa, jew wieħed ta' aktar minn 45 h meħud bħala kumpens, inqatax barra mill-vettura, u jekk is-sewwieq setax jirritorna kull erba' ġimgħat fiċ-ċentru operazzjonali tal-impjegatur jew id-dar."
 
 msgid "Ferry and train."
-msgstr "Bastiment u ferrovija."
+msgstr "Lanċa u ferrovija."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
 msgstr "L-aċċess għal kabina tal-irqad, sodda jew couchette, u l-kundizzjonijiet għal perijodu regolari ta' mistrieħ ta' kull ġimgħa abbord, mhumiex irreġistrati. Il-perijodi ta' mistrieħ madwar qsim irreġistrat huma vvalutati kemm bl-interruzzjonijiet permessi (mhux aktar minn tnejn, 1 h b'kollox) kif ukoll mingħajrhom."
@@ -2760,7 +2760,7 @@ msgid "Exceptional departures."
 msgstr "Tbegħid eċċezzjonali."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
-msgstr "Il-qbiż tal-limiti biex jintlaħaq post ta' waqfien addatt, jew sa 1 h / 2 h biex wieħed jasal id-dar jew fiċ-ċentru operazzjonali, jeħtieġ raġuni miktuba bl-idejn; il-karta ma żżommhiex."
+msgstr "Il-qbiż tal-limiti biex jintlaħaq post ta' waqfien adattat, jew sa 1 h / 2 h biex wieħed jasal id-dar jew fiċ-ċentru operazzjonali, jeħtieġ raġuni miktuba bl-idejn; il-karta ma żżommhiex."
 
 msgid "Exemptions and out-of-scope driving (OUT)."
 msgstr "Eċċezzjonijiet u sewqan barra mill-kamp ta' applikazzjoni (OUT)."
@@ -2781,10 +2781,10 @@ msgid "When the card was not inserted, or days are missing, the program never as
 msgstr "Meta l-karta ma kinitx imdaħħla, jew ikun hemm jiem nieqsa, il-programm qatt ma jassumi sewqan: dawk il-perijodi jistgħu biss jagħmlu riżultat “Għall-verifika”."
 
 msgid "Vehicle-unit downloads."
-msgstr "Downloads tal-unità tal-vettura."
+msgstr "Tniżżil tal-unità tal-vettura."
 
 msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
-msgstr "Mhumiex analizzati: id-data tagħhom tappartjeni lil vettura u lis-slots tal-karti tagħha, mhux lil sewwieq wieħed."
+msgstr "Mhumiex analizzati: id-dejta tagħhom tappartjeni lil vettura u lis-slots tal-karti tagħha, mhux lil sewwieq wieħed."
 
 msgid "Week and time zone."
 msgstr "Ġimgħa u żona tal-ħin."
@@ -2806,7 +2806,7 @@ msgid "What is not assessed ›"
 msgstr "X'mhuwiex ivvalutat ›"
 
 msgid "Data incomplete"
-msgstr "Data mhux kompluta"
+msgstr "Dejta mhux kompluta"
 
 msgid "Not all signatures checked"
 msgstr "Mhux il-firem kollha ċċekkjati"
@@ -2948,13 +2948,13 @@ msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly r
 msgstr "Perijodi ta' mistrieħ ta' kull ġimgħa fil-ġimagħtejn: {measured}. Meħtieġ: żewġ perijodi regolari ta' mistrieħ ta' kull ġimgħa, jew wieħed regolari u wieħed imnaqqas ta' mill-inqas 24 siegħa."
 
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix mdaħħla, jew ġranet nieqsa). Jekk is-sewwieq strieħ f'dak il-ħin, ir-regola hija osservata; inkella le. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
+msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix imdaħħla, jew ġranet nieqsa). Jekk is-sewwieq strieħ f'dak il-ħin, ir-regola hija osservata; inkella le. Id-dejta tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
 
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix mdaħħla, jew ġranet nieqsa). Jekk is-sewwieq strieħ f'dak il-ħin, il-mistrieħ huwa biżżejjed; inkella le. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
+msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix imdaħħla, jew ġranet nieqsa). Jekk is-sewwieq strieħ f'dak il-ħin, il-mistrieħ huwa biżżejjed; inkella le. Id-dejta tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
 
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
-msgstr "Ir-riżultat jiddependi minn kif jinqraw {duration} mingħajr reġistrazzjonijiet: jekk jinqraw bħala mistrieħ, jagħtu dan ir-riżultat; jekk jinqraw bħala attività oħra, le. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra."
+msgstr "Ir-riżultat jiddependi minn kif jinqraw {duration} mingħajr reġistrazzjonijiet: jekk jinqraw bħala mistrieħ, jagħtu dan ir-riżultat; jekk jinqraw bħala attività oħra, le. Id-dejta tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra."
 
 msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
 msgstr "F'dan il-perijodu ġie rreġistrat sewqan ma' sewwieq ieħor (multi-manning). Ir-regoli għal żewġ sewwieqa mhumiex ivvalutati minn dan il-programm: ivverifika r-riżultat skont dawk ir-regoli."
@@ -2978,7 +2978,7 @@ msgid "In a single occasional passenger service the weekly rest may be postponed
 msgstr "F'servizz okkażjonali wieħed tal-passiġġieri, il-perijodu ta' mistrieħ ta' kull ġimgħa jista' jiġi pospost sa 12-il perijodu konsekuttiv ta' 24 siegħa wara perijodu regolari ta' mistrieħ ta' kull ġimgħa, b'kundizzjonijiet li l-karta ma tirreġistrahomx."
 
 msgid "Driving and rest times are analysed only for driver-card downloads."
-msgstr "Il-ħinijiet tas-sewqan u tal-mistrieħ jiġu analizzati biss għal downloads tal-karta tas-sewwieq."
+msgstr "Il-ħinijiet tas-sewqan u tal-mistrieħ jiġu analizzati biss għat-tniżżil tal-karta tas-sewwieq."
 
 msgid "Transport type:"
 msgstr "Tip ta' trasport:"
@@ -3005,7 +3005,7 @@ msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The ta
 msgstr "Il-ġimgħa tmur mit-Tnejn 00:00 sal-Ħadd 24:00 f'din iż-żona tal-ħin. It-takografu jirreġistra f'UTC u r-Regolament ma jindikax żona tal-ħin: riżultat qrib il-bidu jew it-tmiem ta' ġimgħa jista' jkun differenti."
 
 msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
-msgstr "“{name}” mhijiex żona tal-ħin li l-analiżi taf. Agħżel waħda mil-lista, jew ikteb isem IANA bħal Europe/Rome. Il-ġimgħat għadhom jingħaddu f'{zone}."
+msgstr "“{name}” mhijiex żona tal-ħin li l-analiżi taf. Agħżel waħda mil-lista, jew ikteb isem IANA bħal Europe/Rome. Il-ġimgħat xorta waħda jingħaddu f'{zone}."
 
 msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
 msgstr "Iż-żona tal-ħin issejvjata l-aħħar darba, “{name}”, mhijiex magħrufa fuq dan il-kompjuter: il-ġimgħat jingħaddu f'UTC."
@@ -3029,19 +3029,19 @@ msgid "{minutes} min"
 msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix mdaħħla, jew ġranet nieqsa). Jekk dan il-ħin jinqara bħala mistrieħ twil wieħed, jew bħala l-ebda mistrieħ, ir-regola mhix osservata; jekk jinqara bħala żewġ perjodi ta' mistrieħ ta' kull ġimgħa mifruda b'attività qasira, tista' tkun osservata. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
+msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix imdaħħla, jew ġranet nieqsa). Jekk dan il-ħin jinqara bħala mistrieħ twil wieħed, jew bħala l-ebda mistrieħ, ir-regola mhix osservata; jekk jinqara bħala żewġ perijodi ta' mistrieħ ta' kull ġimgħa mifruda b'attività qasira, tista' tkun osservata. Id-dejta tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
 
 msgid "Legal notice"
 msgstr "Avviż legali"
 
 msgid "This program is not official control software, and what it shows has no legal value. The original .ddd download is the reference."
-msgstr "Dan il-programm mhuwiex softwer uffiċjali ta' kontroll, u dak li juri m'għandu l-ebda valur legali. Ir-referenza hija d-download oriġinali .ddd."
+msgstr "Dan il-programm mhuwiex softwer uffiċjali ta' kontroll, u dak li juri m'għandu l-ebda valur legali. Ir-referenza hija t-tniżżil oriġinali .ddd."
 
 msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
-msgstr "DDD Tachograph Reader huwa softwer b'kodiċi miftuħ. Mhuwiex softwer uffiċjali ta' kontroll, u dak li juri m'għandu l-ebda valur legali: juri dak li l-programm iddekodifika mill-fajl. Ir-referenza hija d-download oriġinali .ddd."
+msgstr "DDD Tachograph Reader huwa softwer b'kodiċi miftuħ. Mhuwiex softwer uffiċjali ta' kontroll, u dak li juri m'għandu l-ebda valur legali: juri dak li l-programm iddekodifika mill-fajl. Ir-referenza hija t-tniżżil oriġinali .ddd."
 
 msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
-msgstr "Fejn il-programm jiġġudika d-data, ir-riżultat tiegħu huwa indikattiv biss u mhuwiex determinazzjoni legali. Xi dispożizzjonijiet ma jiġux ivvalutati, u perijodi mhux irreġistrati jistgħu jagħmlu riżultat indeterminat (“Għall-verifika”)."
+msgstr "Fejn il-programm jiġġudika d-dejta, ir-riżultat tiegħu huwa indikattiv biss u mhuwiex determinazzjoni legali. Xi dispożizzjonijiet ma jiġux ivvalutati, u perijodi mhux irreġistrati jistgħu jagħmlu riżultat indeterminat (“Għall-verifika”)."
 
 msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
 msgstr "Għal kwistjonijiet legali ara t-testi uffiċjali fuq EUR-Lex: Regolament (KE) Nru 561/2006 u Regolament (UE) Nru 165/2014."
@@ -3059,7 +3059,7 @@ msgid "Periods"
 msgstr "Perijodi"
 
 msgid "Overspeeding events recorded by the unit"
-msgstr "Veloċità eċċessiva rreġistrata mill-apparat"
+msgstr "Avvenimenti ta' veloċità eċċessiva rreġistrati mill-unità"
 
 msgid "Authorised speed {speed} km/h (calibration)"
 msgstr "Veloċità awtorizzata {speed} km/h (kalibrazzjoni)"
@@ -3107,13 +3107,13 @@ msgid "The program does not assess the points below."
 msgstr "Il-programm ma jivvalutax il-punti ta' hawn taħt."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "Il-programm jivverifika l-limiti tas-sewqan u tal-mistrieħ tar-Regolament (KE) Nru 561/2006 fuq id-data rreġistrata fil-karta tas-sewwieq. Fejn wieħed mill-punti ta' hawn taħt jista' jbiddel riżultat, ir-riżultat jintwera bħala “Għall-verifika”, mhux bħala ksur."
+msgstr "Il-programm jivverifika l-limiti tas-sewqan u tal-mistrieħ tar-Regolament (KE) Nru 561/2006 fuq id-dejta rreġistrata fil-karta tas-sewwieq. Fejn wieħed mill-punti ta' hawn taħt jista' jbiddel riżultat, ir-riżultat jintwera bħala “Għall-verifika”, mhux bħala ksur."
 
 msgid "Pseudonymise personal data"
-msgstr "Agħmel id-dejta personali psewdonimizzata"
+msgstr "Psewdonimizza d-dejta personali"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "Il-fajl huwa psewdonimizzat, mhux anonimizzat: l-ismijiet, in-numri tal-karti, in-numri tar-reġistrazzjoni, il-VIN u n-numri tas-serje ġew sostitwiti b'valuri temporanji, iżda d-dati u l-attivitajiet xorta jistgħu jidentifikaw persuna."
+msgstr "Il-fajl huwa psewdonimizzat, mhux anonimizzat: l-ismijiet, in-numri tal-karti, in-numri tar-reġistrazzjoni, il-VIN u n-numri tas-serje ġew sostitwiti b'valuri sostitwenti, iżda d-dati u l-attivitajiet xorta jistgħu jidentifikaw persuna."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "L-esportazzjoni psewdonimizzata ma nkitbitx: valur personali ma setax jiġi sostitwit. L-ebda fajl ma ġie ssejvjat."
@@ -3128,4 +3128,4 @@ msgid "Test roots, not ERCA"
 msgstr "Għeruq tat-test, mhux ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix mdaħħla, jew ġranet nieqsa). Jekk dan il-ħin jinqara bħala mistrieħ, jew bħala l-ebda mistrieħ, jagħti aktar minn tliet perjodi ta' mistrieħ imnaqqas ta' kuljum bejn żewġ perjodi ta' mistrieħ ta' kull ġimgħa; jekk jinqara b'attività qasira fih, il-perjodi ta' mistrieħ ta' kuljum jaqgħu b'mod differenti u ma jkunux aktar minn tlieta. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
+msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix imdaħħla, jew ġranet nieqsa). Jekk dan il-ħin jinqara bħala mistrieħ, jew bħala l-ebda mistrieħ, jagħti aktar minn tliet perijodi ta' mistrieħ imnaqqas ta' kuljum bejn żewġ perijodi ta' mistrieħ ta' kull ġimgħa; jekk jinqara b'attività qasira fih, il-perijodi ta' mistrieħ ta' kuljum jaqgħu b'mod differenti u ma jkunux aktar minn tlieta. Id-dejta tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."

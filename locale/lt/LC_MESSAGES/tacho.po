@@ -242,7 +242,7 @@ msgid "Annex 1C"
 msgstr "Priedas 1C"
 
 msgid "Annex 1C · 2021/1228"
-msgstr "Priedas 1C · 2021/1228"
+msgstr "1C priedas · 2021/1228"
 
 msgid "App version"
 msgstr "Programos versija"
@@ -2659,7 +2659,7 @@ msgid "Some digital signatures could not be checked, so this reader cannot confi
 msgstr "Kai kurių skaitmeninių parašų nepavyko patikrinti, todėl ši programa negali patvirtinti, kad duomenys autentiški."
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Tai šios programos atliekamas techninis patikrinimas, o ne oficialus ar teisinis patvirtinimas. Sertifikatų atšaukimas netikrinamas."
+msgstr "Tai šios programos atliekamas techninis patikrinimas, o ne oficiali ar teisinė patikra. Sertifikatų atšaukimas netikrinamas."
 
 msgid "Technical detail: {detail}"
 msgstr "Techninė informacija: {detail}"
@@ -2692,7 +2692,7 @@ msgid "There is not enough memory for this file. Close other programs and try ag
 msgstr "Šiam failui nepakanka atminties. Uždarykite kitas programas ir bandykite dar kartą."
 
 msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
-msgstr "Failas atidarytas kitoje programoje arba į šį aplanką negalima rašyti. Uždarykite failą (pavyzdžiui, „Excel“) arba pasirinkite kitą aplanką ir bandykite dar kartą."
+msgstr "Failas atidarytas kitoje programoje arba į šį aplanką negalima rašyti. Uždarykite failą (pavyzdžiui, programoje „Excel“) arba pasirinkite kitą aplanką ir bandykite dar kartą."
 
 msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
 msgstr "Failo ar aplanko rasti nepavyko. Jei jis yra USB atmintinėje ar tinklo diske, patikrinkite, ar jis vis dar prijungtas."
@@ -2716,13 +2716,13 @@ msgid "Two drivers (crew mode)."
 msgstr "Du vairuotojai (darbas su porininkais)."
 
 msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "9 h kasdienio poilsio laikotarpis per 30 h ir pertraukos, daromos kitam vairuotojui vairuojant, nevertinami; darbo su porininkais laikotarpiais pertraukos, kasdienio vairavimo trukmės ir kasdienio poilsio laikotarpio rezultatai yra „Reikia patikrinti“."
+msgstr "9 val. kasdienio poilsio laikotarpis per 30 val. ir pertraukos, daromos kitam vairuotojui vairuojant, nevertinami; darbo su porininkais laikotarpiais pertraukos, kasdienio vairavimo trukmės ir kasdienio poilsio laikotarpio rezultatai yra „Reikia patikrinti“."
 
 msgid "Occasional passenger services."
 msgstr "Vienkartinės keleivių vežimo paslaugos."
 
 msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
-msgstr "Pertrauka, padalyta į dvi ne trumpesnes kaip 15 min pertraukas (iš viso 45 min), kasdienio poilsio laikotarpis per 25 h ir kassavaitinio poilsio laikotarpis, atidėtas iki 12 iš eilės einančių 24 valandų laikotarpių, priklauso nuo paslaugos rūšies, kurios kortelė neregistruoja."
+msgstr "Pertrauka, padalyta į dvi ne trumpesnes kaip 15 min. pertraukas (iš viso 45 min.), kasdienio poilsio laikotarpis per 25 val. ir kassavaitinio poilsio laikotarpis, atidėtas iki 12 iš eilės einančių 24 valandų laikotarpių, priklauso nuo paslaugos rūšies, kurios kortelė neregistruoja."
 
 msgid "Two reduced weekly rests in a row (international goods transport)."
 msgstr "Du sutrumpinti kassavaitinio poilsio laikotarpiai iš eilės (tarptautinis krovinių vežimas)."
@@ -2734,19 +2734,19 @@ msgid "Compensation of reduced weekly rests."
 msgstr "Sutrumpintų kassavaitinio poilsio laikotarpių kompensavimas."
 
 msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Netikrinama, ar kiekvienas sutrumpinimas buvo kompensuotas visas iš karto iki trečiosios paskesnės savaitės pabaigos ir prijungtas prie ne trumpesnio kaip 9 h poilsio laikotarpio."
+msgstr "Netikrinama, ar kiekvienas sutrumpinimas buvo kompensuotas visas iš karto iki trečiosios paskesnės savaitės pabaigos ir prijungtas prie ne trumpesnio kaip 9 val. poilsio laikotarpio."
 
 msgid "Where the rest is taken."
 msgstr "Kur praleidžiamas poilsio laikotarpis."
 
 msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
-msgstr "Kortelė neregistruoja, kur buvo praleistas poilsio laikotarpis: ar normalus kassavaitinio poilsio laikotarpis arba ilgesnis nei 45 h poilsio laikotarpis, skirtas kompensacijai, praleistas ne transporto priemonėje ir ar vairuotojas galėjo kas keturias savaites grįžti į darbdavio veiklos centrą arba namo."
+msgstr "Kortelė neregistruoja, kur buvo praleistas poilsio laikotarpis: ar normalus kassavaitinio poilsio laikotarpis arba ilgesnis nei 45 val. poilsio laikotarpis, skirtas kompensacijai, praleistas ne transporto priemonėje ir ar vairuotojas galėjo kas keturias savaites grįžti į darbdavio veiklos centrą arba namo."
 
 msgid "Ferry and train."
 msgstr "Keltas ir traukinys."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Prieiga prie miegamosios kajutės (kupė), gulto ar lovos ir sąlygos normaliam kassavaitinio poilsio laikotarpiui kelte ar traukinyje neregistruojamos. Poilsio laikotarpiai aplink užregistruotą kirtimą vertinami tiek su leidžiamais nutraukimais (ne daugiau kaip du, iš viso 1 h), tiek be jų."
+msgstr "Prieiga prie miegamosios kajutės (kupė), gulto ar lovos ir normalaus kassavaitinio poilsio kelte ar traukinyje sąlygos neregistruojamos. Su užregistruotu kėlimusi susiję poilsio laikotarpiai vertinami tiek su leidžiamais nutraukimais (ne daugiau kaip dviem, iš viso 1 val.), tiek be jų."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Kelionė transporto priemonei perimti."
@@ -2758,7 +2758,7 @@ msgid "Exceptional departures."
 msgstr "Išimtiniai nukrypimai."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
-msgstr "Ribų viršijimui, siekiant pasiekti sustojimui tinkamą vietą, arba iki 1 h / 2 h, siekiant grįžti namo ar į veiklos centrą, reikia ranka įrašytos priežasties; kortelėje jos nėra."
+msgstr "Ribų viršijimui, siekiant pasiekti sustojimui tinkamą vietą, arba iki 1 val. / 2 val., siekiant grįžti namo ar į veiklos centrą, reikia ranka įrašytos priežasties; kortelėje jos nėra."
 
 msgid "Exemptions and out-of-scope driving (OUT)."
 msgstr "Išimtys ir vairavimas už taikymo srities ribų (OUT)."
@@ -2776,7 +2776,7 @@ msgid "Unrecorded periods."
 msgstr "Neužregistruoti laikotarpiai."
 
 msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
-msgstr "Kai kortelė nebuvo įdėta arba trūksta dienų, programa niekada nelaiko, kad buvo vairuojama: tie laikotarpiai gali tik padaryti rezultatą „Reikia patikrinti“."
+msgstr "Kai kortelė nebuvo įdėta arba trūksta dienų, programa niekada nelaiko, kad buvo vairuojama: dėl tų laikotarpių rezultatas gali būti tik „Reikia patikrinti“."
 
 msgid "Vehicle-unit downloads."
 msgstr "Transporto priemonės bloko atsisiuntimai."
@@ -2814,7 +2814,7 @@ msgstr "Parašai patikrinti"
 
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Techninis patikrinimas, o ne oficialus patvirtinimas; sertifikatų atšaukimas netikrinamas."
+msgstr "Techninis patikrinimas, o ne oficiali patikra; sertifikatų atšaukimas netikrinamas."
 
 msgid "Reg. 561/2006"
 msgstr "Reglamentas 561/2006"
@@ -2964,19 +2964,19 @@ msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduce
 msgstr "Užregistruotas kėlimasis keltu arba traukiniu. Normalų kasdienio poilsio laikotarpį (arba sutrumpintą kassavaitinio poilsio laikotarpį), praleidžiamą kelte ar traukinyje, galima nutraukti ne daugiau kaip du kartus, iš viso 1 val., jei vairuotojas gali naudotis miegamąja kajute, gultu ar lova; normalų kassavaitinio poilsio laikotarpį – tik ne trumpesnio kaip 8 val. kėlimosi metu ir turint miegamąją kajutę. Kortelė to neregistruoja. Patikrinkite kėlimosi dokumentus."
 
 msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
-msgstr "Vykdant užsakomąjį keleivių vežimą pertrauką galima padalyti į dvi ne trumpesnes kaip 15 min. pertraukas, iš viso 45 min. (nuo 2024 m. gegužės 22 d.). Kortelė neregistruoja paslaugos rūšies: jei tai buvo tokia paslauga, pertrauka gali atitikti reikalavimus."
+msgstr "Vykdant vienkartinį keleivių vežimą pertrauką galima padalyti į dvi ne trumpesnes kaip 15 min. pertraukas, iš viso 45 min. (nuo 2024 m. gegužės 22 d.). Kortelė neregistruoja paslaugos rūšies: jei tai buvo tokia paslauga, pertrauka gali atitikti reikalavimus."
 
 msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
-msgstr "Teikiant vieną užsakomąją keleivių vežimo paslaugą, trunkančią ne mažiau kaip 6 iš eilės einančius 24 valandų laikotarpius, kasdienio poilsio laikotarpis gali būti išnaudotas per 25 valandas vietoj 24 vieną kartą (du kartus, jei paslauga trunka ne mažiau kaip 8 iš eilės einančius 24 valandų laikotarpius), jei tą dieną vairuojama ne daugiau kaip 7 val. (nuo 2024 m. gegužės 22 d.). Kortelė neregistruoja nei paslaugos rūšies, nei jos trukmės."
+msgstr "Teikiant vieną vienkartinę keleivių vežimo paslaugą, trunkančią ne mažiau kaip 6 iš eilės einančius 24 valandų laikotarpius, kasdienio poilsio laikotarpis gali būti išnaudotas per 25 valandas vietoj 24 vieną kartą (du kartus, jei paslauga trunka ne mažiau kaip 8 iš eilės einančius 24 valandų laikotarpius), jei tą dieną vairuojama ne daugiau kaip 7 val. (nuo 2024 m. gegužės 22 d.). Kortelė neregistruoja nei paslaugos rūšies, nei jos trukmės."
 
 msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
 msgstr "Vykdant tarptautinį krovinių vežimą galima iš eilės išnaudoti du sutrumpintus kassavaitinio poilsio laikotarpius, jei jie prasideda už darbdavio įsisteigimo valstybės narės ir už vairuotojo gyvenamosios vietos šalies ribų; nė vienas faile esantis keturių savaičių laikotarpis nepažeidžia keturių savaičių sąlygos. Kortelė neregistruoja nei to, kur buvo praleisti poilsio laikotarpiai, nei vežimo rūšies, o sutrumpinimų kompensavimas netikrinamas."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
-msgstr "Teikiant vieną užsakomąją keleivių vežimo paslaugą kassavaitinio poilsio laikotarpis gali būti atidėtas iki 12 iš eilės einančių 24 valandų laikotarpių po normalaus kassavaitinio poilsio laikotarpio, laikantis sąlygų, kurių kortelė neregistruoja."
+msgstr "Teikiant vieną vienkartinę keleivių vežimo paslaugą kassavaitinio poilsio laikotarpis gali būti atidėtas iki 12 iš eilės einančių 24 valandų laikotarpių po normalaus kassavaitinio poilsio laikotarpio, laikantis sąlygų, kurių kortelė neregistruoja."
 
 msgid "Driving and rest times are analysed only for driver-card downloads."
-msgstr "Vairavimo ir poilsio laikas analizuojamas tik vairuotojo kortelės atsisiuntimams."
+msgstr "Vairavimo ir poilsio laikas analizuojamas tik iš vairuotojo kortelės atsisiųstiems duomenims."
 
 msgid "Transport type:"
 msgstr "Vežimo rūšis:"
@@ -2997,22 +2997,22 @@ msgid "UTC (tachograph time)"
 msgstr "UTC (tachografo laikas)"
 
 msgid "Weeks in:"
-msgstr "Savaitės juostoje:"
+msgstr "Savaitės laiko juostoje:"
 
 msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
 msgstr "Savaitė trunka nuo pirmadienio 00:00 iki sekmadienio 24:00 šioje laiko juostoje. Tachografas registruoja UTC laiku, o reglamente laiko juosta nenurodyta: rezultatas savaitės pradžioje ar pabaigoje gali skirtis."
 
 msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
-msgstr "„{name}“ nėra laiko juosta, kurią žino analizė. Pasirinkite juostą iš sąrašo arba įrašykite IANA pavadinimą, pavyzdžiui, Europe/Rome. Savaitės toliau skaičiuojamos {zone} laiku."
+msgstr "„{name}“ nėra laiko juosta, kurią žino analizė. Pasirinkite laiko juostą iš sąrašo arba įrašykite IANA pavadinimą, pavyzdžiui, Europe/Rome. Savaitės toliau skaičiuojamos laiko juostoje {zone}."
 
 msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
 msgstr "Paskutinį kartą išsaugota laiko juosta „{name}“ šiame kompiuteryje nežinoma: savaitės skaičiuojamos UTC laiku."
 
 msgid "Weeks counted in {zone}."
-msgstr "Savaitės skaičiuotos {zone} laiku."
+msgstr "Savaitės skaičiuojamos laiko juostoje {zone}."
 
 msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
-msgstr "Savaitės skaičiuotos {zone} laiku. Savaitinių rezultatų datos yra tos savaitės datos; kitos datos ir laikai nurodyti UTC."
+msgstr "Savaitės skaičiuojamos laiko juostoje {zone}. Savaitinių rezultatų datos yra tos savaitės datos; kitos datos ir laikai nurodyti UTC."
 
 msgid "{start} → {end} ({zone})"
 msgstr "{start} → {end} ({zone})"
@@ -3039,7 +3039,7 @@ msgid "DDD Tachograph Reader is open-source software. It is not official control
 msgstr "DDD Tachograph Reader yra atvirojo kodo programinė įranga. Tai nėra oficiali kontrolės programinė įranga, o tai, ką ji rodo, neturi teisinės galios: ji rodo, ką programa iškodavo iš failo. Atskaitos šaltinis yra originalus .ddd atsisiuntimas."
 
 msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
-msgstr "Kai programa vertina duomenis, jos rezultatas yra tik orientacinis ir nėra teisinis sprendimas. Kai kurios nuostatos nevertinamos, o neužregistruoti laikotarpiai gali padaryti rezultatą neapibrėžtą („Reikia patikrinti“)."
+msgstr "Kai programa vertina duomenis, jos rezultatas yra tik orientacinis ir nėra teisinis sprendimas. Kai kurios nuostatos nevertinamos, o dėl neužregistruotų laikotarpių rezultatas gali būti neapibrėžtas („Reikia patikrinti“)."
 
 msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
 msgstr "Teisiniais klausimais žr. oficialius tekstus EUR-Lex: Reglamentas (EB) Nr. 561/2006 ir Reglamentas (ES) Nr. 165/2014."
@@ -3111,7 +3111,7 @@ msgid "Pseudonymise personal data"
 msgstr "Pseudonimizuoti asmens duomenis"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "Failas pseudonimizuotas, o ne anonimizuotas: vardai, kortelių numeriai, valstybiniai numeriai, VIN ir serijos numeriai pakeisti žymenimis, tačiau datos ir veiklos vis dar gali identifikuoti asmenį."
+msgstr "Failas pseudonimizuotas, o ne anonimizuotas: vardai, pavardės ir pavadinimai, kortelių numeriai, valstybiniai numeriai, VIN ir serijos numeriai pakeisti pakaitalais, tačiau datos ir veikla vis dar gali leisti identifikuoti asmenį."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Pseudonimizuotas eksportas neįrašytas: nepavyko pakeisti vienos asmeninės reikšmės. Joks failas neįrašytas."

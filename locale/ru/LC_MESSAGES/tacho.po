@@ -1495,7 +1495,7 @@ msgid "Application Identification"
 msgstr "Идентификация приложения"
 
 msgid "Company Card Application Identification"
-msgstr "Идентификация приложения карты предприятия"
+msgstr "Идентификация приложения карты компании"
 
 msgid "Control Card Application Identification"
 msgstr "Идентификация приложения контрольной карты"
@@ -2387,7 +2387,7 @@ msgid "Close"
 msgstr "Закрыть"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Благодарности: раскладка полей и криптографические проверки соответствуют Регламенту (ЕС) № 165/2014, Регламенту (ЕС) 2016/799 (приложение 1C), Регламенту (ЕЭС) 3821/85 (приложение 1B) и Регламентам (ЕС) 2021/1228 и 2023/980."
+msgstr "Источники: раскладка полей и криптографические проверки соответствуют Регламенту (ЕС) № 165/2014, Регламенту (ЕС) 2016/799 (приложение 1C), Регламенту (ЕЭС) 3821/85 (приложение 1B) и Регламентам (ЕС) 2021/1228 и 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader на GitHub"
@@ -2475,7 +2475,7 @@ msgid "Signature"
 msgstr "Подпись"
 
 msgid "{count} units · {length} bytes"
-msgstr "{count} блоков · {length} байт"
+msgstr "Блоков: {count} · {length} байт"
 
 msgid "Bytes"
 msgstr "Байты"
@@ -2698,7 +2698,7 @@ msgid "The file or folder could not be found. If it is on a USB key or a network
 msgstr "Не удалось найти файл или папку. Если они на USB-накопителе или сетевом диске, проверьте, что он по-прежнему подключён."
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
-msgstr "Файл пуст. Возможно, выгрузка не завершилась: выгрузите его заново с карты или из бортового блока."
+msgstr "Файл пуст. Возможно, выгрузка не завершилась: выгрузите его заново с карты или с бортового устройства."
 
 msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
 msgstr "Раздел «{section}» содержит первые {exported} из {available} строк (ограничение программы для {kind})."
@@ -2758,13 +2758,13 @@ msgid "Exceptional departures."
 msgstr "Исключительные отступления."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
-msgstr "Превышение пределов, чтобы добраться до подходящего места стоянки, или до 1 ч / 2 ч, чтобы вернуться домой или в операционный центр, требует причины, записанной от руки; карта её не содержит."
+msgstr "Превышение пределов, чтобы добраться до подходящего места стоянки, или до 1 ч / 2 ч, чтобы вернуться домой или в операционный центр, требует указания причины от руки; карта её не содержит."
 
 msgid "Exemptions and out-of-scope driving (OUT)."
 msgstr "Исключения и вождение вне области действия (OUT)."
 
 msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
-msgstr "Национальные исключения и исключения по ст. 13–14 не оцениваются. Вождение, записанное как OUT, никогда не засчитывается как время управления; неизвестно, было ли это другой работой или свободным временем."
+msgstr "Национальные исключения и исключения по ст. 13–14 не оцениваются. Вождение, записанное как OUT, никогда не засчитывается как время вождения; неизвестно, было ли это другой работой или свободным временем."
 
 msgid "Working time."
 msgstr "Рабочее время."
@@ -2940,7 +2940,7 @@ msgid "Recorded: {measured}. Limit: {limit}."
 msgstr "Записано: {measured}. Предел: {limit}."
 
 msgid "Longest rest in the window: {measured}. Minimum: {limit}."
-msgstr "Самый длинный отдых в окне: {measured}. Минимум: {limit}."
+msgstr "Самый длинный отдых в периоде: {measured}. Минимум: {limit}."
 
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Еженедельные отдыхи за две недели: {measured}. Требуется: два регулярных еженедельных отдыха или один регулярный и один сокращённый продолжительностью не менее 24 часов."
@@ -2976,7 +2976,7 @@ msgid "In a single occasional passenger service the weekly rest may be postponed
 msgstr "В рамках одной нерегулярной пассажирской перевозки еженедельный отдых может быть отложен на срок до 12 последовательных 24-часовых периодов после регулярного еженедельного отдыха при условиях, которые карта не записывает."
 
 msgid "Driving and rest times are analysed only for driver-card downloads."
-msgstr "Время вождения и отдыха анализируется только для загрузок с карты водителя."
+msgstr "Время вождения и отдыха анализируется только для выгрузок с карты водителя."
 
 msgid "Transport type:"
 msgstr "Вид перевозки:"

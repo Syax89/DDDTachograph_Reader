@@ -242,7 +242,7 @@ msgid "Annex 1C"
 msgstr "Pielikums 1C"
 
 msgid "Annex 1C · 2021/1228"
-msgstr "Pielikums 1C · 2021/1228"
+msgstr "1.C pielikums · 2021/1228"
 
 msgid "App version"
 msgstr "Lietotnes versija"
@@ -2698,7 +2698,7 @@ msgid "The file or folder could not be found. If it is on a USB key or a network
 msgstr "Failu vai mapi neizdevās atrast. Ja tā atrodas USB zibatmiņā vai tīkla diskā, pārbaudiet, vai tas joprojām ir pievienots."
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
-msgstr "Fails ir tukšs. Lejupielāde, iespējams, netika pabeigta: lejupielādējiet to vēlreiz no kartes vai transportlīdzekļa bloka."
+msgstr "Fails ir tukšs. Lejupielāde, iespējams, netika pabeigta: lejupielādējiet to vēlreiz no kartes vai transportlīdzekļa vienības."
 
 msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
 msgstr "Sadaļā “{section}” ir pirmās {exported} no {available} rindām (programmas ierobežojums formātam {kind})."
@@ -2746,7 +2746,7 @@ msgid "Ferry and train."
 msgstr "Prāmis un vilciens."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Piekļuve guļamvagonam, guļasvietai vai kušetei un nosacījumi regulārajam iknedēļas atpūtas laikposmam prāmī vai vilcienā netiek reģistrēti. Atpūtas laikposmi ap reģistrētu šķērsošanu tiek vērtēti gan ņemot vērā atļautās pārtraukšanas (ne vairāk kā divas, kopā 1 h), gan neņemot tās vērā."
+msgstr "Piekļuve guļamvagonam, guļasvietai vai kušetei un nosacījumi regulārajam iknedēļas atpūtas laikposmam prāmī vai vilcienā netiek reģistrēti. Atpūtas laikposmi ap reģistrētu šķērsošanu tiek vērtēti gan ņemot vērā atļautos pārtraukumus (ne vairāk kā divus, kopā 1 h), gan neņemot tos vērā."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Brauciens, lai pārņemtu transportlīdzekli."
@@ -2779,7 +2779,7 @@ msgid "When the card was not inserted, or days are missing, the program never as
 msgstr "Kad karte nebija ievietota vai trūkst dienu, programma nekad nepieņem, ka notikusi braukšana: šie laikposmi var tikai padarīt rezultātu par „Jāpārbauda”."
 
 msgid "Vehicle-unit downloads."
-msgstr "Transportlīdzekļa bloka lejupielādes."
+msgstr "Transportlīdzekļa vienības lejupielādes."
 
 msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
 msgstr "Tās netiek analizētas: to dati attiecas uz transportlīdzekli un tā karšu slotiem, nevis uz vienu vadītāju."
@@ -2976,7 +2976,7 @@ msgid "In a single occasional passenger service the weekly rest may be postponed
 msgstr "Vienā neregulārā pasažieru pārvadājumā iknedēļas atpūtas laikposmu var atlikt līdz 12 secīgiem 24 stundu laikposmiem pēc regulārā iknedēļas atpūtas laikposma, ievērojot nosacījumus, ko karte nereģistrē."
 
 msgid "Driving and rest times are analysed only for driver-card downloads."
-msgstr "Transportlīdzekļa vadīšanas un atpūtas laiki tiek analizēti tikai vadītāja kartes lejupielādēm."
+msgstr "Transportlīdzekļa vadīšanas un atpūtas laiki tiek analizēti tikai no vadītāja kartes lejupielādētajiem datiem."
 
 msgid "Transport type:"
 msgstr "Pārvadājuma veids:"
@@ -2997,22 +2997,22 @@ msgid "UTC (tachograph time)"
 msgstr "UTC (tahogrāfa laiks)"
 
 msgid "Weeks in:"
-msgstr "Nedēļas joslā:"
+msgstr "Nedēļas laika joslā:"
 
 msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
 msgstr "Nedēļa ilgst no pirmdienas 00:00 līdz svētdienai 24:00 šajā laika joslā. Tahogrāfs reģistrē UTC laiku, un regula nenosaka laika joslu: rezultāts nedēļas sākuma vai beigu tuvumā var atšķirties."
 
 msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
-msgstr "“{name}” nav laika josla, ko analīze zina. Izvēlieties joslu no saraksta vai ierakstiet IANA nosaukumu, piemēram, Europe/Rome. Nedēļas joprojām tiek skaitītas joslā {zone}."
+msgstr "“{name}” nav laika josla, ko analīze zina. Izvēlieties laika joslu no saraksta vai ierakstiet IANA nosaukumu, piemēram, Europe/Rome. Nedēļas joprojām tiek skaitītas laika joslā {zone}."
 
 msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
 msgstr "Pēdējo reizi saglabātā laika josla “{name}” šajā datorā nav zināma: nedēļas tiek skaitītas UTC laikā."
 
 msgid "Weeks counted in {zone}."
-msgstr "Nedēļas skaitītas joslā {zone}."
+msgstr "Nedēļas skaitītas laika joslā {zone}."
 
 msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
-msgstr "Nedēļas skaitītas joslā {zone}. Nedēļas rezultātu datumi ir attiecīgās nedēļas datumi; pārējie datumi un laiki ir UTC."
+msgstr "Nedēļas skaitītas laika joslā {zone}. Nedēļas rezultātu datumi ir attiecīgās nedēļas datumi; pārējie datumi un laiki ir UTC."
 
 msgid "{start} → {end} ({zone})"
 msgstr "{start} → {end} ({zone})"
@@ -3039,7 +3039,7 @@ msgid "DDD Tachograph Reader is open-source software. It is not official control
 msgstr "DDD Tachograph Reader ir atvērtā pirmkoda programmatūra. Tā nav oficiāla kontroles programmatūra, un tās attēlotajam nav juridiska spēka: tā parāda, ko programma ir atkodējusi no faila. Atsauces avots ir oriģinālā .ddd lejupielāde."
 
 msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
-msgstr "Kur programma vērtē datus, tās rezultāts ir tikai indikatīvs un nav juridisks lēmums. Daži noteikumi netiek vērtēti, un neierakstīti laikposmi var padarīt rezultātu nenoteiktu („Jāpārbauda”)."
+msgstr "Gadījumos, kad programma vērtē datus, tās rezultāts ir tikai indikatīvs un nav juridisks lēmums. Daži noteikumi netiek vērtēti, un nereģistrēti laikposmi var padarīt rezultātu nenoteiktu („Jāpārbauda”)."
 
 msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
 msgstr "Juridiskos jautājumos skatiet oficiālos tekstus EUR-Lex: Regula (EK) Nr. 561/2006 un Regula (ES) Nr. 165/2014."
@@ -3111,7 +3111,7 @@ msgid "Pseudonymise personal data"
 msgstr "Pseidonimizēt personas datus"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "Fails ir pseidonimizēts, nevis anonimizēts: vārdi, karšu numuri, numurzīmes, VIN un sērijas numuri ir aizstāti ar vietturiem, taču datumi un darbības joprojām var identificēt personu."
+msgstr "Fails ir pseidonimizēts, nevis anonimizēts: vārdi un nosaukumi, karšu numuri, numurzīmes, VIN un sērijas numuri ir aizstāti ar vietturiem, taču pēc datumiem un darbībām joprojām var identificēt personu."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Pseidonimizētais eksports netika ierakstīts: vienu personas vērtību neizdevās aizstāt. Neviens fails netika saglabāts."

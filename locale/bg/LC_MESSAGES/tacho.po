@@ -1499,7 +1499,7 @@ msgid "Control Card Application Identification"
 msgstr "Идентификация на приложението на контролната карта"
 
 msgid "Workshop Card Application Identification"
-msgstr "Идентификация на приложението на картата на работилница"
+msgstr "Идентификация на приложението на сервизната карта"
 
 msgid "Controlled Vehicle Plate"
 msgstr "Регистрационен номер на провереното превозно средство"
@@ -2385,7 +2385,7 @@ msgid "Close"
 msgstr "Затвори"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Заслуги: оформлението на полетата и криптографските проверки следват Регламент (ЕС) № 165/2014, Регламент (ЕС) 2016/799 (приложение 1C), Регламент (ЕИО) 3821/85 (приложение 1B) и Регламенти (ЕС) 2021/1228 и 2023/980."
+msgstr "Източници: оформлението на полетата и криптографските проверки следват Регламент (ЕС) № 165/2014, Регламент (ЕС) 2016/799 (приложение 1C), Регламент (ЕИО) 3821/85 (приложение 1B) и Регламенти (ЕС) 2021/1228 и 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader в GitHub"
@@ -2615,7 +2615,7 @@ msgid "European root (ERCA)"
 msgstr "Европейски корен (ERCA)"
 
 msgid "not verified"
-msgstr "непроверен"
+msgstr "непроверено"
 
 msgid "The signed data have not been changed since they were signed."
 msgstr "Подписаните данни не са променяни след подписването им."
@@ -2657,7 +2657,7 @@ msgid "Some digital signatures could not be checked, so this reader cannot confi
 msgstr "Някои цифрови подписи не можаха да бъдат проверени, затова тази програма не може да потвърди, че данните са автентични."
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Това е техническа проверка, извършена от тази програма, а не официална или правна проверка. Отменянето на сертификати не се проверява."
+msgstr "Това е техническа проверка, извършена от тази програма, а не официална или правна проверка. Оттеглянето на сертификати не се проверява."
 
 msgid "Technical detail: {detail}"
 msgstr "Технически подробности: {detail}"
@@ -2693,7 +2693,7 @@ msgid "The file is open in another program, or this folder cannot be written to.
 msgstr "Файлът е отворен в друга програма или в тази папка не може да се записва. Затворете файла (например в Excel) или изберете друга папка и опитайте отново."
 
 msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
-msgstr "Файлът или папката не бяха намерени. Ако са на USB памет или мрежово устройство, проверете дали то все още е свързано."
+msgstr "Файлът или папката не бяха намерени. Ако са на USB памет или мрежово устройство, проверете дали устройството все още е свързано."
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
 msgstr "Файлът е празен. Изтеглянето може да не е завършило: изтеглете го отново от картата или от бордовото устройство."
@@ -2714,13 +2714,13 @@ msgid "Two drivers (crew mode)."
 msgstr "Двама водачи (екипно управление)."
 
 msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Дневната почивка от 9 h в рамките на 30 h и почивките по време на работа, ползвани докато другият водач управлява, не се оценяват; в периодите на екипно управление резултатите за почивката по време на работа, дневното време на управление и дневната почивка са „За проверка“."
+msgstr "Дневната почивка от 9 ч в рамките на 30 ч и почивките по време на работа, ползвани докато другият водач управлява, не се оценяват; в периодите на екипно управление резултатите за почивката по време на работа, дневното време на управление и дневната почивка са „За проверка“."
 
 msgid "Occasional passenger services."
 msgstr "Случайни превози на пътници."
 
 msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
-msgstr "Разделянето на почивката по време на работа на две почивки от поне 15 min всяка (общо 45 min), дневната почивка в рамките на 25 h и отлагането на седмичната почивка с до 12 последователни 24-часови периода зависят от вида на превоза, който картата не записва."
+msgstr "Разделянето на почивката по време на работа на две почивки от поне 15 мин всяка (общо 45 мин), дневната почивка в рамките на 25 ч и отлагането на седмичната почивка с до 12 последователни 24-часови периода зависят от вида на превоза, който картата не записва."
 
 msgid "Two reduced weekly rests in a row (international goods transport)."
 msgstr "Две последователни намалени седмични почивки (международен превоз на товари)."
@@ -2732,19 +2732,19 @@ msgid "Compensation of reduced weekly rests."
 msgstr "Компенсиране на намалените седмични почивки."
 
 msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Не се проверява дали всяко намаляване е компенсирано без прекъсване до края на третата следваща седмица и дали е прибавено към почивка от поне 9 h."
+msgstr "Не се проверява дали всяко намаляване е компенсирано без прекъсване до края на третата следваща седмица и дали е прибавено към почивка от поне 9 ч."
 
 msgid "Where the rest is taken."
 msgstr "Къде се ползва почивката."
 
 msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
-msgstr "Картата не записва къде е ползвана почивката: дали нормалната седмична почивка или почивката над 45 h, ползвана като компенсация, е прекарана извън превозното средство и дали водачът е могъл на всеки четири седмици да се върне в експлоатационния център на работодателя или у дома."
+msgstr "Картата не записва къде е ползвана почивката: дали нормалната седмична почивка или почивката над 45 ч, ползвана като компенсация, е прекарана извън превозното средство и дали водачът е могъл на всеки четири седмици да се върне в експлоатационния център на работодателя или у дома."
 
 msgid "Ferry and train."
 msgstr "Ферибот и влак."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Достъпът до спална кабина, койка или кушетка и условията за нормална седмична почивка на борда не се записват. Почивките около записано преминаване се оценяват както с разрешените прекъсвания (най-много две, общо 1 h), така и без тях."
+msgstr "Достъпът до спална кабина, койка или кушетка и условията за нормална седмична почивка на борда не се записват. Почивките около записано преминаване се оценяват както с разрешените прекъсвания (най-много две, общо 1 ч), така и без тях."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Пътуване за поемане на превозно средство."
@@ -2756,7 +2756,7 @@ msgid "Exceptional departures."
 msgstr "Изключителни отклонения."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
-msgstr "Превишаването на ограниченията, за да се достигне подходящо място за престой, или с до 1 h / 2 h, за да се стигне до дома или до експлоатационния център, изисква причина, записана на ръка; картата не я съдържа."
+msgstr "Превишаването на ограниченията, за да се достигне подходящо място за престой, или с до 1 ч / 2 ч, за да се стигне до дома или до експлоатационния център, изисква причина, записана на ръка; картата не я съдържа."
 
 msgid "Exemptions and out-of-scope driving (OUT)."
 msgstr "Изключения и управление извън обхват (OUT)."
@@ -2812,7 +2812,7 @@ msgstr "Подписите са проверени"
 
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Техническа проверка, не официална проверка; отменянето на сертификати не се проверява."
+msgstr "Техническа проверка, не официална проверка; оттеглянето на сертификати не се проверява."
 
 msgid "Reg. 561/2006"
 msgstr "Регламент 561/2006"

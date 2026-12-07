@@ -1496,7 +1496,7 @@ msgid "Company Card Application Identification"
 msgstr "Identification de l'application de la carte d'entreprise"
 
 msgid "Control Card Application Identification"
-msgstr "Identification de l'application de la carte de contrôleur"
+msgstr "Identification de l'application de la carte de contrôle"
 
 msgid "Workshop Card Application Identification"
 msgstr "Identification de l'application de la carte d'atelier"
@@ -2530,7 +2530,7 @@ msgid "Card slots"
 msgstr "Lecteurs de carte"
 
 msgid "VU date and time"
-msgstr "Date et heure de l'UEV"
+msgstr "Date et heure de la VU"
 
 msgid "Member State certificate"
 msgstr "Certificat de l'État membre"
@@ -2545,7 +2545,7 @@ msgid "Registration plate"
 msgstr "Plaque d'immatriculation"
 
 msgid "VU certificate"
-msgstr "Certificat de l'UEV"
+msgstr "Certificat de la VU"
 
 msgid "None"
 msgstr "Aucun"
@@ -2570,7 +2570,7 @@ msgid "No data: this part only marks the end of the sensor download."
 msgstr "Aucune donnée : cette partie marque seulement la fin du téléchargement du capteur."
 
 msgid "Non-standard header: vehicle unit card download marker"
-msgstr "En-tête non standard : marqueur de téléchargement de carte de l'UEV"
+msgstr "En-tête non standard : marqueur de téléchargement de carte de la VU"
 
 msgid "Not standard: the file starts with the vehicle unit's card download marker (76 06) instead of the card's first file. The card data are intact, but some programs may not open this file."
 msgstr "Non standard : le fichier commence par le marqueur de téléchargement de carte de l'unité embarquée (76 06) au lieu du premier fichier de la carte. Les données de la carte sont intactes, mais certains programmes pourraient ne pas ouvrir ce fichier."
@@ -2678,10 +2678,10 @@ msgid "There is not enough free space on the disk."
 msgstr "L'espace libre sur le disque est insuffisant."
 
 msgid "The file is too large to be a tachograph download."
-msgstr "Le fichier est trop volumineux pour être un téléchargement de chronotachygraphe."
+msgstr "Le fichier est trop volumineux pour être un téléchargement de tachygraphe."
 
 msgid "The file is damaged or is not a tachograph download."
-msgstr "Le fichier est endommagé ou n'est pas un téléchargement de chronotachygraphe."
+msgstr "Le fichier est endommagé ou n'est pas un téléchargement de tachygraphe."
 
 msgid "{kind} export is not included in this version of the program."
 msgstr "L'export {kind} n'est pas inclus dans cette version du programme."
@@ -2750,7 +2750,7 @@ msgid "Travel to take charge of a vehicle."
 msgstr "Déplacements pour prendre en charge un véhicule."
 
 msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
-msgstr "Le temps passé à se rendre à un véhicule ou à en revenir, lorsqu'il ne se trouve ni au domicile ni au centre opérationnel, n'est pas évalué."
+msgstr "Le temps passé à se rendre à un véhicule ou à en revenir, lorsque ce véhicule ne se trouve ni au domicile ni au centre opérationnel, n'est pas évalué."
 
 msgid "Exceptional departures."
 msgstr "Dérogations exceptionnelles."
@@ -2805,7 +2805,7 @@ msgid "Data incomplete"
 msgstr "Données incomplètes"
 
 msgid "Not all signatures checked"
-msgstr "Signatures pas toutes vérifiées"
+msgstr "Toutes les signatures n'ont pas été vérifiées"
 
 msgid "Signatures verified"
 msgstr "Signatures vérifiées"

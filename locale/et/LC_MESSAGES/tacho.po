@@ -240,7 +240,7 @@ msgid "Annex 1C"
 msgstr "Lisa 1C"
 
 msgid "Annex 1C · 2021/1228"
-msgstr "Lisa 1C · 2021/1228"
+msgstr "1C lisa · 2021/1228"
 
 msgid "App version"
 msgstr "Rakenduse versioon"
@@ -2657,7 +2657,7 @@ msgid "Some digital signatures could not be checked, so this reader cannot confi
 msgstr "Mõnda digiallkirja ei õnnestunud kontrollida, seega ei saa see programm kinnitada, et andmed on ehtsad."
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "See on selle programmi tehtud tehniline kontroll, mitte ametlik ega õiguslik kontroll. Sertifikaatide tühistamist ei kontrollita."
+msgstr "See on selle programmi tehtud tehniline kontroll, mitte ametlik ega õiguslik verifitseerimine. Sertifikaatide tühistamist ei kontrollita."
 
 msgid "Technical detail: {detail}"
 msgstr "Tehniline üksikasi: {detail}"
@@ -2699,7 +2699,7 @@ msgid "The file is empty. The download may not have finished: download it again 
 msgstr "Fail on tühi. Allalaadimine ei pruukinud lõpuni jõuda: laadige see uuesti alla kaardilt või sõidukiüksusest."
 
 msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
-msgstr "Jaotis „{section}“ sisaldab {available} reast esimesed {exported} (programmi piirang vormingule {kind})."
+msgstr "Jaotis „{section}“ sisaldab {available} reast esimesed {exported} rida (programmi piirang vormingule {kind})."
 
 msgid "The texts in the exported file are in English."
 msgstr "Eksporditud faili tekstid on inglise keeles."
@@ -2744,7 +2744,7 @@ msgid "Ferry and train."
 msgstr "Parvlaev ja rong."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Juurdepääsu magamiskajutile või -kupeele või magamis- või lamamisasemele ning pardal veedetava regulaarse iganädalase puhkeperioodi tingimusi ei salvestata. Salvestatud ületuse ümber olevaid puhkeperioode hinnatakse nii lubatud katkestustega (kõige rohkem kaks, kokku 1 h) kui ka ilma nendeta."
+msgstr "Juurdepääsu magamiskajutile või -kupeele või magamis- või lamamisasemele ning pardal veedetava regulaarse iganädalase puhkeperioodi tingimusi ei salvestata. Salvestatud ületusega piirnevaid puhkeperioode hinnatakse nii lubatud katkestustega (kõige rohkem kaks, kokku 1 h) kui ka ilma nendeta."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Sõit sõiduki vastuvõtmiseks."
@@ -2774,7 +2774,7 @@ msgid "Unrecorded periods."
 msgstr "Salvestamata ajavahemikud."
 
 msgid "When the card was not inserted, or days are missing, the program never assumes driving: those periods can only make a result “To be checked”."
-msgstr "Kui kaart ei olnud sisestatud või päevi puudub, ei eelda programm kunagi sõitu: need ajavahemikud saavad tulemuse muuta ainult olekusse „Kontrollida“."
+msgstr "Kui kaart ei olnud sisestatud või päevi puudub, ei eelda programm kunagi sõitu: need ajavahemikud võivad tulemuse muuta ainult olekusse „Kontrollida“."
 
 msgid "Vehicle-unit downloads."
 msgstr "Sõidukiüksuse allalaadimised."
@@ -2812,7 +2812,7 @@ msgstr "Allkirjad kontrollitud"
 
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Tehniline kontroll, mitte ametlik kontroll; sertifikaatide tühistamist ei kontrollita."
+msgstr "Tehniline kontroll, mitte ametlik verifitseerimine; sertifikaatide tühistamist ei kontrollita."
 
 msgid "Reg. 561/2006"
 msgstr "Määrus 561/2006"
@@ -3025,7 +3025,7 @@ msgid "{minutes} min"
 msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või päevi puudub). Kui seda aega lugeda üheks pikaks puhkeajaks või mitte puhkeajaks, ei ole reegel täidetud; kui lugeda seda kaheks iganädalaseks puhkeajaks, mille vahel on lühike tegevus, võib reegel olla täidetud. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega (näiteks käsitsi kande või juhi selgitusega)."
+msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või päevi puudub). Kui seda aega lugeda üheks pikaks puhkeajaks või puhkeaja puudumiseks, ei ole reegel täidetud; kui lugeda seda kaheks iganädalaseks puhkeajaks, mille vahel on lühike tegevus, võib reegel olla täidetud. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega (näiteks käsitsi kande või juhi selgitusega)."
 
 msgid "Legal notice"
 msgstr "Õiguslik teave"
@@ -3109,7 +3109,7 @@ msgid "Pseudonymise personal data"
 msgstr "Pseudonüümi isikuandmed"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "Fail on pseudonüümitud, mitte anonüümitud: nimed, kaardinumbrid, numbrimärgid, VIN ja seerianumbrid on asendatud kohatäidetega, kuid kuupäevad ja tegevused võivad inimest siiski tuvastada."
+msgstr "Fail on pseudonüümitud, mitte anonüümitud: nimed, kaardinumbrid, numbrimärgid, VIN ja seerianumbrid on asendatud kohatäidetega, kuid kuupäevade ja tegevuste põhjal on inimene siiski tuvastatav."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Pseudonüümitud eksporti ei kirjutatud: üht isikuandmete väärtust ei õnnestunud asendada. Faili ei salvestatud."
@@ -3124,4 +3124,4 @@ msgid "Test roots, not ERCA"
 msgstr "Testjuured, mitte ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või päevi puudub). Kui seda aega lugeda puhkeajaks või mitte puhkeajaks, tuleb kahe iganädalase puhkeaja vahele rohkem kui kolm lühendatud ööpäevast puhkeperioodi; kui lugeda, et selle sees oli lühike tegevus, jaotuvad ööpäevased puhkeperioodid teisiti ja neid ei ole rohkem kui kolm. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega (näiteks käsitsi kande või juhi selgitusega)."
+msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või päevi puudub). Kui seda aega lugeda puhkeajaks või puhkeaja puudumiseks, tuleb kahe iganädalase puhkeaja vahele rohkem kui kolm lühendatud ööpäevast puhkeperioodi; kui lugeda, et selle sees oli lühike tegevus, jaotuvad ööpäevased puhkeperioodid teisiti ja neid ei ole rohkem kui kolm. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega (näiteks käsitsi kande või juhi selgitusega)."
