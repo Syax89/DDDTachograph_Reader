@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 
 from core.decoders import parse_g22_auth_subtag
 from scripts.unparsed_pattern_triage import triage_directory
-from tests.unit.real_data import real_ddd_files
+from tests.unit.real_data import C01_DIR, c01_files, real_ddd_files
 
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -44,13 +44,18 @@ class TestUnparsedPatternTriage(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        if not real_ddd_files():
-            raise unittest.SkipTest("No private DDD fixtures found")
+        # DDD/ when present, otherwise the committed C01 samples (tests/c01/)
+        if real_ddd_files():
+            cls.directory = DDD_DIR
+        elif c01_files():
+            cls.directory = os.path.join(C01_DIR, "samples")
+        else:
+            raise unittest.SkipTest("No private DDD fixtures or C01 samples found")
 
     def test_triage_runs_and_returns_top_patterns(self):
         # An empty report means every byte of every real file is classified
         # (the goal); when patterns do remain, validate their shape.
-        report = triage_directory(DDD_DIR, top_n=5)
+        report = triage_directory(self.directory, top_n=5)
         for entry in report:
             self.assertIn("pattern", entry)
             self.assertIn("count", entry)

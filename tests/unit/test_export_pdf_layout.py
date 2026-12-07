@@ -27,8 +27,6 @@ from reportlab.platypus import Table as _RealTable  # noqa: E402
 
 from app.export import ExportManager  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DDD_DIR = os.path.join(ROOT, "DDD")
 
 _DURATION_RE = re.compile(r"^\d{2,}:\d{2}$")
 
@@ -877,16 +875,16 @@ def test_subtitle_keeps_the_shared_source_text(tmp_path):
 
 # ── 8. Real sample files render ────────────────────────────────────────────
 
-@pytest.mark.skipif(not os.path.isdir(DDD_DIR),
-                    reason="private DDD samples absent (DDD/ is git-ignored)")
 def test_every_private_sample_file_renders_without_blank_pages(tmp_path):
+    """Every file of ``DDD/``, or without it every committed C01 sample."""
     from app.engine import TachoParser
+    from tests.unit.real_data import corpus_files
 
-    samples = sorted(name for name in os.listdir(DDD_DIR)
-                     if name.lower().endswith(".ddd"))
-    assert samples, "DDD/ present but empty"
-    for name in samples:
-        data = deepcopy(TachoParser(os.path.join(DDD_DIR, name)).parse())
+    samples = corpus_files()
+    assert samples, "neither DDD/ files nor C01 samples are present"
+    for sample in samples:
+        name = os.path.basename(sample)
+        data = deepcopy(TachoParser(sample).parse())
         path, spy = render(tmp_path, data, name + ".pdf")
         body = open(path, "rb").read()
         assert body.startswith(b"%PDF-")

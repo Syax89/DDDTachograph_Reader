@@ -1,6 +1,6 @@
 """Unit tests for the anchor-based salvage pass (core.parser.salvage)."""
 from core.parser import salvage
-from tests.unit.real_data import require_real_file
+from tests.unit.real_data import corpus_file
 
 
 def test_should_salvage_requires_partial_and_unparsed():
@@ -34,7 +34,8 @@ def test_should_salvage_ignores_tiny_regions():
 def test_salvage_recovers_embedded_card_from_unparsed_region():
     # A NO_PLATE file is a card-download-only VU stream; present its card image
     # as one large unparsed region and confirm salvage recovers real data.
-    path = require_real_file("VU_NO_PLATE_NO_VIN_UNVERIFIED_06C93F5620.ddd")
+    path = corpus_file("VU_NO_PLATE_NO_VIN_UNVERIFIED_06C93F5620.ddd",
+                       "C01-G1-C1")                  # 76 06 + G1 card
     data = open(path, "rb").read()
     card = data[0x2:len(data)]
     results = {

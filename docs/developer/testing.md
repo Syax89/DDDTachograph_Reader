@@ -166,7 +166,10 @@ protection or required checks.
 | `tests/integration/test_vu_dispatcher.py` | VU RecordArray stream dispatcher |
 | `tests/integration/test_vu_signature.py` | VU download ECDSA/CVC signature verification |
 
-Tests that require real `.ddd` samples (the private `DDD/` folder) skip automatically when those files are absent, so the suite passes on a fresh clone.
+Tests that need real `.ddd` samples use the private `DDD/` folder when it is
+present. Without it they run on the committed C01 samples (see below). A test
+that needs a property no C01 sample has still skips, and its reason names that
+property.
 
 ### Private Semantic Baseline
 
@@ -337,6 +340,36 @@ These are the only `.ddd` files the repository tracks:
 Changing a sample, adding one or editing the manifest needs the same
 anonymisation review again.
 
+### Corpus tests on the C01 samples
+
+Without `DDD/`, the real-file tests run on the six samples, so CI exercises
+those paths too. The helpers are in `tests/unit/real_data.py`:
+
+- `c01_files()`: the sample paths, read from the manifest;
+- `corpus_files()`: the files of `DDD/` when present, otherwise the samples;
+- `corpus_file(glob, code)`: a private fixture by hash glob, otherwise the
+  C01 sample `code` that has the same property;
+- `private_file(glob, missing)`: a private fixture whose property no sample
+  has; without `DDD/` the test skips and names that property;
+- `c01_trust_dir(path)`, `c01_merged_trust_dir(dir, *paths)`: the test roots
+  of a sample, or one trust folder for several. Pass it as `trust_dir` only
+  where a test needs the "Verified" verdict. With `certs/` a sample never
+  verifies.
+
+Two baselines exist for the samples only. The private ones are never touched:
+
+- `tests/c01/golden.json`: SHA-256 digests of each sample's semantic
+  snapshot, one for the whole snapshot and one per top-level key. The full
+  snapshots weigh about 38 MB. Regenerate with
+  `UPDATE_GOLDEN=1 python -m pytest tests/test_golden_snapshot.py`.
+- `tests/c01/semantic_coverage.json`: the byte-coverage baseline. Regenerate
+  with `python scripts/semantic_coverage_audit.py --ddd-dir tests/c01/samples
+  --output tests/c01/semantic_coverage.json`.
+
+Facts that belong to the private corpus stay with it: the author-corpus counts
+(`is_author_corpus()`), the exact cut points of a private file, and the EU
+range check of real GNSS positions (the C01 track is synthetic).
+
 ## Fuzzing (`tests/integration/test_fuzz.py`)
 
 The fuzzing test generates random byte sequences to verify parser robustness:
@@ -365,7 +398,8 @@ This produces a per-file breakdown of:
 
 ## Test Data
 
-- **`DDD/`**: Real-world DDD files from various tachograph models (G1, G2, G2.2). **Not committed** — contains personal data; tests depending on it skip when absent.
+- **`DDD/`**: Real-world DDD files from various tachograph models (G1, G2, G2.2). **Not committed** — contains personal data; without it the tests that need it run on the C01 samples, or skip when no sample has the property they need.
+- **`tests/c01/`**: the six anonymised, test-signed C01 samples, their manifest, test roots and baselines.
 - **`tests/mock_data/`**: Generated synthetic fixtures (run `python tests/integration/generate_mock_ddd.py`)
 - **`tests/integration/generate_mock_data.py`**: Programmatic test data generation; mock certificates for signature validation are written to a temporary directory at test time
 

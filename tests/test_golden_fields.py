@@ -2,16 +2,19 @@
 
 Per-file field-level assertions are covered by the golden snapshot
 (tests/test_golden_snapshot.py). This module guards invariants that must hold
-across every file in the dataset regardless of naming.
+across every file in the dataset regardless of naming. Without ``DDD/`` the
+dataset is the committed C01 samples (``tests/c01/``).
 """
 import os
 import pytest
 from app.engine import TachoParser
-from tests.unit.real_data import real_ddd_files, require_real_file
+from tests.unit.real_data import corpus_files
+
+_FILES = {os.path.basename(path): path for path in corpus_files()}
 
 
 def _parse(name):
-    return TachoParser(require_real_file(name)).parse()
+    return TachoParser(_FILES[name]).parse()
 
 
 def _gen(r):
@@ -29,7 +32,7 @@ def _raw_tag_keys(r):
 class TestGlobalInvariants:
     """Properties that must hold for every real file in the dataset."""
 
-    _ALL_FILES = [os.path.basename(path) for path in real_ddd_files()]
+    _ALL_FILES = sorted(_FILES)
 
     @pytest.mark.parametrize("name", _ALL_FILES)
     def test_every_file_decoded_without_errors(self, name):

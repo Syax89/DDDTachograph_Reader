@@ -8,7 +8,8 @@ exactly like the plain card, with the two envelope bytes accounted for.
 
 Every assertion compares the wrapped parse with the plain parse of the same bytes.
 Synthetic cards come from ``tests/integration/generate_mock_ddd.py``; the real
-files are addressed by hash glob and skipped when ``DDD/`` is absent.
+files are addressed by hash glob. Without ``DDD/`` the real-file tests use the
+committed C01 cards (``tests/c01/``) and parse them with their test roots.
 """
 import os
 
@@ -17,7 +18,7 @@ import pytest
 from app.engine import TachoParser
 from core.registry.registry import DecoderRegistry
 from tests.integration import generate_mock_ddd as mock
-from tests.unit.real_data import require_real_file
+from tests.unit.real_data import c01_path, c01_trust_dir, corpus_file, require_real_file
 
 #: Metadata keys that legitimately differ between a wrapped and a plain parse.
 ENVELOPE_METADATA_KEYS = {"filename", "file_name", "file_path", "file_size_bytes",
@@ -25,12 +26,12 @@ ENVELOPE_METADATA_KEYS = {"filename", "file_name", "file_path", "file_size_bytes
                           "decoder_validation_warnings"}
 
 
-def _parse_bytes(tmp_path, name, data):
+def _parse_bytes(tmp_path, name, data, trust_dir=None):
     path = os.path.join(tmp_path, name)
     with open(path, "wb") as handle:
         handle.write(data)
     DecoderRegistry.reset_instance()
-    return TachoParser(path).parse()
+    return TachoParser(path, trust_dir=trust_dir).parse()
 
 
 def _mock_card(directory, kind):
@@ -178,35 +179,61 @@ def test_synthetic_damage_reports_the_same_verdict_wrapped_and_plain(tmp_path, c
 # ── Real files ───────────────────────────────────────────────────────────
 
 def _real_pairs():
-    """The four real VU-relayed cards, addressed by hash glob."""
+    """The real VU-relayed cards as ``(bytes, trust_dir)``.
+
+    The four private ones, addressed by hash glob; without ``DDD/``, the C01
+    G1 card (relayed by the VU) and the C01 G2 card given the same two-byte
+    header, each with its test roots.
+    """
     try:
         wrapped = require_real_file("*_D47C4D98DF.ddd")
         others = [require_real_file(p) for p in
                   ("*_06C93F5620.ddd", "*_81E64B117F.ddd", "*_D527C92A52.ddd")]
     except Exception:                                  # DDD/ absent
-        return []
-    return [wrapped] + others
+        pairs = []
+        for code, header in (("C01-G1-C1", b""), ("C01-G2-C1", b"\x76\x06")):
+            path = c01_path(code)
+            if path:
+                with open(path, "rb") as handle:
+                    pairs.append((header + handle.read(), c01_trust_dir(path)))
+        return pairs
+    pairs = []
+    for path in [wrapped] + others:
+        with open(path, "rb") as handle:
+            pairs.append((handle.read(), None))
+    return pairs
 
 
 def _real_plain_card():
-    """One real plain card (G1) for the damage-parity checks, or None."""
+    """One real plain G1 card as ``(bytes, trust_dir)``, or None.
+
+    Without ``DDD/``: the C01 G1 card without its two-byte VU header.
+    """
     try:
-        return require_real_file("*_E58D0A65D9.ddd")
+        path = require_real_file("*_E58D0A65D9.ddd")
     except Exception:
-        return None
+        path = c01_path("C01-G1-C1")
+        if path is None:
+            return None
+        with open(path, "rb") as handle:
+            raw = handle.read()
+        assert raw.startswith(b"\x76\x06")
+        return raw[2:], c01_trust_dir(path)
+    with open(path, "rb") as handle:
+        return handle.read(), None
 
 
 @pytest.mark.parametrize("case", ["flipped", "cut-inside-tlv", "no-signature"])
 def test_real_card_damage_reports_the_same_verdict_wrapped_and_plain(tmp_path, case):
-    path = _real_plain_card()
-    if not path:
-        pytest.skip("no private corpus available")
-    with open(path, "rb") as handle:
-        card = handle.read()
+    found = _real_plain_card()
+    if not found:
+        pytest.skip("no private corpus or C01 card available")
+    card, roots = found
     if card.startswith(b"\x76"):
         pytest.skip("not a plain card")
-    healthy_plain = _parse_bytes(tmp_path, "healthy-plain.ddd", card)
-    healthy_wrapped = _parse_bytes(tmp_path, "healthy-wrapped.ddd", b"\x76\x06" + card)
+    healthy_plain = _parse_bytes(tmp_path, "healthy-plain.ddd", card, roots)
+    healthy_wrapped = _parse_bytes(tmp_path, "healthy-wrapped.ddd", b"\x76\x06" + card,
+                                   roots)
     _assert_same_verdict(healthy_wrapped, healthy_plain)
     # the healthy card is genuinely verified, so the damage has something to break
     assert "Verified" in healthy_plain["metadata"]["integrity_check"]
@@ -225,8 +252,8 @@ def test_real_card_damage_reports_the_same_verdict_wrapped_and_plain(tmp_path, c
         damaged[start] ^= 0xFF
     if case == "cut-inside-tlv":
         damaged = bytes(damaged[:-40])
-        plain = _parse_bytes(tmp_path, "real-p-cut.ddd", damaged)
-        wrapped = _parse_bytes(tmp_path, "real-w-cut.ddd", b"\x76\x06" + damaged)
+        plain = _parse_bytes(tmp_path, "real-p-cut.ddd", damaged, roots)
+        wrapped = _parse_bytes(tmp_path, "real-w-cut.ddd", b"\x76\x06" + damaged, roots)
         # not a clean envelope: it goes to the VU path, and the reason is reported
         assert "envelope" not in wrapped["metadata"]
         findings = wrapped["metadata"].get("vu_integrity") or []
@@ -246,8 +273,8 @@ def test_real_card_damage_reports_the_same_verdict_wrapped_and_plain(tmp_path, c
         last = pos
         pos += 5 + length
     damaged = body[:last]
-    plain = _parse_bytes(tmp_path, f"real-p-{case}.ddd", damaged)
-    wrapped = _parse_bytes(tmp_path, f"real-w-{case}.ddd", b"\x76\x06" + damaged)
+    plain = _parse_bytes(tmp_path, f"real-p-{case}.ddd", damaged, roots)
+    wrapped = _parse_bytes(tmp_path, f"real-w-{case}.ddd", b"\x76\x06" + damaged, roots)
     assert wrapped["metadata"]["envelope"]["bytes"] == 2
     _assert_same_verdict(wrapped, plain)
     assert "Verified" not in wrapped["metadata"]["integrity_check"], case
@@ -255,16 +282,17 @@ def test_real_card_damage_reports_the_same_verdict_wrapped_and_plain(tmp_path, c
 
 @pytest.mark.parametrize("index", [0, 1, 2, 3])
 def test_real_wrapped_card_equals_its_unwrapped_twin(tmp_path, index):
-    files = _real_pairs()
-    if not files:
-        pytest.skip("no private corpus available")
-    with open(files[index], "rb") as handle:
-        raw = handle.read()
+    pairs = _real_pairs()
+    if not pairs:
+        pytest.skip("no private corpus or C01 card available")
+    if index >= len(pairs):
+        pytest.skip("the C01 set has two driver cards (G1, G2), no third or fourth")
+    raw, roots = pairs[index]
     if not raw.startswith(b"\x76\x06"):
         pytest.skip("not a wrapped card")
     card = raw[2:]
-    plain = _parse_bytes(tmp_path, "real-plain.ddd", card)
-    wrapped = _parse_bytes(tmp_path, "real-wrapped.ddd", raw)
+    plain = _parse_bytes(tmp_path, "real-plain.ddd", card, roots)
+    wrapped = _parse_bytes(tmp_path, "real-wrapped.ddd", raw, roots)
 
     assert wrapped["metadata"]["envelope"]["bytes"] == 2
     assert wrapped["metadata"]["generation"] == plain["metadata"]["generation"]
@@ -340,11 +368,8 @@ def test_mixed_stream_cut_inside_the_card_reports_integrity(tmp_path):
 
 def test_real_vu_plus_real_card_adds_up(tmp_path):
     """The controller's real-file concatenation: counts add, verdicts separate."""
-    try:
-        card_path = require_real_file("*_D47C4D98DF.ddd")     # 76 06 + G1 card
-        vu_path = require_real_file("*_3B330594AC.ddd")       # G1 VU download
-    except Exception:
-        pytest.skip("no private corpus available")
+    card_path = corpus_file("*_D47C4D98DF.ddd", "C01-G1-C1")  # 76 06 + G1 card
+    vu_path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")    # G1 VU download
     with open(card_path, "rb") as handle:
         card = handle.read()
     with open(vu_path, "rb") as handle:
@@ -461,12 +486,12 @@ def test_mixed_stream_does_not_get_the_standalone_notice(tmp_path):
 def test_real_wrapped_card_gets_the_notice_with_its_verified_verdict(tmp_path):
     from app import gui as gui_module
     from app.engine import TachoParser
-    path = require_real_file("*_D47C4D98DF.ddd")
+    path = corpus_file("*_D47C4D98DF.ddd", "C01-G1-C1")       # 76 06 + G1 card
     with open(path, "rb") as handle:
         if not handle.read(2) == b"\x76\x06":
             pytest.skip("not a wrapped card")
     DecoderRegistry.reset_instance()
-    result = TachoParser(path).parse()
+    result = TachoParser(path, trust_dir=c01_trust_dir(path)).parse()
     warnings, _notices = gui_module._integrity_bullets(result)
     notices = [b for b in warnings if NOTICE_PREFIX in b]
     assert len(notices) == 1

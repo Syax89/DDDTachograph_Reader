@@ -16,7 +16,7 @@ from app import gui
 from app.engine import TachoParser
 from core.registry.registry import DecoderRegistry
 from tests.unit import vu_synthetic as S
-from tests.unit.real_data import require_real_file
+from tests.unit.real_data import corpus_file, corpus_files
 
 TIME = S.BASE_TIME
 
@@ -44,7 +44,7 @@ def test_schema_violation_bullet_names_the_finding_and_the_arrays(tmp_path):
 
 
 def test_a_truncated_walk_still_says_the_walk_did_not_reach_the_end(tmp_path):
-    path = require_real_file("*_3B330594AC.ddd")
+    path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(path, "rb") as handle:
         data = handle.read()
     result = _parse(tmp_path, "cut.ddd", data[:len(data) // 2])
@@ -57,7 +57,7 @@ def test_a_truncated_walk_still_says_the_walk_did_not_reach_the_end(tmp_path):
 
 @pytest.mark.parametrize("tail", [b"\x76", b"\x76\x06", b"\x76\x31"])
 def test_a_trailing_marker_byte_is_partial_in_generation_1(tmp_path, tail):
-    path = require_real_file("*_3B330594AC.ddd")
+    path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(path, "rb") as handle:
         data = handle.read()
     result = _parse(tmp_path, "tail.ddd", data + tail)
@@ -71,7 +71,7 @@ def test_a_trailing_marker_byte_is_partial_in_generation_1(tmp_path, tail):
 
 @pytest.mark.parametrize("tail", [b"\x76", b"\x76\x06", b"\x76\x31"])
 def test_a_trailing_marker_byte_is_partial_in_generation_2(tmp_path, tail):
-    real = require_real_file("*_3B330594AC.ddd")
+    real = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(real, "rb") as handle:
         base = handle.read()
     result = _parse(tmp_path, "g2tail.ddd", base + tail)
@@ -85,7 +85,7 @@ def test_a_trailing_marker_byte_is_partial_in_generation_2(tmp_path, tail):
 
 @pytest.mark.parametrize("fill", [b"\x00", b"\xff", b"\x00\x00", b"\xff\xff"])
 def test_fill_after_a_generation_2_section_stays_complete(tmp_path, fill):
-    real = require_real_file("*_3B330594AC.ddd")
+    real = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(real, "rb") as handle:
         base = handle.read()
     result = _parse(tmp_path, "g2fill.ddd", base + fill)
@@ -164,7 +164,7 @@ def test_a_duplicated_normative_array_is_still_partial(tmp_path):
 # ── Item 6: the small things ────────────────────────────────────────────
 
 def test_extra_card_region_does_not_fabricate_a_tlv_count(tmp_path):
-    path = require_real_file("*_D47C4D98DF.ddd")
+    path = corpus_file("*_D47C4D98DF.ddd", "C01-G1-C1")
     with open(path, "rb") as handle:
         card = handle.read()
     result = _parse(tmp_path, "two.ddd", card + card)
@@ -221,10 +221,9 @@ def test_no_two_labels_of_any_rendered_table_collide_in_any_catalog():
     import glob
     import re
     from core.utils import report_format as rf
-    from tests.unit.real_data import real_ddd_files as _real_files
-    files = _real_files()
+    files = corpus_files()                 # DDD/, or without it the C01 samples
     if not files:
-        pytest.skip("no private corpus available")
+        pytest.skip("neither DDD/ files nor C01 samples are present")
     # collisions are judged per rendered table instance (two generations may use
     # different keys for the same concept in different files)
     per_file = []
