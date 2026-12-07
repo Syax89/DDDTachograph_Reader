@@ -117,7 +117,9 @@ class LoadMixin:
             # The Regulation 561/2006 analysis (P-5) runs here too, off the
             # window's thread: the result travels with the parse, tied to it.
             with load_trace.span("worker_regulation_561"):
-                self._regulation_from_worker = (data, gui_regulation.analyse(data))
+                zone = self._week_zone()
+                self._regulation_from_worker = (data, gui_regulation.analyse(data, zone=zone),
+                                                zone)
             self._parse_queue.put((path, data, None))
         except Exception as e:
             _log.error("Parse failed: %s\n%s", e, traceback.format_exc())

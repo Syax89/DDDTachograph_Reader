@@ -2993,6 +2993,24 @@ msgstr "Neuvedeno"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Karta nezaznamenává druh dopravy. Jeho volba pouze vyloučí odchylky platné pro druhé odvětví; neprokazuje, že se nějaká odchylka uplatní."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (čas tachografu)"
+
+msgid "Weeks in:"
+msgstr "Týdny v:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Týden trvá od pondělí 00:00 do neděle 24:00 v tomto časovém pásmu. Tachograf zaznamenává UTC a nařízení časové pásmo neuvádí: výsledek blízko začátku nebo konce týdne se může lišit."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "„{name}“ není časové pásmo, které analýza zná. Vyberte pásmo ze seznamu nebo zadejte název IANA, například Europe/Rome. Týdny se dál počítají v {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Časové pásmo uložené minule, „{name}“, není na tomto počítači známé: týdny se počítají v UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Týdny počítány v {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

@@ -2993,6 +2993,24 @@ msgstr "Nespecificat"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Cardul nu înregistrează tipul de transport. Alegerea lui elimină doar derogările celuilalt sector; nu dovedește că se aplică o derogare."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (ora tahografului)"
+
+msgid "Weeks in:"
+msgstr "Săptămâni în:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Săptămâna durează de luni 00:00 până duminică 24:00 în acest fus orar. Tahograful înregistrează în UTC, iar Regulamentul nu precizează un fus orar: un rezultat aproape de începutul sau sfârșitul unei săptămâni poate diferi."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "„{name}” nu este un fus orar cunoscut de analiză. Alegeți unul din listă sau scrieți un nume IANA, de exemplu Europe/Rome. Săptămânile sunt numărate în continuare în {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Fusul orar salvat ultima dată, „{name}”, nu este cunoscut pe acest calculator: săptămânile sunt numărate în UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Săptămâni numărate în {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} h"
 
