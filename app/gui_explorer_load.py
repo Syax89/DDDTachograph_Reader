@@ -90,6 +90,10 @@ class LoadMixin:
             # enforced here too because the render pumps the event loop, so a
             # second open can now arrive *while* the tree is being rebuilt.
             return
+        # The week zone is read here, on the window's thread: it may touch the
+        # saved settings and the menu's state, which the worker must not. It is
+        # read before the window turns busy, so a failure leaves it as it was.
+        zone = self._week_zone()
         self._parsing = True
         load_trace.opened(path, getattr(self, "_open_source", "?"))
         self.btn_open.config(state=tk.DISABLED)
@@ -100,9 +104,6 @@ class LoadMixin:
         self.progress.start(12)
         self._bar_at = 0.0          # idle pump: step the bar from the render's first pump
 
-        # The week zone is read here, on the window's thread: it may touch the
-        # saved settings and the menu's state, which the worker must not.
-        zone = self._week_zone()
         worker = threading.Thread(target=self._parse_worker, args=(path, zone), daemon=True)
         self._gc_was_enabled = _gc_pause()
         try:
