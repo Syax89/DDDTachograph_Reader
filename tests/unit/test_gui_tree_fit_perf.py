@@ -19,7 +19,7 @@ pytest.importorskip("tkinter")
 
 from app import gui  # noqa: E402
 from app import i18n  # noqa: E402
-from tests.unit.real_data import real_ddd_files  # noqa: E402
+from tests.unit.real_data import corpus_files  # noqa: E402
 from tests.unit.test_empty_state import close, new_explorer  # noqa: E402
 from tests.unit.test_gui_accessibility import _open_mock  # noqa: E402
 
@@ -121,9 +121,9 @@ def test_the_fitted_width_equals_the_reference_on_a_year_of_days(explorer):
 
 
 def test_the_fitted_width_equals_the_reference_on_the_real_files(explorer):
-    files = real_ddd_files()
+    files = corpus_files()                 # DDD/, or without it the C01 samples
     if not files:
-        pytest.skip("no private corpus available")
+        pytest.skip("neither DDD/ files nor C01 samples are present")
     for path in files:
         explorer._parse_done(gui.TachoParser(path).parse(), path)
         explorer.update()

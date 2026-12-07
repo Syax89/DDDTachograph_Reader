@@ -20,7 +20,7 @@ from app.engine import TachoParser
 from core.registry.registry import DecoderRegistry
 from core.utils import report_format as rf
 from tests.unit import vu_synthetic as S
-from tests.unit.real_data import is_author_corpus, real_ddd_files, require_real_file
+from tests.unit.real_data import DDD_DIR, corpus_file, corpus_files, is_author_corpus
 
 TIME = S.BASE_TIME
 NOTE = "The activity changes of this day were cut off in the file"
@@ -34,8 +34,29 @@ def _parse_bytes(tmp_path, name, data):
     return TachoParser(str(path)).parse()
 
 
+#: The private G1 VU download the cut points below were measured on; without
+#: ``DDD/`` the C01 G1 VU sample stands in, with cut points measured on it.
+_PRIVATE_CUT_FILE = "*98F20BEDC7.ddd"
+
+
+def _cut_file():
+    return corpus_file(_PRIVATE_CUT_FILE, "C01-G1-V1")
+
+
+def _has_private_cut_file():
+    return bool(glob.glob(os.path.join(DDD_DIR, _PRIVATE_CUT_FILE)))
+
+
+#: (cut offset, day, its declared change count). The private file: one cut
+#: inside the change list, one before the count. C01-G1-V1: two cuts that fall
+#: on the change count of a day, so the count itself is cut off.
+_CUTS = ([(22289, "29/12/2022", 72), (17867, "18/12/2022", 2)]
+         if _has_private_cut_file() else
+         [(3788, "04/11/2025", 62), (5148, "07/11/2025", 81)])
+
+
 def _real_cut(tmp_path, cut, name="cut.ddd"):
-    path = require_real_file("*98F20BEDC7.ddd")
+    path = _cut_file()
     with open(path, "rb") as handle:
         raw = handle.read()
     assert cut < len(raw)
@@ -49,8 +70,7 @@ def _day(result, date):
 
 # ── The real file at both cut offsets (owner/controller measurement) ─────
 
-@pytest.mark.parametrize("cut,date,declared", [(22289, "29/12/2022", 72),
-                                               (17867, "18/12/2022", 2)])
+@pytest.mark.parametrize("cut,date,declared", _CUTS)
 def test_a_cut_day_is_flagged_and_says_so_on_every_surface(tmp_path, cut, date,
                                                            declared):
     cut_result, raw = _real_cut(tmp_path, cut, f"cut{cut}.ddd")
@@ -73,7 +93,7 @@ def test_a_cut_day_is_flagged_and_says_so_on_every_surface(tmp_path, cut, date,
         "integrity_check"] or True
 
 
-@pytest.mark.parametrize("cut,date", [(22289, "29/12/2022"), (17867, "18/12/2022")])
+@pytest.mark.parametrize("cut,date", [(cut, date) for cut, date, _n in _CUTS])
 def test_the_cut_day_note_reaches_the_rendered_outputs(tmp_path, cut, date):
     result, _raw = _real_cut(tmp_path, cut, f"r{cut}.ddd")
 
@@ -105,7 +125,7 @@ def test_the_cut_day_note_reaches_the_rendered_outputs(tmp_path, cut, date):
 
 
 def test_the_flag_is_machine_only_and_the_note_is_the_visible_part(tmp_path):
-    result, _raw = _real_cut(tmp_path, 22289)
+    result, _raw = _real_cut(tmp_path, _CUTS[0][0])
     assert "truncated" in rf.HIDDEN_KEYS and "truncated" in gui.HIDDEN_KEYS
     assert "declared_changes_count" in rf.HIDDEN_KEYS
     assert "note" not in rf.HIDDEN_KEYS
@@ -114,15 +134,13 @@ def test_the_flag_is_machine_only_and_the_note_is_the_visible_part(tmp_path):
 # ── Synthetic cases, both generations ────────────────────────────────────
 
 def test_a_complete_day_carries_no_flag(tmp_path):
-    result = _parse_bytes(tmp_path, "ok.ddd",
-                          require_real_file("*98F20BEDC7.ddd") and
-                          open(require_real_file("*98F20BEDC7.ddd"), "rb").read())
+    result = _parse_bytes(tmp_path, "ok.ddd", open(_cut_file(), "rb").read())
     assert all(not day.get("truncated") for day in (result.get("activities") or []))
     assert all("note" not in day for day in (result.get("activities") or []))
 
 
 def test_the_intact_corpus_and_the_mocks_carry_no_flag(tmp_path):
-    files = list(real_ddd_files())
+    files = list(corpus_files())           # DDD/, or without it the C01 samples
     mock_dir = "tests/mock_data"
     if os.path.isdir(mock_dir):
         files.extend(sorted(glob.glob(os.path.join(mock_dir, "*.ddd"))))
@@ -166,9 +184,9 @@ def test_a_cut_record_is_flagged_or_lives_in_a_declared_zone(tmp_path):
     come out of a unit the file declares as heuristic. Nothing may appear as if it
     were a complete datum.
     """
-    files = [path for path in real_ddd_files()]
+    files = list(corpus_files())           # DDD/, or without it the C01 samples
     if not files:
-        pytest.skip("no corpus available")
+        pytest.skip("neither DDD/ files nor C01 samples are present")
     checked, flagged, in_zone, swept = 0, 0, 0, 0
     for path in files:
         with open(path, "rb") as handle:
@@ -222,7 +240,7 @@ def test_a_cut_record_is_flagged_or_lives_in_a_declared_zone(tmp_path):
     print(f"\nsweep: {checked} records, {flagged} flagged truncated, "
           f"{in_zone} out of declared zones")
     if not swept:
-        pytest.skip("no VU download of at least 2 KiB in DDD/ (the sweep is VU-only)")
+        pytest.skip("no VU download of at least 2 KiB in the corpus (the sweep is VU-only)")
     # Any VU download publishes records once most of it survives the cut.
     assert checked > 0, "the sweep over the VU downloads published no record"
     if is_author_corpus():

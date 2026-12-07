@@ -17,14 +17,10 @@ from core.parser.vu_dispatcher import (
     decode_specific_condition,
     walk_vu_record_arrays,
 )
-from tests.unit.real_data import real_ddd_files, require_real_file, requires_real_files
+from tests.unit.real_data import corpus_files, is_c01_sample, requires_corpus
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DDD_DIR = os.path.join(ROOT_DIR, "DDD")
-
-
-def _path(name):
-    return require_real_file(name)
 
 
 class TestBorderCrossingDecode(unittest.TestCase):
@@ -132,8 +128,11 @@ class TestTagAdapterCanonicalization(unittest.TestCase):
 
 
 def _resolve_by_feature(feature):
-    """Return the first VU file from DDD/ whose parse result satisfies *feature*."""
-    for path in real_ddd_files():
+    """Return the first VU file of the corpus whose parse result satisfies *feature*.
+
+    The corpus is ``DDD/`` when present, otherwise the committed C01 samples.
+    """
+    for path in corpus_files():
         name = os.path.basename(path)
         try:
             data = open(path, "rb").read()
@@ -143,11 +142,11 @@ def _resolve_by_feature(feature):
             continue
         r = TachoParser(path).parse()
         if feature(r, name, data):
-            return name
+            return path
     return None
 
 
-@requires_real_files
+@requires_corpus
 class TestRealFileRecovery(unittest.TestCase):
     """VU files contain data the legacy heuristic dropped — verify recovery."""
 
@@ -161,7 +160,7 @@ class TestRealFileRecovery(unittest.TestCase):
                 lambda r, n, d: "G2.2" in r["metadata"].get("generation", ""))
         if f is None:
             self.skipTest("No G2.2 VU fixture available")
-        r = TachoParser(_path(f)).parse()
+        r = TachoParser(f).parse()
         bc = r.get("border_crossings", [])
         self.assertGreater(len(bc), 0, "border crossings must be recovered")
         # Each recovered crossing must carry both country fields (spec §2.11a-b).
@@ -171,7 +170,7 @@ class TestRealFileRecovery(unittest.TestCase):
 
     def test_g2_vu_files_recover_activities(self):
         found = False
-        for path in real_ddd_files():
+        for path in corpus_files():
             data = open(path, "rb").read()
             if data[:1] != b"\x76":
                 continue
@@ -188,25 +187,31 @@ class TestRealFileRecovery(unittest.TestCase):
         f = _resolve_by_feature(lambda r, n, d: "G2.2" in r["metadata"].get("generation", ""))
         if f is None:
             self.skipTest("No G2.2 VU fixture available")
-        r = TachoParser(_path(f)).parse()
+        r = TachoParser(f).parse()
         self.assertTrue(r.get("vu_record_arrays"), "section summary should be populated")
 
     def test_places_and_gnss_recovered(self):
         f = _resolve_by_feature(lambda r, n, d: "G2.2" in r["metadata"].get("generation", ""))
         if f is None:
             self.skipTest("No G2.2 VU fixture available")
-        r = TachoParser(_path(f)).parse()
+        r = TachoParser(f).parse()
         self.assertGreater(len(r.get("places", [])), 0)
         gnss = r.get("gnss_ad_records", [])
         self.assertGreater(len(gnss), 0)
         geo = gnss[0]["gnss_place"]["geo"]
         self.assertTrue(geo["fix"])
-        # Coordinates must be geographically sane (EU operating range).
-        self.assertTrue(30 < geo["latitude_deg"] < 72)
-        self.assertTrue(-12 < geo["longitude_deg"] < 40)
+        if is_c01_sample(f):
+            # C01 positions are a synthetic South Atlantic track (anonymised):
+            # only the WGS84 ranges apply.
+            self.assertTrue(-90 <= geo["latitude_deg"] <= 90)
+            self.assertTrue(-180 <= geo["longitude_deg"] <= 180)
+        else:
+            # Coordinates must be geographically sane (EU operating range).
+            self.assertTrue(30 < geo["latitude_deg"] < 72)
+            self.assertTrue(-12 < geo["longitude_deg"] < 40)
 
 
-@requires_real_files
+@requires_corpus
 class TestFullDecodeCoverage(unittest.TestCase):
     """Every record in the real VU files must be field-decoded (no raw fallback)."""
 
@@ -215,7 +220,7 @@ class TestFullDecodeCoverage(unittest.TestCase):
         from core.parser.vu_dispatcher import _decode_record
 
         candidates = []
-        for path in real_ddd_files():
+        for path in corpus_files():
             name = os.path.basename(path)
             if not name.lower().endswith(".ddd"):
                 continue

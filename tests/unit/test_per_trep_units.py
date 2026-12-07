@@ -7,6 +7,7 @@ units all decode normatively never uses the heuristic — the existing
 "a valid file never uses the heuristic" test keeps that guarantee.
 """
 import struct
+import unittest
 
 import pytest
 
@@ -15,7 +16,7 @@ from core.decoders import vu_g1
 from core.registry.registry import DecoderRegistry
 from tests.unit import vu_synthetic as S
 from tests.unit.real_data import (
-    real_ddd_files, real_vu_files, require_real_file, vu_generation)
+    corpus_file, corpus_files, corpus_vu_files, require_real_file, vu_generation)
 from tests.unit.test_g1_vu_semantics import (
     _g1_calibration, _overview_body, _trep03_body, _trep05_body)
 
@@ -34,11 +35,11 @@ def _units(result):
 # ── An intact file has only normative units ──────────────────────────────
 
 def test_every_intact_unit_is_normative():
-    files = real_ddd_files()
+    files = corpus_files()                 # DDD/, or without it the C01 samples
     if not files:
-        pytest.skip("no private corpus available")
-    if not real_vu_files():
-        pytest.skip("no VU download in DDD/ (decode units are a VU-stream datum)")
+        pytest.skip("neither DDD/ files nor C01 samples are present")
+    if not corpus_vu_files():
+        pytest.skip("no VU download in the corpus (decode units are a VU-stream datum)")
     seen = 0
     for path in files:
         DecoderRegistry.reset_instance()
@@ -202,7 +203,7 @@ def _coverage_ok(units, size):
 
 
 def test_the_half_truncated_real_file_covers_every_byte(tmp_path):
-    path = require_real_file("*_3B330594AC.ddd")
+    path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(path, "rb") as handle:
         raw = handle.read()
     data = raw[:len(raw) // 2]
@@ -228,7 +229,7 @@ def test_the_half_truncated_real_file_covers_every_byte(tmp_path):
 
 
 def test_a_tail_truncated_by_129_bytes_has_one_zone(tmp_path):
-    path = require_real_file("*_3B330594AC.ddd")
+    path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(path, "rb") as handle:
         raw = handle.read()
     data = raw[:-129]
@@ -294,9 +295,24 @@ def test_a_message_cut_at_its_tail_keeps_its_complete_records(tmp_path):
     decoded by the same handler with normative provenance; only the cut remainder (the
     incomplete final record) is a failed range.
     """
-    path = require_real_file("*_3975E02669.ddd")
-    with open(path, "rb") as handle:
-        raw = handle.read()
+    try:
+        path = require_real_file("*_3975E02669.ddd")
+    except unittest.SkipTest:
+        path = None
+    if path is not None:
+        with open(path, "rb") as handle:
+            raw = handle.read()
+    else:
+        # C01-G1-V1 ends with its TREP 05; its messages up to the end of the
+        # speed TREP 04 are the same shape: a real G1 download whose last
+        # message is TREP 04
+        path = corpus_file("*_3975E02669.ddd", "C01-G1-V1")
+        with open(path, "rb") as handle:
+            full = handle.read()
+        from core.parser.g1_walker import iter_g1_vu_messages
+        speed = [msg for msg in iter_g1_vu_messages(full) if msg["trep"] == 0x04]
+        assert speed, "C01-G1-V1 has no speed TREP 04"
+        raw = full[:speed[-1]["end"]]
     intact = _parse(tmp_path, "intact_speed.ddd", raw)
     cut = _parse(tmp_path, "cut_speed.ddd", raw[:-129])
 

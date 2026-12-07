@@ -1,7 +1,10 @@
 """Cryptographic verification tests for Gen2/Gen2.2 VU downloads (Appendix 11).
 
 Confirms the ECDSA download signatures and the MSCA→VU certificate chain verify
-on real files, and that tampering with the data is detected.
+on real files, and that tampering with the data is detected. Without ``DDD/``
+they run on the committed C01 VU samples, re-signed with test chains: the
+MSCA→VU link and the TREP signatures are checked the same way, and neither needs
+the ERCA root.
 """
 import os
 import unittest
@@ -9,34 +12,28 @@ import unittest
 from app.engine import TachoParser
 from core.crypto.vu_signature import (
     verify_vu_download, decode_vu_certificates)
-from tests.unit.real_data import requires_real_files
-
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DDD_DIR = os.path.join(ROOT_DIR, "DDD")
-
+from tests.unit.real_data import corpus_files, requires_corpus
 
 def _g2_vu_files():
-    for name in sorted(os.listdir(DDD_DIR)):
-        if not name.lower().endswith(".ddd"):
-            continue
-        data = open(os.path.join(DDD_DIR, name), "rb").read()
+    for path in corpus_files():
+        data = open(path, "rb").read()
         if data[:1] == b"\x76" and data[1:2] in (b"\x21", b"\x22", b"\x31", b"\x32"):
-            yield name, data
+            yield path, data
 
 
 def _require_g2_vu_files():
     files = list(_g2_vu_files())
     if not files:
-        raise unittest.SkipTest("No private Gen2/Gen2.2 VU fixture available")
+        raise unittest.SkipTest("No Gen2/Gen2.2 VU fixture available (DDD/ or C01)")
     return files
 
 
-@requires_real_files
+@requires_corpus
 class TestVuSignatures(unittest.TestCase):
     def test_real_files_fully_verified(self):
         files = _require_g2_vu_files()
-        for name, data in files:
-            with self.subTest(file=name):
+        for path, data in files:
+            with self.subTest(file=os.path.basename(path)):
                 rep = verify_vu_download(data)
                 self.assertTrue(rep["available"])
                 self.assertTrue(rep["msca_to_vu"], "MSCA→VU chain must verify")
@@ -46,7 +43,7 @@ class TestVuSignatures(unittest.TestCase):
 
     def test_tampering_is_detected(self):
         from core.parser.vu_dispatcher import iter_vu_sections
-        name, data = _require_g2_vu_files()[0]
+        _path, data = _require_g2_vu_files()[0]
 
         # Flip a byte inside the payload of the first signed data record, so it
         # falls squarely within a signature's covered region.
@@ -89,8 +86,8 @@ class TestVuSignatures(unittest.TestCase):
                             for t in rep["treps"]))
 
     def test_parser_exposes_verification(self):
-        name, _ = _require_g2_vu_files()[0]
-        r = TachoParser(os.path.join(DDD_DIR, name)).parse()
+        path, _ = _require_g2_vu_files()[0]
+        r = TachoParser(path).parse()
         sv = r.get("signature_verification")
         self.assertIsNotNone(sv)
         self.assertTrue(sv["msca_to_vu"])
@@ -103,8 +100,8 @@ class TestVuSignatures(unittest.TestCase):
         self.assertTrue(rep["available"])
 
     def test_cvc_certificates_decoded(self):
-        for name, data in _require_g2_vu_files():
-            with self.subTest(file=name):
+        for path, data in _require_g2_vu_files():
+            with self.subTest(file=os.path.basename(path)):
                 certs = decode_vu_certificates(data)
                 self.assertTrue(certs, "expected at least one decoded CVC cert")
                 roles = {c["role"] for c in certs}

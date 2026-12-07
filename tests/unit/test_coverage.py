@@ -6,10 +6,10 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from app.engine import TachoParser
+from tests.unit.real_data import corpus_files
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MOCK_DIR = os.path.join(ROOT_DIR, "tests", "mock_data")
-REAL_DIR = os.path.join(ROOT_DIR, "DDD")
 
 
 def _should_skip_mock():
@@ -186,15 +186,15 @@ class TestRealDDDCoverage(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        if not os.path.isdir(REAL_DIR):
-            raise unittest.SkipTest("DDD directory not found")
-        cls.files = [f for f in os.listdir(REAL_DIR) if f.lower().endswith(".ddd")]
+        # DDD/ when present, otherwise the committed C01 samples (tests/c01/)
+        cls.paths = {os.path.basename(p): p for p in corpus_files()}
+        cls.files = sorted(cls.paths)
         if not cls.files:
-            raise unittest.SkipTest("No real DDD files found")
+            raise unittest.SkipTest("No real DDD files or C01 samples found")
 
     def test_all_real_ddd_have_coverage(self):
         for fname in self.files:
-            path = os.path.join(REAL_DIR, fname)
+            path = self.paths[fname]
             with self.subTest(file=fname):
                 parser = TachoParser(path)
                 result = parser.parse()
@@ -203,7 +203,7 @@ class TestRealDDDCoverage(unittest.TestCase):
 
     def test_real_ddd_parse_without_error(self):
         for fname in self.files:
-            path = os.path.join(REAL_DIR, fname)
+            path = self.paths[fname]
             with self.subTest(file=fname):
                 parser = TachoParser(path)
                 result = parser.parse()
@@ -214,7 +214,7 @@ class TestRealDDDCoverage(unittest.TestCase):
 
     def test_real_ddd_have_generation(self):
         for fname in self.files:
-            path = os.path.join(REAL_DIR, fname)
+            path = self.paths[fname]
             with self.subTest(file=fname):
                 parser = TachoParser(path)
                 result = parser.parse()
@@ -224,7 +224,7 @@ class TestRealDDDCoverage(unittest.TestCase):
     def test_real_ddd_coverage_minimum_85(self):
         """Target: 85% coverage on real files (initial goal, then 100%)."""
         for fname in self.files:
-            path = os.path.join(REAL_DIR, fname)
+            path = self.paths[fname]
             with self.subTest(file=fname):
                 parser = TachoParser(path)
                 result = parser.parse()
