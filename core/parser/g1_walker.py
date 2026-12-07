@@ -653,7 +653,12 @@ def walk_g1_vu(data, results):
             if prefix and prefix[1] > 0:
                 clamped, consumed = prefix
                 try:
-                    if msg["trep"] in (0x01, 0x02, 0x03, 0x05):
+                    if msg["trep"] == 0x02:
+                        # the same partial read as a zone cut at the tail: the
+                        # day keeps the change count its uncut header declares
+                        _decode_clamped(0x02, clamped, results, msg["pos"],
+                                        original=body)
+                    elif msg["trep"] in (0x01, 0x03, 0x05):
                         handler(clamped, results, message_offset=msg["pos"])
                     else:
                         handler(clamped, results)

@@ -332,3 +332,35 @@ def test_c01_day_cut_inside_its_changes_reports_the_header_count(tmp_path):
     assert day["changes_count"] == 48
     assert len(day["changes"]) + day["invalid_changes_count"] == 48
     assert day["note"] == NOTE
+
+
+def test_a_delimited_message_whose_decoder_fails_keeps_the_header_count(
+        tmp_path, monkeypatch):
+    """The walker's other partial read: a delimited message whose decoder failed.
+
+    Through the real walk a delimited TREP 02 body is complete (its length comes
+    from its counts), so this simulates two defects to reach that path with a
+    cut body: the length function delimits the cut message at the end of the
+    file and the full decode raises. The clamped prefix must then be read like a
+    zone cut at the tail: the day reports the header's count and says it was cut.
+    """
+    from core.parser import g1_walker
+    stream = _g1_activities_stream(declared=5, present=b"\x11\x80\x11\x80\x11")
+    real_decode = g1_walker.decode_g1_message
+
+    def failing_decode(trep, body, results, message_offset=None):
+        if trep == 0x02:
+            raise RuntimeError("synthetic decoder defect")
+        return real_decode(trep, body, results, message_offset=message_offset)
+
+    monkeypatch.setitem(g1_walker._BODY_LEN_FNS, 0x02, lambda d, p, n: n - p)
+    monkeypatch.setattr(g1_walker, "decode_g1_message", failing_decode)
+    result = _parse_bytes(tmp_path, "synth_delimited.ddd", stream)
+    day = (result.get("activities") or [])[0]
+    assert day["truncated"] is True
+    assert day["declared_changes_count"] == 5          # the header's value
+    assert day["changes_count"] == 2
+    assert day["note"] == NOTE
+    units = result["metadata"].get("vu_units") or []
+    assert units and units[0]["path"] == "normative", units
+    assert units[0]["reason"] == "complete records before the truncation point"
