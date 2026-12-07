@@ -1035,17 +1035,46 @@ class TachoParser:
                 if isinstance(value, (list, tuple, set, dict)):
                     shapes.append((field, type(value).__name__, len(value)))
                 else:
-                    scalars.append((field, _canonical(value)))
+                    # A scalar's type shape is always empty: its JSON is its
+                    # canonical form.
+                    scalars.append((field, json.dumps(value, sort_keys=True, default=repr)))
             return (tuple(sorted(scalars, key=repr)), tuple(sorted(shapes)))
+
+        texts = {}
+
+        def _text(record):
+            """The sorted JSON text of a record, computed once per record."""
+            key = id(record)
+            text = texts.get(key)
+            if text is None:
+                text = texts[key] = json.dumps(record, sort_keys=True, default=repr)
+            return text
+
+        def _same(record, other):
+            """``_canonical(record) == _canonical(other)``, without the type walk
+            when it cannot change the answer.
+
+            Python equality tells a tuple from a list, a dict from anything else
+            and a key from a key of another kind, at C speed. With equal JSON
+            text on top, the two type shapes are therefore equal too, so the
+            canonical forms are. Equality is only stricter than the canonical
+            form in rare cases (NaN, objects without ``__eq__`` that JSON
+            writes through ``repr``); then the full canonical comparison
+            decides, so the definition of a duplicate is unchanged.
+            """
+            try:
+                if record == other and _text(record) == _text(other):
+                    return True
+            except Exception:
+                pass
+            return _canonical(record) == _canonical(other)
 
         buckets = {}
         unique = []
         for act in self.results["activities"]:
             bucket = buckets.setdefault(_fingerprint(act), [])
-            if bucket:
-                key = _canonical(act)
-                if any(_canonical(existing) == key for existing in bucket):
-                    continue
+            if bucket and any(_same(act, existing) for existing in bucket):
+                continue
             bucket.append(act)
             unique.append(act)
         unique.sort(key=lambda x: _safe_parse_date(x.get("date")) or datetime.min, reverse=True)
