@@ -5,8 +5,8 @@ copy (dtype 0x00 for G1, 0x02 for G2) and a signature copy (dtype 0x01 for
 G1, 0x03 for G2). The signature covers the entire EF data payload and is
 verified with the card public key extracted from the certificate chain.
 
-- G1: RSA PKCS#1 v1.5 with SHA-1 (128-byte signature), as checked first by
-  ``SignatureValidator.verify_g1_data_signature``
+- G1: RSA PKCS#1 v1.5 with SHA-1 (128-byte signature) only, CSM_034/035,
+  checked by ``SignatureValidator.verify_g1_data_signature``
 - G2: ECDSA with the hash that matches the CVC curve (SHA-256 for P-256,
   64-byte raw r||s signature)
 
