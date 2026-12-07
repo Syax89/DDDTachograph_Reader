@@ -112,26 +112,54 @@ def test_trailing_download_trailer_is_tolerated(tmp_path):
     assert wrapped["metadata"]["integrity_check"] == plain["metadata"]["integrity_check"]
 
 
-# ── Things that are NOT an envelope go to the VU path ─────────────────────
+# ── A relayed card that does not close is still a card (audit 2026-12-07, M1) ──
 
-def test_envelope_with_a_cut_card_is_not_treated_as_a_card(tmp_path):
+def _same_card_report(wrapped, plain):
+    """The wrapped twin reports what the plain card reports, two bytes later."""
+    assert wrapped["metadata"]["envelope"]["bytes"] == 2
+    assert wrapped["metadata"]["is_vu"] is False
+    assert "vu_integrity" not in wrapped["metadata"]
+    _assert_same_verdict_moved(wrapped, plain)
+    assert wrapped.get("is_partial") == plain.get("is_partial")
+    assert wrapped.get("partial_reason") == _move(plain.get("partial_reason"))
+    assert (_payload_without_envelope(wrapped)
+            == _shift_offsets(_move_texts(_payload_without_envelope(plain))))
+
+
+def test_envelope_with_a_cut_card_is_the_cut_card(tmp_path):
     card = _mock_card(str(tmp_path), "g1")
-    # cut inside the last element: the TLV chain does not close
-    cut = b"\x76\x06" + card[:-20]
-    result = _parse_bytes(tmp_path, "cut.ddd", cut)
+    # cut inside the last element: the card route reports the cut record
+    plain = _parse_bytes(tmp_path, "cut-p.ddd", card[:-20])
+    wrapped = _parse_bytes(tmp_path, "cut.ddd", b"\x76\x06" + card[:-20])
+    assert plain["is_partial"] is True and plain["metadata"]["truncated_record"]
+    _same_card_report(wrapped, plain)
+    cut, base = wrapped["metadata"]["truncated_record"], plain["metadata"]["truncated_record"]
+    assert int(cut["offset"], 16) == int(base["offset"], 16) + 2
+    assert f"at offset {cut['offset']}" in wrapped["partial_reason"]
+    assert "Verified" not in wrapped["metadata"]["integrity_check"]
+
+
+def test_envelope_followed_by_garbage_is_the_card_with_bytes_after_it(tmp_path):
+    card = _mock_card(str(tmp_path), "g1")
+    plain = _parse_bytes(tmp_path, "garbage-p.ddd", card + b"\xde\xad\xbe\xef")
+    wrapped = _parse_bytes(tmp_path, "garbage.ddd", b"\x76\x06" + card + b"\xde\xad\xbe\xef")
+    _same_card_report(wrapped, plain)
+
+
+def test_a_cut_inside_the_first_header_is_a_card_too(tmp_path):
+    card = _mock_card(str(tmp_path), "g2")
+    plain = _parse_bytes(tmp_path, "first-p.ddd", card[:7])
+    wrapped = _parse_bytes(tmp_path, "first.ddd", b"\x76\x06" + card[:7])
+    assert plain["is_partial"] is True
+    _same_card_report(wrapped, plain)
+
+
+def test_a_further_transfer_after_the_card_stays_on_the_vu_path(tmp_path):
+    card = _mock_card(str(tmp_path), "g1")
+    result = _parse_bytes(tmp_path, "then-vu.ddd",
+                          b"\x76\x06" + card + b"\x76\x01" + bytes(40))
     assert "envelope" not in result["metadata"]
-    # the VU path owns it: the card region does not close, which is an integrity
-    # finding (never silently complete) and never claims the card was verified
-    findings = result["metadata"].get("vu_integrity") or []
-    assert any(f["status"] == "card_envelope_incomplete" for f in findings), findings
-    assert result.get("_vu_walk_complete") is not True
     assert "Verified" not in result["metadata"]["integrity_check"]
-
-
-def test_envelope_followed_by_garbage_is_not_a_card(tmp_path):
-    card = _mock_card(str(tmp_path), "g1")
-    result = _parse_bytes(tmp_path, "garbage.ddd", b"\x76\x06" + card + b"\xde\xad\xbe\xef")
-    assert "envelope" not in result["metadata"]
 
 
 def test_76_06_without_a_card_is_not_an_envelope(tmp_path):
@@ -152,6 +180,29 @@ def _assert_same_verdict(wrapped, plain):
                                                     _verdicts(plain))
 
 
+def _move(text, delta=2):
+    """A sentence quoting a card offset, moved onto the wrapped file."""
+    import re
+    if not isinstance(text, str):
+        return text
+    return re.sub(r"at offset 0x([0-9A-F]{8})",
+                  lambda m: f"at offset 0x{int(m.group(1), 16) + delta:08X}", text)
+
+
+def _move_texts(value):
+    if isinstance(value, dict):
+        return {k: _move_texts(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_move_texts(v) for v in value]
+    return _move(value)
+
+
+def _assert_same_verdict_moved(wrapped, plain):
+    expected = _verdicts(plain)
+    expected = (_move(expected[0]),) + expected[1:]
+    assert _verdicts(wrapped) == expected, (_verdicts(wrapped), expected)
+
+
 @pytest.mark.parametrize("case", ["flipped", "cut-tail"])
 def test_synthetic_damage_reports_the_same_verdict_wrapped_and_plain(tmp_path, case):
     """A wrapped file is never MORE or LESS trusted than its plain twin."""
@@ -160,14 +211,11 @@ def test_synthetic_damage_reports_the_same_verdict_wrapped_and_plain(tmp_path, c
     if case == "flipped":
         damaged[5 + 8] ^= 0xFF          # inside the first EF's value
     else:
-        # cut *inside* the last element: not a clean image, so the file stays on
-        # the VU path and the reason is reported
+        # cut *inside* the last element: still the card, reported as cut short
         damaged = bytes(damaged[:-70])
         wrapped = _parse_bytes(tmp_path, f"w-{case}.ddd", b"\x76\x06" + damaged)
         plain = _parse_bytes(tmp_path, f"p-{case}.ddd", damaged)
-        assert "envelope" not in wrapped["metadata"]
-        findings = wrapped["metadata"].get("vu_integrity") or []
-        assert any(f["status"] == "card_envelope_incomplete" for f in findings)
+        _same_card_report(wrapped, plain)
         assert "Verified" not in wrapped["metadata"]["integrity_check"]
         return
     damaged = bytes(damaged)
@@ -254,10 +302,9 @@ def test_real_card_damage_reports_the_same_verdict_wrapped_and_plain(tmp_path, c
         damaged = bytes(damaged[:-40])
         plain = _parse_bytes(tmp_path, "real-p-cut.ddd", damaged, roots)
         wrapped = _parse_bytes(tmp_path, "real-w-cut.ddd", b"\x76\x06" + damaged, roots)
-        # not a clean envelope: it goes to the VU path, and the reason is reported
-        assert "envelope" not in wrapped["metadata"]
-        findings = wrapped["metadata"].get("vu_integrity") or []
-        assert any(f["status"] == "card_envelope_incomplete" for f in findings), findings
+        # not a clean image, still the card: the cut is reported as for the plain card
+        assert plain["is_partial"] is True
+        _same_card_report(wrapped, plain)
         assert "Verified" not in wrapped["metadata"]["integrity_check"]
         return
     # drop the final element cleanly (the last signature): the chain still closes,
