@@ -2575,13 +2575,13 @@ msgid "Non-standard header: vehicle unit card download marker"
 msgstr "Neštandardná hlavička: značka stiahnutia karty z VU"
 
 msgid "Not standard: the file starts with the vehicle unit's card download marker (76 06) instead of the card's first file. The card data are intact, but some programs may not open this file."
-msgstr "Neštandardný: súbor začína značkou stiahnutia karty palubnej jednotky (76 06) namiesto prvého súboru karty. Údaje karty sú neporušené, ale niektoré programy tento súbor nemusia otvoriť."
+msgstr "Neštandardný: súbor sa začína značkou stiahnutia karty palubnej jednotky (76 06) namiesto prvého súboru karty. Údaje karty sú neporušené, ale niektoré programy tento súbor nemusia otvoriť."
 
 msgid "No records: every slot holds the empty value the regulation defines (nothing was recorded)."
 msgstr "Žiadne záznamy: všetky pozície obsahujú prázdnu hodnotu definovanú nariadením (nič nebolo zaznamenané)."
 
 msgid "Raw value"
-msgstr "Surová hodnota"
+msgstr "Nespracovaná hodnota"
 
 msgid "Result"
 msgstr "Výsledok"
@@ -2779,7 +2779,7 @@ msgid "When the card was not inserted, or days are missing, the program never as
 msgstr "Keď karta nebola vložená alebo chýbajú dni, program nikdy nepredpokladá jazdu: tieto obdobia môžu len spôsobiť, že výsledok bude „Na overenie“."
 
 msgid "Vehicle-unit downloads."
-msgstr "Stiahnutia z jednotky vozidla."
+msgstr "Stiahnutia z palubnej jednotky."
 
 msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
 msgstr "Neanalyzujú sa: ich údaje patria vozidlu a jeho zásuvkám na karty, nie jednému vodičovi."
@@ -3123,7 +3123,7 @@ msgid "  Trusted roots"
 msgstr "  Dôveryhodné korene"
 
 msgid "Test roots, not ERCA"
-msgstr "Testové korene, nie ERCA"
+msgstr "Testovacie korene, nie ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Obdobie bez záznamov: {duration} (karta nebola vložená alebo chýbajú dni). Ak sa tento čas považuje za odpočinok alebo za žiadny odpočinok, medzi dvoma týždennými odpočinkami vychádzajú viac ako tri skrátené denné odpočinky; ak sa v ňom predpokladá krátka činnosť, denné odpočinky vychádzajú inak a viac ako tri ich nie je. Z údajov karty to nemožno určiť: overte to pomocou iných dôkazov (napríklad ručného záznamu alebo vyhlásenia vodiča)."

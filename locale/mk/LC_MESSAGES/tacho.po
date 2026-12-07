@@ -2385,7 +2385,7 @@ msgid "Close"
 msgstr "Затвори"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Заслуги: распоредот на полињата и криптографските проверки ги следат Регулативата (ЕУ) бр. 165/2014, Регулативата (ЕУ) 2016/799 (Анекс 1C), Регулативата (ЕЕЗ) 3821/85 (Анекс 1B) и Регулативите (ЕУ) 2021/1228 и 2023/980."
+msgstr "Извори: распоредот на полињата и криптографските проверки ги следат Регулативата (ЕУ) бр. 165/2014, Регулативата (ЕУ) 2016/799 (Анекс 1C), Регулативата (ЕЕЗ) 3821/85 (Анекс 1B) и Регулативите (ЕУ) 2021/1228 и 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader на GitHub"
@@ -2708,7 +2708,7 @@ msgid "Not official control software: what is shown here has no legal value. The
 msgstr "Не е службен софтвер за контрола: она што е прикажано овде нема правна вредност. Меродавно е оригиналното преземање .ddd."
 
 msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
-msgstr "Ориентациона анализа само на запишаните податоци од тахографот; не е правно утврдување и не е службен софтвер за контрола. Некои одредби од Регулативата (ЕЗ) бр. 561/2006 не се оценуваат, а незапишаните периоди можат резултатот да го направат неопределен."
+msgstr "Индикативна анализа само на запишаните податоци од тахографот; не е правно утврдување и не е службен софтвер за контрола. Некои одредби од Регулативата (ЕЗ) бр. 561/2006 не се оценуваат, а незапишаните периоди можат резултатот да го направат неопределен."
 
 msgid "Two drivers (crew mode)."
 msgstr "Двајца возачи (режим на екипаж)."
@@ -2717,7 +2717,7 @@ msgid "The 9 h daily rest within 30 h and breaks taken while the other driver dr
 msgstr "Дневниот одмор од 9 ч во рамките на 30 ч и паузите искористени додека другиот возач вози не се оценуваат; во периодите во режим на екипаж резултатите за пауза, дневно возење и дневен одмор се „За проверка“."
 
 msgid "Occasional passenger services."
-msgstr "Повремен превоз на патници."
+msgstr "Вонлиниски превоз на патници."
 
 msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
 msgstr "Паузата поделена на две паузи од најмалку 15 мин секоја (вкупно 45 мин), дневниот одмор во рамките на 25 ч и неделниот одмор одложен до 12 последователни 24-часовни периоди зависат од видот на превозот, кој картичката не го запишува."
@@ -2786,7 +2786,7 @@ msgid "Week and time zone."
 msgstr "Недела и временска зона."
 
 msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
-msgstr "Неделите траат од понеделник 00:00 до недела 24:00 во временската зона избрана за анализата (UTC, времето што го запишува тахографот, ако не е променета). Регулативата не наведува временска зона, а програмата не знае која зона ја користи контролата: резултатите близу почетокот или крајот на неделата може да се разликуваат. Сопствените пресметки на тахографот користат недели по UTC (Прилог IC кон Регулативата (ЕУ) 2016/799)."
+msgstr "Неделите траат од понеделник 00:00 до недела 24:00 во временската зона избрана за анализата (UTC, времето што го запишува тахографот, ако не е променета). Регулативата не наведува временска зона, а програмата не знае која зона ја користи контролата: резултатите близу почетокот или крајот на неделата може да се разликуваат. Сопствените пресметки на тахографот користат недели по UTC (Анекс IC кон Регулативата (ЕУ) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Тежина и казни."
@@ -2845,7 +2845,7 @@ msgid "{a} · {b}"
 msgstr "{a} · {b}"
 
 msgid "Indicative only; not a legal determination."
-msgstr "Само ориентационо; не е правно утврдување."
+msgstr "Само индикативно; не е правно утврдување."
 
 msgid "break"
 msgstr "пауза"
@@ -3037,7 +3037,7 @@ msgid "DDD Tachograph Reader is open-source software. It is not official control
 msgstr "DDD Tachograph Reader е софтвер со отворен код. Не е службен софтвер за контрола и она што го прикажува нема правна вредност: прикажува што програмата декодирала од датотеката. Меродавно е оригиналното преземање .ddd."
 
 msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
-msgstr "Каде што програмата ги оценува податоците, нејзиниот резултат е само ориентационен и не е правно утврдување. Некои одредби не се оценуваат, а незапишаните периоди можат да го направат резултатот неопределен („За проверка“)."
+msgstr "Каде што програмата ги оценува податоците, нејзиниот резултат е само индикативен и не е правно утврдување. Некои одредби не се оценуваат, а незапишаните периоди можат да го направат резултатот неопределен („За проверка“)."
 
 msgid "For legal questions, see the official texts on EUR-Lex: Regulation (EC) No 561/2006 and Regulation (EU) No 165/2014."
 msgstr "За правни прашања видете ги официјалните текстови на EUR-Lex: Регулатива (ЕЗ) бр. 561/2006 и Регулатива (ЕУ) бр. 165/2014."
@@ -3109,7 +3109,7 @@ msgid "Pseudonymise personal data"
 msgstr "Псевдонимизирај ги личните податоци"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "Датотеката е псевдонимизирана, а не анонимизирана: имињата, броевите на картички, регистарските таблички, VIN и сериските броеви се заменети со ознаки, но датумите и активностите сè уште можат да идентификуваат лице."
+msgstr "Датотеката е псевдонимизирана, а не анонимизирана: имињата, броевите на картички, регистарските таблички, VIN и сериските броеви се заменети со заменски вредности, но датумите и активностите сè уште можат да идентификуваат лице."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Псевдонимизираниот извоз не е запишан: една лична вредност не можеше да се замени. Не е зачувана датотека."
@@ -3121,7 +3121,7 @@ msgid "  Trusted roots"
 msgstr "  Доверливи корени"
 
 msgid "Test roots, not ERCA"
-msgstr "Тестни корени, не ERCA"
+msgstr "Пробни корени, не ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} без записи (картичката не е вметната или недостасуваат денови). Ако ова време се смета за одмор или за отсуство на одмор, се добиваат повеќе од три скратени дневни одмори меѓу два неделни одмори; ако се смета дека во него имало кратка активност, дневните одмори паѓаат поинаку и ги нема повеќе од три. Податоците од картичката не можат да го утврдат тоа: проверете со други докази (на пример рачен запис или изјава на возачот)."
+msgstr "{duration} без записи (картичката не е вметната или недостасуваат денови). Ако ова време се смета за одмор или за отсуство на одмор, се добиваат повеќе од три скратени дневни одмори меѓу два неделни одмори; ако се смета дека во него имало кратка активност, дневните одмори се распределуваат поинаку и ги нема повеќе од три. Податоците од картичката не можат да го утврдат тоа: проверете со други докази (на пример рачен запис или изјава на возачот)."

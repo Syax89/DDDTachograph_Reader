@@ -1495,7 +1495,7 @@ msgid "Application Identification"
 msgstr "Ідэнтыфікацыя праграмы"
 
 msgid "Company Card Application Identification"
-msgstr "Ідэнтыфікацыя праграмы карткі прадпрыемства"
+msgstr "Ідэнтыфікацыя праграмы карткі кампаніі"
 
 msgid "Control Card Application Identification"
 msgstr "Ідэнтыфікацыя праграмы кантрольнай карткі"
@@ -1519,7 +1519,7 @@ msgid "Controlled Card Type"
 msgstr "Тып праверанай карткі"
 
 msgid "Controls Performed"
-msgstr "Праведзеныя кантролі"
+msgstr "Праведзеныя праверкі"
 
 msgid "Driver Card Holder Identification"
 msgstr "Ідэнтыфікацыя ўладальніка карткі кіроўцы"
@@ -2387,7 +2387,7 @@ msgid "Close"
 msgstr "Закрыць"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Падзякі: раскладка палёў і крыптаграфічныя праверкі адпавядаюць Рэгламенту (ЕС) № 165/2014, Рэгламенту (ЕС) 2016/799 (дадатак 1C), Рэгламенту (ЕЭС) 3821/85 (дадатак 1B) і Рэгламентам (ЕС) 2021/1228 і 2023/980."
+msgstr "Крыніцы: раскладка палёў і крыптаграфічныя праверкі адпавядаюць Рэгламенту (ЕС) № 165/2014, Рэгламенту (ЕС) 2016/799 (дадатак 1C), Рэгламенту (ЕЭС) 3821/85 (дадатак 1B) і Рэгламентам (ЕС) 2021/1228 і 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader на GitHub"
@@ -2475,7 +2475,7 @@ msgid "Signature"
 msgstr "Подпіс"
 
 msgid "{count} units · {length} bytes"
-msgstr "{count} блокаў · {length} байтаў"
+msgstr "Блокаў: {count} · {length} байтаў"
 
 msgid "Bytes"
 msgstr "Байты"
@@ -2605,7 +2605,7 @@ msgid "Vehicle unit"
 msgstr "Бартавая прылада"
 
 msgid "Driver card"
-msgstr "Картка вадзіцеля"
+msgstr "Картка кіроўцы"
 
 msgid "{length} bytes"
 msgstr "{length} байтаў"
@@ -2689,16 +2689,16 @@ msgid "{kind} export is not included in this version of the program."
 msgstr "Экспарт у {kind} не ўваходзіць у гэтую версію праграмы."
 
 msgid "There is not enough memory for this file. Close other programs and try again."
-msgstr "Недастаткова памяці для гэтага файла. Зачыніце іншыя праграмы і паспрабуйце зноў."
+msgstr "Недастаткова памяці для гэтага файла. Закрыйце іншыя праграмы і паспрабуйце зноў."
 
 msgid "The file is open in another program, or this folder cannot be written to. Close the file (for example in Excel) or choose another folder, then try again."
-msgstr "Файл адкрыты ў іншай праграме, або ў гэтую папку нельга запісваць. Зачыніце файл (напрыклад, у Excel) або выберыце іншую папку і паспрабуйце зноў."
+msgstr "Файл адкрыты ў іншай праграме, або ў гэтую папку нельга запісваць. Закрыйце файл (напрыклад, у Excel) або выберыце іншую папку і паспрабуйце зноў."
 
 msgid "The file or folder could not be found. If it is on a USB key or a network drive, check that it is still connected."
 msgstr "Не ўдалося знайсці файл або папку. Калі яны на USB-назапашвальніку ці сеткавым дыску, праверце, што ён па-ранейшаму падключаны."
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
-msgstr "Файл пусты. Магчыма, выгрузка не завяршылася: выгрузіце яго зноў з карткі або з бартавога блока."
+msgstr "Файл пусты. Магчыма, выгрузка не завяршылася: выгрузіце яго зноў з карткі або з бартавой прылады."
 
 msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
 msgstr "Раздзел «{section}» змяшчае першыя {exported} з {available} радкоў (абмежаванне праграмы для {kind})."
@@ -2710,7 +2710,7 @@ msgid "Not official control software: what is shown here has no legal value. The
 msgstr "Не з'яўляецца афіцыйным праграмным забеспячэннем для кантролю: паказанае тут не мае юрыдычнай сілы. Эталонам з'яўляецца зыходная выгрузка .ddd."
 
 msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
-msgstr "Арыенцировачны аналіз толькі запісаных даных тахографа; не з'яўляецца юрыдычным заключэннем і не з'яўляецца афіцыйным праграмным забеспячэннем для кантролю. Некаторыя палажэнні Рэгламенту (ЕС) № 561/2006 не ацэньваюцца, а незапісаныя перыяды могуць зрабіць вынік нявызначаным."
+msgstr "Арыенціровачны аналіз толькі запісаных даных тахографа; не з'яўляецца юрыдычным заключэннем і не з'яўляецца афіцыйным праграмным забеспячэннем для кантролю. Некаторыя палажэнні Рэгламенту (ЕС) № 561/2006 не ацэньваюцца, а незапісаныя перыяды могуць зрабіць вынік нявызначаным."
 
 msgid "Two drivers (crew mode)."
 msgstr "Два кіроўцы (рэжым экіпажа)."
@@ -2940,7 +2940,7 @@ msgid "Recorded: {measured}. Limit: {limit}."
 msgstr "Запісана: {measured}. Мяжа: {limit}."
 
 msgid "Longest rest in the window: {measured}. Minimum: {limit}."
-msgstr "Найдаўжэйшы адпачынак у акне: {measured}. Мінімум: {limit}."
+msgstr "Найдаўжэйшы адпачынак у перыядзе: {measured}. Мінімум: {limit}."
 
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Штотыднёвыя адпачынкі за два тыдні: {measured}. Патрабуецца: два рэгулярныя штотыднёвыя адпачынкі або адзін рэгулярны і адзін скарочаны працягласцю не менш за 24 гадзіны."
@@ -2976,7 +2976,7 @@ msgid "In a single occasional passenger service the weekly rest may be postponed
 msgstr "У рамках адной нерэгулярнай пасажырскай перавозкі штотыднёвы адпачынак можна адкласці на тэрмін да 12 паслядоўных 24-гадзінных перыядаў пасля рэгулярнага штотыднёвага адпачынку пры ўмовах, якія картка не запісвае."
 
 msgid "Driving and rest times are analysed only for driver-card downloads."
-msgstr "Час кіравання і адпачынку аналізуецца толькі для загрузак з карткі кіроўцы."
+msgstr "Час кіравання і адпачынку аналізуецца толькі для выгрузак з карткі кіроўцы."
 
 msgid "Transport type:"
 msgstr "Від перавозкі:"
@@ -3081,7 +3081,7 @@ msgid "  Download interval"
 msgstr "  Інтэрвал выгрузкі"
 
 msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
-msgstr "Дні з зарэгістраванай дзейнасцю пасля папярэдняй выгрузкі ({date}): {days}; максімум для карткі вадзіцеля: {limit}"
+msgstr "Дні з зарэгістраванай дзейнасцю пасля папярэдняй выгрузкі ({date}): {days}; максімум для карткі кіроўцы: {limit}"
 
 msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
 msgstr "Дні з зарэгістраванай дзейнасцю пасля папярэдняй выгрузкі ({date}): {days}; максімум для бартавой прылады: {limit}"
@@ -3093,7 +3093,7 @@ msgid "Measured on the data recorded in this file, not on the actual download da
 msgstr "Вымерана па даных, запісаных у гэтым файле, а не па фактычных датах выгрузкі: праверце журналы выгрузкі кампаніі. Рэгламент (ЕС) № 581/2010, арт. 1(3) і пункт 3 прэамбулы: улічваюцца толькі дні з зарэгістраванай дзейнасцю."
 
 msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
-msgstr "Тэрміны выгрузкі: даныя трэба выгружаць з карткі вадзіцеля на працягу 28 дзён і з бартавой прылады на працягу 90 дзён, улічваючы толькі дні з зарэгістраванай дзейнасцю (Рэгламент (ЕС) № 581/2010, арт. 1 і пункт 3 прэамбулы). Падчас праверкі на дарозе вадзіцель павінен мець магчымасць паказаць картку і запісы за бягучы дзень і папярэднія 56 дзён (Рэгламент (ЕС) № 165/2014, арт. 36, са зменамі, унесенымі Рэгламентам (ЕС) 2020/1054, з 31 снежня 2024 г.)."
+msgstr "Тэрміны выгрузкі: даныя трэба выгружаць з карткі кіроўцы на працягу 28 дзён і з бартавой прылады на працягу 90 дзён, улічваючы толькі дні з зарэгістраванай дзейнасцю (Рэгламент (ЕС) № 581/2010, арт. 1 і пункт 3 прэамбулы). Падчас праверкі на дарозе кіроўца павінен мець магчымасць паказаць картку і запісы за бягучы дзень і папярэднія 56 дзён (Рэгламент (ЕС) № 165/2014, арт. 36, са зменамі, унесенымі Рэгламентам (ЕС) 2020/1054, з 31 снежня 2024 г.)."
 
 msgid "Download intervals."
 msgstr "Інтэрвалы выгрузкі."

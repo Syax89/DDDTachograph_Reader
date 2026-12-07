@@ -2385,7 +2385,7 @@ msgid "Close"
 msgstr "Loka"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Heiður: reitauppsetningarnar og dulritunarprófanirnar fylgja reglugerð (ESB) nr. 165/2014, reglugerð (ESB) 2016/799 (viðauki 1C), reglugerð (EBE) 3821/85 (viðauki 1B) og reglugerðum (ESB) 2021/1228 og 2023/980."
+msgstr "Heimildir: reitauppsetningarnar og dulritunarprófanirnar fylgja reglugerð (ESB) nr. 165/2014, reglugerð framkvæmdastjórnarinnar (ESB) 2016/799 (viðauki 1C), reglugerð (EBE) 3821/85 (viðauki 1B) og reglugerðum (ESB) 2021/1228 og 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader á GitHub"
@@ -2533,7 +2533,7 @@ msgid "VU date and time"
 msgstr "Dagsetning og tími ökutækiseiningar"
 
 msgid "Member State certificate"
-msgstr "Vottorð aðildarríkis"
+msgstr "Skírteini aðildarríkis"
 
 msgid "Odometer at midnight"
 msgstr "Kílómetrastaða á miðnætti"
@@ -2545,7 +2545,7 @@ msgid "Registration plate"
 msgstr "Skráningarnúmer"
 
 msgid "VU certificate"
-msgstr "Vottorð ökutækiseiningar"
+msgstr "Skírteini ökutækiseiningar"
 
 msgid "None"
 msgstr "Ekkert"
@@ -2597,7 +2597,7 @@ msgid "Signed by"
 msgstr "Undirritað af"
 
 msgid "Certificate chain"
-msgstr "Vottorðakeðja"
+msgstr "Skírteinakeðja"
 
 msgid "Vehicle unit"
 msgstr "Ökutækiseining"
@@ -2633,10 +2633,10 @@ msgid "{part}: {length} bytes, from {start} to {end}"
 msgstr "{part}: {length} bæti, frá {start} til {end}"
 
 msgid "The certificates at the start of the section are not signed: they authenticate the key."
-msgstr "Vottorðin í upphafi hlutans eru ekki undirrituð: þau sannvotta lykilinn."
+msgstr "Skírteinin í upphafi hlutans eru ekki undirrituð: þau sannvotta lykilinn."
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
-msgstr "Sjá Öryggi og vottorð: athugun á EF-undirskriftum athugar ekki vottorðakeðjuna."
+msgstr "Sjá Öryggi og skírteini: athugun á EF-undirskriftum athugar ekki skírteinakeðjuna."
 
 msgid "File not recognised"
 msgstr "Skráin þekktist ekki"
@@ -2657,7 +2657,7 @@ msgid "Some digital signatures could not be checked, so this reader cannot confi
 msgstr "Ekki tókst að athuga sumar stafrænar undirskriftir, svo þetta forrit getur ekki staðfest að gögnin séu ósvikin."
 
 msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Þetta er tæknileg athugun sem þetta forrit gerir, ekki opinber eða lagaleg sannprófun. Afturköllun skilríkja er ekki athuguð."
+msgstr "Þetta er tæknileg athugun sem þetta forrit gerir, ekki opinber eða lagaleg sannprófun. Afturköllun skírteina er ekki athuguð."
 
 msgid "Technical detail: {detail}"
 msgstr "Tæknileg nánari lýsing: {detail}"
@@ -2699,10 +2699,10 @@ msgid "The file is empty. The download may not have finished: download it again 
 msgstr "Skráin er tóm. Niðurhalinu lauk hugsanlega ekki: sæktu hana aftur af kortinu eða ökutækiseiningunni."
 
 msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
-msgstr "Hlutinn „{section}“ inniheldur fyrstu {exported} af {available} línum (takmörk forritsins fyrir {kind})."
+msgstr "Hlutinn „{section}“ inniheldur fyrstu {exported} línurnar af {available} (takmörk forritsins fyrir {kind})."
 
 msgid "The texts in the exported file are in English."
-msgstr "Textarnir í útflutta skránni eru á ensku."
+msgstr "Textarnir í útfluttu skránni eru á ensku."
 
 msgid "Not official control software: what is shown here has no legal value. The original .ddd download is the reference."
 msgstr "Ekki opinber eftirlitshugbúnaður: það sem hér er sýnt hefur ekkert lagalegt gildi. Upprunalega .ddd-niðurhalið er viðmiðið."
@@ -2714,13 +2714,13 @@ msgid "Two drivers (crew mode)."
 msgstr "Tveir ökumenn (fjölmönnun)."
 
 msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Daglegur hvíldartími 9 h innan 30 h og hlé sem tekin eru á meðan hinn ökumaðurinn ekur eru ekki metin; á fjölmönnunartímabilum eru niðurstöður um hlé, daglegan aksturstíma og daglegan hvíldartíma „Þarf að athuga“."
+msgstr "Daglegur hvíldartími 9 klst. innan 30 klst. og hlé sem tekin eru á meðan hinn ökumaðurinn ekur eru ekki metin; á fjölmönnunartímabilum eru niðurstöður um hlé, daglegan aksturstíma og daglegan hvíldartíma „Þarf að athuga“."
 
 msgid "Occasional passenger services."
 msgstr "Tilfallandi farþegaflutningar."
 
 msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
-msgstr "Hlé sem skipt er í tvö hlé, hvort a.m.k. 15 min (45 min alls), daglegur hvíldartími innan 25 h og vikulegur hvíldartími sem frestað er um allt að 12 samfelld 24 klukkustunda tímabil ráðast af tegund þjónustunnar, sem kortið skráir ekki."
+msgstr "Hlé sem skipt er í tvö hlé, hvort a.m.k. 15 mín. (45 mín. alls), daglegur hvíldartími innan 25 klst. og vikulegur hvíldartími sem frestað er um allt að 12 samfelld 24 klukkustunda tímabil ráðast af tegund þjónustunnar, sem kortið skráir ekki."
 
 msgid "Two reduced weekly rests in a row (international goods transport)."
 msgstr "Tveir skertir vikulegir hvíldartímar í röð (alþjóðlegir vöruflutningar)."
@@ -2732,19 +2732,19 @@ msgid "Compensation of reduced weekly rests."
 msgstr "Uppbót fyrir skerta vikulega hvíldartíma."
 
 msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Ekki er athugað hvort hver skerðing var bætt upp í einu lagi fyrir lok þriðju viku þar á eftir og tengd hvíldartíma sem er a.m.k. 9 h."
+msgstr "Ekki er athugað hvort hver skerðing var bætt upp í einu lagi fyrir lok þriðju viku þar á eftir og tengd hvíldartíma sem er a.m.k. 9 klst."
 
 msgid "Where the rest is taken."
 msgstr "Hvar hvíldin er tekin."
 
 msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
-msgstr "Kortið skráir ekki hvar hvíld var tekin: hvort reglulegur vikulegur hvíldartími, eða hvíld yfir 45 h tekin sem uppbót, var tekin utan ökutækisins og hvort ökumaðurinn gat snúið aftur á fjögurra vikna fresti til rekstrarstöðvar vinnuveitandans eða heim."
+msgstr "Kortið skráir ekki hvar hvíld var tekin: hvort reglulegur vikulegur hvíldartími, eða hvíld yfir 45 klst. tekin sem uppbót, var tekin utan ökutækisins og hvort ökumaðurinn gat snúið aftur á fjögurra vikna fresti til rekstrarstöðvar vinnuveitandans eða heim."
 
 msgid "Ferry and train."
 msgstr "Ferja og lest."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Aðgangur að svefnklefa, koju eða svefnbekk og skilyrði fyrir reglulegum vikulegum hvíldartíma um borð eru ekki skráð. Hvíldartímar í kringum skráða yfirferð eru metnir bæði með og án leyfilegra truflana (í mesta lagi tvær, 1 h alls)."
+msgstr "Aðgangur að svefnklefa, koju eða svefnbekk og skilyrði fyrir reglulegum vikulegum hvíldartíma um borð eru ekki skráð. Hvíldartímar í kringum skráða yfirferð eru metnir bæði með og án leyfilegra truflana (í mesta lagi tvær, 1 klst. alls)."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Ferðir til að taka við ökutæki."
@@ -2756,7 +2756,7 @@ msgid "Exceptional departures."
 msgstr "Frávik í undantekningartilvikum."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
-msgstr "Ef farið er yfir mörkin til að komast á hentugan áningarstað, eða um allt að 1 h / 2 h til að komast heim eða á rekstrarstöðina, þarf handskrifaða ástæðu; kortið geymir hana ekki."
+msgstr "Ef farið er yfir mörkin til að komast á hentugan áningarstað, eða um allt að 1 klst. / 2 klst. til að komast heim eða á rekstrarstöðina, þarf handskrifaða ástæðu; kortið geymir hana ekki."
 
 msgid "Exemptions and out-of-scope driving (OUT)."
 msgstr "Undanþágur og akstur utan gildissviðs (OUT)."
@@ -2812,7 +2812,7 @@ msgstr "Undirskriftir staðfestar"
 
 
 msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Tæknileg athugun, ekki opinber sannprófun; afturköllun skilríkja er ekki athuguð."
+msgstr "Tæknileg athugun, ekki opinber sannprófun; afturköllun skírteina er ekki athuguð."
 
 msgid "Reg. 561/2006"
 msgstr "Rg. 561/2006"
@@ -2938,7 +2938,7 @@ msgid "Recorded: {measured}. Limit: {limit}."
 msgstr "Skráð: {measured}. Hámark: {limit}."
 
 msgid "Longest rest in the window: {measured}. Minimum: {limit}."
-msgstr "Lengsta hvíld í glugganum: {measured}. Lágmark: {limit}."
+msgstr "Lengsta hvíld á tímabilinu: {measured}. Lágmark: {limit}."
 
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Vikulegir hvíldartímar á vikunum tveimur: {measured}. Krafa: tveir reglulegir vikulegir hvíldartímar, eða einn reglulegur og einn skertur sem er a.m.k. 24 klst."
@@ -3025,7 +3025,7 @@ msgid "{minutes} min"
 msgstr "{minutes} mín."
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef þessi tími er talinn ein löng hvíld, eða engin hvíld, er reglan ekki uppfyllt; ef hann er talinn tvær vikulegar hvíldir með stuttri athöfn á milli getur hún verið uppfyllt. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum (til dæmis handvirkri færslu eða yfirlýsingu ökumannsins)."
+msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef þessi tími er talinn ein löng hvíld, eða engin hvíld, er reglan ekki uppfyllt; ef hann er talinn tvær vikulegar hvíldir með stuttri virkni á milli getur hún verið uppfyllt. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum (til dæmis handvirkri færslu eða yfirlýsingu ökumannsins)."
 
 msgid "Legal notice"
 msgstr "Lagaleg tilkynning"
@@ -3106,10 +3106,10 @@ msgid "The program checks the driving and rest limits of Regulation (EC) No 561/
 msgstr "Forritið athugar mörk aksturs og hvíldar samkvæmt reglugerð (EB) nr. 561/2006 í gögnum sem skráð eru á ökumannskortið. Ef eitthvert atriðanna hér að neðan gæti breytt niðurstöðu er niðurstaðan sýnd sem „Þarf að athuga“, ekki sem brot."
 
 msgid "Pseudonymise personal data"
-msgstr "Gera persónuupplýsingar að gerviauðkennum"
+msgstr "Gerviauðkenna persónuupplýsingar"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "Skráin er gerviauðkennd, ekki nafnlaus: nöfnum, kortanúmerum, skráningarnúmerum, VIN og raðnúmerum hefur verið skipt út fyrir staðgengla, en dagsetningar og athafnir geta samt borið kennsl á einstakling."
+msgstr "Skráin er gerviauðkennd, ekki ópersónugreinanleg: nöfnum, kortanúmerum, skráningarnúmerum, VIN og raðnúmerum hefur verið skipt út fyrir staðgengla, en dagsetningar og virkni geta samt gert kleift að bera kennsl á einstakling."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Gerviauðkennda útflutningurinn var ekki skrifaður: ekki tókst að skipta út persónulegu gildi. Engin skrá var vistuð."
@@ -3124,4 +3124,4 @@ msgid "Test roots, not ERCA"
 msgstr "Prófunarrætur, ekki ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef þessi tími er talinn hvíld, eða engin hvíld, verða fleiri en þrjár skertar daglegar hvíldir milli tveggja vikulegra hvílda; ef talið er að stutt athöfn hafi verið innan hans falla daglegu hvíldirnar öðruvísi og verða ekki fleiri en þrjár. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum (til dæmis handvirkri færslu eða yfirlýsingu ökumannsins)."
+msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef þessi tími er talinn hvíld, eða engin hvíld, verða fleiri en þrjár skertar daglegar hvíldir milli tveggja vikulegra hvílda; ef talið er að stutt virkni hafi verið innan hans falla daglegu hvíldirnar öðruvísi og verða ekki fleiri en þrjár. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum (til dæmis handvirkri færslu eða yfirlýsingu ökumannsins)."

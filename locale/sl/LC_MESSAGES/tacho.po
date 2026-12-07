@@ -2628,7 +2628,7 @@ msgid "The signed data were changed after signing, or the signature is damaged."
 msgstr "Podpisani podatki so bili po podpisu spremenjeni ali je podpis poškodovan."
 
 msgid "The regulation leaves this file out of the signed card data, so its signature is not part of the integrity check."
-msgstr "Uredba ta datoteko izključuje iz podpisanih podatkov kartice, zato njen podpis ni del preverjanja celovitosti."
+msgstr "Uredba to datoteko izključuje iz podpisanih podatkov kartice, zato njen podpis ni del preverjanja celovitosti."
 
 msgid "No key was available to check this signature."
 msgstr "Za preverjanje tega podpisa ni bilo na voljo nobenega ključa."
@@ -2700,7 +2700,7 @@ msgid "The file or folder could not be found. If it is on a USB key or a network
 msgstr "Datoteke ali mape ni bilo mogoče najti. Če je na ključku USB ali omrežnem pogonu, preverite, ali je še vedno povezan."
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
-msgstr "Datoteka je prazna. Prenos morda ni bil dokončan: znova jo prenesite s kartice ali z enote v vozilu."
+msgstr "Datoteka je prazna. Prenos morda ni bil dokončan: znova jo prenesite s kartice ali z enote vozila."
 
 msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
 msgstr "Razdelek »{section}« vsebuje prvih {exported} od {available} vrstic (omejitev programa za {kind})."
@@ -3059,7 +3059,7 @@ msgid "Periods"
 msgstr "Obdobja"
 
 msgid "Overspeeding events recorded by the unit"
-msgstr "Prekoračitve hitrosti, ki jih je zabeležil aparat"
+msgstr "Prekoračitve hitrosti, ki jih je zabeležila enota"
 
 msgid "Authorised speed {speed} km/h (calibration)"
 msgstr "Dovoljena hitrost {speed} km/h (kalibracija)"
@@ -3086,7 +3086,7 @@ msgid "Days with recorded activity since the previous download ({date}): {days};
 msgstr "Dnevi z zabeleženo dejavnostjo od prejšnjega prenosa ({date}): {days}; največ za voznikovo kartico: {limit}"
 
 msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
-msgstr "Dnevi z zabeleženo dejavnostjo od prejšnjega prenosa ({date}): {days}; največ za enoto v vozilu: {limit}"
+msgstr "Dnevi z zabeleženo dejavnostjo od prejšnjega prenosa ({date}): {days}; največ za enoto vozila: {limit}"
 
 msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
 msgstr "Koledarski dnevi od prejšnjega prenosa ({date}): {days}. Datoteka ne sega do njega, zato dni z dejavnostjo ni mogoče prešteti: brez sklepa."
@@ -3095,7 +3095,7 @@ msgid "Measured on the data recorded in this file, not on the actual download da
 msgstr "Izmerjeno na podatkih, zabeleženih v tej datoteki, ne na dejanskih datumih prenosa: preverite evidenco prenosov podjetja. Uredba (EU) št. 581/2010, člen 1(3) in uvodna izjava 3: štejejo samo dnevi z zabeleženo dejavnostjo."
 
 msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
-msgstr "Roki za prenos: podatke je treba prenesti z voznikove kartice v 28 dneh in iz enote v vozilu v 90 dneh, pri čemer se štejejo samo dnevi z zabeleženo dejavnostjo (Uredba (EU) št. 581/2010, člen 1 in uvodna izjava 3). Pri cestnem nadzoru mora voznik pokazati kartico in zapise za tekoči dan ter predhodnih 56 dni (Uredba (EU) št. 165/2014, člen 36, kakor je bila spremenjena z Uredbo (EU) 2020/1054, od 31. decembra 2024)."
+msgstr "Roki za prenos: podatke je treba prenesti z voznikove kartice v 28 dneh in iz enote vozila v 90 dneh, pri čemer se štejejo samo dnevi z zabeleženo dejavnostjo (Uredba (EU) št. 581/2010, člen 1 in uvodna izjava 3). Pri cestnem nadzoru mora voznik pokazati kartico in zapise za tekoči dan ter predhodnih 56 dni (Uredba (EU) št. 165/2014, člen 36, kakor je bila spremenjena z Uredbo (EU) 2020/1054, od 31. decembra 2024)."
 
 msgid "Download intervals."
 msgstr "Intervali prenosa."

@@ -2385,7 +2385,7 @@ msgid "Close"
 msgstr "Sulje"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Tekijät: kenttäasettelut ja salaukselliset tarkistukset noudattavat asetusta (EU) N:o 165/2014, asetusta (EU) 2016/799 (liite 1C), asetusta (ETY) 3821/85 (liite 1B) sekä asetuksia (EU) 2021/1228 ja 2023/980."
+msgstr "Lähteet: kenttäasettelut ja kryptografiset tarkistukset noudattavat asetusta (EU) N:o 165/2014, komission asetusta (EU) 2016/799 (liite 1C), asetusta (ETY) 3821/85 (liite 1B) sekä asetuksia (EU) 2021/1228 ja 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader GitHubissa"
@@ -2443,7 +2443,7 @@ msgid "File Structure"
 msgstr "Tiedoston rakenne"
 
 msgid "Signature verified"
-msgstr "Allekirjoitus vahvistettu"
+msgstr "Allekirjoitus varmennettu"
 
 msgid "Signature not valid"
 msgstr "Allekirjoitus ei kelpaa"
@@ -2615,7 +2615,7 @@ msgid "European root (ERCA)"
 msgstr "Eurooppalainen juuri (ERCA)"
 
 msgid "not verified"
-msgstr "ei vahvistettu"
+msgstr "ei varmennettu"
 
 msgid "The signed data have not been changed since they were signed."
 msgstr "Allekirjoitettuja tietoja ei ole muutettu allekirjoittamisen jälkeen."
@@ -2744,7 +2744,7 @@ msgid "Ferry and train."
 msgstr "Lautta ja juna."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Pääsyä lepohyttiin, vuoteeseen tai makuusijaan sekä lautalla tai junassa pidettävän säännöllisen viikoittaisen lepoajan edellytyksiä ei tallenneta. Tallennetun ylityksen ympärillä olevat lepoajat arvioidaan sekä sallittujen keskeytysten (enintään kaksi, yhteensä 1 h) kanssa että ilman niitä."
+msgstr "Pääsyä lepohyttiin, vuoteeseen tai makuusijaan sekä lautalla tai junassa pidettävän säännöllisen viikoittaisen lepoajan edellytyksiä ei tallenneta. Tallennetun lautta- tai junamatkan ympärillä olevat lepoajat arvioidaan sekä sallittujen keskeytysten (enintään kaksi, yhteensä 1 h) kanssa että ilman niitä."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Matkat ajoneuvon haltuun ottamiseksi."
@@ -2944,7 +2944,7 @@ msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly r
 msgstr "Viikoittaiset lepoajat kahden viikon aikana: {measured}. Vaaditaan kaksi säännöllistä viikoittaista lepoaikaa tai yksi säännöllinen ja yksi vähintään 24 h:n lyhennetty."
 
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos kuljettaja lepäsi tuona aikana, sääntöä on noudatettu; muuten ei. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."
+msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos kuljettaja lepäsi tuona aikana, sääntö täyttyy; muuten ei. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."
 
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rest is sufficient; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos kuljettaja lepäsi tuona aikana, lepoaika riittää; muuten ei. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."
@@ -3025,7 +3025,7 @@ msgid "{minutes} min"
 msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos aika luetaan yhdeksi pitkäksi lepoajaksi tai ei lepoajaksi lainkaan, sääntöä ei noudateta; jos se luetaan kahdeksi viikoittaiseksi lepoajaksi, joiden välissä on lyhyt toiminta, sääntöä voidaan noudattaa. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."
+msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos aika luetaan yhdeksi pitkäksi lepoajaksi tai ei lepoajaksi lainkaan, se ei täytä sääntöä; jos se luetaan kahdeksi viikoittaiseksi lepoajaksi, joiden välissä on lyhyt toiminta, se voi täyttää sen. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."
 
 msgid "Legal notice"
 msgstr "Oikeudellinen huomautus"

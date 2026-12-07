@@ -242,7 +242,7 @@ msgid "Annex 1C"
 msgstr "Анекс 1C"
 
 msgid "Annex 1C · 2021/1228"
-msgstr "Анекс 1C · 2021/1228"
+msgstr "Прилог 1C · 2021/1228"
 
 msgid "App version"
 msgstr "Верзија апликације"
@@ -2764,7 +2764,7 @@ msgid "Exemptions and out-of-scope driving (OUT)."
 msgstr "Изузећа и вожња ван обима (OUT)."
 
 msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
-msgstr "Национална изузећа и изузећа из чл. 13–14 не оцењују се. Вожња забележена као OUT никада се не рачуна као време управљања; није познато да ли је то био други рад или слободно време."
+msgstr "Национална изузећа и изузећа из чл. 13–14 не оцењују се. Вожња забележена као OUT никада се не рачуна као време вожње; није познато да ли је то био други рад или слободно време."
 
 msgid "Working time."
 msgstr "Радно време."
@@ -3057,7 +3057,7 @@ msgid "Periods"
 msgstr "Периоди"
 
 msgid "Overspeeding events recorded by the unit"
-msgstr "Прекорачења брзине која је забележио уређај"
+msgstr "Прекорачења брзине која је забележила јединица"
 
 msgid "Authorised speed {speed} km/h (calibration)"
 msgstr "Дозвољена брзина {speed} km/h (калибрација)"
@@ -3111,7 +3111,7 @@ msgid "Pseudonymise personal data"
 msgstr "Псеудонимизуј личне податке"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "Датотека је псеудонимизована, а не анонимизована: имена, бројеви картица, регистарске таблице, VIN и серијски бројеви замењени су ознакама, али датуми и активности и даље могу да идентификују особу."
+msgstr "Датотека је псеудонимизована, а не анонимизована: имена, бројеви картица, регистарске таблице, VIN и серијски бројеви замењени су заменским ознакама, али датуми и активности и даље могу да идентификују особу."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Псеудонимизовани извоз није уписан: једна лична вредност није могла да се замени. Ниједна датотека није сачувана."

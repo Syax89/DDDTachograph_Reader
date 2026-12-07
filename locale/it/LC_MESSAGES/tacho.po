@@ -2744,7 +2744,7 @@ msgid "Ferry and train."
 msgstr "Traghetto e treno."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "La disponibilità di una cabina letto, una branda o una cuccetta e le condizioni per il riposo settimanale regolare a bordo non sono registrati. I riposi intorno a una traversata registrata sono valutati sia con sia senza le interruzioni ammesse (al massimo due, 1 h in tutto)."
+msgstr "La disponibilità di una cabina letto, una branda o una cuccetta e le condizioni per il riposo settimanale regolare a bordo non sono registrate. I riposi intorno a una traversata registrata sono valutati sia con sia senza le interruzioni ammesse (al massimo due, 1 h in tutto)."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Spostamenti per prendere in consegna un veicolo."

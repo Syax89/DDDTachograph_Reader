@@ -1504,7 +1504,7 @@ msgid "Workshop Card Application Identification"
 msgstr "Identyfikacja aplikacji karty warsztatowej"
 
 msgid "Controlled Vehicle Plate"
-msgstr "Rejestracja kontrolowanego pojazdu"
+msgstr "Numer rejestracyjny kontrolowanego pojazdu"
 
 msgid "Controlled Vehicle Nation"
 msgstr "Kraj kontrolowanego pojazdu"
@@ -2575,7 +2575,7 @@ msgid "Non-standard header: vehicle unit card download marker"
 msgstr "Niestandardowy nagłówek: znacznik pobierania karty z VU"
 
 msgid "Not standard: the file starts with the vehicle unit's card download marker (76 06) instead of the card's first file. The card data are intact, but some programs may not open this file."
-msgstr "Niestandardowy: plik zaczyna się od znacznika pobierania karty urządzenia pojazdu (76 06) zamiast od pierwszego pliku karty. Dane karty są nienaruszone, ale niektóre programy mogą nie otworzyć tego pliku."
+msgstr "Niestandardowy: plik zaczyna się od znacznika pobierania karty z jednostki pojazdowej (76 06) zamiast od pierwszego pliku karty. Dane karty są nienaruszone, ale niektóre programy mogą nie otworzyć tego pliku."
 
 msgid "No records: every slot holds the empty value the regulation defines (nothing was recorded)."
 msgstr "Brak rekordów: wszystkie pozycje zawierają pustą wartość określoną w rozporządzeniu (nic nie zarejestrowano)."
@@ -2602,7 +2602,7 @@ msgid "Certificate chain"
 msgstr "Łańcuch certyfikatów"
 
 msgid "Vehicle unit"
-msgstr "Urządzenie pojazdu"
+msgstr "Jednostka pojazdowa"
 
 msgid "Driver card"
 msgstr "Karta kierowcy"
@@ -2614,10 +2614,10 @@ msgid "Member State authority"
 msgstr "Organ państwa członkowskiego"
 
 msgid "European root (ERCA)"
-msgstr "Europejski urząd główny (ERCA)"
+msgstr "Europejski korzeń (ERCA)"
 
 msgid "not verified"
-msgstr "niezweryfikowany"
+msgstr "nie zweryfikowano"
 
 msgid "The signed data have not been changed since they were signed."
 msgstr "Podpisane dane nie zostały zmienione od chwili podpisania."
@@ -2653,7 +2653,7 @@ msgid "Part of the file could not be read or is missing. The data shown may be i
 msgstr "Części pliku nie udało się odczytać lub jej brakuje. Wyświetlane dane mogą być niekompletne."
 
 msgid "Some data does not match its digital signature: it may have been altered or damaged after it was downloaded, or this reader may not handle it correctly. Do not rely on it without checking the original download."
-msgstr "Niektóre dane nie zgadzają się z ich podpisem cyfrowym: mogły zostać zmienione lub uszkodzone po pobraniu albo ten program może ich nie obsługiwać poprawnie. Nie polegaj na nich bez sprawdzenia oryginalnego pobrania."
+msgstr "Niektóre dane nie zgadzają się ze swoim podpisem cyfrowym: mogły zostać zmienione lub uszkodzone po pobraniu albo ten program może ich nie obsługiwać poprawnie. Nie polegaj na nich bez sprawdzenia oryginalnego pobrania."
 
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Niektórych podpisów cyfrowych nie udało się sprawdzić, więc ten program nie może potwierdzić autentyczności danych."
@@ -2698,7 +2698,7 @@ msgid "The file or folder could not be found. If it is on a USB key or a network
 msgstr "Nie znaleziono pliku ani folderu. Jeśli znajduje się na pendrivie lub dysku sieciowym, sprawdź, czy jest nadal podłączony."
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
-msgstr "Plik jest pusty. Pobieranie mogło się nie zakończyć: pobierz go ponownie z karty lub z urządzenia pojazdu."
+msgstr "Plik jest pusty. Pobieranie mogło się nie zakończyć: pobierz go ponownie z karty lub z jednostki pojazdowej."
 
 msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
 msgstr "Sekcja „{section}” zawiera pierwsze {exported} z {available} wierszy (limit programu dla {kind})."
@@ -2788,7 +2788,7 @@ msgid "Week and time zone."
 msgstr "Tydzień i strefa czasowa."
 
 msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
-msgstr "Tygodnie trwają od poniedziałku 00:00 do niedzieli 24:00 w strefie czasowej wybranej do analizy (UTC, czyli czas rejestrowany przez tachograf, o ile jej nie zmieniono). Rozporządzenie nie określa strefy czasowej, a program nie wie, której strefy używa kontrola: wyniki blisko początku lub końca tygodnia mogą się różnić. Własne obliczenia tachografu opierają się na tygodniach w UTC (załącznik I C do rozporządzenia (UE) 2016/799)."
+msgstr "Tygodnie trwają od poniedziałku 00:00 do niedzieli 24:00 w strefie czasowej wybranej do analizy (UTC, czyli czas rejestrowany przez tachograf, o ile jej nie zmieniono). Rozporządzenie nie określa strefy czasowej, a program nie wie, której strefy używa kontrola: wyniki blisko początku lub końca tygodnia mogą się różnić. Własne obliczenia tachografu opierają się na tygodniach w UTC (załącznik IC do rozporządzenia (UE) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Waga naruszeń i kary."
@@ -2940,7 +2940,7 @@ msgid "Recorded: {measured}. Limit: {limit}."
 msgstr "Zarejestrowano: {measured}. Limit: {limit}."
 
 msgid "Longest rest in the window: {measured}. Minimum: {limit}."
-msgstr "Najdłuższy odpoczynek w oknie: {measured}. Minimum: {limit}."
+msgstr "Najdłuższy odpoczynek w oknie czasowym: {measured}. Minimum: {limit}."
 
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Tygodniowe okresy odpoczynku w tych dwóch tygodniach: {measured}. Wymagane: dwa regularne tygodniowe okresy odpoczynku albo jeden regularny i jeden skrócony, trwający co najmniej 24 godziny."
@@ -3084,16 +3084,16 @@ msgid "Days with recorded activity since the previous download ({date}): {days};
 msgstr "Dni z zarejestrowaną aktywnością od poprzedniego pobrania ({date}): {days}; maksimum dla karty kierowcy: {limit}"
 
 msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
-msgstr "Dni z zarejestrowaną aktywnością od poprzedniego pobrania ({date}): {days}; maksimum dla urządzenia pojazdu: {limit}"
+msgstr "Dni z zarejestrowaną aktywnością od poprzedniego pobrania ({date}): {days}; maksimum dla jednostki pojazdowej: {limit}"
 
 msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
-msgstr "Dni kalendarzowe od poprzedniego pobrania ({date}): {days}. Plik nie sięga do tego pobrania, więc dni z aktywnością nie można policzyć: brak wniosku."
+msgstr "Dni kalendarzowe od poprzedniego pobrania ({date}): {days}. Plik nie sięga do tego pobrania, więc dni z aktywnością nie można policzyć: brak rozstrzygnięcia."
 
 msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
 msgstr "Zmierzono na danych zarejestrowanych w tym pliku, a nie na rzeczywistych datach pobrań: sprawdź rejestr pobrań przedsiębiorstwa. Rozporządzenie (UE) nr 581/2010, art. 1 ust. 3 i motyw 3: liczą się tylko dni z zarejestrowaną aktywnością."
 
 msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
-msgstr "Terminy pobierania: dane należy pobrać z karty kierowcy w ciągu 28 dni, a z urządzenia pojazdu w ciągu 90 dni, licząc tylko dni z zarejestrowaną aktywnością (rozporządzenie (UE) nr 581/2010, art. 1 i motyw 3). Podczas kontroli drogowej kierowca musi móc okazać kartę oraz zapisy z bieżącego dnia i poprzednich 56 dni (rozporządzenie (UE) nr 165/2014, art. 36, zmienione rozporządzeniem (UE) 2020/1054, od 31 grudnia 2024 r.)."
+msgstr "Terminy pobierania: dane należy pobrać z karty kierowcy w ciągu 28 dni, a z jednostki pojazdowej w ciągu 90 dni, licząc tylko dni z zarejestrowaną aktywnością (rozporządzenie (UE) nr 581/2010, art. 1 i motyw 3). Podczas kontroli drogowej kierowca musi móc okazać kartę oraz zapisy z bieżącego dnia i poprzednich 56 dni (rozporządzenie (UE) nr 165/2014, art. 36, zmienione rozporządzeniem (UE) 2020/1054, od 31 grudnia 2024 r.)."
 
 msgid "Download intervals."
 msgstr "Odstępy między pobraniami."

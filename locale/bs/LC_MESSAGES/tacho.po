@@ -242,7 +242,7 @@ msgid "Annex 1C"
 msgstr "Aneks 1C"
 
 msgid "Annex 1C · 2021/1228"
-msgstr "Aneks 1C · 2021/1228"
+msgstr "Prilog 1C · 2021/1228"
 
 msgid "App version"
 msgstr "Verzija aplikacije"
@@ -2746,7 +2746,7 @@ msgid "Ferry and train."
 msgstr "Trajekt i voz."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Pristup kabini za spavanje, ležaju ili kušeti, kao i uslovi za redovni sedmični odmor na trajektu ili u vozu, ne bilježe se. Odmori vezani za zabilježeni prelazak ocjenjuju se i sa dozvoljenim prekidima (najviše dva, ukupno 1 h) i bez njih."
+msgstr "Pristup kabini za spavanje, ležaju ili kušetu, kao i uslovi za redovni sedmični odmor na trajektu ili u vozu, ne bilježe se. Odmori vezani za zabilježeni prelazak ocjenjuju se i sa dozvoljenim prekidima (najviše dva, ukupno 1 h) i bez njih."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Putovanje radi preuzimanja vozila."
@@ -2764,7 +2764,7 @@ msgid "Exemptions and out-of-scope driving (OUT)."
 msgstr "Izuzeća i vožnja van obima (OUT)."
 
 msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
-msgstr "Nacionalna izuzeća i izuzeća iz čl. 13–14 ne ocjenjuju se. Vožnja zabilježena kao OUT nikada se ne računa kao vrijeme upravljanja; nije poznato da li je to bio drugi rad ili slobodno vrijeme."
+msgstr "Nacionalna izuzeća i izuzeća iz čl. 13–14 ne ocjenjuju se. Vožnja zabilježena kao OUT nikada se ne računa kao vrijeme vožnje; nije poznato da li je to bio drugi rad ili slobodno vrijeme."
 
 msgid "Working time."
 msgstr "Radno vrijeme."
@@ -2961,7 +2961,7 @@ msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not
 msgstr "Zabilježena je vožnja izvan obima primjene Uredbe (OUT). To nije vrijeme vožnje; kartica ne bilježi da li se računa kao drugi rad ili kao slobodno vrijeme. Provjerite o kakvoj se vožnji radilo."
 
 msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
-msgstr "Zabilježen je prelazak trajektom ili vozom. Redovni dnevni odmor (ili skraćeni sedmični odmor) korišten na trajektu ili u vozu može se prekinuti najviše dva puta, ukupno najviše 1 h, ako vozač ima pristup kabini za spavanje, ležaju ili kušeti; redovni sedmični odmor samo pri prelasku koji traje 8 h ili duže, uz kabinu za spavanje. Kartica to ne bilježi. Provjerite dokumente o prelasku."
+msgstr "Zabilježen je prelazak trajektom ili vozom. Redovni dnevni odmor (ili skraćeni sedmični odmor) korišten na trajektu ili u vozu može se prekinuti najviše dva puta, ukupno najviše 1 h, ako vozač ima pristup kabini za spavanje, ležaju ili kušetu; redovni sedmični odmor samo pri prelasku koji traje 8 h ili duže, uz kabinu za spavanje. Kartica to ne bilježi. Provjerite dokumente o prelasku."
 
 msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
 msgstr "U povremenom prijevozu putnika pauza se može podijeliti na dvije pauze od najmanje 15 min svaka, ukupno 45 min (od 22. maja 2024). Kartica ne bilježi vrstu prijevoza: ako je bio u pitanju takav prijevoz, pauza može biti u skladu s pravilima."
@@ -3057,7 +3057,7 @@ msgid "Periods"
 msgstr "Periodi"
 
 msgid "Overspeeding events recorded by the unit"
-msgstr "Prekoračenja brzine koja je zabilježio uređaj"
+msgstr "Prekoračenja brzine koja je zabilježila jedinica"
 
 msgid "Authorised speed {speed} km/h (calibration)"
 msgstr "Dozvoljena brzina {speed} km/h (kalibracija)"
