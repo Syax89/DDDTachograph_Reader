@@ -536,17 +536,46 @@ def _condition_time(record):
     return int(when.timestamp())
 
 
-def condition_intervals(conditions, t0, t1, generation=None):
+#: Activity changes are recorded to the minute, condition times to the second.
+_CARD_CHANGE_SLACK_S = 60
+
+
+def _card_changes(card_out, t0, t1):
+    """The times of the insertions and withdrawals that ``card_out`` shows, sorted.
+
+    The edges of the data are neither: the card did not move there.
+    """
+    return sorted(t for period in card_out for t in period if t0 < t < t1)
+
+
+def _closed_at(changes, since, before):
+    """The first change of the card after ``since`` and before ``before``, or ``None``."""
+    return next((c for c in changes if since < c < before), None)
+
+
+def _opened_at(changes, end, default):
+    """The last change of the card surely before ``end``, else ``default``."""
+    return max((c for c in changes if c < end - _CARD_CHANGE_SLACK_S), default=default)
+
+
+def condition_intervals(conditions, t0, t1, generation=None, card_out=()):
     """Out-of-scope and ferry/train intervals from SpecificConditions records.
 
     ``conditions`` are the parser's ``{"timestamp", "type_code"}`` records.
     Returns ``(out_of_scope, crossings)``: ``(start, end, certain)`` and
     ``(start, end)`` tuples clipped to ``[t0, t1]``. In generation 1 type 0x03
     is a single crossing time; from generation 2 it opens a crossing that 0x04
-    closes. A pair whose other half is not on record (the card keeps a limited
-    number of records, the oldest are overwritten) reaches the edge of the data
-    and is marked uncertain. A record's own ``"generation"`` key, when present,
-    overrides ``generation`` (downloads of several generations merged).
+    closes. A record's own ``"generation"`` key, when present, overrides
+    ``generation`` (downloads of several generations merged).
+
+    ``card_out`` are the sorted, merged ``(start, end)`` periods without the
+    card. Inserting or withdrawing the card closes an opened "out of scope"
+    condition (Annex IC, requirement 62; Annex IB likewise), so an OUT Begin
+    whose End is not on record stops at the next insertion or withdrawal and an
+    OUT End without its Begin starts at the one before it. A Begin and an End
+    with such a change between them are two such halves. All of these are marked
+    uncertain. Where the record shows no change of the card, and for a crossing
+    without its other half, the edge of the data or a fixed span is used.
     """
     def is_g1(value):
         return str(value or "").strip().upper().startswith("G1")
@@ -565,7 +594,14 @@ def condition_intervals(conditions, t0, t1, generation=None):
     crossings: list[tuple[int, int]] = []
     out_open = None
     cross_open = None
+    changes = _card_changes(card_out, t0, t1)
     for t, code, g1 in events:
+        if out_open is not None and code in (COND_OUT_BEGIN, COND_OUT_END):
+            # An End written as the card moves still closes its own Begin; a new Begin has no such doubt.
+            closed = _closed_at(changes, out_open, t - _CARD_CHANGE_SLACK_S if code == COND_OUT_END else t + 1)
+            if closed is not None:
+                out.append((out_open, closed, False))
+                out_open = None
         if code == COND_OUT_BEGIN:
             if out_open is None:
                 out_open = t
@@ -574,7 +610,7 @@ def condition_intervals(conditions, t0, t1, generation=None):
                 out.append((out_open, t, True))
                 out_open = None
             else:
-                out.append((t0, t, False))
+                out.append((_opened_at(changes, t, t0), t, False))
         elif code == COND_CROSSING_BEGIN:
             if g1:
                 crossings.append((t, t + G1_CROSSING_SPAN_S))
@@ -587,7 +623,8 @@ def condition_intervals(conditions, t0, t1, generation=None):
             else:
                 crossings.append((max(t0, t - G1_CROSSING_SPAN_S), t))
     if out_open is not None:
-        out.append((out_open, t1, False))
+        closed = _closed_at(changes, out_open, t1)
+        out.append((out_open, t1 if closed is None else closed, False))
     if cross_open is not None:
         crossings.append((cross_open, min(t1, cross_open + G1_CROSSING_SPAN_S)))
     out = [(max(s, t0), min(e, t1), c) for s, e, c in out if s < t1 and e > t0 and e > s]
@@ -620,6 +657,7 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
     t0 = _day_start(ordered[0])
     segments: list[tuple[int, int, str]] = []
     crew: list[tuple[int, int]] = []
+    card_out: list[tuple[int, int]] = []
     missing = 0
     previous_end = t0
     t1 = t0
@@ -629,15 +667,22 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
         if base > previous_end:
             missing += (base - previous_end) // _DAY
             segments.append((previous_end, base, UNKNOWN))
+            card_out.append((previous_end, base))
         # One driver, one timeline: the slot only says where the card sat.
         changes = [dict(ch, slot="First") for ch in _changes(day)]
         cut = recorded_until_seconds(day)
         per_day = day_segments(changes, cut).get("First") or [(0, _DAY, UNKNOWN)]
         # ``day_segments`` sorts stably, so of two changes at one time the
         # later one owns the segment; the dict keeps the later one too.
-        timed = [(parse_time(ch.get("time", "")), ch.get("crew") is True) for ch in changes]
-        crew_at = dict(sorted(((t, c) for t, c in timed if t is not None), key=lambda item: item[0]))
+        timed = [(parse_time(ch.get("time", "")), ch.get("crew") is True, ch.get("card_inserted") is False)
+                 for ch in changes]
+        timed = sorted((item for item in timed if item[0] is not None), key=lambda item: item[0])
+        crew_at = {t: crewed for t, crewed, _ in timed}
+        out_at = {t: absent for t, _, absent in timed}
         for start, end, kind in per_day:
+            # With crew set, a card-out period holds a manual entry: known activity, card still out.
+            if out_at.get(start):
+                card_out.append((base + start, base + end))
             segments.append((base + start, base + end, kind))
             if kind != UNKNOWN and crew_at.get(start):
                 crew.append((base + start, base + end))
@@ -647,7 +692,7 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
     segments = [(s, min(e, t1), k) for s, e, k in segments if s < t1]
     if t1 <= t0:
         return None
-    out_of_scope, crossings = condition_intervals(conditions, t0, t1, generation)
+    out_of_scope, crossings = condition_intervals(conditions, t0, t1, generation, _merge_intervals(card_out))
     return Timeline(start=t0, end=t1, segments=tuple(_merge(segments)),
                     crew=tuple(_merge_intervals((s, min(e, t1)) for s, e in crew if s < t1)),
                     days=len(ordered), missing_days=missing,

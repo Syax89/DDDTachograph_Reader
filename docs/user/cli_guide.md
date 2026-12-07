@@ -168,10 +168,14 @@ daily results indeterminate too, because the multi-manning rules are not
 modelled; nor are reduced-weekly-rest compensation, art. 12 departures and
 exemptions (the report lists them under *Not modelled*).
 
-Driving the card records as **out of scope** (OUT) is not driving time. Around
-a recorded **ferry/train crossing** a rest may be interrupted twice, for 1 h in
-total (art. 9(1)), over any number of crossings, provided the rest without the
-interruptions still reaches 11 h; the interruptions never count as rest. Some derogations depend on facts the card does not record, so a finding
+Driving the card records as **out of scope** (OUT) is not driving time. Inserting
+or withdrawing the card ends the condition (Annex IC, requirement 62): where one
+of the two OUT records is missing, only the driving between the other one and
+the nearest such moment is left in doubt. Around a recorded **ferry/train
+crossing** a rest may be interrupted twice, for 1 h in total (art. 9(1)), over
+any number of crossings, provided the rest without the interruptions still
+reaches 11 h; the interruptions never count as rest. Some derogations depend on
+facts the card does not record, so a finding
 they could lift is **indeterminate**: two consecutive reduced weekly rests in
 international goods transport (art. 8(6)), and for occasional passenger
 services the split break (art. 7, from 22 May 2024), the daily rest within

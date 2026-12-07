@@ -302,6 +302,12 @@ New texts are in English and in all 33 translations. English and Italian were re
   summary totals, the PDF/CLI totals, the monthly table and the period report.
   Card days are now one timeline, as the 561 analysis already did; vehicle-unit
   days are unchanged. Every day of the 13 sample files now adds up to 24 h.
+- **561 analysis: an out-of-scope (OUT) record without its other half no longer
+  covers months of driving.** A Begin with no End ran to the end of the data,
+  and an End with no Begin from its start, so infringements in between were
+  dropped. Inserting or withdrawing the card closes the condition (Annex IC,
+  requirement 62), so it now stops at the next insertion or withdrawal, or
+  starts at the one before it; the driving in that stretch stays in doubt.
 
 ### Changed
 
