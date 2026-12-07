@@ -9,6 +9,7 @@ import pytest
 
 from core.analysis.period_report import (
     COLUMNS, NOTES, build_period_report, format_table, merge_days, write_period_report)
+from core.analysis.regulation_561 import analyse_days
 from tests.integration import generate_mock_ddd as mock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,6 +53,36 @@ def test_overlapping_card_downloads_count_each_day_once():
     # 30/01 drives 4 h (fine), 31/01 8 h and 01/02 5 h (both over).
     assert rows[0]["infringements_561"] == 1
     assert rows[1]["infringements_561"] == 1
+
+
+def _counts(rows):
+    return [(r["month"], r["days_recorded"], r["infringements_561"], r["indeterminate_561"]) for r in rows]
+
+
+def _totals(days):
+    summary = analyse_days(days)["summary"]
+    return summary["infringements"], summary["indeterminate"]
+
+
+def test_a_week_that_starts_before_the_first_record_is_counted_in_the_first_month():
+    # Five 12 h driving days from Wednesday 01/05/2024: the week of 29/04 is over 56 h.
+    days = [_card_day(f"{d:02d}/05/2024", 12, 700) for d in range(1, 6)]
+    rows = build_period_report([("a.ddd", _card(days))])
+    assert [row["month"] for row in rows] == ["2024-05"]
+    assert (rows[0]["infringements_561"], rows[0]["indeterminate_561"]) == _totals(days)
+    assert any(f["rule"] == "weekly_driving" and f["start"].startswith("2024-04-29")
+               for f in analyse_days(days)["findings"])
+
+
+def test_results_wholly_in_a_month_without_records_get_a_row_of_their_own():
+    # Records end in January and resume in March: February has none.
+    days = ([_card_day(f"{d:02d}/01/2025", 5, 300) for d in range(20, 25)]
+            + [_card_day(f"{d:02d}/03/2025", 5, 300) for d in range(3, 8)])
+    rows = build_period_report([("a.ddd", _card(days))])
+    february = [r for r in rows if r["month"] == "2025-02"]
+    assert [row["month"] for row in rows] == ["2025-01", "2025-02", "2025-03"]
+    assert (february[0]["days_recorded"], february[0]["drive_min"], february[0]["distance_km"]) == (0, 0, 0)
+    assert (sum(r["infringements_561"] for r in rows), sum(r["indeterminate_561"] for r in rows)) == _totals(days)
 
 
 def test_out_of_scope_conditions_of_every_download_reach_the_561_counts():

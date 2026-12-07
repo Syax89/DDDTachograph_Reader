@@ -315,6 +315,10 @@ New texts are in English and in all 33 translations. English and Italian were re
   the text report states the period and why (`not_analysed` in the data). The
   count of reduced daily rests (art. 8(4)) starts again after such a gap. The
   limit is this program's choice.
+- **The monthly period report no longer drops 561 results.** A result whose
+  period began in a month with no record (a week starting before the first day)
+  was counted nowhere. It now counts in the first recorded month its period
+  touches, or in a row with 0 recorded days when it touches none.
 
 ### Changed
 

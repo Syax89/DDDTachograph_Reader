@@ -11,8 +11,10 @@ Per entity and month it gives the recorded days, the days with driving, the
 Drive/Work/Rest/Available/Unknown minutes (the same slot-aware arithmetic as
 every other view, :func:`core.utils.activity_stats.compute_activity_totals`),
 the distance and — for drivers — the indicative Regulation (EC) No 561/2006
-findings of :mod:`core.analysis.regulation_561`, counted in the month their
-period starts. The 561 analysis runs once over the driver's merged timeline, so
+findings of :mod:`core.analysis.regulation_561`, each counted in the first month
+with a row that its period touches (the month it starts in, when that month has
+records; a result wholly in a month without records gets a row of its own with 0
+recorded days), so the months add up to the totals of the analysis. It runs once over the driver's merged timeline, so
 a period that spans two downloads is judged as one.
 
 Distance: a driver-card day carries its own ActivityDayDistance; a VU day
@@ -205,6 +207,17 @@ def build_period_report(results: list[tuple[str, dict]], week_timezone: str = "U
     return rows
 
 
+def _finding_month(finding: dict, months: dict) -> str:
+    """The month a result is counted in: the first with a row that its period touches, else its first."""
+    # a week finding is read in the zone of the weeks
+    start = str(finding.get("local_start") or finding.get("start") or "")
+    end = str(finding.get("local_end") or finding.get("end") or start)
+    first, last = start[:7], end[:7]
+    if end[8:10] == "01" and end[11:16] == "00:00":       # ends as the month begins: not in it
+        last = max((m for m in months if m < last), default=first)
+    return min((m for m in months if first <= m <= last), default=first)
+
+
 def _add_561_counts(months: dict, days: list[dict], conditions=None, generation=None,
                     week_timezone="UTC") -> None:
     from core.analysis.regulation_561 import analyse_days
@@ -212,12 +225,14 @@ def _add_561_counts(months: dict, days: list[dict], conditions=None, generation=
     for row in months.values():
         row["infringements_561"] = 0
         row["indeterminate_561"] = 0
+    recorded = sorted(months)
     for finding in report.get("findings") or []:
-        # a week finding counts in the month its week starts in the zone of the weeks
-        month = str(finding.get("local_start") or finding.get("start") or "")[:7]
+        month = _finding_month(finding, recorded)
         row = months.get(month)
-        if row is None:
-            continue
+        if row is None:                                   # a month with no record at all
+            row = months[month] = {**months[recorded[0]], "month": month, "days_recorded": 0,
+                                   "days_driving": 0, **{key: 0 for key in _TOTAL_KEYS.values()},
+                                   "distance_km": 0, "infringements_561": 0, "indeterminate_561": 0}
         if finding.get("status") == "infringement":
             row["infringements_561"] += 1
         elif finding.get("status") == "indeterminate":
