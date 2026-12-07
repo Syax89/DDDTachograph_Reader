@@ -110,6 +110,44 @@ def trep06_envelope(raw_data):
     return {"bytes": 2, "card_bytes": end, "elements": count}
 
 
+def trep06_open_card(raw_data):
+    """A single ``76 06`` card image that does not close: cut short or with bytes after it.
+
+    The transfer header is followed by a clean card STAP walk (the first
+    element a known card file, with a valid header) that stops before EOF
+    without the ``76 00`` trailer: the last element (possibly the first) is
+    cut short, or bytes that are not a card element follow. That is still one card relayed by the VU, so it takes
+    the card route like the same image without the header: the card pipeline
+    reports the cut record or the bytes outside the signed EFs, and marks the
+    file partial. When the walk stops at another ``0x76`` byte (a further
+    transfer, a second relayed card), it is not this case and ``None`` is
+    returned. ``card_bytes`` is ``None``: the card pipeline reads to EOF.
+    """
+    try:
+        head = bytes(raw_data[:2])
+    except (TypeError, ValueError):
+        return None
+    if len(head) < 2 or head[0] != SID or head[1] != TREP_CARD_DOWNLOAD:
+        return None
+    payload = bytes(raw_data[2:])
+    if len(payload) < STAP_HEADER_SIZE:
+        return None
+    tag, dtype, length = struct.unpack(">HBH", payload[:STAP_HEADER_SIZE])
+    if tag not in CARD_FILE_TAGS or dtype > 0x0F or length == STAP_RESERVED_LENGTH:
+        return None
+    end, count = card_image_extent(payload)
+    if not count and STAP_HEADER_SIZE + length <= len(payload):
+        return None                    # the first element does not frame
+    if end == len(payload) or _is_download_trailer(payload, end):
+        return None                    # a clean image: trep06_envelope's case
+    if payload[end] == SID:
+        return None                    # another transfer follows: a VU stream
+    _log.debug("TREP 06 card envelope that does not close: %d element(s), "
+               "%d byte(s) after the last complete one", count, len(payload) - end)
+    return {"bytes": 2, "card_bytes": None, "elements": count,
+            "open_end": len(payload) - end}
+
+
 def trep06_card_regions(raw_data):
     """Every complete ``76 06`` + card region, when they cover the whole file.
 
