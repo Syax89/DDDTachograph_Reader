@@ -333,3 +333,112 @@ def g1_cert_records(card_cert, msca_cert):
 
 def g2_cert_records(card_cert, msca_cert):
     return stap(0xC101, 0x02, card_cert) + stap(0xC108, 0x02, msca_cert)
+
+
+# ── Re-signing a whole card file (C01 samples) ──────────────────────────────
+
+#: CHA = tachograph application ID + EquipmentType (Appendix 1, 2.43/2.67).
+G1_AID = bytes.fromhex("FF544143484F")
+G2_AID = bytes.fromhex("FF534D524454")
+#: Equipment type of a generation-2 CardSign certificate, by card type: the
+#: driver and workshop cards have a signing role of their own (17, 18), the
+#: other cards one certificate (CSM_141).
+G2_SIGN_ROLE = {0x01: 17, 0x02: 18}
+
+
+def _card_records(body):
+    """``[(offset, tag, dtype, length)]`` of the card's STAP stream, and its end."""
+    from core.parser.card_envelope import card_image_extent
+    end, _count = card_image_extent(body)
+    records, pos = [], 0
+    while pos < end:
+        tag, dtype, length = struct.unpack(">HBH", body[pos:pos + 5])
+        records.append((pos, tag, dtype, length))
+        pos += 5 + length
+    return records, end
+
+
+def _card_type(body, records, data_dtype):
+    for pos, tag, dtype, length in records:
+        if tag == 0x0501 and dtype == data_dtype and length:
+            return body[pos + 5]
+    return 0x01
+
+
+def card_resign_identity(card_type_g1=0x01, card_type_g2=0x01):
+    """Test chains for both generations of a card, with the roles they state."""
+    while True:
+        erca1 = rsa.generate_private_key(public_exponent=65537, key_size=1024)
+        msca1 = rsa.generate_private_key(public_exponent=65537, key_size=1024)
+        card1 = rsa.generate_private_key(public_exponent=65537, key_size=1024)
+        g1_card_cert = _rsa_g1_cert(card1, msca1, b"TSTMSCA1", b"TSTCARD1",
+                                    cha=G1_AID + bytes([card_type_g1]))
+        g1_msca_cert = _rsa_g1_cert(msca1, erca1, b"TSTROOT1", b"TSTMSCA1",
+                                    cha=G1_AID + b"\x00")
+        # A leading 0x30/0x7F would read as a generation-2 encoding marker.
+        if g1_card_cert[0] not in (0x30, 0x7F) and g1_msca_cert[0] not in (0x30, 0x7F):
+            break
+    erca2, erca2_next = (ec.generate_private_key(ec.SECP256R1()) for _ in range(2))
+    msca2, sign2, ma2 = (ec.generate_private_key(ec.SECP256R1()) for _ in range(3))
+    root, msca_chr = b"TSTROOT2", b"TSTMSCA2"
+    return {
+        "g1": {"erca_key": erca1, "card_key": card1,
+               "card_cert": g1_card_cert, "msca_cert": g1_msca_cert},
+        "g2": {
+            "erca_cert": cvc(erca2, erca2, root, root, G2_AID + b"\x0d"),
+            "link_cert": cvc(erca2_next, erca2, root, b"TSTROOT3", G2_AID + b"\x0d"),
+            "msca_cert": cvc(msca2, erca2, root, msca_chr, G2_AID + b"\x0e"),
+            "sign_cert": cvc(sign2, msca2, msca_chr, b"TSTSIGN1",
+                             G2_AID + bytes([G2_SIGN_ROLE.get(card_type_g2, card_type_g2)])),
+            "ma_cert": cvc(ma2, msca2, msca_chr, b"TSTMA001",
+                           G2_AID + bytes([card_type_g2])),
+            "card_key": sign2,
+        },
+    }
+
+
+def resign_card(data):
+    """Re-sign a whole driver-card download with test chains: ``(data, identity)``.
+
+    The file may be a bare card image or the ``76 06`` envelope a VU writes
+    around one (a trailer after the image is kept). Every certificate record
+    is replaced by the test chain of its generation (G1: C100 card, C108
+    MSCA; G2: C100 MA, C101 CardSign, C108 MSCA, C109 link) and every EF
+    signature record (dtype 1 / 3) is recomputed over the data record before
+    it. Nothing else changes.
+    """
+    data = bytes(data)
+    prefix = data[:2] if data[:2] == b"\x76\x06" else b""
+    body = data[len(prefix):]
+    records, end = _card_records(body)
+    if not records:
+        raise ValueError("not a card STAP stream")
+    identity = card_resign_identity(_card_type(body, records, 0x00),
+                                    _card_type(body, records, 0x02))
+    g1, g2 = identity["g1"], identity["g2"]
+    certs = {(0xC100, 0x00): g1["card_cert"], (0xC108, 0x00): g1["msca_cert"],
+             (0xC100, 0x02): g2["ma_cert"], (0xC101, 0x02): g2["sign_cert"],
+             (0xC108, 0x02): g2["msca_cert"], (0xC109, 0x02): g2["link_cert"]}
+    out = []
+    previous = None  # (tag, dtype, payload) of the last data record
+    for pos, tag, dtype, length in records:
+        payload = body[pos + 5:pos + 5 + length]
+        if (tag, dtype) in certs:
+            payload = certs[(tag, dtype)]
+        elif dtype in (0x01, 0x03) and previous and previous[:2] == (tag, dtype - 1):
+            if dtype == 0x01:
+                payload = g1["card_key"].sign(previous[2], padding.PKCS1v15(), hashes.SHA1())
+            else:
+                payload = ef_signature(g2["card_key"], previous[2])
+        out.append(stap(tag, dtype, payload))
+        previous = (tag, dtype, payload) if dtype in (0x00, 0x02) else None
+    return prefix + b"".join(out) + body[end:], identity
+
+
+def write_card_test_roots(identity, roots_dir):
+    """Write the card's test roots (G1 RSA ERCA key, G2 ERCA CVC) to *roots_dir*."""
+    os.makedirs(roots_dir, exist_ok=True)
+    write_g1_trust(roots_dir, identity["g1"]["erca_key"])
+    with open(os.path.join(roots_dir, "erca_root.bin"), "wb") as handle:
+        handle.write(identity["g2"]["erca_cert"])
+    return roots_dir

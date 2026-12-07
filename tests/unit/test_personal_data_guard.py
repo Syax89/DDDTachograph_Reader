@@ -184,3 +184,47 @@ def test_scan_all_rejects_a_tracked_ddd_and_a_real_shaped_number(tmp_path, monke
     assert f"real download file tracked: {guard.mask_path('sample.ddd')}" in problems
     assert "real download file tracked: sample.ddd" not in problems
     assert any("notes.txt:1: card-number-like identifier" in p for p in problems)
+
+
+# ── C01: the only tracked .ddd files are the reviewed anonymised samples ─────
+
+def _c01_tree(tmp_path, *, anonymised=True, sha=None, content=b"SAMPLE"):
+    import hashlib
+    import json
+    c01 = tmp_path / "tests" / "c01"
+    (c01 / "samples").mkdir(parents=True)
+    (c01 / "samples" / "C01-X.ddd").write_bytes(content)
+    entry = {"file": "samples/C01-X.ddd", "anonymised": anonymised,
+             "sha256": sha or hashlib.sha256(content).hexdigest()}
+    (c01 / "manifest.json").write_text(json.dumps({"samples": [entry]}), encoding="utf-8")
+    return c01 / "manifest.json"
+
+
+def test_a_listed_anonymised_c01_sample_is_admitted(tmp_path):
+    manifest = _c01_tree(tmp_path)
+    assert guard.reviewed_c01_sample("tests/c01/samples/C01-X.ddd", manifest)
+
+
+def test_a_c01_sample_that_does_not_match_the_manifest_is_refused(tmp_path):
+    rel = "tests/c01/samples/C01-X.ddd"
+    assert not guard.reviewed_c01_sample(rel, _c01_tree(tmp_path / "a", sha="0" * 64))
+    assert not guard.reviewed_c01_sample(rel, _c01_tree(tmp_path / "b", anonymised=False))
+    manifest = _c01_tree(tmp_path / "c")
+    (manifest.parent / "samples" / "C01-X.ddd").write_bytes(b"CHANGED")
+    assert not guard.reviewed_c01_sample(rel, manifest)
+
+
+def test_only_the_c01_samples_folder_is_excepted(tmp_path):
+    manifest = _c01_tree(tmp_path)
+    for rel in ("DDD/C01-X.ddd", "tests/c01/C01-X.ddd", "tests/c01/samples/sub/C01-X.ddd",
+                "tests/c01/samples/C01-Y.ddd", "tests/mock_data/C01-X.ddd"):
+        assert not guard.reviewed_c01_sample(rel, manifest), rel
+
+
+def test_the_committed_c01_samples_pass_the_guard():
+    import json
+    manifest = json.loads((ROOT / "tests" / "c01" / "manifest.json").read_text("utf-8"))
+    files = [entry["file"] for entry in manifest["samples"]]
+    assert len(files) == 6
+    for name in files:
+        assert guard.reviewed_c01_sample("tests/c01/" + name)
