@@ -25,13 +25,14 @@ WEEK = [("DRIVE", 270), ("REST", 45), ("DRIVE", 270), ("REST", 45), ("DRIVE", 12
 GAP_DAYS = make_days(WEEK) + make_days(WEEK, start=MONDAY + timedelta(days=5 + 3 * 365))
 NO_GAP_DAYS = make_days(WEEK) + make_days(WEEK, start=MONDAY + timedelta(days=5 + 10))
 
-LINE_EN = ("Not analysed (UTC): 03/02/2024 → 07/12/2026. No day is recorded in this stretch, "
-           "so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh "
-           "after it. A wrong date in the file can leave such a gap too.")
-LINE_IT = ("Non analizzato (UTC): 03/02/2024 → 07/12/2026. In questo tratto non è registrato "
-           "alcun giorno, quindi nulla al suo interno viene valutato; i riposi giornalieri "
-           "ridotti (art. 8, par. 4) si contano da capo dopo di esso. Anche una data errata "
-           "nel file può lasciare un vuoto simile.")
+LINE_EN = ("Not analysed (UTC): 03/02/2024 → 07/12/2026. This stretch is part of a gap of "
+           f"more than {r561.LONG_GAP_DAYS} days with no record, so nothing in it is judged; "
+           "reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the "
+           "file can leave such a gap too.")
+LINE_IT = ("Non analizzato (UTC): 03/02/2024 → 07/12/2026. Questo tratto fa parte di un vuoto "
+           f"di oltre {r561.LONG_GAP_DAYS} giorni senza registrazioni, quindi al suo interno non "
+           "viene valutato nulla; i riposi giornalieri ridotti (art. 8, par. 4) si contano da "
+           "capo dopo di esso. Anche una data errata nel file può lasciare un vuoto simile.")
 
 
 def _report(days):
@@ -48,6 +49,16 @@ def test_a_long_gap_gives_one_line_with_its_dates_and_reason():
         assert reg.not_analysed(report) == [LINE_IT]
     finally:
         i18n.install("en")
+
+
+def test_the_number_of_days_is_the_core_s_long_gap_limit(monkeypatch):
+    """The line says LONG_GAP_DAYS, read from the core, not a number written in the text."""
+    report = _report(GAP_DAYS)
+    assert f"more than {r561.LONG_GAP_DAYS} days" in reg.not_analysed(report)[0]
+    assert r561.LONG_GAP_DAYS == 56
+    monkeypatch.setattr(r561, "LONG_GAP_DAYS", 70)
+    (line,) = reg.not_analysed(report)
+    assert "more than 70 days" in line and "56" not in line
 
 
 def test_no_gap_no_line_and_an_unknown_reason_gets_the_plain_sentence():
@@ -77,6 +88,7 @@ def test_every_catalog_translates_the_lines():
                 assert "03/02/2024" in line, code
             assert "07/12/2026" in shown[0] and "30/04/2024" in shown[1], code
             assert re.search(r"8", shown[0]), code      # the article is cited
+            assert str(r561.LONG_GAP_DAYS) in shown[0], code
     finally:
         i18n.install("en")
 

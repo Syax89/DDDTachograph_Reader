@@ -3129,8 +3129,8 @@ msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või pä
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Analüüsimata (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "Selles lõigus pole ühtegi päeva salvestatud, seega ei hinnata selles midagi; lühendatud ööpäevaseid puhkeperioode (art 8 lg 4) loetakse pärast seda uuesti. Sellise lünga võib jätta ka vale kuupäev failis."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "See lõik kuulub enam kui {days} päeva pikkusesse lünka, kus pole ühtegi kirjet, seega ei hinnata selles midagi; lühendatud ööpäevaseid puhkeperioode (art 8 lg 4) loetakse pärast seda uuesti. Sellise lünga võib jätta ka vale kuupäev failis."
 
 msgid "This stretch is left out of the analysis."
 msgstr "See lõik on analüüsist välja jäetud."

@@ -3131,8 +3131,8 @@ msgstr "Obdobie bez záznamov: {duration} (karta nebola vložená alebo chýbaj�
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Neanalyzované (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "V tomto úseku nie je zaznamenaný žiadny deň, preto sa v ňom nič nehodnotí; skrátené denné odpočinky (čl. 8 ods. 4) sa po ňom počítajú odznova. Takúto medzeru môže spôsobiť aj chybný dátum v súbore."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Tento úsek je súčasťou medzery dlhšej ako {days} dní bez záznamu, preto sa v ňom nič nehodnotí; skrátené denné odpočinky (čl. 8 ods. 4) sa po ňom počítajú odznova. Takúto medzeru môže spôsobiť aj chybný dátum v súbore."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Tento úsek je z analýzy vynechaný."

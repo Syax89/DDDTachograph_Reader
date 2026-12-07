@@ -3129,8 +3129,8 @@ msgstr "{duration} uden registreringer (kort ikke isat, eller manglende dage). L
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Ikke analyseret (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "Der er ikke registreret nogen dag i denne periode, så intet i den bedømmes; reducerede daglige hviletider (art. 8, stk. 4) tælles forfra efter den. En forkert dato i filen kan også give et sådant hul."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Denne periode er en del af et hul på mere end {days} dage uden registreringer, så intet i den bedømmes; reducerede daglige hviletider (art. 8, stk. 4) tælles forfra efter den. En forkert dato i filen kan også give et sådant hul."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Denne periode er udeladt af analysen."
