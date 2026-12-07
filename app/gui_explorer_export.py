@@ -19,6 +19,7 @@ from datetime import date
 
 from app.gui_errors import export_error_message, missing_export_message
 from core.utils.pseudonymise import PseudonymisationError, pseudonymise
+from core.utils.safe_output import atomic_target
 
 #: Exports whose own text (headings, notes, column names) is written in
 #: English whatever the window's language: the dialog says so.
@@ -277,9 +278,12 @@ class ExportMixin:
                 return
 
             def write(data):
-                with open(path, 'w', encoding='utf-8') as f:
-                    json.dump(data, f, indent=2, ensure_ascii=False,
-                              cls=BytesEncoder)
+                # Written whole under a temporary name, then moved into place:
+                # a failure half-way keeps the file that was there before.
+                with atomic_target(path) as temp:
+                    with open(temp, 'w', encoding='utf-8') as f:
+                        json.dump(data, f, indent=2, ensure_ascii=False,
+                                  cls=BytesEncoder)
 
             self._start_export_worker(_("Exporting to JSON\u2026"), "JSON", "",
                                       path, write, pseudonymised=self._pseudonymising())
