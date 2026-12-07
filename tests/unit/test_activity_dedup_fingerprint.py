@@ -166,3 +166,50 @@ def test_a_nested_tuple_and_list_inside_one_bucket_are_both_kept():
     parser = _parser(as_tuple, as_list)
     parser._dedup_and_sort_activities()
     assert len(parser.results["activities"]) == 2
+
+
+# ── The equality fast path (audit 2026-12-07, performance point 10) ─────────
+#
+# A true duplicate (the G1 and G2 copies of a G2 card day) is now recognised by
+# Python equality plus the JSON text, without walking its type shape; anything
+# equality cannot vouch for still goes through the canonical comparison.
+
+def _type_shape_calls(parser):
+    import sys
+    calls = []
+
+    def profile(frame, event, _arg):
+        if event == "call" and frame.f_code.co_name == "_type_shape":
+            calls.append(1)
+    sys.setprofile(profile)
+    try:
+        parser._dedup_and_sort_activities()
+    finally:
+        sys.setprofile(None)
+    return len(calls)
+
+
+def test_a_true_duplicate_is_dropped_without_the_type_walk():
+    days = [_day("02/01/2024", list(range(0, 1440, 15))) for _ in range(2)]
+    parser = _parser(*days)
+    assert _type_shape_calls(parser) == 0
+    assert parser.results["activities"] == [days[0]]
+
+
+def test_numbers_equal_in_python_but_not_in_json_are_different_days():
+    """1 == 1.0 == True in Python; the canonical form keeps them apart."""
+    for a, b in ((1, 1.0), (1, True), (0, False)):
+        first = _day_with("02/01/2024", [{"minute": a}])
+        second = _day_with("02/01/2024", [{"minute": b}])
+        parser = _parser(first, second)
+        parser._dedup_and_sort_activities()
+        assert len(parser.results["activities"]) == 2, (a, b)
+
+
+def test_what_equality_cannot_vouch_for_is_still_compared_canonically():
+    """NaN is not equal to itself; the canonical form calls two NaN days one."""
+    first = _day_with("02/01/2024", [{"speed": float("nan")}])
+    second = _day_with("02/01/2024", [{"speed": float("nan")}])
+    parser = _parser(first, second)
+    parser._dedup_and_sort_activities()
+    assert parser.results["activities"] == [first]
