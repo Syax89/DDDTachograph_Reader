@@ -113,6 +113,7 @@ class TachoParser:
         self.card_public_key = None
         self.msca_cert_raw = None
         self.card_cert_raw = None
+        self.link_cert_raw = None
         self.card_cert_sign_seen = False
         # A generation-2 (CVC/DER encoded) CA has claimed the generation-2
         # `msca_cert_raw` slot; a later generation-1 CA copy must not take it.
@@ -402,6 +403,7 @@ class TachoParser:
         self.card_public_key = None
         self.msca_cert_raw = None
         self.card_cert_raw = None
+        self.link_cert_raw = None
         self.card_cert_sign_seen = False
         self.ca_cert_g2_seen = False
         self.msca_cert_g1 = None
@@ -1436,11 +1438,56 @@ class TachoParser:
             card_records or [], unsigned_dtype_records or [],
             unframed_ranges or [], ef_report.get("ef_results", []))
         ef_report["unsigned_records"] = coverage["unsigned_records"]
+        if coverage["unsigned_by_specification"]:
+            # What the result shows from files no signature covers (EF_ICC,
+            # EF_IC, EF_Card_Download, the Link_Certificate): marked, never
+            # implied by the verdict (audit 2026-12-07 B1).
+            delta = int((getattr(self, "_envelope", None) or {}).get("bytes") or 0)
+            for entry in coverage["unsigned_by_specification"]:
+                if delta and entry.get("offset"):
+                    # The card was decoded behind a 76 06 header: file offsets.
+                    entry["offset"] = f"0x{int(entry['offset'], 16) + delta:08X}"
+                if entry["tag"] == "0xC109":
+                    entry["certificate_check"] = self._link_certificate_check()
+            ef_report["unsigned_by_specification"] = coverage["unsigned_by_specification"]
         ef_report["unsigned_dtype_records"] = coverage["unsigned_dtype_records"]
         if coverage["unsigned_bytes"]:
             ef_report["unsigned_bytes"] = coverage["unsigned_bytes"]
             ef_report["unsigned_ranges"] = coverage["unsigned_ranges"]
         self.results["ef_signature_verification"] = ef_report
+
+    def _link_certificate_check(self):
+        """What the card's Link_Certificate (C109) is worth, for the report.
+
+        A link certificate certifies a new ERCA root key with the previous
+        one (Annex 1C Appendix 11). The card's chain is anchored by the roots
+        of the trust store, never through the copy stored on the card, so it
+        is ``used_in_chain: False`` in every case. Its own signature is still
+        checked when its issuer (CAR) is a trusted root: ``verified`` or
+        ``failed``; ``issuer_not_trusted`` when no trusted root carries that
+        reference; ``not_decoded`` when it is not a CVC.
+        """
+        out = {"used_in_chain": False}
+        raw = getattr(self, "link_cert_raw", None)
+        try:
+            from core.crypto.vu_signature import parse_cvc, verify_cvc_chain_link
+            cvc = parse_cvc(raw) if raw else None
+        except Exception:
+            cvc = None
+        if not cvc or not cvc.get("car"):
+            out["status"] = "not_decoded"
+            return out
+        out.update({"car": cvc.get("car"), "chr": cvc.get("chr")})
+        try:
+            issuer = self.validator._g2_erca_keys().get(cvc["car"])
+        except Exception:
+            issuer = None
+        if issuer is None:
+            out["status"] = "issuer_not_trusted"
+        else:
+            out["status"] = ("verified" if verify_cvc_chain_link(cvc, *issuer)
+                             else "failed")
+        return out
 
     def _apply_ef_verdict(self, ef_phase_ok, chain_phase_ok=True):
         """Fold chain + EF signature verification into the overall verdict.

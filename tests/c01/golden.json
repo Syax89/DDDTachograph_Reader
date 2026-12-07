@@ -22,10 +22,10 @@
    "download_activities": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "downloadable_periods": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "driver": "f32d39837c142675e622c4ed4f6a4a3b2eacf46da7962eef2866ca98d81a3d3a",
-   "ef_signature_verification": "a41b2051aab4c084d36f4496f8ba58c45628cf941b360b53bc08438b32236463",
+   "ef_signature_verification": "c6e4d2bebcc37c239c5886ca503cc4f53ef2fd57569c1a2ec471f1b53f4a74a4",
    "events": "64242f9b35ae5639dc60a78662f578c856d31da7ff867e9b53f4666ba2c3d357",
    "faults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "generations": "df5279e06adbfb8feb151e77952c3ffb9fb7d5cf355acd06c8c6bd47ca85f8ea",
+   "generations": "aedf1376d297cd2d3b17b7b09046895d08cae7b2d6368b5b01f6a44361fa5944",
    "gnss_ad_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "gnss_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "gnss_places": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -64,7 +64,7 @@
    "vu_record_arrays": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "workshops": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "sha256": "04def9dd54b62f05605a07dde49a5a005f58eb146977eaa30a423fa6568598f5"
+  "sha256": "a82c9369209aa3250d09b62823807f6e298f3922c1b104da3f3ad3bbffdc8bd6"
  },
  "C01-G1-V1.ddd": {
   "keys": {
@@ -160,10 +160,10 @@
    "download_activities": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "downloadable_periods": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "driver": "363a1c721912c8f9613610f7e30d6c3902ea4a475153c65eb7e998b261773ffe",
-   "ef_signature_verification": "c3fdefb8cbcef753c487ca11a7f1ad43d94dc6005fc8e6e2cd6423bf8012084e",
+   "ef_signature_verification": "cff725fd91771c81aa2e30e4053a0ba814c1a642791318cf1ba930db70185390",
    "events": "a185fa1fab2a2ccf1ed37b998c88dd43380f6cb721e8686fa3e5b5c12f18f07b",
    "faults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "generations": "a765f0640b89129f74972efe8b3e5fd2be7cb920605c5b7f3b78d950aae4e113",
+   "generations": "4bb557c874d0965a9d37406791538001720038bdaa78e44e8ffd1432abaa9617",
    "gnss_ad_records": "c5f400d06fc4b20d416738f06295c5905c4a3394500005976a5fb4cae0ca2381",
    "gnss_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "gnss_places": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -202,7 +202,7 @@
    "vu_record_arrays": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "workshops": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "sha256": "ca34529a9bcf7a2fcac03c84067435718a4d2205e6a8163d0b6560b0c6711afa"
+  "sha256": "801e5da8b310595ca052ee6d5d93a86a061dac32d4e6b3a8cd0ee081eee07c52"
  },
  "C01-G2-V1.ddd": {
   "keys": {

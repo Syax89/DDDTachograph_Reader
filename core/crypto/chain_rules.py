@@ -134,6 +134,22 @@ def g1_fields(content: bytes):
     return content[1:9], content[9:16], content[20:28]
 
 
+def g1_clear_car_problem(certificate: bytes, content: bytes, label: str) -> Optional[str]:
+    """Why the CAR in clear of a G1 certificate is not the signed one, or ``None``.
+
+    A generation-1 certificate is ``Sn(128) || C'n(58) || CAR(8)`` (CSM_018):
+    the trailing CAR travels in clear, outside the signature, to select the
+    issuer key. The same CAR is inside the recovered (signed) content. The
+    report shows the clear copy, so it must equal the signed one; otherwise a
+    byte no signature covers would be shown as part of a verified chain.
+    """
+    clear, signed = bytes(certificate or b"")[186:194], g1_fields(content)[0]
+    if len(clear) != 8 or clear == signed:
+        return None
+    return (f"the {label} certificate's CAR in clear ({clear.hex().upper()}) "
+            f"is not its signed CAR ({signed.hex().upper()})")
+
+
 # ── certificate dates when the file gives no usable date ─────────────────────
 
 #: Clock skew allowed between the machine and the certificate's issuer.

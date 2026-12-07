@@ -8,8 +8,8 @@ import logging
 import os
 
 from core.crypto.chain_rules import (
-    authority_problem, expected_roles, g1_fields, issuer_problem, judge_undated, role_problem,
-    role_report)
+    authority_problem, expected_roles, g1_clear_car_problem, g1_fields, issuer_problem,
+    judge_undated, role_problem, role_report)
 from core.utils.constants import looks_like_g2_certificate
 
 
@@ -640,6 +640,8 @@ class SignatureValidator:
             self.last_chain_roles = {"msca": role_report(msca_cha, 1),
                                      label.lower(): role_report(card_cha, 1)}
             problems = [p for p in (
+                g1_clear_car_problem(msca_cert_raw, msca_content, "MSCA"),
+                g1_clear_car_problem(card_cert_raw, card_content, label),
                 issuer_problem(card_car, msca_chr, label, "MSCA"),
                 role_problem(card_cha, 1, expected_roles("vu" if holder == "vu" else "card", 1), label),
                 authority_problem(msca_cha, 1),
