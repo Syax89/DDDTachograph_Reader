@@ -835,7 +835,7 @@ class SignatureValidator:
     def verify_g1_data_signature(self, public_key, signature, data):
         """Verify a G1 data signature (128-byte RSA, SHA-1): card EFs and VU TREPs.
 
-        Annex 1B Appendix 11 part A, CSM_034 and CSM_035: data signatures are
+        Annex 1C Appendix 11 part A, CSM_034 and CSM_035: data signatures are
         generated and verified with "the signature scheme with appendix
         defined in reference [PKCS1] with the SHA-1 hash function", that is
         RSASSA-PKCS1-v1_5 (EMSA block ``00 01 FF..FF 00 || DigestInfo(SHA-1)

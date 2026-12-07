@@ -1,6 +1,6 @@
 """Generation-1 data signatures: PKCS#1 v1.5 with SHA-1 only (CSM_034, CSM_035).
 
-Annex 1B Appendix 11 part A: "Data signature generation by the equipment
+Annex 1C Appendix 11 part A: "Data signature generation by the equipment
 shall follow the signature scheme with appendix defined in reference [PKCS1]
 with the SHA-1 hash function", and verification follows the same scheme.
 ISO/IEC 9796-2 with message recovery is the scheme of the certificates
