@@ -24,8 +24,10 @@ import tempfile
 from collections.abc import Callable, Iterator
 from typing import Any, TypeVar
 
-#: Control characters that XML 1.0 (and so XLSX) does not allow.
-ILLEGAL_XML = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f]")
+#: Characters that XML 1.0 (and so XLSX, GPX and KML) does not allow: the
+#: control characters other than tab and line breaks, lone surrogates, and
+#: the two non-characters U+FFFE and U+FFFF.
+ILLEGAL_XML = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
 
 #: A plain number written as text (``-42``, ``+1.5``, ``1 234``, ``2e3``): it
 #: starts with a sign but is not a formula, so it is left as it is.
@@ -77,7 +79,9 @@ def atomic_target(path: str | os.PathLike[str]) -> Iterator[str]:
     original ``path`` is left untouched. The extension is kept, for writers
     that look at it.
     """
-    target = os.fspath(path)
+    # A symbolic link is followed, as open() would: the file it points to is
+    # replaced and the link stays a link.
+    target = os.path.realpath(os.fspath(path))
     folder = os.path.dirname(os.path.abspath(target))
     base = os.path.basename(target)
     _stem, ext = os.path.splitext(base)
@@ -109,11 +113,11 @@ _F = TypeVar("_F", bound=Callable[..., Any])
 
 
 def writes_atomically(func: _F) -> _F:
-    """Decorate ``func(data, path, ...)`` so that it writes ``path`` atomically."""
+    """Decorate ``func(data, filepath, ...)`` so that it writes ``filepath`` atomically."""
 
     @functools.wraps(func)
-    def wrapper(data, path, *args, **kwargs):
-        with atomic_target(path) as temp:
+    def wrapper(data, filepath, *args, **kwargs):
+        with atomic_target(filepath) as temp:
             return func(data, temp, *args, **kwargs)
 
     return wrapper  # type: ignore[return-value]

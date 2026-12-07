@@ -277,3 +277,43 @@ def test_the_worker_uses_the_zone_it_was_given(monkeypatch):
         assert app._regulation_from_worker[2] is reg.UTC
     finally:
         app.destroy()
+
+
+# ── review notes (Revisore, v2) ───────────────────────────────────────────
+
+def test_non_characters_and_lone_surrogates_are_dropped():
+    assert cell_safe("a￾b￿c\ud800d") == "abcd"
+
+
+def test_gpx_and_kml_drop_non_characters(tmp_path):
+    from app.geo_export import export_positions
+    result = {"metadata": {"filename": "x￿.ddd"},
+              "places": [{"timestamp": "2025-01-01T08:00:00+00:00",
+                          "entry_type_description": "Begin￾",
+                          "latitude": 45.1, "longitude": 9.1}]}
+    for ext in ("gpx", "kml"):
+        path = tmp_path / f"p.{ext}"
+        export_positions(result, str(path))
+        ET.parse(path)
+
+
+@pytest.mark.skipif(not hasattr(os, "symlink"), reason="no symbolic links")
+def test_a_symbolic_link_is_followed_as_open_would(tmp_path):
+    real = tmp_path / "real.csv"
+    real.write_text("old")
+    link = tmp_path / "link.csv"
+    try:
+        link.symlink_to(real)
+    except OSError:
+        pytest.skip("symbolic links not allowed")
+    with atomic_target(link) as temp:
+        with open(temp, "w") as handle:
+            handle.write("new")
+    assert link.is_symlink() and real.read_text() == "new"
+
+
+def test_exports_still_take_filepath_as_a_keyword(tmp_path):
+    from app.export import ExportManager
+    path = tmp_path / "k.csv"
+    ExportManager.export_to_csv(_export_data("X1"), filepath=str(path))
+    assert path.is_file()
