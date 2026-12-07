@@ -833,47 +833,26 @@ class SignatureValidator:
             return False
 
     def verify_g1_data_signature(self, public_key, signature, data):
-        """Verify a G1 Annex 1B EF data signature (128-byte RSA, SHA-1).
+        """Verify a G1 data signature (128-byte RSA, SHA-1): card EFs and VU TREPs.
 
-        Real driver cards sign EF data with standard RSASSA-PKCS1-v1_5
-        (EMSA block ``00 01 FF..FF 00 || DigestInfo(SHA-1) || H``, verified
-        strictly by ``cryptography``). The ISO/IEC 9796-2 scheme-1 layout
-        used by the Appendix 11 certificate chain is also accepted, with the
-        exact block structure enforced:
-        ``0x6A || M1(106) || SHA1(data)(20) || 0xBC`` and ``M1 == data[:106]``
-        (for messages shorter than the recoverable capacity, M1 must end
-        with the full message).
+        Annex 1C Appendix 11 part A, CSM_034 and CSM_035: data signatures are
+        generated and verified with "the signature scheme with appendix
+        defined in reference [PKCS1] with the SHA-1 hash function", that is
+        RSASSA-PKCS1-v1_5 (EMSA block ``00 01 FF..FF 00 || DigestInfo(SHA-1)
+        || H``), verified strictly by ``cryptography``. ISO/IEC 9796-2 with
+        message recovery is the scheme of the *certificates* only (CSM_018);
+        a data signature in that layout does not follow the
+        specification and is not accepted, even when its block is consistent.
         """
-        import hashlib
         if not isinstance(public_key, rsa.RSAPublicKey):
             return False
         if len(signature) != 128:
             return False
-
-        # Primary: RSASSA-PKCS1-v1_5 with SHA-1 (what real cards use).
         try:
             public_key.verify(signature, data, padding.PKCS1v15(), hashes.SHA1())
             return True
         except InvalidSignature:
-            pass
-        except Exception:
             return False
-
-        # Secondary: exact ISO 9796-2 scheme 1 with message recovery.
-        try:
-            n = public_key.public_numbers().n
-            e = public_key.public_numbers().e
-            m = pow(int.from_bytes(signature, 'big'), e, n)
-            recovered = m.to_bytes(128, 'big')
-
-            if recovered[0] not in (0x4A, 0x6A) or recovered[127] != 0xBC:
-                return False
-            if recovered[107:127] != hashlib.sha1(data).digest():
-                return False
-            m1 = recovered[1:107]
-            if len(data) >= 106:
-                return m1 == data[:106]
-            return m1.endswith(data)
         except Exception:
             return False
 
