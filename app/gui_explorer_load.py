@@ -100,24 +100,34 @@ class LoadMixin:
         self.progress.start(12)
         self._bar_at = 0.0          # idle pump: step the bar from the render's first pump
 
-        worker = threading.Thread(target=self._parse_worker, args=(path,), daemon=True)
+        # The week zone is read here, on the window's thread: it may touch the
+        # saved settings and the menu's state, which the worker must not.
+        zone = self._week_zone()
+        worker = threading.Thread(target=self._parse_worker, args=(path, zone), daemon=True)
         self._gc_was_enabled = _gc_pause()
         try:
             worker.start()
         except BaseException:
-            self._resume_gc()
+            # No thread, so no result will ever arrive: give the window back
+            # (buttons, progress bar, the collector) instead of leaving it busy.
+            self._finish_parse()
             raise
         self.after(50, self._poll_parse_queue)
 
-    def _parse_worker(self, path):
-        """Worker-thread body: parse and post (path, results, error) to the queue."""
+    def _parse_worker(self, path, zone=None):
+        """Worker-thread body: parse and post (path, results, error) to the queue.
+
+        ``zone`` is the week zone :meth:`_start_parse` read on the window's
+        thread; without one (a direct call) it is read here.
+        """
         try:
             with load_trace.span("worker_parse"):
                 data = _live.TachoParser(path).parse()
             # The Regulation 561/2006 analysis (P-5) runs here too, off the
             # window's thread: the result travels with the parse, tied to it.
             with load_trace.span("worker_regulation_561"):
-                zone = self._week_zone()
+                if zone is None:
+                    zone = self._week_zone()
                 self._regulation_from_worker = (data, gui_regulation.analyse(data, zone=zone),
                                                 zone)
             self._parse_queue.put((path, data, None))

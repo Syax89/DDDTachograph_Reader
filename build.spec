@@ -149,6 +149,7 @@ a = Analysis(
         'core.utils.manufacturer_codes',
         'core.utils.pseudonymise',
         'core.utils.report_format',
+        'core.utils.safe_output',
         'core.utils.tag_defs',
         'core.utils.version',
         'openpyxl',
