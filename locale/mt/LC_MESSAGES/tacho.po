@@ -2995,6 +2995,24 @@ msgstr "Mhux speċifikat"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Il-karta ma tirreġistrax it-tip ta' trasport. L-għażla tiegħu tneħħi biss id-derogi tas-settur l-ieħor; ma tippruvax li tapplika deroga."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (il-ħin tat-takografu)"
+
+msgid "Weeks in:"
+msgstr "Ġimgħat f':"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Il-ġimgħa tmur mit-Tnejn 00:00 sal-Ħadd 24:00 f'din iż-żona tal-ħin. It-takografu jirreġistra f'UTC u r-Regolament ma jindikax żona tal-ħin: riżultat qrib il-bidu jew it-tmiem ta' ġimgħa jista' jkun differenti."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "“{name}” mhijiex żona tal-ħin li l-analiżi taf. Agħżel waħda mil-lista, jew ikteb isem IANA bħal Europe/Rome. Il-ġimgħat għadhom jingħaddu f'{zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Iż-żona tal-ħin issejvjata l-aħħar darba, “{name}”, mhijiex magħrufa fuq dan il-kompjuter: il-ġimgħat jingħaddu f'UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Ġimgħat magħduda f'{zone}."
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

@@ -489,9 +489,9 @@ class DashboardMixin:
         are computed on a worker thread (E03): a long file no longer freezes
         the window while its days are added up. Until they are back the pane
         says "Loading…", or, when this dashboard is already on screen (slot
-        toggle, transport type), it stays with its controls disabled. A result
-        already computed for this file, slot and transport type is drawn at
-        once.
+        toggle, transport type, time zone of the weeks), it stays with its
+        controls disabled. A result already computed for this file, slot,
+        transport type and time zone is drawn at once.
 
         When ``_fast_refresh=True``, skips the full layout rebuild and only
         updates table rows and KPI labels in place (used by the slot toggle)."""
@@ -501,7 +501,9 @@ class DashboardMixin:
         state = (self._regulation_state(data)
                  if show_infractions and not is_vu else None)
         transport = state["transport"] if state is not None else None
-        key = (slot_label, transport, show_infractions)
+        # The time zone of the weeks changes the results too (F05).
+        key = (slot_label, transport, state["zone"] if state is not None else None,
+               show_infractions)
 
         cache = self.__dict__.get("_daily_cache")
         if (cache is None or cache["data"] is not data
@@ -528,9 +530,10 @@ class DashboardMixin:
 
         known = state is not None and transport in state["reports"]
         report = state["reports"].get(transport) if known else None
+        zone = state["zone"] if state is not None else reg.UTC
 
         def job():
-            found = report if known or state is None else reg.analyse(data, transport)
+            found = report if known or state is None else reg.analyse(data, transport, zone)
             return found, gui_daily_summary.build(
                 activity_list, data, slot_label, found, show_infractions)
 
@@ -575,19 +578,20 @@ class DashboardMixin:
         self.after(30, poll)
 
     def _set_daily_controls(self, enabled):
-        """Enable or disable the dashboard's slot toggle and transport menu."""
+        """Enable or disable the dashboard's slot toggle and its two menus."""
         toggle = self.__dict__.get("_slot_toggle_button")
         if toggle is not None:
             try:
                 toggle.config(state=tk.NORMAL if enabled else tk.DISABLED)
             except tk.TclError:
                 pass
-        menu = self.__dict__.get("_transport_menu")
-        if menu is not None:
-            try:
-                menu.state(["!disabled"] if enabled else ["disabled"])
-            except tk.TclError:
-                pass
+        for name in ("_transport_menu", "_week_menu"):
+            menu = self.__dict__.get(name)
+            if menu is not None:
+                try:
+                    menu.state(["!disabled"] if enabled else ["disabled"])
+                except tk.TclError:
+                    pass
 
     def _daily_control_with_focus(self):
         """The name of the dashboard control that has the focus, or ``None``."""
@@ -595,7 +599,7 @@ class DashboardMixin:
             focus = self.focus_get()
         except (KeyError, tk.TclError):
             return None
-        for name in ("_transport_menu", "_slot_toggle_button"):
+        for name in ("_transport_menu", "_week_menu", "_slot_toggle_button"):
             widget = self.__dict__.get(name)
             if focus is not None and widget is not None and focus is widget:
                 return name

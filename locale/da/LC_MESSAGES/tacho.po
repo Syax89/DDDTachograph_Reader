@@ -2991,6 +2991,24 @@ msgstr "Ikke angivet"
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
 msgstr "Kortet registrerer ikke transportens art. Valget udelukker kun den anden sektors fravigelser; det beviser ikke, at en fravigelse finder anvendelse."
 
+msgid "UTC (tachograph time)"
+msgstr "UTC (takografens tid)"
+
+msgid "Weeks in:"
+msgstr "Uger i:"
+
+msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
+msgstr "Ugen løber fra mandag 00:00 til søndag 24:00 i denne tidszone. Takografen registrerer UTC, og forordningen angiver ingen tidszone: et resultat nær begyndelsen eller slutningen af en uge kan afvige."
+
+msgid "“{name}” is not a time zone the analysis knows. Choose one from the list, or type an IANA name such as Europe/Rome. The weeks are still counted in {zone}."
+msgstr "“{name}” er ikke en tidszone, som analysen kender. Vælg en fra listen, eller skriv et IANA-navn som Europe/Rome. Ugerne tælles stadig i {zone}."
+
+msgid "The time zone saved last time, “{name}”, is not known on this computer: the weeks are counted in UTC."
+msgstr "Tidszonen, der blev gemt sidst, “{name}”, er ikke kendt på denne computer: ugerne tælles i UTC."
+
+msgid "Weeks counted in {zone}."
+msgstr "Uger talt i {zone}."
+
 msgid "{hours} h"
 msgstr "{hours} t"
 
