@@ -2787,8 +2787,8 @@ msgstr "Nie są analizowane: ich dane należą do pojazdu i jego gniazd kart, a 
 msgid "Week and time zone."
 msgstr "Tydzień i strefa czasowa."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Tygodnie trwają od poniedziałku 00:00 do niedzieli 24:00 w strefie czasowej wybranej do analizy (UTC, czyli czas rejestrowany przez tachograf, o ile jej nie zmieniono). Rozporządzenie nie określa strefy czasowej, a program nie wie, której strefy używa kontrola: wyniki blisko początku lub końca tygodnia mogą się różnić."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Tygodnie trwają od poniedziałku 00:00 do niedzieli 24:00 w strefie czasowej wybranej do analizy (UTC, czyli czas rejestrowany przez tachograf, o ile jej nie zmieniono). Rozporządzenie nie określa strefy czasowej, a program nie wie, której strefy używa kontrola: wyniki blisko początku lub końca tygodnia mogą się różnić. Własne obliczenia tachografu opierają się na tygodniach w UTC (załącznik I C do rozporządzenia (UE) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Waga naruszeń i kary."
@@ -3010,6 +3010,12 @@ msgstr "Strefa czasowa zapisana ostatnio, „{name}”, nie jest znana na tym ko
 
 msgid "Weeks counted in {zone}."
 msgstr "Tygodnie liczone w strefie {zone}."
+
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Tygodnie liczone w strefie {zone}. Daty wyników tygodniowych to daty danego tygodnia; pozostałe daty i godziny są w UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
 
 msgid "{hours} h"
 msgstr "{hours} h"

@@ -2787,8 +2787,8 @@ msgstr "Не анализирају се: њихови подаци припад
 msgid "Week and time zone."
 msgstr "Недеља и временска зона."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Недеље трају од понедељка у 00:00 до недеље у 24:00 у временској зони изабраној за анализу (UTC, време које бележи тахограф, ако није промењена). Уредба не наводи временску зону, а програм не зна коју зону користи контрола: резултати близу почетка или краја недеље могу се разликовати."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Недеље трају од понедељка у 00:00 до недеље у 24:00 у временској зони изабраној за анализу (UTC, време које бележи тахограф, ако није промењена). Уредба не наводи временску зону, а програм не зна коју зону користи контрола: резултати близу почетка или краја недеље могу се разликовати. Сопствени прорачуни тахографа користе недеље по UTC (Прилог IC Уредбе (ЕУ) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Тежина и казне."
@@ -3010,6 +3010,12 @@ msgstr "Временска зона сачувана прошли пут, „{na
 
 msgid "Weeks counted in {zone}."
 msgstr "Недеље рачунате у {zone}."
+
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Недеље рачунате у {zone}. Датуми недељних резултата су датуми те недеље; остали датуми и времена су у UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
 
 msgid "{hours} h"
 msgstr "{hours} ч"

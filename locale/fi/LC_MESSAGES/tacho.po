@@ -2785,8 +2785,8 @@ msgstr "Niitä ei analysoida: niiden tiedot kuuluvat ajoneuvolle ja sen korttipa
 msgid "Week and time zone."
 msgstr "Viikko ja aikavyöhyke."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Viikot kestävät maanantaista klo 00:00 sunnuntaihin klo 24:00 analyysiin valitulla aikavyöhykkeellä (UTC eli ajopiirturin tallentama aika, ellei sitä ole muutettu). Asetuksessa ei mainita aikavyöhykettä, eikä ohjelma tiedä, mitä aikavyöhykettä tarkastuksessa käytetään: viikon alun tai lopun lähellä olevat tulokset voivat poiketa."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Viikot kestävät maanantaista klo 00:00 sunnuntaihin klo 24:00 analyysiin valitulla aikavyöhykkeellä (UTC eli ajopiirturin tallentama aika, ellei sitä ole muutettu). Asetuksessa ei mainita aikavyöhykettä, eikä ohjelma tiedä, mitä aikavyöhykettä tarkastuksessa käytetään: viikon alun tai lopun lähellä olevat tulokset voivat poiketa. Ajopiirturin omissa laskelmissa käytetään UTC-viikkoja (asetuksen (EU) 2016/799 liite I C)."
 
 msgid "Severity and penalties."
 msgstr "Vakavuus ja seuraamukset."
@@ -3008,6 +3008,12 @@ msgstr "Viimeksi tallennettu aikavyöhyke ”{name}” ei ole tunnettu tässä t
 
 msgid "Weeks counted in {zone}."
 msgstr "Viikot laskettu aikavyöhykkeellä {zone}."
+
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Viikot laskettu aikavyöhykkeellä {zone}. Viikkotulosten päivämäärät ovat kyseisen viikon päivämäärät; muut päivämäärät ja kellonajat ovat UTC-aikaa."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
 
 msgid "{hours} h"
 msgstr "{hours} h"

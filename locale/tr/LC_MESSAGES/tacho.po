@@ -2785,8 +2785,8 @@ msgstr "Analiz edilmezler: verileri tek bir sürücüye değil, bir araca ve onu
 msgid "Week and time zone."
 msgstr "Hafta ve saat dilimi."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Haftalar, analiz için seçilen saat diliminde pazartesi 00:00'dan pazar 24:00'e kadar sürer (değiştirilmedikçe takografın kaydettiği saat olan UTC). Tüzük bir saat dilimi belirtmez ve program bir denetimin hangi saat dilimini kullandığını bilmez: haftanın başına veya sonuna yakın sonuçlar farklılık gösterebilir."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Haftalar, analiz için seçilen saat diliminde pazartesi 00:00'dan pazar 24:00'e kadar sürer (değiştirilmedikçe takografın kaydettiği saat olan UTC). Tüzük bir saat dilimi belirtmez ve program bir denetimin hangi saat dilimini kullandığını bilmez: haftanın başına veya sonuna yakın sonuçlar farklılık gösterebilir. Takografın kendi hesaplamaları UTC haftalarını kullanır ((AB) 2016/799 sayılı Tüzüğün IC Eki)."
 
 msgid "Severity and penalties."
 msgstr "Ciddiyet ve cezalar."
@@ -3008,6 +3008,12 @@ msgstr "Son kez kaydedilen saat dilimi “{name}” bu bilgisayarda bilinmiyor: 
 
 msgid "Weeks counted in {zone}."
 msgstr "Haftalar {zone} saat dilimine göre sayıldı."
+
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Haftalar {zone} saat dilimine göre sayıldı. Haftalık sonuçların tarihleri o haftanın tarihleridir; diğer tarihler ve saatler UTC'dir."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
 
 msgid "{hours} h"
 msgstr "{hours} sa"

@@ -2785,8 +2785,8 @@ msgstr "Ils ne sont pas analysés : leurs données appartiennent à un véhicul
 msgid "Week and time zone."
 msgstr "Semaine et fuseau horaire."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Les semaines vont du lundi 00:00 au dimanche 24:00 dans le fuseau horaire choisi pour l'analyse (UTC, l'heure enregistrée par le tachygraphe, sauf modification). Le règlement n'indique pas de fuseau horaire et le programme ne sait pas lequel un contrôle utilise : les résultats proches du début ou de la fin d'une semaine peuvent différer."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Les semaines vont du lundi 00:00 au dimanche 24:00 dans le fuseau horaire choisi pour l'analyse (UTC, l'heure enregistrée par le tachygraphe, sauf modification). Le règlement n'indique pas de fuseau horaire et le programme ne sait pas lequel un contrôle utilise : les résultats proches du début ou de la fin d'une semaine peuvent différer. Les calculs propres du tachygraphe utilisent des semaines en UTC (annexe I C du règlement (UE) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Gravité et sanctions."
@@ -3008,6 +3008,12 @@ msgstr "Le fuseau horaire enregistré la dernière fois, « {name} », n'est pas
 
 msgid "Weeks counted in {zone}."
 msgstr "Semaines comptées en {zone}."
+
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Semaines comptées en {zone}. Les dates des résultats hebdomadaires sont celles de cette semaine ; les autres dates et heures sont en UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
 
 msgid "{hours} h"
 msgstr "{hours} h"

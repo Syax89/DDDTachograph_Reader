@@ -313,14 +313,15 @@ class RegulationMixin:
             return
         text.configure(state=tk.NORMAL)
         text.delete("1.0", tk.END)
-        for i, (status, heading, paragraphs) in enumerate(reg.panel(found)):
+        state = self.__dict__.get("_regulation") or {}
+        zone = state.get("zone", reg.UTC)
+        for i, (status, heading, paragraphs) in enumerate(reg.panel(found, zone)):
             if i:
                 text.insert(tk.END, "\n")
             text.insert(tk.END, heading, (status, "gap") if i else (status,))
             for paragraph in paragraphs:
                 text.insert(tk.END, "\n" + paragraph, ("body",))
-        state = self.__dict__.get("_regulation") or {}
-        line = reg.zone_line(found, state.get("zone", reg.UTC))
+        line = reg.zone_line(found, zone)
         if line:
             text.insert(tk.END, "\n" + line, ("body", "gap"))
         text.configure(state=tk.DISABLED)

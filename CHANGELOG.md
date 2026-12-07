@@ -45,6 +45,14 @@
   explanations name a zone other than UTC, and the period report notes it. The Regulation
   names no time zone, so a result near a week boundary can differ. The `tzdata` package
   is now a requirement and is bundled.
+- **Weekly results dated in the chosen zone (window).** With "Weeks in:" set to a
+  zone other than UTC, the explanation panel dates the three results that span whole
+  weeks (weekly driving, driving over two weeks, weekly rests over two weeks) with the
+  week of that zone and its name, e.g. "05/05/2025 → 11/05/2025 (Europe/Rome)"; the
+  end is excluded, so Monday 00:00 shows as the Sunday before. Every other date and
+  time, the table rows and where a result sits stay in UTC, and the panel's line now
+  says so. With UTC nothing changes. The new line is machine-translated in the
+  catalogs other than English and Italian and awaits native review.
 - **File Structure tree.** The section tree now shows the file the way it is
   stored, in file order, instead of grouping records by generation:
   - a vehicle-unit download is its TREP sections (Overview, one Activities
@@ -115,6 +123,11 @@
 
 ### Fixed
 
+- **Weeks in a chosen time zone: dates of weekly results.** With `week_timezone` (or `--week-timezone`) other
+  than UTC, a weekly result (`weekly_driving`, `fortnightly_driving`, `weekly_rests_two_weeks`) now also
+  gives its week as `local_start` / `local_end` (Monday 00:00 in the zone, with the offset); the text report
+  prints them and the period report counts the result in the month its week starts in the zone. `start` and
+  `end` stay in UTC; with UTC nothing changes.
 - **Declared change count of a cut generation-1 day.** When a vehicle-unit
   download ends inside the activity-change list of a day, the day reported as
   "declared" the number of complete changes (for example 48) instead of the
