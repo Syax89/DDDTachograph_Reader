@@ -130,8 +130,9 @@ class TestVuGnssErasure:
         lon = struct.pack(">i", 11304)[1:4]
         out = decode_geo_coordinates(lat + lon, 0)
         assert out["fix"] is True
-        assert out["latitude_deg"] == 45.50667
-        assert out["longitude_deg"] == 11.50667
+        # 7 decimals, the precision of the card path (one shared decoder).
+        assert out["latitude_deg"] == 45.5066667
+        assert out["longitude_deg"] == 11.5066667
 
 
 # ── VU-PHANTOM-RECORDS (XB-F7) ───────────────────────────────────────────────
