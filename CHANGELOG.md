@@ -308,6 +308,13 @@ New texts are in English and in all 33 translations. English and Italian were re
   dropped. Inserting or withdrawing the card closes the condition (Annex IC,
   requirement 62), so it now stops at the next insertion or withdrawal, or
   starts at the one before it; the driving in that stretch stays in doubt.
+- **561 analysis: one wrong date, or records years apart, no longer exhaust
+  memory or fill the results.** Every week between them was analysed, giving
+  hundreds of *To be checked* and, over many years, a crash. More than 56 days
+  without any day record are now left out (28 are still read on each side) and
+  the text report states the period and why (`not_analysed` in the data). The
+  count of reduced daily rests (art. 8(4)) starts again after such a gap. The
+  limit is this program's choice.
 
 ### Changed
 
