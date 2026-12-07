@@ -244,9 +244,11 @@ One row per driver card (card downloads) or vehicle (VU downloads, by plate)
 and month: days recorded, days with driving, Drive/Work/Rest/Available/Unknown
 minutes, distance and — for drivers — the number of indicative Regulation (EC)
 No 561/2006 infringements and indeterminate results (see `--rules`), counted in
-the month their period starts. Overlapping downloads of the same driver or
-vehicle are merged day by day, so a day held by two files counts once (the
-more complete copy wins). Distance is the card's daily distance, or for a VU
+the month their period starts. A result that starts in a month with no record
+counts in the first recorded month its period touches; one that touches none
+gets a row with 0 recorded days, so no result is left out. Overlapping downloads
+of the same driver or vehicle are merged day by day, so a day held by two files
+counts once (the more complete copy wins). Distance is the card's daily distance, or for a VU
 the odometer increase from the previous calendar day. The report can be
 combined with any other option; without FILE the table goes to the screen.
 
