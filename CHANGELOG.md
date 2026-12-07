@@ -173,6 +173,18 @@ New texts are in English and in all 33 translations. English and Italian were re
 
 ### Fixed
 
+- **Safer spreadsheets from the period report.** A name or identifier read from
+  the file that starts like a formula is written as text in the period report's
+  Excel file too, as it already was in its CSV; a control character in it no
+  longer stops the Excel file from being written. In every CSV, a formula
+  hidden behind spaces, tabs or a control character is also written as text.
+- **Exports never leave a half-written file.** JSON, CSV, Excel, PDF, GPX, KML
+  and the period report are written under a temporary name and moved into place
+  only when complete: a failed export keeps the file that was there before.
+- **GPX and KML with odd characters.** A control character in a file name or a
+  place no longer makes the GPX or KML file unreadable.
+- **A file that cannot start loading.** If the window cannot start loading a
+  file, it is usable again at once instead of staying busy.
 - **Files that are not tachograph downloads.** A PDF, photo or text file renamed
   `.ddd` is refused with *File not recognised*, as the CLI already did, instead
   of being shown as an empty driver card.

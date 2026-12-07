@@ -23,6 +23,9 @@ from core.utils.report_format import (
 from core.utils.activity_stats import is_card_result, compute_activity_totals, recorded_until_seconds
 from core.utils.legal_notice import LABEL_NOTICE, LEGAL_NOTICE, SHORT_NOTICE, legal_notice_rows
 from core.utils import pseudonymise
+from core.utils.safe_output import (
+    ILLEGAL_XML, NUMBER_TEXT_RE, cell_safe, formula_guard, spreadsheet_text, writes_atomically,
+)
 from app.integrity_findings import (
     CATEGORY_LABELS, CATEGORY_UNCHECKED, SCOPE_NOTE, signature_category,
 )
@@ -105,7 +108,7 @@ _PDF_SUBTITLE_LABELS = frozenset({"File", "Generation", "Source", "Parsed at"})
 _PDF_DAY_DATE_FORMATS = ("%d/%m/%Y", "%Y-%m-%d")
 
 
-_ILLEGAL_XML = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f]")
+_ILLEGAL_XML = ILLEGAL_XML
 
 
 def _cell_safe(value):
@@ -115,9 +118,7 @@ def _cell_safe(value):
     openpyxl raises on them and would abort the whole export. They are unprintable
     anyway, so they are dropped rather than replaced.
     """
-    if isinstance(value, str):
-        return _ILLEGAL_XML.sub("", value)
-    return value
+    return cell_safe(value)
 
 
 def _excel_text(value):
@@ -179,9 +180,7 @@ def _pdf_day_date(value):
     return None
 
 _SHEET_NAME_RE = re.compile(r"[\[\]*?:/\\]")
-_NUMBER_TEXT_RE = re.compile(
-    r"^[+-]?(?:\d{1,3}(?: \d{3})+|\d+)(?:\.\d+)?(?:[eE][+-]?\d+)?$"
-)
+_NUMBER_TEXT_RE = NUMBER_TEXT_RE
 
 
 #: Characters the PDF's own font (Helvetica) cannot draw: reportlab prints a
@@ -292,14 +291,12 @@ def _pdf_markup(value):
 
 
 def _spreadsheet_value(value):
-    """Prevent text from being interpreted as a spreadsheet formula."""
-    if not isinstance(value, str):
-        return value
-    formula_candidate = value.lstrip(" \t\r\n")
-    if (formula_candidate.startswith(("=", "+", "-", "@"))
-            and not _NUMBER_TEXT_RE.fullmatch(formula_candidate)):
-        return "'" + value
-    return value
+    """Prevent text from being interpreted as a spreadsheet formula.
+
+    Any leading whitespace (also Unicode spaces) is skipped before the check,
+    as a spreadsheet does; see :func:`core.utils.safe_output.formula_guard`.
+    """
+    return formula_guard(value)
 
 
 # ── Excel presentation ───────────────────────────────────────────────────────
@@ -782,6 +779,7 @@ class ExportManager:
     # ── Excel ────────────────────────────────────────────────────────────
 
     @staticmethod
+    @writes_atomically
     def export_to_excel(data, filepath):
         """Multi-sheet .xlsx: a navigable Summary, the VU signature material and
         one sheet per data section.
@@ -1141,6 +1139,7 @@ class ExportManager:
     # ── CSV ──────────────────────────────────────────────────────────────
 
     @staticmethod
+    @writes_atomically
     def export_to_csv(data, filepath):
         """Section-block CSV: every section gets a title row, its own header
         and rows, separated by a blank line — readable in any spreadsheet."""
@@ -1155,7 +1154,10 @@ class ExportManager:
                 # with ``=``, so the formula guard would rename every section
                 # (``'=== DAILY ACTIVITIES ===``) and break the documented
                 # marker. Data, headers and descriptions stay protected.
-                writer.writerow([_spreadsheet_value(value) for value in row]
+                # Control bytes are dropped first, as in the XLSX: the guard
+                # reads the first visible character, and a spreadsheet that
+                # drops ``\x01`` would otherwise open ``"\x01=1+1"`` as a formula.
+                writer.writerow([spreadsheet_text(value) for value in row]
                                 if protect else row)
 
             _write_row(["DDD TACHOGRAPH REPORT"])
@@ -1203,6 +1205,7 @@ class ExportManager:
     # ── PDF ──────────────────────────────────────────────────────────────
 
     @staticmethod
+    @writes_atomically
     def export_to_pdf(data, filepath):
         """A4 landscape summary report (reportlab).
 

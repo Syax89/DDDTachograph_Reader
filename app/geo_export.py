@@ -25,6 +25,8 @@ from __future__ import annotations
 from typing import Any, Iterable
 from xml.sax.saxutils import escape
 
+from core.utils.safe_output import atomic_target, cell_safe
+
 #: (results key, point kind) in drawing order; ``track`` points form the route.
 SOURCES = (
     ("gnss_ad_records", "track"),
@@ -39,6 +41,15 @@ _KIND_LABELS = {
     "border": "Border crossing",
     "load_unload": "Load/unload",
 }
+
+
+def _xml(value: Any) -> str:
+    """``value`` as XML text: escaped, without the control bytes XML 1.0 rejects.
+
+    A name comes from the file (its own file name, a decoded place): a control
+    byte in it would make the whole GPX or KML unreadable.
+    """
+    return escape(cell_safe(str(value)))
 
 
 def _number(value: Any) -> float | None:
@@ -132,21 +143,21 @@ def to_gpx(points: Iterable[dict], name: str = "Tachograph positions") -> str:
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<gpx version="1.1" creator="TachoReader" '
            'xmlns="http://www.topografix.com/GPX/1/1">',
-           f"  <metadata><name>{escape(name)}</name></metadata>"]
+           f"  <metadata><name>{_xml(name)}</name></metadata>"]
     for p in points:
         if p["kind"] == "track":
             continue
         out.append(f'  <wpt lat="{p["lat"]:.6f}" lon="{p["lon"]:.6f}">')
         if p["time"]:
-            out.append(f"    <time>{escape(_gpx_time(p['time']))}</time>")
-        out.append(f"    <name>{escape(p['description'])}</name>")
-        out.append(f"    <type>{escape(p['kind'])}</type>")
+            out.append(f"    <time>{_xml(_gpx_time(p['time']))}</time>")
+        out.append(f"    <name>{_xml(p['description'])}</name>")
+        out.append(f"    <type>{_xml(p['kind'])}</type>")
         out.append("  </wpt>")
     track = [p for p in points if p["kind"] == "track"]
     if track:
-        out.append(f"  <trk><name>{escape(_KIND_LABELS['track'])}</name><trkseg>")
+        out.append(f"  <trk><name>{_xml(_KIND_LABELS['track'])}</name><trkseg>")
         for p in track:
-            time = f"<time>{escape(_gpx_time(p['time']))}</time>" if p["time"] else ""
+            time = f"<time>{_xml(_gpx_time(p['time']))}</time>" if p["time"] else ""
             out.append(f'    <trkpt lat="{p["lat"]:.6f}" lon="{p["lon"]:.6f}">{time}</trkpt>')
         out.append("  </trkseg></trk>")
     out.append("</gpx>")
@@ -158,21 +169,21 @@ def to_kml(points: Iterable[dict], name: str = "Tachograph positions") -> str:
     points = list(points)
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<kml xmlns="http://www.opengis.net/kml/2.2"><Document>',
-           f"  <name>{escape(name)}</name>"]
+           f"  <name>{_xml(name)}</name>"]
     for p in points:
         if p["kind"] == "track":
             continue
         out.append("  <Placemark>")
-        out.append(f"    <name>{escape(p['description'])}</name>")
+        out.append(f"    <name>{_xml(p['description'])}</name>")
         if p["time"]:
-            out.append(f"    <TimeStamp><when>{escape(_gpx_time(p['time']))}</when></TimeStamp>")
+            out.append(f"    <TimeStamp><when>{_xml(_gpx_time(p['time']))}</when></TimeStamp>")
         out.append(f"    <Point><coordinates>{p['lon']:.6f},{p['lat']:.6f}</coordinates></Point>")
         out.append("  </Placemark>")
     track = [p for p in points if p["kind"] == "track"]
     if track:
         coords = " ".join(f"{p['lon']:.6f},{p['lat']:.6f}" for p in track)
         out.append("  <Placemark>")
-        out.append(f"    <name>{escape(_KIND_LABELS['track'])}</name>")
+        out.append(f"    <name>{_xml(_KIND_LABELS['track'])}</name>")
         out.append(f"    <LineString><coordinates>{coords}</coordinates></LineString>")
         out.append("  </Placemark>")
     out.append("</Document></kml>")
@@ -190,6 +201,7 @@ def export_positions(result: dict, path: str, fmt: str | None = None) -> int:
     points = collect_positions(result)
     name = str((result.get("metadata") or {}).get("filename") or "Tachograph positions")
     text = to_gpx(points, name) if fmt == "gpx" else to_kml(points, name)
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(text)
+    with atomic_target(path) as temp:
+        with open(temp, "w", encoding="utf-8") as handle:
+            handle.write(text)
     return len(points)
