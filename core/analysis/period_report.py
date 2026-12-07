@@ -207,7 +207,7 @@ def build_period_report(results: list[tuple[str, dict]], week_timezone: str = "U
     return rows
 
 
-def _finding_month(finding: dict, months: dict) -> str:
+def _finding_month(finding: dict, months: list[str]) -> str:
     """The month a result is counted in: the first with a row that its period touches, else its first."""
     # a week finding is read in the zone of the weeks
     start = str(finding.get("local_start") or finding.get("start") or "")
