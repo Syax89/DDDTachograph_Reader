@@ -645,6 +645,117 @@ class TestOutOfScope:
         assert findings(analyse_result(result), RULE_DAILY_DRIVING) == []
 
 
+class TestOutOfScopeAcrossCardWithdrawals:
+    """Annex IC, requirement 62: inserting or withdrawing the card closes an opened OUT condition."""
+
+    #: Ten days of 06:00 → 16:15 with the card in and 10 h of driving broken once for 15 min,
+    #: card out at night: every day breaks art. 6(1) and art. 7.
+    SHIFT = [("DRIVE", 300), ("REST", 15), ("DRIVE", 300), ("UNKNOWN", 825)]
+    BLOCKS = [("UNKNOWN", 360)] + SHIFT * 10
+
+    def _report(self, *conditions):
+        return analyse_days(make_days(self.BLOCKS, pad="UNKNOWN"), list(conditions))
+
+    @staticmethod
+    def _at(day, hour, minute=0):
+        return day * 1440 + hour * 60 + minute
+
+    def _days_with_infringements(self, report):
+        return sorted({int(f["start"][8:10]) - 1 for f in findings(report, status=STATUS_INFRINGEMENT)
+                       if f["rule"] in (RULE_BREAK, RULE_DAILY_DRIVING)})
+
+    def test_a_begin_without_its_end_stops_at_the_withdrawal(self):
+        report = self._report(condition(self._at(1, 7), OUT_BEGIN))
+        assert report["period"]["out_of_scope_min"] == 9 * 60 + 15          # 07:00 → 16:15
+        assert self._days_with_infringements(report) == [0, 2, 3, 4, 5, 6, 7, 8, 9]
+
+    def test_an_end_without_its_begin_starts_at_the_insertion(self):
+        report = self._report(condition(self._at(7, 12), OUT_END))
+        assert report["period"]["out_of_scope_min"] == 6 * 60               # 06:00 → 12:00
+        assert self._days_with_infringements(report) == [0, 1, 2, 3, 4, 5, 6, 8, 9]
+
+    def test_a_pair_around_a_withdrawal_is_two_uncertain_halves(self):
+        timeline = build_timeline(make_days(self.BLOCKS, pad="UNKNOWN"),
+                                  [condition(self._at(1, 16), OUT_BEGIN), condition(self._at(6, 7), OUT_END)])
+        t0 = timeline.start
+        assert timeline.out_of_scope == (
+            (t0 + self._at(1, 16) * 60, t0 + self._at(1, 16, 15) * 60, False),
+            (t0 + self._at(6, 6) * 60, t0 + self._at(6, 7) * 60, False))
+
+    def test_a_pair_within_one_insertion_stays_certain(self):
+        timeline = build_timeline(make_days(self.BLOCKS, pad="UNKNOWN"),
+                                  [condition(self._at(1, 8), OUT_BEGIN), condition(self._at(1, 9), OUT_END)])
+        t0 = timeline.start
+        assert timeline.out_of_scope == ((t0 + self._at(1, 8) * 60, t0 + self._at(1, 9) * 60, True),)
+
+    def test_the_end_written_as_the_card_leaves_still_closes_its_begin(self):
+        # The activity change keeps only the minute; the condition keeps the seconds.
+        end = condition(self._at(1, 16, 15) + 0.75, OUT_END)
+        timeline = build_timeline(make_days(self.BLOCKS, pad="UNKNOWN"),
+                                  [condition(self._at(1, 16), OUT_BEGIN), end])
+        assert [certain for _, _, certain in timeline.out_of_scope] == [True]
+
+    def test_a_manual_entry_does_not_hide_that_the_card_was_out(self):
+        days = make_days(self.BLOCKS, pad="UNKNOWN")
+        for day in days:
+            for change in day["changes"]:
+                if not change["card_inserted"]:
+                    change.update(crew=True, activity="REST")              # p=1, c=1: entered by hand
+        report = analyse_days(days, [condition(self._at(1, 11), OUT_BEGIN)])
+        assert report["period"]["out_of_scope_min"] == 5 * 60 + 15
+
+    def _out(self, *conditions):
+        """The OUT intervals as ``(start, end, certain)`` in minutes from the first day."""
+        timeline = build_timeline(make_days(self.BLOCKS, pad="UNKNOWN"), list(conditions))
+        return [((s - timeline.start) / 60, (e - timeline.start) / 60, c) for s, e, c in timeline.out_of_scope]
+
+    def test_a_begin_while_the_card_is_out_stops_at_the_insertion(self):
+        # The card is out from 16:15 to 06:00.
+        begin = condition(self._at(1, 22), OUT_BEGIN)
+        assert self._out(begin) == [(self._at(1, 22), self._at(2, 6), False)]
+        assert self._out(begin, condition(self._at(2, 12), OUT_END)) == [
+            (self._at(1, 22), self._at(2, 6), False), (self._at(2, 6), self._at(2, 12), False)]
+        assert self._out(begin, condition(self._at(2, 6), OUT_END)) == [(self._at(1, 22), self._at(2, 6), True)]
+
+    @pytest.mark.parametrize("end", [5 * 60 + 59.5, 6 * 60, 6 * 60 + 0.5])
+    def test_an_end_written_as_the_card_goes_in_reaches_only_back_to_the_withdrawal(self, end):
+        assert self._out(condition(self._at(2, 0) + end, OUT_END)) == [
+            (self._at(1, 16, 15), self._at(2, 0) + end, False)]
+
+    def test_an_end_written_as_the_card_leaves_reaches_back_to_the_insertion(self):
+        assert self._out(condition(self._at(1, 16, 15), OUT_END)) == [
+            (self._at(1, 6), self._at(1, 16, 15), False)]
+
+    @pytest.mark.parametrize("begin, change", [((1, 5, 59), (1, 6)), ((1, 16, 14), (1, 16, 15))])
+    def test_a_begin_in_the_minute_before_a_change_stops_at_it(self, begin, change):
+        assert self._out(condition(self._at(*begin), OUT_BEGIN)) == [
+            (self._at(*begin), self._at(*change), False)]
+
+    def test_the_second_half_of_a_broken_pair_starts_where_the_card_last_moved(self):
+        pair = (condition(self._at(1, 16), OUT_BEGIN), condition(self._at(1, 16, 17), OUT_END))
+        assert self._out(*pair) == [(self._at(1, 16), self._at(1, 16, 15), False),
+                                    (self._at(1, 16, 15), self._at(1, 16, 17), False)]
+        # Ended as the card goes back in: it still cannot reach back before the first half.
+        pair = (condition(self._at(1, 16), OUT_BEGIN), condition(self._at(2, 6), OUT_END))
+        assert self._out(*pair) == [(self._at(1, 16), self._at(1, 16, 15), False),
+                                    (self._at(1, 16, 15), self._at(2, 6), False)]
+
+    def test_a_pair_entirely_while_the_card_is_out_is_left_alone(self):
+        pair = (condition(self._at(1, 16, 20), OUT_BEGIN), condition(self._at(1, 17), OUT_END))
+        assert self._out(*pair) == [(self._at(1, 16, 20), self._at(1, 17), True)]
+
+    def test_a_begin_just_after_the_insertion_opens_a_condition_of_its_own(self):
+        # The first Begin was entered as the card left; its End is not on record.
+        begins = (condition(self._at(1, 16, 15) + 0.5, OUT_BEGIN), condition(self._at(2, 6) + 0.5, OUT_BEGIN))
+        assert self._out(*begins) == [(self._at(1, 16, 15) + 0.5, self._at(2, 6), False),
+                                      (self._at(2, 6) + 0.5, self._at(2, 16, 15), False)]
+
+    def test_a_missing_day_counts_as_a_withdrawal(self):
+        days = make_days([("DRIVE", 60)]) + make_days([("DRIVE", 60)], start=MONDAY + timedelta(days=3))
+        timeline = build_timeline(days, [condition(30, OUT_BEGIN)])
+        assert timeline.out_of_scope == ((timeline.start + 30 * 60, timeline.start + 86400, False),)
+
+
 class TestFerryTrain:
     # Duty 06:00 → 15:45, rest 5h30, 30 min of driving (leaving the ferry) at 21:15,
     # rest 6 h to 03:45, next duty: no 9 h rest within 24 h unless art. 9(1) applies.
@@ -787,6 +898,45 @@ class TestConditionIntervals:
     def test_bad_records_are_ignored(self):
         out, crossings = self._intervals([{"timestamp": "garbage", "type_code": 1}, {"type_code": 9}, "x"])
         assert (out, crossings) == ((), ())
+
+
+# ── Long runs of days without a record ───────────────────────────────────────
+class TestLongGaps:
+    #: Five days of 11 h of driving: each breaks art. 6(1).
+    WEEK = [("DRIVE", 270), ("REST", 45), ("DRIVE", 270), ("REST", 45), ("DRIVE", 120), ("REST", 690)] * 5
+
+    def _days(self, missing):
+        """Two such weeks with ``missing`` days without a record between them."""
+        return make_days(self.WEEK) + make_days(self.WEEK, start=MONDAY + timedelta(days=5 + missing))
+
+    def test_years_apart_the_days_between_are_left_out_and_said_so(self):
+        report = analyse_days(self._days(3 * 365))
+        (gap,) = report["not_analysed"]
+        assert (gap["start"], gap["end"], gap["reason"]) == ("2024-02-03T00:00Z", "2026-12-08T00:00Z", "no_records")
+        assert "1095 days" in gap["explanation"]
+        assert "art. 8(4)) are counted afresh" in gap["explanation"]
+        assert len(findings(report, RULE_DAILY_DRIVING, STATUS_INFRINGEMENT)) == 10
+        assert report["summary"]["indeterminate"] < 20
+        assert not [f for f in report["findings"] if gap["start"] < f["start"] < gap["end"]]
+        assert any(line.startswith(f"Not analysed (UTC): {gap['start']} to {gap['end']}.")
+                   for line in format_report(report))
+
+    def test_one_wrong_date_does_not_fill_the_report(self):
+        days = make_days(self.WEEK) + make_days([("DRIVE", 60)], start=date(2027, 5, 3))
+        report = analyse_days(days)
+        assert len(report["not_analysed"]) == 1
+        assert len(report["findings"]) < 20
+
+    def test_infringements_on_both_sides_are_those_of_each_stretch_alone(self):
+        def infringements(days):
+            return [(f["rule"], f["start"], f["end"])
+                    for f in findings(analyse_days(days), status=STATUS_INFRINGEMENT)]
+        later = make_days(self.WEEK, start=MONDAY + timedelta(days=5 + 400))
+        assert infringements(self._days(400)) == infringements(make_days(self.WEEK)) + infringements(later)
+
+    def test_a_gap_of_eight_weeks_is_still_analysed(self):
+        assert "not_analysed" not in analyse_days(self._days(r561.LONG_GAP_DAYS))
+        assert "not_analysed" in analyse_days(self._days(r561.LONG_GAP_DAYS + 1))
 
 
 # ── Report shape ─────────────────────────────────────────────────────────────
