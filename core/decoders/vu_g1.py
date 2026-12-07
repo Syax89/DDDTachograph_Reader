@@ -907,8 +907,26 @@ def _parse_trep_02_activities(data, results):
     except (struct.error, IndexError, ValueError) as exc:
         _log.debug("TREP 02 activities parse failed: %s", exc)
 
+def trep02_declared_changes(body):
+    """``noOfActivityChanges`` as the header of a TREP 02 *body* declares it.
+
+    *body* may be cut by the end of the file: the count is returned whenever its
+    two bytes are present (after the date, the odometer and every inserted-card
+    record), ``None`` when the cut falls before it. The count-clamped prefix of
+    :func:`_complete_prefix_body` rewrites this field to what fits, so a cut day
+    is given the header's value through this function (Annex 1B §2.2.6.2).
+    """
+    if len(body) < 9:
+        return None
+    n_iw = struct.unpack(">H", body[7:9])[0]
+    pos = 9 + n_iw * 129
+    if pos + 2 > len(body):
+        return None
+    return struct.unpack(">H", body[pos:pos + 2])[0]
+
+
 def _parse_trep_02_g1_structured(data, results, message_offset=None,
-                                partial=False):
+                                partial=False, declared_changes=None):
     """Parse a G1 TREP 02 (Activities) message — Annex 1B §2.2.6.2:
 
       dateOfDay(4, TimeReal) + odometerValueMidnight(3) +
@@ -931,6 +949,12 @@ def _parse_trep_02_g1_structured(data, results, message_offset=None,
     Validated against real G1 VU downloads (one message per downloaded day,
     each followed by its 128-byte RSA signature). Returns True when the
     structure validates; the caller falls back to the heuristic otherwise.
+
+    ``declared_changes`` (with ``partial``): the header's ``noOfActivityChanges``
+    when *data* is a count-clamped prefix whose count field was rewritten to the
+    complete changes (:func:`trep02_declared_changes` of the uncut body). A day
+    whose header declared more changes than the prefix holds is flagged as cut
+    and reports the header's count, never the clamped one.
     """
     identity = _body_identity(data, message_offset)
     try:
@@ -1056,6 +1080,10 @@ def _parse_trep_02_g1_structured(data, results, message_offset=None,
         n_ch = declared_n_ch
         pos += 2
         changes_cut = False
+        if partial and declared_changes is not None and declared_changes > declared_n_ch:
+            # a clamped prefix: its count is what fits, the header said more
+            declared_n_ch = declared_changes
+            changes_cut = True
         if pos + n_ch * 2 + 1 > len(data):
             if not partial:
                 return False
