@@ -108,6 +108,14 @@
 
 ### Fixed
 
+- **Declared change count of a cut generation-1 day.** When a vehicle-unit
+  download ends inside the activity-change list of a day, the day reported as
+  "declared" the number of complete changes (for example 48) instead of the
+  number its header declares (62). The walker reads the cut message through a
+  prefix whose count is reduced to what fits; the day now takes the declared
+  count from the uncut header (Annex 1B 2.2.6.2, noOfActivityChanges). Intact
+  files are unchanged.
+
 - **Issuer and role at each link of a certificate chain (F04).** A
   certificate must name the authority that verifies it (its CAR equals the
   issuer's CHR, Annex IC Appendix 11 CSM_138) and state the role it is used
