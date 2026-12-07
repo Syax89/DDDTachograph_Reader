@@ -3127,3 +3127,12 @@ msgstr "Rădăcini de test, nu ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} fără înregistrări (card neintrodus sau zile lipsă). Dacă acest timp este considerat repaus sau lipsă de repaus, rezultă mai mult de trei repausuri zilnice reduse între două repausuri săptămânale; dacă se consideră că a cuprins o activitate scurtă, repausurile zilnice cad altfel și nu sunt mai mult de trei. Datele de pe card nu permit stabilirea acestui lucru: verificați cu alte dovezi (de exemplu, o introducere manuală sau declarația conducătorului auto)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Neanalizat (UTC): {start} → {end}."
+
+msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "În această perioadă nu este înregistrată nicio zi, deci nimic din ea nu este evaluat; repausurile zilnice reduse (art. 8 alin. (4)) se numără din nou după ea. O dată greșită în fișier poate lăsa și ea un astfel de gol."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Această perioadă este exclusă din analiză."

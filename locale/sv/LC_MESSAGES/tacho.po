@@ -3125,3 +3125,12 @@ msgstr "Teströtter, inte ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} utan registreringar (kortet inte isatt, eller dagar saknas). Läst som vila, eller som ingen vila, ger tiden fler än tre reducerade dygnsvilor mellan två veckovilor; läst med en kort aktivitet inuti faller dygnsvilorna annorlunda och blir inte fler än tre. Kortets data kan inte avgöra detta: kontrollera med andra underlag (till exempel en manuell inmatning eller förarens uppgifter)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Inte analyserat (UTC): {start} → {end}."
+
+msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Ingen dag är registrerad under denna period, så inget i den bedöms; reducerade dygnsvilor (art. 8.4) räknas om från början efter den. Ett felaktigt datum i filen kan också ge en sådan lucka."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Denna period är utesluten ur analysen."

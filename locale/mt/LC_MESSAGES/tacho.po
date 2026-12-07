@@ -3129,3 +3129,12 @@ msgstr "Għeruq tat-test, mhux ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix imdaħħla, jew ġranet nieqsa). Jekk dan il-ħin jinqara bħala mistrieħ, jew bħala l-ebda mistrieħ, jagħti aktar minn tliet perijodi ta' mistrieħ imnaqqas ta' kuljum bejn żewġ perijodi ta' mistrieħ ta' kull ġimgħa; jekk jinqara b'attività qasira fih, il-perijodi ta' mistrieħ ta' kuljum jaqgħu b'mod differenti u ma jkunux aktar minn tlieta. Id-dejta tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Mhux analizzat (UTC): {start} → {end}."
+
+msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "F'dan il-perjodu ma hu rreġistrat l-ebda jum, għalhekk xejn fih ma jiġi vvalutat; il-mistrieħ imnaqqas ta' kuljum (Art. 8(4)) jerġa' jingħadd mill-ġdid wara. Data ħażina fil-fajl tista' wkoll tħalli vojt bħal dan."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Dan il-perjodu huwa eskluż mill-analiżi."

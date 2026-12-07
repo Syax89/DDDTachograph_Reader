@@ -3125,3 +3125,12 @@ msgstr "Tesztgyökerek, nem ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} rögzítés nélkül (a kártya nem volt behelyezve, vagy napok hiányoznak). Ha ezt az időt pihenőnek vagy pihenő hiányának tekintjük, két heti pihenő között háromnál több csökkentett napi pihenő adódik; ha úgy tekintjük, hogy rövid tevékenység volt benne, a napi pihenők másként esnek, és nincs belőlük háromnál több. A kártyaadatok alapján ez nem dönthető el: ellenőrizze más bizonyítékkal (például kézi bejegyzéssel vagy a járművezető nyilatkozatával)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Nem elemzett (UTC): {start} → {end}."
+
+msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Ebben a szakaszban egyetlen nap sincs rögzítve, ezért semmit sem értékelünk benne; a csökkentett napi pihenőket (8. cikk (4) bek.) utána újra kezdve számoljuk. Ilyen hézagot a fájlban lévő hibás dátum is okozhat."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Ez a szakasz kimarad az elemzésből."

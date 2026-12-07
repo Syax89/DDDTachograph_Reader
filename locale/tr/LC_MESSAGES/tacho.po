@@ -3125,3 +3125,12 @@ msgstr "Test kökleri, ERCA değil"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Bu süre dinlenme ya da dinlenme olmadığı şeklinde okunursa, iki haftalık dinlenme arasında üçten fazla kısaltılmış günlük dinlenme çıkar; içinde kısa bir faaliyet olduğu kabul edilirse, günlük dinlenmeler farklı dağılır ve üçü geçmez. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Analiz edilmedi (UTC): {start} → {end}."
+
+msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Bu aralıkta hiçbir gün kayıtlı değil, bu yüzden içindeki hiçbir şey değerlendirilmez; kısaltılmış günlük dinlenmeler (md. 8/4) bu aralıktan sonra yeniden sayılır. Dosyadaki yanlış bir tarih de böyle bir boşluk bırakabilir."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Bu aralık analizin dışında bırakılır."

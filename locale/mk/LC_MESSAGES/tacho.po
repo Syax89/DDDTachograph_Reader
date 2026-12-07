@@ -3125,3 +3125,12 @@ msgstr "Пробни корени, не ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} без записи (картичката не е вметната или недостасуваат денови). Ако ова време се смета за одмор или за отсуство на одмор, се добиваат повеќе од три скратени дневни одмори меѓу два неделни одмори; ако се смета дека во него имало кратка активност, дневните одмори се распределуваат поинаку и ги нема повеќе од три. Податоците од картичката не можат да го утврдат тоа: проверете со други докази (на пример рачен запис или изјава на возачот)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Не е анализирано (UTC): {start} → {end}."
+
+msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Во овој период не е запишан ниту еден ден, па ништо во него не се оценува; скратените дневни одмори (чл. 8 ст. 4) се бројат одново по него. Ваква празнина може да остави и погрешен датум во датотеката."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Овој период е исклучен од анализата."
