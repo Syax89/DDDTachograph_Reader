@@ -35,6 +35,7 @@
 - Decoding a very large or unusually packed file now stops at a set limit and the file is shown as partial, with the reason (a 32 MB vehicle-unit test file that took 740–810 MB now stays under 300 MB).
 - A driver-card file cut in the middle of a record is reported as cut short, and the complete records before the cut are still shown.
 - The card chip identification (EF_ICC) is read at the right offsets.
+- A single out-of-scope record no longer hides infringements for months, and the middle of a gap of more than 56 days without records is left out and stated in the command-line report.
 
 **Packages**
 - Every package carries the licences of the project and of the third-party components. Packages no longer include the GPL-licensed readline library.
