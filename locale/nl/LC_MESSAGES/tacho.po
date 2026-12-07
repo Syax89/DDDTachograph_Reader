@@ -3009,6 +3009,12 @@ msgstr "De tijdzone die de vorige keer is opgeslagen, ‘{name}’, is op deze c
 msgid "Weeks counted in {zone}."
 msgstr "Weken geteld in {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Weken geteld in {zone}. De datums van weekresultaten zijn die van die week; andere datums en tijden zijn in UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} u"
 

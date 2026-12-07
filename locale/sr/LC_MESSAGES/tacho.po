@@ -3011,6 +3011,12 @@ msgstr "Временска зона сачувана прошли пут, „{na
 msgid "Weeks counted in {zone}."
 msgstr "Недеље рачунате у {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Недеље рачунате у {zone}. Датуми недељних резултата су датуми те недеље; остали датуми и времена су у UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} ч"
 

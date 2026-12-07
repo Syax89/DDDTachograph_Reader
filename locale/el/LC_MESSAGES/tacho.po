@@ -3009,6 +3009,12 @@ msgstr "Η ζώνη ώρας που αποθηκεύτηκε την τελευτ
 msgid "Weeks counted in {zone}."
 msgstr "Εβδομάδες μετρημένες σε {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Εβδομάδες μετρημένες σε {zone}. Οι ημερομηνίες των εβδομαδιαίων αποτελεσμάτων είναι αυτές της εν λόγω εβδομάδας· οι άλλες ημερομηνίες και ώρες είναι σε UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} ώρ."
 

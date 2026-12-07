@@ -3013,6 +3013,12 @@ msgstr "Časovni pas, shranjen nazadnje, »{name}«, na tem računalniku ni znan
 msgid "Weeks counted in {zone}."
 msgstr "Tedni šteti v {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Tedni šteti v {zone}. Datumi tedenskih rezultatov so datumi tistega tedna; drugi datumi in časi so v UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

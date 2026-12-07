@@ -3009,6 +3009,12 @@ msgstr "Tímabeltið sem var vistað síðast, „{name}“, er ekki þekkt á �
 msgid "Weeks counted in {zone}."
 msgstr "Vikur taldar á {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Vikur taldar á {zone}. Dagsetningar vikulegra niðurstaðna eru dagsetningar þeirrar viku; aðrar dagsetningar og tímar eru í UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} klst."
 

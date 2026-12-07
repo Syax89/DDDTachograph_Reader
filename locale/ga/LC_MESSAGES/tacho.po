@@ -3015,6 +3015,12 @@ msgstr "Níl aithne ar an ríomhaire seo ar an gcrios ama a sábháladh an uair 
 msgid "Weeks counted in {zone}."
 msgstr "Seachtainí comhairthe in {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Seachtainí comhairthe in {zone}. Is iad dátaí na seachtaine sin dátaí na dtorthaí seachtainiúla; tá na dátaí agus na hamanna eile in UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 
