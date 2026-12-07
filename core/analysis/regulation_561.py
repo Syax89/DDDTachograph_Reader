@@ -286,7 +286,8 @@ NOT_MODELLED = (
     "zone chosen for the analysis (UTC, the time the tachograph records, unless "
     "changed). The Regulation does not state a time zone, and the program does "
     "not know which one a check uses: results near the start or end of a week "
-    "may differ.",
+    "may differ. The tachograph's own calculations use UTC weeks (Annex IC of "
+    "Regulation (EU) 2016/799).",
     "Seriousness of infringements (Regulation (EU) 2016/403) and penalties: "
     "findings are not classified and no penalty is indicated.",
 )

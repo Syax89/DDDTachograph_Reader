@@ -308,7 +308,8 @@ N14_IT = ("Le settimane vanno dal lunedì alle 00:00 alla domenica alle 24:00 ne
           "scelto per l'analisi (UTC, l'ora registrata dal tachigrafo, se non cambiato). "
           "Il Regolamento non indica un fuso e il programma non sa quale usi un "
           "controllo: i risultati vicini all'inizio o alla fine di una settimana "
-          "possono cambiare.")
+          "possono cambiare. I calcoli interni del tachigrafo usano settimane UTC "
+          "(allegato IC del Reg. (UE) 2016/799).")
 
 
 def _n14():

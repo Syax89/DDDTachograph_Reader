@@ -2785,8 +2785,8 @@ msgstr "De analyseras inte: deras data hör till ett fordon och dess kortplatser
 msgid "Week and time zone."
 msgstr "Vecka och tidszon."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Veckor löper från måndag 00:00 till söndag 24:00 i den tidszon som valts för analysen (UTC, den tid som färdskrivaren registrerar, om den inte har ändrats). Förordningen anger ingen tidszon, och programmet vet inte vilken en kontroll använder: resultat nära början eller slutet av en vecka kan skilja sig."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Veckor löper från måndag 00:00 till söndag 24:00 i den tidszon som valts för analysen (UTC, den tid som färdskrivaren registrerar, om den inte har ändrats). Förordningen anger ingen tidszon, och programmet vet inte vilken en kontroll använder: resultat nära början eller slutet av en vecka kan skilja sig. Färdskrivarens egna beräkningar använder UTC-veckor (bilaga IC till förordning (EU) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Allvarlighetsgrad och sanktioner."
