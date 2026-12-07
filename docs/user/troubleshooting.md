@@ -8,7 +8,7 @@
 
 **Possible causes and fixes**:
 
-1. **The file is not a tachograph download**: The reader expects the raw binary download from a card or vehicle unit. Files with other extensions such as `.esm`, `.tgd`, `.c1b`, and `.v1b` are usually the *same* EU download under a different name — open them via **All Files** in the dialog (or rename to `.ddd`). See the [FAQ](faq.md) for the one exception (`.esm` files that wrap or compress the payload).
+1. **The file is not a tachograph download**: The reader expects the raw binary download from a card or vehicle unit. A file with no tachograph data at all (for example a PDF or a photo renamed `.ddd`) is refused with **File not recognised**; it is not added to Recent files, and the file already open stays open. Files with other extensions such as `.esm`, `.tgd`, `.c1b`, and `.v1b` are usually the *same* EU download under a different name — open them via **All Files** in the dialog (or rename to `.ddd`). See the [FAQ](faq.md) for the one exception (`.esm` files that wrap or compress the payload).
 2. **File is corrupted or partial**: For VU downloads the reader reports TREP completeness and, when data is genuinely missing, shows a **CORRUPTED / PARTIAL FILE** page with what could be recovered. If the whole file fails at the first bytes, try downloading it again from the tachograph or card reader.
 3. **Unsupported generation**: If the file uses a future tachograph standard not yet implemented, the parser reports unparsed blocks, tracked as gap ranges in the **Raw / Unparsed Data** section.
 
