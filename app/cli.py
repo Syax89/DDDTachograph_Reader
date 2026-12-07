@@ -11,6 +11,7 @@ import logging
 from datetime import datetime
 
 from core.utils.encoding import BytesEncoder
+from core.utils.safe_output import atomic_target
 from core.utils.version import __version__
 from core.utils.activity_stats import is_card_result, compute_activity_totals, recorded_until_seconds
 
@@ -272,8 +273,9 @@ def _process_file(args, path, batch=False):
     if args.json:
         json_path = resolve_path(args.json, "json")
         try:
-            with open(json_path, 'w', encoding='utf-8') as f:
-                json.dump(json_result, f, indent=2, ensure_ascii=False, cls=BytesEncoder)
+            with atomic_target(json_path) as temp:
+                with open(temp, 'w', encoding='utf-8') as f:
+                    json.dump(json_result, f, indent=2, ensure_ascii=False, cls=BytesEncoder)
             generated.append(("JSON", json_path))
         except Exception as e:
             export_failed = True

@@ -40,6 +40,7 @@ from datetime import date, datetime, timedelta
 from core.analysis.regulation_561 import FINDING_NOTICE
 from core.utils.activity_stats import compute_activity_totals, recorded_until_seconds
 from core.utils.legal_notice import LABEL_NOTICE, LEGAL_NOTICE
+from core.utils.safe_output import atomic_target, spreadsheet_text
 
 COLUMNS = (
     ("entity_type", "Type"),
@@ -266,39 +267,47 @@ def write_period_report(rows: list[dict], path: str, week_timezone: str = "UTC")
     The data come first, header in the first row, one row per entity and
     month, exactly as before; the :data:`NOTES` follow them (see the module
     docstring), also when there is no row.
+
+    Every cell goes through :func:`spreadsheet_text`: a name or an identifier
+    comes from the file and can open with ``=`` or carry a control byte. The
+    file is written under a temporary name and moved into place only when it
+    is complete, so a failure never leaves a truncated report.
     """
-    if path.lower().endswith(".xlsx"):
-        from openpyxl import Workbook
-        from openpyxl.comments import Comment
-        book = Workbook()
-        sheet = book.active
-        sheet.title = "Period report"
-        sheet.append([label for _key, label in COLUMNS])
-        for r in rows:
-            sheet.append([r[key] for key, _label in COLUMNS])
-        sheet.freeze_panes = "A2"
-        for column, (key, _label) in enumerate(COLUMNS, start=1):
-            if key in ("infringements_561", "indeterminate_561"):
-                sheet.cell(row=1, column=column).comment = Comment(
-                    f"{LABEL_561}: {_notes(week_timezone)[0][1]}", "DDD Tachograph Reader")
-        notes = book.create_sheet("Notes")
-        for label, text in _notes(week_timezone):
-            notes.append([label, text])
-        notes.column_dimensions["A"].width = 16
-        notes.column_dimensions["B"].width = 120
-        book.save(path)
-        return
+    with atomic_target(path) as temp:
+        if path.lower().endswith(".xlsx"):
+            _write_xlsx(rows, temp, week_timezone)
+        else:
+            _write_csv(rows, temp, week_timezone)
+
+
+def _write_xlsx(rows: list[dict], path: str, week_timezone: str) -> None:
+    from openpyxl import Workbook
+    from openpyxl.comments import Comment
+    book = Workbook()
+    sheet = book.active
+    sheet.title = "Period report"
+    sheet.append([label for _key, label in COLUMNS])
+    for r in rows:
+        sheet.append([spreadsheet_text(r[key]) for key, _label in COLUMNS])
+    sheet.freeze_panes = "A2"
+    for column, (key, _label) in enumerate(COLUMNS, start=1):
+        if key in ("infringements_561", "indeterminate_561"):
+            sheet.cell(row=1, column=column).comment = Comment(
+                f"{LABEL_561}: {_notes(week_timezone)[0][1]}", "DDD Tachograph Reader")
+    notes = book.create_sheet("Notes")
+    for label, text in _notes(week_timezone):
+        notes.append([spreadsheet_text(label), spreadsheet_text(text)])
+    notes.column_dimensions["A"].width = 16
+    notes.column_dimensions["B"].width = 120
+    book.save(path)
+
+
+def _write_csv(rows: list[dict], path: str, week_timezone: str) -> None:
     with open(path, "w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.writer(handle, delimiter=";")
         writer.writerow([label for _key, label in COLUMNS])
         for r in rows:
-            writer.writerow([_csv_safe(r[key]) for key, _label in COLUMNS])
+            writer.writerow([spreadsheet_text(r[key]) for key, _label in COLUMNS])
         writer.writerow([])
         for label, text in _notes(week_timezone):
-            writer.writerow([_csv_safe(label), _csv_safe(text)])
-
-
-def _csv_safe(value):
-    # Same guard as the other CSV exports: a cell must never start a formula.
-    text = str(value)
-    return "'" + text if text[:1] in ("=", "+", "-", "@") else value
+            writer.writerow([spreadsheet_text(label), spreadsheet_text(text)])
