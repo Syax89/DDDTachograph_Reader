@@ -1134,6 +1134,12 @@ class DeterministicParser:
                 self.parser.card_cert_sign_seen = True
                 if is_g1_form:
                     self.parser.card_cert_g1 = payload
+            elif tag == 0xC109 and not self.is_vu and dtype == 0x02:
+                # Link_Certificate of the generation-2 DF (TCS_152): stored
+                # without an EF signature and not part of the card's chain. Kept
+                # so the engine can check it and say so (audit 2026-12-07 B1).
+                if getattr(self.parser, "link_cert_raw", None) is None:
+                    self.parser.link_cert_raw = payload
             elif tag == 0xC100:
                 # In the generation-1 DF, C100 is the card certificate: the
                 # 194-byte G1 form, whose leading byte is the first byte of an
