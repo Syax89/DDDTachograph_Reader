@@ -406,20 +406,28 @@ def iter_g1_vu_messages(data):
 _TREP_HANDLERS = {0x01, 0x02, 0x03, 0x04, 0x05}
 
 
-def _decode_clamped(trep, body, results, message_offset=None):
-    """Decode a count-clamped body with the TREP's own handler (normative path)."""
+def _decode_clamped(trep, body, results, message_offset=None, original=None):
+    """Decode a count-clamped body with the TREP's own handler (normative path).
+
+    *original* is the cut body the prefix was clamped from: a TREP 02 day takes
+    its declared change count from it, not from the clamped header.
+    """
     from core.decoders.vu_g1 import (
         _parse_trep_02_g1_structured, _parse_trep_03_structured,
-        _parse_trep_04_speed, _parse_trep_05_technical, parse_g1_vu_overview)
+        _parse_trep_04_speed, _parse_trep_05_technical, parse_g1_vu_overview,
+        trep02_declared_changes)
     if trep == 0x01:
         parse_g1_vu_overview(body, results, message_offset=message_offset)
     elif trep == 0x02:
         # ``partial``: the body holds the COMPLETE leading sections of a cut
         # message, so the handler decodes those and tolerates the absent trailing
         # ones instead of rejecting the whole body.
+        declared = (trep02_declared_changes(original)
+                    if original is not None else None)
         if not _parse_trep_02_g1_structured(body, results,
                                            message_offset=message_offset,
-                                           partial=True):
+                                           partial=True,
+                                           declared_changes=declared):
             raise ValueError("clamped TREP 02 did not validate")
     elif trep == 0x03:
         if not _parse_trep_03_structured(body, results,
@@ -645,7 +653,12 @@ def walk_g1_vu(data, results):
             if prefix and prefix[1] > 0:
                 clamped, consumed = prefix
                 try:
-                    if msg["trep"] in (0x01, 0x02, 0x03, 0x05):
+                    if msg["trep"] == 0x02:
+                        # the same partial read as a zone cut at the tail: the
+                        # day keeps the change count its uncut header declares
+                        _decode_clamped(0x02, clamped, results, msg["pos"],
+                                        original=body)
+                    elif msg["trep"] in (0x01, 0x03, 0x05):
                         handler(clamped, results, message_offset=msg["pos"])
                     else:
                         handler(clamped, results)
@@ -718,7 +731,8 @@ def walk_g1_vu(data, results):
                 try:
                     before_keys = set(((results.get("metadata") or {})
                                        .get("heuristic_fields") or {}))
-                    _decode_clamped(trep, clamped, results, start)
+                    _decode_clamped(trep, clamped, results, start,
+                                    original=data[start + 2:end])
                     # The path must name the route that produced THIS unit's
                     # records: TREP 03/05 fall back to their internal heuristic
                     # when the clamped body still does not fit the layout, and a
