@@ -3127,3 +3127,12 @@ msgstr "Testa saknes, nevis ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} bez ierakstiem (karte nav ievietota vai trūkst dienu). Ja šo laiku uzskata par atpūtu vai par atpūtas neesamību, starp divām iknedēļas atpūtām sanāk vairāk nekā trīs saīsinātas ikdienas atpūtas; ja uzskata, ka tā laikā bija īsa darbība, ikdienas atpūtas izkārtojas citādi un to nav vairāk par trim. Kartes dati to nevar noteikt: pārbaudiet ar citiem pierādījumiem (piemēram, manuālu ierakstu vai vadītāja paskaidrojumu)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Nav analizēts (UTC): {start} → {end}."
+
+msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Šajā posmā nav reģistrēta neviena diena, tāpēc nekas tajā netiek vērtēts; saīsināto ikdienas atpūtu (8. panta 4. punkts) pēc tā skaita no jauna. Šādu robu var atstāt arī nepareizs datums failā."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Šis posms nav iekļauts analīzē."
