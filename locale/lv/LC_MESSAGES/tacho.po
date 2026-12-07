@@ -2746,7 +2746,7 @@ msgid "Ferry and train."
 msgstr "Prāmis un vilciens."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Piekļuve guļamvagonam, guļasvietai vai kušetei un nosacījumi regulārajam iknedēļas atpūtas laikposmam prāmī vai vilcienā netiek reģistrēti. Atpūtas laikposmi ap reģistrētu šķērsošanu tiek vērtēti gan ņemot vērā atļautās pārtraukšanas (ne vairāk kā divas, kopā 1 h), gan neņemot tās vērā."
+msgstr "Piekļuve guļamvagonam, guļasvietai vai kušetei un nosacījumi regulārajam iknedēļas atpūtas laikposmam prāmī vai vilcienā netiek reģistrēti. Atpūtas laikposmi ap reģistrētu šķērsošanu tiek vērtēti gan ņemot vērā atļautos pārtraukumus (ne vairāk kā divus, kopā 1 h), gan neņemot tos vērā."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Brauciens, lai pārņemtu transportlīdzekli."
