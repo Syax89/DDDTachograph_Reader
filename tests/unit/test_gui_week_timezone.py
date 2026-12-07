@@ -78,14 +78,18 @@ def test_the_texts_are_the_agreed_ones():
                               "can differ.")
     weekly = [{"rule": r561.RULE_WEEKLY_DRIVING}]
     assert reg.zone_line(weekly, "UTC") == "Weeks counted in UTC."
-    assert reg.zone_line(weekly, "Europe/Rome") == "Weeks counted in Europe/Rome."
+    assert reg.zone_line(weekly, "Europe/Rome") == (
+        "Weeks counted in Europe/Rome. The dates of weekly results are those of that "
+        "week; other dates and times are in UTC.")
     assert reg.zone_line([{"rule": r561.RULE_DAILY_REST}], "UTC") is None
     i18n.install("it")
     try:
         assert reg.zone_label() == "Settimane in:"
         assert reg.zone_names()[0] == "UTC (ora del tachigrafo)"
         assert reg.zone_tip() == TIP_IT
-        assert reg.zone_line(weekly, "Europe/Rome") == "Settimane contate in Europe/Rome."
+        assert reg.zone_line(weekly, "Europe/Rome") == (
+            "Settimane contate in Europe/Rome. Le date dei risultati settimanali sono "
+            "quelle di tale settimana; le altre date e gli orari sono in UTC.")
     finally:
         i18n.install("en")
 
@@ -164,6 +168,30 @@ def test_the_explanation_says_which_zone_counted_the_weeks(explorer):  # noqa: F
     _wait(explorer, lambda: _ready(explorer, "Europe/Rome"))
     _select(explorer, _weekly_row(explorer))
     assert "Weeks counted in Europe/Rome." in _panel_text(explorer)
+
+
+def test_the_weekly_results_are_dated_with_the_week_of_the_zone(explorer):  # noqa: F811
+    """F05 §7: the heading gives the week of Rome; the row stays the UTC one."""
+    _open_daily(explorer, _card(LONG_WEEKS))
+    utc_row = _weekly_row(explorer)
+    _select(explorer, utc_row)
+    assert "(Europe/Rome)" not in _panel_text(explorer)
+    _choose(explorer, "Europe/Rome")
+    _wait(explorer, lambda: _ready(explorer, "Europe/Rome"))
+    report = explorer._regulation["reports"][None]
+    weekly = [f for f in report["findings"] if f["rule"] in reg.WHOLE_WEEK_RULES]
+    others = [f for f in report["findings"] if f["rule"] not in reg.WHOLE_WEEK_RULES]
+    assert weekly and all("local_start" in f for f in weekly)
+    row = _weekly_row(explorer)
+    assert row == utc_row                     # placed by its UTC end, as before
+    _select(explorer, row)
+    text = _panel_text(explorer)
+    first = next(f for f in weekly if f["rule"] == r561.RULE_WEEKLY_DRIVING)
+    assert reg.panel_title(first, "Europe/Rome") in text
+    assert reg.period_text(first, "Europe/Rome").endswith("(Europe/Rome)")
+    assert reg.zone_line([first], "Europe/Rome") in text
+    for finding in others:
+        assert "(Europe/Rome)" not in reg.panel_title(finding, "Europe/Rome")
 
 
 def test_a_name_that_is_no_zone_changes_nothing_and_says_why(explorer, monkeypatch):  # noqa: F811

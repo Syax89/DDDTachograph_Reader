@@ -2789,8 +2789,8 @@ msgstr "Ne analizirajo se: njihovi podatki pripadajo vozilu in njegovim režam z
 msgid "Week and time zone."
 msgstr "Teden in časovni pas."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Tedni trajajo od ponedeljka 00:00 do nedelje 24:00 v časovnem pasu, izbranem za analizo (UTC, tj. čas, ki ga beleži tahograf, če ni spremenjen). Uredba ne določa časovnega pasu, program pa ne ve, kateri pas uporablja nadzor: rezultati blizu začetka ali konca tedna se lahko razlikujejo."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Tedni trajajo od ponedeljka 00:00 do nedelje 24:00 v časovnem pasu, izbranem za analizo (UTC, tj. čas, ki ga beleži tahograf, če ni spremenjen). Uredba ne določa časovnega pasu, program pa ne ve, kateri pas uporablja nadzor: rezultati blizu začetka ali konca tedna se lahko razlikujejo. Lastni izračuni tahografa uporabljajo tedne po UTC (Priloga IC k Uredbi (EU) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Resnost in sankcije."
@@ -3012,6 +3012,12 @@ msgstr "Časovni pas, shranjen nazadnje, »{name}«, na tem računalniku ni znan
 
 msgid "Weeks counted in {zone}."
 msgstr "Tedni šteti v {zone}."
+
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Tedni šteti v {zone}. Datumi tedenskih rezultatov so datumi tistega tedna; drugi datumi in časi so v UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
 
 msgid "{hours} h"
 msgstr "{hours} h"

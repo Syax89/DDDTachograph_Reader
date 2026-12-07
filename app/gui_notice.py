@@ -222,7 +222,8 @@ def not_assessed_items():
            "for the analysis (UTC, the time the tachograph records, unless "
            "changed). The Regulation does not state a time zone, and the program "
            "does not know which one a check uses: results near the start or end "
-           "of a week may differ.")),
+           "of a week may differ. The tachograph's own calculations use UTC weeks "
+           "(Annex IC of Regulation (EU) 2016/799).")),
         (_("Severity and penalties."),
          _("Infringements are not classified by seriousness and no penalty is "
            "indicated.")),

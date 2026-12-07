@@ -2785,8 +2785,8 @@ msgstr "Þau eru ekki greind: gögn þeirra tilheyra ökutæki og kortaraufum þ
 msgid "Week and time zone."
 msgstr "Vika og tímabelti."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Vikur ná frá mánudegi kl. 00:00 til sunnudags kl. 24:00 á tímabeltinu sem valið er fyrir greininguna (UTC, tíminn sem ökuritinn skráir, nema honum sé breytt). Reglugerðin tilgreinir ekki tímabelti og forritið veit ekki hvaða tímabelti eftirlit notar: niðurstöður nálægt upphafi eða lokum viku geta verið aðrar."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Vikur ná frá mánudegi kl. 00:00 til sunnudags kl. 24:00 á tímabeltinu sem valið er fyrir greininguna (UTC, tíminn sem ökuritinn skráir, nema honum sé breytt). Reglugerðin tilgreinir ekki tímabelti og forritið veit ekki hvaða tímabelti eftirlit notar: niðurstöður nálægt upphafi eða lokum viku geta verið aðrar. Eigin útreikningar ökuritans nota vikur í UTC (viðauki I C við reglugerð (ESB) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Alvarleiki og viðurlög."
@@ -3008,6 +3008,12 @@ msgstr "Tímabeltið sem var vistað síðast, „{name}“, er ekki þekkt á �
 
 msgid "Weeks counted in {zone}."
 msgstr "Vikur taldar á {zone}."
+
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Vikur taldar á {zone}. Dagsetningar vikulegra niðurstaðna eru dagsetningar þeirrar viku; aðrar dagsetningar og tímar eru í UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
 
 msgid "{hours} h"
 msgstr "{hours} klst."

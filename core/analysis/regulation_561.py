@@ -286,7 +286,8 @@ NOT_MODELLED = (
     "zone chosen for the analysis (UTC, the time the tachograph records, unless "
     "changed). The Regulation does not state a time zone, and the program does "
     "not know which one a check uses: results near the start or end of a week "
-    "may differ.",
+    "may differ. The tachograph's own calculations use UTC weeks (Annex IC of "
+    "Regulation (EU) 2016/799).",
     "Seriousness of infringements (Regulation (EU) 2016/403) and penalties: "
     "findings are not classified and no penalty is indicated.",
 )
@@ -454,6 +455,10 @@ class _Zone:
                 if len(more) == 4:
                     return _Weeks(starts, more)
             day += timedelta(days=7)
+
+    def local_iso(self, t):
+        """Epoch seconds → ``'YYYY-MM-DDTHH:MM+HH:MM'`` in the zone (the offset in force at ``t``)."""
+        return datetime.fromtimestamp(t, tz=self._tz or timezone.utc).isoformat(timespec="minutes")
 
     def label(self, t):
         """The date of the week starting at ``t``, with the zone if it is not UTC."""
@@ -1940,12 +1945,21 @@ def _why_uncertain(raw, timeline, default):
     return " ".join(reasons) or default
 
 
-def _finding(raw, status, why, timeline, window=None):
-    """``window``: the (start, end) to count the unrecorded minutes in, if not the finding's own."""
+#: The rules whose finding spans whole weeks: its ``start`` and ``end`` are week boundaries.
+_WEEK_RULES = frozenset({RULE_WEEKLY_DRIVING, RULE_FORTNIGHTLY_DRIVING, RULE_WEEKLY_REST_TWO_WEEKS})
+
+
+def _finding(raw, status, why, timeline, window=None, zone=_UTC):
+    """``window``: the (start, end) to count the unrecorded minutes in, if not the finding's own.
+    ``zone``: when it is not UTC, a finding of a :data:`_WEEK_RULES` rule also gives its week
+    boundaries as ``local_start`` / ``local_end`` (Monday 00:00 in the zone, with the offset)."""
     article, title = RULES[raw.rule]
     lo, hi = window or (raw.start, raw.end)
     unknown_s = sum(_overlap(s, e, lo, hi) for s, e, k in timeline.segments if k == UNKNOWN)
     explanation = raw.detail if not why else f"{raw.detail} {why}"
+    local = {}
+    if not zone.is_utc and raw.rule in _WEEK_RULES:
+        local = {"local_start": zone.local_iso(raw.start), "local_end": zone.local_iso(raw.end)}
     return {
         "rule": raw.rule,
         "article": article,
@@ -1956,6 +1970,7 @@ def _finding(raw, status, why, timeline, window=None):
         "measured": raw.measured,
         "limit": raw.limit,
         "unit": raw.unit,
+        **local,
         "unrecorded_min": unknown_s // 60,
         "explanation": f"{explanation} {FINDING_NOTICE}",
         "reasons": _reason_codes(why),
@@ -1963,7 +1978,7 @@ def _finding(raw, status, why, timeline, window=None):
     }
 
 
-def _combine(timeline, favourable, unfavourable, split=None, daily_split=None):
+def _combine(timeline, favourable, unfavourable, split=None, daily_split=None, zone=_UTC):
     """One finding per failure; ``split`` is the third reading of the two-week rule,
     ``daily_split`` that of the reduced daily rests."""
     matched: set[int] = set()
@@ -1999,7 +2014,7 @@ def _combine(timeline, favourable, unfavourable, split=None, daily_split=None):
         # What decides a reduced daily rest count is the unrecorded time between the
         # weekly rests around it, not the (usually recorded) rest itself.
         window = daily_split.stretch(raw) if why == _WHY_SPLIT_DAILY_REST and daily_split is not None else None
-        out.append(_finding(raw, status, why, timeline, window))
+        out.append(_finding(raw, status, why, timeline, window, zone))
     order = list(RULES)
     out.sort(key=lambda f: (f["start"], order.index(f["rule"]), f["end"]))
     return out
@@ -2045,7 +2060,7 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None, week
     favourable, assessed = _evaluate(timeline, favourable=True, transport=transport, zone=zone)
     unfavourable, _ = _evaluate(timeline, favourable=False, transport=transport, zone=zone)
     findings = _combine(timeline, favourable, unfavourable, _SplitReading(timeline, transport, zone),
-                        _DailySplitReading(timeline, transport))
+                        _DailySplitReading(timeline, transport), zone)
     by_rule = {}
     for rule, (article, title) in RULES.items():
         by_rule[rule] = {
@@ -2121,7 +2136,9 @@ def format_report(report) -> list[str]:
     if report["findings"]:
         lines.append("")
     for finding in report["findings"]:
-        lines.append(f"[{finding['status'].upper()}] {finding['article']} {finding['start']} -> {finding['end']}")
+        start = finding.get("local_start", finding["start"])
+        end = finding.get("local_end", finding["end"])
+        lines.append(f"[{finding['status'].upper()}] {finding['article']} {start} -> {end}")
         lines.append(f"    {finding['explanation']}")
     lines += ["", "Not modelled:"]
     lines += [f"  - {item}" for item in report["not_modelled"]]

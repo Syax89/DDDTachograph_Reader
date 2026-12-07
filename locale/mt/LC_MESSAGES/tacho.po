@@ -2789,8 +2789,8 @@ msgstr "Mhumiex analizzati: id-data tagħhom tappartjeni lil vettura u lis-slots
 msgid "Week and time zone."
 msgstr "Ġimgħa u żona tal-ħin."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Il-ġimgħat imorru mit-Tnejn 00:00 sal-Ħadd 24:00 fiż-żona tal-ħin magħżula għall-analiżi (UTC, il-ħin li jirreġistra t-takografu, sakemm ma tinbidilx). Ir-Regolament ma jindikax żona tal-ħin, u l-programm ma jafx liema żona juża kontroll: ir-riżultati qrib il-bidu jew it-tmiem ta' ġimgħa jistgħu jkunu differenti."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Il-ġimgħat imorru mit-Tnejn 00:00 sal-Ħadd 24:00 fiż-żona tal-ħin magħżula għall-analiżi (UTC, il-ħin li jirreġistra t-takografu, sakemm ma tinbidilx). Ir-Regolament ma jindikax żona tal-ħin, u l-programm ma jafx liema żona juża kontroll: ir-riżultati qrib il-bidu jew it-tmiem ta' ġimgħa jistgħu jkunu differenti. Il-kalkoli proprji tat-takografu jużaw ġimgħat f'UTC (l-Anness IC tar-Regolament (UE) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Gravità u penali."
@@ -3012,6 +3012,12 @@ msgstr "Iż-żona tal-ħin issejvjata l-aħħar darba, “{name}”, mhijiex mag
 
 msgid "Weeks counted in {zone}."
 msgstr "Ġimgħat magħduda f'{zone}."
+
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Ġimgħat magħduda f'{zone}. Id-dati tar-riżultati ta' kull ġimgħa huma dawk ta' dik il-ġimgħa; id-dati u l-ħinijiet l-oħra huma f'UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
 
 msgid "{hours} h"
 msgstr "{hours} h"

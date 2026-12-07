@@ -213,7 +213,8 @@ def _add_561_counts(months: dict, days: list[dict], conditions=None, generation=
         row["infringements_561"] = 0
         row["indeterminate_561"] = 0
     for finding in report.get("findings") or []:
-        month = str(finding.get("start") or "")[:7]
+        # a week finding counts in the month its week starts in the zone of the weeks
+        month = str(finding.get("local_start") or finding.get("start") or "")[:7]
         row = months.get(month)
         if row is None:
             continue

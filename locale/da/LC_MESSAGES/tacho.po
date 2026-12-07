@@ -2785,8 +2785,8 @@ msgstr "De analyseres ikke: deres data hører til et køretøj og dets kortplads
 msgid "Week and time zone."
 msgstr "Uge og tidszone."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Uger løber fra mandag 00:00 til søndag 24:00 i den tidszone, der er valgt til analysen (UTC, den tid, takografen registrerer, medmindre den er ændret). Forordningen angiver ingen tidszone, og programmet ved ikke, hvilken en kontrol bruger: resultater nær begyndelsen eller slutningen af en uge kan afvige."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Uger løber fra mandag 00:00 til søndag 24:00 i den tidszone, der er valgt til analysen (UTC, den tid, takografen registrerer, medmindre den er ændret). Forordningen angiver ingen tidszone, og programmet ved ikke, hvilken en kontrol bruger: resultater nær begyndelsen eller slutningen af en uge kan afvige. Takografens egne beregninger bruger UTC-uger (bilag IC til forordning (EU) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Grovhed og sanktioner."
@@ -3008,6 +3008,12 @@ msgstr "Tidszonen, der blev gemt sidst, “{name}”, er ikke kendt på denne co
 
 msgid "Weeks counted in {zone}."
 msgstr "Uger talt i {zone}."
+
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Uger talt i {zone}. Datoerne for ugeresultater er datoerne for den uge; andre datoer og klokkeslæt er i UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
 
 msgid "{hours} h"
 msgstr "{hours} t"

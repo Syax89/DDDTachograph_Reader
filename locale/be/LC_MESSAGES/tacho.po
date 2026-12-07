@@ -2787,8 +2787,8 @@ msgstr "Яны не аналізуюцца: іх даныя належаць т�
 msgid "Week and time zone."
 msgstr "Тыдзень і часавы пояс."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "Тыдні доўжацца з панядзелка 00:00 да нядзелі 24:00 у часавым поясе, выбраным для аналізу (UTC — час, які запісвае тахограф, калі не зменены). Рэгламент не вызначае часавага пояса, а праграма не ведае, які пояс выкарыстоўваецца пры праверцы: вынікі каля пачатку або канца тыдня могуць адрознівацца."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "Тыдні доўжацца з панядзелка 00:00 да нядзелі 24:00 у часавым поясе, выбраным для аналізу (UTC — час, які запісвае тахограф, калі не зменены). Рэгламент не вызначае часавага пояса, а праграма не ведае, які пояс выкарыстоўваецца пры праверцы: вынікі каля пачатку або канца тыдня могуць адрознівацца. Уласныя разлікі тахографа выкарыстоўваюць тыдні па UTC (дадатак IC да Рэгламента (ЕС) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Цяжкасць і санкцыі."
@@ -3010,6 +3010,12 @@ msgstr "Часавы пояс, захаваны апошні раз, «{name}»,
 
 msgid "Weeks counted in {zone}."
 msgstr "Тыдні лічацца ў {zone}."
+
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Тыдні лічацца ў {zone}. Даты вынікаў за тыдзень — гэта даты таго тыдня; астатнія даты і час — у UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
 
 msgid "{hours} h"
 msgstr "{hours} г"
