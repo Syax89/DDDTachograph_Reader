@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 from core.utils.logger import get_logger
 from core.utils.constants import UNIX_EPOCH_2000, UNIX_EPOCH_2100
-from core.decoders.common import decode_string, get_nation
+from core.decoders.common import _decode_gnss_coord, decode_string, get_nation
 
 _log = get_logger(__name__)
 
@@ -23,20 +23,8 @@ def _u24(data, offset):
 
 
 def _coord(data, offset, maximum_degrees):
-    """Decode Annex 1C GeoCoordinates: signed int24, +/-DD(D)MM.M x10."""
-    if len(data) < offset + 3:
-        return None
-    raw = int.from_bytes(data[offset:offset + 3], "big", signed=True)
-    if raw == 0x7FFFFF:
-        return None
-    encoded = abs(raw)
-    degrees, tenths_of_minute = divmod(encoded, 1000)
-    if degrees > maximum_degrees or tenths_of_minute > 599:
-        return None
-    if degrees == maximum_degrees and tenths_of_minute:
-        return None
-    decimal = degrees + tenths_of_minute / 600.0
-    return round(-decimal if raw < 0 else decimal, 7)
+    """Decode Annex 1C GeoCoordinates with the shared decoder (``common``)."""
+    return _decode_gnss_coord(data, offset, maximum_degrees)
 
 
 def _flat_records(val, record_size, pointer=False):

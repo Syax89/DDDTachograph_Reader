@@ -32,8 +32,8 @@ from core.decoders.vu_g1 import (  # noqa: E402  (leaf: no parser import)
     TRUNCATED_CHANGES_NOTE, TRUNCATED_RECORD_NOTE)
 from core.decoders.common import (
     decode_extended_serial_number, decode_previous_vehicle_info,
-    describe_manual_input_flag, is_known_nation, odometer_km, serial_text,
-    with_serial_text)
+    describe_manual_input_flag, gnss_degrees, is_known_nation, odometer_km,
+    serial_text, with_serial_text)
 from core.utils.constants import (
     RECORD_ARRAY_MAX_RECORDS, RECORD_ARRAY_MAX_SIZE, VU_MAX_RECORD_ARRAYS,
     VU_MAX_TOTAL_RECORDS)
@@ -858,19 +858,13 @@ def decode_full_card_number_gen(data, off):
     }
 
 
-def _coord_to_deg(raw):
-    """Convert a signed GeoCoordinates value (±DDMM.M ×10) to decimal degrees."""
-    sign = -1 if raw < 0 else 1
-    v = abs(raw) / 10.0          # DDMM.M
-    deg = int(v // 100)
-    minutes = v - deg * 100
-    return round(sign * (deg + minutes / 60.0), 5)
-
-
 def decode_geo_coordinates(data, off):
     """GeoCoordinates (6 bytes): latitude(3) + longitude(3), signed int24,
-    each coded as ±DDMM.M ×10 (Annex 1C §2.76). Unknown position is encoded
-    as 0x7FFFFF (per coordinate); all-0xFF marks an empty/padded record.
+    each coded as ±DD(D)MM.M ×10 (Annex 1C §2.76). Unknown position is
+    encoded as 0x7FFFFF (per coordinate); all-0xFF marks an empty/padded
+    record. The degrees come from ``core.decoders.common.gnss_degrees``, the
+    decoder of the card path too: a value off the globe or with minutes of 60
+    or more is ``out_of_range``, never a position.
 
     A coordinate that is all-0xFF (empty) on ONE axis but not the other, or a
     wholly zeroed record, is a half-erased / cleared fix — it must NOT be
@@ -888,13 +882,14 @@ def decode_geo_coordinates(data, off):
         return {"fix": False, "position_status": "unknown"}
     lat = _s24(lat_raw)
     lon = _s24(lon_raw)
-    latitude = _coord_to_deg(lat)
-    longitude = _coord_to_deg(lon)
+    latitude = gnss_degrees(lat, 90)
+    longitude = gnss_degrees(lon, 180)
     # A position of exactly 0°/0° is a REAL coordinate (Gulf of Guinea), not the
     # unknown sentinel: it must not be suppressed. Range-checking replaces the
-    # old all-zero heuristic — latitude beyond ±90° or longitude beyond ±180°
-    # is not a legal GeoCoordinates value and is never published as a position.
-    if abs(latitude) > 90.0 or abs(longitude) > 180.0:
+    # old all-zero heuristic — a latitude beyond ±90°, a longitude beyond ±180°
+    # or minutes of 60 or more are not a legal GeoCoordinates value and are
+    # never published as a position.
+    if latitude is None or longitude is None:
         return {
             "fix": False,
             "position_status": "out_of_range",
