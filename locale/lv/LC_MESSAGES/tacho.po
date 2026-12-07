@@ -3118,3 +3118,6 @@ msgstr "  Uzticamās saknes"
 
 msgid "Test roots, not ERCA"
 msgstr "Testa saknes, nevis ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} bez ierakstiem (karte nav ievietota vai trūkst dienu). Ja šo laiku uzskata par atpūtu vai par atpūtas neesamību, starp divām iknedēļas atpūtām sanāk vairāk nekā trīs saīsinātas ikdienas atpūtas; ja uzskata, ka tā laikā bija īsa darbība, ikdienas atpūtas izkārtojas citādi un to nav vairāk par trim. Kartes dati to nevar noteikt: pārbaudiet ar citiem pierādījumiem (piemēram, manuālu ierakstu vai vadītāja paskaidrojumu)."

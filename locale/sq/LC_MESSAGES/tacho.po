@@ -3116,3 +3116,6 @@ msgstr "  Rrënjë të besuara"
 
 msgid "Test roots, not ERCA"
 msgstr "Rrënjë testimi, jo ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Periudhë pa regjistrime: {duration} (karta nuk ishte e vendosur ose mungojnë ditë). Nëse kjo kohë lexohet si pushim, ose si mungesë pushimi, dalin më shumë se tre pushime ditore të reduktuara midis dy pushimeve javore; nëse lexohet me një veprimtari të shkurtër brenda saj, pushimet ditore bien ndryshe dhe nuk janë më shumë se tre. Të dhënat e kartës nuk mund ta përcaktojnë këtë: kontrolloni me prova të tjera (për shembull një regjistrim manual ose deklaratën e drejtuesit)."

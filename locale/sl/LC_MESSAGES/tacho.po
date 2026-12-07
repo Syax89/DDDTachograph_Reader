@@ -3120,3 +3120,6 @@ msgstr "  Zaupanja vredni koreni"
 
 msgid "Test roots, not ERCA"
 msgstr "Testni koreni, ne ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Obdobje brez zapisov: {duration} (kartica ni bila vstavljena ali manjkajo dnevi). Če se ta čas šteje za počitek ali za odsotnost počitka, so med dvema tedenskima počitkoma več kot trije skrajšani dnevni počitki; če se šteje, da je bila v njem kratka dejavnost, dnevni počitki padejo drugače in jih ni več kot tri. Na podlagi podatkov s kartice tega ni mogoče ugotoviti: preverite z drugimi dokazi (na primer z ročnim vnosom ali izjavo voznika)."

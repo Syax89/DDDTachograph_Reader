@@ -3122,3 +3122,6 @@ msgstr "  Fréamhacha iontaofa"
 
 msgid "Test roots, not ERCA"
 msgstr "Fréamhacha tástála, ní ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} gan taifid (níl an cárta curtha isteach, nó tá laethanta ar iarraidh). Má léitear an t-am seo mar scíth, nó mar gan aon scíth, bíonn níos mó ná trí scíth laethúil laghdaithe idir dhá scíth seachtainiúla; má léitear é le gníomhaíocht ghearr istigh ann, titeann na scíthe laethúla ar bhealach eile agus ní bhíonn níos mó ná trí cinn. Ní féidir le sonraí an chárta é seo a chinneadh: seiceáil le fianaise eile (mar shampla iontráil láimhe nó ráiteas an tiománaí)."
