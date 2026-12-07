@@ -130,13 +130,17 @@ A `v*` tag runs, in order:
    tests and packages its own artifact; none of them publishes.
 4. `Publish release` — the only job with `contents: write`. It starts only after
    all three platform jobs succeeded, downloads the three artifacts as a set,
-   verifies each exact file exists and is non-empty, and only then creates the
-   GitHub release.
+   verifies each exact file exists and is non-empty, writes and re-checks
+   `SHA256SUMS`, attests the provenance of the three packages (`id-token` and
+   `attestations` permissions), and only then creates the GitHub release.
 
-The three release assets are `TachoReader-<tag>-windows-x64.zip`,
-`TachoReader-<tag>-macos.dmg` and `TachoReader-<tag>-linux-x86_64.flatpak`, with
-release notes extracted from a matching `## [version]` section in `CHANGELOG.md`,
-or a generic `Release <tag>` note when no matching section is found. The gate runs
+The four release assets are `TachoReader-<tag>-windows-x64.zip`,
+`TachoReader-<tag>-macos.dmg`, `TachoReader-<tag>-linux-x86_64.flatpak` and
+`SHA256SUMS` (the three hashes, one per line), with release notes extracted from
+a matching `## [version]` section in `CHANGELOG.md`, or a generic `Release <tag>`
+note when no matching section is found. The build-provenance attestation of each
+package is stored by GitHub beside the release, not as a fourth file: `gh
+attestation verify <package> --repo Syax89/DDDTachograph_Reader` checks it. The gate runs
 before any upload, but the upload itself is a normal non-transactional API call:
 these workflows do not make it atomic. They also do not configure branch
 protection or required checks.
