@@ -3127,3 +3127,12 @@ msgstr "Testinės šaknys, ne ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} be įrašų (kortelė neįdėta arba trūksta dienų). Jei šis laikas laikomas poilsiu arba visai ne poilsiu, tarp dviejų savaitės poilsio laikotarpių susidaro daugiau kaip trys sutrumpinto kasdienio poilsio laikotarpiai; jei laikoma, kad jo viduje buvo trumpa veikla, kasdienis poilsis pasiskirsto kitaip ir tokių laikotarpių nėra daugiau kaip trys. Kortelės duomenimis to nustatyti negalima: patikrinkite kitais įrodymais (pavyzdžiui, rankiniu įrašu arba vairuotojo paaiškinimu)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Neanalizuota (UTC): {start} → {end}."
+
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Šis laikotarpis yra ilgesnės nei {days} dienų spragos be įrašų dalis, todėl niekas jame nevertinama; sutrumpintas kasdienis poilsis (8 str. 4 d.) po jo skaičiuojamas iš naujo. Tokią spragą gali palikti ir klaidinga data faile."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Šis laikotarpis neįtrauktas į analizę."

@@ -3125,3 +3125,12 @@ msgstr "Racines de test, pas ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} sans enregistrement (carte non insérée ou jours manquants). Lu comme du repos, ou comme une absence de repos, ce temps donne plus de trois repos journaliers réduits entre deux repos hebdomadaires ; lu avec une courte activité à l'intérieur, les repos journaliers tombent autrement et il n'y en a pas plus de trois. Les données de la carte ne permettent pas de trancher : vérifiez avec d'autres éléments (par exemple une saisie manuelle ou la déclaration du conducteur)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Non analysé (UTC) : {start} → {end}."
+
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Cette période fait partie d'un vide de plus de {days} jours sans enregistrement, donc rien n'y est évalué ; les repos journaliers réduits (art. 8, par. 4) sont recomptés à partir de zéro après elle. Une date erronée dans le fichier peut aussi laisser un tel vide."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Cette période est exclue de l'analyse."

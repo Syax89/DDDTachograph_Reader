@@ -274,6 +274,23 @@ class RegulationMixin:
         except tk.TclError:
             pass
 
+    def _show_not_analysed(self, report):
+        """The stretches the analysis left out, under the menus (P-11).
+
+        A long run of days with no record is not judged (the report's
+        ``not_analysed``); the table has no row for those days, so the window
+        says it once per stretch, with the reason, above the table.
+        """
+        lines = reg.not_analysed(report)
+        if not lines:
+            return
+        frame = self.__dict__.get("_transport_frame")
+        label = tk.Label(self.table, text="\n".join(lines), bg=SURFACE, fg=TEXT_PRIMARY,
+                         font=FONT_SMALL, justify=tk.LEFT, anchor="w", wraplength=_px(900))
+        where = {"after": frame} if frame is not None else {"before": self.table.tv.master}
+        label.pack(fill=tk.X, padx=8, pady=(0, 4), **where)
+        self._not_analysed_label = label
+
     def _build_regulation_panel(self):
         """The explanation panel under the table (read-only, focusable text)."""
         frame = tk.Frame(self.table, bg=SURFACE_RAISED, highlightthickness=1,
@@ -380,6 +397,7 @@ class RegulationMixin:
         self._cleanup_regulation_view()
         self._regulation_rows = rows
         self._build_transport_menu()
+        self._show_not_analysed(self._regulation_report(self._dashboard_data))
         if first:
             self._build_regulation_panel()
             self._show_regulation_panel(first)
@@ -393,7 +411,7 @@ class RegulationMixin:
     def _cleanup_regulation_view(self):
         """Drop the 561 widgets with the dashboard they belong to."""
         for name in ("_transport_tip", "_week_tip", "_zone_error_label", "_transport_frame",
-                     "_regulation_frame"):
+                     "_not_analysed_label", "_regulation_frame"):
             widget = self.__dict__.get(name)
             if widget is not None:
                 try:

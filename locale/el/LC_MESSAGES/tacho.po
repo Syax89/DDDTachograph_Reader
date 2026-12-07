@@ -3125,3 +3125,12 @@ msgstr "Δοκιμαστικές ρίζες, όχι ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} χωρίς καταγραφές (κάρτα μη τοποθετημένη ή ημέρες που λείπουν). Αν αυτό το διάστημα θεωρηθεί ανάπαυση ή καθόλου ανάπαυση, προκύπτουν περισσότερες από τρεις μειωμένες ημερήσιες αναπαύσεις μεταξύ δύο εβδομαδιαίων αναπαύσεων· αν θεωρηθεί ότι περιέχει μια σύντομη δραστηριότητα, οι ημερήσιες αναπαύσεις κατανέμονται διαφορετικά και δεν είναι περισσότερες από τρεις. Τα δεδομένα της κάρτας δεν επιτρέπουν να κριθεί αυτό: ελέγξτε με άλλα αποδεικτικά στοιχεία (για παράδειγμα μια χειροκίνητη καταχώριση ή τη δήλωση του οδηγού)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Χωρίς ανάλυση (UTC): {start} → {end}."
+
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Αυτό το διάστημα ανήκει σε κενό άνω των {days} ημερών χωρίς καταγραφή, επομένως τίποτα μέσα σε αυτό δεν αξιολογείται· οι μειωμένες ημερήσιες αναπαύσεις (άρθ. 8 παρ. 4) μετρώνται από την αρχή μετά από αυτό. Ένα τέτοιο κενό μπορεί να το αφήσει και μια λανθασμένη ημερομηνία στο αρχείο."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Αυτό το διάστημα εξαιρείται από την ανάλυση."

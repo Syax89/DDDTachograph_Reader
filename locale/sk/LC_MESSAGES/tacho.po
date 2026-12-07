@@ -3127,3 +3127,12 @@ msgstr "Testovacie korene, nie ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Obdobie bez záznamov: {duration} (karta nebola vložená alebo chýbajú dni). Ak sa tento čas považuje za odpočinok alebo za žiadny odpočinok, medzi dvoma týždennými odpočinkami vychádzajú viac ako tri skrátené denné odpočinky; ak sa v ňom predpokladá krátka činnosť, denné odpočinky vychádzajú inak a viac ako tri ich nie je. Z údajov karty to nemožno určiť: overte to pomocou iných dôkazov (napríklad ručného záznamu alebo vyhlásenia vodiča)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Neanalyzované (UTC): {start} → {end}."
+
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Tento úsek je súčasťou medzery dlhšej ako {days} dní bez záznamu, preto sa v ňom nič nehodnotí; skrátené denné odpočinky (čl. 8 ods. 4) sa po ňom počítajú odznova. Takúto medzeru môže spôsobiť aj chybný dátum v súbore."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Tento úsek je z analýzy vynechaný."

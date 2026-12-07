@@ -3125,3 +3125,12 @@ msgstr "Rrënjë testimi, jo ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Periudhë pa regjistrime: {duration} (karta nuk ishte e vendosur ose mungojnë ditë). Nëse kjo kohë lexohet si pushim, ose si mungesë pushimi, dalin më shumë se tre pushime ditore të reduktuara midis dy pushimeve javore; nëse lexohet me një veprimtari të shkurtër brenda saj, pushimet ditore bien ndryshe dhe nuk janë më shumë se tre. Të dhënat e kartës nuk mund ta përcaktojnë këtë: kontrolloni me prova të tjera (për shembull një regjistrim manual ose deklaratën e drejtuesit)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Pa analizë (UTC): {start} → {end}."
+
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Kjo periudhë është pjesë e një boshllëku prej më shumë se {days} ditësh pa regjistrime, prandaj asgjë brenda saj nuk vlerësohet; pushimet ditore të reduktuara (neni 8, par. 4) numërohen nga e para pas saj. Një boshllëk i tillë mund të lihet edhe nga një datë e gabuar në skedar."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Kjo periudhë përjashtohet nga analiza."
