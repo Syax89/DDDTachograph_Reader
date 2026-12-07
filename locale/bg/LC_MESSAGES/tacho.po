@@ -3129,8 +3129,8 @@ msgstr "{duration} без записи (картата не е поставен�
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Без анализ (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "В този период не е записан нито един ден, затова нищо в него не се оценява; намалените дневни почивки (чл. 8, пар. 4) се броят наново след него. Такъв пропуск може да остави и грешна дата във файла."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Този период е част от пропуск от повече от {days} дни без записи, затова нищо в него не се оценява; намалените дневни почивки (чл. 8, пар. 4) се броят наново след него. Такъв пропуск може да остави и грешна дата във файла."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Този период е изключен от анализа."

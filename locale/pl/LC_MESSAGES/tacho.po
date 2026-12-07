@@ -3131,8 +3131,8 @@ msgstr "{duration} bez zapisów (karta niewłożona lub brakujące dni). Jeżeli
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Nie analizowano (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "W tym okresie nie zarejestrowano żadnego dnia, więc nic w nim nie jest oceniane; skrócone odpoczynki dzienne (art. 8 ust. 4) liczy się po nim od nowa. Taką lukę może też zostawić błędna data w pliku."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Ten okres jest częścią luki dłuższej niż {days} dni bez zapisów, więc nic w nim nie jest oceniane; skrócone odpoczynki dzienne (art. 8 ust. 4) liczy się po nim od nowa. Taką lukę może też zostawić błędna data w pliku."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Ten okres jest wyłączony z analizy."

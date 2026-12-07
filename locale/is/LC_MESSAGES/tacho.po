@@ -3129,8 +3129,8 @@ msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef þess
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Ekki greint (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "Enginn dagur er skráður á þessu tímabili og því er ekkert í því metið; skertar daglegar hvíldir (4. mgr. 8. gr.) eru taldar upp á nýtt eftir það. Röng dagsetning í skránni getur líka skilið eftir slíkt bil."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Þetta tímabil er hluti af bili sem er lengra en {days} dagar án skráningar og því er ekkert í því metið; skertar daglegar hvíldir (4. mgr. 8. gr.) eru taldar upp á nýtt eftir það. Röng dagsetning í skránni getur líka skilið eftir slíkt bil."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Þetta tímabil er undanskilið greiningunni."

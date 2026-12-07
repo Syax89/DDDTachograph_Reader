@@ -3129,8 +3129,8 @@ msgstr "{duration} ohne Aufzeichnungen (Karte nicht eingesteckt oder fehlende Ta
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Nicht analysiert (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "In diesem Zeitraum ist kein Tag aufgezeichnet, daher wird darin nichts bewertet; reduzierte tägliche Ruhezeiten (Art. 8 Abs. 4) werden danach neu gezählt. Auch ein falsches Datum in der Datei kann eine solche Lücke verursachen."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Dieser Zeitraum gehört zu einer Lücke von mehr als {days} Tagen ohne Aufzeichnung, daher wird darin nichts bewertet; reduzierte tägliche Ruhezeiten (Art. 8 Abs. 4) werden danach neu gezählt. Auch ein falsches Datum in der Datei kann eine solche Lücke verursachen."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Dieser Zeitraum ist von der Analyse ausgenommen."

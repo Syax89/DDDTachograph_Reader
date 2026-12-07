@@ -3129,8 +3129,8 @@ msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Analiz edilmedi (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "Bu aralıkta hiçbir gün kayıtlı değil, bu yüzden içindeki hiçbir şey değerlendirilmez; kısaltılmış günlük dinlenmeler (md. 8/4) bu aralıktan sonra yeniden sayılır. Dosyadaki yanlış bir tarih de böyle bir boşluk bırakabilir."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Bu aralık, kaydı olmayan {days} günden uzun bir boşluğun parçasıdır, bu yüzden içindeki hiçbir şey değerlendirilmez; kısaltılmış günlük dinlenmeler (md. 8/4) bu aralıktan sonra yeniden sayılır. Dosyadaki yanlış bir tarih de böyle bir boşluk bırakabilir."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Bu aralık analizin dışında bırakılır."

@@ -3129,8 +3129,8 @@ msgstr "Ci sono {duration} senza registrazioni (carta non inserita o giorni manc
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Non analizzato (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "In questo tratto non è registrato alcun giorno, quindi nulla al suo interno viene valutato; i riposi giornalieri ridotti (art. 8, par. 4) si contano da capo dopo di esso. Anche una data errata nel file può lasciare un vuoto simile."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Questo tratto fa parte di un vuoto di oltre {days} giorni senza registrazioni, quindi al suo interno non viene valutato nulla; i riposi giornalieri ridotti (art. 8, par. 4) si contano da capo dopo di esso. Anche una data errata nel file può lasciare un vuoto simile."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Questo tratto è escluso dall'analisi."

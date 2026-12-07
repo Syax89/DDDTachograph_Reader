@@ -145,7 +145,7 @@ def not_analysed(report):
     """The stretches the analysis left out, one window line each (P-11).
 
     ``report["not_analysed"]`` (a run of more than ``LONG_GAP_DAYS`` days
-    with no record): each ``{"start", "end", "reason"}`` gives "Not analysed
+    with no record; the line states that number, read from the core): each ``{"start", "end", "reason"}`` gives "Not analysed
     (UTC): first day → last day." and why, in the chosen language. The dates
     are the stretch the report gives (the end at 00:00 belongs to the day
     before), the days of the Daily Activities table. An unknown reason code
@@ -160,9 +160,10 @@ def not_analysed(report):
         dates = _("Not analysed (UTC): {start} → {end}.").format(
             start=_date(first_day(gap)), end=_date(last_day(gap)))
         if gap.get("reason") == "no_records":
-            why = _("No day is recorded in this stretch, so nothing in it is judged; "
-                    "reduced daily rests (art. 8(4)) are counted afresh after it. "
-                    "A wrong date in the file can leave such a gap too.")
+            why = _("This stretch is part of a gap of more than {days} days with no record, "
+                    "so nothing in it is judged; reduced daily rests (art. 8(4)) are counted "
+                    "afresh after it. A wrong date in the file can leave such a gap too."
+                    ).format(days=r561.LONG_GAP_DAYS)
         else:
             why = _("This stretch is left out of the analysis.")
         lines.append(f"{dates} {why}")

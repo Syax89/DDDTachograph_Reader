@@ -3131,8 +3131,8 @@ msgstr "{duration} be įrašų (kortelė neįdėta arba trūksta dienų). Jei š
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Neanalizuota (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "Šiame laikotarpyje neužregistruota nė viena diena, todėl niekas jame nevertinama; sutrumpintas kasdienis poilsis (8 str. 4 d.) po jo skaičiuojamas iš naujo. Tokią spragą gali palikti ir klaidinga data faile."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Šis laikotarpis yra ilgesnės nei {days} dienų spragos be įrašų dalis, todėl niekas jame nevertinama; sutrumpintas kasdienis poilsis (8 str. 4 d.) po jo skaičiuojamas iš naujo. Tokią spragą gali palikti ir klaidinga data faile."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Šis laikotarpis neįtrauktas į analizę."

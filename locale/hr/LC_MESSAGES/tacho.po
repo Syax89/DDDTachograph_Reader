@@ -3131,8 +3131,8 @@ msgstr "{duration} bez zapisa (kartica nije umetnuta ili nedostaju dani). Ako se
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Nije analizirano (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "U ovom razdoblju nije zabilježen nijedan dan, pa se ništa u njemu ne ocjenjuje; skraćeni dnevni odmori (čl. 8. st. 4.) broje se iznova nakon njega. I pogrešan datum u datoteci može ostaviti takvu prazninu."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Ovo je razdoblje dio praznine od više od {days} dana bez zapisa, pa se ništa u njemu ne ocjenjuje; skraćeni dnevni odmori (čl. 8. st. 4.) broje se iznova nakon njega. I pogrešan datum u datoteci može ostaviti takvu prazninu."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Ovo je razdoblje izostavljeno iz analize."

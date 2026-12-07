@@ -3131,8 +3131,8 @@ msgstr "{duration} fără înregistrări (card neintrodus sau zile lipsă). Dac�
 msgid "Not analysed (UTC): {start} → {end}."
 msgstr "Neanalizat (UTC): {start} → {end}."
 
-msgid "No day is recorded in this stretch, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
-msgstr "În această perioadă nu este înregistrată nicio zi, deci nimic din ea nu este evaluat; repausurile zilnice reduse (art. 8 alin. (4)) se numără din nou după ea. O dată greșită în fișier poate lăsa și ea un astfel de gol."
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Această perioadă face parte dintr-un gol de peste {days} zile fără înregistrări, deci nimic din ea nu este evaluat; numărarea repausurilor zilnice reduse (art. 8 alin. (4)) reîncepe de la zero după ea. O dată greșită în fișier poate lăsa și ea un astfel de gol."
 
 msgid "This stretch is left out of the analysis."
 msgstr "Această perioadă este exclusă din analiză."
