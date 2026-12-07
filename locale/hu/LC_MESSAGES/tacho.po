@@ -2785,8 +2785,8 @@ msgstr "Nincsenek elemezve: adataik egy járműhöz és annak kártyafoglalataih
 msgid "Week and time zone."
 msgstr "Hét és időzóna."
 
-msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ."
-msgstr "A hetek hétfő 00:00-tól vasárnap 24:00-ig tartanak az elemzéshez választott időzónában (UTC, vagyis a menetíró által rögzített idő, ha nem módosították). A rendelet nem határoz meg időzónát, és a program nem tudja, melyiket használja egy ellenőrzés: a hét elejéhez vagy végéhez közeli eredmények eltérhetnek."
+msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
+msgstr "A hetek hétfő 00:00-tól vasárnap 24:00-ig tartanak az elemzéshez választott időzónában (UTC, vagyis a menetíró által rögzített idő, ha nem módosították). A rendelet nem határoz meg időzónát, és a program nem tudja, melyiket használja egy ellenőrzés: a hét elejéhez vagy végéhez közeli eredmények eltérhetnek. A menetíró saját számításai UTC szerinti heteket használnak (az (EU) 2016/799 rendelet I C. melléklete)."
 
 msgid "Severity and penalties."
 msgstr "Súlyosság és szankciók."
