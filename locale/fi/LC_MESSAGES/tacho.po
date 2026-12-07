@@ -3125,3 +3125,12 @@ msgstr "Testijuuret, ei ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos aika luetaan lepoajaksi tai ei lepoajaksi lainkaan, kahden viikoittaisen lepoajan väliin tulee yli kolme lyhennettyä vuorokautista lepoaikaa; jos sen sisällä luetaan olleen lyhyt toiminta, vuorokautiset lepoajat osuvat toisin eikä niitä ole yli kolmea. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."
+
+msgid "Not analysed (UTC): {start} → {end}."
+msgstr "Ei analysoitu (UTC): {start} → {end}."
+
+msgid "This stretch is part of a gap of more than {days} days with no record, so nothing in it is judged; reduced daily rests (art. 8(4)) are counted afresh after it. A wrong date in the file can leave such a gap too."
+msgstr "Tämä jakso kuuluu yli {days} päivän aukkoon, jolta ei ole tallenteita, joten mitään sen sisällä ei arvioida; lyhennetyt vuorokautiset lepoajat (8 art. 4 kohta) lasketaan sen jälkeen alusta. Myös tiedoston virheellinen päivämäärä voi jättää tällaisen aukon."
+
+msgid "This stretch is left out of the analysis."
+msgstr "Tämä jakso jätetään analyysin ulkopuolelle."
