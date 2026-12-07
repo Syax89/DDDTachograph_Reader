@@ -900,6 +900,45 @@ class TestConditionIntervals:
         assert (out, crossings) == ((), ())
 
 
+# ── Long runs of days without a record ───────────────────────────────────────
+class TestLongGaps:
+    #: Five days of 11 h of driving: each breaks art. 6(1).
+    WEEK = [("DRIVE", 270), ("REST", 45), ("DRIVE", 270), ("REST", 45), ("DRIVE", 120), ("REST", 690)] * 5
+
+    def _days(self, missing):
+        """Two such weeks with ``missing`` days without a record between them."""
+        return make_days(self.WEEK) + make_days(self.WEEK, start=MONDAY + timedelta(days=5 + missing))
+
+    def test_years_apart_the_days_between_are_left_out_and_said_so(self):
+        report = analyse_days(self._days(3 * 365))
+        (gap,) = report["not_analysed"]
+        assert (gap["start"], gap["end"], gap["reason"]) == ("2024-02-03T00:00Z", "2026-12-08T00:00Z", "no_records")
+        assert "1095 days" in gap["explanation"]
+        assert "art. 8(4)) are counted afresh" in gap["explanation"]
+        assert len(findings(report, RULE_DAILY_DRIVING, STATUS_INFRINGEMENT)) == 10
+        assert report["summary"]["indeterminate"] < 20
+        assert not [f for f in report["findings"] if gap["start"] < f["start"] < gap["end"]]
+        assert any(line.startswith(f"Not analysed (UTC): {gap['start']} to {gap['end']}.")
+                   for line in format_report(report))
+
+    def test_one_wrong_date_does_not_fill_the_report(self):
+        days = make_days(self.WEEK) + make_days([("DRIVE", 60)], start=date(2027, 5, 3))
+        report = analyse_days(days)
+        assert len(report["not_analysed"]) == 1
+        assert len(report["findings"]) < 20
+
+    def test_infringements_on_both_sides_are_those_of_each_stretch_alone(self):
+        def infringements(days):
+            return [(f["rule"], f["start"], f["end"])
+                    for f in findings(analyse_days(days), status=STATUS_INFRINGEMENT)]
+        later = make_days(self.WEEK, start=MONDAY + timedelta(days=5 + 400))
+        assert infringements(self._days(400)) == infringements(make_days(self.WEEK)) + infringements(later)
+
+    def test_a_gap_of_eight_weeks_is_still_analysed(self):
+        assert "not_analysed" not in analyse_days(self._days(r561.LONG_GAP_DAYS))
+        assert "not_analysed" in analyse_days(self._days(r561.LONG_GAP_DAYS + 1))
+
+
 # ── Report shape ─────────────────────────────────────────────────────────────
 class TestReport:
     BLOCKS = LEAD + [("DRIVE", 300)] + [("REST", 60)] + day_cycle(601) + [("UNKNOWN", 600)] + duty(300)

@@ -168,6 +168,12 @@ daily results indeterminate too, because the multi-manning rules are not
 modelled; nor are reduced-weekly-rest compensation, art. 12 departures and
 exemptions (the report lists them under *Not modelled*).
 
+When more than 56 days in a row have no day record (two downloads far apart, or
+a wrong date in the file), the middle of that gap is left out: the report has a
+*Not analysed* line with the period and the reason, and nothing in it is judged.
+Reduced daily rests (art. 8(4)) are counted afresh after it, so a *To be checked*
+that came only from counting them across the gap is no longer listed. The 56 days are this program's choice, not a rule of the Regulation.
+
 Driving the card records as **out of scope** (OUT) is not driving time. Inserting
 or withdrawing the card ends the condition (Annex IC, requirement 62): where one
 of the two OUT records is missing, only the driving between the other one and
