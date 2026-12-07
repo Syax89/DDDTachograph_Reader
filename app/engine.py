@@ -473,6 +473,12 @@ class TachoParser:
                 # card route, exactly like the same image without the header, so
                 # the cut record or the bytes outside the signed EFs are reported
                 # and the file is partial (not "Incomplete Certificates").
+                # Known limit: the test is structural, so a damaged VU file whose
+                # bytes after `76 06` happen to frame as a card file header (e.g.
+                # `76 06 00 02 00 00 ...`) also takes the card route. It is then
+                # reported as a partial card, never as verified; telling such
+                # bytes apart from a genuine cut card is not possible from the
+                # framing alone.
                 from core.parser.card_envelope import trep06_open_card
                 envelope = trep06_open_card(bytes(self.raw_data))
             if envelope:
@@ -537,10 +543,17 @@ class TachoParser:
                     "vu_card_download_sections", []).extend(
                         self._envelope["extra_regions"])
             # Same wording the content-based origin detector uses for a card
-            # image behind a TREP 06 transfer.
-            self.results["metadata"]["origin_note"] = (
-                "Card image extracted from a VU Card Download "
-                "(TREP 06, DDP_049/DDP_050) \u2014 valid selective download")
+            # image behind a TREP 06 transfer; a card image that does not
+            # close (trep06_open_card) is not called a valid download.
+            if self._envelope.get("card_bytes") is None and self._envelope.get("open_end"):
+                self.results["metadata"]["origin_note"] = (
+                    "Card image extracted from a VU Card Download "
+                    "(TREP 06, DDP_049/DDP_050) \u2014 the card image is cut short "
+                    "or followed by other bytes")
+            else:
+                self.results["metadata"]["origin_note"] = (
+                    "Card image extracted from a VU Card Download "
+                    "(TREP 06, DDP_049/DDP_050) \u2014 valid selective download")
             self._shift_envelope_offsets(self.results, offset)
 
     def _record_header_form(self):

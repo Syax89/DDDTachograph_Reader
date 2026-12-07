@@ -91,3 +91,13 @@ def test_bytes_after_a_relayed_card_are_outside_the_signed_efs():
     assert "outside signed EFs" in plain["metadata"]["integrity_check"]
     assert wrapped["metadata"]["integrity_check"] == plain["metadata"]["integrity_check"]
     assert wrapped["metadata"]["envelope"]["bytes"] == 2
+
+
+def test_the_origin_note_of_an_open_card_does_not_say_valid():
+    card, roots = _bare("C01-G1-C1")
+    for data in ((b"\x76\x06" + card)[:5000], b"\x76\x06" + card + b"\xab" * 50):
+        note = _parse(data, roots)["metadata"]["origin_note"]
+        assert "valid" not in note, note
+        assert "cut short or followed by other bytes" in note
+    whole = _parse(b"\x76\x06" + card, roots)["metadata"]["origin_note"]
+    assert whole.endswith("valid selective download")
