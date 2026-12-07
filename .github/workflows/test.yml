@@ -67,6 +67,10 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
+    - name: Install the coverage tool (Python 3.12)
+      if: matrix.python-version == '3.12'
+      run: pip install -r requirements-dev.txt
+
     - name: Generate synthetic mock data
       # Real DDD files are not versioned (personal data); tests that need
       # them skip on their own. Synthetic mocks exercise the decoders.
@@ -103,12 +107,15 @@ jobs:
       if: matrix.python-version != '3.12'
       run: pytest -q
 
-    - name: Run full test suite (Xvfb, Python 3.12)
+    - name: Run full test suite with the line-coverage gate (Xvfb, Python 3.12)
       # Not a hand-picked list: every test runs with a virtual display, so a
-      # new GUI test cannot be added and silently skipped. xvfb-run ships with
-      # the ubuntu-latest image and the font step above pins DejaVu Sans.
+      # new GUI test cannot be added and silently skipped. The line-coverage
+      # gate reuses this same run instead of adding a second full suite; 88%
+      # is below today's 89.7% and leaves room for a legitimate refactor while
+      # still failing a regression. xvfb-run ships with the ubuntu-latest
+      # image and the font step above pins DejaVu Sans.
       if: matrix.python-version == '3.12'
-      run: xvfb-run -a python -m pytest -q
+      run: xvfb-run -a python -m pytest -q --cov=app --cov=core --cov-fail-under=88
 
   coverage:
     runs-on: ubuntu-latest
