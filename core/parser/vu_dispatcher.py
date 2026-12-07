@@ -1817,6 +1817,11 @@ def _stap_extent(data, start):
     return pos, count
 
 
+#: recordType of the SignatureRecordArray that closes every G2/G2.2 section
+#: (Annex 1C §2.120, §2.150). §2.150: its noOfRecords "shall be set to 1".
+SIGNATURE_RECORD_TYPE = 0x08
+
+
 def _verified_marker(data, start, end, trep_bytes):
     """Offset of the next marker that passes the full self-check, or None.
 
@@ -1961,6 +1966,7 @@ def iter_vu_sections(data, state=None):
             # the bytes after the last complete record are a failed range — a resync
             # marker is searched from there, and must pass the full check.
             fits = (n - pos - 5) // rs if rs else 0
+            grid_marker = None
             # A verified marker that sits exactly on this array's record grid is a
             # real section boundary: the declared count is then a lie (a truncated
             # record is indistinguishable from a lying count), and the section must
@@ -1974,8 +1980,25 @@ def iter_vu_sections(data, state=None):
                     span = candidate - pos - 5
                     if span >= 0 and span % rs == 0:
                         fits = min(fits, span // rs)
+                        grid_marker = candidate
                         break
                     probe = candidate + 1
+            if (rt == SIGNATURE_RECORD_TYPE and fits >= 1 and grid_marker is not None
+                    and grid_marker == pos + 5 + rs * fits):
+                # The section's signature array, followed exactly on its grid
+                # by the next section: its records are all there and no byte is
+                # missing, only its noOfRecords is wrong. That is a structure
+                # note, not a truncation (audit 2026-12-07 B2): the walk stays
+                # complete and the count comes from the grid (Annex 1C §2.150
+                # sets it to 1). A signature array cut by EOF is still a
+                # truncation (no marker follows).
+                if cur is not None:
+                    arrays += 1
+                    cur["records"].append((pos, rt, rs, fits, grid_marker))
+                    cur.setdefault("signature_count_notes", []).append(
+                        (rt, nr, fits, rs))
+                pos = grid_marker
+                continue
             if fits <= 0:
                 if state is not None:
                     state["truncated"] = True
@@ -2239,6 +2262,22 @@ def walk_vu_record_arrays(data, results):
                 "missing_arrays": schema_report["missing_arrays"],
                 "out_of_order": schema_report["out_of_order"],
                 "unexpected_arrays": schema_report["unexpected_arrays"],
+                "missing_bytes": 0,
+                "trailing_bytes": 0,
+            })
+        for (rt, declared, present, rs) in sec.get("signature_count_notes") or []:
+            # A wrong noOfRecords on a signature array whose bytes are all
+            # there (the next section starts on its grid): a note about the
+            # structure, not a defect of the data, so the walk stays complete.
+            observations.append({
+                "trep": f"0x{sec['trep']:02X}",
+                "status": "signature_array_count",
+                "detail": (f"the signature RecordArray 0x{rt:02X} declares "
+                           f"{declared} record(s) of {rs} byte(s); the next "
+                           f"section starts after {present}, the count used"),
+                "record_type": f"0x{rt:02X}",
+                "declared_records": int(declared),
+                "present_records": int(present),
                 "missing_bytes": 0,
                 "trailing_bytes": 0,
             })

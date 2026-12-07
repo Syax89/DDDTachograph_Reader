@@ -262,6 +262,19 @@ SPEC_UNSIGNED_CARD_TAGS = SPEC_UNSIGNED_COMMON_TAGS.union(
 
 _DATA_DTYPE_GENERATION = {0x00: "G1", 0x02: "G2"}
 
+#: Files the specification leaves without an EF signature and that no other
+#: check covers either (the card and CA certificates are covered by the
+#: certificate chain): what the result shows from them is "not covered by a
+#: signature", even under a verified verdict. Value: (file name, the result
+#: keys their content is decoded into).
+UNSIGNED_SHOWN_FILES = {
+    0x0002: ("EF_ICC", ("card_chip",)),
+    0x0005: ("EF_IC", ("card_icc",)),
+    0x050E: ("EF_Card_Download", ("card_downloads",)),
+    0x0509: ("EF_Card_Download", ("card_downloads",)),
+    0xC109: ("EF_Link_Certificate", ("certificates",)),
+}
+
 
 def card_signature_coverage(card_records: List[Dict[str, Any]],
                             unsigned_dtype_records: List[Dict[str, Any]],
@@ -286,6 +299,11 @@ def card_signature_coverage(card_records: List[Dict[str, Any]],
       incomplete or unsupported is already non-verified there and is not listed
       again. These must keep the card from reading as verified.
 
+      ``unsigned_by_specification`` — the files the specification leaves
+      unsigned whose content is shown (:data:`UNSIGNED_SHOWN_FILES`): EF_ICC,
+      EF_IC, EF_Card_Download, the Link_Certificate. They do not change the
+      verdict; the result marks what they feed as not covered by a signature.
+
       ``unsigned_bytes`` / ``unsigned_ranges`` — bytes that are not decoded and
       that no signature covers: records whose type byte is not a signed data
       appendix (never decoded), uncovered data records no decoder ran on, and
@@ -301,6 +319,7 @@ def card_signature_coverage(card_records: List[Dict[str, Any]],
             continue
 
     unsigned_records = []
+    unsigned_by_specification = []
     ranges = [(start, end) for start, end in (unframed_ranges or [])]
     seen_unsigned_spec = set()
     common_digests: Dict[Any, Any] = {}  # tag -> digest of the first accepted copy
@@ -340,6 +359,18 @@ def card_signature_coverage(card_records: List[Dict[str, Any]],
                 seen_unsigned_spec.add(slot)
                 if tag in SPEC_UNSIGNED_COMMON_TAGS:
                     common_digests.setdefault(tag, record.get("digest"))
+                if tag in UNSIGNED_SHOWN_FILES and record.get("decoded", True):
+                    name, shown = UNSIGNED_SHOWN_FILES[tag]
+                    offset = record.get("offset")
+                    unsigned_by_specification.append({
+                        "tag": f"0x{tag:04X}",
+                        "dtype": f"0x{dtype:02X}",
+                        # the raw_tags form, so an envelope parse shifts it too
+                        "offset": None if offset is None else f"0x{offset:08X}",
+                        "length": record.get("length"),
+                        "file": name,
+                        "shown_as": list(shown),
+                    })
                 continue
         if not record.get("decoded", True):
             # Framed but never decoded into the results: unsigned bytes only.
@@ -364,6 +395,7 @@ def card_signature_coverage(card_records: List[Dict[str, Any]],
 
     return {
         "unsigned_records": unsigned_records,
+        "unsigned_by_specification": unsigned_by_specification,
         "unsigned_dtype_records": [
             {"tag": f"0x{r['tag']:04X}", "dtype": f"0x{r['dtype']:02X}",
              "offset": r.get("offset"), "length": r.get("length")}
