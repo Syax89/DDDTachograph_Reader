@@ -168,10 +168,20 @@ daily results indeterminate too, because the multi-manning rules are not
 modelled; nor are reduced-weekly-rest compensation, art. 12 departures and
 exemptions (the report lists them under *Not modelled*).
 
-Driving the card records as **out of scope** (OUT) is not driving time. Around
-a recorded **ferry/train crossing** a rest may be interrupted twice, for 1 h in
-total (art. 9(1)), over any number of crossings, provided the rest without the
-interruptions still reaches 11 h; the interruptions never count as rest. Some derogations depend on facts the card does not record, so a finding
+When more than 56 days in a row have no day record (two downloads far apart, or
+a wrong date in the file), the middle of that gap is left out: the report has a
+*Not analysed* line with the period and the reason, and nothing in it is judged.
+Reduced daily rests (art. 8(4)) are counted afresh after it, so a *To be checked*
+that came only from counting them across the gap is no longer listed. The 56 days are this program's choice, not a rule of the Regulation.
+
+Driving the card records as **out of scope** (OUT) is not driving time. Inserting
+or withdrawing the card ends the condition (Annex IC, requirement 62): where one
+of the two OUT records is missing, only the driving between the other one and
+the nearest such moment is left in doubt. Around a recorded **ferry/train
+crossing** a rest may be interrupted twice, for 1 h in total (art. 9(1)), over
+any number of crossings, provided the rest without the interruptions still
+reaches 11 h; the interruptions never count as rest. Some derogations depend on
+facts the card does not record, so a finding
 they could lift is **indeterminate**: two consecutive reduced weekly rests in
 international goods transport (art. 8(6)), and for occasional passenger
 services the split break (art. 7, from 22 May 2024), the daily rest within
@@ -234,9 +244,11 @@ One row per driver card (card downloads) or vehicle (VU downloads, by plate)
 and month: days recorded, days with driving, Drive/Work/Rest/Available/Unknown
 minutes, distance and — for drivers — the number of indicative Regulation (EC)
 No 561/2006 infringements and indeterminate results (see `--rules`), counted in
-the month their period starts. Overlapping downloads of the same driver or
-vehicle are merged day by day, so a day held by two files counts once (the
-more complete copy wins). Distance is the card's daily distance, or for a VU
+the month their period starts. A result that starts in a month with no record
+counts in the first recorded month its period touches; one that touches none
+gets a row with 0 recorded days, so no result is left out. Overlapping downloads
+of the same driver or vehicle are merged day by day, so a day held by two files
+counts once (the more complete copy wins). Distance is the card's daily distance, or for a VU
 the odometer increase from the previous calendar day. The report can be
 combined with any other option; without FILE the table goes to the screen.
 

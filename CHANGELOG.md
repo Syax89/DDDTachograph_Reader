@@ -35,6 +35,7 @@
 - Decoding a very large or unusually packed file now stops at a set limit and the file is shown as partial, with the reason (a 32 MB vehicle-unit test file that took 740–810 MB now stays under 300 MB).
 - A driver-card file cut in the middle of a record is reported as cut short, and the complete records before the cut are still shown.
 - The card chip identification (EF_ICC) is read at the right offsets.
+- A single out-of-scope record no longer hides infringements for months, and the middle of a gap of more than 56 days without records is left out and stated in the command-line report.
 
 **Packages**
 - Every package carries the licences of the project and of the third-party components. Packages no longer include the GPL-licensed readline library.
@@ -302,6 +303,23 @@ New texts are in English and in all 33 translations. English and Italian were re
   summary totals, the PDF/CLI totals, the monthly table and the period report.
   Card days are now one timeline, as the 561 analysis already did; vehicle-unit
   days are unchanged. Every day of the 13 sample files now adds up to 24 h.
+- **561 analysis: an out-of-scope (OUT) record without its other half no longer
+  covers months of driving.** A Begin with no End ran to the end of the data,
+  and an End with no Begin from its start, so infringements in between were
+  dropped. Inserting or withdrawing the card closes the condition (Annex IC,
+  requirement 62), so it now stops at the next insertion or withdrawal, or
+  starts at the one before it; the driving in that stretch stays in doubt.
+- **561 analysis: one wrong date, or records years apart, no longer exhaust
+  memory or fill the results.** Every week between them was analysed, giving
+  hundreds of *To be checked* and, over many years, a crash. More than 56 days
+  without any day record are now left out (28 are still read on each side) and
+  the text report states the period and why (`not_analysed` in the data). The
+  count of reduced daily rests (art. 8(4)) starts again after such a gap. The
+  limit is this program's choice.
+- **The monthly period report no longer drops 561 results.** A result whose
+  period began in a month with no record (a week starting before the first day)
+  was counted nowhere. It now counts in the first recorded month its period
+  touches, or in a row with 0 recorded days when it touches none.
 
 ### Changed
 
