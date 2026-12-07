@@ -93,10 +93,18 @@ git push origin vX.Y.Z
 ## 9. After publishing
 
 - [ ] The [release page](https://github.com/Syax89/DDDTachograph_Reader/releases/latest)
-      shows `vX.Y.Z` with the three assets, each with a non-zero size:
+      shows `vX.Y.Z` with the three assets, each with a non-zero size, plus
+      `SHA256SUMS`:
   - `TachoReader-vX.Y.Z-windows-x64.zip`
   - `TachoReader-vX.Y.Z-macos.dmg`
   - `TachoReader-vX.Y.Z-linux-x86_64.flatpak`
+  - `SHA256SUMS`
+- [ ] Download `SHA256SUMS` and the three packages, then run
+      `sha256sum -c SHA256SUMS` (Linux) or compare the printed hash from
+      `Get-FileHash -Algorithm SHA256` (Windows); all three must match.
+- [ ] The release page shows a build-provenance attestation for each package.
+      With the GitHub CLI: `gh attestation verify <package> --repo Syax89/DDDTachograph_Reader`.
+      The workflow prints the attestation IDs; a missing attestation is a failed release.
 - [ ] The release text is the summary from the release-notes block.
 - [ ] Download the package for your platform, start the app and check that it shows
       version `X.Y.Z`: in the window title (`Tacho Explorer vX.Y.Z`) and in
