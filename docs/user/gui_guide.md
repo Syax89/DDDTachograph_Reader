@@ -291,7 +291,9 @@ Values are formatted for readability: timestamps as `YYYY-MM-DD HH:MM`, coordina
 | `↑` `↓` `←` `→` | Move through the section tree, opening and collapsing nodes |
 | `Return` | On a day node: open the day detail; on other nodes: open or collapse the row; on the integrity banner: open the details |
 | `Space` | On the integrity banner: open the details |
-| `Ctrl+F` | Focus the filter box (views that have one) |
+| `Ctrl+O` / `Cmd+O` | Open a `.ddd` file |
+| `Ctrl+E` / `Cmd+E` | Open the Export menu (while Export is enabled; in a text field the key stays with the field) |
+| `Ctrl+F` / `Cmd+F` | Focus the filter box (views that have one; in a text field the key stays with the field) |
 | `Ctrl+C` / `Cmd+C` | Copy the selected table row as tab-separated text (from the Daily Activities table of a driver card, with the indicative-result line) |
 | `Cmd+?` (macOS) | Open the Help window |
 | Double-click | Open a day node, like `Return` |
