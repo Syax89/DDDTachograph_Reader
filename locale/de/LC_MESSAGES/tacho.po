@@ -3009,6 +3009,12 @@ msgstr "Die zuletzt gespeicherte Zeitzone „{name}“ ist auf diesem Computer n
 msgid "Weeks counted in {zone}."
 msgstr "Wochen gezählt in {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Wochen gezählt in {zone}. Die Daten der Wochenergebnisse sind die dieser Woche; andere Daten und Uhrzeiten sind in UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

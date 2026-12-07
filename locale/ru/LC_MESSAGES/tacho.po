@@ -3011,6 +3011,12 @@ msgstr "Часовой пояс, сохранённый в прошлый раз
 msgid "Weeks counted in {zone}."
 msgstr "Недели считаются в {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Недели считаются в {zone}. Даты недельных результатов — это даты этой недели; остальные даты и время указаны в UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} ч"
 

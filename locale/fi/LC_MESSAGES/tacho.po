@@ -3009,6 +3009,12 @@ msgstr "Viimeksi tallennettu aikavyöhyke ”{name}” ei ole tunnettu tässä t
 msgid "Weeks counted in {zone}."
 msgstr "Viikot laskettu aikavyöhykkeellä {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Viikot laskettu aikavyöhykkeellä {zone}. Viikkotulosten päivämäärät ovat kyseisen viikon päivämäärät; muut päivämäärät ja kellonajat ovat UTC-aikaa."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

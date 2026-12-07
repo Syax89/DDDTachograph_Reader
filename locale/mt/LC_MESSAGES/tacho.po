@@ -3013,6 +3013,12 @@ msgstr "Iż-żona tal-ħin issejvjata l-aħħar darba, “{name}”, mhijiex mag
 msgid "Weeks counted in {zone}."
 msgstr "Ġimgħat magħduda f'{zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Ġimgħat magħduda f'{zone}. Id-dati tar-riżultati ta' kull ġimgħa huma dawk ta' dik il-ġimgħa; id-dati u l-ħinijiet l-oħra huma f'UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

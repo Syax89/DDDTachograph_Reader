@@ -3009,6 +3009,12 @@ msgstr "Zona kohore e ruajtur herën e fundit, “{name}”, nuk njihet në kët
 msgid "Weeks counted in {zone}."
 msgstr "Javët të numëruara në {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Javët të numëruara në {zone}. Datat e rezultateve javore janë ato të asaj jave; datat dhe oraret e tjera janë në UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} orë"
 

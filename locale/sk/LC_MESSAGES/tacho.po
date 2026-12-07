@@ -3011,6 +3011,12 @@ msgstr "Časové pásmo uložené naposledy, „{name}“, nie je na tomto poč�
 msgid "Weeks counted in {zone}."
 msgstr "Týždne počítané v {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Týždne počítané v {zone}. Dátumy týždenných výsledkov sú dátumy daného týždňa; ostatné dátumy a časy sú v UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

@@ -3009,6 +3009,12 @@ msgstr "Il fuso orario salvato l'ultima volta, «{name}», non è noto su questo
 msgid "Weeks counted in {zone}."
 msgstr "Settimane contate in {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Settimane contate in {zone}. Le date dei risultati settimanali sono quelle di tale settimana; le altre date e gli orari sono in UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

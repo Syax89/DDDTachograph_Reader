@@ -3009,6 +3009,12 @@ msgstr "Часовата зона, запазена последния път, �
 msgid "Weeks counted in {zone}."
 msgstr "Седмиците се броят в {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Седмиците се броят в {zone}. Датите на седмичните резултати са тези на съответната седмица; другите дати и часове са в UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} ч"
 

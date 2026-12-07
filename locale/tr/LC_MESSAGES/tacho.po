@@ -3009,6 +3009,12 @@ msgstr "Son kez kaydedilen saat dilimi “{name}” bu bilgisayarda bilinmiyor: 
 msgid "Weeks counted in {zone}."
 msgstr "Haftalar {zone} saat dilimine göre sayıldı."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Haftalar {zone} saat dilimine göre sayıldı. Haftalık sonuçların tarihleri o haftanın tarihleridir; diğer tarihler ve saatler UTC'dir."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} sa"
 

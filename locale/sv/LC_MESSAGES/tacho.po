@@ -3009,6 +3009,12 @@ msgstr "Tidszonen som sparades förra gången, ”{name}”, är inte känd på 
 msgid "Weeks counted in {zone}."
 msgstr "Veckor räknade i {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Veckor räknade i {zone}. Datumen för veckoresultat är den veckans datum; andra datum och tider är i UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

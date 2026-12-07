@@ -3009,6 +3009,12 @@ msgstr "Viimati salvestatud ajavöönd „{name}“ ei ole selles arvutis teada:
 msgid "Weeks counted in {zone}."
 msgstr "Nädalad loetud ajavööndis {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Nädalad loetud ajavööndis {zone}. Nädalatulemuste kuupäevad on selle nädala kuupäevad; muud kuupäevad ja kellaajad on UTC-s."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

@@ -41,6 +41,11 @@ UTC = "UTC"
 #: 6(2), 6(3), 8(6)): their explanation says which time zone counted the weeks.
 WEEK_RULES = frozenset({r561.RULE_DAILY_EXTENSIONS, r561.RULE_WEEKLY_DRIVING,
                         r561.RULE_FORTNIGHTLY_DRIVING, r561.RULE_WEEKLY_REST_TWO_WEEKS})
+#: The rules whose result spans whole weeks (6(2), 6(3), 8(6)): with a zone other
+#: than UTC the panel dates them with the week of that zone (``local_start`` /
+#: ``local_end`` of the analysis), F05 §7. Everything else stays in UTC.
+WHOLE_WEEK_RULES = frozenset({r561.RULE_WEEKLY_DRIVING, r561.RULE_FORTNIGHTLY_DRIVING,
+                              r561.RULE_WEEKLY_REST_TWO_WEEKS})
 
 
 # ── The analysis ─────────────────────────────────────────────────────────────
@@ -115,10 +120,15 @@ def zone_line(found, zone):
     """"Weeks counted in …" when a result of *found* depends on the weeks, else ``None``.
 
     The line is there with UTC too, so that nobody reads the weeks as local time.
+    With another zone it also says that only the weekly results are dated in
+    that zone (F05 §7): the other dates and the times stay in UTC.
     """
     if not any(f.get("rule") in WEEK_RULES for f in found or []):
         return None
-    return _("Weeks counted in {zone}.").format(zone=zone)
+    if zone == UTC:
+        return _("Weeks counted in {zone}.").format(zone=zone)
+    return _("Weeks counted in {zone}. The dates of weekly results are those of that "
+             "week; other dates and times are in UTC.").format(zone=zone)
 
 
 def is_analysed(report):
@@ -388,22 +398,49 @@ def _date(iso_day):
         return iso_day or ""
 
 
-def period_text(finding):
-    """One day, or ``start → end`` when the result covers several (P5-13)."""
+def local_week(finding, zone=UTC):
+    """``(first day, last day)`` (ISO) of a whole-week result in *zone*, else ``None``.
+
+    Only for :data:`WHOLE_WEEK_RULES` with a zone other than UTC, from the
+    analysis's ``local_start`` / ``local_end`` (Monday 00:00 in the zone, with
+    its offset). The end is excluded: Monday 00:00 ends with the Sunday before.
+    """
+    if zone == UTC or finding.get("rule") not in WHOLE_WEEK_RULES:
+        return None
+    try:
+        start = datetime.fromisoformat(finding["local_start"])
+        end = datetime.fromisoformat(finding["local_end"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if end > start:
+        end -= timedelta(minutes=1)
+    return start.date().isoformat(), end.date().isoformat()
+
+
+def period_text(finding, zone=UTC):
+    """One day, or ``start → end`` when the result covers several (P5-13).
+
+    A whole-week result counted in a zone other than UTC gives the dates of
+    that week and the zone's name (F05 §7), the same in every language.
+    """
+    week = local_week(finding, zone)
+    if week is not None:
+        return _("{start} → {end} ({zone})").format(
+            start=_date(week[0]), end=_date(week[1]), zone=zone)
     start, end = first_day(finding), last_day(finding)
     if start and end and start != end:
         return _("{start} → {end}").format(start=_date(start), end=_date(end))
     return _date(end or start)
 
 
-def panel_title(finding):
-    """The heading of one result in the panel (P5-12, P5-13)."""
+def panel_title(finding, zone=UTC):
+    """The heading of one result in the panel (P5-12, P5-13); *zone*: the weeks'."""
     title, article = full_title(finding.get("rule"))
     if finding.get("status") == INFRINGEMENT:
         text = _("Infringement — {date} · {title} ({article})")
     else:
         text = _("To be checked (indeterminate result) — {date} · {title} ({article})")
-    return text.format(date=period_text(finding), title=title, article=article)
+    return text.format(date=period_text(finding, zone), title=title, article=article)
 
 
 def _infringement_body(finding):
@@ -528,9 +565,11 @@ def _explanation(finding):
     return explanation.replace(r561.FINDING_NOTICE, "").strip()
 
 
-def panel(found):
+def panel(found, zone=UTC):
     """The panel for one row: ``[(status, heading, [paragraphs]), ...]``.
 
-    The panel adds :func:`notice` after the last result, always.
+    *zone*: the time zone the weeks were counted in (the headings of the
+    whole-week results use it). The panel adds :func:`notice` after the last
+    result, always.
     """
-    return [(f.get("status"), panel_title(f), panel_body(f)) for f in found]
+    return [(f.get("status"), panel_title(f, zone), panel_body(f)) for f in found]

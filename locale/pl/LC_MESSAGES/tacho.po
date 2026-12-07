@@ -3011,6 +3011,12 @@ msgstr "Strefa czasowa zapisana ostatnio, „{name}”, nie jest znana na tym ko
 msgid "Weeks counted in {zone}."
 msgstr "Tygodnie liczone w strefie {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Tygodnie liczone w strefie {zone}. Daty wyników tygodniowych to daty danego tygodnia; pozostałe daty i godziny są w UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

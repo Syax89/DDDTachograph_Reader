@@ -3011,6 +3011,12 @@ msgstr "Pēdējo reizi saglabātā laika josla “{name}” šajā datorā nav z
 msgid "Weeks counted in {zone}."
 msgstr "Nedēļas skaitītas joslā {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Nedēļas skaitītas joslā {zone}. Nedēļas rezultātu datumi ir attiecīgās nedēļas datumi; pārējie datumi un laiki ir UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 

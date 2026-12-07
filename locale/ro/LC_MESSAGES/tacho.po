@@ -3011,6 +3011,12 @@ msgstr "Fusul orar salvat ultima dată, „{name}”, nu este cunoscut pe acest 
 msgid "Weeks counted in {zone}."
 msgstr "Săptămâni numărate în {zone}."
 
+msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
+msgstr "Săptămâni numărate în {zone}. Datele rezultatelor săptămânale sunt cele ale săptămânii respective; celelalte date și ore sunt în UTC."
+
+msgid "{start} → {end} ({zone})"
+msgstr "{start} → {end} ({zone})"
+
 msgid "{hours} h"
 msgstr "{hours} h"
 
