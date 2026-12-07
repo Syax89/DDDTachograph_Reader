@@ -1493,7 +1493,7 @@ msgid "Application Identification"
 msgstr "Applikasjonsidentifikasjon"
 
 msgid "Company Card Application Identification"
-msgstr "Virksomhetskortets applikasjonsidentifikasjon"
+msgstr "Firmakortets applikasjonsidentifikasjon"
 
 msgid "Control Card Application Identification"
 msgstr "Kontrollkortets applikasjonsidentifikasjon"
@@ -2385,7 +2385,7 @@ msgid "Close"
 msgstr "Lukk"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Credits: feltlayoutene og de kryptografiske kontrollene følger forordning (EU) nr. 165/2014, forordning (EU) 2016/799 (vedlegg 1C), forordning (EØF) 3821/85 (vedlegg 1B) og forordningene (EU) 2021/1228 og 2023/980."
+msgstr "Kreditering: feltlayoutene og de kryptografiske kontrollene følger forordning (EU) nr. 165/2014, Kommisjonens forordning (EU) 2016/799 (vedlegg 1C), forordning (EØF) 3821/85 (vedlegg 1B) og forordningene (EU) 2021/1228 og 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader på GitHub"
@@ -2714,13 +2714,13 @@ msgid "Two drivers (crew mode)."
 msgstr "To førere (flermannsbetjening)."
 
 msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Døgnhvilen på 9 h innen 30 h og pauser som tas mens den andre føreren kjører, vurderes ikke; i perioder med flermannsbetjening er resultatene for pause, daglig kjøretid og døgnhvil «Må kontrolleres»."
+msgstr "Døgnhvilen på 9 t innen 30 t og pauser som tas mens den andre føreren kjører, vurderes ikke; i perioder med flermannsbetjening er resultatene for pause, daglig kjøretid og døgnhvil «Må kontrolleres»."
 
 msgid "Occasional passenger services."
 msgstr "Leilighetsvis persontransport."
 
 msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
-msgstr "Pausen delt i to pauser på minst 15 min hver (45 min totalt), døgnhvilen innen 25 h og ukehvilen utsatt med inntil 12 påfølgende 24-timersperioder avhenger av typen transport, som kortet ikke registrerer."
+msgstr "Pausen delt i to pauser på minst 15 min hver (45 min totalt), døgnhvilen innen 25 t og ukehvilen utsatt med inntil 12 påfølgende 24-timersperioder avhenger av typen transport, som kortet ikke registrerer."
 
 msgid "Two reduced weekly rests in a row (international goods transport)."
 msgstr "To reduserte ukehviler på rad (internasjonal godstransport)."
@@ -2732,19 +2732,19 @@ msgid "Compensation of reduced weekly rests."
 msgstr "Kompensasjon for reduserte ukehviler."
 
 msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Om hver reduksjon er kompensert samlet innen utgangen av den tredje påfølgende uken, og i tilknytning til en hvileperiode på minst 9 h, kontrolleres ikke."
+msgstr "Om hver reduksjon er kompensert samlet innen utgangen av den tredje påfølgende uken, og i tilknytning til en hvileperiode på minst 9 t, kontrolleres ikke."
 
 msgid "Where the rest is taken."
 msgstr "Hvor hvilen tas."
 
 msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
-msgstr "Kortet registrerer ikke hvor en hvileperiode ble tatt: om en regulær ukehvil, eller en ukehvil på over 45 h tatt som kompensasjon, ble tilbrakt utenfor kjøretøyet, og om føreren kunne vende tilbake hver fjerde uke til arbeidsgiverens driftssenter eller hjem."
+msgstr "Kortet registrerer ikke hvor en hvileperiode ble tatt: om en regulær ukehvil, eller en ukehvil på over 45 t tatt som kompensasjon, ble tilbrakt utenfor kjøretøyet, og om føreren kunne vende tilbake hver fjerde uke til arbeidsgiverens driftssenter eller hjem."
 
 msgid "Ferry and train."
 msgstr "Ferje og tog."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Tilgang til sovekabin, køye eller liggeplass og vilkårene for en regulær ukehvil om bord registreres ikke. Hvileperioder rundt en registrert overfart vurderes både med og uten de tillatte avbruddene (høyst to, til sammen 1 h)."
+msgstr "Tilgang til sovekabin, køye eller liggeplass og vilkårene for en regulær ukehvil om bord registreres ikke. Hvileperioder rundt en registrert overfart vurderes både med og uten de tillatte avbruddene (høyst to, til sammen 1 t)."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Reise for å overta et kjøretøy."
@@ -2756,7 +2756,7 @@ msgid "Exceptional departures."
 msgstr "Unntaksvise avvik."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
-msgstr "Overskridelse av grensene for å nå et egnet stoppested, eller med inntil 1 h / 2 h for å komme hjem eller til driftssenteret, krever en håndskrevet begrunnelse; kortet inneholder den ikke."
+msgstr "Overskridelse av grensene for å nå et egnet stoppested, eller med inntil 1 t / 2 t for å komme hjem eller til driftssenteret, krever en håndskrevet begrunnelse; kortet inneholder den ikke."
 
 msgid "Exemptions and out-of-scope driving (OUT)."
 msgstr "Unntak og kjøring utenfor virkeområdet (OUT)."
@@ -3025,7 +3025,7 @@ msgid "{minutes} min"
 msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} uten registreringer (kortet ikke satt inn, eller manglende dager). Lest som én lang hviletid, eller som ingen hvile, oppfyller tiden ikke regelen; lest som to ukentlige hviletider med en kort aktivitet imellom, kan den oppfylle den. Kortdataene kan ikke avgjøre dette: kontroller med annen dokumentasjon (for eksempel en manuell registrering eller førerens forklaring)."
+msgstr "{duration} uten registreringer (kortet ikke satt inn, eller dager mangler). Lest som én lang hvile, eller som ingen hvile, oppfyller tiden ikke regelen; lest som to ukehviler med en kort aktivitet imellom, kan den oppfylle den. Kortdataene kan ikke avgjøre dette: kontroller med annen dokumentasjon (for eksempel en manuell registrering eller førerens forklaring)."
 
 msgid "Legal notice"
 msgstr "Juridisk merknad"

@@ -2708,7 +2708,7 @@ msgid "Not official control software: what is shown here has no legal value. The
 msgstr "Nem hivatalos ellenőrző szoftver: az itt megjelenített adatoknak nincs jogi értéke. Az eredeti .ddd letöltés a mérvadó."
 
 msgid "Indicative analysis of the recorded tachograph data only; not a legal determination and not official control software. Some provisions of Regulation (EC) No 561/2006 are not assessed, and unrecorded periods can make a result indeterminate."
-msgstr "Kizárólag a menetíró által rögzített adatok tájékoztató jellegű elemzése; nem jogi megállapítás és nem hivatalos ellenőrző szoftver. A 561/2006/EK rendelet egyes rendelkezései nincsenek értékelve, és a nem rögzített időszakok miatt egy eredmény meghatározhatatlan lehet."
+msgstr "Kizárólag a menetíró által rögzített adatok tájékoztató jellegű elemzése; nem jogi megállapítás és nem hivatalos ellenőrző szoftver. Az 561/2006/EK rendelet egyes rendelkezései nincsenek értékelve, és a nem rögzített időszakok miatt egy eredmény meghatározhatatlan lehet."
 
 msgid "Two drivers (crew mode)."
 msgstr "Két járművezető (több fős személyzet)."
@@ -2780,7 +2780,7 @@ msgid "Vehicle-unit downloads."
 msgstr "Járműegység-letöltések."
 
 msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
-msgstr "Nincsenek elemezve: adataik egy járműhöz és annak kártyafoglalataihoz tartoznak, nem egyetlen járművezetőhöz."
+msgstr "Nincsenek elemezve: adataik egy járműhöz és annak kártyahelyeihez tartoznak, nem egyetlen járművezetőhöz."
 
 msgid "Week and time zone."
 msgstr "Hét és időzóna."
@@ -2962,16 +2962,16 @@ msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduce
 msgstr "Komppal vagy vonattal való átkelést rögzítettek. A fedélzeten tartott rendszeres napi pihenőidő (vagy csökkentett heti pihenőidő) legfeljebb két alkalommal, összesen 1 h időtartamra szakítható meg, ha a járművezető hálókabint, hálóhelyet vagy fekvőhelyet vehet igénybe; rendszeres heti pihenőidő esetében ez csak legalább 8 h időtartamú átkelésen, hálókabinnal lehetséges. A kártya ezt nem rögzíti. Ellenőrizze az átkelés dokumentumait."
 
 msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
-msgstr "Alkalmi személyszállító szolgáltatás esetén a szünet két, egyenként legalább 15 min-es szünetre osztható, összesen 45 min (2024. május 22-től). A kártya nem rögzíti a szolgáltatás jellegét: ha ilyen szolgáltatásról volt szó, a szünet megfelelő lehet."
+msgstr "Különjárati személyszállítás esetén a szünet két, egyenként legalább 15 min-es szünetre osztható, összesen 45 min időtartamban (2024. május 22-től). A kártya nem rögzíti a szolgáltatás jellegét: ha ilyen szolgáltatásról volt szó, a szünet megfelelő lehet."
 
 msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
-msgstr "Egyetlen, legalább 6 egymást követő 24 órás időszakig tartó alkalmi személyszállító szolgáltatás során a napi pihenőidő 24 helyett 25 órán belül is kivehető, egy alkalommal (legalább 8 egymást követő 24 órás időszakig tartó szolgáltatás esetén két alkalommal), ha az adott napi vezetés legfeljebb 7 h (2024. május 22-től). A kártya nem rögzíti a szolgáltatás jellegét és időtartamát."
+msgstr "Egynemű, legalább 6 egymást követő 24 órás időszakig tartó különjárati személyszállítás során a napi pihenőidő 24 helyett 25 órán belül is kivehető, egy alkalommal (legalább 8 egymást követő 24 órás időszakig tartó szolgáltatás esetén két alkalommal), ha az adott napi vezetés legfeljebb 7 h (2024. május 22-től). A kártya nem rögzíti a szolgáltatás jellegét és időtartamát."
 
 msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
 msgstr "Nemzetközi árufuvarozásban két egymást követő csökkentett heti pihenőidő tartható, ha azok a munkáltató székhelye szerinti tagállamon és a járművezető lakóhelye szerinti országon kívül kezdődnek; a fájlban egyetlen négyhetes időszak sem sérti a négyhetes feltételt. A kártya nem rögzíti, hol tartották a pihenőket, sem a fuvarozás jellegét, és a csökkentések kompenzálása nincs ellenőrizve."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
-msgstr "Egyetlen alkalmi személyszállító szolgáltatás során a heti pihenőidő egy rendszeres heti pihenőidőt követően legfeljebb 12 egymást követő 24 órás időszakkal elhalasztható, olyan feltételekkel, amelyeket a kártya nem rögzít."
+msgstr "Egynemű különjárati személyszállítás során a heti pihenőidő egy rendszeres heti pihenőidőt követően legfeljebb 12 egymást követő 24 órás időszakkal elhalasztható, olyan feltételekkel, amelyeket a kártya nem rögzít."
 
 msgid "Driving and rest times are analysed only for driver-card downloads."
 msgstr "A vezetési és pihenőidők elemzése csak járművezetői kártyáról történt letöltéseknél történik."
@@ -2989,7 +2989,7 @@ msgid "Not specified"
 msgstr "Nincs megadva"
 
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
-msgstr "A kártya nem rögzíti a fuvarozás jellegét. A kiválasztása csak a másik ágazatra vonatkozó eltéréseket zárja ki; nem bizonyítja, hogy valamely eltérés alkalmazandó."
+msgstr "A kártya nem rögzíti a fuvarozás jellegét. Ennek kiválasztása csak a másik ágazatra vonatkozó eltéréseket zárja ki; nem bizonyítja, hogy valamely eltérés alkalmazandó."
 
 msgid "UTC (tachograph time)"
 msgstr "UTC (a menetíró ideje)"
@@ -3079,10 +3079,10 @@ msgid "  Download interval"
 msgstr "  Letöltési időköz"
 
 msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
-msgstr "Rögzített tevékenységgel járó napok az előző letöltés óta ({date}): {days}; legfeljebb járművezetői kártya esetén: {limit}"
+msgstr "Rögzített tevékenységgel járó napok az előző letöltés óta ({date}): {days}; a járművezetői kártyára vonatkozó felső határ: {limit}"
 
 msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
-msgstr "Rögzített tevékenységgel járó napok az előző letöltés óta ({date}): {days}; legfeljebb fedélzeti egység esetén: {limit}"
+msgstr "Rögzített tevékenységgel járó napok az előző letöltés óta ({date}): {days}; a járműegységre vonatkozó felső határ: {limit}"
 
 msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
 msgstr "Naptári napok az előző letöltés óta ({date}): {days}. A fájl nem nyúlik vissza addig, ezért a tevékenységgel járó napok nem számolhatók meg: nincs következtetés."
@@ -3091,7 +3091,7 @@ msgid "Measured on the data recorded in this file, not on the actual download da
 msgstr "A fájlban rögzített adatok alapján mérve, nem a tényleges letöltési dátumok alapján: ellenőrizze a vállalat letöltési nyilvántartását. 581/2010/EU rendelet, 1. cikk (3) bekezdés és (3) preambulumbekezdés: csak a rögzített tevékenységgel járó napok számítanak."
 
 msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
-msgstr "Letöltési határidők: az adatokat a járművezetői kártyáról 28 napon belül, a fedélzeti egységből 90 napon belül kell letölteni, csak a rögzített tevékenységgel járó napokat számítva (581/2010/EU rendelet, 1. cikk és (3) preambulumbekezdés). Közúti ellenőrzéskor a járművezetőnek be kell tudnia mutatni a kártyát, valamint a folyó nap és az azt megelőző 56 nap nyilvántartását (165/2014/EU rendelet, 36. cikk, a 2020/1054/EU rendelettel módosított változat, 2024. december 31-től)."
+msgstr "Letöltési határidők: az adatokat a járművezetői kártyáról 28 napon belül, a járműegységből 90 napon belül kell letölteni, csak a rögzített tevékenységgel járó napokat számítva (581/2010/EU rendelet, 1. cikk és (3) preambulumbekezdés). Közúti ellenőrzéskor a járművezetőnek be kell tudnia mutatni a kártyát, valamint a folyó nap és az azt megelőző 56 nap nyilvántartását (165/2014/EU rendelet, 36. cikk, a 2020/1054/EU rendelettel módosított változat, 2024. december 31-től)."
 
 msgid "Download intervals."
 msgstr "Letöltési időközök."
@@ -3103,7 +3103,7 @@ msgid "The program does not assess the points below."
 msgstr "A program az alábbi pontokat nem értékeli."
 
 msgid "The program checks the driving and rest limits of Regulation (EC) No 561/2006 on the data recorded on the driver card. Where one of the points below could change a result, the result is shown as “To be checked”, not as an infringement."
-msgstr "A program a 561/2006/EK rendelet vezetési és pihenési határértékeit ellenőrzi a vezetői kártyán rögzített adatok alapján. Ha az alábbi pontok közül valamelyik megváltoztathatja az eredményt, az eredmény „Ellenőrizendő” jelöléssel jelenik meg, nem jogsértésként."
+msgstr "A program az 561/2006/EK rendelet vezetési és pihenési határértékeit ellenőrzi a járművezetői kártyán rögzített adatok alapján. Ha az alábbi pontok közül valamelyik megváltoztathatja az eredményt, az eredmény „Ellenőrizendő” jelöléssel jelenik meg, nem jogsértésként."
 
 msgid "Pseudonymise personal data"
 msgstr "Személyes adatok álnevesítése"

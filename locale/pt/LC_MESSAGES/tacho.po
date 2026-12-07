@@ -1499,7 +1499,7 @@ msgid "Control Card Application Identification"
 msgstr "Identificação da aplicação do cartão de controlo"
 
 msgid "Workshop Card Application Identification"
-msgstr "Identificação da aplicação do cartão de centro de ensaio"
+msgstr "Identificação da aplicação do cartão de oficina"
 
 msgid "Controlled Vehicle Plate"
 msgstr "Matrícula do veículo controlado"
@@ -2488,7 +2488,7 @@ msgid "Technical data"
 msgstr "Dados técnicos"
 
 msgid "Card download"
-msgstr "Descarga do cartão"
+msgstr "Descarregamento do cartão"
 
 msgid "Sensor data"
 msgstr "Dados do sensor"
@@ -2530,7 +2530,7 @@ msgid "Card slots"
 msgstr "Ranhuras de cartão"
 
 msgid "VU date and time"
-msgstr "Data e hora da UV"
+msgstr "Data e hora da VU"
 
 msgid "Member State certificate"
 msgstr "Certificado do Estado-Membro"
@@ -2545,7 +2545,7 @@ msgid "Registration plate"
 msgstr "Matrícula"
 
 msgid "VU certificate"
-msgstr "Certificado da UV"
+msgstr "Certificado da VU"
 
 msgid "None"
 msgstr "Nenhum"
@@ -2570,7 +2570,7 @@ msgid "No data: this part only marks the end of the sensor download."
 msgstr "Sem dados: esta parte apenas marca o fim da descarga do sensor."
 
 msgid "Non-standard header: vehicle unit card download marker"
-msgstr "Cabeçalho não normalizado: marcador de descarga de cartão da UV"
+msgstr "Cabeçalho não normalizado: marcador de descarga de cartão da VU"
 
 msgid "Not standard: the file starts with the vehicle unit's card download marker (76 06) instead of the card's first file. The card data are intact, but some programs may not open this file."
 msgstr "Não normalizado: o ficheiro começa com o marcador de descarga de cartão da unidade do veículo (76 06) em vez do primeiro ficheiro do cartão. Os dados do cartão estão intactos, mas alguns programas podem não abrir este ficheiro."
@@ -2747,13 +2747,13 @@ msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a re
 msgstr "O acesso a uma cabine-dormitório, cama ou beliche, e as condições para um período de repouso semanal regular a bordo, não são registados. Os repousos em torno de uma travessia registada são avaliados com e sem as interrupções permitidas (no máximo duas, 1 h no total)."
 
 msgid "Travel to take charge of a vehicle."
-msgstr "Deslocações para assumir o controlo de um veículo."
+msgstr "Deslocações para tomar um veículo a seu cargo."
 
 msgid "Time spent travelling to or from a vehicle that is not at home or at the operating centre is not assessed."
 msgstr "O tempo gasto em deslocações para ou de um veículo que não se encontra na residência nem no centro operacional não é avaliado."
 
 msgid "Exceptional departures."
-msgstr "Desvios excecionais."
+msgstr "Derrogações excecionais."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
 msgstr "Exceder os limites para chegar a um ponto de paragem adequado, ou até 1 h / 2 h para chegar a casa ou ao centro operacional, exige um motivo indicado manualmente; o cartão não o contém."
@@ -2950,7 +2950,7 @@ msgid "{duration} without records (card not inserted, or days missing). If the d
 msgstr "{duration} sem registos (cartão não inserido, ou dias em falta). Se o condutor repousou durante esse tempo, o repouso é suficiente; caso contrário, não. Os dados do cartão não permitem decidir: verifique com outras provas (por exemplo, uma entrada manual ou a declaração do condutor)."
 
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
-msgstr "O resultado depende de como são interpretadas {duration} sem registos: consideradas repouso, dão este resultado; consideradas outra atividade, não. Os dados do cartão não permitem decidir: verifique com outras provas."
+msgstr "O resultado depende de como é interpretado o período de {duration} sem registos: considerado repouso, dá este resultado; considerado outra atividade, não. Os dados do cartão não permitem decidir: verifique com outras provas."
 
 msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
 msgstr "Foi registada condução com um segundo condutor (tripulação múltipla) neste período. As regras para dois condutores não são avaliadas por este programa: verifique o resultado à luz dessas regras."
@@ -3109,7 +3109,7 @@ msgid "Pseudonymise personal data"
 msgstr "Pseudonimizar os dados pessoais"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "O ficheiro está pseudonimizado, não anonimizado: os nomes, números de cartão, matrículas, VIN e números de série foram substituídos por marcadores, mas as datas e as atividades ainda podem identificar uma pessoa."
+msgstr "O ficheiro está pseudonimizado, não anonimizado: os nomes, números de cartão, matrículas, VIN e números de série foram substituídos por marcadores de posição, mas as datas e as atividades ainda podem identificar uma pessoa."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "A exportação pseudonimizada não foi escrita: não foi possível substituir um valor pessoal. Nenhum ficheiro foi guardado."

@@ -2385,7 +2385,7 @@ msgid "Close"
 msgstr "Κλείσιμο"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Συντελεστές: οι διατάξεις πεδίων και οι κρυπτογραφικοί έλεγχοι ακολουθούν τον κανονισμό (ΕΕ) αριθ. 165/2014, τον κανονισμό (ΕΕ) 2016/799 (παράρτημα 1C), τον κανονισμό (ΕΟΚ) 3821/85 (παράρτημα 1B) και τους κανονισμούς (ΕΕ) 2021/1228 και 2023/980."
+msgstr "Πηγές: οι διατάξεις πεδίων και οι κρυπτογραφικοί έλεγχοι ακολουθούν τον κανονισμό (ΕΕ) αριθ. 165/2014, τον κανονισμό (ΕΕ) 2016/799 (παράρτημα 1C), τον κανονισμό (ΕΟΚ) 3821/85 (παράρτημα 1B) και τους κανονισμούς (ΕΕ) 2021/1228 και 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader στο GitHub"
@@ -2488,13 +2488,13 @@ msgid "Technical data"
 msgstr "Τεχνικά δεδομένα"
 
 msgid "Card download"
-msgstr "Μεταφόρτωση κάρτας"
+msgstr "Λήψη κάρτας"
 
 msgid "Sensor data"
 msgstr "Δεδομένα αισθητήρα"
 
 msgid "Download interface version"
-msgstr "Έκδοση διεπαφής μεταφόρτωσης"
+msgstr "Έκδοση διεπαφής λήψης"
 
 msgid "Padding"
 msgstr "Συμπλήρωση"
@@ -2714,13 +2714,13 @@ msgid "Two drivers (crew mode)."
 msgstr "Δύο οδηγοί (πολλαπλή επάνδρωση)."
 
 msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Η περίοδος ημερήσιας ανάπαυσης 9 h εντός 30 h και τα διαλείμματα που λαμβάνονται ενώ οδηγεί ο άλλος οδηγός δεν αξιολογούνται· στις περιόδους πολλαπλής επάνδρωσης, τα αποτελέσματα για διάλειμμα, ημερήσια διάρκεια οδήγησης και περίοδο ημερήσιας ανάπαυσης είναι «Προς έλεγχο»."
+msgstr "Η περίοδος ημερήσιας ανάπαυσης 9 ωρών εντός 30 ωρών και τα διαλείμματα που λαμβάνονται ενώ οδηγεί ο άλλος οδηγός δεν αξιολογούνται· στις περιόδους πολλαπλής επάνδρωσης, τα αποτελέσματα για διάλειμμα, ημερήσια διάρκεια οδήγησης και περίοδο ημερήσιας ανάπαυσης είναι «Προς έλεγχο»."
 
 msgid "Occasional passenger services."
-msgstr "Έκτακτες επιβατικές γραμμές."
+msgstr "Έκτακτες υπηρεσίες επιβατικών μεταφορών."
 
 msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
-msgstr "Το διάλειμμα που κατανέμεται σε δύο διαλείμματα τουλάχιστον 15 min το καθένα (45 min συνολικά), η περίοδος ημερήσιας ανάπαυσης εντός 25 h και η περίοδος εβδομαδιαίας ανάπαυσης που αναβάλλεται έως και 12 διαδοχικές περιόδους 24 ωρών εξαρτώνται από το είδος της υπηρεσίας, το οποίο η κάρτα δεν καταγράφει."
+msgstr "Το διάλειμμα που κατανέμεται σε δύο διαλείμματα τουλάχιστον 15 λεπ. το καθένα (45 λεπ. συνολικά), η περίοδος ημερήσιας ανάπαυσης εντός 25 ωρών και η περίοδος εβδομαδιαίας ανάπαυσης που αναβάλλεται έως και 12 διαδοχικές περιόδους 24 ωρών εξαρτώνται από το είδος της υπηρεσίας, το οποίο η κάρτα δεν καταγράφει."
 
 msgid "Two reduced weekly rests in a row (international goods transport)."
 msgstr "Δύο διαδοχικές μειωμένες περίοδοι εβδομαδιαίας ανάπαυσης (διεθνείς εμπορευματικές μεταφορές)."
@@ -2732,19 +2732,19 @@ msgid "Compensation of reduced weekly rests."
 msgstr "Αντιστάθμιση μειωμένων περιόδων εβδομαδιαίας ανάπαυσης."
 
 msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Δεν ελέγχεται αν κάθε μείωση αντισταθμίστηκε συνολικά έως το τέλος της τρίτης εβδομάδας που ακολουθεί και αν συνδέθηκε με περίοδο ανάπαυσης τουλάχιστον 9 h."
+msgstr "Δεν ελέγχεται αν κάθε μείωση αντισταθμίστηκε συνολικά έως το τέλος της τρίτης εβδομάδας που ακολουθεί και αν συνδέθηκε με περίοδο ανάπαυσης τουλάχιστον 9 ωρών."
 
 msgid "Where the rest is taken."
 msgstr "Πού λαμβάνεται η ανάπαυση."
 
 msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
-msgstr "Η κάρτα δεν καταγράφει πού λήφθηκε μια περίοδος ανάπαυσης: αν μια κανονική περίοδος εβδομαδιαίας ανάπαυσης, ή μια περίοδος άνω των 45 h που λήφθηκε ως αντιστάθμιση, πραγματοποιήθηκε εκτός του οχήματος, και αν ο οδηγός μπορούσε να επιστρέψει κάθε τέσσερις εβδομάδες στην έδρα λειτουργίας του εργοδότη ή στον τόπο κατοικίας του."
+msgstr "Η κάρτα δεν καταγράφει πού λήφθηκε μια περίοδος ανάπαυσης: αν μια κανονική περίοδος εβδομαδιαίας ανάπαυσης, ή μια περίοδος άνω των 45 ωρών που λήφθηκε ως αντιστάθμιση, πραγματοποιήθηκε εκτός του οχήματος, και αν ο οδηγός μπορούσε να επιστρέψει κάθε τέσσερις εβδομάδες στην έδρα λειτουργίας του εργοδότη ή στον τόπο κατοικίας του."
 
 msgid "Ferry and train."
 msgstr "Πορθμείο και τρένο."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "Η πρόσβαση σε καμπίνα ύπνου, κλίνη ή κουκέτα, καθώς και οι προϋποθέσεις για κανονική περίοδο εβδομαδιαίας ανάπαυσης επί του πορθμείου ή του τρένου, δεν καταγράφονται. Οι περίοδοι ανάπαυσης γύρω από μια καταγεγραμμένη διέλευση αξιολογούνται τόσο με όσο και χωρίς τις επιτρεπόμενες διακοπές (το πολύ δύο, 1 h συνολικά)."
+msgstr "Η πρόσβαση σε καμπίνα ύπνου, κλίνη ή κουκέτα, καθώς και οι προϋποθέσεις για κανονική περίοδο εβδομαδιαίας ανάπαυσης επί του πορθμείου ή του τρένου, δεν καταγράφονται. Οι περίοδοι ανάπαυσης γύρω από μια καταγεγραμμένη διέλευση αξιολογούνται τόσο με όσο και χωρίς τις επιτρεπόμενες διακοπές (το πολύ δύο, 1 ώρα συνολικά)."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Μετακίνηση για την ανάληψη οχήματος."
@@ -2756,7 +2756,7 @@ msgid "Exceptional departures."
 msgstr "Εξαιρετικές παρεκκλίσεις."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
-msgstr "Η υπέρβαση των ορίων για να φθάσει ο οδηγός σε κατάλληλο τόπο στάθμευσης, ή έως 1 h / 2 h για να επιστρέψει στον τόπο κατοικίας του ή στην έδρα λειτουργίας, απαιτεί αιτιολογία γραμμένη με το χέρι· η κάρτα δεν την περιέχει."
+msgstr "Η υπέρβαση των ορίων για να φθάσει ο οδηγός σε κατάλληλο τόπο στάθμευσης, ή έως 1 ώρα / 2 ώρες για να επιστρέψει στον τόπο κατοικίας του ή στην έδρα λειτουργίας, απαιτεί αιτιολογία γραμμένη με το χέρι· η κάρτα δεν την περιέχει."
 
 msgid "Exemptions and out-of-scope driving (OUT)."
 msgstr "Εξαιρέσεις και οδήγηση εκτός πεδίου εφαρμογής (OUT)."
@@ -2786,7 +2786,7 @@ msgid "Week and time zone."
 msgstr "Εβδομάδα και ζώνη ώρας."
 
 msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
-msgstr "Οι εβδομάδες διαρκούν από Δευτέρα 00:00 έως Κυριακή 24:00 στη ζώνη ώρας που επιλέχθηκε για την ανάλυση (UTC, την ώρα που καταγράφει ο ταχογράφος, εκτός αν αλλάξει). Ο κανονισμός δεν ορίζει ζώνη ώρας και το πρόγραμμα δεν γνωρίζει ποια χρησιμοποιεί ένας έλεγχος: τα αποτελέσματα κοντά στην αρχή ή στο τέλος μιας εβδομάδας μπορεί να διαφέρουν. Οι υπολογισμοί του ίδιου του ταχογράφου χρησιμοποιούν εβδομάδες σε UTC (παράρτημα IΓ του κανονισμού (ΕΕ) 2016/799)."
+msgstr "Οι εβδομάδες διαρκούν από Δευτέρα 00:00 έως Κυριακή 24:00 στη ζώνη ώρας που επιλέχθηκε για την ανάλυση (UTC, την ώρα που καταγράφει ο ταχογράφος, εκτός αν αλλάξει). Ο κανονισμός δεν ορίζει ζώνη ώρας και το πρόγραμμα δεν γνωρίζει ποια χρησιμοποιεί ένας έλεγχος: τα αποτελέσματα κοντά στην αρχή ή στο τέλος μιας εβδομάδας μπορεί να διαφέρουν. Οι υπολογισμοί του ίδιου του ταχογράφου χρησιμοποιούν εβδομάδες σε UTC (παράρτημα ΙΓ του κανονισμού (ΕΕ) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Σοβαρότητα και κυρώσεις."
@@ -3007,10 +3007,10 @@ msgid "The time zone saved last time, “{name}”, is not known on this compute
 msgstr "Η ζώνη ώρας που αποθηκεύτηκε την τελευταία φορά, «{name}», δεν είναι γνωστή σε αυτόν τον υπολογιστή: οι εβδομάδες μετρώνται σε UTC."
 
 msgid "Weeks counted in {zone}."
-msgstr "Εβδομάδες μετρημένες σε {zone}."
+msgstr "Οι εβδομάδες μετρώνται σε {zone}."
 
 msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
-msgstr "Εβδομάδες μετρημένες σε {zone}. Οι ημερομηνίες των εβδομαδιαίων αποτελεσμάτων είναι αυτές της εν λόγω εβδομάδας· οι άλλες ημερομηνίες και ώρες είναι σε UTC."
+msgstr "Οι εβδομάδες μετρώνται σε {zone}. Οι ημερομηνίες των εβδομαδιαίων αποτελεσμάτων είναι αυτές της εν λόγω εβδομάδας· οι άλλες ημερομηνίες και ώρες είναι σε UTC."
 
 msgid "{start} → {end} ({zone})"
 msgstr "{start} → {end} ({zone})"
@@ -3121,7 +3121,7 @@ msgid "  Trusted roots"
 msgstr "  Αξιόπιστες ρίζες"
 
 msgid "Test roots, not ERCA"
-msgstr "Ρίζες δοκιμής, όχι ERCA"
+msgstr "Δοκιμαστικές ρίζες, όχι ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} χωρίς καταγραφές (κάρτα μη τοποθετημένη ή ημέρες που λείπουν). Αν αυτό το διάστημα θεωρηθεί ανάπαυση ή καθόλου ανάπαυση, προκύπτουν περισσότερες από τρεις μειωμένες ημερήσιες αναπαύσεις μεταξύ δύο εβδομαδιαίων αναπαύσεων· αν θεωρηθεί ότι περιέχει μια σύντομη δραστηριότητα, οι ημερήσιες αναπαύσεις κατανέμονται διαφορετικά και δεν είναι περισσότερες από τρεις. Τα δεδομένα της κάρτας δεν επιτρέπουν να κριθεί αυτό: ελέγξτε με άλλα αποδεικτικά στοιχεία (για παράδειγμα μια χειροκίνητη καταχώριση ή τη δήλωση του οδηγού)."

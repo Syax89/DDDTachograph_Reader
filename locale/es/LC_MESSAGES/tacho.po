@@ -1499,7 +1499,7 @@ msgid "Control Card Application Identification"
 msgstr "Identificación de la aplicación de la tarjeta de control"
 
 msgid "Workshop Card Application Identification"
-msgstr "Identificación de la aplicación de la tarjeta de centro de ensayo"
+msgstr "Identificación de la aplicación de la tarjeta de taller"
 
 msgid "Controlled Vehicle Plate"
 msgstr "Matrícula del vehículo controlado"
@@ -2385,7 +2385,7 @@ msgid "Close"
 msgstr "Cerrar"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Créditos: los diseños de campo y las comprobaciones criptográficas siguen el Reglamento (UE) n.º 165/2014, el Reglamento (UE) 2016/799 (anexo 1C), el Reglamento (CEE) 3821/85 (anexo 1B) y los Reglamentos (UE) 2021/1228 y 2023/980."
+msgstr "Créditos: la estructura de los campos y las comprobaciones criptográficas siguen el Reglamento (UE) n.º 165/2014, el Reglamento (UE) 2016/799 (anexo 1C), el Reglamento (CEE) 3821/85 (anexo 1B) y los Reglamentos (UE) 2021/1228 y 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader en GitHub"
@@ -2530,7 +2530,7 @@ msgid "Card slots"
 msgstr "Ranuras de tarjeta"
 
 msgid "VU date and time"
-msgstr "Fecha y hora de la UV"
+msgstr "Fecha y hora de la VU"
 
 msgid "Member State certificate"
 msgstr "Certificado del Estado miembro"
@@ -2545,7 +2545,7 @@ msgid "Registration plate"
 msgstr "Matrícula"
 
 msgid "VU certificate"
-msgstr "Certificado de la UV"
+msgstr "Certificado de la VU"
 
 msgid "None"
 msgstr "Ninguno"
@@ -2570,10 +2570,10 @@ msgid "No data: this part only marks the end of the sensor download."
 msgstr "Sin datos: esta parte solo marca el final de la descarga del sensor."
 
 msgid "Non-standard header: vehicle unit card download marker"
-msgstr "Cabecera no estándar: marcador de descarga de tarjeta de la UV"
+msgstr "Cabecera no estándar: marcador de descarga de tarjeta de la VU"
 
 msgid "Not standard: the file starts with the vehicle unit's card download marker (76 06) instead of the card's first file. The card data are intact, but some programs may not open this file."
-msgstr "No estándar: el archivo empieza con el marcador de descarga de tarjeta de la unidad intravehicular (76 06) en lugar del primer fichero de la tarjeta. Los datos de la tarjeta están intactos, pero algunos programas podrían no abrir este archivo."
+msgstr "No estándar: el archivo empieza con el marcador de descarga de tarjeta de la unidad intravehicular (76 06) en lugar del primer archivo de la tarjeta. Los datos de la tarjeta están intactos, pero algunos programas podrían no abrir este archivo."
 
 msgid "No records: every slot holds the empty value the regulation defines (nothing was recorded)."
 msgstr "Sin registros: todas las posiciones contienen el valor vacío que define el reglamento (no se registró nada)."
@@ -2624,7 +2624,7 @@ msgid "The signed data were changed after signing, or the signature is damaged."
 msgstr "Los datos firmados se modificaron después de la firma, o la firma está dañada."
 
 msgid "The regulation leaves this file out of the signed card data, so its signature is not part of the integrity check."
-msgstr "El reglamento excluye este fichero de los datos firmados de la tarjeta, por lo que su firma no forma parte del control de integridad."
+msgstr "El reglamento excluye este archivo de los datos firmados de la tarjeta, por lo que su firma no forma parte del control de integridad."
 
 msgid "No key was available to check this signature."
 msgstr "No había ninguna clave disponible para comprobar esta firma."
@@ -2759,7 +2759,7 @@ msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2
 msgstr "Superar los límites para llegar a un punto de parada adecuado, o hasta 1 h / 2 h para llegar al domicilio o al centro de operaciones, requiere un motivo anotado a mano; la tarjeta no lo contiene."
 
 msgid "Exemptions and out-of-scope driving (OUT)."
-msgstr "Excepciones y conducción fuera de alcance (OUT)."
+msgstr "Excepciones y conducción fuera del ámbito (OUT)."
 
 msgid "National exemptions and exemptions under arts. 13–14 are not assessed. Driving recorded as OUT is never counted as driving time; whether it was other work or free time is not known."
 msgstr "No se evalúan las excepciones nacionales ni las excepciones de los arts. 13–14. La conducción registrada como OUT nunca se cuenta como tiempo de conducción; no se sabe si fue otro trabajo o tiempo libre."
@@ -3109,7 +3109,7 @@ msgid "Pseudonymise personal data"
 msgstr "Seudonimizar los datos personales"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "El archivo está seudonimizado, no anonimizado: los nombres, números de tarjeta, matrículas, VIN y números de serie se han sustituido por marcadores, pero las fechas y las actividades aún pueden identificar a una persona."
+msgstr "El archivo está seudonimizado, no anonimizado: los nombres, números de tarjeta, matrículas, VIN y números de serie se han sustituido por marcadores de posición, pero las fechas y las actividades aún pueden identificar a una persona."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "La exportación seudonimizada no se ha escrito: no se ha podido sustituir un valor personal. No se ha guardado ningún archivo."

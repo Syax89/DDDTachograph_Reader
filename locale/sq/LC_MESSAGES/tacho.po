@@ -1499,7 +1499,7 @@ msgid "Control Card Application Identification"
 msgstr "Identifikimi i aplikacionit të kartës së kontrollit"
 
 msgid "Workshop Card Application Identification"
-msgstr "Identifikimi i aplikacionit të kartës së punishtes"
+msgstr "Identifikimi i aplikacionit të kartës së punëtorisë"
 
 msgid "Controlled Vehicle Plate"
 msgstr "Targa e automjetit të kontrolluar"
@@ -2385,7 +2385,7 @@ msgid "Close"
 msgstr "Mbyll"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Falënderime: strukturat e fushave dhe kontrollet kriptografike ndjekin Rregulloren (BE) nr. 165/2014, Rregulloren (BE) 2016/799 (Shtojca 1C), Rregulloren (KEE) 3821/85 (Shtojca 1B) dhe Rregulloret (BE) 2021/1228 dhe 2023/980."
+msgstr "Burimet: strukturat e fushave dhe kontrollet kriptografike ndjekin Rregulloren (BE) nr. 165/2014, Rregulloren (BE) 2016/799 (Shtojca 1C), Rregulloren (KEE) 3821/85 (Shtojca 1B) dhe Rregulloret (BE) 2021/1228 dhe 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader në GitHub"
@@ -2503,10 +2503,10 @@ msgid "Unrecognised bytes"
 msgstr "Bajte të panjohura"
 
 msgid "Tachograph application, generation 1"
-msgstr "Aplikacioni i takografit, gjenerata 1"
+msgstr "Aplikacioni i tahografit, gjenerata 1"
 
 msgid "Tachograph application, generation 2"
-msgstr "Aplikacioni i takografit, gjenerata 2"
+msgstr "Aplikacioni i tahografit, gjenerata 2"
 
 msgid "Record Arrays"
 msgstr "Vargje regjistrimesh"
@@ -2615,7 +2615,7 @@ msgid "European root (ERCA)"
 msgstr "Rrënja evropiane (ERCA)"
 
 msgid "not verified"
-msgstr "e paverifikuar"
+msgstr "i paverifikuar"
 
 msgid "The signed data have not been changed since they were signed."
 msgstr "Të dhënat e nënshkruara nuk janë ndryshuar që kur u nënshkruan."
@@ -2678,10 +2678,10 @@ msgid "There is not enough free space on the disk."
 msgstr "Nuk ka hapësirë të mjaftueshme të lirë në disk."
 
 msgid "The file is too large to be a tachograph download."
-msgstr "Skedari është shumë i madh për të qenë një shkarkim takografi."
+msgstr "Skedari është shumë i madh për të qenë një shkarkim tahografi."
 
 msgid "The file is damaged or is not a tachograph download."
-msgstr "Skedari është i dëmtuar ose nuk është shkarkim takografi."
+msgstr "Skedari është i dëmtuar ose nuk është shkarkim tahografi."
 
 msgid "{kind} export is not included in this version of the program."
 msgstr "Eksporti {kind} nuk përfshihet në këtë version të programit."
@@ -2717,7 +2717,7 @@ msgid "The 9 h daily rest within 30 h and breaks taken while the other driver dr
 msgstr "Pushimi ditor 9 orë brenda 30 orëve dhe pauzat e bëra ndërsa drejton drejtuesi tjetër nuk vlerësohen; në periudhat me regjimin e ekuipazhit, rezultatet për pauzën, drejtimin ditor dhe pushimin ditor janë «Për verifikim»."
 
 msgid "Occasional passenger services."
-msgstr "Shërbime të rastësishme të transportit të pasagjerëve."
+msgstr "Shërbime të rastit për pasagjerë."
 
 msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
 msgstr "Pauza e ndarë në dy pauza prej të paktën 15 min secila (gjithsej 45 min), pushimi ditor brenda 25 orëve dhe pushimi javor i shtyrë deri në 12 periudha të njëpasnjëshme 24-orëshe varen nga lloji i shërbimit, të cilin karta nuk e regjistron."
@@ -2780,7 +2780,7 @@ msgid "Vehicle-unit downloads."
 msgstr "Shkarkimet e njësisë së automjetit."
 
 msgid "They are not analysed: their data belong to a vehicle and its card slots, not to one driver."
-msgstr "Nuk analizohen: të dhënat e tyre i përkasin një automjeti dhe sloteve të tij të kartave, jo një drejtuesi të vetëm."
+msgstr "Nuk analizohen: të dhënat e tyre i përkasin një automjeti dhe foleve të tij të kartave, jo një drejtuesi të vetëm."
 
 msgid "Week and time zone."
 msgstr "Java dhe zona kohore."
@@ -3007,10 +3007,10 @@ msgid "The time zone saved last time, “{name}”, is not known on this compute
 msgstr "Zona kohore e ruajtur herën e fundit, “{name}”, nuk njihet në këtë kompjuter: javët numërohen në UTC."
 
 msgid "Weeks counted in {zone}."
-msgstr "Javët të numëruara në {zone}."
+msgstr "Javët numërohen në {zone}."
 
 msgid "Weeks counted in {zone}. The dates of weekly results are those of that week; other dates and times are in UTC."
-msgstr "Javët të numëruara në {zone}. Datat e rezultateve javore janë ato të asaj jave; datat dhe oraret e tjera janë në UTC."
+msgstr "Javët numërohen në {zone}. Datat e rezultateve javore janë ato të asaj jave; datat dhe oraret e tjera janë në UTC."
 
 msgid "{start} → {end} ({zone})"
 msgstr "{start} → {end} ({zone})"

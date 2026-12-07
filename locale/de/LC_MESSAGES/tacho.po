@@ -2443,7 +2443,7 @@ msgid "File Structure"
 msgstr "Dateistruktur"
 
 msgid "Signature verified"
-msgstr "Signatur geprüft"
+msgstr "Signatur verifiziert"
 
 msgid "Signature not valid"
 msgstr "Signatur ungültig"
@@ -2530,10 +2530,10 @@ msgid "Card slots"
 msgstr "Kartensteckplätze"
 
 msgid "VU date and time"
-msgstr "Datum und Uhrzeit der FE"
+msgstr "Datum und Uhrzeit der VU"
 
 msgid "Member State certificate"
-msgstr "Mitgliedstaatzertifikat"
+msgstr "Mitgliedstaatszertifikat"
 
 msgid "Odometer at midnight"
 msgstr "Kilometerstand um Mitternacht"
@@ -2545,7 +2545,7 @@ msgid "Registration plate"
 msgstr "Amtliches Kennzeichen"
 
 msgid "VU certificate"
-msgstr "FE-Zertifikat"
+msgstr "VU-Zertifikat"
 
 msgid "None"
 msgstr "Keine"
@@ -2570,7 +2570,7 @@ msgid "No data: this part only marks the end of the sensor download."
 msgstr "Keine Daten: Dieser Teil markiert nur das Ende des Sensor-Downloads."
 
 msgid "Non-standard header: vehicle unit card download marker"
-msgstr "Nicht standardmäßiger Kopf: Kartendownload-Markierung der FE"
+msgstr "Nicht standardmäßiger Kopf: Kartendownload-Markierung der VU"
 
 msgid "Not standard: the file starts with the vehicle unit's card download marker (76 06) instead of the card's first file. The card data are intact, but some programs may not open this file."
 msgstr "Nicht standardkonform: Die Datei beginnt mit der Kartendownload-Markierung der Fahrzeugeinheit (76 06) statt mit der ersten Datei der Karte. Die Kartendaten sind intakt, aber manche Programme öffnen diese Datei möglicherweise nicht."
@@ -2615,7 +2615,7 @@ msgid "European root (ERCA)"
 msgstr "Europäische Wurzel (ERCA)"
 
 msgid "not verified"
-msgstr "nicht geprüft"
+msgstr "nicht verifiziert"
 
 msgid "The signed data have not been changed since they were signed."
 msgstr "Die signierten Daten wurden seit der Signatur nicht verändert."
@@ -3025,7 +3025,7 @@ msgid "{minutes} min"
 msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} ohne Aufzeichnungen (Karte nicht eingesteckt oder fehlende Tage). Als eine lange Ruhezeit oder als keine Ruhezeit gelesen, ist die Regel nicht eingehalten; als zwei wöchentliche Ruhezeiten mit einer kurzen Tätigkeit dazwischen gelesen, kann sie eingehalten sein. Die Kartendaten können das nicht entscheiden: Prüfen Sie es anhand anderer Nachweise (zum Beispiel eines manuellen Nachtrags oder der Aussage des Fahrers)."
+msgstr "{duration} ohne Aufzeichnungen (Karte nicht eingesteckt oder fehlende Tage). Werden sie als eine lange Ruhezeit oder als keine Ruhezeit gelesen, ist die Regel nicht eingehalten; werden sie als zwei wöchentliche Ruhezeiten mit einer kurzen Tätigkeit dazwischen gelesen, kann sie eingehalten sein. Die Kartendaten können das nicht entscheiden: Prüfen Sie es anhand anderer Nachweise (zum Beispiel eines manuellen Nachtrags oder der Aussage des Fahrers)."
 
 msgid "Legal notice"
 msgstr "Rechtlicher Hinweis"
@@ -3034,7 +3034,7 @@ msgid "This program is not official control software, and what it shows has no l
 msgstr "Dieses Programm ist keine amtliche Kontrollsoftware, und was es anzeigt, hat keinen rechtlichen Wert. Maßgeblich ist der originale .ddd-Download."
 
 msgid "DDD Tachograph Reader is open-source software. It is not official control software, and what it shows has no legal value: it shows what the program decoded from the file. The original .ddd download is the reference."
-msgstr "DDD Tachograph Reader ist Open-Source-Software. Es handelt sich nicht um amtliche Kontrollsoftware, und was das Programm anzeigt, hat keinen rechtlichen Wert: Es zeigt, was das Programm aus der Datei decodiert hat. Maßgeblich ist der originale .ddd-Download."
+msgstr "DDD Tachograph Reader ist Open-Source-Software. Es handelt sich nicht um amtliche Kontrollsoftware, und was das Programm anzeigt, hat keinen rechtlichen Wert: Es zeigt, was das Programm aus der Datei dekodiert hat. Maßgeblich ist der originale .ddd-Download."
 
 msgid "Where the program judges the data, its result is indicative and is not a legal determination. Some provisions are not assessed, and unrecorded periods can make a result indeterminate (“To be checked”)."
 msgstr "Wo das Programm die Daten bewertet, ist sein Ergebnis nur orientierend und keine rechtliche Feststellung. Einige Vorschriften werden nicht geprüft, und nicht aufgezeichnete Zeiträume können ein Ergebnis unbestimmt machen („Zu prüfen“)."
