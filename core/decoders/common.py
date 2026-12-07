@@ -615,32 +615,38 @@ def _walk_cyclic_activities(val, results, present):
     except (struct.error, IndexError, ValueError) as exc:
         _log.debug("Cyclic buffer activity parse failed: %s", exc)
 
+def gnss_degrees(raw, maximum_degrees=180):
+    """Decimal degrees of one signed GeoCoordinates value, or ``None``.
+
+    Annex 1C §2.76: ±DD(D)MM.M × 10, so ``|raw| = degrees × 1000 + tenths of
+    a minute``. The value is bounded on the globe: |degrees| ≤ 90 for a
+    latitude, ≤ 180 for a longitude, nothing beyond the limit itself, and the
+    minutes must be a real 60-minute fraction (tenths ≤ 599). Anything else
+    is corrupt bytes, not a position, and gives ``None``. Integer arithmetic,
+    rounded to 7 decimals (about 1 cm). This is the one decoder of the card
+    and the vehicle-unit paths.
+    """
+    degrees, tenths_of_minute = divmod(abs(raw), 1000)
+    if degrees > maximum_degrees or tenths_of_minute > 599:
+        return None
+    if degrees == maximum_degrees and tenths_of_minute:
+        return None
+    decimal = round(degrees + tenths_of_minute / 600.0, 7)
+    return -decimal if raw < 0 else decimal
+
+
 def _decode_gnss_coord(data, offset, maximum_degrees=180):
     """Decode GeoCoordinates — Annex 1C §2.76: signed int24, ±DD(D)MM.M ×10.
 
     Latitude:  ±DDMM.M × 10  (e.g. 45°31.2'N → +45312), |DD| = 0..90
     Longitude: ±DDDMM.M × 10 (e.g. 009°12.5'E → +9125), |DDD| = 0..180
-    Unknown position = 0x7FFFFF (3 bytes).
-
-    A latitude/longitude is bounded on the globe: |degrees| ≤ 90 for a
-    latitude, ≤ 180 for a longitude, and the minutes must be a real
-    60-minute fraction (< 60). Values outside those bounds are corrupt bytes
-    (e.g. an out-of-range EF Places/GNSS payload), not a position, so they
-    return ``None`` exactly like the unknown-position sentinel — the same
-    bound ``core.decoders.card_g22._coord`` already enforces. *maximum_degrees*
-    selects the latitude (90) or longitude (180) limit.
+    Unknown position = 0x7FFFFF (3 bytes) and out-of-bounds values (see
+    ``gnss_degrees``) return ``None``. *maximum_degrees* selects the
+    latitude (90) or longitude (180) limit.
     """
     if len(data) < offset + 3:
         return None
     raw = int.from_bytes(data[offset:offset + 3], 'big', signed=True)
     if raw == 0x7FFFFF:
         return None
-    sign = -1 if raw < 0 else 1
-    v = abs(raw) / 10.0          # DDMM.M
-    deg = int(v // 100)
-    minutes = v - deg * 100
-    if deg > maximum_degrees or minutes >= 60.0:
-        return None
-    if deg == maximum_degrees and minutes != 0.0:
-        return None
-    return round(sign * (deg + minutes / 60.0), 7)
+    return gnss_degrees(raw, maximum_degrees)
