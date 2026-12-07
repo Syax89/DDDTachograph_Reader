@@ -297,3 +297,38 @@ def test_synthetic_complete_day_carries_no_note(tmp_path):
     day = (result.get("activities") or [])[0]
     assert not day.get("truncated")
     assert "note" not in day
+
+
+# ── A day cut inside its change list keeps the header's declared count ───
+# The walker reads a cut message through a count-clamped prefix whose change count
+# is rewritten to the complete changes; the day must still report the count its
+# header declared (Annex 1B §2.2.6.2 noOfActivityChanges), never the clamped one.
+
+def test_synthetic_day_cut_inside_its_changes_reports_the_header_count(tmp_path):
+    result = _parse_bytes(tmp_path, "synth_mid.ddd",
+                          _g1_activities_stream(declared=5,
+                                                present=b"\x11\x80\x11\x80\x11"))
+    day = (result.get("activities") or [])[0]
+    assert day["truncated"] is True
+    assert day["declared_changes_count"] == 5          # the header's value
+    assert day["changes_count"] == 2                   # the complete changes
+    assert len(day["changes"]) == 2
+    assert day["note"] == NOTE
+
+
+def test_c01_day_cut_inside_its_changes_reports_the_header_count(tmp_path):
+    """C01-G1-V1 cut at 3907, inside the change list of the day 04/11/2025.
+
+    Its header declares 62 changes; 48 are complete before the cut.
+    """
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "c01", "samples", "C01-G1-V1.ddd")
+    raw = open(path, "rb").read()
+    intact = _parse_bytes(tmp_path, "c01_intact.ddd", raw)
+    assert _day(intact, "04/11/2025")["changes_count"] == 62
+    day = _day(_parse_bytes(tmp_path, "c01_cut3907.ddd", raw[:3907]), "04/11/2025")
+    assert day["truncated"] is True
+    assert day["declared_changes_count"] == 62
+    assert day["changes_count"] == 48
+    assert len(day["changes"]) + day["invalid_changes_count"] == 48
+    assert day["note"] == NOTE
