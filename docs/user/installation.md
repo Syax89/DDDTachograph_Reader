@@ -1,5 +1,42 @@
 # Installation Guide
 
+## Verify the download
+
+Every release also publishes **`SHA256SUMS`** beside the three packages. Download
+it with the package you chose and check that the hash matches:
+
+- **Linux** (in the download folder):
+
+  ```bash
+  sha256sum TachoReader-v<version>-linux-x86_64.flatpak
+  ```
+
+- **macOS** (in the download folder):
+
+  ```bash
+  shasum -a 256 TachoReader-v<version>-macos.dmg
+  ```
+
+- **Windows** (PowerShell, in the download folder):
+
+  ```powershell
+  Get-FileHash .\TachoReader-v<version>-windows-x64.zip -Algorithm SHA256
+  ```
+
+Compare the printed hash with the line for that file in `SHA256SUMS`. If you
+downloaded all three packages, `sha256sum -c SHA256SUMS` (Linux) checks them
+together.
+
+GitHub also records a build-provenance attestation for each package. With the
+GitHub CLI installed, this checks both the hash and the workflow that built it:
+
+```bash
+gh attestation verify TachoReader-v<version>-windows-x64.zip --repo Syax89/DDDTachograph_Reader
+```
+
+A mismatch means the file did not come from the published release: download it
+again and do not run it.
+
 ## Windows
 
 1. Go to the [GitHub Releases page](https://github.com/Syax89/DDDTachograph_Reader/releases/latest).
