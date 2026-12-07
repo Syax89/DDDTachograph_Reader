@@ -2569,7 +2569,7 @@ msgstr "Nicio înregistrare: acest tablou este gol și conține doar antetul."
 
 
 msgid "No data: this part only marks the end of the sensor download."
-msgstr "Nicio dată: această parte marchează doar sfârșitul descărcării senzorului."
+msgstr "Fără date: această parte marchează doar sfârșitul descărcării senzorului."
 
 msgid "Non-standard header: vehicle unit card download marker"
 msgstr "Antet nestandard: marcaj de descărcare card al VU"
@@ -2940,7 +2940,7 @@ msgid "Recorded: {measured}. Limit: {limit}."
 msgstr "Înregistrat: {measured}. Limită: {limit}."
 
 msgid "Longest rest in the window: {measured}. Minimum: {limit}."
-msgstr "Cel mai lung repaus din interval: {measured}. Minim: {limit}."
+msgstr "Cel mai lung repaus din interval: {measured}. Minimum: {limit}."
 
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Repausuri săptămânale în cele două săptămâni: {measured}. Necesar: două perioade de repaus săptămânal normale sau una normală și una redusă de cel puțin 24 de ore."
@@ -3072,7 +3072,7 @@ msgid "Speed set at the last calibration; it is not a speed limit of the road."
 msgstr "Viteză setată la ultima calibrare; nu este o limită de viteză a drumului."
 
 msgid "Clear recent files"
-msgstr "Golește fișierele recente"
+msgstr "Goliți fișierele recente"
 
 msgid "The list of recent files could not be cleared: the settings file cannot be written."
 msgstr "Lista fișierelor recente nu a putut fi golită: fișierul de setări nu poate fi scris."

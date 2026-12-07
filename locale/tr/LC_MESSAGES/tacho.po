@@ -2385,7 +2385,7 @@ msgid "Close"
 msgstr "Kapat"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Teşekkürler: alan düzenleri ve kriptografik kontroller (AB) 165/2014, (AB) 2016/799 (Ek 1C), (AET) 3821/85 (Ek 1B) ile (AB) 2021/1228 ve 2023/980 düzenlemelerini izler."
+msgstr "Kaynaklar ve teşekkür: alan düzenleri ve kriptografik kontroller (AB) 165/2014, (AB) 2016/799 (Ek 1C), (AET) 3821/85 (Ek 1B) ile (AB) 2021/1228 ve 2023/980 sayılı tüzükleri esas alır."
 
 msgid "DDD Reader on GitHub"
 msgstr "GitHub'da DDD Reader"
@@ -2576,7 +2576,7 @@ msgid "Not standard: the file starts with the vehicle unit's card download marke
 msgstr "Standart dışı: dosya, kartın ilk dosyası yerine araç ünitesinin kart indirme işaretiyle (76 06) başlıyor. Kart verileri sağlam, ancak bazı programlar bu dosyayı açmayabilir."
 
 msgid "No records: every slot holds the empty value the regulation defines (nothing was recorded)."
-msgstr "Kayıt yok: tüm yuvalar yönetmeliğin tanımladığı boş değeri içeriyor (hiçbir şey kaydedilmedi)."
+msgstr "Kayıt yok: tüm yuvalar tüzüğün tanımladığı boş değeri içeriyor (hiçbir şey kaydedilmedi)."
 
 msgid "Raw value"
 msgstr "Ham değer"
@@ -2624,7 +2624,7 @@ msgid "The signed data were changed after signing, or the signature is damaged."
 msgstr "İmzalı veriler imzadan sonra değiştirildi veya imza bozuk."
 
 msgid "The regulation leaves this file out of the signed card data, so its signature is not part of the integrity check."
-msgstr "Yönetmelik bu dosyayı kartın imzalı verilerinin dışında tutar, bu nedenle imzası bütünlük denetiminin parçası değildir."
+msgstr "Tüzük bu dosyayı kartın imzalı verilerinin dışında tutar, bu nedenle imzası bütünlük denetiminin parçası değildir."
 
 msgid "No key was available to check this signature."
 msgstr "Bu imzayı denetlemek için kullanılabilir anahtar yoktu."
@@ -2738,7 +2738,7 @@ msgid "Where the rest is taken."
 msgstr "Dinlenmenin nerede yapıldığı."
 
 msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
-msgstr "Kart, dinlenmenin nerede yapıldığını kaydetmez: düzenli bir haftalık dinlenmenin veya telafi olarak kullanılan 45 saati aşan bir dinlenmenin araç dışında geçirilip geçirilmediği ve sürücünün her dört haftada bir işverenin operasyon merkezine veya evine dönüp dönemediği."
+msgstr "Kart, dinlenmenin nerede yapıldığını kaydetmez: düzenli bir haftalık dinlenmenin veya telafi olarak kullanılan 45 saati aşan bir dinlenmenin araç dışında geçirilip geçirilmediği ve sürücünün her dört haftada bir işverenin operasyon merkezine veya evine dönüp dönemediği kayıtlı değildir."
 
 msgid "Ferry and train."
 msgstr "Feribot ve tren."
@@ -2959,7 +2959,7 @@ msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not
 msgstr "Tüzüğün kapsamı dışında sürüş (OUT) kaydedilmiş. Bu, sürüş süresi değildir; başka iş mi yoksa serbest zaman mı sayılacağı kaydedilmez. Yolculuğun ne olduğunu kontrol edin."
 
 msgid "A ferry or train crossing was recorded. A regular daily rest (or a reduced weekly rest) taken on board may be interrupted at most twice, for 1 h in total, if the driver has access to a sleeper cabin, bunk or couchette; a regular weekly rest only on a crossing of 8 h or more with a sleeper cabin. The card does not record this. Check the crossing documents."
-msgstr "Bir feribot veya tren geçişi kaydedilmiş. Gemide veya trende yapılan düzenli günlük dinlenme (veya kısaltılmış haftalık dinlenme), sürücünün yataklı kabine, ranzaya veya kuşete erişimi varsa en fazla iki kez ve toplam 1 saat kesintiye uğratılabilir; düzenli haftalık dinlenme ise yalnızca 8 saat veya daha uzun süren ve yataklı kabin bulunan bir geçişte. Kart bunu kaydetmez. Geçiş belgelerini kontrol edin."
+msgstr "Bir feribot veya tren geçişi kaydedilmiş. Gemide veya trende yapılan düzenli günlük dinlenme (veya kısaltılmış haftalık dinlenme), sürücünün yataklı kabine, ranzaya veya kuşete erişimi varsa en fazla iki kez ve toplam 1 saat kesintiye uğratılabilir; düzenli haftalık dinlenme ise yalnızca 8 saat veya daha uzun süren ve yataklı kabin bulunan bir geçişte kesintiye uğratılabilir. Kart bunu kaydetmez. Geçiş belgelerini kontrol edin."
 
 msgid "In an occasional passenger service the break may be split into two breaks of at least 15 min each, 45 min in total (from 22 May 2024). The card does not record the kind of service: if it was one, the break may be compliant."
 msgstr "Arızi yolcu taşıma hizmetinde mola, her biri en az 15 dk olan iki molaya bölünebilir, toplam 45 dk (22 Mayıs 2024'ten itibaren). Kart hizmetin türünü kaydetmez: böyle bir hizmet idiyse mola kurallara uygun olabilir."
@@ -2995,7 +2995,7 @@ msgid "UTC (tachograph time)"
 msgstr "UTC (takograf saati)"
 
 msgid "Weeks in:"
-msgstr "Haftalar:"
+msgstr "Hafta saat dilimi:"
 
 msgid "The week runs from Monday 00:00 to Sunday 24:00 in this time zone. The tachograph records UTC and the Regulation does not name a time zone: a result near the start or end of a week can differ."
 msgstr "Hafta, bu saat diliminde pazartesi 00:00'dan pazar 24:00'e kadar sürer. Takograf UTC olarak kaydeder ve Tüzük bir saat dilimi belirtmez: haftanın başına veya sonuna yakın bir sonuç farklı olabilir."
@@ -3025,7 +3025,7 @@ msgid "{minutes} min"
 msgstr "{minutes} dk"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Bu süre tek bir uzun dinlenme ya da hiç dinlenme olarak okunursa kurala uyulmamış olur; arada kısa bir faaliyet bulunan iki haftalık dinlenme olarak okunursa kurala uyulmuş olabilir. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."
+msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Bu süre tek bir uzun dinlenme ya da dinlenme olmadığı şeklinde okunursa kurala uyulmamış olur; arada kısa bir faaliyet bulunan iki haftalık dinlenme olarak okunursa kurala uyulmuş olabilir. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."
 
 msgid "Legal notice"
 msgstr "Yasal uyarı"
@@ -3079,10 +3079,10 @@ msgid "  Download interval"
 msgstr "  İndirme aralığı"
 
 msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
-msgstr "Önceki indirmeden bu yana kayıtlı faaliyet olan günler ({date}): {days}; sürücü kartı için azami: {limit}"
+msgstr "Önceki indirmeden bu yana kayıtlı faaliyet olan günler ({date}): {days}; sürücü kartı için azami sınır: {limit}"
 
 msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
-msgstr "Önceki indirmeden bu yana kayıtlı faaliyet olan günler ({date}): {days}; araç ünitesi için azami: {limit}"
+msgstr "Önceki indirmeden bu yana kayıtlı faaliyet olan günler ({date}): {days}; araç ünitesi için azami sınır: {limit}"
 
 msgid "Calendar days since the previous download ({date}): {days}. The file does not reach back to it, so days with activity cannot be counted: no conclusion."
 msgstr "Önceki indirmeden bu yana takvim günleri ({date}): {days}. Dosya o indirmeye kadar uzanmıyor, bu nedenle faaliyetli günler sayılamıyor: sonuç yok."
@@ -3091,7 +3091,7 @@ msgid "Measured on the data recorded in this file, not on the actual download da
 msgstr "Gerçek indirme tarihlerine göre değil, bu dosyada kayıtlı verilere göre ölçülmüştür: şirketin indirme kayıtlarını kontrol edin. (AB) 581/2010 sayılı Tüzük, madde 1(3) ve gerekçe 3: yalnızca kayıtlı faaliyet olan günler sayılır."
 
 msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
-msgstr "İndirme süreleri: veriler sürücü kartından 28 gün içinde ve araç ünitesinden 90 gün içinde indirilmelidir; yalnızca kayıtlı faaliyet olan günler sayılır ((AB) 581/2010 sayılı Tüzük, madde 1 ve gerekçe 3). Yol kenarı denetiminde sürücü kartı ve içinde bulunulan gün ile önceki 56 günün kayıtlarını gösterebilmelidir ((AB) 165/2014 sayılı Tüzük, madde 36, (AB) 2020/1054 sayılı Tüzük ile değiştirilmiş haliyle, 31 Aralık 2024'ten itibaren)."
+msgstr "İndirme süreleri: veriler sürücü kartından 28 gün içinde ve araç ünitesinden 90 gün içinde indirilmelidir; yalnızca kayıtlı faaliyet olan günler sayılır ((AB) 581/2010 sayılı Tüzük, madde 1 ve gerekçe 3). Yol kenarı denetiminde sürücü, kartı ve içinde bulunulan gün ile önceki 56 günün kayıtlarını gösterebilmelidir ((AB) 165/2014 sayılı Tüzük, madde 36, (AB) 2020/1054 sayılı Tüzük ile değiştirilmiş haliyle, 31 Aralık 2024'ten itibaren)."
 
 msgid "Download intervals."
 msgstr "İndirme aralıkları."
@@ -3109,7 +3109,7 @@ msgid "Pseudonymise personal data"
 msgstr "Kişisel verileri takma adlandır"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "Dosya anonimleştirilmedi, takma adlandırıldı: adlar, kart numaraları, plakalar, VIN ve seri numaraları yer tutucularla değiştirildi, ancak tarihler ve faaliyetler bir kişiyi hâlâ tanımlayabilir."
+msgstr "Dosya anonimleştirilmedi, takma adlandırıldı: adlar, kart numaraları, plakalar, VIN ve seri numaraları yer tutucularla değiştirildi, ancak tarihler ve faaliyetler bir kişinin kimliğini hâlâ belirleyebilir."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "Takma adlandırılmış dışa aktarma yazılmadı: kişisel bir değer değiştirilemedi. Hiçbir dosya kaydedilmedi."
@@ -3124,4 +3124,4 @@ msgid "Test roots, not ERCA"
 msgstr "Test kökleri, ERCA değil"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Bu süre dinlenme ya da hiç dinlenme olarak okunursa, iki ayrı haftalık dinlenme arasında üçten fazla kısaltılmış günlük dinlenme çıkar; içinde kısa bir faaliyet olduğu kabul edilirse, günlük dinlenmeler farklı düşer ve üçü geçmez. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."
+msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Bu süre dinlenme ya da dinlenme olmadığı şeklinde okunursa, iki haftalık dinlenme arasında üçten fazla kısaltılmış günlük dinlenme çıkar; içinde kısa bir faaliyet olduğu kabul edilirse, günlük dinlenmeler farklı dağılır ve üçü geçmez. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."

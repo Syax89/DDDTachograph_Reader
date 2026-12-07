@@ -2714,13 +2714,13 @@ msgid "Two drivers (crew mode)."
 msgstr "Twee bestuurders (meervoudige bemanning)."
 
 msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "De dagelijkse rusttijd van 9 h binnen 30 h en onderbrekingen die worden genomen terwijl de andere bestuurder rijdt, worden niet beoordeeld; in perioden met meervoudige bemanning zijn de resultaten voor onderbreking, dagelijkse rijtijd en dagelijkse rusttijd “Te controleren”."
+msgstr "De dagelijkse rusttijd van 9 u binnen 30 u en onderbrekingen die worden genomen terwijl de andere bestuurder rijdt, worden niet beoordeeld; in perioden met meervoudige bemanning zijn de resultaten voor onderbreking, dagelijkse rijtijd en dagelijkse rusttijd “Te controleren”."
 
 msgid "Occasional passenger services."
 msgstr "Ongeregeld personenvervoer."
 
 msgid "The break split into two breaks of at least 15 min each (45 min in total), the daily rest within 25 h and the weekly rest postponed up to 12 consecutive 24-hour periods depend on the kind of service, which the card does not record."
-msgstr "De onderbreking verdeeld over twee onderbrekingen van elk ten minste 15 min (in totaal 45 min), de dagelijkse rusttijd binnen 25 h en de wekelijkse rusttijd uitgesteld tot maximaal 12 opeenvolgende perioden van 24 uur hangen af van de aard van de dienst, die de kaart niet registreert."
+msgstr "De onderbreking verdeeld over twee onderbrekingen van elk ten minste 15 min (in totaal 45 min), de dagelijkse rusttijd binnen 25 u en de wekelijkse rusttijd uitgesteld tot maximaal 12 opeenvolgende perioden van 24 uur hangen af van de aard van de dienst, die de kaart niet registreert."
 
 msgid "Two reduced weekly rests in a row (international goods transport)."
 msgstr "Twee opeenvolgende verkorte wekelijkse rusttijden (internationaal goederenvervoer)."
@@ -2732,19 +2732,19 @@ msgid "Compensation of reduced weekly rests."
 msgstr "Compensatie van verkorte wekelijkse rusttijden."
 
 msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Of elke verkorting vóór het einde van de derde week daarna en bloc is gecompenseerd en aansluitend op een rusttijd van ten minste 9 h is genomen, wordt niet gecontroleerd."
+msgstr "Of elke verkorting vóór het einde van de derde week daarna en bloc is gecompenseerd en aansluitend op een rusttijd van ten minste 9 u is genomen, wordt niet gecontroleerd."
 
 msgid "Where the rest is taken."
 msgstr "Waar de rust wordt genomen."
 
 msgid "The card does not record where a rest was taken: whether a regular weekly rest, or one over 45 h taken as compensation, was spent outside the vehicle, and whether the driver could return every four weeks to the employer's operational centre or home."
-msgstr "De kaart registreert niet waar een rusttijd is genomen: of een normale wekelijkse rusttijd, of een rusttijd van meer dan 45 h ter compensatie, buiten het voertuig is doorgebracht, en of de bestuurder elke vier weken kon terugkeren naar de exploitatievestiging van de werkgever of naar huis."
+msgstr "De kaart registreert niet waar een rusttijd is genomen: of een normale wekelijkse rusttijd, of een rusttijd van meer dan 45 u ter compensatie, buiten het voertuig is doorgebracht, en of de bestuurder elke vier weken kon terugkeren naar de exploitatievestiging van de werkgever of naar huis."
 
 msgid "Ferry and train."
 msgstr "Veerboot en trein."
 
 msgid "Access to a sleeper cabin, bunk or couchette, and the conditions for a regular weekly rest on board, are not recorded. Rests around a recorded crossing are assessed both with and without the interruptions allowed (at most two, 1 h in total)."
-msgstr "De toegang tot een slaapcabine, bed of slaapbank en de voorwaarden voor een normale wekelijkse rusttijd aan boord worden niet geregistreerd. Rusttijden rond een geregistreerde overtocht worden zowel met als zonder de toegestane onderbrekingen (ten hoogste twee, in totaal 1 h) beoordeeld."
+msgstr "De toegang tot een slaapcabine, bed of slaapbank en de voorwaarden voor een normale wekelijkse rusttijd aan boord worden niet geregistreerd. Rusttijden rond een geregistreerde overtocht worden zowel met als zonder de toegestane onderbrekingen (ten hoogste twee, in totaal 1 u) beoordeeld."
 
 msgid "Travel to take charge of a vehicle."
 msgstr "Reizen om de besturing van een voertuig over te nemen."
@@ -2756,7 +2756,7 @@ msgid "Exceptional departures."
 msgstr "Uitzonderlijke afwijkingen."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
-msgstr "Het overschrijden van de grenzen om een geschikte stopplaats te bereiken, of met maximaal 1 h / 2 h om de woonplaats of de exploitatievestiging te bereiken, vereist een met de hand aangetekende reden; de kaart bevat die niet."
+msgstr "Het overschrijden van de grenzen om een geschikte stopplaats te bereiken, of met maximaal 1 u / 2 u om de woonplaats of de exploitatievestiging te bereiken, vereist een met de hand aangetekende reden; de kaart bevat die niet."
 
 msgid "Exemptions and out-of-scope driving (OUT)."
 msgstr "Uitzonderingen en rijden buiten toepassingsgebied (OUT)."
@@ -2786,7 +2786,7 @@ msgid "Week and time zone."
 msgstr "Week en tijdzone."
 
 msgid "Weeks run from Monday 00:00 to Sunday 24:00 in the time zone chosen for the analysis (UTC, the time the tachograph records, unless changed). The Regulation does not state a time zone, and the program does not know which one a check uses: results near the start or end of a week may differ. The tachograph's own calculations use UTC weeks (Annex IC of Regulation (EU) 2016/799)."
-msgstr "Weken lopen van maandag 00:00 tot zondag 24:00 in de tijdzone die voor de analyse is gekozen (UTC, de tijd die de tachograaf registreert, tenzij gewijzigd). De verordening noemt geen tijdzone en het programma weet niet welke een controle gebruikt: resultaten rond het begin of einde van een week kunnen afwijken. De eigen berekeningen van de tachograaf gebruiken weken in UTC (bijlage I C bij Verordening (EU) 2016/799)."
+msgstr "Weken lopen van maandag 00:00 tot zondag 24:00 in de tijdzone die voor de analyse is gekozen (UTC, de tijd die de tachograaf registreert, tenzij gewijzigd). De verordening noemt geen tijdzone en het programma weet niet welke een controle gebruikt: resultaten rond het begin of einde van een week kunnen afwijken. De eigen berekeningen van de tachograaf gebruiken weken in UTC (bijlage 1C bij Verordening (EU) 2016/799)."
 
 msgid "Severity and penalties."
 msgstr "Ernst en sancties."
@@ -2989,7 +2989,7 @@ msgid "Not specified"
 msgstr "Niet opgegeven"
 
 msgid "The card does not record the kind of transport. Choosing it only removes the derogations of the other sector; it does not prove that a derogation applies."
-msgstr "De kaart registreert niet de soort vervoer. Een keuze sluit alleen de afwijkingen van de andere sector uit; ze bewijst niet dat een afwijking van toepassing is."
+msgstr "De kaart registreert niet het soort vervoer. Een keuze sluit alleen de afwijkingen van de andere sector uit; ze bewijst niet dat een afwijking van toepassing is."
 
 msgid "UTC (tachograph time)"
 msgstr "UTC (tijd van de tachograaf)"
@@ -3109,7 +3109,7 @@ msgid "Pseudonymise personal data"
 msgstr "Persoonsgegevens pseudonimiseren"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "Het bestand is gepseudonimiseerd, niet geanonimiseerd: namen, kaartnummers, kentekens, VIN en serienummers zijn vervangen door plaatsaanduidingen, maar datums en activiteiten kunnen een persoon nog steeds identificeren."
+msgstr "Het bestand is gepseudonimiseerd, niet geanonimiseerd: namen, kaartnummers, kentekens, VIN en serienummers zijn vervangen door plaatshouders, maar datums en activiteiten kunnen een persoon nog steeds identificeren."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
 msgstr "De gepseudonimiseerde export is niet geschreven: een persoonlijke waarde kon niet worden vervangen. Er is geen bestand opgeslagen."

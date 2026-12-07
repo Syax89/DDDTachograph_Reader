@@ -2391,7 +2391,7 @@ msgid "Close"
 msgstr "Dún"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Creidiúintí: leanann leaganacha amach na réimsí agus na seiceálacha cripteagrafacha Rialachán (AE) Uimh. 165/2014, Rialachán (AE) 2016/799 (Iarscríbhinn 1C), Rialachán (CEE) 3821/85 (Iarscríbhinn 1B) agus Rialacháin (AE) 2021/1228 agus 2023/980."
+msgstr "Creidiúintí: leanann leaganacha amach na réimsí agus na seiceálacha cripteagrafacha Rialachán (AE) Uimh. 165/2014, Rialachán (AE) 2016/799 ón gCoimisiún (Iarscríbhinn 1C), Rialachán (CEE) 3821/85 (Iarscríbhinn 1B) agus Rialacháin (AE) 2021/1228 agus 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader ar GitHub"
@@ -2539,7 +2539,7 @@ msgid "VU date and time"
 msgstr "Dáta agus am an aonaid feithicle"
 
 msgid "Member State certificate"
-msgstr "Deimhniú an Bhallstáit"
+msgstr "Teastas an Bhallstáit"
 
 msgid "Odometer at midnight"
 msgstr "Odaiméadar ag meán oíche"
@@ -2551,7 +2551,7 @@ msgid "Registration plate"
 msgstr "Uimhir chláraithe"
 
 msgid "VU certificate"
-msgstr "Deimhniú an aonaid feithicle"
+msgstr "Teastas an aonaid feithicle"
 
 msgid "None"
 msgstr "Dada"
@@ -2603,7 +2603,7 @@ msgid "Signed by"
 msgstr "Sínithe ag"
 
 msgid "Certificate chain"
-msgstr "Slabhra deimhnithe"
+msgstr "Slabhra teastas"
 
 msgid "Vehicle unit"
 msgstr "Aonad feithicle"
@@ -2639,10 +2639,10 @@ msgid "{part}: {length} bytes, from {start} to {end}"
 msgstr "{part}: {length} beart, ó {start} go {end}"
 
 msgid "The certificates at the start of the section are not signed: they authenticate the key."
-msgstr "Níl na deimhnithe ag tús na rannóige sínithe: fíordheimhníonn siad an eochair."
+msgstr "Níl na teastais ag tús na rannóige sínithe: fíordheimhníonn siad an eochair."
 
 msgid "See Security & Certificates: checking the EF signatures does not check the certificate chain."
-msgstr "Féach Slándáil agus deimhnithe: ní sheiceálann seiceáil síniú na EF an slabhra deimhnithe."
+msgstr "Féach Slándáil agus teastais: ní sheiceálann seiceáil síniú na EF an slabhra teastas."
 
 msgid "File not recognised"
 msgstr "Níor aithníodh an comhad"
@@ -2672,7 +2672,7 @@ msgid "The file could not be read."
 msgstr "Níorbh fhéidir an comhad a léamh."
 
 msgid "The export could not be saved."
-msgstr "Níorbh fhéidir an t-easpórtáil a shábháil."
+msgstr "Níorbh fhéidir an easpórtáil a shábháil."
 
 msgid "The file was read, but it could not be displayed completely."
 msgstr "Léadh an comhad, ach níorbh fhéidir é a thaispeáint go hiomlán."
@@ -2705,7 +2705,7 @@ msgid "The file is empty. The download may not have finished: download it again 
 msgstr "Tá an comhad folamh. B'fhéidir nár críochnaíodh an íoslódáil: íoslódáil arís é ón gcárta nó ón aonad feithicle."
 
 msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
-msgstr "Tá na chéad {exported} as {available} ró sa rannán “{section}” (teorainn an ríomhchláir do {kind})."
+msgstr "Tá na chéad {exported} ró as {available} sa rannán “{section}” (teorainn an ríomhchláir do {kind})."
 
 msgid "The texts in the exported file are in English."
 msgstr "Tá na téacsanna sa chomhad easpórtáilte i mBéarla."
@@ -2738,7 +2738,7 @@ msgid "Compensation of reduced weekly rests."
 msgstr "Cúiteamh i dtréimhsí scíthe seachtainiúla laghdaithe."
 
 msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Ní sheiceáiltear ar cúitíodh gach laghdú en bloc faoi dheireadh an tríú seachtain ina dhiaidh sin, agus ar ceanglaíodh é le tréimhse scíthe 9 h ar a laghad."
+msgstr "Ní sheiceáiltear ar cúitíodh gach laghdú en bloc faoi dheireadh na tríú seachtaine ina dhiaidh sin, agus ar ceanglaíodh é le tréimhse scíthe 9 h ar a laghad."
 
 msgid "Where the rest is taken."
 msgstr "An áit a nglactar an scíth."
@@ -2759,7 +2759,7 @@ msgid "Time spent travelling to or from a vehicle that is not at home or at the 
 msgstr "Ní dhéantar measúnú ar an am a chaitear ag taisteal chuig feithicil nó uaithi nach bhfuil sa bhaile ná ag an ionad oibríochtúil."
 
 msgid "Exceptional departures."
-msgstr "Imeachtaí eisceachtúla."
+msgstr "Diallais eisceachtúla."
 
 msgid "Exceeding the limits to reach a suitable stopping place, or up to 1 h / 2 h to get home or to the operating centre, needs a reason written by hand; the card does not hold it."
 msgstr "Chun na teorainneacha a shárú d'fhonn áit stadta oiriúnach a bhaint amach, nó suas le 1 h / 2 h chun teacht abhaile nó go dtí an t-ionad oibríochtúil, teastaíonn cúis scríofa de láimh; níl sí ar an gcárta."
@@ -2977,7 +2977,7 @@ msgid "In international goods transport two reduced weekly rests in a row may be
 msgstr "In iompar idirnáisiúnta earraí, féadfar dhá thréimhse scíthe sheachtainiúla laghdaithe as a chéile a ghlacadh má thosaíonn siad lasmuigh de Bhallstát bunaíochta an fhostóra agus lasmuigh de thír chónaithe an tiománaí araon; ní sháraíonn aon tréimhse ceithre seachtaine sa chomhad an coinníoll ceithre seachtaine. Ní thaifeadann an cárta cá háit ar glacadh na tréimhsí scíthe ná cineál an iompair, agus ní sheiceáiltear cúiteamh na laghduithe."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
-msgstr "In aon seirbhís ócáideach paisinéirí amháin, féadfar an tréimhse scíthe sheachtainiúil a chur siar suas le 12 thréimhse 24 uair an chloig as a chéile tar éis tréimhse scíthe sheachtainiúil rialta, faoi choinníollacha nach dtaifeadann an cárta."
+msgstr "In aon seirbhís ócáideach paisinéirí amháin, féadfar an tréimhse scíthe sheachtainiúil a chur siar suas le 12 thréimhse 24 uair an chloig as a chéile tar éis tréimhse scíthe seachtainiúla rialta, faoi choinníollacha nach dtaifeadann an cárta."
 
 msgid "Driving and rest times are analysed only for driver-card downloads."
 msgstr "Ní dhéantar anailís ar amanna tiomána agus scíthe ach i gcás íoslódálacha cárta tiománaí."
@@ -3061,7 +3061,7 @@ msgid "Periods"
 msgstr "Tréimhsí"
 
 msgid "Overspeeding events recorded by the unit"
-msgstr "Róluas arna thaifeadadh ag an aonad"
+msgstr "Imeachtaí róluais arna dtaifeadadh ag an aonad"
 
 msgid "Authorised speed {speed} km/h (calibration)"
 msgstr "Luas údaraithe {speed} km/h (calabrú)"
@@ -3085,7 +3085,7 @@ msgid "  Download interval"
 msgstr "  Eatramh íoslódála"
 
 msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a driver card: {limit}"
-msgstr "Laethanta le gníomhaíocht taifeadta ón íoslódáil roimhe seo ({date}): {days}; uasmhéid do chárta tiomána: {limit}"
+msgstr "Laethanta le gníomhaíocht taifeadta ón íoslódáil roimhe seo ({date}): {days}; uasmhéid do chárta tiománaí: {limit}"
 
 msgid "Days with recorded activity since the previous download ({date}): {days}; maximum for a vehicle unit: {limit}"
 msgstr "Laethanta le gníomhaíocht taifeadta ón íoslódáil roimhe seo ({date}): {days}; uasmhéid d'aonad feithicle: {limit}"
@@ -3094,16 +3094,16 @@ msgid "Calendar days since the previous download ({date}): {days}. The file does
 msgstr "Laethanta féilire ón íoslódáil roimhe seo ({date}): {days}. Ní théann an comhad siar chomh fada léi, mar sin ní féidir na laethanta le gníomhaíocht a chomhaireamh: níl aon chonclúid."
 
 msgid "Measured on the data recorded in this file, not on the actual download dates: check the company's download records. Regulation (EU) No 581/2010, art. 1(3) and recital 3: only days with a recorded activity count."
-msgstr "Tomhaiste ar na sonraí atá taifeadta sa chomhad seo, ní ar na dátaí íoslódála iarbhír: seiceáil taifid íoslódála an chomhlachta. Rialachán (AE) Uimh. 581/2010, Airteagal 1(3) agus aithris 3: ní áirítear ach laethanta le gníomhaíocht taifeadta."
+msgstr "Tomhaiste ar na sonraí atá taifeadta sa chomhad seo, ní ar na dátaí íoslódála iarbhír: seiceáil taifid íoslódála na cuideachta. Rialachán (AE) Uimh. 581/2010, Airteagal 1(3) agus aithris 3: ní áirítear ach laethanta le gníomhaíocht taifeadta."
 
 msgid "Download limits: data must be downloaded from a driver card within 28 days and from a vehicle unit within 90 days, counting only days with a recorded activity (Regulation (EU) No 581/2010, art. 1 and recital 3). At a roadside check a driver must be able to show the card and the records of the current day and the preceding 56 days (Regulation (EU) No 165/2014, art. 36, as amended by Regulation (EU) 2020/1054, from 31 December 2024)."
-msgstr "Teorainneacha íoslódála: ní mór sonraí a íoslódáil ó chárta tiomána laistigh de 28 lá agus ó aonad feithicle laistigh de 90 lá, gan ach laethanta le gníomhaíocht taifeadta a áireamh (Rialachán (AE) Uimh. 581/2010, Airteagal 1 agus aithris 3). Ag seiceáil cois bóthair ní mór don tiománaí a bheith in ann an cárta agus taifid an lae reatha agus na 56 lá roimhe a thaispeáint (Rialachán (AE) Uimh. 165/2014, Airteagal 36, arna leasú le Rialachán (AE) 2020/1054, ón 31 Nollaig 2024)."
+msgstr "Teorainneacha íoslódála: ní mór sonraí a íoslódáil ó chárta tiománaí laistigh de 28 lá agus ó aonad feithicle laistigh de 90 lá, gan ach laethanta le gníomhaíocht taifeadta a áireamh (Rialachán (AE) Uimh. 581/2010, Airteagal 1 agus aithris 3). Ag seiceáil cois bóthair ní mór don tiománaí a bheith in ann an cárta agus taifid an lae reatha agus na 56 lá roimhe a thaispeáint (Rialachán (AE) Uimh. 165/2014, Airteagal 36, arna leasú le Rialachán (AE) 2020/1054, ón 31 Nollaig 2024)."
 
 msgid "Download intervals."
 msgstr "Eatraimh íoslódála."
 
 msgid "The program counts the days with a recorded activity after the previous download recorded in the file. It does not know the actual download dates, the company's records or the days not in the file; where the file does not reach back to the previous download, it draws no conclusion."
-msgstr "Comhaireann an clár na laethanta le gníomhaíocht taifeadta tar éis na híoslódála roimhe seo atá taifeadta sa chomhad. Níl eolas aige ar na dátaí íoslódála iarbhír, ar thaifid an chomhlachta ná ar na laethanta nach bhfuil sa chomhad; nuair nach dtéann an comhad siar go dtí an íoslódáil roimhe seo, ní tharraingíonn sé aon chonclúid."
+msgstr "Comhaireann an clár na laethanta le gníomhaíocht taifeadta tar éis na híoslódála roimhe seo atá taifeadta sa chomhad. Níl eolas aige ar na dátaí íoslódála iarbhír, ar thaifid na cuideachta ná ar na laethanta nach bhfuil sa chomhad; nuair nach dtéann an comhad siar go dtí an íoslódáil roimhe seo, ní tharraingíonn sé aon chonclúid."
 
 msgid "The program does not assess the points below."
 msgstr "Ní dhéanann an ríomhchlár measúnú ar na pointí thíos."
@@ -3115,10 +3115,10 @@ msgid "Pseudonymise personal data"
 msgstr "Sonraí pearsanta a bhréagainmniú"
 
 msgid "The file is pseudonymised, not anonymised: names, card numbers, plates, VIN and serial numbers are replaced by placeholders, but dates and activities can still identify a person."
-msgstr "Tá an comhad bréagainmnithe, ní anaithnidithe: cuireadh sealbhóirí ionad ainmneacha, uimhreacha cártaí, uimhirphlátaí, VIN agus sraithuimhreacha, ach is féidir le dátaí agus gníomhaíochtaí duine a aithint fós."
+msgstr "Tá an comhad bréagainmnithe, ní anaithnidithe: cuireadh ionadchoinneálaithe in ionad ainmneacha, uimhreacha cártaí, uimhirphlátaí, VIN agus sraithuimhreacha, ach is féidir le dátaí agus gníomhaíochtaí duine a aithint fós."
 
 msgid "The pseudonymised export was not written: a personal value could not be replaced. No file was saved."
-msgstr "Níor scríobhadh an t-easpórtáil bhréagainmnithe: níorbh fhéidir luach pearsanta a athsholáthar. Níor sábháladh aon chomhad."
+msgstr "Níor scríobhadh an easpórtáil bhréagainmnithe: níorbh fhéidir luach pearsanta a athsholáthar. Níor sábháladh aon chomhad."
 
 msgid "Trusted roots"
 msgstr "Fréamhacha iontaofa"
@@ -3130,4 +3130,4 @@ msgid "Test roots, not ERCA"
 msgstr "Fréamhacha tástála, ní ERCA"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} gan taifid (níl an cárta curtha isteach, nó tá laethanta ar iarraidh). Má léitear an t-am seo mar scíth, nó mar gan aon scíth, bíonn níos mó ná trí scíth laethúil laghdaithe idir dhá scíth seachtainiúla; má léitear é le gníomhaíocht ghearr istigh ann, titeann na scíthe laethúla ar bhealach eile agus ní bhíonn níos mó ná trí cinn. Ní féidir le sonraí an chárta é seo a chinneadh: seiceáil le fianaise eile (mar shampla iontráil láimhe nó ráiteas an tiománaí)."
+msgstr "{duration} gan taifid (níl an cárta curtha isteach, nó tá laethanta ar iarraidh). Má léitear an t-am seo mar scíth, nó mar gan aon scíth, bíonn níos mó ná trí scíth laethúla laghdaithe idir dhá scíth seachtainiúla; má léitear é le gníomhaíocht ghearr istigh ann, titeann na scíthe laethúla ar bhealach eile agus ní bhíonn níos mó ná trí cinn. Ní féidir le sonraí an chárta é seo a chinneadh: seiceáil le fianaise eile (mar shampla iontráil láimhe nó ráiteas an tiománaí)."

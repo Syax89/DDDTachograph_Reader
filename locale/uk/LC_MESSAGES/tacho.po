@@ -1495,7 +1495,7 @@ msgid "Application Identification"
 msgstr "Ідентифікація застосунку"
 
 msgid "Company Card Application Identification"
-msgstr "Ідентифікація застосунку картки підприємства"
+msgstr "Ідентифікація застосунку картки компанії"
 
 msgid "Control Card Application Identification"
 msgstr "Ідентифікація застосунку контрольної картки"
@@ -2387,7 +2387,7 @@ msgid "Close"
 msgstr "Закрити"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Подяки: розкладка полів і криптографічні перевірки відповідають Регламенту (ЄС) № 165/2014, Регламенту (ЄС) 2016/799 (додаток 1C), Регламенту (ЄЕС) 3821/85 (додаток 1B) та Регламентам (ЄС) 2021/1228 і 2023/980."
+msgstr "Джерела: розкладка полів і криптографічні перевірки відповідають Регламенту (ЄС) № 165/2014, Регламенту (ЄС) 2016/799 (додаток 1C), Регламенту (ЄЕС) 3821/85 (додаток 1B) та Регламентам (ЄС) 2021/1228 і 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader на GitHub"
@@ -2475,7 +2475,7 @@ msgid "Signature"
 msgstr "Підпис"
 
 msgid "{count} units · {length} bytes"
-msgstr "{count} блоків · {length} байтів"
+msgstr "Блоків: {count} · {length} байтів"
 
 msgid "Bytes"
 msgstr "Байти"
@@ -2698,7 +2698,7 @@ msgid "The file or folder could not be found. If it is on a USB key or a network
 msgstr "Не вдалося знайти файл або теку. Якщо вони на USB-накопичувачі чи мережевому диску, перевірте, що його досі підключено."
 
 msgid "The file is empty. The download may not have finished: download it again from the card or the vehicle unit."
-msgstr "Файл порожній. Можливо, вивантаження не завершилося: вивантажте його знову з картки або з бортового блока."
+msgstr "Файл порожній. Можливо, вивантаження не завершилося: вивантажте його знову з картки або з бортового пристрою."
 
 msgid "The section “{section}” contains the first {exported} of {available} rows (the program's limit for {kind})."
 msgstr "Розділ «{section}» містить перші {exported} з {available} рядків (обмеження програми для {kind})."

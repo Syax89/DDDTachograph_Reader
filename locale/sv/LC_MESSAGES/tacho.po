@@ -2385,7 +2385,7 @@ msgid "Close"
 msgstr "Stäng"
 
 msgid "Credits: the field layouts and the cryptographic checks follow Regulation (EU) No 165/2014, Commission Regulation (EU) 2016/799 (Annex 1C), Regulation (EEC) 3821/85 (Annex 1B) and Regulations (EU) 2021/1228 and 2023/980."
-msgstr "Tack till: fältlayouterna och de kryptografiska kontrollerna följer förordning (EU) nr 165/2014, förordning (EU) 2016/799 (bilaga 1C), förordning (EEG) 3821/85 (bilaga 1B) samt förordningarna (EU) 2021/1228 och 2023/980."
+msgstr "Källhänvisningar: fältlayouterna och de kryptografiska kontrollerna följer förordning (EU) nr 165/2014, kommissionens förordning (EU) 2016/799 (bilaga 1C), förordning (EEG) 3821/85 (bilaga 1B) samt förordningarna (EU) 2021/1228 och 2023/980."
 
 msgid "DDD Reader on GitHub"
 msgstr "DDD Reader på GitHub"
@@ -2732,7 +2732,7 @@ msgid "Compensation of reduced weekly rests."
 msgstr "Kompensation för reducerade veckovilor."
 
 msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Om varje reducering har kompenserats sammanhängande före utgången av den tredje veckan därefter och i samband med en vila på minst 9 h kontrolleras inte."
+msgstr "Om varje reducering har kompenserats sammanhängande före utgången av den tredje veckan därefter och tillsammans med en vila på minst 9 h kontrolleras inte."
 
 msgid "Where the rest is taken."
 msgstr "Var vilan tas."
@@ -3025,7 +3025,7 @@ msgid "{minutes} min"
 msgstr "{minutes} min"
 
 msgid "{duration} without records (card not inserted, or days missing). Read as one long rest, or as no rest, they do not meet the rule; read as two weekly rests with a short activity between them, they can. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
-msgstr "{duration} utan registreringar (kortet inte isatt, eller dagar saknas). Läst som en enda lång vila, eller som ingen vila, uppfyller tiden inte regeln; läst som två veckovilor med en kort aktivitet emellan kan den uppfylla den. Kortets data kan inte avgöra detta: kontrollera med andra underlag (till exempel en manuell inmatning eller förarens uppgifter)."
+msgstr "{duration} utan registreringar (kortet inte isatt, eller dagar saknas). Läst som en enda lång vila, eller som ingen vila, uppfyller tiden inte regeln; läst som två veckovilor med en kort aktivitet emellan kan den uppfylla regeln. Kortets data kan inte avgöra detta: kontrollera med andra underlag (till exempel en manuell inmatning eller förarens uppgifter)."
 
 msgid "Legal notice"
 msgstr "Rättsligt meddelande"
