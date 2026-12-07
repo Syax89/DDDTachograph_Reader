@@ -23,6 +23,14 @@
 
 ### Added
 
+- **C01 samples.** Six anonymised derivatives of real downloads (G1 card and
+  VU, G2 card and VU, two G2.2 VUs) in `tests/c01/`, re-signed with test
+  chains (`card_crypto.resign_card` for cards, `vu_crypto.resign` for VUs).
+  Each one reads Verified only with its own test roots and never with
+  `certs/`; `tests/unit/test_c01_samples.py` checks the manifest's verdicts.
+  The privacy guard admits a `.ddd` file only when the C01 manifest lists it
+  as anonymised with its exact SHA-256.
+
 - **Time zone of the weeks (561 analysis).** The weeks of art. 4(i) can be counted
   in an IANA time zone instead of UTC (`analyse_result(..., week_timezone="Europe/Rome")`,
   `--week-timezone NAME` with `--rules` and `--period-report`). UTC stays the default and

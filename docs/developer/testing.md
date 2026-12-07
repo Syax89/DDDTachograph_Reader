@@ -305,6 +305,38 @@ Expected verdicts of a signed synthetic VU download:
 A re-signed download is never a real verified file: use the test root only in
 tests and CI, and declare both verdicts in the sample's manifest.
 
+## C01 samples (`tests/c01/`)
+
+Six anonymised derivatives of real downloads: G1 card, G1 VU, G2 card, G2 VU
+and two G2.2 VUs. DDD QA anonymised them: names, card numbers, plates, VINs,
+addresses, serial numbers and GNSS positions are rewritten. Dates are shifted
+and odometers offset, by amounts that are not published. Certificates are
+zeroed. The reviewer approved them, and they were then re-signed with test
+chains:
+
+- vehicle units with `tests.unit.vu_crypto.resign`;
+- cards with `tests.unit.card_crypto.resign_card`, which replaces every
+  certificate record (G1 C100/C108, G2 C100/C101/C108/C109) and recomputes
+  every EF signature record. A `76 06` envelope around the card is kept.
+
+Only certificate and signature records differ from the approved anonymised
+copies (their SHA-256 is `anonymised_sha256` in the manifest).
+`tests/c01/manifest.json` records, for each sample:
+- the file and its SHA-256;
+- its test roots (`tests/c01/roots/<code>/`);
+- the expected verdict with those roots (always Verified) and with `certs/`
+  (never Verified).
+
+`tests/unit/test_c01_samples.py` checks all of them.
+
+These are the only `.ddd` files the repository tracks:
+- `.gitignore` admits only `tests/c01/samples/C01-*.ddd` and their roots;
+- the privacy guard (`scripts/check_personal_data.py`) accepts a `.ddd` only
+  when the manifest lists it with `"anonymised": true` and its exact SHA-256.
+
+Changing a sample, adding one or editing the manifest needs the same
+anonymisation review again.
+
 ## Fuzzing (`tests/integration/test_fuzz.py`)
 
 The fuzzing test generates random byte sequences to verify parser robustness:
