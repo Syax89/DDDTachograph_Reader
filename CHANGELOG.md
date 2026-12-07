@@ -173,6 +173,23 @@ New texts are in English and in all 33 translations. English and Italian were re
 
 ### Fixed
 
+- **Impossible GNSS minutes.** Vehicle-unit positions with impossible minutes
+  (60 or more) are no longer shown on maps or exported to GPX/KML; their
+  coordinates now have the card's precision.
+- **Generation-1 data signatures.** A generation-1 signature on card or
+  vehicle-unit data is accepted only in the scheme set for data (PKCS #1 with
+  SHA-1).
+- **Driver card relayed by a vehicle unit (76 06).** A card that is cut short or
+  has bytes after it is read as a card and reported as cut short or partial,
+  like the same card saved directly.
+- **Unsigned card files in the signature report.** The report lists the card
+  files no signature covers (chip identification, card identification, last
+  download, link certificate), and a generation-1 certificate whose issuer
+  reference outside the signature was changed is no longer verified.
+- **Signature count of a generation-2 vehicle unit.** A signature record whose
+  count is wrong, but whose one signature is followed exactly by the next
+  section, is no longer reported as cut short: the count is taken as 1, as
+  Annex 1C sets, and a note says so.
 - **Safer spreadsheets from the period report.** A name or identifier read from
   the file that starts like a formula is written as text in the period report's
   Excel file too, as it already was in its CSV; a control character in it no
@@ -335,6 +352,8 @@ New texts are in English and in all 33 translations. English and Italian were re
 
 ### Changed
 
+- **Faster second-generation driver cards.** A second-generation driver card
+  opens faster (about a third less parse time).
 - **561 results that the card cannot decide.** Results differ from 2.10.0,
   also on the command line. Cases the card cannot decide are now *To be
   checked*: ferry/train and incomplete out-of-scope records, the derogations of
