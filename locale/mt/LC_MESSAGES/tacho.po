@@ -3120,3 +3120,6 @@ msgstr "  Għeruq fdati"
 
 msgid "Test roots, not ERCA"
 msgstr "Għeruq tat-test, mhux ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix mdaħħla, jew ġranet nieqsa). Jekk dan il-ħin jinqara bħala mistrieħ, jew bħala l-ebda mistrieħ, jagħti aktar minn tliet perjodi ta' mistrieħ imnaqqas ta' kuljum bejn żewġ perjodi ta' mistrieħ ta' kull ġimgħa; jekk jinqara b'attività qasira fih, il-perjodi ta' mistrieħ ta' kuljum jaqgħu b'mod differenti u ma jkunux aktar minn tlieta. Id-data tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."

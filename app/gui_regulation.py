@@ -423,7 +423,7 @@ def _infringement_body(finding):
 
 
 def _cause(code, finding):
-    """One paragraph for one cause of a result to be checked (W1–W10), or ``None``."""
+    """One paragraph for one cause of a result to be checked (W1–W11), or ``None``."""
     gap = duration(finding.get("unrecorded_min"))
     if code == r561.REASON_UNRECORDED:
         if finding.get("rule") == r561.RULE_DAILY_REST:                 # W1b
@@ -443,6 +443,13 @@ def _cause(code, finding):
                  "weekly rests with a short activity between them, they can. The card data "
                  "cannot decide this: check with other evidence (for example a manual entry "
                  "or the driver's statement).").format(duration=gap)
+    if code == r561.REASON_SPLIT_DAILY_REST:                             # W11
+        return _("{duration} without records (card not inserted, or days missing). Read "
+                 "as rest, or as no rest, they give more than three reduced daily rests "
+                 "between two weekly rests; read with a short activity inside them, the "
+                 "daily rests fall differently and they do not. The card data cannot decide "
+                 "this: check with other evidence (for example a manual entry or the "
+                 "driver's statement).").format(duration=gap)
     if code == r561.REASON_FAVOURABLE_ONLY:                              # W2
         return _("The result depends on how {duration} without records are read: read "
                  "as rest, they give this result; read as other activity, they do not. "
@@ -489,7 +496,7 @@ def _cause(code, finding):
 
 
 def panel_body(finding):
-    """The paragraphs under one result's heading (P5-14, or one per cause W1–W10).
+    """The paragraphs under one result's heading (P5-14, or one per cause W1–W11).
 
     A cause the window has no text for never hides the others: it gets the
     analysis's own English text for that cause, or, for a code the analysis

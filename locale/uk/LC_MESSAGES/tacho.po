@@ -3118,3 +3118,6 @@ msgstr "  Довірені корені"
 
 msgid "Test roots, not ERCA"
 msgstr "Тестові корені, не ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "Період без записів: {duration} (картку не було вставлено або бракує днів). Якщо вважати цей час відпочинком або відсутністю відпочинку, між двома щотижневими відпочинками виходить більше трьох скорочених щоденних відпочинків; якщо вважати, що всередині нього була коротка діяльність, щоденні відпочинки розподіляються інакше і їх не більше трьох. Дані картки не дають змоги це вирішити: перевірте за іншими доказами (наприклад, ручним введенням або поясненням водія)."

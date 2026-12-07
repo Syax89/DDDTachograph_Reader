@@ -3116,3 +3116,6 @@ msgstr "  Luotetut juuret"
 
 msgid "Test roots, not ERCA"
 msgstr "Testijuuret, ei ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos aika luetaan lepoajaksi tai ei lepoajaksi lainkaan, kahden viikoittaisen lepoajan väliin tulee yli kolme lyhennettyä vuorokautista lepoaikaa; jos sen sisällä luetaan olleen lyhyt toiminta, vuorokautiset lepoajat osuvat toisin eikä niitä ole yli kolmea. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."

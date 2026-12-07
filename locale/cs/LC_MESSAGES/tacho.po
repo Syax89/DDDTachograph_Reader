@@ -3118,3 +3118,6 @@ msgstr "  Důvěryhodné kořeny"
 
 msgid "Test roots, not ERCA"
 msgstr "Testovací kořeny, ne ERCA"
+
+msgid "{duration} without records (card not inserted, or days missing). Read as rest, or as no rest, they give more than three reduced daily rests between two weekly rests; read with a short activity inside them, the daily rests fall differently and they do not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
+msgstr "{duration} bez záznamů (karta nevložena nebo chybějící dny). Pokud se tato doba považuje za odpočinek nebo za žádný odpočinek, vychází mezi dvěma týdenními odpočinky více než tři zkrácené denní odpočinky; pokud se v ní předpokládá krátká činnost, denní odpočinky vycházejí jinak a více než tři jich není. Z dat karty to nelze rozhodnout: ověřte to pomocí jiných důkazů (například ručního záznamu nebo prohlášení řidiče)."
