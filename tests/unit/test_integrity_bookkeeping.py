@@ -15,7 +15,7 @@ from app.engine import TachoParser
 from core.parser import g1_walker
 from core.registry.registry import DecoderRegistry
 from tests.unit import vu_synthetic as S
-from tests.unit.real_data import real_ddd_files, require_real_file
+from tests.unit.real_data import corpus_file, corpus_files
 
 TIME = S.BASE_TIME
 
@@ -39,7 +39,7 @@ def _is_partial(result):
 # ── Item 1: an exception is our defect, not a damaged file ────────────────
 
 def test_g1_walker_exception_keeps_its_honest_cause(tmp_path, monkeypatch):
-    path = require_real_file("*_3B330594AC.ddd")          # a real G1 VU download
+    path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")  # a real G1 VU download
     with open(path, "rb") as handle:
         data = handle.read()
 
@@ -77,7 +77,7 @@ def test_gen2_walker_exception_keeps_its_honest_cause(tmp_path, monkeypatch):
 
 
 def test_a_truncated_g1_file_still_reports_a_damaged_file(tmp_path):
-    path = require_real_file("*_3B330594AC.ddd")
+    path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(path, "rb") as handle:
         data = handle.read()
     result, _path = _parse_bytes(tmp_path, "cut.ddd", data[:len(data) // 2])
@@ -121,9 +121,9 @@ def test_unexpected_array_makes_the_download_partial(tmp_path):
 
 
 def test_the_intact_corpus_stays_complete_and_not_partial():
-    files = real_ddd_files()
+    files = corpus_files()                 # DDD/, or without it the C01 samples
     if not files:
-        pytest.skip("no private corpus available")
+        pytest.skip("neither DDD/ files nor C01 samples are present")
     for path in files:
         DecoderRegistry.reset_instance()
         result = TachoParser(path).parse()
@@ -141,7 +141,7 @@ def test_the_intact_corpus_stays_complete_and_not_partial():
 # ── Item 3: a lone dangling 0x76 is a truncated marker, not padding ───────
 
 def test_dangling_marker_byte_makes_the_walk_incomplete(tmp_path):
-    path = require_real_file("*_3B330594AC.ddd")
+    path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(path, "rb") as handle:
         data = handle.read()
     ends = sorted({message["end"] for message in g1_walker.iter_g1_vu_messages(data)})

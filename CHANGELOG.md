@@ -30,6 +30,13 @@
   `certs/`; `tests/unit/test_c01_samples.py` checks the manifest's verdicts.
   The privacy guard admits a `.ddd` file only when the C01 manifest lists it
   as anonymised with its exact SHA-256.
+- **Real-file tests run on the C01 samples.** Without the private `DDD/`
+  folder, the tests that need real downloads now use the C01 samples
+  (`tests/unit/real_data.py`: `c01_files`, `corpus_files`, `corpus_file`),
+  so CI runs them. The samples have their own golden digests
+  (`tests/c01/golden.json`) and coverage baseline
+  (`tests/c01/semantic_coverage.json`). A test that needs a property no sample
+  has still skips, and says which.
 
 - **Time zone of the weeks (561 analysis).** The weeks of art. 4(i) can be counted
   in an IANA time zone instead of UTC (`analyse_result(..., week_timezone="Europe/Rome")`,

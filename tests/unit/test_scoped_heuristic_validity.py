@@ -22,7 +22,7 @@ import pytest
 from app.engine import TachoParser
 from core.parser.heuristic_zone import _identity, _is_empty_day, prune_candidates
 from core.registry.registry import DecoderRegistry
-from tests.unit.real_data import require_real_file
+from tests.unit.real_data import private_file
 
 COUNTS = ("activities", "inserted_drivers", "events", "faults", "places",
           "card_iw_records", "calibrations", "specific_conditions")
@@ -76,7 +76,9 @@ def test_the_identity_of_a_record_uses_its_declared_fields():
 
 def test_a_false_marker_inside_sensor_data_adds_no_activity_day():
     """C-4a: a 76 02 pair inside a TREP 11 payload must not become a day."""
-    raw = Path(require_real_file("*95537A1054.ddd")).read_bytes()
+    raw = Path(private_file("*95537A1054.ddd",
+                            "a sensor download (TREP 11) with a 76 02 pair "
+                            "inside its payload")).read_bytes()
     intact = _parse(raw)
     cut = _parse(raw[:14525])
     for key in COUNTS:
@@ -86,7 +88,10 @@ def test_a_false_marker_inside_sensor_data_adds_no_activity_day():
 
 def test_a_garbled_reread_of_a_driver_is_not_a_second_driver():
     """C-4b: the scan re-read the published message with a shifted card number."""
-    raw = Path(require_real_file("*98F20BEDC7.ddd")).read_bytes()
+    raw = Path(private_file("*98F20BEDC7.ddd",
+                            "this finding's cut (offset 9873 of one private "
+                            "download); the C01 truncation sweep below covers "
+                            "the rule")).read_bytes()
     intact = _parse(raw)
     cut = _parse(raw[:9873])
     seen = {(d.get("surname"), d.get("firstname"), d.get("card_number"))
@@ -101,9 +106,10 @@ def test_a_garbled_reread_of_a_driver_is_not_a_second_driver():
 # ── truncation sweep over the real downloads ─────────────────────────────
 
 def _real_vu_files():
-    from tests.unit.real_data import real_ddd_files
+    """Plain VU download streams of ``DDD/``, or without it of the C01 samples."""
+    from tests.unit.real_data import corpus_files
     files = []
-    for name in real_ddd_files():
+    for name in corpus_files():
         path = Path(name)
         try:
             head = path.read_bytes()[:4]
@@ -122,7 +128,7 @@ def _real_vu_files():
 def test_every_truncation_point_tiles_and_never_invents(index):
     files = _real_vu_files()
     if not files:
-        pytest.skip("no private corpus available")
+        pytest.skip("no generation-1 VU download in DDD/ or in the C01 samples")
     for path in files:
         raw = path.read_bytes()
         intact = _parse(raw)

@@ -9,6 +9,7 @@
 """
 import os
 import struct
+import unittest
 
 import pytest
 
@@ -23,10 +24,10 @@ from tests.unit.test_g1_vu_semantics import (
 TIME = S.BASE_TIME
 
 
-def _parse_file(tmp_path, name, data):
+def _parse_file(tmp_path, name, data, trust_dir=None):
     """Parse *data* written to *tmp_path*; returns the result dict."""
     from tests.unit.test_card_envelope import _parse_bytes as parse
-    return parse(tmp_path, name, data)
+    return parse(tmp_path, name, data, trust_dir)
 
 
 def _trep02_with_times(place_ts, cond_ts, day_ts=TIME):
@@ -112,8 +113,8 @@ def test_two_generation_1_days_with_identical_values_are_both_kept():
 
 def test_a_damaged_file_does_not_double_publish_recovered_records(tmp_path):
     """The byte-scan recovery re-reads bytes: it must not publish twice."""
-    from tests.unit.real_data import require_real_file
-    path = require_real_file("*_3B330594AC.ddd")
+    from tests.unit.real_data import corpus_file
+    path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(path, "rb") as handle:
         data = handle.read()
     cut = data[:len(data) // 2]
@@ -197,7 +198,7 @@ def test_every_label_this_branch_added_has_a_catalog_msgid():
     import re
     from core.utils import report_format as rf
     from tests.unit.real_data import (
-        ROOT_DIR, is_author_corpus, real_ddd_files, vu_generation)
+        ROOT_DIR, corpus_files, is_author_corpus, vu_generation)
 
     any_file = {None, "g1", "g2", "g22"}
     any_vu = {"g1", "g2", "g22"}
@@ -221,9 +222,9 @@ def test_every_label_this_branch_added_has_a_catalog_msgid():
         assert not missing, (path, missing)
 
     # the labels really are what the surfaces render
-    files = real_ddd_files()
+    files = corpus_files()                 # DDD/, or without it the C01 samples
     if not files:
-        pytest.skip("no private corpus available (catalog check passed)")
+        pytest.skip("no DDD/ files or C01 samples (catalog check passed)")
     rendered, kinds = set(), set()
     for path in files:
         DecoderRegistry.reset_instance()
@@ -251,11 +252,11 @@ def test_the_dead_msgids_of_this_branch_are_gone():
 # ── Item 5: every 76 06 card region gets its own verdict ─────────────────
 
 def test_two_card_regions_in_one_file_each_get_a_verdict(tmp_path):
-    from tests.unit.real_data import require_real_file
-    path = require_real_file("*_D47C4D98DF.ddd")
+    from tests.unit.real_data import c01_trust_dir, corpus_file
+    path = corpus_file("*_D47C4D98DF.ddd", "C01-G1-C1")       # 76 06 + G1 card
     with open(path, "rb") as handle:
         card = handle.read()
-    result = _parse_file(tmp_path, "two_cards.ddd", card + card)
+    result = _parse_file(tmp_path, "two_cards.ddd", card + card, c01_trust_dir(path))
     meta = result["metadata"]
     verdicts = meta.get("embedded_card_verdicts") or []
     assert len(verdicts) == 1, verdicts          # the first card owns the file
@@ -267,20 +268,32 @@ def test_two_card_regions_in_one_file_each_get_a_verdict(tmp_path):
 
 
 def test_two_different_cards_and_card_plus_junk(tmp_path):
-    from tests.unit.real_data import require_real_file
-    first = require_real_file("*_D47C4D98DF.ddd")
-    second = require_real_file("*_06C93F5620.ddd")
+    from tests.unit.real_data import (
+        c01_merged_trust_dir, c01_path, is_c01_sample, require_real_file)
+    roots = None
+    try:
+        first = require_real_file("*_D47C4D98DF.ddd")
+        second = require_real_file("*_06C93F5620.ddd")
+    except unittest.SkipTest:
+        # C01: the G1 card relayed by the VU, then the G2 card given the same
+        # two-byte VU header; one trust folder holds both cards' test roots
+        first, second = c01_path("C01-G1-C1"), c01_path("C01-G2-C1")
+        if not (first and second):
+            raise
     with open(first, "rb") as handle:
         one = handle.read()
     with open(second, "rb") as handle:
         two = handle.read()
-    result = _parse_file(tmp_path, "diff_cards.ddd", one + two)
+    if is_c01_sample(second):
+        two = b"\x76\x06" + two
+        roots = c01_merged_trust_dir(str(tmp_path / "roots"), first, second)
+    result = _parse_file(tmp_path, "diff_cards.ddd", one + two, roots)
     assert "Verified" in result["metadata"]["integrity_check"]
     assert (result["metadata"].get("embedded_card_verdicts") or [{}])[0][
         "integrity_check"] == "Verified"
 
     # a second, truncated region gets its own integrity finding
-    cut = _parse_file(tmp_path, "cut_second.ddd", one + two[:len(two) // 2])
+    cut = _parse_file(tmp_path, "cut_second.ddd", one + two[:len(two) // 2], roots)
     findings = cut["metadata"].get("vu_integrity") or []
     assert any(f["status"] in ("card_download_incomplete", "card_envelope_incomplete")
                for f in findings), findings

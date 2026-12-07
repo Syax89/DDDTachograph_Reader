@@ -14,7 +14,7 @@ import pytest
 from app.engine import TachoParser
 from core.structure import build_layout, hex_rows
 from tests.integration import generate_mock_ddd as mock
-from tests.unit.real_data import real_ddd_files
+from tests.unit.real_data import corpus_files
 
 
 def _layout(path):
@@ -236,10 +236,12 @@ def test_hex_rows():
     assert len(hex_rows(b"\x00" * 100, limit=32)) == 2
 
 
-@pytest.mark.parametrize("path", real_ddd_files() or [None])
+@pytest.mark.parametrize("path", corpus_files() or [None],
+                         ids=lambda path: Path(path).name if path else "none")
 def test_every_real_file_is_tiled_and_its_signatures_matched(path):
+    """Every file of ``DDD/``, or without it every committed C01 sample."""
     if path is None:
-        pytest.skip("no private DDD samples")
+        pytest.skip("neither DDD/ files nor C01 samples are present")
     raw = Path(path).read_bytes()
     result = TachoParser(path).parse()
     units = build_layout(raw, result)

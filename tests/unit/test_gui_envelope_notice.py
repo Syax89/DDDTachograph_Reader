@@ -24,7 +24,7 @@ from app import gui  # noqa: E402
 from app.engine import TachoParser  # noqa: E402
 from core.registry.registry import DecoderRegistry  # noqa: E402
 from tests.integration import generate_mock_ddd as mock  # noqa: E402
-from tests.unit.real_data import require_real_file  # noqa: E402
+from tests.unit.real_data import c01_trust_dir, corpus_file  # noqa: E402
 from tests.unit.test_empty_state import close, new_explorer  # noqa: E402
 
 WARNING_TEXT = "{count} integrity warning(s) \u2014 click for details"
@@ -150,13 +150,13 @@ def test_a_vu_file_keeps_the_current_behaviour(explorer, tmp_path):
 
 
 def test_real_wrapped_card_banner_is_the_note_wording(explorer, tmp_path):
-    path = require_real_file("*_D47C4D98DF.ddd")
+    path = corpus_file("*_D47C4D98DF.ddd", "C01-G1-C1")       # 76 06 + G1 card
     with open(path, "rb") as handle:
         raw = handle.read()
     if not raw.startswith(b"\x76\x06"):
         pytest.skip("not a wrapped card")
     DecoderRegistry.reset_instance()
-    result = TachoParser(path).parse()
+    result = TachoParser(path, trust_dir=c01_trust_dir(path)).parse()
     assert "Verified" in result["metadata"]["integrity_check"]
     _render(explorer, result, path)
     text, image, _takefocus = _banner(explorer)
@@ -208,11 +208,7 @@ def test_tampered_wrapped_card_notice_and_warning_coexist(tmp_path):
 
 
 def test_notice_is_shown_once_per_surface(tmp_path):
-    from tests.unit.real_data import real_ddd_files
-    files = [p for p in real_ddd_files() if os.path.basename(p).endswith(
-        "D47C4D98DF.ddd")]
-    if not files:
-        pytest.skip("no private corpus available")
+    files = [corpus_file("*_D47C4D98DF.ddd", "C01-G1-C1")]    # 76 06 + G1 card
     DecoderRegistry.reset_instance()
     result = TachoParser(files[0]).parse()
     warnings, notices = gui._integrity_bullets(result)
