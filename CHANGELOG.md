@@ -4,40 +4,42 @@
 **Driving and rest times (Reg. 561/2006) in the window**
 - The Daily Activities of a driver card show the indicative analysis of the command line: a *Reg. 561/2006* column, two cards and a panel that explains each result in plain words, or why the card cannot decide.
 - *Weeks in:* chooses the time zone in which the weeks are counted. UTC, the tachograph's time, is the default. The dates of weekly results follow the chosen zone.
-- More cases are left *To be checked* instead of being reported as infringements: derogations the card cannot prove, reduced daily rests and weekly rests over two weeks that depend on unrecorded time (art. 8(4), 8(6), 8(9)), and one derogation per pair of weeks.
-- Every computed result has a small note under it: *Indicative only; not a legal determination*, with *What is not assessed ›*. **Help › Legal notice** opens the full notice, and PDF, Excel and CSV reports carry it too.
+- Results differ from 2.10.0, also on the command line. Cases the card cannot decide are now *To be checked*: ferry/train and incomplete out-of-scope records, the derogations of art. 8(6) and 8(6a) and those for occasional passenger services (Reg. (EU) 2024/1258), and rests that depend on unrecorded time (art. 8(4), 8(6), 8(9)). Driving recorded as out of scope is no longer counted as driving time. A weekly rest that falls in two weeks now counts in only one of them (art. 8(9)), so a file can show an infringement that 2.10.0 did not.
+- New command-line options: `--transport goods|passenger` and `--week-timezone NAME`.
+- The 561 results, Detailed Speed, the calibration status and the download interval carry a small note: *Indicative only; not a legal determination*, with *What is not assessed ›*. **Help › Legal notice** opens the full notice, and PDF, Excel and CSV reports say that they have no legal value.
 
 **Privacy**
-- *Export › Pseudonymise personal data* writes PDF, Excel, CSV and JSON from a copy in which names, card numbers, plates, VINs, addresses and positions are replaced. The window does not change. Dates and activities can still identify a person: the file says it is pseudonymised, not anonymised.
+- *Export › Pseudonymise personal data* writes PDF, Excel, CSV and JSON from a copy in which names, card and licence numbers, plates, VINs and serial numbers are replaced by placeholders, and dates of birth, addresses, positions and the source file name are removed. GPX and KML are not offered while the option is on. The window does not change. Dates and activities can still identify a person: the file says it is pseudonymised, not anonymised.
 - *Clear recent files* on the start page removes the stored file paths, which often contain a driver's name or a plate.
 
 **See the file as it is stored**
 - A new *File Structure* tree shows every part of the download in file order. Selecting a part shows what it holds in plain words; a *Bytes* switch shows the raw bytes.
 - Codes read as words: manufacturers (official JRC list), card and equipment types, countries, code pages and the card chip's identification.
 - A control card's controls are shown and exported as *Controls Performed*, and a workshop card's calibrations are decoded.
-- The window shows the download interval next to the period covered: the days recorded since the previous download, against the 28-day (card) or 90-day (vehicle unit) maximum.
+- When the days with a recorded activity since the previous download recorded in the file exceed 28 (card) or 90 (vehicle unit), the Summary says so under *Period covered*; if the file does not reach back to that download, it gives the calendar days and draws no conclusion (Reg. (EU) No 581/2010).
 
 **Clearer signatures and warnings**
-- One signature verdict, in the same words everywhere (window, PDF, Excel, CSV): *Signatures verified*, *Not all signatures checked*, *Data incomplete* or *Signature mismatch*. It is a technical check, not an official verification.
-- The certificate chain checks the issuer and the role of each certificate, as Annex IC requires.
-- Integrity warnings and error messages are plain sentences in the chosen language, with no technical traces. A file that is not a tachograph download is refused instead of being shown as a card.
+- One signature verdict, in the same words everywhere (window, PDF, Excel, CSV): *Signatures verified*, *Not all signatures checked*, *Data incomplete* or *Signature mismatch*. It is a technical check, not an official verification. Certificate revocation is not checked.
+- The signature check now also verifies the issuer and the role of each certificate; a certificate that states no role is reported as *not stated*.
+- A driver card reads as verified only when the records shown are covered by the card's own signatures; records of an unexpected type are no longer decoded. A file that read *Verified* in 2.10.0 can now read differently.
+- In the window, integrity warnings and error messages start with a plain sentence in the chosen language, followed by the technical detail; Python traces are no longer shown. A file with no tachograph data (for example a renamed PDF) is refused instead of being shown as a card.
 
 **Easier to use**
-- Keyboard shortcuts (Open, Export, Find) and keyboard access to every control. Text colours meet WCAG AA contrast.
+- Keyboard shortcuts (Open, Export, Find) and keyboard access to the controls that needed a mouse. Dashboard values and speed-chart labels meet WCAG AA contrast.
 - Technical table columns are hidden behind a switch, dates share one format and a double-click opens the whole record.
 - The *Export Complete* message names the sections that a row limit cut, with their row counts. Only one export runs at a time.
 - Long files no longer freeze the window while the daily totals are computed.
 
 **Fixes**
 - A driver-card day on which the card moved to the other slot no longer adds up to more than 24 hours.
-- Very large or unusually packed files no longer use hundreds of MB of memory: decoding stops at a set limit, and the file is shown as partial with the reason.
-- A file cut in the middle of a record is reported as cut short, and the complete records before the cut are still shown.
+- Decoding a very large or unusually packed file now stops at a set limit and the file is shown as partial, with the reason (a 32 MB vehicle-unit test file that took 740–810 MB now stays under 300 MB).
+- A driver-card file cut in the middle of a record is reported as cut short, and the complete records before the cut are still shown.
 - The card chip identification (EF_ICC) is read at the right offsets.
 
 **Packages**
 - Every package carries the licences of the project and of the third-party components. Packages no longer include the GPL-licensed readline library.
 
-New texts are in all 33 languages. English and Italian were reviewed; the other languages were translated with assistance and may still be improved.
+New texts are in English and in all 33 translations. English and Italian were reviewed; the other languages were translated with assistance and may still be improved.
 
 [Full changelog](https://github.com/Syax89/DDDTachograph_Reader/blob/v2.11.0/CHANGELOG.md).
 <!-- release-notes:end -->
@@ -46,9 +48,10 @@ New texts are in all 33 languages. English and Italian were reviewed; the other 
 
 - **Pseudonymised export.** *Export › Pseudonymise personal data* (off by
   default) writes PDF, Excel, CSV and JSON from a pseudonymised copy: names,
-  card and licence numbers, plates, VINs, serial numbers, addresses, dates of
-  birth and positions are replaced by numbered placeholders, so the records of
-  one card or one vehicle still go together. The window keeps the real data.
+  card and licence numbers, plates, VINs and serial numbers are replaced by
+  numbered placeholders, so the records of one card or one vehicle still go
+  together; dates of birth, addresses, positions and the source file name are
+  removed, and GPX and KML are not offered while the option is on. The window keeps the real data.
   Each file says it is pseudonymised, not anonymised. An export is not written
   if a personal value could not be replaced.
 - **Clear recent files.** A link on the start page removes every stored path,
@@ -174,8 +177,8 @@ New texts are in all 33 languages. English and Italian were reviewed; the other 
   of being shown as an empty driver card.
 - **Notes in the chosen language.** The card-form notes were always shown in
   English; they now follow the language of the window.
-- **Regulation citations in the window** now name the articles that define each
-  rule and each generation.
+- **Regulation citations in the window.** Three wrong regulation citations were
+  corrected.
 
 - **Weeks in a chosen time zone: dates of weekly results.** With `week_timezone` (or `--week-timezone`) other
   than UTC, a weekly result (`weekly_driving`, `fortnightly_driving`, `weekly_rests_two_weeks`) now also
@@ -302,6 +305,19 @@ New texts are in all 33 languages. English and Italian were reviewed; the other 
 
 ### Changed
 
+- **561 results that the card cannot decide.** Results differ from 2.10.0,
+  also on the command line. Cases the card cannot decide are now *To be
+  checked*: ferry/train and incomplete out-of-scope records, the derogations of
+  art. 8(6) and 8(6a) and those for occasional passenger services
+  (Reg. (EU) 2024/1258), and rests that depend on unrecorded time (art. 8(4),
+  8(6), 8(9)). Driving recorded as out of scope is no longer counted as driving
+  time. A weekly rest that falls in two weeks counts in only one of them
+  (art. 8(9)), so a file can show an infringement that 2.10.0 did not. New
+  option `--transport goods|passenger`.
+- **Stricter card verdict.** A driver card reads as verified only when the
+  records shown are covered by the card's own signatures; records of an
+  unexpected type are no longer decoded (Annex IC, DDP_035/046). A file that
+  read *Verified* in 2.10.0 can now read differently.
 - **One signature verdict.** The top label, File Info, the overview, the PDF
   cover and the Excel and CSV *Integrity* rows show the same verdict in four
   words, with the note *Technical check, not an official verification;
