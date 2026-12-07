@@ -468,6 +468,13 @@ class TachoParser:
                     envelope = {"bytes": regions[0][0], "card_bytes": regions[0][1],
                                 "elements": None, "extra_regions": extra,
                                 "multi": True}
+            if envelope is None and head == b"\x76\x06":
+                # One relayed card that is cut short or has bytes after it: the
+                # card route, exactly like the same image without the header, so
+                # the cut record or the bytes outside the signed EFs are reported
+                # and the file is partial (not "Incomplete Certificates").
+                from core.parser.card_envelope import trep06_open_card
+                envelope = trep06_open_card(bytes(self.raw_data))
             if envelope:
                 self._envelope = envelope
                 self.is_vu = False
@@ -594,6 +601,22 @@ class TachoParser:
             size = metadata.get("file_size_bytes")
             if isinstance(size, int):
                 metadata["file_size_bytes"] = size + delta
+            # A card cut short behind the header: the cut's offset, and the
+            # sentences that quote it, name the real file position too.
+            cut = metadata.get("truncated_record")
+            if isinstance(cut, dict) and isinstance(cut.get("offset"), str):
+                old = cut["offset"]
+                new = f"0x{int(old, 16) + delta:08X}"
+                cut["offset"] = new
+
+                def move(text):
+                    return (text.replace(f"at offset {old}", f"at offset {new}")
+                            if isinstance(text, str) else text)
+                if "partial_reason" in results:
+                    results["partial_reason"] = move(results["partial_reason"])
+                for finding in results.get("integrity_findings") or []:
+                    if finding.get("code") == "CARD_DOWNLOAD_TRUNCATED":
+                        finding["message"] = move(finding.get("message"))
 
     def _log_unhandled_tags(self):
         """Debug aid: report registered tags that never appeared in the file."""
