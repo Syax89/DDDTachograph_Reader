@@ -9,20 +9,27 @@ Byte-level bookkeeping (``raw_tags``, ``coverage``, ``sections``) is excluded on
 purpose: it is already guarded by ``scripts/semantic_coverage_audit.py`` and the
 semantic-coverage tests. This snapshot watches the *meaning* of the decode.
 
+The committed C01 samples (``tests/c01/samples``) get the same snapshot, kept
+as SHA-256 digests in ``tests/c01/golden.json``: one for the whole snapshot and
+one per top-level key, so a mismatch still names the keys that changed. Full
+snapshots of the six samples weigh about 38 MB, too much to commit.
+
 Regenerate snapshots after an intentional change with::
 
     UPDATE_GOLDEN=1 .venv/bin/python -m pytest tests/test_golden_snapshot.py
 """
+import hashlib
 import json
 import os
 import unittest
 
 from app.engine import TachoParser
-from tests.unit.real_data import requires_real_files
+from tests.unit.real_data import c01_files, requires_real_files
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DDD_DIR = os.path.join(ROOT_DIR, "DDD")
 GOLDEN_DIR = os.path.join(os.path.dirname(__file__), "golden")
+C01_GOLDEN = os.path.join(os.path.dirname(__file__), "c01", "golden.json")
 
 # Byte-level / volatile keys excluded from the semantic snapshot.
 EXCLUDED_KEYS = {"raw_tags", "coverage", "sections"}
@@ -61,6 +68,20 @@ def _diff_keys(expected, current):
     """Return the top-level keys whose values differ (compact mismatch report)."""
     keys = set(expected) | set(current)
     return sorted(k for k in keys if expected.get(k) != current.get(k)) or ["<none>"]
+
+
+def _digest(value):
+    """SHA-256 of the canonical JSON form of a snapshot value."""
+    text = json.dumps(value, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def snapshot_digests(snapshot):
+    """The whole-snapshot digest and one digest per top-level key."""
+    current = json.loads(json.dumps(snapshot, ensure_ascii=False, sort_keys=True))
+    return {"sha256": _digest(current),
+            "keys": {key: _digest(value) for key, value in sorted(current.items())}}
 
 
 def list_ddd_files():
@@ -120,6 +141,35 @@ class TestGoldenSnapshot(unittest.TestCase):
                         f"Decoded output changed for {os.path.basename(path)}. "
                         f"Differing top-level keys: {_diff_keys(expected, current)}. "
                         f"If intentional, regenerate with UPDATE_GOLDEN=1.")
+
+
+class TestC01GoldenSnapshot(unittest.TestCase):
+    """The C01 samples decode to their committed snapshot digests."""
+
+    def test_c01_samples_match_golden(self):
+        files = c01_files()
+        self.assertEqual(len(files), 6, "the six C01 samples must be present")
+        update = os.environ.get("UPDATE_GOLDEN") == "1"
+        current = {}
+        for path in files:
+            name = os.path.basename(path)
+            current[name] = snapshot_digests(semantic_snapshot(TachoParser(path).parse()))
+        if update:
+            with open(C01_GOLDEN, "w", encoding="utf-8") as handle:
+                json.dump(current, handle, indent=1, sort_keys=True)
+                handle.write("\n")
+            return
+        with open(C01_GOLDEN, "r", encoding="utf-8") as handle:
+            expected = json.load(handle)
+        self.assertEqual(sorted(expected), sorted(current))
+        for name, digests in current.items():
+            with self.subTest(file=name):
+                if digests != expected[name]:
+                    self.fail(
+                        f"Decoded output changed for {name}. Differing top-level keys: "
+                        f"{_diff_keys(expected[name]['keys'], digests['keys'])}. "
+                        f"If intentional, regenerate with UPDATE_GOLDEN=1.")
+
 
 if __name__ == "__main__":
     unittest.main()

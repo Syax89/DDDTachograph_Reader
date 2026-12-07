@@ -10,7 +10,7 @@ every record the walk already had.
 from app.engine import TachoParser
 from core.decoders import vu_g1
 from core.registry.registry import DecoderRegistry
-from tests.unit.real_data import require_real_file
+from tests.unit.real_data import corpus_file, is_c01_sample
 from core.decoders.vu_g1 import _parse_trep_03_structured
 from tests.unit.test_g1_vu_semantics import _results, _trep03_body
 
@@ -31,14 +31,20 @@ def _parse_bytes(tmp_path, name, data):
 # ── Item 1: the half-truncated real file keeps the parent's counts ────────
 
 def test_half_truncated_real_file_does_not_double_publish(tmp_path):
-    path = require_real_file("*_3B330594AC.ddd")
+    path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(path, "rb") as handle:
         raw = handle.read()
     result = _parse_bytes(tmp_path, "half.ddd", raw[:len(raw) // 2])
     counts = _counts(result)
-    # the numbers the parent revision (8910c0e) produced for this cut
-    assert counts == {"activities": 42, "events": 37, "faults": 3, "places": 49,
-                      "card_iw_records": 25, "specific_conditions": 7}, counts
+    if is_c01_sample(path):
+        # C01-G1-V1 is cut inside its speed TREP 04, after every message that
+        # carries these records: the cut file has exactly the intact counts
+        intact = _parse_bytes(tmp_path, "intact-c01.ddd", raw)
+        assert counts == _counts(intact), counts
+    else:
+        # the numbers the parent revision (8910c0e) produced for this cut
+        assert counts == {"activities": 42, "events": 37, "faults": 3, "places": 49,
+                          "card_iw_records": 25, "specific_conditions": 7}, counts
     # and no record appears twice with the same decoded content
     for key in ("faults", "events", "places", "specific_conditions"):
         records = [r for r in (result.get(key) or []) if isinstance(r, dict)]
@@ -49,7 +55,7 @@ def test_half_truncated_real_file_does_not_double_publish(tmp_path):
 
 
 def test_the_intact_file_is_unchanged(tmp_path):
-    path = require_real_file("*_3B330594AC.ddd")
+    path = corpus_file("*_3B330594AC.ddd", "C01-G1-V1")
     with open(path, "rb") as handle:
         raw = handle.read()
     result = _parse_bytes(tmp_path, "intact.ddd", raw)
@@ -106,11 +112,10 @@ def test_a_body_the_walk_missed_is_published_once_by_the_scan(tmp_path):
 def test_the_notice_and_origin_note_do_not_name_a_card_type():
     from app import gui
     from core.utils import report_format as rf
-    from tests.unit.real_data import require_real_file
     notice = gui.CARD_ENVELOPE_NOTICE
     assert notice.startswith("Card image downloaded through the vehicle unit")
     assert "driver" not in notice.lower()
-    path = require_real_file("*_D47C4D98DF.ddd")
+    path = corpus_file("*_D47C4D98DF.ddd", "C01-G1-C1")
     DecoderRegistry.reset_instance()
     result = TachoParser(path).parse()
     origin_note = str(result["metadata"].get("origin_note") or "")

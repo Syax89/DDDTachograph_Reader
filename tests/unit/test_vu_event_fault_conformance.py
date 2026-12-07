@@ -26,7 +26,8 @@ from core.parser.vu_dispatcher import (
     VU_EVENT_RECORD_SIZE, VU_FAULT_RECORD_SIZE, walk_vu_record_arrays)
 from core.utils.event_codes import EVENT_FAULT_VERSION_2, EVENT_TYPES, FAULT_TYPES
 from core.utils.report_format import humanize_key, visible_columns
-from tests.unit.real_data import is_author_corpus, real_ddd_files, requires_real_files
+from tests.unit.real_data import (
+    corpus_files, is_author_corpus, real_ddd_files, requires_corpus)
 
 #: Conformance bookkeeping stays in the JSON: it is hidden from every table
 #: (GUI `HIDDEN_KEYS` and `report_format.HIDDEN_KEYS`), like ``confidence``.
@@ -883,9 +884,12 @@ class TestSyntheticIdentifiers(unittest.TestCase):
                                          f"test fixture {number!r} occurs in DDD/")
 
 
-@requires_real_files
+@requires_corpus
 class TestPrivateCorpus(unittest.TestCase):
-    """The real corpus: no file falls back, the Gen2 VU records are all normative."""
+    """The real corpus: no file falls back, the Gen2 VU records are all normative.
+
+    ``DDD/`` when present, otherwise the committed C01 samples (``tests/c01/``).
+    """
 
     #: Gen2/Gen2.2 TRTP markers on the leading message (Annex 1C TRTP table).
     _G2_TRTP = {0x21, 0x22, 0x23, 0x24, 0x25, 0x31, 0x32, 0x33, 0x35}
@@ -901,7 +905,7 @@ class TestPrivateCorpus(unittest.TestCase):
 
     def _gen2_vu_files(self):
         files = []
-        for path in real_ddd_files():
+        for path in corpus_files():
             with open(path, "rb") as handle:
                 head = handle.read(2)
             if len(head) == 2 and head[0] == 0x76 and head[1] in self._G2_TRTP:
@@ -909,8 +913,8 @@ class TestPrivateCorpus(unittest.TestCase):
         return files
 
     def test_no_file_needs_a_backup_route(self):
-        files = real_ddd_files()
-        self.assertTrue(files, "No .ddd files found in DDD/")
+        files = corpus_files()
+        self.assertTrue(files, "No .ddd files found in DDD/ or tests/c01/")
         for path in files:
             results = self._parse(path)
             meta = results["metadata"]
@@ -934,7 +938,7 @@ class TestPrivateCorpus(unittest.TestCase):
     def test_every_gen2_event_and_fault_is_normative(self):
         files = self._gen2_vu_files()
         if not files:
-            self.skipTest("No private Gen2/Gen2.2 VU download available")
+            self.skipTest("No Gen2/Gen2.2 VU download in DDD/ or tests/c01/")
 
         events = faults = 0
         for path in files:
