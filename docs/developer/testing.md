@@ -43,7 +43,7 @@ python -m pytest tests/ -v --cov=app --cov=core
 The workflows are the source of truth; this section summarises what they do.
 Read the files themselves for step-level detail:
 
-- [`build.yml`](../../.github/workflows/build.yml) — branch/PR/manual builds for Windows, macOS and Linux
+- [`build.yml`](../../.github/workflows/build.yml) — PR, `master` and manual builds for Windows, macOS and Linux
 - [`test.yml`](../../.github/workflows/test.yml) — lint, tests and the coverage gate
 - [`release.yml`](../../.github/workflows/release.yml) — tagged release publication
 - [`build-flatpak` action](../../.github/actions/build-flatpak/action.yml) — Linux packaging shared by `build.yml` and `release.yml`
@@ -53,15 +53,18 @@ Read the files themselves for step-level detail:
 | Event | What runs |
 |---|---|
 | Local commit (`git commit`) | Nothing — no remote CI runs on a local commit |
-| Push to any branch | `build.yml`, which calls `test.yml` as its `tests` job |
-| Pull request (any base branch) | `build.yml`, which calls `test.yml` as its `tests` job |
+| Push to `master` (a merge included) | `build.yml`, which calls `test.yml` as its `tests` job |
+| Pull request (any base branch) | `build.yml`, which calls `test.yml` as its `tests` job; a newer commit on the same pull request cancels the older run |
+| Push to another branch | Nothing, unless a pull request is open for it; use *Run workflow* to build it |
 | Manual run (*Run workflow*) | `build.yml` and/or `test.yml` |
 | Push of a `v*` tag | `release.yml` only |
 
 Tag pushes do not run the branch workflow: its `push` trigger lists branches
 only, so `release.yml` owns tests, builds and publication for a release tag.
-Merging a pull request is just a branch push, so it re-runs the checks on the
-target branch.
+Merging a pull request is a push to `master`, so it re-runs the checks there.
+A pull-request branch is built once per commit, by its `pull_request` run: a
+second run on push asked for two macOS runners per commit, and GitHub often
+cancelled one for lack of capacity, which failed the required check.
 
 ### Branch builds (`build.yml`)
 
