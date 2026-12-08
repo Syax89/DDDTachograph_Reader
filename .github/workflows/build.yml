@@ -1,12 +1,24 @@
 name: Build TachoReader
 
-# Build all three platforms on every branch push and pull request.
+# Build all three platforms on every pull request and on every push to master.
+# A pull-request branch is built once, by its pull_request run: building it on
+# push too asked for two macOS runners per commit, and GitHub often cancelled one
+# of them for lack of capacity, which failed the required "All platforms
+# verified" check. Other branches can be built with "Run workflow".
 # Version tags are handled by release.yml, hence the branch-only push filter.
 on:
   push:
-    branches: [ "**" ]
+    branches: [ "master" ]
   pull_request:
   workflow_dispatch:
+
+# A new commit on a pull request makes the run of the previous one useless:
+# cancel it, so it does not hold a macOS runner. Any other run has a group of
+# its own commit, so runs on master are never cancelled nor dropped from a
+# queue: every merge is checked.
+concurrency:
+  group: build-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   tests:
