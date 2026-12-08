@@ -410,6 +410,9 @@ msgstr "Водій: {name}"
 msgid "Drivers"
 msgstr "Водії"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Непідписані файли (за специфікацією)"
+
 msgid "EF Signature Details"
 msgstr "Деталі підпису EF"
 

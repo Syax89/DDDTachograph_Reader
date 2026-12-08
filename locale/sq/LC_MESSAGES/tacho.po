@@ -408,6 +408,9 @@ msgstr "Drejtuesi: {name}"
 msgid "Drivers"
 msgstr "Drejtues"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Skedarë të panënshkruar (sipas specifikimit)"
+
 msgid "EF Signature Details"
 msgstr "Detajet e nënshkrimit EF"
 

@@ -408,6 +408,9 @@ msgstr "Bestuurder: {name}"
 msgid "Drivers"
 msgstr "Bestuurders"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Niet-ondertekende bestanden (volgens specificatie)"
+
 msgid "EF Signature Details"
 msgstr "Details EF-handtekening"
 

@@ -408,6 +408,9 @@ msgstr "Vezető: {name}"
 msgid "Drivers"
 msgstr "Vezetők"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Nem aláírt fájlok (a specifikáció szerint)"
+
 msgid "EF Signature Details"
 msgstr "EF-aláírás részletei"
 

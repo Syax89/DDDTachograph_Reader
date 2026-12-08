@@ -412,6 +412,9 @@ msgstr "Voznik: {name}"
 msgid "Drivers"
 msgstr "Vozniki"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Nepodpisane datoteke (po specifikaciji)"
+
 msgid "EF Signature Details"
 msgstr "Podrobnosti podpisov EF"
 

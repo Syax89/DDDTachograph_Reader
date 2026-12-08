@@ -408,6 +408,9 @@ msgstr "Conductor: {name}"
 msgid "Drivers"
 msgstr "Conductores"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Archivos no firmados (por especificación)"
+
 msgid "EF Signature Details"
 msgstr "Detalles de las firmas EF"
 

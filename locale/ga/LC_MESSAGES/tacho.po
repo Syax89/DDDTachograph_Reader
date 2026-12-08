@@ -414,6 +414,9 @@ msgstr "Tiománaí: {name}"
 msgid "Drivers"
 msgstr "Tiománaithe"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Comhaid gan síniú (de réir na sonraíochta)"
+
 msgid "EF Signature Details"
 msgstr "Sonraí síniú EF"
 

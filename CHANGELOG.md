@@ -193,7 +193,8 @@ New texts are in English and in all 33 translations. English and Italian were re
 - **One EF signature node.** A card's EF signature check is shown once, as
   *EF Signatures (Card Data Integrity)* under *Security & Certificates*. The
   second, top-level *EF Signature Verification* node, with untranslated field
-  names, is gone.
+  names, is gone. The card files that no signature covers, which only that node
+  listed, have their own node: *Files Not Signed (by Specification)*.
 - **Warning count in the window.** The status bar reads "1 integrity warning"
   and "1 note", with the plural form of each language, instead of
   "warning(s)" and "note(s)".

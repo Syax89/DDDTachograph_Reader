@@ -453,3 +453,24 @@ def test_the_verifier_summaries_leave_the_cover_for_the_appendix(tmp_path):
     pairs = spy.pairs()
     assert pairs["EF card data signatures"] == "All 9 EF signature(s) FAILED"
     assert pairs["Signature verification"] == "2/2 TREP verified"
+
+
+def test_the_files_no_signature_covers_have_their_own_node(explorer):
+    """EF_ICC, EF_IC, EF_Card_Download: listed, never implied by the verdict.
+
+    They were shown only by the duplicate top-level node (raw keys) that is
+    gone; the Security group now lists them, with the scope note.
+    """
+    from tests.unit.test_gui_regulation_561 import _mock
+    from tests.unit.test_gui_summary_default import open_file
+    data = _mock("mock_g1_card.ddd")
+    unsigned = data["ef_signature_verification"]["unsigned_by_specification"]
+    assert unsigned, "the G1 mock carries EF_ICC and EF_IC"
+    open_file(explorer, data, path="/tmp/esempio_carta.ddd")
+    title = "Files Not Signed (by Specification)"
+    _select(explorer, gui._(title))
+    iid = explorer.tree.selection()[0]
+    _label, columns, rows = explorer._payloads[iid][:3]
+    assert columns == [gui._("Section"), gui._("Offset"), gui._("Length")]
+    assert [row[0] for row in rows] == [entry["file"] for entry in unsigned]
+    assert explorer.table.note_lbl.cget("text") == NOTE_EN

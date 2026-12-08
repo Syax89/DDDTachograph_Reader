@@ -164,6 +164,12 @@
 ],
 [
 1,
+"Files Not Signed (by Specification)",
+"",
+[]
+],
+[
+1,
 "IC Chip (EF_ICC / EF_IC)",
 "",
 []
@@ -409,6 +415,12 @@
 [
 1,
 "EF Signature Details",
+"",
+[]
+],
+[
+1,
+"Files Not Signed (by Specification)",
 "",
 []
 ],

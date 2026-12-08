@@ -408,6 +408,9 @@ msgstr "Ökumaður: {name}"
 msgid "Drivers"
 msgstr "Ökumenn"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Óundirritaðar skrár (samkvæmt forskrift)"
+
 msgid "EF Signature Details"
 msgstr "Smáatriði EF-undirskriftar"
 

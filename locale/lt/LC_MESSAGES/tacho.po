@@ -410,6 +410,9 @@ msgstr "Vairuotojas: {name}"
 msgid "Drivers"
 msgstr "Vairuotojai"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Nepasirašyti failai (pagal specifikaciją)"
+
 msgid "EF Signature Details"
 msgstr "EF parašo detalės"
 

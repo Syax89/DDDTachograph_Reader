@@ -410,6 +410,9 @@ msgstr "Vadītājs: {name}"
 msgid "Drivers"
 msgstr "Vadītāji"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Neparakstīti faili (saskaņā ar specifikāciju)"
+
 msgid "EF Signature Details"
 msgstr "EF paraksta detaļas"
 

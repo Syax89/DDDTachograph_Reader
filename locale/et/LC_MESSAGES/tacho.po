@@ -408,6 +408,9 @@ msgstr "Juht: {name}"
 msgid "Drivers"
 msgstr "Juhid"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Allkirjastamata failid (spetsifikatsiooni järgi)"
+
 msgid "EF Signature Details"
 msgstr "EF-allkirja detailid"
 

@@ -412,6 +412,9 @@ msgstr "Sewwieq: {name}"
 msgid "Drivers"
 msgstr "Sewwieqa"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Fajls mhux iffirmati (skont l-ispeċifikazzjoni)"
+
 msgid "EF Signature Details"
 msgstr "Dettalji tal-firma EF"
 

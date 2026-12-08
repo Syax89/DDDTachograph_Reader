@@ -408,6 +408,9 @@ msgstr "Sjåfør: {name}"
 msgid "Drivers"
 msgstr "Sjåfører"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Usignerte filer (ifølge spesifikasjonen)"
+
 msgid "EF Signature Details"
 msgstr "EF-signaturdetaljer"
 
