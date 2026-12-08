@@ -86,9 +86,10 @@ Belarusian, Turkish, Serbian, Bosnian, Albanian and Macedonian (34 in total).
 - Python 3.10+ compatibility
 
 ## CI and Releases
-A local commit runs no remote CI — nothing happens until you push. Pushing to
-any branch or opening a pull request runs the Windows, macOS and Linux Flatpak
-builds plus lint, tests and the coverage gate. Manual **Build TachoReader** and
+A local commit runs no remote CI — nothing happens until you push. Opening or
+updating a pull request, or pushing to `master`, runs the Windows, macOS and
+Linux Flatpak builds plus lint, tests and the coverage gate (a branch without a
+pull request is built only with *Run workflow*). Manual **Build TachoReader** and
 **Tests** runs are independent; a pushed `v*` tag runs the release workflow
 instead. Keep the build clean locally before pushing:
 
