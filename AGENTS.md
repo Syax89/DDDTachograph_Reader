@@ -28,7 +28,7 @@ Run the app as a module from the repository root (`python -m app.gui`, `python -
 Tests use `tests/unit/conftest.py`, which resets the DecoderRegistry singleton between tests.
 
 ## CI and releases
-`.github/workflows/build.yml` builds Windows, macOS and Linux Flatpak on every branch push, PR and manual run (plus `--version`/`--smoke` smoke tests and, on Linux, an installed-Flatpak + Xvfb GUI smoke); it calls `.github/workflows/test.yml` as its `tests` job, so the `All platforms verified` gate fails unless lint, the 3.10/3.12/3.13 suite (3.12 under Xvfb), the translation check, the privacy guard and the semantic-coverage audit also passed. `.github/workflows/release.yml` runs on `v*` tags only: the tag must match `core/utils/version.py` and point to a commit on `master`; it reuses `test.yml`, then a single publisher publishes after all three platform packages exist. Details: `docs/developer/testing.md`.
+`.github/workflows/build.yml` builds Windows, macOS and Linux Flatpak on every pull request, push to `master` and manual run (plus `--version`/`--smoke` smoke tests and, on Linux, an installed-Flatpak + Xvfb GUI smoke); it calls `.github/workflows/test.yml` as its `tests` job, so the `All platforms verified` gate fails unless lint, the 3.10/3.12/3.13 suite (3.12 under Xvfb), the translation check, the privacy guard and the semantic-coverage audit also passed. `.github/workflows/release.yml` runs on `v*` tags only: the tag must match `core/utils/version.py` and point to a commit on `master`; it reuses `test.yml`, then a single publisher publishes after all three platform packages exist. Details: `docs/developer/testing.md`.
 
 ## Spec documentation
 All tag specifications are in `scripts/`:

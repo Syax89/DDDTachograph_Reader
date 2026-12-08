@@ -263,7 +263,7 @@ What runs depends on what you do:
 | Trigger | What happens |
 |---------|--------------|
 | **Local commit** (`git commit`) | Nothing — no remote CI runs until you push |
-| **Push to any branch** or pull request | Both build and test workflows: all three platforms and their smoke checks, plus lint, translations, tests and semantic coverage |
+| **Pull request** or **push to `master`** | Both build and test workflows: all three platforms and their smoke checks, plus lint, translations, tests and semantic coverage |
 | **Manual run** | Select **Build TachoReader** for all three platforms and smoke checks, or **Tests** for lint, translations, tests and semantic coverage; the workflows are independent |
 | **Push a `v*` tag** | The release workflow: version check, lint, pytest, the three platform builds, then a single publisher |
 
