@@ -410,6 +410,9 @@ msgstr "Vozač: {name}"
 msgid "Drivers"
 msgstr "Vozači"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Nepotpisane datoteke (prema specifikaciji)"
+
 msgid "EF Signature Details"
 msgstr "Detalji EF potpisa"
 
@@ -917,8 +920,11 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "OVA DATOTEKA JE NEPOTPUNA ILI OŠTEĆENA"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} upozorenja o integritetu — kliknite za detalje"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} upozorenje o integritetu — kliknite za detalje"
+msgstr[1] "{count} upozorenja o integritetu — kliknite za detalje"
+msgstr[2] "{count} upozorenja o integritetu — kliknite za detalje"
 
 msgid "SECTIONS PRESENT"
 msgstr "ODJELJCI PRISUTNI"
@@ -2330,8 +2336,11 @@ msgstr "Vrsta unosa Opis"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Slika kartice preuzeta preko vozila: prva dva bajta su zaglavlje prijenosa (SID + TREP 06) koje je zadržao alat koji je spremio datoteku, a ne standardni oblik pohrane datoteke kartice (DDP_050). Neki drugi programi prijavljuju takvu datoteku kao oštećenu; ovaj program prikazuje vlastiti rezultat potpisa kartice odvojeno."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} napomena(e) — kliknite za pojedinosti"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} napomena — kliknite za pojedinosti"
+msgstr[1] "{count} napomene — kliknite za pojedinosti"
+msgstr[2] "{count} napomena — kliknite za pojedinosti"
 
 
 

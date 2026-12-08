@@ -408,6 +408,9 @@ msgstr "Ökumaður: {name}"
 msgid "Drivers"
 msgstr "Ökumenn"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Óundirritaðar skrár (samkvæmt forskrift)"
+
 msgid "EF Signature Details"
 msgstr "Smáatriði EF-undirskriftar"
 
@@ -915,8 +918,10 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "ÞESSI SKRÁ ER ÓFULLNÆGJANDI EÐA SKEMMD"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} viðvaranir um heilindi — smella fyrir smáatriði"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} viðvörun um heilindi — smella fyrir smáatriði"
+msgstr[1] "{count} viðvaranir um heilindi — smella fyrir smáatriði"
 
 msgid "SECTIONS PRESENT"
 msgstr "HLUTAR TIL STAÐAR"
@@ -2328,8 +2333,10 @@ msgstr "Tegund færslu Lýsing"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Mynd af korti sótt í gegnum ökutækiseininguna: fyrstu tveir bætin eru flutningshausinn (SID + TREP 06) sem forritið sem vistaði skrána hélt eftir, ekki staðlað geymsluform kortaskrár (DDP_050). Sum önnur forrit tilkynna slíka skrá sem skemmd; þetta forrit sýnir niðurstöðu undirskrifta kortsins sérstaklega."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} athugasemd(ir) — smelltu fyrir upplýsingar"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} athugasemd — smelltu fyrir upplýsingar"
+msgstr[1] "{count} athugasemdir — smelltu fyrir upplýsingar"
 
 
 

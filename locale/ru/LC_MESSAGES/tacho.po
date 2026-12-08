@@ -410,6 +410,9 @@ msgstr "Водитель: {name}"
 msgid "Drivers"
 msgstr "Водители"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Неподписанные файлы (по спецификации)"
+
 msgid "EF Signature Details"
 msgstr "Детали подписи EF"
 
@@ -917,8 +920,11 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "ЭТОТ ФАЙЛ НЕПОЛНЫЙ ИЛИ ПОВРЕЖДЁННЫЙ"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} предупреждений о целостности — нажмите для подробностей"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} предупреждение о целостности — нажмите для подробностей"
+msgstr[1] "{count} предупреждения о целостности — нажмите для подробностей"
+msgstr[2] "{count} предупреждений о целостности — нажмите для подробностей"
 
 msgid "SECTIONS PRESENT"
 msgstr "РАЗДЕЛЫ ПРИСУТСТВУЮТ"
@@ -2330,8 +2336,11 @@ msgstr "Тип записи Описание"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Образ карты, загруженный через блок транспортного средства: первые два байта — это заголовок передачи (SID + TREP 06), сохранённый программой, записавшей файл, а не стандартная форма хранения файла карты (DDP_050). Некоторые другие программы сообщают о таком файле как о повреждённом; эта программа показывает результат проверки подписей карты отдельно."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} примечание(я) — нажмите для подробностей"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} примечание — нажмите для подробностей"
+msgstr[1] "{count} примечания — нажмите для подробностей"
+msgstr[2] "{count} примечаний — нажмите для подробностей"
 
 
 

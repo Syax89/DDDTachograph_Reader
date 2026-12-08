@@ -412,6 +412,9 @@ msgstr "Voznik: {name}"
 msgid "Drivers"
 msgstr "Vozniki"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Nepodpisane datoteke (po specifikaciji)"
+
 msgid "EF Signature Details"
 msgstr "Podrobnosti podpisov EF"
 
@@ -919,8 +922,12 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "TA DATOTEKA JE NEPOPOLNA ALI POŠKODOVANA"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} opozoril o celovitosti — kliknite za podrobnosti"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} opozorilo o celovitosti — kliknite za podrobnosti"
+msgstr[1] "{count} opozorili o celovitosti — kliknite za podrobnosti"
+msgstr[2] "{count} opozorila o celovitosti — kliknite za podrobnosti"
+msgstr[3] "{count} opozoril o celovitosti — kliknite za podrobnosti"
 
 msgid "SECTIONS PRESENT"
 msgstr "RAZDELKI PRISOTNI"
@@ -2332,8 +2339,12 @@ msgstr "Vrsta vnosa Opis"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Slika kartice, prenesena prek enote vozila: prva dva bajta sta glava prenosa (SID + TREP 06), ki jo je ohranil program, ki je datoteko shranil, in ne standardna oblika shranjevanja datoteke kartice (DDP_050). Nekateri drugi programi takšno datoteko prijavijo kot poškodovano; ta program prikaže izid podpisov kartice ločeno."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} opomba/e — kliknite za podrobnosti"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} opomba — kliknite za podrobnosti"
+msgstr[1] "{count} opombi — kliknite za podrobnosti"
+msgstr[2] "{count} opombe — kliknite za podrobnosti"
+msgstr[3] "{count} opomb — kliknite za podrobnosti"
 
 
 

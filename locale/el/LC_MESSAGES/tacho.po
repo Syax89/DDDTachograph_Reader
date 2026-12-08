@@ -408,6 +408,9 @@ msgstr "Οδηγός: {name}"
 msgid "Drivers"
 msgstr "Οδηγοί"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Μη υπογεγραμμένα αρχεία (κατά την προδιαγραφή)"
+
 msgid "EF Signature Details"
 msgstr "Λεπτομέρειες υπογραφής EF"
 
@@ -915,8 +918,10 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "ΤΟ ΑΡΧΕΙΟ ΕΙΝΑΙ ΕΛΛΙΠΕΣ Ή ΚΑΤΕΣΤΡΑΜΜΕΝΟ"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} προειδοποιήσεις ακεραιότητας — κλικ για λεπτομέρειες"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} προειδοποίηση ακεραιότητας — κλικ για λεπτομέρειες"
+msgstr[1] "{count} προειδοποιήσεις ακεραιότητας — κλικ για λεπτομέρειες"
 
 msgid "SECTIONS PRESENT"
 msgstr "ΕΝΟΤΗΤΕΣ ΠΑΡΟΥΣΕΣ"
@@ -2328,8 +2333,10 @@ msgstr "Τύπος καταχώρισης Περιγραφή"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Εικόνα κάρτας που λήφθηκε μέσω της μονάδας του οχήματος: τα δύο πρώτα byte είναι η κεφαλίδα μεταφοράς (SID + TREP 06) που διατήρησε το πρόγραμμα αποθήκευσης και όχι η τυπική μορφή αποθήκευσης αρχείου κάρτας (DDP_050). Ορισμένα άλλα προγράμματα αναφέρουν ένα τέτοιο αρχείο ως κατεστραμμένο· αυτό το πρόγραμμα εμφανίζει το αποτέλεσμα των υπογραφών της κάρτας ξεχωριστά."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} σημείωση(εις) — κάντε κλικ για λεπτομέρειες"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} σημείωση — κάντε κλικ για λεπτομέρειες"
+msgstr[1] "{count} σημειώσεις — κάντε κλικ για λεπτομέρειες"
 
 
 

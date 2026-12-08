@@ -410,6 +410,9 @@ msgstr "Vodič: {name}"
 msgid "Drivers"
 msgstr "Vodiči"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Nepodpísané súbory (podľa špecifikácie)"
+
 msgid "EF Signature Details"
 msgstr "Podrobnosti podpisov EF"
 
@@ -917,8 +920,11 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "TENTO SÚBOR JE NEÚPLNÝ ALEBO POŠKODENÝ"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} upozornení na integritu — kliknutím zobrazíte podrobnosti"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} upozornenie na integritu — kliknutím zobrazíte podrobnosti"
+msgstr[1] "{count} upozornenia na integritu — kliknutím zobrazíte podrobnosti"
+msgstr[2] "{count} upozornení na integritu — kliknutím zobrazíte podrobnosti"
 
 msgid "SECTIONS PRESENT"
 msgstr "SEKCIE PRÍTOMNÉ"
@@ -2330,8 +2336,11 @@ msgstr "Typ záznamu Popis"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Obraz karty stiahnutý cez jednotku vozidla: prvé dva bajty sú hlavička prenosu (SID + TREP 06), ktorú zachoval nástroj, ktorý súbor uložil, nie štandardná forma uloženia súboru karty (DDP_050). Niektoré iné programy hlásia takýto súbor ako poškodený; tento program uvádza výsledok podpisov karty osobitne."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} poznámka/y — kliknutím zobrazíte podrobnosti"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} poznámka — kliknutím zobrazíte podrobnosti"
+msgstr[1] "{count} poznámky — kliknutím zobrazíte podrobnosti"
+msgstr[2] "{count} poznámok — kliknutím zobrazíte podrobnosti"
 
 
 

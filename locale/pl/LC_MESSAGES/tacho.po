@@ -410,6 +410,9 @@ msgstr "Kierowca: {name}"
 msgid "Drivers"
 msgstr "Kierowcy"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Pliki niepodpisane (zgodnie ze specyfikacją)"
+
 msgid "EF Signature Details"
 msgstr "Szczegóły podpisów EF"
 
@@ -917,8 +920,11 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "TEN PLIK JEST NIEKOMPLETNY LUB USZKODZONY"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} ostrzeżeń o integralności — kliknij, aby zobaczyć szczegóły"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} ostrzeżenie o integralności — kliknij, aby zobaczyć szczegóły"
+msgstr[1] "{count} ostrzeżenia o integralności — kliknij, aby zobaczyć szczegóły"
+msgstr[2] "{count} ostrzeżeń o integralności — kliknij, aby zobaczyć szczegóły"
 
 msgid "SECTIONS PRESENT"
 msgstr "SEKCJE OBECNE"
@@ -2330,8 +2336,11 @@ msgstr "Typ wpisu Opis"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Obraz karty pobrany przez jednostkę pojazdu: dwa pierwsze bajty to nagłówek transmisji (SID + TREP 06) zachowany przez program, który zapisał plik, a nie standardowa forma przechowywania pliku karty (DDP_050). Niektóre inne programy zgłaszają taki plik jako uszkodzony; ten program pokazuje wynik podpisów karty osobno."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} uwaga/uwagi — kliknij, aby zobaczyć szczegóły"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} uwaga — kliknij, aby zobaczyć szczegóły"
+msgstr[1] "{count} uwagi — kliknij, aby zobaczyć szczegóły"
+msgstr[2] "{count} uwag — kliknij, aby zobaczyć szczegóły"
 
 
 

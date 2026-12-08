@@ -39,6 +39,7 @@ from app.gui_base import (  # noqa: F401
     tk,
     tkfont,
 )
+from app.i18n import ngettext
 from app.integrity_findings import (
     CATEGORY_INCOMPLETE,
     CATEGORY_MISMATCH,
@@ -108,8 +109,9 @@ class StatusMixin:
             self._integrity_file = os.path.basename(path)
             if warnings:
                 self.integrity_banner.config(
-                    text=_("{count} integrity warning(s) \u2014 click for details").format(
-                        count=len(warnings)),
+                    text=ngettext("{count} integrity warning \u2014 click for details",
+                                  "{count} integrity warnings \u2014 click for details",
+                                  len(warnings)).format(count=len(warnings)),
                     foreground=WARNING, takefocus=True, background=SURFACE,
                     image=_icon("status-warning", 16, self.integrity_banner) or "")
                 header = _("The file may be incomplete or corrupted.\n\n{filename}\n\n").format(
@@ -122,8 +124,9 @@ class StatusMixin:
                 # Neutral wording and a neutral icon already used elsewhere (the
                 # File Info document mark) — never the warning triangle.
                 self.integrity_banner.config(
-                    text=_("{count} note(s) \u2014 click for details").format(
-                        count=len(notices)),
+                    text=ngettext("{count} note \u2014 click for details",
+                                  "{count} notes \u2014 click for details",
+                                  len(notices)).format(count=len(notices)),
                     foreground=MUTED, takefocus=True, background=SURFACE,
                     image=_icon("file-info", 16, self.integrity_banner) or "")
                 header = _("Note about this file.\n\n{filename}\n\n").format(

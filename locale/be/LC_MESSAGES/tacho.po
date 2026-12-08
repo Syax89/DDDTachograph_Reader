@@ -410,6 +410,9 @@ msgstr "Кіроўца: {name}"
 msgid "Drivers"
 msgstr "Кіроўцы"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Непадпісаныя файлы (паводле спецыфікацыі)"
+
 msgid "EF Signature Details"
 msgstr "Дэталі подпісу EF"
 
@@ -917,8 +920,11 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "ГЭТЫ ФАЙЛ НЯПОЎНЫ АБО ПАШКОДЖАНЫ"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} папярэджанняў пра цэласнасць — націсніце для падрабязнасцей"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} папярэджанне пра цэласнасць — націсніце для падрабязнасцей"
+msgstr[1] "{count} папярэджанні пра цэласнасць — націсніце для падрабязнасцей"
+msgstr[2] "{count} папярэджанняў пра цэласнасць — націсніце для падрабязнасцей"
 
 msgid "SECTIONS PRESENT"
 msgstr "РАЗДЗЕЛЫ ПРЫСУТНІЯ"
@@ -2330,8 +2336,11 @@ msgstr "Тып запісу Апісанне"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Водданы вобраза карткі, загружаны праз блёк транспартнага сродку: першыя два байты — гэта загаловак перадачы (SID + TREP 06), які пакінула праграма захавання, а не стандартная форма захоўвання файла карткі (DDP_050). Некаторыя іншыя праграмы паведамляюць пра такі файл як пра пашкоджаны; гэтая праграма паказвае ўласны вынік подпісаў карткі асобна."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} заўвага(і) — націсніце для падрабязнасцей"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} заўвага — націсніце для падрабязнасцей"
+msgstr[1] "{count} заўвагі — націсніце для падрабязнасцей"
+msgstr[2] "{count} заўваг — націсніце для падрабязнасцей"
 
 
 

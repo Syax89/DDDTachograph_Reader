@@ -312,7 +312,7 @@ def test_idle_pump_mode_shows_the_dialog_after_the_render(
             assert "0x0003" in args[1]
             # the note states the counts, never an all-clear
             assert "0 of 9 signature(s) could not be verified" in args[1]
-            assert "warning(s)" in app.integrity_banner.cget("text")
+            assert "integrity warning" in app.integrity_banner.cget("text")
             _settle(app)
             assert len(boxes.calls) == 1, "the notice must arrive once"
         finally:
@@ -333,7 +333,7 @@ def test_a_failing_signature_still_raises_the_warning_dialog(idle_mode, monkeypa
         kind, args, parsing, rendering = boxes.calls[0]
         assert (parsing, rendering) == (False, False)
         assert (kind, args[0]) == ("showwarning", gui._("File Integrity Warning"))
-        assert "warning(s)" in app.integrity_banner.cget("text")
+        assert "integrity warning" in app.integrity_banner.cget("text")
     finally:
         close(app)
 
@@ -376,7 +376,7 @@ def test_a_broken_signature_is_never_reported_as_verified(
         kind, args, _parsing, _rendering = boxes.calls[0]
         message = args[1]
         assert kind == "showwarning"
-        assert "warning(s)" in app.integrity_banner.cget("text")
+        assert "integrity warning" in app.integrity_banner.cget("text")
         assert "8/9 EF signature(s) verified" in message
         assert "1 NOT validated" in message
         # no all-clear wording anywhere, and no completeness claim
