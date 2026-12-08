@@ -915,8 +915,10 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "ТОЗИ ФАЙЛ Е НЕПЪЛЕН ИЛИ ПОВРЕДЕН"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} предупреждения за цялостта — кликнете за подробности"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} предупреждение за цялостта — кликнете за подробности"
+msgstr[1] "{count} предупреждения за цялостта — кликнете за подробности"
 
 msgid "SECTIONS PRESENT"
 msgstr "СЕКЦИИТЕ СА НАЛИЧНИ"
@@ -2328,8 +2330,10 @@ msgstr "Вид запис Описание"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Изображение на карта, изтеглено през бордовия блок: първите два байта са заглавката на предаването (SID + TREP 06), запазена от програмата, която е записала файла, а не стандартната форма за съхранение на файл на карта (DDP_050). Някои други програми съобщават такъв файл като повреден; тази програма показва собствения резултат за подписите на картата отделно."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} бележка(и) — щракнете за подробности"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} бележка — щракнете за подробности"
+msgstr[1] "{count} бележки — щракнете за подробности"
 
 
 

@@ -153,7 +153,7 @@
 [
 1,
 "EF Signatures (Card Data Integrity)",
-"",
+"icon7",
 []
 ],
 [
@@ -166,12 +166,6 @@
 1,
 "IC Chip (EF_ICC / EF_IC)",
 "",
-[]
-],
-[
-0,
-"EF Signature Verification",
-"icon7",
 []
 ]
 ],
@@ -409,7 +403,7 @@
 [
 1,
 "EF Signatures (Card Data Integrity)",
-"",
+"icon7",
 []
 ],
 [
@@ -422,12 +416,6 @@
 1,
 "ICC Identification",
 "",
-[]
-],
-[
-0,
-"EF Signature Verification",
-"icon7",
 []
 ]
 ],
@@ -689,7 +677,7 @@
 [
 1,
 "EF Signatures (Card Data Integrity)",
-"",
+"icon7",
 []
 ],
 [
@@ -702,12 +690,6 @@
 1,
 "ICC Identification",
 "",
-[]
-],
-[
-0,
-"EF Signature Verification",
-"icon7",
 []
 ]
 ],

@@ -915,8 +915,10 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "EZ A FÁJL HIÁNYOS VAGY SÉRÜLT"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} integritási figyelmeztetés — kattintson a részletekért"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} integritási figyelmeztetés — kattintson a részletekért"
+msgstr[1] "{count} integritási figyelmeztetés — kattintson a részletekért"
 
 msgid "SECTIONS PRESENT"
 msgstr "SZAKASZOK MEGVANNAK"
@@ -2328,8 +2330,10 @@ msgstr "Bejegyzéstípus Leírás"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "A járműegységen keresztül letöltött kártya képe: az első két bájt a mentő program által megtartott átviteli fejléc (SID + TREP 06), nem a kártyafájl szabványos tárolási formája (DDP_050). Egyes más programok ilyen fájlt sérültként jelentenek; ez a program a kártya aláírásainak eredményét külön mutatja."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} megjegyzés — kattintson a részletekért"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} megjegyzés — kattintson a részletekért"
+msgstr[1] "{count} megjegyzés — kattintson a részletekért"
 
 
 

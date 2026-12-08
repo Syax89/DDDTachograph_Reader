@@ -314,15 +314,26 @@ def test_the_note_goes_with_the_verdict_and_the_signatures(explorer, name):
         assert explorer.table.note_lbl.cget("text") == NOTE_EN, title
 
 
-def test_the_generation_security_node_has_the_note_too(explorer):
-    """The node built from the generation's "Security" item (EF verification)."""
+def test_the_ef_verification_is_one_node_with_the_note(explorer):
+    """The generation's "Security" item (EF verification) is not drawn again.
+
+    It held the same result as "EF Signatures (Card Data Integrity)" under
+    Security & Certificates, as a top-level node with untranslated raw keys.
+    """
     from tests.unit.test_gui_regulation_561 import _mock
     from tests.unit.test_gui_summary_default import open_file
     open_file(explorer, _mock("mock_g1_card.ddd"), path="/tmp/esempio_carta.ddd")
-    for title in ("EF Signature Verification", "EF Signatures (Card Data Integrity)"):
-        _select(explorer, gui._(title))
-        assert explorer.table.note_lbl.winfo_ismapped(), title
-        assert explorer.table.note_lbl.cget("text") == NOTE_EN, title
+
+    def texts(parent=""):
+        for iid in explorer.tree.get_children(parent):
+            yield explorer.tree.item(iid, "text")
+            yield from texts(iid)
+
+    assert "EF Signature Verification" not in set(texts())
+    title = "EF Signatures (Card Data Integrity)"
+    _select(explorer, gui._(title))
+    assert explorer.table.note_lbl.winfo_ismapped(), title
+    assert explorer.table.note_lbl.cget("text") == NOTE_EN, title
 
 
 @pytest.mark.parametrize(("efv", "shown"), [

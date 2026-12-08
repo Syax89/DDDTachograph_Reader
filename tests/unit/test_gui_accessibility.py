@@ -532,7 +532,7 @@ def test_the_empty_state_open_button_carries_the_toolbar_icon(explorer):
 def test_the_security_group_and_the_ef_node_do_not_share_an_icon(explorer):
     _open_mock(explorer, "mock_g2_card.ddd")
     group = _find_node(explorer, gui._("Security & Certificates"))
-    ef_node = _find_node(explorer, gui._("EF Signature Verification"))
+    ef_node = _find_node(explorer, gui._("EF Signatures (Card Data Integrity)"))
     assert group is not None and ef_node is not None, "both nodes are expected"
 
     security = str(gui._icon("security", 16, explorer.tree))

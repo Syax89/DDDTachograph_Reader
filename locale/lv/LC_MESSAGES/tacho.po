@@ -917,8 +917,11 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "ŠIS FAILS IR NEPILNĪGS VAI BOJĀTS"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} integritātes brīdinājumi — noklikšķiniet, lai skatītu detaļas"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} integritātes brīdinājums — noklikšķiniet, lai skatītu detaļas"
+msgstr[1] "{count} integritātes brīdinājumi — noklikšķiniet, lai skatītu detaļas"
+msgstr[2] "{count} integritātes brīdinājumu — noklikšķiniet, lai skatītu detaļas"
 
 msgid "SECTIONS PRESENT"
 msgstr "SADAĻAS IR"
@@ -2330,8 +2333,11 @@ msgstr "Ieraksta veids Apraksts"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Transportlīdzekļa bloka ietvaros lejupielādēts kartes attēls: pirmie divi baiti ir pārsūtīšanas galvene (SID + TREP 06), ko saglabājusi failu saglabājusī programma, nevis kartes faila standarta glabāšanas forma (DDP_050). Dažas citas programmas šādu failu ziņo kā bojātu; šī programma kartes parakstu rezultātu rāda atsevišķi."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} piezīme(s) — noklikšķiniet, lai skatītu detaļas"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} piezīme — noklikšķiniet, lai skatītu detaļas"
+msgstr[1] "{count} piezīmes — noklikšķiniet, lai skatītu detaļas"
+msgstr[2] "{count} piezīmju — noklikšķiniet, lai skatītu detaļas"
 
 
 
