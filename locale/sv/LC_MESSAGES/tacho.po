@@ -915,8 +915,10 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "FILEN ÄR OFULLSTÄNDIG ELLER SKADAD"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} integritetsvarning(ar) — klicka för information"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} integritetsvarning — klicka för information"
+msgstr[1] "{count} integritetsvarningar — klicka för information"
 
 msgid "SECTIONS PRESENT"
 msgstr "AVSNITT FINNS"
@@ -2328,8 +2330,10 @@ msgstr "Posttyp Beskrivning"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Bild av ett kort hämtat via fordonsenheten: de två första byten är överföringshuvudet (SID + TREP 06) som programmet som sparade filen behöll, inte standardlagringsformen för en kortfil (DDP_050). Vissa andra program rapporterar en sådan fil som skadad; det här programmet visar kortets eget signaturresultat separat."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} not/noter — klicka för detaljer"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} not — klicka för detaljer"
+msgstr[1] "{count} noter — klicka för detaljer"
 
 
 

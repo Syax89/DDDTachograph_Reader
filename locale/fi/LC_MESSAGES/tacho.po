@@ -915,8 +915,10 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "TÄMÄ TIEDOSTO ON PUUTTEELLINEN TAI VIOITTUNUT"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} eheysvaroitusta — napsauta, niin näet tiedot"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} eheysvaroitus — napsauta, niin näet tiedot"
+msgstr[1] "{count} eheysvaroitusta — napsauta, niin näet tiedot"
 
 msgid "SECTIONS PRESENT"
 msgstr "OSIOT OLEMASSA"
@@ -2328,8 +2330,10 @@ msgstr "Merkintätyyppi Kuvaus"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Ajoneuvoyksikön kautta ladattu kortin kuva: kaksi ensimmäistä tavua ovat tallentaneen ohjelman säilyttämä siirto-otsake (SID + TREP 06), eivät korttitiedoston vakiomuotoinen tallennusmuoto (DDP_050). Jotkin muut ohjelmat ilmoittavat tällaisen tiedoston vioittuneeksi; tämä ohjelma näyttää kortin allekirjoitusten tuloksen erikseen."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} huomautus(ta) — napsauta lisätietoja"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} huomautus — napsauta lisätietoja"
+msgstr[1] "{count} huomautusta — napsauta lisätietoja"
 
 
 

@@ -915,8 +915,10 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "KY SKEDAR ËSHTË JO I PLOTË OSE I DËMTUAR"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} paralajmërime integriteti — klikoni për detaje"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} paralajmërim integriteti — klikoni për detaje"
+msgstr[1] "{count} paralajmërime integriteti — klikoni për detaje"
 
 msgid "SECTIONS PRESENT"
 msgstr "SEKSIONET JANË TË PRANISHME"
@@ -2328,8 +2330,10 @@ msgstr "Lloji i regjistrimit Përshkrimi"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Imazhi i kartës i shkarkuar përmes njësisë së automjetit: dy bajtët e parë janë koka e transferimit (SID + TREP 06) e mbajtur nga programi që ruajti skedarin, jo forma standarde e ruajtjes së një skedari karte (DDP_050). Disa programe të tjera raportojnë një skedar të tillë si të korruptuar; ky program shfaq veçmas rezultatin e nënshkrimeve të kartës."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} shënim/e — klikoni për detaje"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} shënim — klikoni për detaje"
+msgstr[1] "{count} shënime — klikoni për detaje"
 
 
 

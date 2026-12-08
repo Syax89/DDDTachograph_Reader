@@ -1,4 +1,4 @@
-## [2.11.0] - Unreleased
+## [2.11.0] - 2026-12-08
 
 <!-- release-notes:start -->
 **Driving and rest times (Reg. 561/2006) in the window**
@@ -190,6 +190,13 @@ New texts are in English and in all 33 translations. English and Italian were re
   count is wrong, but whose one signature is followed exactly by the next
   section, is no longer reported as cut short: the count is taken as 1, as
   Annex 1C sets, and a note says so.
+- **One EF signature node.** A card's EF signature check is shown once, as
+  *EF Signatures (Card Data Integrity)* under *Security & Certificates*. The
+  second, top-level *EF Signature Verification* node, with untranslated field
+  names, is gone.
+- **Warning count in the window.** The status bar reads "1 integrity warning"
+  and "1 note", with the plural form of each language, instead of
+  "warning(s)" and "note(s)".
 - **Safer spreadsheets from the period report.** A name or identifier read from
   the file that starts like a formula is written as text in the period report's
   Excel file too, as it already was in its CSV; a control character in it no

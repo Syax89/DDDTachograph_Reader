@@ -568,7 +568,7 @@ class TreeMixin:
         if units:
             self._populate_views(data, generations)
             self._populate_structure(units)
-            generations = {"Security": generations.get("Security")}
+            generations = {}
 
         # ── Generations tree (fallback without the file's bytes) ──
         for gen_name, gen_items in generations.items():
@@ -632,22 +632,6 @@ class TreeMixin:
         # ── Security ──
         self._pump_render()
         self._populate_security(data)
-
-        # Security section from generations tree (EF verification)
-        sec = generations.get("Security") or {}
-        if isinstance(sec, dict):
-            for item_name, item_data in sec.items():
-                if isinstance(item_data, dict) and item_data:
-                    cols, rows = _kv_rows(item_data)
-                    # Not the shield of the "Security & Certificates" group
-                    # above: this node reports the data-integrity check, and the
-                    # set's integrity glyph says so. (The overview's INTEGRITY
-                    # block carries the same one, for the same reason.) Its
-                    # verdict gets the scope of the check under the title, as
-                    # File Info does (P-2b).
-                    self._add_section("", ui_text.label(item_name),
-                                      cols, rows, icon="integrity-locked",
-                                      note=_(SCOPE_NOTE))
 
         # The overview is the view a freshly parsed file opens on — for a card
         # and for a VU alike. It is set last on purpose: the section-specific
@@ -763,9 +747,14 @@ class TreeMixin:
                 _("Total"): efv.get("total"),
             }
             cols, rows = _kv_rows(ef_summary)
-            # The signature results carry the scope of the check (P-2b).
+            # The signature results carry the scope of the check (P-2b). Not
+            # the group's shield: this node reports the data-integrity check,
+            # and the set's integrity glyph says so (the overview's INTEGRITY
+            # block carries the same one). It is the only EF verification node:
+            # the generations tree's "Security" item holds the same result and
+            # is not drawn a second time.
             self._add_section(gnode, _("EF Signatures (Card Data Integrity)"), cols, rows,
-                              note=_(SCOPE_NOTE))
+                              icon="integrity-locked", note=_(SCOPE_NOTE))
             ef_results = efv.get("ef_results") or []
             if ef_results:
                 cols, rows = _rows_for(ef_results, None)

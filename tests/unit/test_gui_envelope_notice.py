@@ -3,12 +3,12 @@
 A card image relayed through the vehicle unit is the standard card plus the two
 transfer bytes the saving tool kept (DDP_050 strips them for the storage form). The
 app says so — but on a healthy file that note is *not* a warning, and the status bar
-must not read "1 integrity warning(s)". So:
+must not read "1 integrity warning". So:
 
 * real warnings only  -> the existing warning wording and the warning triangle;
 * warnings + notices  -> warning wording, count = real warnings only, the dialog
   lists the warnings first and the notices after them;
-* notices only        -> a neutral wording ("{count} note(s) — click for details"),
+* notices only        -> a neutral wording ("{count} note — click for details", plural "notes"),
   no warning triangle, a neutral icon already used elsewhere in the app;
 * nothing             -> no banner, no icon, no tab stop.
 
@@ -21,14 +21,24 @@ import pytest
 pytest.importorskip("tkinter")
 
 from app import gui  # noqa: E402
+from app.i18n import ngettext  # noqa: E402
 from app.engine import TachoParser  # noqa: E402
 from core.registry.registry import DecoderRegistry  # noqa: E402
 from tests.integration import generate_mock_ddd as mock  # noqa: E402
 from tests.unit.real_data import c01_trust_dir, corpus_file  # noqa: E402
 from tests.unit.test_empty_state import close, new_explorer  # noqa: E402
 
-WARNING_TEXT = "{count} integrity warning(s) \u2014 click for details"
-NOTE_TEXT = "{count} note(s) \u2014 click for details"
+#: The banner's two plural entries (msgid, msgid_plural): the count picks the
+#: form, so it never reads "1 notes" or "1 integrity warnings".
+WARNING_TEXT = ("{count} integrity warning \u2014 click for details",
+                "{count} integrity warnings \u2014 click for details")
+NOTE_TEXT = ("{count} note \u2014 click for details",
+             "{count} notes \u2014 click for details")
+
+
+def _counted(entry, count):
+    """The banner text for *count* in the current language."""
+    return ngettext(*entry, count).format(count=count)
 NOTICE_PREFIX = "\u2022 Card image downloaded through the vehicle unit"
 
 
@@ -91,7 +101,7 @@ def test_healthy_wrapped_card_shows_the_note_wording_and_no_warning_icon(
     _as_healthy(result)
     _render(explorer, result, path)
     text, image, takefocus = _banner(explorer)
-    assert text == gui._(NOTE_TEXT).format(count=1), text
+    assert text == _counted(NOTE_TEXT, 1), text
     assert "warning" not in text.lower()
     assert str(explorer.integrity_banner.cget("foreground")) != str(gui.WARNING)
     # a neutral icon already used elsewhere in the app, never the warning triangle
@@ -120,7 +130,7 @@ def test_wrapped_card_with_real_warnings_counts_only_them_and_lists_the_notice_a
     real = [b for b in dialog_bullets if b not in notices]
     assert real, "the tampered card is expected to raise a real warning"
     # the banner counts only the real warnings, never the note
-    assert text == gui._(WARNING_TEXT).format(count=len(real)), text
+    assert text == _counted(WARNING_TEXT, len(real)), text
     assert image == _image_name(explorer, "status-warning")
     assert shown, "the dialog was not offered"
     message = shown[0][1]
@@ -146,7 +156,7 @@ def test_a_vu_file_keeps_the_current_behaviour(explorer, tmp_path):
     _render(explorer, result, path)
     text, _image, _takefocus = _banner(explorer)
     assert NOTICE_PREFIX not in text
-    assert "note(s)" not in text
+    assert "note" not in text
 
 
 def test_real_wrapped_card_banner_is_the_note_wording(explorer, tmp_path):
@@ -162,7 +172,7 @@ def test_real_wrapped_card_banner_is_the_note_wording(explorer, tmp_path):
     text, image, _takefocus = _banner(explorer)
     warnings, notices = gui._integrity_bullets(result)
     assert notices and not [b for b in warnings if b not in notices]
-    assert text == gui._(NOTE_TEXT).format(count=len(notices)), text
+    assert text == _counted(NOTE_TEXT, len(notices)), text
     assert image != _image_name(explorer, "status-warning")
     assert image == _image_name(explorer, "file-info")
 
@@ -245,13 +255,21 @@ def test_notice_is_shown_once_per_surface(tmp_path):
 def test_note_and_warning_banner_msgids_are_translated_and_distinct():
     import glob
     import re
+
+    from scripts.compile_translations import nplurals
     catalogs = sorted(glob.glob("locale/*/LC_MESSAGES/tacho.po"))
     assert len(catalogs) == 33
+    plural = re.compile(r'^msgid "(.*)"\nmsgid_plural "(.*)"\n((?:msgstr\[\d+\] ".*"\n?)+)',
+                        re.M)
     for path in catalogs:
-        entries = dict(re.findall(r'^msgid "(.*)"\nmsgstr "(.*)"$',
-                                  open(path, encoding="utf-8").read(), re.M))
+        language = path.split("/")[1]
+        entries = {(m[1], m[2]): re.findall(r'msgstr\[\d+\] "(.*)"', m[3])
+                   for m in plural.finditer(open(path, encoding="utf-8").read())}
         note = entries.get(NOTE_TEXT)
         warn = entries.get(WARNING_TEXT)
         assert note and warn, path
-        assert note != NOTE_TEXT and warn != WARNING_TEXT, path   # both translated
-        assert note != warn, path                                  # never the same text
+        assert len(note) == len(warn) == nplurals(language), path  # every form
+        assert all(form and "{count}" in form for form in note + warn), path
+        assert not set(note) & set(NOTE_TEXT), path                 # translated
+        assert not set(warn) & set(WARNING_TEXT), path
+        assert not set(note) & set(warn), path                      # never the same text

@@ -56,7 +56,6 @@ from tests.unit.test_empty_state import close, new_explorer  # noqa: E402
 #: The tag the tampered file's first record reports ("00 02" rewritten to "00 03").
 TAMPERED_TAG = "0x0003"
 NOTICE_PREFIX = "\u2022 File header differs"
-NOTE_TEXT = "{count} note(s) \u2014 click for details"
 
 
 @pytest.fixture(scope="module")

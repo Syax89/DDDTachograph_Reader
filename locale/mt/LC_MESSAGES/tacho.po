@@ -919,8 +919,12 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "DAN IL-FAJL MHUX KOMPLET JEW KORROTT"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} twissija dwar l-integrità — ikklikkja għad-dettalji"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} twissija dwar l-integrità — ikklikkja għad-dettalji"
+msgstr[1] "{count} twissijiet dwar l-integrità — ikklikkja għad-dettalji"
+msgstr[2] "{count} twissija dwar l-integrità — ikklikkja għad-dettalji"
+msgstr[3] "{count} twissija dwar l-integrità — ikklikkja għad-dettalji"
 
 msgid "SECTIONS PRESENT"
 msgstr "SEZZJONIJIET PREŻENTI"
@@ -2332,8 +2336,12 @@ msgstr "Tip tad-dħul Deskrizzjoni"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Immaġni ta' karta imniżżla permezz tal-unità tal-vettura: l-ewwel żewġ bytes huma l-intestatura tat-trażmissjoni (SID + TREP 06) li żammet il-programm li salva l-fajl, mhux il-forma standard tal-ħażna ta' fajl tal-karta (DDP_050). Xi programmi oħra jirrappurtaw fajl bħal dan bħala korrott; dan il-programm juri r-riżultat tal-firem tal-karta separatament."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} nota/noti — ikklikkja għad-dettalji"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} nota — ikklikkja għad-dettalji"
+msgstr[1] "{count} noti — ikklikkja għad-dettalji"
+msgstr[2] "{count} nota — ikklikkja għad-dettalji"
+msgstr[3] "{count} nota — ikklikkja għad-dettalji"
 
 
 

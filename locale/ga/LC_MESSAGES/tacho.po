@@ -921,8 +921,13 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "TÁ AN COMHAD SEO NEAMHIOMLÁN NÓ TRUAILLITHE"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} rabhadh sláine — cliceáil le haghaidh sonraí"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} rabhadh sláine — cliceáil le haghaidh sonraí"
+msgstr[1] "{count} rabhadh sláine — cliceáil le haghaidh sonraí"
+msgstr[2] "{count} rabhadh sláine — cliceáil le haghaidh sonraí"
+msgstr[3] "{count} rabhadh sláine — cliceáil le haghaidh sonraí"
+msgstr[4] "{count} rabhadh sláine — cliceáil le haghaidh sonraí"
 
 msgid "SECTIONS PRESENT"
 msgstr "RANNÓGA I LÁTHAIR"
@@ -2334,8 +2339,13 @@ msgstr "Cineál iontrála Cur síos"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Íomhá cárta a íoslódáladh trí aonad na feithicle: is é an chéad dá bheart an ceanntásc aistrithe (SID + TREP 06) a d'fhág an clár a shábháil an comhad, ní an ghnáthfhoirm stórála de chomhad cárta (DDP_050). Tuairiscíonn roinnt clár eile a leithéid de chomhad mar chomhad truaillithe; taispeánann an clár seo toradh shínithe an chárta ar leith."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} nóta/notaí — cliceáil le haghaidh sonraí"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} nóta — cliceáil le haghaidh sonraí"
+msgstr[1] "{count} nóta — cliceáil le haghaidh sonraí"
+msgstr[2] "{count} nóta — cliceáil le haghaidh sonraí"
+msgstr[3] "{count} nóta — cliceáil le haghaidh sonraí"
+msgstr[4] "{count} nóta — cliceáil le haghaidh sonraí"
 
 
 

@@ -915,8 +915,10 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "ESTE FICHEIRO ESTÁ INCOMPLETO OU CORROMPIDO"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} aviso(s) de integridade — clique para ver detalhes"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} aviso de integridade — clique para ver detalhes"
+msgstr[1] "{count} avisos de integridade — clique para ver detalhes"
 
 msgid "SECTIONS PRESENT"
 msgstr "SECÇÕES PRESENTES"
@@ -2328,8 +2330,10 @@ msgstr "Tipo de entrada Descrição"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Imagem de cartão descarregada através da unidade do veículo: os dois primeiros bytes são o cabeçalho de transferência (SID + TREP 06) mantido pelo programa que guardou o ficheiro, e não a forma de armazenamento padrão de um ficheiro de cartão (DDP_050). Alguns outros programas reportam esse ficheiro como corrompido; este programa mostra o resultado das assinaturas do cartão em separado."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} nota(s) — clique para ver os detalhes"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} nota — clique para ver os detalhes"
+msgstr[1] "{count} notas — clique para ver os detalhes"
 
 
 

@@ -915,8 +915,10 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "SEE FAIL ON PUUDULIK VÕI RIKUTUD"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} terviklikkuse hoiatust — klõpsa detailide jaoks"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} terviklikkuse hoiatus — klõpsa detailide jaoks"
+msgstr[1] "{count} terviklikkuse hoiatust — klõpsa detailide jaoks"
 
 msgid "SECTIONS PRESENT"
 msgstr "JAOTISED OLEMAS"
@@ -2328,8 +2330,10 @@ msgstr "Kande tüüp Kirjeldus"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Läbi sõiduki seadme alla laaditud kaardi pilt: kaks esimest baiti on salvestanud programmi alles jäetud ülekandepäis (SID + TREP 06), mitte kaardifaili tavaline salvestusvorm (DDP_050). Mõned teised programmid teatavad sellisest failist kui rikkis failist; see programm näitab kaardi allkirjade tulemust eraldi."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} märkus(t) — üksikasjade vaatamiseks klõpsake"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} märkus — üksikasjade vaatamiseks klõpsake"
+msgstr[1] "{count} märkust — üksikasjade vaatamiseks klõpsake"
 
 
 

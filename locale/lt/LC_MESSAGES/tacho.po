@@ -917,8 +917,11 @@ msgid "THIS FILE IS INCOMPLETE OR CORRUPTED"
 msgstr "ŠIS FAILAS NEPILNAS ARBA SUGADINTAS"
 
 #, python-brace-format
-msgid "{count} integrity warning(s) — click for details"
-msgstr "{count} vientisumo įspėjimai — spustelėkite, kad matytumėte detales"
+msgid "{count} integrity warning — click for details"
+msgid_plural "{count} integrity warnings — click for details"
+msgstr[0] "{count} vientisumo įspėjimas — spustelėkite, kad matytumėte detales"
+msgstr[1] "{count} vientisumo įspėjimai — spustelėkite, kad matytumėte detales"
+msgstr[2] "{count} vientisumo įspėjimų — spustelėkite, kad matytumėte detales"
 
 msgid "SECTIONS PRESENT"
 msgstr "SKYRIAI YRA"
@@ -2330,8 +2333,11 @@ msgstr "Įrašo tipas Aprašymas"
 msgid "Card image downloaded through the vehicle unit: the two leading bytes are the transfer header (SID + TREP 06) kept by the tool that saved it, not the standard storage form of a card file (DDP_050). Some other programs report such a file as corrupt; this reader reports the card's own signature verdict separately."
 msgstr "Kortelės atvaizdas, atsisiųstas per transporto priemonės įrenginį: pirmieji du baitai yra perdavimo antraštė (SID + TREP 06), kurią paliko failą išsaugojusi programa, o ne standartinė kortelės failo saugojimo forma (DDP_050). Kai kurios kitos programos tokį failą praneša kaip sugadintą; ši programa kortelės parašų rezultatą rodo atskirai."
 
-msgid "{count} note(s) — click for details"
-msgstr "{count} pastaba(os) — spustelėkite išsamiai informacijai"
+msgid "{count} note — click for details"
+msgid_plural "{count} notes — click for details"
+msgstr[0] "{count} pastaba — spustelėkite išsamiai informacijai"
+msgstr[1] "{count} pastabos — spustelėkite išsamiai informacijai"
+msgstr[2] "{count} pastabų — spustelėkite išsamiai informacijai"
 
 
 
