@@ -410,6 +410,9 @@ msgstr "Vodič: {name}"
 msgid "Drivers"
 msgstr "Vodiči"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Nepodpísané súbory (podľa špecifikácie)"
+
 msgid "EF Signature Details"
 msgstr "Podrobnosti podpisov EF"
 

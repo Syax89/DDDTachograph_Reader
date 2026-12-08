@@ -408,6 +408,9 @@ msgstr "Возач: {name}"
 msgid "Drivers"
 msgstr "Возачи"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Непотпишани датотеки (според спецификацијата)"
+
 msgid "EF Signature Details"
 msgstr "Детали за EF потпис"
 

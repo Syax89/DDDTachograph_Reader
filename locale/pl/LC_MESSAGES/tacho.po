@@ -410,6 +410,9 @@ msgstr "Kierowca: {name}"
 msgid "Drivers"
 msgstr "Kierowcy"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Pliki niepodpisane (zgodnie ze specyfikacją)"
+
 msgid "EF Signature Details"
 msgstr "Szczegóły podpisów EF"
 

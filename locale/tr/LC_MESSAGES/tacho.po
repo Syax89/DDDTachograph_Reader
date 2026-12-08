@@ -408,6 +408,9 @@ msgstr "Sürücü: {name}"
 msgid "Drivers"
 msgstr "Sürücüler"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "İmzasız dosyalar (spesifikasyona göre)"
+
 msgid "EF Signature Details"
 msgstr "EF imza ayrıntıları"
 

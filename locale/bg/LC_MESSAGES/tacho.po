@@ -408,6 +408,9 @@ msgstr "Водач: {name}"
 msgid "Drivers"
 msgstr "Водачи"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Неподписани файлове (по спецификация)"
+
 msgid "EF Signature Details"
 msgstr "Подробности за подписа EF"
 

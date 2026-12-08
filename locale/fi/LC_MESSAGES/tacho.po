@@ -408,6 +408,9 @@ msgstr "Kuljettaja: {name}"
 msgid "Drivers"
 msgstr "Kuljettajat"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Allekirjoittamattomat tiedostot (määrittelyn mukaan)"
+
 msgid "EF Signature Details"
 msgstr "EF-allekirjoituksen tiedot"
 

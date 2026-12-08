@@ -760,6 +760,16 @@ class TreeMixin:
                 cols, rows = _rows_for(ef_results, None)
                 self._add_section(gnode, _("EF Signature Details"), cols, rows,
                                   note=_(SCOPE_NOTE))
+            # Card files the specification leaves unsigned (EF_ICC, EF_IC,
+            # EF_Card_Download, the link certificate): what they show is not
+            # covered by the verdict, so the window lists them (audit B1).
+            unsigned = efv.get("unsigned_by_specification") or []
+            if unsigned:
+                cols = [_("Section"), _("Offset"), _("Length")]
+                rows = [[fmt_val(entry.get("file")), fmt_val(entry.get("offset")),
+                         fmt_val(entry.get("length"))] for entry in unsigned]
+                self._add_section(gnode, _("Files Not Signed (by Specification)"),
+                                  cols, rows, note=_(SCOPE_NOTE))
         if cvc:
             cols, rows = _rows_for(cvc, None)
             self._add_section(gnode, _("CVC Certificates (decoded)"), cols, rows,

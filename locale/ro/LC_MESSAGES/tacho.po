@@ -410,6 +410,9 @@ msgstr "Conducător: {name}"
 msgid "Drivers"
 msgstr "Conducători"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Fișiere nesemnate (conform specificației)"
+
 msgid "EF Signature Details"
 msgstr "Detalii semnături EF"
 

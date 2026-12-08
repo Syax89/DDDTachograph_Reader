@@ -408,6 +408,9 @@ msgstr "Οδηγός: {name}"
 msgid "Drivers"
 msgstr "Οδηγοί"
 
+msgid "Files Not Signed (by Specification)"
+msgstr "Μη υπογεγραμμένα αρχεία (κατά την προδιαγραφή)"
+
 msgid "EF Signature Details"
 msgstr "Λεπτομέρειες υπογραφής EF"
 
