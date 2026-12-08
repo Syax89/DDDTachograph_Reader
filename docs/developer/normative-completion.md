@@ -562,7 +562,8 @@ software rejects the prefixed form, the application says so instead of leaving t
 customer guessing:
 
 * the window adds ONE informational bullet to the established integrity list — on a
-  healthy file the banner says `{count} note(s) — click for details` with a neutral
+  healthy file the banner says `{count} note — click for details` (plural
+  `{count} notes — click for details`) with a neutral
   icon (the File Info document mark already used elsewhere, never the warning
   triangle); with a real warning present the banner keeps the warning wording and
   counts only the warnings, and the dialog lists the warnings first and the note
