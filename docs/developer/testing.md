@@ -419,9 +419,11 @@ check, the corpus semantic-coverage audit, the **mock** semantic-coverage audit 
 CI form (`--ddd-dir tests/mock_data --baseline scripts/mock_semantic_baseline.json`),
 and `git diff --check`.
 
-Expected skip counts with the mocks present: 315 headless (Tk tests need a display and
-run under xvfb) and 2 under xvfb (the git-ignored corpus semantic baseline and the
-missing golden snapshots for the private fixtures). A skipped *mock* test is a defect.
+Expected skip counts with the mocks and the C01 samples present: 637 headless, with
+`DISPLAY` unset (630 Tk tests need a display and run under xvfb), and 7 under xvfb
+(the git-ignored corpus semantic baseline, the missing golden snapshots for the
+private fixtures, two card twin cases and three properties no C01 sample has). A
+skipped *mock* test is a defect.
 
 ### The tree column fit is O(distinct characters), not O(nodes)
 
