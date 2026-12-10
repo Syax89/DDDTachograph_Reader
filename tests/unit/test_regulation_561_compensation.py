@@ -188,3 +188,81 @@ class TestCommissionGuidance:
         (finding,) = _comp(report)
         assert finding["start"] == "2024-01-20T18:00Z"
         assert finding["status"] == STATUS_INFRINGEMENT
+
+    def test_n_a_late_reduced_rest_makes_the_extra_rests_of_its_week_additional(self):
+        # A regular rest in week 0, a late 24 h rest (A), an extra 24 h rest (B) in the
+        # same week, and another 24 h rest (C) in a later week. Three reduced rests in
+        # four weeks: only the one closest to the deadline of each week is made up, so A
+        # and C are judged and B, an extra rest of A's week, is not.
+        report = _report([(0, 45 * 60), (8 * DAY + 12 * 60, 24 * 60), (10 * DAY, 24 * 60),
+                          (22 * DAY, 24 * 60)], end=60 * DAY)
+        assert [(f["start"], f["status"]) for f in _comp(report)] == [
+            ("2024-01-09T12:00Z", STATUS_INFRINGEMENT),
+            ("2024-01-23T00:00Z", STATUS_INFRINGEMENT)]
+        assert _assessed(report) == 2
+
+    def test_o_the_four_week_window_counts_calendar_weeks(self):
+        # A on Sunday 14 January, B on Tuesday 6 February, C on Thursday 8 February: no
+        # four consecutive calendar weeks hold all three (week 5 holds B and C, week 1
+        # holds A), so B is still made up. A rolling 28-day window would wrongly see
+        # three and exempt B.
+        report = _report([(13 * DAY, 24 * 60), (31 * DAY, 45 * 60),
+                          (36 * DAY + 12 * 60, 24 * 60), (38 * DAY, 24 * 60)], end=70 * DAY)
+        assert [(f["start"], f["status"]) for f in _comp(report)] == [
+            ("2024-01-14T00:00Z", STATUS_INFRINGEMENT),
+            ("2024-02-06T12:00Z", STATUS_INFRINGEMENT),
+            ("2024-02-08T00:00Z", STATUS_INFRINGEMENT)]
+        assert _assessed(report) == 3
+
+    def test_p_a_rest_spanning_two_weeks_counts_for_the_week_that_has_no_other(self):
+        # S (Sunday 7 January 20:00, 30 h) is the only weekly rest of week 0, so it counts
+        # there and not beside R in week 1 (art. 8(9)). Three reduced rests, one a week:
+        # none is additional, so all three are judged. The filler rests are too short to
+        # make up S, and R is a required rest, so S and R stay owed.
+        report = _report([(6 * DAY + 20 * 60, 30 * 60), (12 * DAY, 24 * 60), (19 * DAY, 24 * 60)],
+                         end=70 * DAY)
+        assert _assessed(report) == 3
+        assert [f["start"] for f in _comp(report)] == [
+            "2024-01-07T20:00Z", "2024-01-13T00:00Z", "2024-01-20T00:00Z"]
+
+
+#: Two reduced rests of 24 h and 27 h (21 h and 18 h short) before the rest that makes them up.
+_TWO_REDUCED = [(5 * DAY, 45 * 60), (13 * DAY, 24 * 60), (20 * DAY, 27 * 60)]
+_AFTER = [(30 * DAY, 45 * 60), (37 * DAY, 45 * 60), (44 * DAY, 45 * 60), (51 * DAY, 45 * 60)]
+
+
+class TestOneRestForSeveralReductions:
+    def test_q_the_commission_example_one_block_for_two_reductions(self):
+        # Weeks 2 and 3 are compensated en bloc in week 4: 21 + 18 + 45 = 84 h. Week 3 also
+        # holds an additional Wednesday rest.
+        report = _report([(5 * DAY, 45 * 60), (13 * DAY, 24 * 60), (16 * DAY, 24 * 60),
+                          (20 * DAY, 27 * 60), (25 * DAY, 84 * 60), (32 * DAY, 45 * 60),
+                          (39 * DAY, 45 * 60), (46 * DAY, 45 * 60), (53 * DAY, 45 * 60),
+                          (60 * DAY, 45 * 60)], end=70 * DAY)
+        assert _comp(report) == []
+        assert _assessed(report) == 2
+
+    def test_q_two_reductions_and_one_84_hour_rest(self):
+        report = _report(_TWO_REDUCED + [(22 * DAY, 84 * 60)] + _AFTER, end=60 * DAY)
+        assert _comp(report) == []
+        assert _assessed(report) == 2
+
+    def test_r_a_block_that_holds_only_one_reduction_leaves_the_other(self):
+        # 83 h gives 38 h beyond 45 h: one hour short of 21 + 18.
+        rests = _TWO_REDUCED + [(22 * DAY, 83 * 60)] + _AFTER
+        (finding,) = _comp(_report(rests, end=60 * DAY, transport="passenger"))
+        assert finding["status"] == STATUS_INFRINGEMENT
+        assert finding["start"] == "2024-01-21T00:00Z"      # the later of the two
+        assert finding["limit"] == 27 * 60                  # 18 h missing plus 9 h
+        assert finding["measured"] == 26 * 60               # 17 h left plus 9 h
+        # Without a stated transport the two-consecutive-reduced derogation stays open.
+        assert statuses(_report(rests, end=60 * DAY), RULE_REST_COMPENSATION) == [STATUS_INDETERMINATE]
+
+    def test_s_the_nine_hours_count_once(self):
+        # Two rests of 38 h are 7 h short each, more than a 14 h daily rest holds beyond
+        # 9 h. A 23 h rest holds 14 h beyond 9 h: both.
+        reduced = [(5 * DAY, 45 * 60), (13 * DAY, 38 * 60), (20 * DAY, 38 * 60)]
+        assert _comp(_report(reduced + [(23 * DAY, 23 * 60)] + _AFTER, end=60 * DAY)) == []
+        # 22 h holds 13 h beyond 9 h: only one of the two, and 6 h are left.
+        (finding,) = _comp(_report(reduced + [(23 * DAY, 22 * 60)] + _AFTER, end=60 * DAY))
+        assert (finding["measured"], finding["limit"]) == (15 * 60, 16 * 60)
