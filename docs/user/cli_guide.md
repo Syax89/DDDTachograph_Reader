@@ -155,7 +155,7 @@ periods running over midnight are measured as a whole:
 | Daily rest | 8(1)–(2) | 11 h (or 3 h + 9 h, or reduced 9 h) within 24 h of the previous rest |
 | Reduced daily rests | 8(4) | at most three between two weekly rests |
 | Weekly rest | 8(6), 8(9) | starts within six 24-hour periods of the previous one; two per two weeks, one of them ≥ 45 h; a rest falling in two weeks counts in one of them, not both |
-| Compensation of a reduced weekly rest | 8(6b)–(7) | the reduced rest that counts for its week (the one closest to the six-day deadline) is made up before the end of the third week after its week, by another rest of at least 9 h holding the missing hours (a rest of 45 h or more gives only its hours beyond 45 h); one rest makes up one reduction; an additional reduced rest that a later weekly rest supersedes is not compensated |
+| Compensation of a reduced weekly rest | 8(6b)–(7) | the reduced rest that counts for its week (the one closest to the six-day deadline) is made up before the end of the third week after its week, by another rest of at least 9 h holding the missing hours (a rest of 45 h or more gives only its hours beyond 45 h); one rest makes up one reduction; only where a four-week period holds more than two reduced weekly rests, the additional ones are not compensated (Commission guidance, not binding) |
 
 Only *Rest* counts as a break or rest: *Work* and *Availability* do not. A
 finding is either an **infringement** or **indeterminate**. Periods the card did

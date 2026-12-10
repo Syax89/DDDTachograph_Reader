@@ -1,7 +1,7 @@
 ## [Unreleased]
 
 **Driving and rest times (Reg. 561/2006)**
-- New indicative finding *Compensation of a reduced weekly rest* (art. 8(6b)-(7)): the reduced rest that counts for its week (the one closest to the six-day deadline) must be made up, before the end of the third week after its week, by another rest that holds the missing hours plus 9 h. An additional reduced rest that a later weekly rest supersedes before that deadline is not compensated. A result that depends on the two-consecutive-reduced-rests derogation, or on a recovery only in unrecorded time, is *To be checked*.
+- New indicative finding *Compensation of a reduced weekly rest* (art. 8(6b)-(7)): the reduced rest that counts for its week (the one closest to the six-day deadline) must be made up, before the end of the third week after its week, by another rest that holds the missing hours plus 9 h. Where a four-week period holds more than two reduced weekly rests, the additional ones are not compensated (Commission guidance, not binding); otherwise every reduced rest is. A result that depends on the two-consecutive-reduced-rests derogation, or on a recovery only in unrecorded time, is *To be checked*.
 
 ## [2.11.0] - 2026-12-08
 

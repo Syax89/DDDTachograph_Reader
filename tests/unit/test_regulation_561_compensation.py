@@ -28,6 +28,19 @@ def _assessed(report):
     return report["summary"]["by_rule"][RULE_REST_COMPENSATION]["assessed"]
 
 
+#: Commission guidance on art. 8(6b) (not binding): more than two reduced weekly rests in four
+#: weeks; the additional Wednesday rest needs no compensation, the one closest to the deadline does.
+_GUIDE = [
+    (7 * DAY, 45 * 60),              # week 1: regular, Monday 8 January
+    (13 * DAY, 24 * 60),             # Sunday 14 January: reduced, compensated by the 66 h block
+    (16 * DAY, 24 * 60),             # Wednesday 17 January: reduced, additional
+    (19 * DAY + 18 * 60, 27 * 60),   # Saturday 20 January 18:00: reduced, the week's rest
+    (28 * DAY, 45 * 60),             # Monday 29 January: regular
+    (32 * DAY, 66 * 60),             # makes up the 24 h rest (21 h beyond 45 h)
+    (37 * DAY, 63 * 60),             # makes up the 27 h rest (18 h beyond 45 h)
+]
+
+
 class TestCompensation:
     def test_a_unrecovered_reduction_is_an_infringement(self):
         (finding,) = _comp(_report([REDUCED_30]))
@@ -75,42 +88,41 @@ class TestCompensation:
         assert statuses(report, RULE_REST_COMPENSATION) == [STATUS_INDETERMINATE]
         assert _comp(report, STATUS_INFRINGEMENT) == []
 
-    def test_h_an_extra_reduced_rest_in_the_same_week_is_not_compensated(self):
-        # Two reduced rests in week 0: the one closest to the six-day deadline
-        # (Saturday) is the week's weekly rest; the earlier one is additional and
-        # needs no compensation (Commission Q&A on art. 8(6)). The 60 h block in
-        # week 1 gives 15 h beyond 45 h, exactly what the Saturday rest owes.
+    def test_h_two_reduced_rests_in_four_weeks_each_need_a_rest(self):
+        # Two reduced rests within four weeks: not more than two, so both count and both
+        # need compensation (Commission guidance on art. 8(6b)). The 60 h block in week 1
+        # gives 15 h beyond 45 h: it makes up the first one, the second is still owed.
         second = (5 * DAY, 30 * 60)                  # Saturday 6 January, also 30 h
         report = _report([REDUCED_30, second, (10 * DAY, 60 * 60)])
-        assert _comp(report) == []
-        assert _assessed(report) == 1
+        (finding,) = _comp(report, STATUS_INFRINGEMENT)
+        assert finding["start"] == "2024-01-06T00:00Z"
+        assert _assessed(report) == 2
 
-    def test_i_extra_reduced_rest_beside_a_regular_rest_needs_no_compensation(self):
-        # Week 0: a 45 h regular rest and an additional 24 h rest before the next
-        # regular rest. Week 1: a 45 h regular rest. Week 2: a 27 h reduced rest
-        # (owes 18 h). Week 3: a 63 h block, whose 18 h beyond 45 h make up the
-        # week-2 reduction. The additional 24 h rest is not a reduction of the
-        # week's weekly rest and must not be reported (Commission Q&A on art. 8(6)).
+    def test_i_two_reduced_rests_beside_a_regular_rest_are_both_counted(self):
+        # Week 0: a 24 h reduced rest, then a 45 h regular rest in week 1. Week 2: a 27 h
+        # reduced rest (owes 18 h), made up by the 63 h block of week 3 (18 h beyond 45 h).
+        # Two reduced rests in four weeks is not more than two, so the 24 h rest owes 21 h
+        # and nothing in the record makes it up.
         report = _report([(0, 45 * 60), (2 * DAY, 24 * 60), (7 * DAY, 45 * 60),
                           (14 * DAY, 27 * 60), (20 * DAY, 63 * 60),
                           (28 * DAY, 45 * 60), (35 * DAY, 45 * 60)], end=44 * DAY)
-        assert _comp(report) == []
-        assert _assessed(report) == 1
+        (finding,) = _comp(report, STATUS_INFRINGEMENT)
+        assert finding["start"] == "2024-01-03T00:00Z"
+        assert _assessed(report) == 2
 
     def test_regular_rests_only_assess_nothing(self):
         report = _report([(2 * DAY, 45 * 60)])
         assert _comp(report) == []
         assert _assessed(report) == 0
 
-    def test_j_an_extra_reduced_rest_does_not_make_a_derogation_pair(self):
-        # Two reduced rests in week 0, no compensation. Only the later one counts;
-        # the earlier is additional, so this is not "two consecutive reduced weekly
-        # rests" of art. 8(6) and the finding is an infringement, not indeterminate.
+    def test_j_two_reduced_rests_without_compensation_are_infringements_when_the_four_weeks_fail(self):
+        # Two reduced rests in week 0 and nothing else: both need compensation, and the
+        # four-week condition of the two-consecutive-reduced derogation fails, so the card
+        # contradicts the derogation and both are infringements, not indeterminate.
         second = (5 * DAY, 30 * 60)
         report = _report([REDUCED_30, second])
-        (finding,) = _comp(report)
-        assert finding["status"] == STATUS_INFRINGEMENT
-        assert finding["start"] == "2024-01-06T00:00Z"
+        assert [(f["start"], f["status"]) for f in _comp(report)] == [
+            ("2024-01-03T00:00Z", STATUS_INFRINGEMENT), ("2024-01-06T00:00Z", STATUS_INFRINGEMENT)]
 
     def test_a_rest_spanning_two_weeks_takes_the_later_week_deadline(self):
         # Sunday 7 January 20:00 for 30 h: ends Tuesday 9 January, in week 1.
@@ -152,16 +164,6 @@ class TestCompensationMatching:
         (finding,) = _comp(report, STATUS_INFRINGEMENT)
         assert finding["start"] == "2024-01-10T00:00Z"
 
-    def test_j_a_rest_that_makes_up_a_reduction_is_not_counted_as_a_weekly_rest(self):
-        # The 24 h rest on Friday 5 January makes up the 30 h reduction (15 h owed). It is no
-        # weekly rest any more, so the two weeks from 1 January have one weekly rest left.
-        report = _report([REDUCED_30, (4 * DAY, 24 * 60), (5 * DAY + 12 * 60, 45 * 60)])
-        assert _comp(report) == []
-        two_weeks = {f["start"]: f["measured"] for f in findings(report, "weekly_rests_two_weeks",
-                                                                  STATUS_INFRINGEMENT)}
-        # With the 24 h rest counted, the two weeks from 8 January would have had two.
-        assert two_weeks["2024-01-08T00:00Z"] == 1
-
     def test_k_two_reduced_rests_with_a_failing_four_week_condition_are_infringements(self):
         # Only two weekly rests in four weeks, both reduced: the card contradicts the
         # condition of the two-consecutive-reduced derogation (art. 8(6) third subparagraph).
@@ -171,3 +173,18 @@ class TestCompensationMatching:
     def test_k_two_reduced_rests_with_the_four_week_condition_met_stay_indeterminate(self):
         report = _report([(2 * DAY, 24 * 60), (9 * DAY, 24 * 60), (14 * DAY, 45 * 60), (21 * DAY, 45 * 60)])
         assert statuses(report, RULE_REST_COMPENSATION) == [STATUS_INDETERMINATE, STATUS_INDETERMINATE]
+
+
+class TestCommissionGuidance:
+    def test_l_more_than_two_reduced_rests_in_four_weeks_compensate_only_the_closest(self):
+        report = _report(_GUIDE, end=43 * DAY)
+        assert _comp(report) == []
+        # The 24 h and 27 h rests are judged; the additional 24 h rest is not.
+        assert _assessed(report) == 2
+
+    def test_m_the_closest_reduced_rest_stays_owed_when_nothing_makes_it_up(self):
+        # Without the 63 h block the 27 h rest of Saturday 20 January is still owed.
+        report = _report(_GUIDE[:-1], end=43 * DAY)
+        (finding,) = _comp(report)
+        assert finding["start"] == "2024-01-20T18:00Z"
+        assert finding["status"] == STATUS_INFRINGEMENT

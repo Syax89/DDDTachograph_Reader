@@ -1459,21 +1459,39 @@ def _next_to_reduced(runs, i, required):
     return False
 
 
-def _compensation_demands(runs, weeks, t0):
-    """The reduced weekly rests that count for their week and must be made up.
+#: Commission guidance on art. 8(6b): more than two reduced weekly rests in a four-week
+#: period make the additional ones uncompensated (the one closest to the deadline counts).
+REDUCED_WEEKLY_RESTS_PER_FOUR_WEEKS = 2
+_FOUR_WEEKS_SEC = 28 * 24 * 3600
 
-    A reduced rest is additional when a later weekly rest starts within the six
-    24-hour periods this rest would have to satisfy: an extra reduced rest does not
-    have to be compensated (Commission Q&A on art. 8(6), "Do all reduced weekly rest
-    periods have to be compensated?"). The one closest to that deadline is the
-    week's weekly rest, and only it needs compensation.
+
+def _crowded(start, reduced_starts):
+    """Whether a four-week period containing ``start`` holds more than two reduced weekly rests."""
+    return any(
+        sum(1 for a in reduced_starts if w <= a < w + _FOUR_WEEKS_SEC) > REDUCED_WEEKLY_RESTS_PER_FOUR_WEEKS
+        for w in reduced_starts if start - _FOUR_WEEKS_SEC < w <= start)
+
+
+def _compensation_demands(runs, weeks, t0):
+    """The reduced weekly rests that must be made up.
+
+    Every reduced rest must be made up, unless the four-week period around it holds more
+    than two reduced weekly rests (Commission guidance on art. 8(6b)). Then the one
+    closest to the six-day deadline is the week's weekly rest and must be made up; a
+    rest that a later weekly rest supersedes before that deadline is additional and does
+    not.
     """
     weekly = _weekly_runs(runs, weeks)
     interval = WEEKLY_REST_INTERVAL_MIN * 60
+    reduced_starts = [run.start for run in weekly
+                      if _reduced_weekly(_Run(run.start, run.end, run.open_start, run.open_end))]
     required: set[int] = set()
     for k, run in enumerate(weekly):
         current = _Run(run.start, run.end, run.open_start, run.open_end)
         if not _reduced_weekly(current):
+            continue
+        if not _crowded(run.start, reduced_starts):
+            required.add(run.start)
             continue
         previous = weekly[k - 1] if k else None
         deadline = (previous.end if previous is not None else t0) + interval
