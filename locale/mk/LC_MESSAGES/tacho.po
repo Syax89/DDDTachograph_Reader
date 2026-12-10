@@ -2950,6 +2950,18 @@ msgstr "Најдолг одмор во прозорецот: {measured}. Мин�
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Неделни одмори во двете недели: {measured}. Потребно: два редовни неделни одмора или еден редовен и еден скратен од најмалку 24 ч."
 
+msgid "weekly rest compensation"
+msgstr "компензација на скратен неделен одмор"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "чл. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Компензација на скратен неделен одмор"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Најдолгиот одмор што би можел да го компензира: {measured}. Потребно: {limit} (недостасувачките часови плус 9 ч)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} без записи (картичката не е вметната или недостасуваат денови). Ако возачот се одмарал во тоа време, правилото е исполнето; во спротивно не е. Податоците од картичката не можат да го утврдат тоа: проверете со други докази (на пример рачен запис или изјава на возачот)."
 

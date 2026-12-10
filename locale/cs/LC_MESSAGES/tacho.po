@@ -2954,6 +2954,18 @@ msgstr "Nejdelší odpočinek v posuzovaném úseku: {measured}. Minimum: {limit
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Týdenní doby odpočinku ve dvou týdnech: {measured}. Požadováno: dvě běžné týdenní doby odpočinku, nebo jedna běžná a jedna zkrácená v délce nejméně 24 h."
 
+msgid "weekly rest compensation"
+msgstr "kompenzace zkráceného týdenního odpočinku"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "čl. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Kompenzace zkráceného týdenního odpočinku"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Nejdelší odpočinek, který by mohl nahradit: {measured}. Potřeba: {limit} (chybějící hodiny plus 9 h)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} bez záznamů (karta nevložena nebo chybějící dny). Pokud řidič v té době odpočíval, je pravidlo dodrženo; jinak není. Z dat karty to nelze rozhodnout: ověřte to pomocí jiných důkazů (například ručního záznamu nebo prohlášení řidiče)."
 

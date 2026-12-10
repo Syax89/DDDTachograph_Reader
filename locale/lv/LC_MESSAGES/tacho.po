@@ -2954,6 +2954,18 @@ msgstr "Garākā atpūta laika logā: {measured}. Minimums: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Iknedēļas atpūtas laikposmi abās nedēļās: {measured}. Nepieciešams: divi regulāri iknedēļas atpūtas laikposmi vai viens regulārs un viens saīsināts, kas ilgst vismaz 24 h."
 
+msgid "weekly rest compensation"
+msgstr "samazinātās nedēļas atpūtas kompensēšana"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "8(6b)-(7). pants"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Samazinātās nedēļas atpūtas kompensēšana"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Garākā atpūta, kas varētu to kompensēt: {measured}. Nepieciešams: {limit} (trūkstošās stundas plus 9 st.)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} bez ierakstiem (karte nav ievietota vai trūkst dienu). Ja vadītājs šajā laikā atpūtās, noteikums ir izpildīts; pretējā gadījumā nav. Kartes dati to nevar noteikt: pārbaudiet ar citiem pierādījumiem (piemēram, manuālu ierakstu vai vadītāja paskaidrojumu)."
 

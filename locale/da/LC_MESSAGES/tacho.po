@@ -2950,6 +2950,18 @@ msgstr "Længste hvil i perioden: {measured}. Minimum: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Ugentlige hviletider i de to uger: {measured}. Krav: to regulære ugentlige hviletider eller én regulær og én reduceret på mindst 24 timer."
 
+msgid "weekly rest compensation"
+msgstr "kompensation for reduceret ugentlig hviletid"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "art. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Kompensation for reduceret ugentlig hviletid"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Længste hviletid, der kunne udligne: {measured}. Krævet: {limit} (de manglende timer plus 9 t)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} uden registreringer (kort ikke isat, eller manglende dage). Hvis føreren holdt hvil i det tidsrum, er reglen overholdt; ellers ikke. Kortdataene kan ikke afgøre dette: kontrollér med anden dokumentation (f.eks. en manuel indtastning eller førerens forklaring)."
 

@@ -2950,6 +2950,18 @@ msgstr "Zaman aralığındaki en uzun dinlenme: {measured}. En az: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "İki haftadaki haftalık dinlenmeler: {measured}. Gerekli: iki düzenli haftalık dinlenme veya bir düzenli ve en az 24 saatlik bir kısaltılmış haftalık dinlenme."
 
+msgid "weekly rest compensation"
+msgstr "kısaltılmış haftalık dinlenmenin telafisi"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "md. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Kısaltılmış haftalık dinlenmenin telafisi"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Telafi edebilecek en uzun dinlenme: {measured}. Gerekli: {limit} (eksik saatler artı 9 saat)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler eksik). Sürücü bu sürede dinlendiyse kurala uyulmuştur; aksi halde uyulmamıştır. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin (örneğin manuel bir giriş veya sürücünün beyanı)."
 

@@ -2962,6 +2962,18 @@ msgstr "An scíth is faide san fhuinneog: {measured}. Íosmhéid: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Tréimhsí scíthe seachtainiúla sa dá sheachtain: {measured}. Riachtanach: dhá thréimhse scíthe sheachtainiúla rialta, nó ceann rialta amháin agus ceann laghdaithe amháin de 24 h ar a laghad."
 
+msgid "weekly rest compensation"
+msgstr "cúiteamh ar scíth seachtainiúil laghdaithe"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "Airt. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Cúiteamh ar scíth seachtainiúil laghdaithe"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "An scíth is faide a d'fhéadfadh a chúiteamh: {measured}. Ag teastáil: {limit} (na huaireanta easnamhacha plus 9 u)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} gan taifid (níl an cárta curtha isteach, nó tá laethanta ar iarraidh). Má ghlac an tiománaí scíth le linn an ama sin, comhlíontar an riail; mura ndearna, ní chomhlíontar í. Ní féidir le sonraí an chárta é seo a chinneadh: seiceáil le fianaise eile (mar shampla iontráil láimhe nó ráiteas an tiománaí)."
 

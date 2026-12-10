@@ -1,3 +1,8 @@
+## [Unreleased]
+
+**Driving and rest times (Reg. 561/2006)**
+- New indicative finding *Compensation of a reduced weekly rest* (art. 8(6b)-(7)): a weekly rest of 24 h to under 45 h must be made up, before the end of the third week after its week, by another rest that holds the missing hours plus 9 h. A result that depends on the two-consecutive-reduced-rests derogation, or on a recovery only in unrecorded time, is *To be checked*.
+
 ## [2.11.0] - 2026-12-08
 
 <!-- release-notes:start -->

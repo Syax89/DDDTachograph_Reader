@@ -2958,6 +2958,18 @@ msgstr "L-itwal mistrieħ fit-tieqa: {measured}. Minimu: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Perijodi ta' mistrieħ ta' kull ġimgħa fil-ġimagħtejn: {measured}. Meħtieġ: żewġ perijodi regolari ta' mistrieħ ta' kull ġimgħa, jew wieħed regolari u wieħed imnaqqas ta' mill-inqas 24 siegħa."
 
+msgid "weekly rest compensation"
+msgstr "kumpens ta' mistrieħ settimanali mnaqqas"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "Art. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Kumpens ta' mistrieħ settimanali mnaqqas"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "L-ogħla mistrieħ li setgħet tikkumpensaha: {measured}. Meħtieġ: {limit} (is-sigħat neqsin plus 9 h)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix imdaħħla, jew ġranet nieqsa). Jekk is-sewwieq strieħ f'dak il-ħin, ir-regola hija osservata; inkella le. Id-dejta tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra (pereżempju dħul manwali jew id-dikjarazzjoni tas-sewwieq)."
 

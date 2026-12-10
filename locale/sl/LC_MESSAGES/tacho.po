@@ -2958,6 +2958,18 @@ msgstr "Najdaljši počitek v časovnem oknu: {measured}. Najmanj: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Tedenski počitki v dveh tednih: {measured}. Zahtevana sta dva redna tedenska časa počitka ali en reden in en skrajšan, dolg najmanj 24 h."
 
+msgid "weekly rest compensation"
+msgstr "nadomestilo skrajšanega tedenskega počitka"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "čl. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Nadomestilo skrajšanega tedenskega počitka"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Najdaljši počitek, ki bi lahko nadomestil: {measured}. Potrebno: {limit} (manjkajoče ure plus 9 h)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Obdobje brez zapisov: {duration} (kartica ni bila vstavljena ali manjkajo dnevi). Če je voznik v tem času počival, je pravilo izpolnjeno; sicer ni. Na podlagi podatkov s kartice tega ni mogoče ugotoviti: preverite z drugimi dokazi (na primer z ročnim vnosom ali izjavo voznika)."
 

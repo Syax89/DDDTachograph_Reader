@@ -2954,6 +2954,18 @@ msgstr "Найдовший відпочинок у часовому вікні: 
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Щотижневі відпочинки за два тижні: {measured}. Потрібно: два регулярні щотижневі відпочинки або один регулярний і один скорочений тривалістю щонайменше 24 год."
 
+msgid "weekly rest compensation"
+msgstr "компенсація скороченого щотижневого відпочинку"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "ст. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Компенсація скороченого щотижневого відпочинку"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Найдовший відпочинок, яким можна її компенсувати: {measured}. Потрібно: {limit} (бракуючі години плюс 9 год)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Період без записів: {duration} (картку не було вставлено або бракує днів). Якщо водій у цей час відпочивав, правило дотримано; інакше — ні. Дані картки не дають змоги це вирішити: перевірте за іншими доказами (наприклад, ручним введенням або поясненням водія)."
 

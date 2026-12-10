@@ -2950,6 +2950,18 @@ msgstr "Pushimi më i gjatë në intervalin kohor: {measured}. Minimumi: {limit}
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Pushimet javore në dy javët: {measured}. Kërkohen dy pushime javore të rregullta, ose një i rregullt dhe një i reduktuar prej të paktën 24 orësh."
 
+msgid "weekly rest compensation"
+msgstr "kompensimi i pushimit javor të shkurtuar"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "neni 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Kompensimi i pushimit javor të shkurtuar"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Pushimi më i gjatë që mund ta kompensonte: {measured}. Nevojitet: {limit} (orët që mungojnë plus 9 orë)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Periudhë pa regjistrime: {duration} (karta nuk ishte e vendosur ose mungojnë ditë). Nëse drejtuesi ka pushuar gjatë asaj kohe, rregulla respektohet; përndryshe jo. Të dhënat e kartës nuk mund ta përcaktojnë këtë: kontrolloni me prova të tjera (për shembull një regjistrim manual ose deklaratën e drejtuesit)."
 

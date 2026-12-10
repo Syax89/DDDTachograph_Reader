@@ -2950,6 +2950,18 @@ msgstr "Lengsta hvíld á tímabilinu: {measured}. Lágmark: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Vikulegir hvíldartímar á vikunum tveimur: {measured}. Krafa: tveir reglulegir vikulegir hvíldartímar, eða einn reglulegur og einn skertur sem er a.m.k. 24 klst."
 
+msgid "weekly rest compensation"
+msgstr "bætur fyrir stytta vikulega hvíld"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "8(6b)-(7). gr."
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Bætur fyrir stytta vikulega hvíld"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Lengsta hvíld sem gæti bætt hana upp: {measured}. Krafist: {limit} (vantar klukkustundir plús 9 klst.)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef ökumaðurinn hvíldist á þeim tíma er reglan uppfyllt; annars ekki. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum (til dæmis handvirkri færslu eða yfirlýsingu ökumannsins)."
 

@@ -2950,6 +2950,18 @@ msgstr "Längsta vila i tidsfönstret: {measured}. Minimum: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Veckovilor under de två veckorna: {measured}. Krävs: två normala veckovilor, eller en normal och en reducerad på minst 24 h."
 
+msgid "weekly rest compensation"
+msgstr "kompensation för förkortad veckovila"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "art. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Kompensation för förkortad veckovila"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Längsta vila som kunde kompensera: {measured}. Krävs: {limit} (de saknade timmarna plus 9 tim)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} utan registreringar (kortet inte isatt, eller dagar saknas). Om föraren vilade under den tiden är regeln uppfylld; annars inte. Kortets data kan inte avgöra detta: kontrollera med andra underlag (till exempel en manuell inmatning eller förarens uppgifter)."
 

@@ -2954,6 +2954,18 @@ msgstr "Najdłuższy odpoczynek w oknie czasowym: {measured}. Minimum: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Tygodniowe okresy odpoczynku w tych dwóch tygodniach: {measured}. Wymagane: dwa regularne tygodniowe okresy odpoczynku albo jeden regularny i jeden skrócony, trwający co najmniej 24 godziny."
 
+msgid "weekly rest compensation"
+msgstr "rekompensata skróconego tygodniowego odpoczynku"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "art. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Rekompensata skróconego tygodniowego odpoczynku"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Najdłuższy odpoczynek, który mógłby ją zrekompensować: {measured}. Wymagane: {limit} (brakujące godziny plus 9 h)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} bez zapisów (karta niewłożona lub brakujące dni). Jeżeli kierowca w tym czasie odpoczywał, przepis jest spełniony; w przeciwnym razie nie. Dane z karty nie pozwalają tego rozstrzygnąć: sprawdź na podstawie innych dowodów (na przykład wpisu ręcznego lub oświadczenia kierowcy)."
 
