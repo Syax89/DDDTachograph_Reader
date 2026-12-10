@@ -2,7 +2,7 @@
 # Dependabot (.github/dependabot.yml) proposes upgrades.
 pytest~=9.2
 pyinstaller~=6.22
-cryptography~=50.0
+cryptography~=51.0
 openpyxl~=3.1
 reportlab~=5.1
 # Optional at runtime: dropping a .ddd file onto the window. Without it (or
@@ -10,4 +10,4 @@ reportlab~=5.1
 tkinterdnd2~=0.7
 # Time zone database for the weeks of the 561 analysis (zoneinfo, standard library, reads
 # the system database; Windows has none, and neither has the PyInstaller bundle).
-tzdata>=2025.2
+tzdata>=2026.6
