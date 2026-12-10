@@ -155,7 +155,7 @@ periods running over midnight are measured as a whole:
 | Daily rest | 8(1)–(2) | 11 h (or 3 h + 9 h, or reduced 9 h) within 24 h of the previous rest |
 | Reduced daily rests | 8(4) | at most three between two weekly rests |
 | Weekly rest | 8(6), 8(9) | starts within six 24-hour periods of the previous one; two per two weeks, one of them ≥ 45 h; a rest falling in two weeks counts in one of them, not both |
-| Compensation of a reduced weekly rest | 8(6b)–(7) | a rest of 24 h to under 45 h is made up before the end of the third week after its week, by another rest of at least 9 h holding the missing hours (a rest of 45 h or more gives only its hours beyond 45 h); one rest makes up one reduction |
+| Compensation of a reduced weekly rest | 8(6b)–(7) | the reduced rest that counts for its week (the one closest to the six-day deadline) is made up before the end of the third week after its week, by another rest of at least 9 h holding the missing hours (a rest of 45 h or more gives only its hours beyond 45 h); one rest makes up one reduction; an additional reduced rest that a later weekly rest supersedes is not compensated |
 
 Only *Rest* counts as a break or rest: *Work* and *Availability* do not. A
 finding is either an **infringement** or **indeterminate**. Periods the card did
@@ -166,9 +166,9 @@ weeks: unrecorded time that, read as two weekly rests with a short activity
 between them, would meet art. 8(6) and 8(9) makes the result indeterminate, not
 an infringement. Periods recorded in crew mode make break and
 daily results indeterminate too, because the multi-manning rules are not
-modelled; nor are art. 12 departures and exemptions, and the same hours are not
-checked against both a two-week weekly rest and a compensation (the report lists
-them under *Not modelled*).
+modelled; nor are art. 12 departures and exemptions, and a closed rest under 45 h that
+makes up a reduced weekly rest no longer counts as a weekly rest (the report lists
+the rule under *Not modelled*).
 
 When more than 56 days in a row have no day record (two downloads far apart, or
 a wrong date in the file), the middle of that gap is left out: the report has a

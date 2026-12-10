@@ -59,16 +59,19 @@ Readings of the Regulation
   weeks fails only when no such choice satisfies every pair of weeks the data
   covers. A REST that spans a whole fixed week (leave) satisfies both pairs of
   weeks that week belongs to.
-* **Compensation of a reduced weekly rest (art. 8(6b)-(7)).** A closed REST of
-  24 h to under 45 h is made up by one other rest, taken before the end of the
-  third week after the week of the reduced rest (the later week when it spans two,
+* **Compensation of a reduced weekly rest (art. 8(6b)-(7)).** The reduced
+  weekly rest that counts for its week (the one closest to the six-day deadline
+  of art. 8(6)) is made up by one other rest, taken before the end of the third
+  week after the week of the reduced rest (the later week when it spans two,
   art. 8(9)). That rest must start after it, hold the missing hours (45 h less the
   reduced rest) plus 9 h, and count beyond its own needs: a rest of 45 h or more
   gives only its hours beyond 45 h. A rest makes up one reduction only, and a rest
-  used as compensation is not itself a reduction. When the reduced rest is next to
-  another reduced weekly rest, the art. 8(6) derogation may apply and the finding
-  is indeterminate (not for passenger transport). Data that end before the deadline
-  are not judged.
+  used as compensation is not itself a reduction. An additional reduced rest that
+  a later weekly rest supersedes before that deadline is not a reduction of the
+  week's weekly rest and is not compensated (Commission Q&A on art. 8(6)). When the
+  reduced rest is next to another reduced weekly rest, the art. 8(6) derogation may
+  apply and the finding is indeterminate (not for passenger transport). Data that
+  end before the deadline are not judged.
 
 Derogations the record cannot decide
 ------------------------------------
@@ -272,9 +275,10 @@ NOT_MODELLED = (
     "daily driving and daily rest results indeterminate.",
     "Art. 8(6b)-(7) compensation of reduced weekly rests, read as follows: a rest "
     "of at least 45 h gives only the hours beyond 45 h, because its own 45 h is "
-    "the regular weekly rest. The card does not say which rest a week counts, so "
-    "the same hours may be counted both as a weekly rest of the two-week rule and "
-    "as compensation here; the two-week rule and this rule are then read apart.",
+    "the regular weekly rest, and a closed rest under 45 h that makes a reduction "
+    "up is no weekly rest of the two-week rule, so the same hours never count twice. "
+    "The card does not say which rest a week counts, so the choice is read from the "
+    "record alone.",
     "The derogations the card cannot prove or disprove (art. 8(6) two consecutive "
     "reduced weekly rests in international goods transport; art. 8(6a) twelve-day "
     "derogation and art. 7 third paragraph and 8(2a) for occasional passenger "
@@ -1408,7 +1412,7 @@ def _weekly_rest(runs, t0, t1, transport=None, weekly=None, zone=_UTC):
 
 #: Art. 8(6b)-(7): a reduced weekly rest is made up by a rest of its own, taken en bloc
 #: before the end of the third week following the week of the reduced rest, and attached
-#: to another rest of at least 9 h (the wording of art. 8(6) of the original text).
+#: to another rest of at least 9 h (art. 8(7)).
 COMPENSATION_ATTACH_MIN = REDUCED_DAILY_REST_MIN
 COMPENSATION_WEEKS = 3
 #: Art. 8(6): the reduced rest is 24 h or more and under 45 h.
@@ -1435,78 +1439,135 @@ def _reduced_weekly(run):
             and REDUCED_WEEKLY_REST_MIN * 60 <= run.length < _COMPENSATION_FULL_MIN * 60)
 
 
-def _next_to_reduced(runs, i):
-    """Whether the weekly-length rest ``runs[i]`` has another reduced weekly rest next to it.
+def _next_to_reduced(runs, i, required):
+    """Whether the required weekly rest ``runs[i]`` has another required reduced rest next to it.
 
     Two consecutive reduced weekly rests are the derogation of art. 8(6) third
     subparagraph: the card cannot prove the transport it needs, so the derogation is
-    left open unless the transport is passenger transport.
+    left open unless the transport is passenger transport. An additional reduced rest
+    that a later weekly rest supersedes is not a weekly rest of its week and does not
+    make such a pair.
     """
     for step in (-1, 1):
         j = i + step
         while 0 <= j < len(runs) and not (runs[j].open_start or runs[j].open_end
                                           or runs[j].length >= REDUCED_WEEKLY_REST_MIN * 60):
             j += step
-        if 0 <= j < len(runs) and _reduced_weekly(runs[j]):
+        if (0 <= j < len(runs) and runs[j].start in required
+                and _reduced_weekly(runs[j])):
             return True
     return False
 
 
+def _compensation_demands(runs, weeks, t0):
+    """The reduced weekly rests that count for their week and must be made up.
+
+    A reduced rest is additional when a later weekly rest starts within the six
+    24-hour periods this rest would have to satisfy: an extra reduced rest does not
+    have to be compensated (Commission Q&A on art. 8(6), "Do all reduced weekly rest
+    periods have to be compensated?"). The one closest to that deadline is the
+    week's weekly rest, and only it needs compensation.
+    """
+    weekly = _weekly_runs(runs, weeks)
+    interval = WEEKLY_REST_INTERVAL_MIN * 60
+    required: set[int] = set()
+    for k, run in enumerate(weekly):
+        current = _Run(run.start, run.end, run.open_start, run.open_end)
+        if not _reduced_weekly(current):
+            continue
+        previous = weekly[k - 1] if k else None
+        deadline = (previous.end if previous is not None else t0) + interval
+        if run.start > deadline:
+            required.add(run.start)         # the first rest after a missed deadline
+        elif k + 1 >= len(weekly) or weekly[k + 1].start > deadline:
+            required.add(run.start)         # closest to the deadline: the week's rest
+    return required
+
+
 def _rest_compensation(runs, t0, t1, transport=None, zone=_UTC):
-    """Art. 8(6b)-(7): every reduced weekly rest must be made up by one rest of its own.
+    """Art. 8(6b)-(7): each reduced weekly rest of a week must be made up by one rest.
 
     The rest that makes it up must start after it, end before the end of the third week
     following its week (the favourable week when it spans two), and hold, beyond what its
-    own week needs, the reduced rest's shortfall plus 9 h. Each such rest makes up one
-    reduced rest only. A rest that makes one up is not a reduced rest itself. A reduced
-    rest whose deadline the data does not reach is not judged.
+    own week needs, the reduced rest's shortfall plus 9 h. Each rest makes up one reduced
+    rest only, so the pairs form a maximum matching: the number of reduced rests left
+    without one does not depend on the order they are read in. Additional reduced rests
+    (a later weekly rest supersedes them before the six-day deadline) need no compensation.
+    A reduced rest whose deadline the data does not reach is not judged.
+
+    Returns the findings, the units judged, and the indices of the rests that make a
+    reduced rest up. A closed one of less than 45 h is no weekly rest any more: its hours
+    make up the reduction, so they cannot also count as the weekly rest of its week.
     """
     weeks = _weeks(t0, t1, zone)
+    weekly = _weekly_runs(runs, weeks)
     found: list[_Raw] = []
     assessed = 0
-    used: set[int] = set()
-    for i, run in enumerate(runs):
-        if i in used or not _reduced_weekly(run):
-            continue
-        last = min(len(weeks) - 1, weeks.locate(run.end - 1))
+    required = _compensation_demands(runs, weeks, t0)
+    demand_idx = {i for i, run in enumerate(runs) if _reduced_weekly(run) and run.start in required}
+    # (index into runs, deadline, last week) of each reduced rest that is judged
+    demands: list[tuple[int, int, int]] = []
+    for i in sorted(demand_idx):
+        last = min(len(weeks) - 1, weeks.locate(runs[i].end - 1))
         if last < 0 or last + COMPENSATION_WEEKS + 1 >= len(weeks.bounds):
             continue
         deadline = weeks.after(last, COMPENSATION_WEEKS + 1)
         if deadline > t1:
             continue
         assessed += 1
-        owed = _COMPENSATION_FULL_MIN * 60 - run.length
-        # A rest that is itself reduced makes up another reduction only when no other rest can.
-        pick, fallback, best = None, None, 0.0
-        for k in range(i + 1, len(runs)):
-            other = runs[k]
-            if other.start >= deadline:
-                break
-            if k in used or other.start < run.end or other.end > deadline:
+        demands.append((i, deadline, last))
+
+    def owed(i):
+        return _COMPENSATION_FULL_MIN * 60 - runs[i].length
+
+    def window(d):
+        i, deadline, _ = demands[d]
+        found_here = [k for k in range(i + 1, len(runs))
+                      if runs[k].start >= runs[i].end and runs[k].end <= deadline
+                      and k not in demand_idx]
+        # A reduced rest makes up another only when no other rest can (the fallback).
+        return sorted(found_here, key=lambda k: (_reduced_weekly(runs[k]), k))
+
+    options = [window(d) for d in range(len(demands))]
+    match: dict[int, int] = {}              # rest that makes up -> demand index
+
+    def assign(d, seen):
+        for k in options[d]:
+            if k in seen or _compensation_hours(runs[k]) < owed(demands[d][0]):
                 continue
-            hours = _compensation_hours(other)
-            if hours >= owed:
-                if not _reduced_weekly(other):
-                    pick = k
-                    break
-                if fallback is None:
-                    fallback = k
-            best = max(best, hours)
-        if pick is None:
-            pick = fallback
-        if pick is not None:
-            used.add(pick)
+            seen.add(k)
+            if k not in match or assign(match[k], seen):
+                match[k] = d
+                return True
+        return False
+
+    for d in range(len(demands)):
+        assign(d, set())
+    matched = set(match.values())
+    for d, (i, deadline, last) in enumerate(demands):
+        if d in matched:
             continue
-        why = _WHY_TWO_REDUCED if transport != TRANSPORT_PASSENGER and _next_to_reduced(runs, i) else ""
-        detail = (f"Reduced weekly rest of {format_minutes(run.length // 60)} is {format_minutes(owed // 60)} "
+        run = runs[i]
+        best = max((_compensation_hours(runs[k]) for k in options[d]), default=0.0)
+        # The two-consecutive derogation is open only while the card does not contradict
+        # its four-week condition (art. 8(6) third subparagraph).
+        why = ""
+        if (transport != TRANSPORT_PASSENGER and _next_to_reduced(runs, i, required)
+                and not _four_weeks_fail(weekly, weeks, t0, t1, weeks.locate(run.start))):
+            why = _WHY_TWO_REDUCED
+        owed_min = owed(i) // 60
+        detail = (f"Reduced weekly rest of {format_minutes(run.length // 60)} is {format_minutes(owed_min)} "
                   f"short of 45 h; it must be made up by one rest of at least "
-                  f"{format_minutes((owed // 60) + COMPENSATION_ATTACH_MIN)} (a rest of 45 h or more gives only "
+                  f"{format_minutes(owed_min + COMPENSATION_ATTACH_MIN)} (a rest of 45 h or more gives only "
                   f"the hours beyond 45 h), taken before the end of the third week after the week starting "
                   f"{zone.label(weeks[last])}. None is recorded in time.")
         found.append(_Raw(RULE_REST_COMPENSATION, run.start, deadline,
-                          int(best // 60) if best != float("inf") else 0, owed // 60 + COMPENSATION_ATTACH_MIN,
+                          int(best // 60) if best != float("inf") else 0, owed_min + COMPENSATION_ATTACH_MIN,
                           "minutes", detail, why))
-    return found, {RULE_REST_COMPENSATION: assessed}
+    made_up = {k for k in match
+               if not runs[k].open_start and not runs[k].open_end
+               and runs[k].length < _COMPENSATION_FULL_MIN * 60}
+    return found, {RULE_REST_COMPENSATION: assessed}, made_up
 
 
 #: The least activity that separates two rests in the split reading: one
@@ -2046,11 +2107,14 @@ def _evaluate(timeline, favourable, transport=None, zone=_UTC):
     drive = _DriveIndex(drive_segments)
     found: list[_Raw] = []
     assessed: dict[str, int] = {}
+    compensation, counts, made_up = _rest_compensation(runs, t0, t1, transport, zone)
+    found.extend(compensation)
+    assessed.update(counts)
+    weekly_runs = [run for k, run in enumerate(runs) if k not in made_up]
     for part, counts in (
             _breaks_rule(segments, transport),
             _weekly_driving(t0, t1, drive, zone),
-            _weekly_rest(runs, t0, t1, transport, zone=zone),
-            _rest_compensation(runs, t0, t1, transport, zone)):
+            _weekly_rest(weekly_runs, t0, t1, transport, zone=zone)):
         found.extend(part)
         assessed.update(counts)
     daily_found, periods, counts = _daily(runs, t0, t1, drive, transport)
