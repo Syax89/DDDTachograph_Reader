@@ -3169,3 +3169,57 @@ msgstr "Tento úsek je součástí mezery delší než {days} dní bez záznamu,
 
 msgid "This stretch is left out of the analysis."
 msgstr "Tento úsek je z analýzy vynechán."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Vedle začátku nebo konce této denní pracovní doby byl zaznamenán přejezd trajektem nebo vlakem: není jisté, kde práce začala nebo skončila, a tedy která země měla být zadána. Zkontrolujte doklady o přejezdu."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Inteligentní tachograf uchovává zemi zadanou při vyjmutí karty jen prozatímně: další konec pracovního dne ji mohl nahradit."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "čl. 34 odst. 7 nař. 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Země po překročení hranice."
+
+msgid "Country at the end of the daily working period"
+msgstr "Země na konci denní pracovní doby"
+
+msgid "Country at the start of the daily working period"
+msgstr "Země na začátku denní pracovní doby"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Dotčené denní pracovní doby: {n}. Jsou starší než místa, která karta ještě uchovává: nejnovější nahrazují nejstarší, karta tedy nemůže ukázat, zda byla země zadána."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "V tomto období byla zaznamenána jízda mimo působnost nařízení (OUT): povinnost se nemusí uplatnit. Ověřte, o jakou cestu šlo."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "Od 15. června 2019 může inteligentní tachograf zaznamenávat polohu sám a pak není třeba zemi zadávat. Tato karta neukazuje, který tachograf byl použit."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "V tomto období není na kartě zaznamenána žádná jízda, karta tedy neukazuje, že byl tachograf používán."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Karta obsahuje zemi z jiného okamžiku tohoto období nebo zemi předpokládanou tachografem. Může to být ta, která měla být zadána."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Karta neobsahuje zadanou zemi pro konec této denní pracovní doby."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Karta neobsahuje zadanou zemi pro začátek této denní pracovní doby."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
+msgstr "Země, která se zadává po překročení hranice (čl. 34 odst. 7 nařízení (EU) č. 165/2014, od 2. února 2022), se nekontroluje: karta neukazuje, kdy byla hranice překročena, pokud to nezaznamenal inteligentní tachograf (verze 2), a takový tachograf zaznamenává překročení sám."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Soubor je useknutý nebo obsahuje nečitelný záznam místa: může jít o záznam tohoto období."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Není jisté, kde tato denní pracovní doba začíná nebo končí: vedle ní je čas bez záznamů nebo okraj dat, práce byla zadána ručně bez karty, nebo uplyne více než 24 hodin bez 9hodinového přerušení. Ověřte, kdy práce skutečně začala a skončila."
+
+msgid "country at end of work day"
+msgstr "země na konci pracovního dne"
+
+msgid "country at start of work day"
+msgstr "země na začátku pracovního dne"

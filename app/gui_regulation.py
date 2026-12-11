@@ -345,6 +345,8 @@ def short_name(rule):
         r561.RULE_WEEKLY_REST_START: _("weekly rest"),
         r561.RULE_WEEKLY_REST_TWO_WEEKS: _("weekly rests over two weeks"),
         r561.RULE_REST_COMPENSATION: _("weekly rest compensation"),
+        r561.RULE_PLACE_START: _("country at start of work day"),
+        r561.RULE_PLACE_END: _("country at end of work day"),
     }
     return names.get(rule, rule)
 
@@ -366,6 +368,10 @@ def full_title(rule):
                                           _("Art. 8(6), 8(9)")),
         r561.RULE_REST_COMPENSATION: (_("Compensation of a reduced weekly rest"),
                                       _("Art. 8(6b)-(7)")),
+        r561.RULE_PLACE_START: (_("Country at the start of the daily working period"),
+                                _("Art. 34(7) Reg. 165/2014")),
+        r561.RULE_PLACE_END: (_("Country at the end of the daily working period"),
+                              _("Art. 34(7) Reg. 165/2014")),
     }
     if rule in titles:
         return titles[rule]
@@ -489,6 +495,12 @@ def _infringement_body(finding):
     measured = _value(finding.get("measured"), unit)
     limit = _value(finding.get("limit"), unit)
     rule = finding.get("rule")
+    if rule == r561.RULE_PLACE_START:
+        return [_("The card holds no country entered for the start of this daily working "
+                  "period.")]
+    if rule == r561.RULE_PLACE_END:
+        return [_("The card holds no country entered for the end of this daily working "
+                  "period.")]
     if rule == r561.RULE_DAILY_REST:
         return [_("Longest rest in the window: {measured}. Minimum: {limit}.").format(
             measured=measured, limit=limit)]
@@ -555,6 +567,8 @@ def _cause(code, finding):
         return _("Driving outside the scope of the Regulation (OUT) was recorded. It is "
                  "not driving time; whether it counts as other work or as free time is "
                  "not recorded. Check what the trip was.")
+    if code in _PLACE_CAUSES:
+        return _place_cause(code, finding)
     if code == r561.REASON_CROSSING:                                     # W5
         return _("A ferry or train crossing was recorded. A regular daily rest (or a "
                  "reduced weekly rest) taken on board may be interrupted at most twice, "
@@ -585,6 +599,48 @@ def _cause(code, finding):
                  "postponed for up to 12 consecutive 24-hour periods after a regular "
                  "weekly rest, under conditions the card does not record.")
     return None
+
+
+#: The causes of the country entries (art. 34(7) of Regulation (EU) No 165/2014).
+_PLACE_CAUSES = (r561.REASON_PLACE_BOUNDARY, r561.REASON_PLACE_ENTRY_ELSEWHERE,
+                 r561.REASON_PLACE_BUFFER, r561.REASON_PLACE_UNREADABLE, r561.REASON_PLACE_SMART,
+                 r561.REASON_PLACE_NO_DRIVING, r561.REASON_PLACE_OUT,
+                 r561.REASON_PLACE_OVERWRITTEN, r561.REASON_PLACE_CROSSING)
+
+
+def _place_cause(code, finding):
+    """:func:`_cause` for a country that is not on the card."""
+    if code == r561.REASON_PLACE_BOUNDARY:
+        return _("Where this daily working period starts or ends is not certain: next to it "
+                 "there is time without records or the edge of the data, work was entered by "
+                 "hand without the card, or more than 24 hours pass with no 9-hour break. "
+                 "Check when the work really started and ended.")
+    if code == r561.REASON_PLACE_ENTRY_ELSEWHERE:
+        return _("The card holds a country at another time of this period, or one assumed by "
+                 "the tachograph. It may be the one that was due.")
+    if code == r561.REASON_PLACE_BUFFER:
+        return _("Daily working periods concerned: {n}. They are older than the places the "
+                 "card still holds: the newest replace the oldest, so the card cannot show "
+                 "whether the country was entered.").format(n=finding.get("measured"))
+    if code == r561.REASON_PLACE_UNREADABLE:
+        return _("The file is cut short, or holds a place record that cannot be read: it may "
+                 "be the one of this period.")
+    if code == r561.REASON_PLACE_SMART:
+        return _("From 15 June 2019 a smart tachograph may record the position by itself, and "
+                 "then the country need not be entered. This card does not show which "
+                 "tachograph was used.")
+    if code == r561.REASON_PLACE_NO_DRIVING:
+        return _("No driving is recorded with the card in this period, so the card does not "
+                 "show that a tachograph was in use.")
+    if code == r561.REASON_PLACE_OUT:
+        return _("Driving outside the scope of the Regulation (OUT) was recorded in this "
+                 "period: the obligation may not apply. Check what the trip was.")
+    if code == r561.REASON_PLACE_OVERWRITTEN:
+        return _("A smart tachograph keeps the country entered when the card is withdrawn "
+                 "only provisionally: the next end of a work day may have replaced it.")
+    return _("A ferry or train crossing was recorded next to the start or end of this daily "
+             "working period: where the work started or ended, and so which country was due, "
+             "is not certain. Check the crossing documents.")
 
 
 def panel_body(finding):

@@ -11,7 +11,8 @@ more (it showed P2-1/P2-2 on every screen until P-2b). One note per screen; it
 cannot be closed.
 
 The link opens :class:`NotAssessedWindow`: P2-5b, then what the 561 analysis
-does not assess (N1–N14). Help › Legal notice opens :class:`LegalNoticeWindow`.
+does not assess (N1–N14 and the border crossings of art. 34(7)). Help ›
+Legal notice opens :class:`LegalNoticeWindow`.
 Every text here was agreed with DDD Normativa (``testi-gui-P2-P5.md``,
 ``testi-avviso-legale.md``); a change of wording goes through them first.
 """
@@ -196,6 +197,11 @@ def not_assessed_items():
            "regular weekly rest on board, are not recorded. Rests around a recorded "
            "crossing are assessed both with and without the interruptions allowed "
            "(at most two, 1 h in total).")),
+        (_("Country after a border crossing."),
+         _("The country to be entered after crossing a border (art. 34(7) of Regulation "
+           "(EU) No 165/2014, from 2 February 2022) is not checked: a card does not show "
+           "when a border was crossed unless a smart tachograph (version 2) recorded it, "
+           "and such a tachograph records the crossing by itself.")),
         (_("Travel to take charge of a vehicle."),
          _("Time spent travelling to or from a vehicle that is not at home or at "
            "the operating centre is not assessed.")),
@@ -345,7 +351,7 @@ class _NoticeWindow(tk.Toplevel):
 
 
 class NotAssessedWindow(_NoticeWindow):
-    """P2-5b, then what the 561 analysis does not assess (N1–N14).
+    """P2-5b, then what the analysis does not assess (N1–N14, border crossings).
 
     Opened from the note's link (P2-3) and from the Legal notice window.
     """

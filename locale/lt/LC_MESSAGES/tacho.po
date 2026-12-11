@@ -3169,3 +3169,57 @@ msgstr "Šis laikotarpis yra ilgesnės nei {days} dienų spragos be įrašų dal
 
 msgid "This stretch is left out of the analysis."
 msgstr "Šis laikotarpis neįtrauktas į analizę."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Prie šio kasdienio darbo laikotarpio pradžios ar pabaigos užregistruotas kėlimasis keltu arba traukiniu: nėra aišku, kur darbas prasidėjo ar baigėsi, taigi ir kurią šalį reikėjo įvesti. Patikrinkite kėlimosi dokumentus."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Išmanusis tachografas išimant kortelę įvestą šalį išsaugo tik laikinai: kita darbo dienos pabaiga galėjo ją pakeisti."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "Regl. 165/2014 34 str. 7 d."
+
+msgid "Country after a border crossing."
+msgstr "Šalis kirtus sieną."
+
+msgid "Country at the end of the daily working period"
+msgstr "Šalis kasdienio darbo laikotarpio pabaigoje"
+
+msgid "Country at the start of the daily working period"
+msgstr "Šalis kasdienio darbo laikotarpio pradžioje"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Susiję kasdienio darbo laikotarpiai: {n}. Jie senesni už vietas, kurias kortelė dar saugo: naujausios pakeičia seniausias, todėl kortelė negali parodyti, ar šalis buvo įvesta."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "Šiuo laikotarpiu užregistruotas vairavimas už reglamento taikymo srities ribų (OUT): pareiga gali būti netaikoma. Patikrinkite, kokia tai buvo kelionė."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "Nuo 2019 m. birželio 15 d. išmanusis tachografas gali pats registruoti buvimo vietą, tada šalies įvesti nereikia. Ši kortelė nerodo, koks tachografas buvo naudojamas."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "Šiuo laikotarpiu kortelėje neužregistruota vairavimo, todėl kortelė nerodo, kad tachografas buvo naudojamas."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Kortelėje yra šalis kitu šio laikotarpio momentu arba tachografo numanoma šalis. Gali būti, kad tai ta, kurią reikėjo įvesti."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Kortelėje nėra įvestos šalies šio kasdienio darbo laikotarpio pabaigai."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Kortelėje nėra įvestos šalies šio kasdienio darbo laikotarpio pradžiai."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
+msgstr "Šalis, kurią reikia įvesti kirtus sieną (Reglamento (ES) Nr. 165/2014 34 str. 7 d., nuo 2022 m. vasario 2 d.), netikrinama: kortelė nerodo, kada buvo kirsta siena, nebent tai užregistravo išmanusis tachografas (2 versija), o toks tachografas sienos kirtimą registruoja pats."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Failas yra nutrūkęs arba jame yra neperskaitomas vietos įrašas: tai gali būti šio laikotarpio įrašas."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Nėra aišku, kur šis kasdienio darbo laikotarpis prasideda ar baigiasi: šalia jo yra laikas be įrašų arba duomenų riba, darbas įvestas rankiniu būdu be kortelės arba praeina daugiau kaip 24 valandos be 9 valandų pertraukos. Patikrinkite, kada darbas iš tikrųjų prasidėjo ir baigėsi."
+
+msgid "country at end of work day"
+msgstr "šalis darbo dienos pabaigoje"
+
+msgid "country at start of work day"
+msgstr "šalis darbo dienos pradžioje"

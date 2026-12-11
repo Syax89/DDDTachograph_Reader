@@ -26,11 +26,28 @@ TO_CHECK_WEEK = make_days(
     start=date(2025, 5, 5))
 
 
-def card(parsed_mock, days, conditions=()):
-    """A copy of a parsed mock card whose activity days are *days*."""
+#: What a sample says about the countries entered (art. 34(7) Reg. 165/2014).
+PLACE_KEYS = ("places", "places_coverage", "g2_vehicle_use", "vehicle_sessions")
+
+
+def place_data(result):
+    """The part of *result* that :func:`card` takes as ``places``."""
+    return {key: result[key] for key in PLACE_KEYS if key in result}
+
+
+def card(parsed_mock, days, conditions=(), places=None):
+    """A copy of a parsed mock card whose activity days are *days*.
+
+    The mock card's own places belong to its own days: they are left out, so
+    that only *places* (see :func:`place_data`) is judged.
+    """
     data = copy.deepcopy(parsed_mock)
     data["activities"] = days
     data["specific_conditions"] = list(conditions)
+    data["places"] = []
+    data.pop("places_coverage", None)
+    data.pop("g2_vehicle_use", None)
+    data.update(copy.deepcopy(places or {}))
     replaced = False
     for items in (data.get("generations") or {}).values():
         if not isinstance(items, dict):

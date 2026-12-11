@@ -3165,3 +3165,57 @@ msgstr "Bu aralık, kaydı olmayan {days} günden uzun bir boşluğun parçasıd
 
 msgid "This stretch is left out of the analysis."
 msgstr "Bu aralık analizin dışında bırakılır."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Bu günlük çalışma süresinin başı veya sonu yanında bir feribot veya tren geçişi kaydedilmiş: işin nerede başladığı veya bittiği, dolayısıyla hangi ülkenin girilmesi gerektiği kesin değil. Geçiş belgelerini kontrol edin."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Akıllı takograf, kart çıkarılırken girilen ülkeyi yalnızca geçici olarak saklar: sonraki iş günü bitişi onun yerini almış olabilir."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "165/2014 sayılı Tüzük md. 34/7"
+
+msgid "Country after a border crossing."
+msgstr "Sınır geçişinden sonraki ülke."
+
+msgid "Country at the end of the daily working period"
+msgstr "Günlük çalışma süresinin sonundaki ülke"
+
+msgid "Country at the start of the daily working period"
+msgstr "Günlük çalışma süresinin başındaki ülke"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "İlgili günlük çalışma süresi sayısı: {n}. Bunlar kartın hâlâ sakladığı yerlerden daha eski: en yeniler en eskilerin yerini alır, bu yüzden kart ülkenin girilip girilmediğini gösteremez."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "Bu sürede Tüzüğün kapsamı dışında (OUT) sürüş kaydedilmiş: yükümlülük geçerli olmayabilir. Bunun hangi yolculuk olduğunu kontrol edin."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "15 Haziran 2019'dan itibaren akıllı takograf konumu kendisi kaydedebilir ve o zaman ülkenin girilmesi gerekmez. Bu kart hangi takografın kullanıldığını göstermiyor."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "Bu sürede kartla kaydedilmiş sürüş yok, bu yüzden kart bir takografın kullanıldığını göstermiyor."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Kartta bu sürenin başka bir anına ait veya takografın varsaydığı bir ülke var. Girilmesi gereken ülke bu olabilir."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Kartta bu günlük çalışma süresinin sonu için girilmiş ülke yok."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Kartta bu günlük çalışma süresinin başlangıcı için girilmiş ülke yok."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
+msgstr "Sınır geçildikten sonra girilmesi gereken ülke (165/2014 sayılı (AB) Tüzüğü md. 34/7, 2 Şubat 2022'den itibaren) denetlenmez: bir akıllı takograf (sürüm 2) kaydetmediyse kart sınırın ne zaman geçildiğini göstermez ve böyle bir takograf geçişi kendisi kaydeder."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Dosya yarıda kesilmiş veya okunamayan bir yer kaydı içeriyor: bu, o sürenin kaydı olabilir."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Bu günlük çalışma süresinin nerede başladığı veya bittiği kesin değil: yanında kayıtsız zaman veya verinin sınırı var, kart olmadan elle çalışma girilmiş ya da 9 saatlik bir ara olmadan 24 saatten fazla geçiyor. İşin gerçekte ne zaman başlayıp bittiğini kontrol edin."
+
+msgid "country at end of work day"
+msgstr "iş günü sonundaki ülke"
+
+msgid "country at start of work day"
+msgstr "iş günü başındaki ülke"

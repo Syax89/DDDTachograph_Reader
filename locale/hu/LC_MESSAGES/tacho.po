@@ -3165,3 +3165,57 @@ msgstr "Ez a szakasz egy több mint {days} napos, rögzítés nélküli hézag r
 
 msgid "This stretch is left out of the analysis."
 msgstr "Ez a szakasz kimarad az elemzésből."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "E napi munkaidőszak kezdete vagy vége mellett komppal vagy vonattal való átkelést rögzítettek: nem biztos, hol kezdődött vagy ért véget a munka, tehát az sem, melyik országot kellett volna megadni. Ellenőrizze az átkelés okmányait."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Az intelligens menetíró a kártya kivételekor megadott országot csak ideiglenesen tárolja: a következő munkanap-befejezés felülírhatta."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "165/2014 rend. 34. cikk (7) bek."
+
+msgid "Country after a border crossing."
+msgstr "Ország határátlépés után."
+
+msgid "Country at the end of the daily working period"
+msgstr "Ország a napi munkaidőszak végén"
+
+msgid "Country at the start of the daily working period"
+msgstr "Ország a napi munkaidőszak elején"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Érintett napi munkaidőszakok: {n}. Régebbiek, mint a kártyán még tárolt helyek: a legújabbak felülírják a legrégebbieket, ezért a kártya nem tudja megmutatni, hogy megadták-e az országot."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "Ebben az időszakban a rendelet hatályán kívüli vezetést (OUT) rögzítettek: a kötelezettség talán nem alkalmazandó. Ellenőrizze, milyen útról volt szó."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "2019. június 15-től az intelligens menetíró maga is rögzítheti a helyzetet, és akkor az országot nem kell megadni. Ez a kártya nem mutatja, melyik menetírót használták."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "Ebben az időszakban a kártyán nincs rögzített vezetés, ezért a kártya nem mutatja, hogy menetírót használtak volna."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "A kártyán ezen időszak más időpontjából szerepel ország, vagy olyan, amelyet a menetíró feltételezett. Lehet, hogy ez volt a megadandó."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "A kártyán nincs megadott ország e napi munkaidőszak végéhez."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "A kártyán nincs megadott ország e napi munkaidőszak kezdetéhez."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
+msgstr "A határátlépés után megadandó országot (a 165/2014/EU rendelet 34. cikkének (7) bekezdése, 2022. február 2-től) a program nem ellenőrzi: a kártya nem mutatja, mikor léptek át határt, hacsak intelligens menetíró (2. verzió) nem rögzítette, az ilyen menetíró pedig maga rögzíti az átlépést."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "A fájl csonka, vagy olvashatatlan helybejegyzést tartalmaz: lehet, hogy az ehhez az időszakhoz tartozik."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Nem biztos, hol kezdődik vagy ér véget ez a napi munkaidőszak: mellette rögzítés nélküli idő vagy az adatok széle van, a kártya nélkül kézzel adtak meg munkát, vagy több mint 24 óra telik el 9 órás megszakítás nélkül. Ellenőrizze, valójában mikor kezdődött és ért véget a munka."
+
+msgid "country at end of work day"
+msgstr "ország a munkanap végén"
+
+msgid "country at start of work day"
+msgstr "ország a munkanap elején"

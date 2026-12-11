@@ -3173,3 +3173,57 @@ msgstr "Dan il-perjodu huwa parti minn vojt ta' aktar minn {days} jum mingħajr 
 
 msgid "This stretch is left out of the analysis."
 msgstr "Dan il-perjodu huwa eskluż mill-analiżi."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Ġie rreġistrat qsim bil-lanċa jew bil-ferrovija ħdejn il-bidu jew it-tmiem ta' dan il-perijodu ta' xogħol ta' kuljum: mhux ċert fejn beda jew intemm ix-xogħol, u għalhekk liema pajjiż kellu jiddaħħal. Iċċekkja d-dokumenti tal-qsim."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Takografu intelliġenti jżomm il-pajjiż imdaħħal meta tinħareġ il-karta biss b'mod proviżorju: it-tmiem tal-ġurnata ta' xogħol li jmiss seta' ħa postu."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "Art. 34(7) Reg. 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Pajjiż wara li tinqasam fruntiera."
+
+msgid "Country at the end of the daily working period"
+msgstr "Pajjiż fi tmiem il-perijodu ta' xogħol ta' kuljum"
+
+msgid "Country at the start of the daily working period"
+msgstr "Pajjiż fil-bidu tal-perijodu ta' xogħol ta' kuljum"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Perijodi ta' xogħol ta' kuljum ikkonċernati: {n}. Huma eqdem mill-postijiet li l-karta għadha żżomm: l-aktar ġodda jieħdu post l-eqdem, għalhekk il-karta ma tistax turi jekk il-pajjiż iddaħħalx."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "F'dan il-perijodu ġie rreġistrat sewqan barra mill-kamp ta' applikazzjoni tar-Regolament (OUT): l-obbligu jista' ma japplikax. Iċċekkja liema vjaġġ kien."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "Mill-15 ta' Ġunju 2019 takografu intelliġenti jista' jirreġistra l-pożizzjoni waħdu, u mbagħad il-pajjiż ma għandux għalfejn jiddaħħal. Din il-karta ma turix liema takografu ntuża."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "F'dan il-perijodu ma hemm l-ebda sewqan irreġistrat bil-karta, għalhekk il-karta ma turix li kien qed jintuża takografu."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Il-karta fiha pajjiż f'mument ieħor ta' dan il-perijodu, jew wieħed preżunt mit-takografu. Jista' jkun dak li kien dovut."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Il-karta ma fiha l-ebda pajjiż imdaħħal għat-tmiem ta' dan il-perijodu ta' xogħol ta' kuljum."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Il-karta ma fiha l-ebda pajjiż imdaħħal għall-bidu ta' dan il-perijodu ta' xogħol ta' kuljum."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
+msgstr "Il-pajjiż li għandu jiddaħħal wara li tinqasam fruntiera (Art. 34(7) tar-Regolament (UE) Nru 165/2014, mit-2 ta' Frar 2022) ma jiġix iċċekkjat: karta ma turix meta nqasmet fruntiera sakemm ma rreġistrahx takografu intelliġenti (verżjoni 2), u takografu bħal dan jirreġistra l-qsim waħdu."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Il-fajl huwa maqtugħ, jew fih rekord ta' post li ma jistax jinqara: jista' jkun dak ta' dan il-perijodu."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Mhux ċert fejn jibda jew jintemm dan il-perijodu ta' xogħol ta' kuljum: ħdejh hemm ħin mingħajr rekords jew it-tarf tad-dejta, iddaħħal xogħol bl-idejn mingħajr il-karta, jew jgħaddu aktar minn 24 siegħa mingħajr waqfa ta' 9 sigħat. Iċċekkja meta x-xogħol tassew beda u ntemm."
+
+msgid "country at end of work day"
+msgstr "pajjiż fi tmiem il-ġurnata tax-xogħol"
+
+msgid "country at start of work day"
+msgstr "pajjiż fil-bidu tal-ġurnata tax-xogħol"

@@ -3165,3 +3165,57 @@ msgstr "Questo tratto fa parte di un vuoto di oltre {days} giorni senza registra
 
 msgid "This stretch is left out of the analysis."
 msgstr "Questo tratto è escluso dall'analisi."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "È registrata una traversata in traghetto o in treno accanto all'inizio o alla fine di questo periodo di lavoro giornaliero: non è certo dove il lavoro sia iniziato o finito, e quindi quale paese andasse inserito. Controlla i documenti della traversata."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Un tachigrafo intelligente conserva solo in via provvisoria il paese inserito all'estrazione della carta: la successiva fine di un periodo di lavoro può averlo sostituito."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "Art. 34, par. 7, Reg. 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Paese dopo un attraversamento di frontiera."
+
+msgid "Country at the end of the daily working period"
+msgstr "Paese alla fine del periodo di lavoro giornaliero"
+
+msgid "Country at the start of the daily working period"
+msgstr "Paese all'inizio del periodo di lavoro giornaliero"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Periodi di lavoro giornaliero interessati: {n}. Sono più vecchi dei luoghi che la carta conserva ancora: i più recenti sostituiscono i più vecchi, quindi la carta non può mostrare se il paese sia stato inserito."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "In questo periodo è registrata una guida fuori dal campo di applicazione del regolamento (OUT): l'obbligo potrebbe non applicarsi. Controlla di che viaggio si trattava."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "Dal 15 giugno 2019 un tachigrafo intelligente può registrare la posizione da solo, e allora il paese non va inserito. Questa carta non mostra quale tachigrafo sia stato usato."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "In questo periodo la carta non registra alcuna guida, quindi non mostra che fosse in uso un tachigrafo."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "La carta contiene un paese in un altro momento di questo periodo, o uno assunto dal tachigrafo. Potrebbe essere quello che andava inserito."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "La carta non contiene alcun paese inserito per la fine di questo periodo di lavoro giornaliero."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "La carta non contiene alcun paese inserito per l'inizio di questo periodo di lavoro giornaliero."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
+msgstr "Il paese da inserire dopo l'attraversamento di una frontiera (art. 34, par. 7, del regolamento (UE) n. 165/2014, dal 2 febbraio 2022) non è controllato: una carta non mostra quando è stata attraversata una frontiera, a meno che lo abbia registrato un tachigrafo intelligente (versione 2), e un tale tachigrafo registra l'attraversamento da solo."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Il file è troncato, o contiene una registrazione di luogo illeggibile: potrebbe essere quella di questo periodo."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Non è certo dove inizi o finisca questo periodo di lavoro giornaliero: accanto c'è tempo senza registrazioni o il limite dei dati, è stato inserito a mano del lavoro senza carta, oppure passano più di 24 ore senza un'interruzione di 9 ore. Controlla quando il lavoro è davvero iniziato e finito."
+
+msgid "country at end of work day"
+msgstr "paese a fine lavoro giornaliero"
+
+msgid "country at start of work day"
+msgstr "paese a inizio lavoro giornaliero"

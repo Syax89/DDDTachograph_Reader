@@ -156,6 +156,8 @@ periods running over midnight are measured as a whole:
 | Reduced daily rests | 8(4) | at most three between two weekly rests |
 | Weekly rest | 8(6), 8(9) | starts within six 24-hour periods of the previous one; two per two weeks, one of them ≥ 45 h; a rest falling in two weeks counts in one of them, not both |
 | Compensation of a reduced weekly rest | 8(6b)–(7) | the reduced rest that counts for its week (the one closest to the six-day deadline) is made up before the end of the third week after its week, en bloc by a rest of at least 9 h holding the missing hours (a rest of 45 h or more gives only its hours beyond 45 h); one rest may make up several reductions, each with hours of its own; only where four consecutive calendar weeks hold more than two reduced weekly rests is just one per week compensated, the others being additional (Commission guidance, not binding) |
+| Country at the start of the daily working period | 34(7) Reg. (EU) No 165/2014 | the card holds the country where the period started, unless the tachograph recorded the position by itself (from 2 March 2015) |
+| Country at the end of the daily working period | 34(7) Reg. (EU) No 165/2014 | the card holds the country where the period finished, with the same exception |
 
 Only *Rest* counts as a break or rest: *Work* and *Availability* do not. A
 finding is either an **infringement** or **indeterminate**. Periods the card did
@@ -187,6 +189,39 @@ one driver and two. Art. 12 departures and exemptions are not
 modelled, and a closed rest under 45 h that
 makes up a reduced weekly rest no longer counts as a weekly rest (the report lists
 the rule under *Not modelled*).
+
+**Country at the start and end of the daily working period** (art. 34(7) of
+Regulation (EU) No 165/2014). This is not a rule of Regulation 561/2006 and has
+no severity level. A daily working period is what lies between two stretches of
+at least 9 h with no driving, work or availability, so a night shift is one
+period and the change of day adds nothing. An entry counts when the card holds a
+country of the right kind (*begin* or *end*) inside that rest, or within one hour
+of the start or end of the period (the hour is this program's choice). It is an
+**infringement** only when the card proves the entry is missing, and
+**indeterminate** when it cannot:
+
+- the start or end is not certain: time without records or the edge of the data
+  next to it, work entered by hand without the card, or more than 24 h without a
+  9-hour break;
+- a ferry or train crossing is recorded next to it;
+- the card holds a country at another time of the period, or one assumed by the
+  tachograph;
+- the card's place records are cyclic: periods older than the ones it still
+  holds are not listed one by one, one result per side says how many they are;
+- a place record cannot be read, or the end entered at withdrawal may have been
+  replaced (a smart tachograph keeps it only provisionally);
+- from 15 June 2019 the card does not show which tachograph was used, so a smart
+  one may have recorded the position by itself;
+- no driving is recorded in the period, or out-of-scope driving is.
+
+No result at all is given for a period for which the card shows an automatically
+recorded position (a satellite position, or the records of a second-generation
+card written by the smart tachograph used on that day). A driver card with both
+G1 and G2 data is judged once. Without place records on the card the two rules
+are not assessed. The country to be entered after **crossing a border** (from
+2 February 2022) is not checked (listed under *Not modelled*): without a smart
+tachograph version 2 the card does not show the crossing, and such a tachograph
+records it by itself.
 
 When more than 56 days in a row have no day record (two downloads far apart, or
 a wrong date in the file), the middle of that gap is left out: the report has a
@@ -265,7 +300,8 @@ python -m app.cli card.ddd --period-report                    # print the table
 One row per driver card (card downloads) or vehicle (VU downloads, by plate)
 and month: days recorded, days with driving, Drive/Work/Rest/Available/Unknown
 minutes, distance and — for drivers — the number of indicative Regulation (EC)
-No 561/2006 infringements and indeterminate results (see `--rules`), counted in
+No 561/2006 infringements and indeterminate results (see `--rules`; they include the two
+country-of-work-day rules of art. 34(7) of Regulation (EU) No 165/2014), counted in
 the month their period starts. A result that starts in a month with no record
 counts in the first recorded month its period touches; one that touches none
 gets a row with 0 recorded days, so no result is left out. Overlapping downloads

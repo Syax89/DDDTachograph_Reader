@@ -3165,3 +3165,57 @@ msgstr "Deze periode maakt deel uit van een gat van meer dan {days} dagen zonder
 
 msgid "This stretch is left out of the analysis."
 msgstr "Deze periode is buiten de analyse gelaten."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Naast het begin of einde van deze dagelijkse werkperiode is een overtocht per veerboot of trein geregistreerd: het is niet zeker waar het werk begon of eindigde, en dus welk land moest worden ingevoerd. Controleer de documenten van de overtocht."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Een slimme tachograaf bewaart het bij het uitnemen van de kaart ingevoerde land slechts voorlopig: het volgende einde van een werkdag kan het hebben vervangen."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "Art. 34, lid 7, Vo. 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Land na een grensoverschrijding."
+
+msgid "Country at the end of the daily working period"
+msgstr "Land aan het einde van de dagelijkse werkperiode"
+
+msgid "Country at the start of the daily working period"
+msgstr "Land aan het begin van de dagelijkse werkperiode"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Betrokken dagelijkse werkperioden: {n}. Ze zijn ouder dan de plaatsen die de kaart nog bewaart: de nieuwste vervangen de oudste, dus de kaart kan niet tonen of het land is ingevoerd."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "In deze periode is rijden buiten het toepassingsgebied van de verordening (OUT) geregistreerd: de verplichting geldt mogelijk niet. Controleer om welke rit het ging."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "Sinds 15 juni 2019 kan een slimme tachograaf de positie zelf registreren, en dan hoeft het land niet te worden ingevoerd. Deze kaart toont niet welke tachograaf is gebruikt."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "In deze periode is met de kaart geen rijden geregistreerd, dus de kaart toont niet dat er een tachograaf in gebruik was."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "De kaart bevat een land op een ander moment van deze periode, of een door de tachograaf aangenomen land. Dat kan het vereiste zijn."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "De kaart bevat geen ingevoerd land voor het einde van deze dagelijkse werkperiode."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "De kaart bevat geen ingevoerd land voor het begin van deze dagelijkse werkperiode."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
+msgstr "Het land dat na een grensoverschrijding moet worden ingevoerd (art. 34, lid 7, van Verordening (EU) nr. 165/2014, vanaf 2 februari 2022) wordt niet gecontroleerd: een kaart toont niet wanneer een grens is overschreden, tenzij een slimme tachograaf (versie 2) dat heeft geregistreerd, en zo'n tachograaf registreert de overschrijding zelf."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Het bestand is afgebroken of bevat een onleesbare plaatsregistratie: het kan die van deze periode zijn."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Het is niet zeker waar deze dagelijkse werkperiode begint of eindigt: ernaast is er tijd zonder registraties of de rand van de gegevens, er is zonder kaart met de hand werk ingevoerd, of er verstrijken meer dan 24 uur zonder onderbreking van 9 uur. Controleer wanneer het werk echt begon en eindigde."
+
+msgid "country at end of work day"
+msgstr "land aan einde werkdag"
+
+msgid "country at start of work day"
+msgstr "land aan begin werkdag"

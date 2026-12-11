@@ -173,6 +173,13 @@ def parse_g1_vehicles_used(val, results):
             if distance is not None and (distance < 0 or distance > 1000000):
                 distance = None  # odo reset or anomaly, don't report
 
+            if best_kind == "g2":
+                # Only a second-generation unit can write the G2 application.
+                use = {"start": start_date, "end": end_date}
+                uses = results.setdefault("g2_vehicle_use", [])
+                if use not in uses:
+                    uses.append(use)
+
             key = (plate, start_date, odo_begin)
             if key in seen:
                 # The G2 EF copy repeats the G1 records (adding the VIN):
@@ -594,6 +601,31 @@ def _decode_place_records(val, off, stride):
         _log.debug("Places decode failed (off=%d, stride=%d): %s", off, stride, exc)
     return records
 
+def _places_coverage(val, off, stride):
+    """What the place buffer of one EF copy can still prove.
+
+    A buffer with a never-used slot has not wrapped; a full one holds nothing
+    older than ``oldest_entry``. A used slot that does not decode is listed in
+    ``unreadable`` with its time (``None`` when that is implausible too).
+    """
+    slots = empty = 0
+    oldest = None
+    unreadable = []
+    for i in range(off, len(val) - stride + 1, stride):
+        slots += 1
+        ts = int.from_bytes(val[i:i + 4], "big")
+        if ts in (0, 0xFFFFFFFF):
+            empty += 1
+            continue
+        plausible = 946684800 <= ts <= 4102444800
+        when = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat() if plausible else None
+        if not _decode_place_records(val[i:i + stride], 0, stride):
+            unreadable.append(when)
+        elif oldest is None or when < oldest:
+            oldest = when
+    return {"application": "G1" if stride == 10 else "G2", "slots": slots,
+            "empty_slots": empty, "oldest_entry": oldest, "unreadable": unreadable}
+
 def parse_g1_places(val, results):
     """Parse CardPlaceDailyWorkPeriod (tag 0x0506).
 
@@ -610,8 +642,12 @@ def parse_g1_places(val, results):
     A G1 card download carries both the G1 and the G2 copy of this EF; records
     are deduplicated on (timestamp, type), and the GNSS-enriched copy merges
     extra fields into an already-seen record.
+
+    Each copy also adds to ``places_coverage`` how far back its cyclic buffer
+    reaches (:func:`_places_coverage`).
     """
     if len(val) < 11:
+        results.setdefault("places_coverage", []).append({"unreadable_ef": True})
         return
     try:
         # Spec-documented layouts only (Annex 1B/1C §2.27). The undocumented
@@ -633,13 +669,15 @@ def parse_g1_places(val, results):
         candidates = [(off, stride) for off, stride in ordered
                       if (len(val) - off) % stride == 0]
         if not candidates:
+            results.setdefault("places_coverage", []).append({"unreadable_ef": True})
             return
 
-        best = []
+        best, layout = [], candidates[0]
         for off, stride in candidates:
             records = _decode_place_records(val, off, stride)
             if len(records) > len(best):
-                best = records
+                best, layout = records, (off, stride)
+        results.setdefault("places_coverage", []).append(_places_coverage(val, *layout))
 
         existing = {(p.get("timestamp"), p.get("type_code")): p
                     for p in results["places"] if isinstance(p, dict)}

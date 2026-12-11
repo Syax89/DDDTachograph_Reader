@@ -37,6 +37,7 @@ from __future__ import annotations
 import csv
 from datetime import date, datetime, timedelta
 
+from core.analysis import daily_places
 from core.analysis.regulation_561 import FINDING_NOTICE
 from core.utils.activity_stats import compute_activity_totals, recorded_until_seconds
 from core.utils.legal_notice import LABEL_NOTICE, LEGAL_NOTICE
@@ -120,7 +121,8 @@ def merge_days(results: list[tuple[str, dict]]) -> dict:
             continue
         kind, ident, name = entity
         slot = entities.setdefault((kind, ident), {"name": name, "sources": [], "days": {},
-                                                   "conditions": {}, "generation": None})
+                                                   "conditions": {}, "generation": None,
+                                                   "places": []})
         if name and not slot["name"]:
             slot["name"] = name
         slot["sources"].append(source)
@@ -128,6 +130,9 @@ def merge_days(results: list[tuple[str, dict]]) -> dict:
         # code 0x03 means one thing in generation 1 and another from generation 2.
         generation = (result.get("metadata") or {}).get("generation")
         slot["generation"] = slot["generation"] or generation
+        places = daily_places.evidence(result)
+        if places:
+            slot["places"].append(places)
         for record in result.get("specific_conditions") or []:
             if isinstance(record, dict):
                 record = {"generation": generation, **record}
@@ -203,7 +208,8 @@ def build_period_report(results: list[tuple[str, dict]], week_timezone: str = "U
             row["distance_km"] += distances[when]
         if kind == "driver" and days:
             _add_561_counts(months, [days[when] for when in sorted(days)],
-                            list(slot["conditions"].values()), slot["generation"], week_timezone)
+                            list(slot["conditions"].values()), slot["generation"], week_timezone,
+                            slot["places"])
         rows.extend(months[month] for month in sorted(months))
     return rows
 
@@ -220,9 +226,10 @@ def _finding_month(finding: dict, months: list[str]) -> str:
 
 
 def _add_561_counts(months: dict, days: list[dict], conditions=None, generation=None,
-                    week_timezone="UTC") -> None:
+                    week_timezone="UTC", places=None) -> None:
     from core.analysis.regulation_561 import analyse_days
-    report = analyse_days(days, conditions, generation=generation, week_timezone=week_timezone)
+    report = analyse_days(days, conditions, generation=generation, week_timezone=week_timezone,
+                          places=places)
     for row in months.values():
         row["infringements_561"] = 0
         row["indeterminate_561"] = 0

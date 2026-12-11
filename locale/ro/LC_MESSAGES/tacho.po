@@ -3169,3 +3169,57 @@ msgstr "Această perioadă face parte dintr-un gol de peste {days} de zile făr�
 
 msgid "This stretch is left out of the analysis."
 msgstr "Această perioadă este exclusă din analiză."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Lângă începutul sau sfârșitul acestei perioade de lucru zilnice s-a înregistrat o traversare cu feribotul sau cu trenul: nu este sigur unde a început sau s-a terminat munca, deci nici ce țară trebuia introdusă. Verificați documentele traversării."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Un tahograf inteligent păstrează doar provizoriu țara introdusă la scoaterea cardului: următorul sfârșit de zi de lucru este posibil să o fi înlocuit."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "art. 34 alin. (7) Reg. 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Țara după trecerea unei frontiere."
+
+msgid "Country at the end of the daily working period"
+msgstr "Țara la sfârșitul perioadei de lucru zilnice"
+
+msgid "Country at the start of the daily working period"
+msgstr "Țara la începutul perioadei de lucru zilnice"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Perioade de lucru zilnice vizate: {n}. Sunt mai vechi decât locurile pe care cardul le mai păstrează: cele mai noi le înlocuiesc pe cele mai vechi, deci cardul nu poate arăta dacă țara a fost introdusă."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "În această perioadă s-a înregistrat conducere în afara domeniului de aplicare al regulamentului (OUT): obligația poate să nu se aplice. Verificați ce călătorie a fost."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "Din 15 iunie 2019 un tahograf inteligent poate înregistra singur poziția, iar atunci țara nu trebuie introdusă. Acest card nu arată ce tahograf s-a folosit."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "În această perioadă nu este înregistrată conducere cu cardul, deci cardul nu arată că se folosea un tahograf."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Cardul conține o țară într-un alt moment al acestei perioade sau una presupusă de tahograf. Poate fi cea care trebuia introdusă."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Cardul nu conține nicio țară introdusă pentru sfârșitul acestei perioade de lucru zilnice."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Cardul nu conține nicio țară introdusă pentru începutul acestei perioade de lucru zilnice."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
+msgstr "Țara care trebuie introdusă după trecerea unei frontiere (art. 34 alin. (7) din Regulamentul (UE) nr. 165/2014, de la 2 februarie 2022) nu este verificată: un card nu arată când s-a trecut o frontieră decât dacă un tahograf inteligent (versiunea 2) a înregistrat-o, iar un astfel de tahograf înregistrează singur trecerea."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Fișierul este trunchiat sau conține o înregistrare de loc care nu poate fi citită: poate fi cea a acestei perioade."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Nu este sigur unde începe sau se termină această perioadă de lucru zilnică: lângă ea există timp fără înregistrări sau marginea datelor, s-a introdus manual muncă fără card ori trec peste 24 de ore fără o pauză de 9 ore. Verificați când a început și s-a terminat de fapt munca."
+
+msgid "country at end of work day"
+msgstr "țara la sfârșitul zilei de lucru"
+
+msgid "country at start of work day"
+msgstr "țara la începutul zilei de lucru"

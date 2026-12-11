@@ -43,10 +43,10 @@ MOCK = Path(__file__).resolve().parents[1] / "mock_data" / "mock_g1_card.ddd"
 TRANSPORTS = (None, "goods", "passenger")
 FIELDS = ("rule", "start", "end", "status", "reasons")
 
-SAMPLES = {name: (data["activities"], data.get("specific_conditions") or [])
+SAMPLES = {name: (data["activities"], data.get("specific_conditions") or [], samples.place_data(data))
            for name, (data, _transport, _codes) in SCENARIOS.items()}
-SAMPLES["fleet_week"] = (samples.FLEET_WEEK, [])
-SAMPLES["to_check_week"] = (samples.TO_CHECK_WEEK, [])
+SAMPLES["fleet_week"] = (samples.FLEET_WEEK, [], {})
+SAMPLES["to_check_week"] = (samples.TO_CHECK_WEEK, [], {})
 
 _parsed: dict = {}
 
@@ -56,8 +56,8 @@ def _sample(name):
         pytest.skip("mock_g1_card.ddd is not generated")
     if "mock" not in _parsed:
         _parsed["mock"] = engine.TachoParser(str(MOCK)).parse()
-    days, conditions = SAMPLES[name]
-    return samples.card(_parsed["mock"], days, conditions)
+    days, conditions, places = SAMPLES[name]
+    return samples.card(_parsed["mock"], days, conditions, places)
 
 
 def _key(finding):

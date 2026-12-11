@@ -3177,3 +3177,57 @@ msgstr "Is cuid de bhearna níos mó ná {days} lá gan taifead an tréimhse seo
 
 msgid "This stretch is left out of the analysis."
 msgstr "Fágtar an tréimhse seo as an anailís."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Taifeadadh trasnú ar bhád farantóireachta nó ar thraein in aice le tús nó deireadh na tréimhse oibre laethúla seo: níl sé cinnte cár thosaigh nó cár chríochnaigh an obair, ná mar sin cén tír ba chóir a iontráil. Seiceáil doiciméid an trasnaithe."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Ní choinníonn tacagraf cliste an tír a iontráiltear agus an cárta á bhaint amach ach go sealadach: d'fhéadfadh an chéad deireadh lae oibre eile a bheith tar éis í a ionadú."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "Airt. 34(7) Rialachán 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Tír tar éis teorainn a thrasnú."
+
+msgid "Country at the end of the daily working period"
+msgstr "Tír ag deireadh na tréimhse oibre laethúla"
+
+msgid "Country at the start of the daily working period"
+msgstr "Tír ag tús na tréimhse oibre laethúla"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Tréimhsí oibre laethúla i gceist: {n}. Tá siad níos sine ná na háiteanna atá fós ar an gcárta: téann na cinn is nuaí in ionad na gcinn is sine, mar sin ní féidir leis an gcárta a thaispeáint ar iontráladh an tír."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "Taifeadadh tiomáint lasmuigh de raon feidhme an Rialacháin (OUT) sa tréimhse seo: b'fhéidir nach bhfuil feidhm ag an oibleagáid. Seiceáil cén turas a bhí ann."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "Ón 15 Meitheamh 2019 is féidir le tacagraf cliste an suíomh a thaifeadadh uaidh féin, agus ansin ní gá an tír a iontráil. Ní thaispeánann an cárta seo cén tacagraf a úsáideadh."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "Níl aon tiomáint taifeadta leis an gcárta sa tréimhse seo, mar sin ní thaispeánann an cárta go raibh tacagraf in úsáid."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Tá tír ar an gcárta ag am eile sa tréimhse seo, nó tír a ghlac an tacagraf leis. B'fhéidir gurb í an ceann a bhí dlite."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Níl aon tír iontráilte ar an gcárta do dheireadh na tréimhse oibre laethúla seo."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Níl aon tír iontráilte ar an gcárta do thús na tréimhse oibre laethúla seo."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
+msgstr "Ní sheiceáiltear an tír atá le hiontráil tar éis teorainn a thrasnú (Airt. 34(7) de Rialachán (AE) Uimh. 165/2014, ón 2 Feabhra 2022): ní thaispeánann cárta cathain a trasnaíodh teorainn mura ndearna tacagraf cliste (leagan 2) é a thaifeadadh, agus taifeadann tacagraf den sórt sin an trasnú uaidh féin."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Tá an comhad giorraithe, nó tá taifead áite ann nach féidir a léamh: d'fhéadfadh gurb é taifead na tréimhse seo é."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Níl sé cinnte cá dtosaíonn ná cá gcríochnaíonn an tréimhse oibre laethúil seo: in aice léi tá am gan taifid nó imeall na sonraí, iontráladh obair de láimh gan an cárta, nó téann níos mó ná 24 uair thart gan sos 9 n-uaire. Seiceáil cathain a thosaigh agus a chríochnaigh an obair i ndáiríre."
+
+msgid "country at end of work day"
+msgstr "tír ag deireadh an lae oibre"
+
+msgid "country at start of work day"
+msgstr "tír ag tús an lae oibre"

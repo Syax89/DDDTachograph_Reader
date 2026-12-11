@@ -3165,3 +3165,57 @@ msgstr "Този период е част от пропуск от повече 
 
 msgid "This stretch is left out of the analysis."
 msgstr "Този период е изключен от анализа."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "До началото или края на този дневен работен период е записано преминаване с ферибот или влак: не е сигурно къде работата е започнала или свършила, а оттам и коя държава е трябвало да се въведе. Проверете документите за преминаването."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Интелигентният тахограф пази само временно държавата, въведена при изваждане на картата: следващият край на работен ден може да я е заменил."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "чл. 34, пар. 7 от Регл. 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Държава след преминаване на граница."
+
+msgid "Country at the end of the daily working period"
+msgstr "Държава в края на дневния работен период"
+
+msgid "Country at the start of the daily working period"
+msgstr "Държава в началото на дневния работен период"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Засегнати дневни работни периоди: {n}. Те са по-стари от местата, които картата още пази: най-новите заменят най-старите, затова картата не може да покаже дали държавата е била въведена."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "В този период е записано управление извън обхвата на регламента (OUT): задължението може да не се прилага. Проверете какво е било пътуването."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "От 15 юни 2019 г. интелигентният тахограф може сам да записва местоположението и тогава държавата не е нужно да се въвежда. Тази карта не показва кой тахограф е използван."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "В този период на картата не е записано управление, затова картата не показва, че е използван тахограф."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Картата съдържа държава в друг момент от този период или държава, приета от тахографа. Тя може да е дължимата."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Картата не съдържа въведена държава за края на този дневен работен период."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Картата не съдържа въведена държава за началото на този дневен работен период."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
+msgstr "Държавата, която се въвежда след преминаване на граница (чл. 34, пар. 7 от Регламент (ЕС) № 165/2014, от 2 февруари 2022 г.), не се проверява: картата не показва кога е премината граница, освен ако интелигентен тахограф (версия 2) не го е записал, а такъв тахограф сам записва преминаването."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Файлът е отрязан или съдържа нечетим запис за място: той може да е за този период."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Не е сигурно къде започва или свършва този дневен работен период: до него има време без записи или край на данните, въведена е ръчно работа без карта или минават повече от 24 часа без прекъсване от 9 часа. Проверете кога работата наистина е започнала и свършила."
+
+msgid "country at end of work day"
+msgstr "държава в края на работния ден"
+
+msgid "country at start of work day"
+msgstr "държава в началото на работния ден"
