@@ -300,7 +300,7 @@ class RegulationMixin:
         count and no panel. The line takes no room from the table: it sits at
         the end of the status bar, behind the status text and the integrity
         link, and says the whole note when it fits, its first sentence when it
-        does not, and only the article and the count when even that does not. A click, Return or space opens the periods in a window.
+        does not, and only a sign, the article and the count when even that does not (the whole note is then its tip). A click, Return or space opens the periods in a window.
         """
         full = reg.card_gap_note(report)
         short = reg.card_gap_note_short(report)
@@ -327,21 +327,53 @@ class RegulationMixin:
                 text = compact
             label.configure(text=text)
 
+        # The whole note as a tip, on hover and on keyboard focus: the short forms
+        # leave words out, so what they stand for is read here, in the current
+        # language. Above the label (it is at the bottom edge), kept inside the window.
+        tip = tk.Label(self, text=full, bg=TOOLTIP_BG, fg=TOOLTIP_FG, font=FONT_SMALL,
+                       justify=tk.LEFT, relief=tk.FLAT, highlightthickness=1,
+                       highlightbackground=TOOLTIP_BORDER, padx=6, pady=3,
+                       wraplength=_px(420))
+
+        def show_tip(_event=None):
+            if not label.winfo_exists() or str(label.cget("text")) == full:
+                return              # the whole note is already on screen
+            tip.update_idletasks()
+            # Above the label, from its left edge, pulled back inside the window.
+            x = label.winfo_rootx() - self.winfo_rootx()
+            x = max(0, min(x, self.winfo_width() - tip.winfo_reqwidth()))
+            y = label.winfo_rooty() - self.winfo_rooty() - tip.winfo_reqheight() - _px(4)
+            tip.place(x=x, y=max(0, y))
+            tip.lift()
+
+        def hide_tip(_event=None):
+            try:
+                if self.focus_get() is not label:
+                    tip.place_forget()
+            except (tk.TclError, KeyError):
+                tip.place_forget()
+
         def open_periods(_event=None):
+            tip.place_forget()
             show_card_gaps(self, report)
             return "break"
 
         label.bind("<Button-1>", open_periods)
         for sequence in ("<Return>", "<KP_Enter>", "<space>"):
             label.bind(sequence, open_periods)
-        label.bind("<FocusIn>", lambda _e: label.configure(background=ACTIVE_BG))
-        label.bind("<FocusOut>", lambda _e: label.configure(background=SURFACE))
+        label.bind("<FocusIn>", lambda _e: (label.configure(background=ACTIVE_BG), show_tip()))
+        label.bind("<FocusOut>", lambda _e: (label.configure(background=SURFACE), tip.place_forget()))
+        label.bind("<Enter>", show_tip, add="+")
+        label.bind("<Leave>", hide_tip, add="+")
+        label.bind("<Escape>", lambda _e: tip.place_forget(), add="+")
+        label.bind("<Destroy>", lambda e: tip.destroy() if e.widget is label else None, add="+")
         if not self.__dict__.get("_card_gaps_bound"):
             # Once for the window: the handler follows whichever line is current.
             bar.bind("<Configure>", lambda e: (self.__dict__.get("_card_gaps_fit") or (lambda: None))(),
                      add="+")
             self._card_gaps_bound = True
         self._card_gaps_label = label
+        self._card_gaps_tip = tip
         self._card_gaps_fit = fit
         self._card_gaps_open = open_periods
         self.after_idle(fit)
@@ -467,7 +499,7 @@ class RegulationMixin:
     def _cleanup_regulation_view(self):
         """Drop the 561 widgets with the dashboard they belong to."""
         for name in ("_transport_tip", "_week_tip", "_zone_error_label", "_transport_frame",
-                     "_not_analysed_label", "_card_gaps_label", "_regulation_frame"):
+                     "_not_analysed_label", "_card_gaps_label", "_card_gaps_tip", "_regulation_frame"):
             widget = self.__dict__.get(name)
             if widget is not None:
                 try:

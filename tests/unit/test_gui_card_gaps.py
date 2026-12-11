@@ -38,7 +38,7 @@ def test_the_note_gives_the_number_and_says_it_is_no_result():
     assert reg.card_gap_lines(report) == LINES_EN
     assert reg.card_gap_explanation(report) == EXPLANATION_EN
     assert reg.card_gap_note_short(report) == SHORT_EN
-    assert reg.card_gap_note_compact(report) == "34(3): 2 \u203a"
+    assert reg.card_gap_note_compact(report) == "\u24d8 34(3): 2"
     i18n.install("it")
     try:
         assert reg.card_gap_note(report) == NOTE_IT
@@ -181,6 +181,26 @@ def test_in_every_language_at_the_minimum_size_the_note_takes_no_room_and_the_pe
             report = explorer._regulation_report(explorer._dashboard_data)
             assert shown in (reg.card_gap_note(report), reg.card_gap_note_short(report),
                              reg.card_gap_note_compact(report)), code
+            # Whatever form is shown, its tip is the whole note in this language, read on
+            # keyboard focus, whole inside the window; with the whole note shown, no tip.
+            tip = explorer._card_gaps_tip
+            assert tip.cget("text") == reg.card_gap_note(report), code
+            label.focus_force()
+            for _ in range(4):
+                explorer.update()
+            if shown == reg.card_gap_note(report):
+                assert not tip.winfo_ismapped(), code
+            else:
+                assert tip.winfo_ismapped() and tip.cget("text").strip(), code
+                assert tip.winfo_width() >= tip.winfo_reqwidth(), code
+                assert tip.winfo_rootx() >= explorer.winfo_rootx(), code
+                assert tip.winfo_rootx() + tip.winfo_width() <= explorer.winfo_rootx() + explorer.winfo_width(), code
+                assert tip.winfo_rooty() >= explorer.winfo_rooty(), code
+                assert tip.winfo_rooty() + tip.winfo_height() <= label.winfo_rooty(), code
+                explorer.focus_force()
+                for _ in range(4):
+                    explorer.update()
+                assert not tip.winfo_ismapped(), code
             label.pack_forget()
             _settle(explorer)
             assert (len(_whole_rows(tv)), tv.winfo_height()) == with_note, code

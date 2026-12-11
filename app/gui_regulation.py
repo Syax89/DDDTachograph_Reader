@@ -184,16 +184,16 @@ def card_gap_note_short(report):
 
 
 def card_gap_note_compact(report):
-    """The smallest form of the note (article and count, no words), or ``None`` without periods.
+    """The smallest form of the note (an information sign, the article and the count, no words), or ``None`` without periods.
 
     For a status bar with no room for a sentence: the number is the article's
-    own and the count is a number, so it needs no translation. The window it
-    opens says the rest.
+    own and the count is a number, so it needs no translation. The whole note
+    is its tip (hover and keyboard focus) and the window it opens says the rest.
     """
     count = _gap_count(report)
     if count <= 0:
         return None
-    return f"34(3): {count} \u203a"
+    return f"\u24d8 34(3): {count}"
 
 
 def card_gap_note(report):

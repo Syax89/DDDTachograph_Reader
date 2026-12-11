@@ -42,35 +42,35 @@ class TestJudge:
             (0, 9, IN), (9, 12, UNKNOWN), (14, 20, UNKNOWN))
 
     def test_no_manual_entry_is_a_gap_with_nothing_known(self):
-        found, judged = card_gaps.judge([(0, 100, IN), (100, 400, UNKNOWN), (400, 500, IN)])
-        assert judged == 1
+        found, examined = card_gaps.examine([(0, 100, IN), (100, 400, UNKNOWN), (400, 500, IN)])
+        assert examined == 1
         assert found == [card_gaps.Gap(100, 400, 300, 0)]
         assert found[0].coverage == card_gaps.COVERAGE_NONE
 
     def test_partial_entry_leaves_the_rest_a_gap(self):
-        found, judged = card_gaps.judge([(0, 100, IN), (100, 200, UNKNOWN), (200, 260, KNOWN), (260, 300, IN)])
-        assert judged == 1
+        found, examined = card_gaps.examine([(0, 100, IN), (100, 200, UNKNOWN), (200, 260, KNOWN), (260, 300, IN)])
+        assert examined == 1
         assert found == [card_gaps.Gap(100, 260, 100, 60)]
         assert found[0].coverage == card_gaps.COVERAGE_PARTIAL
 
-    def test_a_complete_entry_is_judged_but_not_reported(self):
-        assert card_gaps.judge([(0, 100, IN), (100, 400, KNOWN), (400, 500, IN)]) == ([], 1)
+    def test_a_complete_entry_is_examined_but_not_reported(self):
+        assert card_gaps.examine([(0, 100, IN), (100, 400, KNOWN), (400, 500, IN)]) == ([], 1)
 
-    def test_a_gap_open_at_either_edge_of_the_data_is_not_judged(self):
-        assert card_gaps.judge([(0, 100, UNKNOWN), (100, 200, IN)]) == ([], 0)
-        assert card_gaps.judge([(0, 100, IN), (100, 200, UNKNOWN)]) == ([], 0)
-        assert card_gaps.judge([(0, 100, NO_DATA), (100, 200, UNKNOWN), (200, 300, IN)]) == ([], 0)
-        assert card_gaps.judge([(0, 100, IN), (100, 200, UNKNOWN), (200, 300, NO_DATA)]) == ([], 0)
+    def test_a_gap_open_at_either_edge_of_the_data_is_not_examined(self):
+        assert card_gaps.examine([(0, 100, UNKNOWN), (100, 200, IN)]) == ([], 0)
+        assert card_gaps.examine([(0, 100, IN), (100, 200, UNKNOWN)]) == ([], 0)
+        assert card_gaps.examine([(0, 100, NO_DATA), (100, 200, UNKNOWN), (200, 300, IN)]) == ([], 0)
+        assert card_gaps.examine([(0, 100, IN), (100, 200, UNKNOWN), (200, 300, NO_DATA)]) == ([], 0)
 
-    def test_a_gap_reaching_into_a_stretch_left_out_is_not_judged(self):
+    def test_a_gap_reaching_into_a_stretch_left_out_is_not_examined(self):
         states = [(0, 100, IN), (100, 400, UNKNOWN), (400, 500, IN)]
-        assert card_gaps.judge(states, long_gaps=[(300, 600)]) == ([], 0)
-        assert card_gaps.judge(states, long_gaps=[(400, 600)])[1] == 1      # touching is not reaching
+        assert card_gaps.examine(states, long_gaps=[(300, 600)]) == ([], 0)
+        assert card_gaps.examine(states, long_gaps=[(400, 600)])[1] == 1      # touching is not reaching
 
-    def test_every_gap_is_judged_on_its_own(self):
-        found, judged = card_gaps.judge([(0, 10, IN), (10, 20, UNKNOWN), (20, 30, IN), (30, 40, KNOWN),
+    def test_every_gap_is_examined_on_its_own(self):
+        found, examined = card_gaps.examine([(0, 10, IN), (10, 20, UNKNOWN), (20, 30, IN), (30, 40, KNOWN),
                                          (40, 50, IN), (50, 60, UNKNOWN), (60, 70, IN)])
-        assert judged == 3
+        assert examined == 3
         assert [(g.start, g.end) for g in found] == [(10, 20), (50, 60)]
 
 
@@ -87,8 +87,8 @@ class TestStates:
                 + make_days([("UNKNOWN", 360), ("DRIVE", 60)], start=date(2024, 1, 3)))
         timeline = build_timeline(days)
         assert (UNKNOWN in [s for _a, _b, s in timeline.card_states]) and timeline.missing_days == 1
-        found, judged = card_gaps.judge(timeline.card_states)
-        assert judged == 1
+        found, examined = card_gaps.examine(timeline.card_states)
+        assert examined == 1
         assert found[0].unknown == found[0].end - found[0].start
 
 
@@ -121,7 +121,7 @@ class TestWithdrawalOverwritten:
         timeline = build_timeline(days)
         assert [state for _s, _e, state in timeline.card_states if state != NO_DATA][:3] == [IN, KNOWN, IN]
         report = analyse_days(days)
-        assert report["card_gaps"]["items"] == [] and report["card_gaps"]["judged"] == 1
+        assert report["card_gaps"]["items"] == [] and report["card_gaps"]["examined"] == 1
 
     def test_an_entry_by_hand_that_starts_later_leaves_the_time_before_it_a_gap(self):
         days = self.overwrite()
@@ -143,13 +143,13 @@ class TestReport:
         assert item == {"kind": CARD_GAP_KIND, "article": CARD_GAP_ARTICLE, "start": "2024-01-01T09:30Z",
                         "end": "2024-01-01T19:30Z", "card_out_min": 600, "uncovered_min": 600, "coverage": "none"}
         info = report["card_gaps"]
-        assert (info["kind"], info["article"], info["count"], info["judged"], info["uncovered_min"]) == (
+        assert (info["kind"], info["article"], info["count"], info["examined"], info["uncovered_min"]) == (
             "gap", "Art. 34(3) Reg. 165/2014", 1, 1, 600)
         assert info["note"] == r561.CARD_GAP_NOTE and "not an infringement" in info["note"]
 
     def test_a_manual_entry_over_all_of_it_is_no_period(self):
         items, report = gaps(LEAD + self.BETWEEN + [hand("WORK", 300), hand("REST", 300)] + WORK_AFTER)
-        assert items == [] and report["card_gaps"]["count"] == 0 and report["card_gaps"]["judged"] == 1
+        assert items == [] and report["card_gaps"]["count"] == 0 and report["card_gaps"]["examined"] == 1
 
     def test_a_manual_entry_over_part_of_it_leaves_the_rest(self):
         items, report = gaps(LEAD + self.BETWEEN + [("UNKNOWN", 240), hand("WORK", 120), ("UNKNOWN", 60)] + WORK_AFTER)
@@ -195,13 +195,13 @@ class TestReport:
                              + WORK_AFTER)
         assert [i["card_out_min"] for i in items] == [600, 300]
         assert [i["start"] for i in items] == sorted(i["start"] for i in items)
-        assert report["card_gaps"]["count"] == 2 and report["card_gaps"]["judged"] == 2
+        assert report["card_gaps"]["count"] == 2 and report["card_gaps"]["examined"] == 2
 
-    def test_a_card_out_at_either_edge_of_the_data_is_not_judged(self):
+    def test_a_card_out_at_either_edge_of_the_data_is_not_examined(self):
         items, report = gaps([("UNKNOWN", 300)] + self.BETWEEN + [("DRIVE", 10)])
-        assert items == [] and report["card_gaps"]["judged"] == 0
+        assert items == [] and report["card_gaps"]["examined"] == 0
         items, report = gaps(LEAD + self.BETWEEN + [("UNKNOWN", 300)], pad="UNKNOWN")
-        assert items == [] and report["card_gaps"]["judged"] == 0
+        assert items == [] and report["card_gaps"]["examined"] == 0
 
     def test_a_gap_over_days_with_no_record_is_one_period(self):
         days = (make_days(LEAD + self.BETWEEN + [("UNKNOWN", 600)], start=MONDAY, pad="UNKNOWN")
@@ -226,7 +226,7 @@ class TestReport:
         assert all(f["status"] == STATUS_INDETERMINATE for f in with_gap["findings"])
         assert with_gap["card_gaps"]["count"] == 1
 
-    def test_a_gap_is_judged_the_same_for_both_card_generations(self):
+    def test_a_gap_is_examined_the_same_for_both_card_generations(self):
         days = make_days(LEAD + self.BETWEEN + [("UNKNOWN", 600)] + WORK_AFTER)
         for generation in ("G1", "G2 (Smart)"):
             report = analyse_days(days, generation=generation)

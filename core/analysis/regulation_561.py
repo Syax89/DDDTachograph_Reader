@@ -2786,11 +2786,11 @@ def _card_gaps(timeline):
     """The information of art. 34(3) Reg. 165/2014: ``report["card_gaps"]``.
 
     Not findings: every item is a fact the card shows (``kind`` ``"gap"``).
-    ``count`` is the number of periods, ``judged`` the number of gaps looked at
+    ``count`` is the number of periods, ``examined`` the number of gaps looked at
     (those with no manual entry left included), ``uncovered_min`` the total of
     the minutes no manual entry covers.
     """
-    gaps, judged = card_gaps.judge(timeline.card_states, timeline.long_gaps)
+    gaps, examined = card_gaps.examine(timeline.card_states, timeline.long_gaps)
     items = [{
         "kind": CARD_GAP_KIND,
         "article": CARD_GAP_ARTICLE,
@@ -2804,7 +2804,7 @@ def _card_gaps(timeline):
         "kind": CARD_GAP_KIND,
         "article": CARD_GAP_ARTICLE,
         "note": CARD_GAP_NOTE,
-        "judged": judged,
+        "examined": examined,
         "count": len(items),
         "uncovered_min": sum(item["uncovered_min"] for item in items),
         "items": items,
@@ -2962,7 +2962,7 @@ def format_report(report) -> list[str]:
     gaps = report.get("card_gaps") or {}
     if gaps.get("count"):
         lines += ["", f"[INFORMATION] {gaps['article']}: {gaps['count']} period(s) with the card out and "
-                      f"no manual entry, {format_minutes(gaps['uncovered_min'])} not entered in all.",
+                      f"no manual entry, {format_minutes(gaps['uncovered_min'])} not entered, in total.",
                   f"    {gaps['note']}"]
         lines += [f"    {item['start']} -> {item['end']}: card out {format_minutes(item['card_out_min'])}, "
                   f"{format_minutes(item['uncovered_min'])} not entered" for item in gaps["items"]]

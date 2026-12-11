@@ -14,8 +14,11 @@ same bits): with ``p`` = 1
 (card not inserted) the bit ``c`` is ``0`` = UNKNOWN, ``1`` = KNOWN (manually
 entered). UNKNOWN is what no manual entry covers (Annex IC chapter 1, note 2 to
 the definitions of continuous driving time and cumulative break); the cardholder
-may leave any part of the time between the last withdrawal and the insertion
-undeclared (Annex IC requirement 61). So the time between a withdrawal and the
+is allowed by the device to leave any part of the time between the last
+withdrawal and the insertion undeclared (Annex IC requirement 61: what the
+device permits, not a right under art. 34(3)(b)). So the card cannot show that
+an entry was missed; whether it had to be made is a question of art. 34(3)(b)
+that the card does not answer. So the time between a withdrawal and the
 next insertion is
 
 * **covered**: no UNKNOWN part is left; nothing is reported;
@@ -31,9 +34,10 @@ no tolerance for such a gap: none is made up. The authorisation for a
 withdrawal (art. 34(1)) is not on the card; the withdrawal itself is.
 
 The withdrawal record is written with ``c`` = 0, and an entry by hand can be
-written over it (same minute, later record): each record is read by its own
+written over it (the record order of the card, as the parser reads it; not a rule
+of the Regulation): each record is read by its own
 ``c``. Only a gap whose withdrawal **and** next insertion are both on the card is
-judged: a card out since before the first record, or when the records end, is
+listed: a card out since before the first record, or when the records end, is
 not. Neither is a gap that reaches into a stretch left out of the analysis
 because no day is recorded for too long
 (``regulation_561.LONG_GAP_DAYS``). The country at the start and end of the
@@ -87,15 +91,15 @@ def merge(states: Iterable[tuple[int, int, str]]) -> tuple[tuple[int, int, str],
     return tuple(out)
 
 
-def judge(states, long_gaps=()):
-    """``(gaps, judged)``: the gaps with something not entered, and how many gaps were judged.
+def examine(states, long_gaps=()):
+    """``(gaps, examined)``: the gaps with something not entered, and how many gaps were looked at.
 
     ``states`` are the ``(start, end, state)`` of the card's timeline in order
     (:data:`IN`, :data:`KNOWN`, :data:`UNKNOWN`, :data:`NO_DATA`);
     ``long_gaps`` the ``(start, end)`` stretches no day is recorded for.
     """
     gaps: list[Gap] = []
-    judged = 0
+    examined = 0
     run = None            # [start, end, unknown, known, preceded_by_an_insertion]
     previous = None
     for start, end, state in states:
@@ -107,9 +111,9 @@ def judge(states, long_gaps=()):
         else:
             if run is not None and run[4] and state == IN:
                 if not any(lo < run[1] and hi > run[0] for lo, hi in long_gaps):
-                    judged += 1
+                    examined += 1
                     if run[2]:
                         gaps.append(Gap(run[0], run[1], run[2], run[3]))
             run = None
         previous = state
-    return gaps, judged
+    return gaps, examined
