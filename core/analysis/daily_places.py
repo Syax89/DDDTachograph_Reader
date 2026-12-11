@@ -284,7 +284,7 @@ def judge(segments, manual, out_of_scope, downloads, *, drive, work, available, 
     for before, block, after in _periods(_joined(segments, bridges, rest), active_kinds):
         active = [s for s in block if s[2] in active_kinds]
         driving = [(s, e) for s, e, k in active if k == drive]
-        if not driving and not any(k == work for _, _, k in active):
+        if not active:
             continue
         a, b = active[0][0], active[-1][1]
         if a < APPLIES_FROM:

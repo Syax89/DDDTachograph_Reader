@@ -178,6 +178,18 @@ class TestDoubts:
     def test_period_without_driving(self):
         assert outcome(framed([("WORK", 300)])) == both("place_no_driving")
 
+    def test_period_with_only_availability(self):
+        result = framed([("AVAILABLE", 300)])
+        assert outcome(result) == both("place_no_driving")
+        assert assessed(result) == 3
+        assert outcome(framed([("AVAILABLE", 300)], [(T, BEGIN), (T + 300, END)])) == {}
+
+    @pytest.mark.parametrize("start", [MONDAY, SMART_ERA])
+    def test_availability_without_a_country_is_never_an_infringement(self, start):
+        for period in ([("AVAILABLE", 1)], [("AVAILABLE", 1500)], [("AVAILABLE", 100), ("REST", 30), ("AVAILABLE", 100)]):
+            found = places(framed(period, start=start))
+            assert [f["status"] for f in found] == [STATUS_INDETERMINATE] * 2, period
+
     def test_out_of_scope_driving(self):
         conditions = [{"timestamp": iso(T + 10), "type_code": 1}, {"timestamp": iso(T + 200), "type_code": 2}]
         assert outcome(framed(DAY_SHIFT, conditions=conditions)) == both("place_out_of_scope")
