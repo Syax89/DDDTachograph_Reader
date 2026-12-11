@@ -2724,8 +2724,8 @@ msgstr "Orientacyjna analiza wyłącznie zarejestrowanych danych tachografu; nie
 msgid "Two drivers (crew mode)."
 msgstr "Dwóch kierowców (załoga kilkuosobowa)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Dzienny okres odpoczynku 9 h w ciągu 30 h oraz przerwy wykorzystane w czasie, gdy pojazd prowadzi drugi kierowca, nie są oceniane; w okresach jazdy w załodze kilkuosobowej wyniki dotyczące przerwy, dziennego czasu prowadzenia pojazdu i dziennego okresu odpoczynku mają status „Do sprawdzenia”."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
+msgstr "Odczytywana jest tylko jazda w załodze zapisana na karcie. Nie wiadomo, czy kierowca pomagał prowadzącemu, czy pojazd jechał i czy odpoczynek 9 h w załodze liczy się jako skrócony: wyniki, które od tego zależą, mają status „Do sprawdzenia”."
 
 msgid "Occasional passenger services."
 msgstr "Okazjonalne przewozy osób."
@@ -2930,6 +2930,12 @@ msgstr "art. 8 ust. 1 i 2"
 msgid "Art. 8(4)"
 msgstr "art. 8 ust. 4"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Dzienny okres odpoczynku w ciągu 30 godzin (dwóch kierowców)"
+
+msgid "Art. 8(5)"
+msgstr "art. 8 ust. 5"
+
 msgid "Art. 8(6)"
 msgstr "art. 8 ust. 6"
 
@@ -2975,8 +2981,14 @@ msgstr "{duration} bez zapisów (karta niewłożona lub brakujące dni). Jeżeli
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Wynik zależy od tego, jak potraktować {duration} bez zapisów: uznane za odpoczynek dają ten wynik, uznane za inną czynność nie dają go. Dane z karty nie pozwalają tego rozstrzygnąć: sprawdź na podstawie innych dowodów."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "W tym okresie zarejestrowano jazdę z drugim kierowcą (załoga kilkuosobowa). Przepisy dotyczące dwóch kierowców nie są oceniane przez ten program: sprawdź wynik pod kątem tych przepisów."
+msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
+msgstr "Jazdę z drugim kierowcą (załoga kilkuosobowa) zapisano tylko dla części tego okresu. Jeśli przez cały okres (poza pierwszą godziną) było dwóch kierowców, wystarczy dzienny odpoczynek 9 h w ciągu 30 h. Karta nie pokazuje, czy tak było: sprawdź, kto był w pojeździe."
+
+msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "W załodze kilkuosobowej kierowca może wykorzystać przerwę 45 min w pojeździe, gdy prowadzi drugi, jeśli mu nie pomaga. Karta pokazuje dyspozycyjność w czytniku drugiego kierowcy, która może być tą przerwą, ale nie pokazuje, czy kierowca pomagał. Sprawdź, co robił kierowca."
+
+msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
+msgstr "Co najmniej jeden z tych skróconych dziennych okresów odpoczynku przypadł na okres z dwoma kierowcami (załoga kilkuosobowa), w którym obowiązuje odpoczynek 9 h w ciągu 30 h. Rozporządzenie nie mówi jasno, czy taki odpoczynek liczy się jako skrócony, dlatego nie stwierdza się naruszenia."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Zarejestrowano jazdę poza zakresem stosowania rozporządzenia (OUT). Nie jest to czas prowadzenia pojazdu; nie jest rejestrowane, czy liczy się jako inna praca, czy jako czas wolny. Sprawdź, jaki to był przejazd."

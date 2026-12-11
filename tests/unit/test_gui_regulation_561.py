@@ -519,6 +519,18 @@ def test_the_dashboard_places_against_the_whole_file(explorer, monkeypatch):
     assert calls[-1][0] <= calls[-1][1]
 
 
+@pytest.mark.parametrize("article, heading", [
+    ("Art. 8(5)", "Daily rest within 30 hours (two drivers)"),
+    ("Art. 8(1)-(2)", None),
+])
+def test_a_two_driver_daily_rest_has_its_own_title(article, heading):
+    finding = {"rule": reg.r561.RULE_DAILY_REST, "article": article,
+               "start": "2024-01-01T06:00Z", "end": "2024-01-02T12:00Z"}
+    title = reg.panel_title(finding)
+    assert (_("Daily rest within 30 hours (two drivers)") in title) == bool(heading)
+    assert (_("Art. 8(5)") in title) == bool(heading)
+
+
 def test_the_last_day_of_a_period_ending_at_midnight_is_the_day_before():
     assert reg.last_day({"start": "2024-01-01T00:00Z", "end": "2024-01-08T00:00Z"}) \
         == "2024-01-07"

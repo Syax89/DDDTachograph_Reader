@@ -2720,8 +2720,8 @@ msgstr "Kizárólag a menetíró által rögzített adatok tájékoztató jelleg
 msgid "Two drivers (crew mode)."
 msgstr "Két járművezető (több fős személyzet)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "A 30 h-n belüli 9 h-s napi pihenőidő és a másik járművezető vezetése közben tartott szünetek nincsenek értékelve; a több fős személyzettel végzett időszakokban a szünetre, a napi vezetési időre és a napi pihenőidőre vonatkozó eredmények „Ellenőrizendő” jelölést kapnak."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
+msgstr "Csak a kártyán rögzített több fős személyzet kerül kiolvasásra. Nem ismert, hogy a járművezető segített-e a vezetőnek, mozgott-e a jármű, és hogy a személyzetben tartott 9 h-s pihenő csökkentettnek számít-e: az ezektől függő eredmények „Ellenőrizendő” jelölést kapnak."
 
 msgid "Occasional passenger services."
 msgstr "Különjárati személyszállítás."
@@ -2926,6 +2926,12 @@ msgstr "8. cikk (1)–(2) bek."
 msgid "Art. 8(4)"
 msgstr "8. cikk (4) bek."
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Napi pihenőidő 30 órán belül (két járművezető)"
+
+msgid "Art. 8(5)"
+msgstr "8. cikk (5) bek."
+
 msgid "Art. 8(6)"
 msgstr "8. cikk (6) bek."
 
@@ -2971,8 +2977,14 @@ msgstr "{duration} rögzítés nélkül (a kártya nem volt behelyezve, vagy nap
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Az eredmény attól függ, hogyan értelmezzük a rögzítés nélküli {duration} időtartamot: pihenőként ez az eredmény adódik, egyéb tevékenységként nem. A kártyaadatok alapján ez nem dönthető el: ellenőrizze más bizonyítékkal."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "Ebben az időszakban második járművezetővel történő vezetést (több fős személyzet) rögzítettek. A két járművezetőre vonatkozó szabályokat ez a program nem értékeli: ellenőrizze az eredményt ezek alapján."
+msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
+msgstr "Második járművezetővel való vezetés (több fős személyzet) csak az időszak egy részére van rögzítve. Ha az egész időszakot (az első óra kivételével) két járművezető fedte le, elég a 30 h-n belüli 9 h-s napi pihenőidő. A kártya nem mutatja, hogy így volt-e: ellenőrizze, ki volt a járműben."
+
+msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Több fős személyzetnél a járművezető a járműben is megtarthatja a 45 perces szünetet, amíg a másik vezet, ha nem segít neki. A kártya a második vezető kártyanyílásában készenlétet mutat, amely lehet ez a szünet, de azt nem, hogy a vezető segített-e. Ellenőrizze, mit csinált a járművezető."
+
+msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
+msgstr "E csökkentett napi pihenőidők közül legalább egyet kétfős személyzettel töltött időszakban tartottak, ahol a szabály a 30 h-n belüli 9 h-s pihenő. A rendelet nem mondja ki egyértelműen, hogy az ilyen pihenő csökkentettnek számít-e, ezért nem állítunk jogsértést."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "A rendelet hatályán kívüli vezetést (OUT) rögzítettek. Ez nem vezetési idő; az nincs rögzítve, hogy egyéb munkának vagy szabadidőnek számít-e. Ellenőrizze, milyen út volt."

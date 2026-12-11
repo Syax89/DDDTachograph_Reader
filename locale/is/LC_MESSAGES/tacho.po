@@ -2720,8 +2720,8 @@ msgstr "Leiðbeinandi greining eingöngu á skráðum gögnum ökurita; ekki lag
 msgid "Two drivers (crew mode)."
 msgstr "Tveir ökumenn (fjölmönnun)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Daglegur hvíldartími 9 klst. innan 30 klst. og hlé sem tekin eru á meðan hinn ökumaðurinn ekur eru ekki metin; á fjölmönnunartímabilum eru niðurstöður um hlé, daglegan aksturstíma og daglegan hvíldartíma „Þarf að athuga“."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
+msgstr "Aðeins fjölmönnunin sem skráð er á kortið er lesin. Ekki er vitað hvort ökumaðurinn aðstoðaði þann sem ók, hvort ökutækið var á ferð eða hvort 9 klst. hvíld í áhöfn telst skert: niðurstöður sem velta á því eru „Þarf að athuga“."
 
 msgid "Occasional passenger services."
 msgstr "Tilfallandi farþegaflutningar."
@@ -2926,6 +2926,12 @@ msgstr "1. og 2. mgr. 8. gr."
 msgid "Art. 8(4)"
 msgstr "4. mgr. 8. gr."
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Daglegur hvíldartími innan 30 klukkustunda (tveir ökumenn)"
+
+msgid "Art. 8(5)"
+msgstr "5. mgr. 8. gr."
+
 msgid "Art. 8(6)"
 msgstr "6. mgr. 8. gr."
 
@@ -2971,8 +2977,14 @@ msgstr "{duration} án skráninga (kort ekki sett í eða daga vantar). Ef ökum
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Niðurstaðan ræðst af því hvernig tímabilið {duration} án skráninga er túlkað: sé það talið hvíld fæst þessi niðurstaða; sé það talið önnur starfsemi fæst hún ekki. Gögn kortsins geta ekki skorið úr um þetta: athugaðu með öðrum gögnum."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "Akstur með öðrum ökumanni (fjölmönnun) var skráður á þessu tímabili. Forritið metur ekki reglurnar sem gilda um tvo ökumenn: athugaðu niðurstöðuna með tilliti til þeirra."
+msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
+msgstr "Akstur með öðrum ökumanni (fjölmönnun) er aðeins skráður fyrir hluta þessa tímabils. Ef tveir ökumenn náðu yfir allt tímabilið (að fyrstu klukkustundinni undanskilinni) nægir daglegur hvíldartími 9 klst. innan 30 klst. Kortið sýnir ekki hvort svo var: athugaðu hver var í ökutækinu."
+
+msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Við fjölmönnun má ökumaður taka 45 mín. hléið í ökutækinu meðan hinn ekur, ef hann aðstoðar hann ekki. Kortið sýnir viðveru í rauf aukaökumanns sem getur verið þetta hlé, en ekki hvort ökumaðurinn aðstoðaði. Athugaðu hvað ökumaðurinn gerði."
+
+msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
+msgstr "Að minnsta kosti einn þessara skertu daglegu hvíldartíma var tekinn á tímabili með tveimur ökumönnum (fjölmönnun), þar sem reglan er 9 klst. hvíld innan 30 klst. Reglugerðin segir ekki skýrt hvort slík hvíld telst skert, svo ekkert brot er fullyrt."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Akstur utan gildissviðs reglugerðarinnar (OUT) var skráður. Hann er ekki aksturstími; ekki er skráð hvort hann telst önnur störf eða frítími. Athugaðu hvers konar ferð þetta var."

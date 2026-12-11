@@ -2728,8 +2728,8 @@ msgstr "Analiżi indikattiva tad-dejta rreġistrata mit-takografu biss; mhix det
 msgid "Two drivers (crew mode)."
 msgstr "Żewġ sewwieqa (multi-manning)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Il-perijodu ta' mistrieħ ta' kuljum ta' 9 h fi żmien 30 h u l-pawżi meħuda waqt li s-sewwieq l-ieħor ikun qed isuq mhumiex ivvalutati; fil-perijodi ta' multi-manning, ir-riżultati tal-pawża, tal-ħin ta' sewqan ta' kuljum u tal-perijodu ta' mistrieħ ta' kuljum huma “Għall-verifika”."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
+msgstr "Jinqara biss il-multi-manning irreġistrat fuq il-karta. Mhux magħruf jekk is-sewwieq kienx qed jgħin lil min kien qed isuq, jekk il-vettura kinitx miexja, u jekk mistrieħ ta' 9 h f'ekwipaġġ jgħoddx bħala mnaqqas: ir-riżultati li jiddependu minnhom huma “Għall-verifika”."
 
 msgid "Occasional passenger services."
 msgstr "Servizzi okkażjonali tal-passiġġieri."
@@ -2934,6 +2934,12 @@ msgstr "Art. 8(1) u (2)"
 msgid "Art. 8(4)"
 msgstr "Art. 8(4)"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Mistrieħ ta' kuljum fi żmien 30 siegħa (żewġ sewwieqa)"
+
+msgid "Art. 8(5)"
+msgstr "Art. 8(5)"
+
 msgid "Art. 8(6)"
 msgstr "Art. 8(6)"
 
@@ -2979,8 +2985,14 @@ msgstr "{duration} mingħajr reġistrazzjonijiet (karta mhix imdaħħla, jew ġr
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Ir-riżultat jiddependi minn kif jinqraw {duration} mingħajr reġistrazzjonijiet: jekk jinqraw bħala mistrieħ, jagħtu dan ir-riżultat; jekk jinqraw bħala attività oħra, le. Id-dejta tal-karta ma tistax tiddeċiedi dan: ivverifika b'evidenza oħra."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "F'dan il-perijodu ġie rreġistrat sewqan ma' sewwieq ieħor (multi-manning). Ir-regoli għal żewġ sewwieqa mhumiex ivvalutati minn dan il-programm: ivverifika r-riżultat skont dawk ir-regoli."
+msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
+msgstr "Is-sewqan ma' sewwieq ieħor (multi-manning) huwa rreġistrat għal parti biss minn dan il-perijodu. Jekk żewġ sewwieqa koprew il-perijodu kollu (ħlief l-ewwel siegħa), biżżejjed mistrieħ ta' kuljum ta' 9 h fi żmien 30 h. Il-karta ma turix jekk kienx hekk: iċċekkja min kien fil-vettura."
+
+msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "F'multi-manning sewwieq jista' jieħu l-pawża ta' 45 min fil-vettura waqt li l-ieħor isuq, jekk ma jkunx qed jgħinu. Il-karta turi disponibbiltà fis-slott tat-tieni sewwieq li tista' tkun dik il-pawża, iżda mhux jekk is-sewwieq kienx qed jgħin. Iċċekkja x'għamel is-sewwieq."
+
+msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
+msgstr "Mill-inqas wieħed minn dawn il-perijodi ta' mistrieħ ta' kuljum imnaqqsa ttieħed f'perijodu b'żewġ sewwieqa (multi-manning), fejn ir-regola hija mistrieħ ta' 9 h fi żmien 30 h. Ir-Regolament ma jgħidx b'mod ċar jekk mistrieħ bħal dan jgħoddx bħala mnaqqas, għalhekk ma jiġi ddikjarat ebda ksur."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Ġie rreġistrat sewqan barra mill-kamp ta' applikazzjoni tar-Regolament (OUT). Mhuwiex ħin ta' sewqan; mhux irreġistrat jekk jgħoddx bħala xogħol ieħor jew bħala ħin liberu. Ivverifika x'kien il-vjaġġ."

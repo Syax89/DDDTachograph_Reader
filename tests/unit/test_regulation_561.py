@@ -28,7 +28,7 @@ SUNDAY_BEFORE = date(2023, 12, 31)
 
 # ── Builders ─────────────────────────────────────────────────────────────────
 def make_days(blocks, start=MONDAY, *, pad="REST", recorded_until=None):
-    """Day records for consecutive ``(kind, minutes[, crew])`` blocks.
+    """Day records for consecutive ``(kind, minutes[, crew[, slot]])`` blocks.
 
     The last day is filled up to 24:00 with ``pad`` unless ``recorded_until``
     ("HH:MM", on the last day) ends the recording first.
@@ -38,18 +38,19 @@ def make_days(blocks, start=MONDAY, *, pad="REST", recorded_until=None):
     for block in blocks:
         kind, minutes = block[0], block[1]
         crew = block[2] if len(block) > 2 else False
-        events.append((t, kind, crew))
+        slot = block[3] if len(block) > 3 else "First"
+        events.append((t, kind, crew, slot))
         t += minutes
     n_days = max(1, -(-t // 1440))
     if t < n_days * 1440 and recorded_until is None:
-        events.append((t, pad, False))
+        events.append((t, pad, False, "First"))
 
-    def change(minute_of_day, kind, crew):
+    def change(minute_of_day, kind, crew, slot):
         unknown = kind == "UNKNOWN"
         return {
             "time": f"{minute_of_day // 60:02d}:{minute_of_day % 60:02d}",
             "activity": "REST" if unknown else kind,
-            "slot": "First",
+            "slot": slot,
             "crew": False if unknown else crew,
             "card_inserted": not unknown,
         }
@@ -58,8 +59,8 @@ def make_days(blocks, start=MONDAY, *, pad="REST", recorded_until=None):
     for d in range(n_days):
         lo, hi = d * 1440, (d + 1) * 1440
         ongoing = [e for e in events if e[0] <= lo][-1]
-        changes = [change(0, ongoing[1], ongoing[2])]
-        changes += [change(e[0] - lo, e[1], e[2]) for e in events if lo < e[0] < hi]
+        changes = [change(0, *ongoing[1:])]
+        changes += [change(e[0] - lo, *e[1:]) for e in events if lo < e[0] < hi]
         record = {"date": (start + timedelta(days=d)).strftime("%d/%m/%Y"), "changes": changes}
         days.append(record)
     if recorded_until is not None:
@@ -262,11 +263,153 @@ class TestBreaks:
         (finding,) = findings(report, RULE_BREAK, STATUS_INFRINGEMENT)
         assert (finding["start"], finding["end"]) == ("2024-01-01T22:00Z", "2024-01-02T02:31Z")
 
-    def test_crew_period_makes_it_indeterminate(self):
+    def test_crew_driving_without_a_break_is_an_infringement(self):
         report = analyse_days(make_days(LEAD + [("DRIVE", 300, True)]))
         (finding,) = findings(report, RULE_BREAK)
-        assert finding["status"] == STATUS_INDETERMINATE
-        assert "multi-manning" in finding["explanation"]
+        assert (finding["status"], finding["measured"]) == (STATUS_INFRINGEMENT, 300)
+
+
+# ── Multi-manning: art. 4(o), art. 7 fourth paragraph, art. 8(5) ─────────────
+#: 21 h from the 06:00 the first daily period starts at: 9 h of driving with its break, then work.
+TEAM_21H = [("DRIVE", 270), ("REST", 45), ("DRIVE", 270), ("WORK", 675)]
+
+
+def crewed(blocks):
+    """The blocks in crew status; availability is spent in the co-driver slot."""
+    return [(kind, minutes, True, "Second" if kind == "AVAILABLE" else "First") for kind, minutes, *_ in blocks]
+
+
+def daily(report):
+    return [(f["status"], f["article"], f["measured"], f["end"], f["reasons"])
+            for f in findings(report, RULE_DAILY_REST)]
+
+
+class TestMultiManningDailyRest:
+    def test_nine_hours_within_thirty_is_compliant(self):
+        report = analyse_days(make_days(LEAD + crewed(TEAM_21H + [("REST", 540)])))
+        assert report["findings"] == []
+        assert report["summary"]["by_rule"][RULE_DAILY_REST]["assessed"] >= 1
+
+    def test_the_same_card_of_a_single_driver_is_judged_as_before(self):
+        report = analyse_days(make_days(LEAD + TEAM_21H + [("REST", 540)]))
+        assert daily(report) == [
+            (STATUS_INFRINGEMENT, "Art. 8(1)-(2)", 180, "2024-01-02T06:00Z", [])]
+
+    def test_less_than_nine_hours_within_thirty_is_an_infringement(self):
+        report = analyse_days(make_days(LEAD + crewed(TEAM_21H + [("REST", 539), ("WORK", 60)])))
+        assert daily(report) == [(STATUS_INFRINGEMENT, "Art. 8(5)", 539, "2024-01-02T12:00Z", [])]
+        (finding,) = findings(report, RULE_DAILY_REST)
+        assert finding["title"] == "Daily rest within 30 hours (multi-manning)"
+        assert report["summary"]["infringements"] == 1
+
+    def test_nine_hours_ending_after_the_thirtieth_hour_is_an_infringement(self):
+        report = analyse_days(make_days(LEAD + crewed(TEAM_21H + [("WORK", 30), ("REST", 540)])))
+        assert daily(report) == [(STATUS_INFRINGEMENT, "Art. 8(5)", 510, "2024-01-02T12:00Z", [])]
+
+    @pytest.mark.parametrize("alone, status", [(60, None), (61, STATUS_INDETERMINATE)])
+    def test_the_second_driver_is_optional_in_the_first_hour(self, alone, status):
+        blocks = [("WORK", alone)] + crewed([("WORK", 1260 - alone), ("REST", 540)])
+        report = analyse_days(make_days(LEAD + blocks))
+        assert statuses(report, RULE_DAILY_REST) == ([status] if status else [])
+
+    def test_a_partly_crewed_period_is_to_be_checked(self):
+        blocks = [("WORK", 600)] + crewed([("WORK", 660), ("REST", 540)])
+        report = analyse_days(make_days(LEAD + blocks))
+        assert daily(report) == [
+            (STATUS_INDETERMINATE, "Art. 8(1)-(2)", 180, "2024-01-02T06:00Z", ["crew"])]
+
+    def test_a_partly_crewed_period_failing_both_windows_is_an_infringement(self):
+        blocks = [("WORK", 600)] + crewed([("WORK", 660), ("REST", 480), ("WORK", 60)])
+        report = analyse_days(make_days(LEAD + blocks))
+        assert daily(report) == [(STATUS_INFRINGEMENT, "Art. 8(5)", 480, "2024-01-02T12:00Z", [])]
+        assert "part of that period" in findings(report, RULE_DAILY_REST)[0]["explanation"]
+
+    @pytest.mark.parametrize("blocks, expected", [
+        (crewed([("WORK", 1500)]), []),                                       # may still rest in time
+        ([("WORK", 600)] + crewed([("WORK", 900)]), [STATUS_INDETERMINATE]),
+        ([("WORK", 1500)], [STATUS_INFRINGEMENT]),
+    ])
+    def test_data_ending_between_the_24th_and_the_30th_hour(self, blocks, expected):
+        days = make_days(LEAD + blocks, recorded_until="07:00")
+        assert statuses(analyse_days(days), RULE_DAILY_REST) == expected
+
+    @pytest.mark.parametrize("block, status", [
+        (("UNKNOWN", 10), None),                       # the card is out while the drivers change seats
+        (("WORK", 10, False), None),                   # one card in before the other
+        (("UNKNOWN", 11), STATUS_INDETERMINATE),
+        (("DRIVE", 5, False), STATUS_INDETERMINATE),   # driving with one card in: not a change of seats
+    ])
+    def test_a_brief_change_of_seats_does_not_end_the_crew(self, block, status):
+        blocks = (crewed([("WORK", 600)]) + [block]
+                  + crewed([("WORK", 660 - block[1]), ("REST", 540)]))
+        report = analyse_days(make_days(LEAD + blocks))
+        assert statuses(report, RULE_DAILY_REST) == ([status] if status else [])
+
+    def test_a_manual_entry_is_not_crew(self):
+        days = make_days(LEAD + crewed(TEAM_21H + [("REST", 540)]))
+        for day in days:
+            for change in day["changes"]:
+                change["card_inserted"] = False       # typed in later: the crew bit says "manual"
+        assert build_timeline(days).crew == ()
+        assert statuses(analyse_days(days), RULE_DAILY_REST) == [STATUS_INFRINGEMENT]
+
+    def test_crew_driving_over_ten_hours_is_an_infringement(self):
+        blocks = crewed(duty(660) + [("REST", 540)])
+        report = analyse_days(make_days(LEAD + blocks))
+        assert statuses(report, RULE_DAILY_DRIVING) == [STATUS_INFRINGEMENT]
+
+
+class TestMultiManningReducedRests:
+    def test_a_fourth_nine_hour_rest_of_a_crew_is_to_be_checked(self):
+        report = analyse_days(make_days(LEAD + crewed(cycle(540, 540) * 4 + duty(240) + [("REST", 3000)])))
+        (finding,) = findings(report, RULE_REDUCED_REST_COUNT)
+        assert (finding["status"], finding["measured"], finding["reasons"]) == \
+            (STATUS_INDETERMINATE, 4, ["crew_count"])
+
+    def test_four_reduced_rests_alone_beside_a_crew_one_are_an_infringement(self):
+        blocks = crewed(cycle(540, 540)) + cycle(540, 540) * 4 + duty(240) + [("REST", 3000)]
+        report = analyse_days(make_days(LEAD + blocks))
+        assert [(f["status"], f["measured"]) for f in findings(report, RULE_REDUCED_REST_COUNT)] == \
+            [(STATUS_INDETERMINATE, 4), (STATUS_INFRINGEMENT, 4)]
+
+
+class TestMultiManningBreaks:
+    @staticmethod
+    def blocks(minutes, slot="Second", crew=True, after=60):
+        return LEAD + [("DRIVE", 270, crew), ("AVAILABLE", minutes, crew, slot), ("DRIVE", after, crew)]
+
+    def test_45_minutes_beside_the_other_driver_may_be_the_break(self):
+        (finding,) = findings(analyse_days(make_days(self.blocks(45))), RULE_BREAK)
+        assert (finding["status"], finding["reasons"]) == (STATUS_INDETERMINATE, ["crew_break"])
+        assert "assisting" in finding["explanation"]
+
+    @pytest.mark.parametrize("kwargs", [
+        {"minutes": 44},                              # too short
+        {"minutes": 45, "slot": "First"},             # the driver's own slot
+        {"minutes": 45, "crew": False},               # no second driver
+    ])
+    def test_other_availability_is_no_break(self, kwargs):
+        (finding,) = findings(analyse_days(make_days(self.blocks(**kwargs))), RULE_BREAK)
+        assert (finding["status"], finding["measured"]) == (STATUS_INFRINGEMENT, 330)
+
+    def test_a_split_break_is_not_taken_beside_the_driver(self):
+        # 15 min of rest, then 30 min of availability apart from it: the vehicle break is en bloc.
+        blocks = LEAD + [("DRIVE", 120, True), ("REST", 15, True), ("DRIVE", 150, True),
+                         ("AVAILABLE", 30, True, "Second"), ("DRIVE", 60, True)]
+        assert statuses(analyse_days(make_days(blocks)), RULE_BREAK) == [STATUS_INFRINGEMENT]
+
+    def test_rest_and_availability_in_one_piece_count_together(self):
+        blocks = LEAD + [("DRIVE", 270, True), ("REST", 15, True), ("AVAILABLE", 30, True, "Second"),
+                         ("DRIVE", 60, True)]
+        assert statuses(analyse_days(make_days(blocks)), RULE_BREAK) == [STATUS_INDETERMINATE]
+
+    def test_the_driving_still_over_the_limit_stays_an_infringement(self):
+        (finding,) = findings(analyse_days(make_days(self.blocks(45, after=300))), RULE_BREAK)
+        assert (finding["status"], finding["measured"]) == (STATUS_INFRINGEMENT, 300)
+
+    def test_a_vehicle_break_in_time_leaves_nothing_else(self):
+        blocks = LEAD + [("DRIVE", 270, True), ("AVAILABLE", 270, True, "Second"), ("DRIVE", 270, True)]
+        assert statuses(analyse_days(make_days(blocks)), RULE_BREAK) == [STATUS_INDETERMINATE]
 
 
 # ── Art. 6: driving times ────────────────────────────────────────────────────

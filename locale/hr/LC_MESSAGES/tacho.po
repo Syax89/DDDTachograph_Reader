@@ -2724,8 +2724,8 @@ msgstr "Okvirna analiza isključivo zabilježenih podataka tahografa; nije pravn
 msgid "Two drivers (crew mode)."
 msgstr "Dva vozača (višečlana posada)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Dnevno razdoblje odmora od 9 h unutar 30 h i stanke uzete dok drugi vozač vozi ne ocjenjuju se; u razdobljima višečlane posade rezultati za stanku, dnevno vrijeme vožnje i dnevno razdoblje odmora označeni su kao „Za provjeru”."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
+msgstr "Čita se samo višečlana posada zabilježena na kartici. Nije poznato je li vozač pomagao onome koji vozi, je li se vozilo kretalo i računa li se odmor od 9 h u posadi kao skraćeni: rezultati koji o tome ovise označeni su kao „Za provjeru”."
 
 msgid "Occasional passenger services."
 msgstr "Povremeni prijevoz putnika."
@@ -2930,6 +2930,12 @@ msgstr "čl. 8. st. 1. i 2."
 msgid "Art. 8(4)"
 msgstr "čl. 8. st. 4."
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Dnevni odmor unutar 30 sati (dva vozača)"
+
+msgid "Art. 8(5)"
+msgstr "čl. 8. st. 5."
+
 msgid "Art. 8(6)"
 msgstr "čl. 8. st. 6."
 
@@ -2975,8 +2981,14 @@ msgstr "{duration} bez zapisa (kartica nije umetnuta ili nedostaju dani). Ako je
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Rezultat ovisi o tome kako se tumači razdoblje od {duration} bez zapisa: ako se računa kao odmor, daje ovaj rezultat; ako se računa kao druga aktivnost, ne daje. Podaci s kartice to ne mogu utvrditi: provjerite drugim dokazima."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "U ovom je razdoblju zabilježena vožnja s drugim vozačem (višečlana posada). Ovaj program ne ocjenjuje pravila za dva vozača: provjerite rezultat prema tim pravilima."
+msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
+msgstr "Vožnja s drugim vozačem (višečlana posada) zabilježena je samo za dio ovog razdoblja. Ako su dva vozača pokrila cijelo razdoblje (osim prvog sata), dovoljno je dnevno razdoblje odmora od 9 h unutar 30 h. Kartica ne pokazuje je li tako bilo: provjerite tko je bio u vozilu."
+
+msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "U višečlanoj posadi vozač smije uzeti stanku od 45 min u vozilu dok drugi vozi, ako mu ne pomaže. Kartica pokazuje raspoloživost u utoru suvozača koja može biti ta stanka, ali ne i je li vozač pomagao. Provjerite što je vozač radio."
+
+msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
+msgstr "Najmanje jedno od ovih skraćenih dnevnih razdoblja odmora uzeto je u razdoblju s dva vozača (višečlana posada), u kojem je pravilo odmor od 9 h unutar 30 h. Uredba ne kaže jasno računa li se takav odmor kao skraćeni, pa se prekršaj ne tvrdi."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Zabilježena je vožnja izvan područja primjene Uredbe (OUT). To nije vrijeme vožnje; nije zabilježeno računa li se kao drugi posao ili kao slobodno vrijeme. Provjerite o kakvoj se vožnji radilo."

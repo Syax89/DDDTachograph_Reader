@@ -168,9 +168,10 @@ def not_assessed_items():
     """``(title, sentence)`` of each point the 561 analysis does not assess."""
     return (
         (_("Two drivers (crew mode)."),
-         _("The 9 h daily rest within 30 h and breaks taken while the other driver "
-           "drives are not assessed; in crew-mode periods, break, daily driving and "
-           "daily rest results are “To be checked”.")),
+         _("Only the crew mode recorded on the card is read. Whether the driver helped "
+           "the one driving, whether the vehicle was moving, and whether a 9 h rest in "
+           "a crew counts as a reduced one are not known: results that depend on them "
+           "are “To be checked”.")),
         (_("Occasional passenger services."),
          _("The break split into two breaks of at least 15 min each (45 min in "
            "total), the daily rest within 25 h and the weekly rest postponed up to "

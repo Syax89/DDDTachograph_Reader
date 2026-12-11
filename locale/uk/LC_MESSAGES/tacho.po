@@ -2724,8 +2724,8 @@ msgstr "Орієнтовний аналіз лише записаних дани
 msgid "Two drivers (crew mode)."
 msgstr "Два водії (режим екіпажу)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Щоденний відпочинок 9 год протягом 30 год і перерви, використані, поки керує інший водій, не оцінюються; у періоди режиму екіпажу результати щодо перерви, щоденного керування та щоденного відпочинку — «Потребує перевірки»."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
+msgstr "Враховується лише режим екіпажу, записаний на картці. Невідомо, чи допомагав водій тому, хто керував, чи рухався транспортний засіб і чи вважається відпочинок 9 год в екіпажі скороченим: результати, що від цього залежать, — «Потребує перевірки»."
 
 msgid "Occasional passenger services."
 msgstr "Нерегулярні пасажирські перевезення."
@@ -2930,6 +2930,12 @@ msgstr "пп. 1 і 2 ст. 8"
 msgid "Art. 8(4)"
 msgstr "п. 4 ст. 8"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Щоденний відпочинок протягом 30 годин (два водії)"
+
+msgid "Art. 8(5)"
+msgstr "п. 5 ст. 8"
+
 msgid "Art. 8(6)"
 msgstr "п. 6 ст. 8"
 
@@ -2975,8 +2981,14 @@ msgstr "Період без записів: {duration} (картку не бул
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Результат залежить від того, як тлумачити період без записів ({duration}): якщо вважати його відпочинком, отримуємо цей результат; якщо іншою діяльністю — ні. Дані картки не дають змоги це вирішити: перевірте за іншими доказами."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "У цьому періоді записано керування з другим водієм (режим екіпажу). Правила для двох водіїв ця програма не оцінює: перевірте результат відповідно до них."
+msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
+msgstr "Керування з другим водієм (режим екіпажу) записано лише для частини цього періоду. Якщо весь період (крім першої години) їхали два водії, достатньо щоденного відпочинку 9 год протягом 30 год. Картка не показує, чи так було: перевірте, хто був у транспортному засобі."
+
+msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "У режимі екіпажу водій може використати перерву 45 хв у транспортному засобі, поки керує інший, якщо не допомагає йому. Картка показує готовність у слоті другого водія, яка може бути цією перервою, але не показує, чи допомагав водій. Перевірте, що робив водій."
+
+msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
+msgstr "Щонайменше один із цих скорочених щоденних відпочинків використано в період із двома водіями (режим екіпажу), коли діє правило: відпочинок 9 год протягом 30 год. Регламент не каже ясно, чи вважається такий відпочинок скороченим, тому порушення не стверджується."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Записано керування поза сферою дії Регламенту (OUT). Це не час керування; картка не записує, чи вважається воно іншою роботою, чи вільним часом. Перевірте, що це була за поїздка."

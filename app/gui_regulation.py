@@ -373,6 +373,14 @@ def full_title(rule):
     return title, article
 
 
+def _finding_title(finding):
+    """:func:`full_title` of one result: a daily rest judged against 30 h (art. 8(5)) has its own."""
+    if (finding.get("rule") == r561.RULE_DAILY_REST
+            and finding.get("article") == r561.MULTI_MANNING_DAILY_REST[0]):
+        return _("Daily rest within 30 hours (two drivers)"), _("Art. 8(5)")
+    return full_title(finding.get("rule"))
+
+
 def _status_text(finding):
     name = short_name(finding.get("rule"))
     if finding.get("status") == INFRINGEMENT:
@@ -467,7 +475,7 @@ def period_text(finding, zone=UTC):
 
 def panel_title(finding, zone=UTC):
     """The heading of one result in the panel (P5-12, P5-13); *zone*: the weeks'."""
-    title, article = full_title(finding.get("rule"))
+    title, article = _finding_title(finding)
     if finding.get("status") == INFRINGEMENT:
         text = _("Infringement — {date} · {title} ({article})")
     else:
@@ -495,7 +503,7 @@ def _infringement_body(finding):
 
 
 def _cause(code, finding):
-    """One paragraph for one cause of a result to be checked (W1–W11), or ``None``."""
+    """One paragraph for one cause of a result to be checked (W1–W13), or ``None``."""
     gap = duration(finding.get("unrecorded_min"))
     if code == r561.REASON_UNRECORDED:
         if finding.get("rule") == r561.RULE_DAILY_REST:                 # W1b
@@ -528,9 +536,20 @@ def _cause(code, finding):
                  "The card data cannot decide this: check with other evidence.").format(
             duration=gap)
     if code == r561.REASON_CREW:                                         # W3
-        return _("Driving with a second driver (crew mode) was recorded in this period. "
-                 "The rules for two drivers are not assessed by this program: check the "
-                 "result against them.")
+        return _("Driving with a second driver (crew mode) was recorded for part of this "
+                 "period only. If two drivers covered the whole period (the first hour "
+                 "apart), a daily rest of 9 h within 30 h is enough. The card does not show "
+                 "whether they did: check who was in the vehicle.")
+    if code == r561.REASON_CREW_BREAK:                                   # W12
+        return _("In crew mode a driver may take the 45 min break in the vehicle while the "
+                 "other one drives, if not helping them. The card shows availability in the "
+                 "co-driver slot that may be that break, but not whether the driver was "
+                 "helping. Check what the driver did.")
+    if code == r561.REASON_CREW_COUNT:                                   # W13
+        return _("At least one of these reduced daily rests was taken in a period with two "
+                 "drivers (crew mode), where a rest of 9 h within 30 h is the rule. The "
+                 "Regulation does not clearly say whether such a rest counts as a reduced "
+                 "one, so no infringement is claimed.")
     if code == r561.REASON_OUT_OF_SCOPE:                                 # W4
         return _("Driving outside the scope of the Regulation (OUT) was recorded. It is "
                  "not driving time; whether it counts as other work or as free time is "
@@ -568,7 +587,7 @@ def _cause(code, finding):
 
 
 def panel_body(finding):
-    """The paragraphs under one result's heading (P5-14, or one per cause W1–W11).
+    """The paragraphs under one result's heading (P5-14, or one per cause W1–W13).
 
     A cause the window has no text for never hides the others: it gets the
     analysis's own English text for that cause, or, for a code the analysis

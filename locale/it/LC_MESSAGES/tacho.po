@@ -2720,8 +2720,8 @@ msgstr "Analisi indicativa dei soli dati registrati dal tachigrafo: non è un ac
 msgid "Two drivers (crew mode)."
 msgstr "Due conducenti (multipresenza)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Il riposo giornaliero di 9 h entro 30 h e le pause fatte mentre guida l'altro conducente non sono valutati; nei periodi in multipresenza i risultati su pausa, guida giornaliera e riposo giornaliero sono «Da verificare»."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
+msgstr "Si legge solo la multipresenza registrata sulla carta. Non si sa se il conducente assistesse chi guidava, se il veicolo fosse in marcia, né se un riposo di 9 h in equipaggio conti come ridotto: i risultati che ne dipendono sono «Da verificare»."
 
 msgid "Occasional passenger services."
 msgstr "Servizi occasionali di passeggeri."
@@ -2926,6 +2926,12 @@ msgstr "art. 8, par. 1-2"
 msgid "Art. 8(4)"
 msgstr "art. 8, par. 4"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Riposo giornaliero entro 30 ore (due conducenti)"
+
+msgid "Art. 8(5)"
+msgstr "art. 8, par. 5"
+
 msgid "Art. 8(6)"
 msgstr "art. 8, par. 6"
 
@@ -2971,8 +2977,14 @@ msgstr "Ci sono {duration} senza registrazioni (carta non inserita o giorni manc
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Il risultato dipende da come si leggono {duration} senza registrazioni: considerate riposo danno questo risultato, considerate altra attività no. I dati della carta non permettono di deciderlo: serve un controllo con altre prove."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "In questo periodo è registrata guida in multipresenza (due conducenti). Le regole per due conducenti non sono valutate da questo programma: verifica il risultato con quelle regole."
+msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
+msgstr "La guida con un secondo conducente (multipresenza) è registrata solo per una parte di questo periodo. Se due conducenti hanno coperto tutto il periodo (a parte la prima ora), basta un riposo giornaliero di 9 h entro 30 h. La carta non mostra se è andata così: verifica chi c'era sul veicolo."
+
+msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "In multipresenza il conducente può fare la pausa di 45 min nel veicolo mentre guida l'altro, se non lo assiste. La carta mostra disponibilità nella fessura del secondo conducente che può essere quella pausa, ma non se il conducente assisteva. Verifica che cosa ha fatto."
+
+msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
+msgstr "Almeno uno di questi riposi giornalieri ridotti è stato fatto in un periodo con due conducenti (multipresenza), in cui la regola è un riposo di 9 h entro 30 h. Il Regolamento non dice chiaramente se un riposo così conti come ridotto, quindi non si afferma un'infrazione."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "È registrata guida fuori dal campo di applicazione del Regolamento (OUT). Non è tempo di guida; la carta non dice se valga come altra mansione o come tempo libero. Verifica di che viaggio si trattava."
