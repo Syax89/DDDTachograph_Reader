@@ -2732,8 +2732,8 @@ msgstr "Anailís tháscach ar shonraí taifeadta an tacagraf amháin; ní cinnea
 msgid "Two drivers (crew mode)."
 msgstr "Beirt tiománaithe (sealaíocht)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Ní dhéantar measúnú ar an tréimhse scíthe laethúil 9 h laistigh de 30 h ná ar na sosanna a ghlactar fad atá an tiománaí eile ag tiomáint; i dtréimhsí sealaíochta, is “Le seiceáil” iad torthaí an tsosa, an ama tiomána laethúil agus na tréimhse scíthe laethúla."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Ní léitear ach an tsealaíocht atá taifeadta ar an gcárta. Ní fios an raibh an tiománaí ag cuidiú leis an té a bhí ag tiomáint ná an raibh an fheithicil ag gluaiseacht, agus ní thaispeánann iontrálacha láimhe a rinneadh gan an cárta an raibh an dara tiománaí ann: is “Le seiceáil” iad na torthaí a bhraitheann air sin."
 
 msgid "Occasional passenger services."
 msgstr "Seirbhísí ócáideacha do phaisinéirí."
@@ -2938,6 +2938,12 @@ msgstr "Airt. 8(1) agus (2)"
 msgid "Art. 8(4)"
 msgstr "Airt. 8(4)"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Tréimhse scíthe laethúil laistigh de 30 uair an chloig (beirt tiománaithe)"
+
+msgid "Art. 8(5)"
+msgstr "Airt. 8(5)"
+
 msgid "Art. 8(6)"
 msgstr "Airt. 8(6)"
 
@@ -2983,8 +2989,14 @@ msgstr "{duration} gan taifid (níl an cárta curtha isteach, nó tá laethanta 
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Braitheann an toradh ar conas a léitear an tréimhse {duration} gan taifid: má léitear mar scíth í, tugann sí an toradh seo; má léitear mar ghníomhaíocht eile í, ní thugann. Ní féidir le sonraí an chárta é seo a chinneadh: seiceáil le fianaise eile."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "Taifeadadh tiomáint le dara tiománaí (sealaíocht) sa tréimhse seo. Ní dhéanann an ríomhchlár seo measúnú ar na rialacha do bheirt tiománaithe: seiceáil an toradh i gcomparáid leo."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Ní thaispeánann an cárta an raibh an dara tiománaí ann ar feadh na tréimhse seo ar fad: níl an tsealaíocht taifeadta ach do chuid di, nó iontráladh cuid di de láimh gan an cárta. Le beirt tiománaithe (seachas an chéad uair an chloig), is leor tréimhse scíthe laethúil 9 h laistigh de 30 h. Seiceáil cé a bhí san fheithicil."
+
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Le sealaíocht, féadfaidh tiománaí an sos, nó cuid de shos roinnte, a ghlacadh san fheithicil fad atá an tiománaí eile ag tiomáint, mura bhfuil sé ag cuidiú leis. Taispeánann an cárta infhaighteacht i sliotán an chomhthiománaí a d'fhéadfadh a bheith ina sos sin, ach ní thaispeánann sé an raibh an tiománaí ag cuidiú. Seiceáil céard a rinne an tiománaí."
+
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Níl ceann amháin ar a laghad de na tréimhsí scíthe a chomhairtear anseo ina scíth laethúil laghdaithe ach de réir léamh amháin ar an gcárta: ní thaispeánann an cárta an raibh an dara tiománaí ann (agus sa chás sin ceadaítear 9 h laistigh de 30 h in ionad 24 h), nó téann an scíth thar an 30ú huair. Mar sin ní mhaítear aon sárú."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Taifeadadh tiomáint lasmuigh de raon feidhme an Rialacháin (OUT). Ní am tiomána é; ní thaifeadtar an áirítear é mar obair eile nó mar am saor. Seiceáil cén turas a bhí ann."

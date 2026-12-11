@@ -133,16 +133,51 @@ holds (a lower bound) but not counted as an extension, because the week it
 started in is unknown; a fixed week the data does not fully cover is judged
 only when its recorded driving already exceeds the limit.
 
-Multi-manning (art. 8(5)'s 30 h window, and art. 7's break in a vehicle driven
-by another driver) is not modelled: a break, daily-driving or daily-rest
-infringement whose period overlaps time recorded in crew mode is reported as
-indeterminate instead. :data:`NOT_MODELLED` lists every provision left out.
+Multi-manning (two drivers)
+---------------------------
+The card says of every activity recorded while it is inserted whether it was in
+"crew" status; a manual entry made without the card says nothing about it. Driving
+limits are the same for one driver and for two.
+
+* **Daily rest (art. 4(o), art. 8(5)).** A daily driving period is multi-manned
+  when every minute from one hour after its first driving (the second driver is
+  optional in the first hour; Commission enforcement guidance, TRACE, not
+  binding) to the start of the next rest of at least 9 h, or to the end of the
+  30 h, is recorded in crew status. A rest of 9 h inside 30 h is then enough. A
+  period with no crew status in its first 24 h (no second card in the
+  tachograph) is a single driver's: art. 4(o) requires the second driver after
+  the first hour, so solo driving recorded later than that excludes
+  multi-manning. But one with work or availability entered by hand (card out, so
+  no crew status either way) and no driving after the first hour does not show
+  it. Any other period is mixed, a gap without crew status of any length
+  included: the 24 h window is not applied against the driver, so what only that
+  window fails is indeterminate, and what fails the 30 h window too is an
+  infringement.
+* **Reduced daily rests (art. 4(g), 8(4)).** A multi-manned driver's rest of 9 h
+  to 11 h is a reduced daily rest like any other and counts toward the three,
+  also when it ends between the 24th and the 30th hour, unless a rest of 3 h
+  before it makes it a split regular one. A rest counts as proven where both
+  readings of a mixed period agree; a count that needs a rest only one of them
+  (or a rest running past the 30th hour) makes reduced is indeterminate. This
+  includes a rest of 11 h or more of which less than 11 h lie inside the 30 h: a
+  limit of this program, as readings of that case differ.
+* **Break (art. 7 first and fourth paragraphs).** In crew status with the card in
+  the co-driver slot, availability may be a break, or a part of a split break,
+  taken in the vehicle driven by the other driver (Commission questions and
+  answers, not binding: a team may split its break). The card does not record
+  whether the driver was assisting, nor when, so any minute of that availability
+  may have been break or not: one stretch can hold a break and, apart from it,
+  the first part of a split one. A finding is an infringement only if it stands
+  whichever of those minutes were breaks; otherwise it is indeterminate.
+
+:data:`NOT_MODELLED` lists every provision left out.
 """
 
 from __future__ import annotations
 
 from bisect import bisect_right
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from itertools import product
 from math import prod
 from typing import Iterable, NamedTuple
@@ -170,6 +205,8 @@ WORK = "WORK"
 AVAILABLE = "AVAILABLE"
 REST = "REST"
 UNKNOWN = UNKNOWN_ACTIVITY
+#: Internal to :func:`_may_be_compliant`: availability that may be a break in a moving vehicle.
+_RIDING = "RIDING"
 
 # ── Limits (minutes) ─────────────────────────────────────────────────────────
 #: Art. 7: driving allowed before a qualifying break.
@@ -179,6 +216,9 @@ BREAK_FULL_MIN = 45
 #: ... or a break of at least 15 min followed by one of at least 30 min.
 BREAK_SPLIT_FIRST_MIN = 15
 BREAK_SPLIT_SECOND_MIN = 30
+#: Minutes of one co-driver availability beyond which no further choice appears:
+#: a full break to end the one going on, one of its own and one running on.
+_RIDING_CAP_MIN = 3 * (BREAK_FULL_MIN + 1)
 #: Art. 6(1): daily driving time, and its twice-a-week extension.
 DAILY_DRIVING_MIN = 540
 DAILY_DRIVING_EXTENDED_MIN = 600
@@ -265,15 +305,22 @@ RULES = {
     RULE_REST_COMPENSATION: ("Art. 8(6b)-(7)", "Compensation of a reduced weekly rest"),
 }
 
-#: Rules whose verdict the multi-manning provisions can change.
-_CREW_SENSITIVE = frozenset({RULE_BREAK, RULE_DAILY_DRIVING, RULE_DAILY_EXTENSIONS,
-                             RULE_DAILY_REST, RULE_REDUCED_REST_COUNT, RULE_REST_COMPENSATION})
+#: ``(article, title)`` of a :data:`RULE_DAILY_REST` finding judged against the 30 h of art. 8(5).
+MULTI_MANNING_DAILY_REST = ("Art. 8(5)", "Daily rest within 30 hours (multi-manning)")
+#: Art. 8(5): a multi-manned driver's daily rest within 30 h.
+MULTI_MANNING_REST_WINDOW_MIN = 30 * 60
+#: Art. 4(o): the second driver is optional in the first hour of multi-manning.
+MULTI_MANNING_OPTIONAL_MIN = 60
+_SINGLE, _MULTI, _MIXED = "single", "multi", "mixed"
 
 #: Provisions of the Regulation this analysis does not model.
 NOT_MODELLED = (
-    "Art. 8(5) multi-manning daily rest (9 h within 30 h) and art. 7 breaks taken "
-    "in a vehicle driven by another driver: crew-mode periods make the break, "
-    "daily driving and daily rest results indeterminate.",
+    "Multi-manning (art. 4(o), 7 and 8(5)) is read from the crew status of the card "
+    "only. A period recorded partly as crew, or entered partly by hand with no "
+    "driving to show it was a single driver's, is never judged against the 24-hour "
+    "daily rest window on its own. Whether the driver was assisting during "
+    "availability in the co-driver slot and whether the vehicle was moving then are "
+    "not known: results that depend on these are indeterminate.",
     "Art. 8(6b)-(7) compensation of reduced weekly rests, read as follows: a rest "
     "of at least 45 h gives only the hours beyond 45 h, because its own 45 h is "
     "the regular weekly rest, and a closed rest under 45 h that makes a reduction "
@@ -328,7 +375,8 @@ class Timeline(NamedTuple):
 
     ``segments`` tile ``[start, end)`` with ``(start_s, end_s, kind)`` tuples
     (epoch seconds), adjacent segments of one kind merged. ``crew`` holds the
-    ``(start_s, end_s)`` intervals recorded in crew (multi-manning) mode.
+    ``(start_s, end_s)`` intervals recorded in crew (multi-manning) mode with the
+    card inserted.
     """
 
     start: int
@@ -344,6 +392,10 @@ class Timeline(NamedTuple):
     crossings: tuple[tuple[int, int], ...] = ()
     #: ``(start_s, end_s)`` runs of more than :data:`LONG_GAP_DAYS` days with no day record.
     long_gaps: tuple[tuple[int, int], ...] = ()
+    #: The parts of ``crew`` with the card outside the driver slot.
+    co_driver: tuple[tuple[int, int], ...] = ()
+    #: Work and availability entered by hand (card out): crew status not recorded either way.
+    manual: tuple[tuple[int, int], ...] = ()
 
 
 class _Run(NamedTuple):
@@ -382,6 +434,9 @@ class _Raw(NamedTuple):
     detail: str
     #: Why a derogation the record cannot decide may lift this finding.
     why: str = ""
+    #: The article and title, where they are not the rule's own (:data:`RULES`).
+    article: str = ""
+    title: str = ""
 
 
 # ── Small helpers ────────────────────────────────────────────────────────────
@@ -689,6 +744,8 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
     t0 = _day_start(ordered[0])
     segments: list[tuple[int, int, str]] = []
     crew: list[tuple[int, int]] = []
+    co_driver: list[tuple[int, int]] = []
+    manual: list[tuple[int, int]] = []
     card_out: list[tuple[int, int]] = []
     long_gaps: list[tuple[int, int]] = []
     missing = 0
@@ -709,18 +766,24 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
         per_day = day_segments(changes, cut).get("First") or [(0, _DAY, UNKNOWN)]
         # ``day_segments`` sorts stably, so of two changes at one time the
         # later one owns the segment; the dict keeps the later one too.
-        timed = [(parse_time(ch.get("time", "")), ch.get("crew") is True, ch.get("card_inserted") is False)
-                 for ch in changes]
+        timed = [(parse_time(ch.get("time", "")), ch.get("crew") is True, ch.get("card_inserted") is False,
+                  ch.get("slot")) for ch in _changes(day)]
         timed = sorted((item for item in timed if item[0] is not None), key=lambda item: item[0])
-        crew_at = {t: crewed for t, crewed, _ in timed}
-        out_at = {t: absent for t, _, absent in timed}
+        crew_at = {t: crewed for t, crewed, _, _ in timed}
+        out_at = {t: absent for t, _, absent, _ in timed}
+        slot_at = {t: slot for t, _, _, slot in timed}
         for start, end, kind in per_day:
             # With crew set, a card-out period holds a manual entry: known activity, card still out.
             if out_at.get(start):
                 card_out.append((base + start, base + end))
+                if kind in (WORK, AVAILABLE):
+                    manual.append((base + start, base + end))
             segments.append((base + start, base + end, kind))
-            if kind != UNKNOWN and crew_at.get(start):
+            # Without the card the crew bit says "entered by hand", not "two drivers".
+            if kind != UNKNOWN and crew_at.get(start) and not out_at.get(start):
                 crew.append((base + start, base + end))
+                if slot_at.get(start) != "First":
+                    co_driver.append((base + start, base + end))
         previous_end = base + _DAY
         t1 = base + (cut if cut is not None else _DAY)
 
@@ -731,7 +794,9 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
     return Timeline(start=t0, end=t1, segments=tuple(_merge(segments)),
                     crew=tuple(_merge_intervals((s, min(e, t1)) for s, e in crew if s < t1)),
                     days=len(ordered), missing_days=missing,
-                    out_of_scope=out_of_scope, crossings=crossings, long_gaps=tuple(long_gaps))
+                    out_of_scope=out_of_scope, crossings=crossings, long_gaps=tuple(long_gaps),
+                    co_driver=tuple(_merge_intervals((s, min(e, t1)) for s, e in co_driver if s < t1)),
+                    manual=tuple(_merge_intervals((s, min(e, t1)) for s, e in manual if s < t1)))
 
 
 def _clip(items, lo, hi):
@@ -754,7 +819,7 @@ def _parts(timeline):
     for first, last in zip(edges[::2], edges[1::2], strict=True):
         lo, hi = max(timeline.start, first - margin), min(timeline.end, last + margin)
         cut = {name: _clip(getattr(timeline, name), lo, hi)
-               for name in ("segments", "crew", "out_of_scope", "crossings")}
+               for name in ("segments", "crew", "co_driver", "manual", "out_of_scope", "crossings")}
         yield timeline._replace(start=lo, end=hi, long_gaps=(), **cut), (first, last)
 
 
@@ -943,19 +1008,115 @@ class _DriveIndex:
     def between(self, a, b):
         return self._before(b) - self._before(a) if b > a else 0
 
+    def first(self, a, b):
+        """When the first driving inside ``[a, b)`` starts, or ``None``."""
+        i = bisect_right(self._ends, a)
+        return max(self._starts[i], a) if i < len(self._starts) and self._starts[i] < b else None
+
 
 # ── One reading of the timeline ──────────────────────────────────────────────
-def _breaks_rule(segments, transport=None):
-    """Art. 7, with the occasional-passenger split (art. 7 third paragraph) as a possible derogation.
+def _take_break(state, seconds):
+    """The ``(driving, split started, touched)`` state of :func:`_breaks` after a rest."""
+    _, split, _ = state
+    minutes = seconds // 60
+    if minutes >= BREAK_FULL_MIN or (split and minutes >= BREAK_SPLIT_SECOND_MIN):
+        return 0, False, False
+    if minutes >= BREAK_SPLIT_FIRST_MIN:
+        return state[0], True, state[2]
+    return state
 
-    The derogation applies from :data:`PASSENGER_RULES_FROM` only: a finding
-    whose driving starts earlier is never lifted by it.
+
+def _best(states):
+    """``states`` without those another one is at least as good as in every way."""
+    def covers(a, b):
+        return a != b and a[0] <= b[0] and a[1] >= b[1] and a[2] <= b[2]
+    return {state for state in states if not any(covers(other, state) for other in states)}
+
+
+def _after_block(states, block):
+    """``states`` after a block of rest and co-driver availability, for every
+    choice of its availability minutes taken as break (the others cut it)."""
+    shape = tuple((min((end - start) // 60, BREAK_FULL_MIN if kind == REST else _RIDING_CAP_MIN), kind == REST)
+                  for start, end, kind in block)
+    return _best({(acc if kept else 0, split_after, touched_after)
+                  for acc, split, touched in states
+                  for kept, split_after, touched_after in _block_outcomes(shape, split, touched)})
+
+
+@lru_cache(maxsize=4096)
+def _block_outcomes(shape, split, touched):
+    """The ``(driving kept, split started, touched)`` results of a block given as
+    ``(minutes, is rest)`` pieces. A block only keeps or clears the driving
+    before it, so 1 stands for it and the result is shared by every amount."""
+    running = {(0, (1, split, touched))}    # (minutes of the break going on, state)
+    for minutes, is_rest in shape:
+        if is_rest:
+            running = {(min(run + minutes, BREAK_FULL_MIN), state) for run, state in running}
+            continue
+        for _ in range(minutes):
+            running = ({(min(run + 1, BREAK_FULL_MIN), state) for run, state in running}
+                       | {(0, _take_break(state, run * 60)) for run, state in running})
+    return frozenset(_take_break(state, run * 60) for run, state in running)
+
+
+def _may_be_compliant(segments, co_driver, raw):
+    """Whether, for some choice of the co-driver availability minutes taken as
+    break, no driving over the limit reaches into ``raw``.
+
+    The card does not record when the driver was assisting: any minute of that
+    availability may be break or not, so one stretch can hold a 45 min break and,
+    after a minute of assisting, the first part of a split one. Recorded rest is
+    always break. Every choice is followed at once, block by block (a block is
+    rest and such availability in one piece); a rest of 45 min starts the count
+    anew whatever was chosen before it.
+    """
+    full = [(s, e) for s, e, k in segments if k == REST and e - s >= BREAK_FULL_MIN * 60]
+    lo = max((e for _, e in full if e <= raw.start), default=segments[0][0])
+    hi = min((s for s, _ in full if s >= raw.end), default=segments[-1][1])
+    limit = (BREAK_AFTER_DRIVING_MIN + 1) * 60
+    marked = _relabel(_clip(segments, lo, hi), co_driver, AVAILABLE, _RIDING)
+    states = {(0, False, False)}
+    block: list[tuple[int, int, str]] = []
+    for start, end, kind in [*marked, (hi, hi, WORK)]:
+        if kind in (REST, _RIDING):
+            block.append((start, end, kind))
+            continue
+        if block:
+            states = _after_block(states, block)
+            block = []
+        if kind == DRIVE:
+            hit = start < raw.end and end > raw.start
+            driven = {(min(acc + end - start, limit), split, touched or hit) for acc, split, touched in states}
+            states = _best({state for state in driven if not (state[2] and state[0] >= limit)})
+    return bool(states)
+
+
+def _breaks_rule(segments, transport=None, co_driver=()):
+    """Art. 7, with its two possible derogations: the break in a moving vehicle
+    (fourth paragraph, ``co_driver``) and the occasional-passenger split (third).
+
+    Where a shorter stretch is over the limit whichever availability in the
+    vehicle was a break, that stretch is the finding: it is what the record
+    proves. Each is checked on its own: where each can be cleared by a choice,
+    but not all by the same one, the whole is left indeterminate. The passenger
+    split applies from :data:`PASSENGER_RULES_FROM` only: a finding whose
+    driving starts earlier is never lifted by it.
     """
     found, counts = _breaks(segments)
+    if co_driver and found:
+        riding = _relabel(segments, co_driver, AVAILABLE, REST)
+        shorter, _ = _breaks(riding)
+        proven: list[_Raw] = []
+        for raw in found:
+            inside = [other for other in shorter if raw.start <= other.start and other.end <= raw.end
+                      and not _may_be_compliant(segments, co_driver, other)]
+            proven += inside or [raw._replace(why=_WHY_CREW_BREAK)]
+        found, segments = proven, riding
     if transport == TRANSPORT_GOODS or not found:
         return found, counts
     passenger, _ = _breaks(segments, passenger=True)
-    found = [raw if raw.start < PASSENGER_RULES_FROM or any(_periods_meet(raw, other) for other in passenger)
+    found = [raw if raw.why or raw.start < PASSENGER_RULES_FROM
+             or any(_periods_meet(raw, other) for other in passenger)
              else raw._replace(why=_WHY_PASSENGER_BREAK)
              for raw in found]
     return found, counts
@@ -1036,13 +1197,46 @@ def _passenger_late_rest(runs, i, ref, drive):
     return False
 
 
-def _daily(runs, t0, t1, drive=None, transport=None):
-    """Art. 8(1)-(4): daily rests, and the daily driving periods between them."""
+class _Team(NamedTuple):
+    """What tells a single driver's daily driving period from a multi-manned one."""
+
+    crew: tuple[tuple[int, int], ...]
+    manual: tuple[tuple[int, int], ...]
+    drive: _DriveIndex
+
+
+def _manning(team, ref, until):
+    """Whether the daily driving period from ``ref`` to ``until`` was multi-manned (art. 4(o)).
+
+    ``_SINGLE``: no crew status in its first 24 h. ``_MULTI``: crew status all
+    the way from one hour after the first driving to ``until`` (at most 30 h
+    after ``ref``). ``_MIXED``: anything else, and a period with no crew status
+    but with entries made by hand and no driving after the first hour.
+    """
+    day_end = min(until, ref + _DAY)
+    first = team.drive.first(ref, until)
+    start = (ref if first is None else first) + MULTI_MANNING_OPTIONAL_MIN * 60
+    if not any(_overlap(s, e, ref, day_end) for s, e in team.crew):
+        by_hand = any(_overlap(s, e, ref, day_end) for s, e in team.manual)
+        return _MIXED if by_hand and not team.drive.between(start, day_end) else _SINGLE
+    end = min(until, ref + MULTI_MANNING_REST_WINDOW_MIN * 60)
+    covered = start < end and sum(_overlap(s, e, start, end) for s, e in team.crew) >= end - start
+    return _MULTI if covered else _MIXED
+
+
+def _daily(runs, t0, t1, drive=None, transport=None, team=None):
+    """Art. 8(1)-(5): daily rests, and the daily driving periods between them.
+
+    ``team``: a multi-manned period has 30 h for its daily rest (art. 8(5), see
+    :func:`_manning`).
+    """
+    team = team or _Team((), (), _DriveIndex(()))
     found: list[_Raw] = []
     periods: list[_Period] = []
     assessed_rest = 0
     assessed_reduced = 0
-    ref, ref_open, i, reduced = t0, True, 0, 0
+    # ``reduced``: rests that may be reduced ones; ``sure``: those the record shows to be.
+    ref, ref_open, i, reduced, sure = t0, True, 0, 0, 0
     if runs and runs[0].open_start:
         # The data opens inside a rest of unknown length: read it as a weekly rest.
         if runs[0].open_end:
@@ -1070,18 +1264,38 @@ def _daily(runs, t0, t1, drive=None, transport=None):
             if window_end > t1:
                 periods.append(_Period(ref, t1, ref_open))     # window still open at the end
                 break
-            assessed_rest += 1
-            why = ""
-            if (transport != TRANSPORT_GOODS and drive is not None and not ref_open
-                    and ref >= PASSENGER_RULES_FROM and _passenger_late_rest(runs, i, ref, drive)):
-                why = _WHY_PASSENGER_DAILY_REST
-            found.append(_Raw(
-                RULE_DAILY_REST, ref, window_end, longest // 60, REDUCED_DAILY_REST_MIN, "minutes",
-                f"No daily rest of at least 9h within the 24 hours after the previous rest ended; "
-                f"the longest rest inside that window is {format_minutes(longest // 60)}.", why))
             j = i
             while j < len(runs) and not (runs[j].length >= REDUCED_DAILY_REST_MIN * 60 or runs[j].open_end):
                 j += 1
+            manning = _manning(team, ref, runs[j].start if j < len(runs) else t1)
+            multi_end = ref + MULTI_MANNING_REST_WINDOW_MIN * 60
+            # Art. 8(5) is met, or may still be: the data end before its 30 hours do.
+            in_30h = multi_end > t1 or (j < len(runs) and runs[j].net_until(multi_end) >= REDUCED_DAILY_REST_MIN * 60)
+            why = []
+            if (transport != TRANSPORT_GOODS and drive is not None and not ref_open
+                    and ref >= PASSENGER_RULES_FROM and _passenger_late_rest(runs, i, ref, drive)):
+                why.append(_WHY_PASSENGER_DAILY_REST)
+            if manning == _SINGLE or (manning == _MIXED and in_30h):
+                assessed_rest += 1
+                if manning == _MIXED:
+                    why.insert(0, _WHY_CREW)
+                found.append(_Raw(
+                    RULE_DAILY_REST, ref, window_end, longest // 60, REDUCED_DAILY_REST_MIN, "minutes",
+                    f"No daily rest of at least 9h within the 24 hours after the previous rest ended; "
+                    f"the longest rest inside that window is {format_minutes(longest // 60)}.", " ".join(why)))
+            elif not in_30h:
+                assessed_rest += 1
+                longest = max((run.net_until(multi_end) for run in runs[i:j + 1] if run.start < multi_end), default=0)
+                partly = (" The card does not show whether there was a second driver all the way: it is judged "
+                          "against the 30 hours, the longer window." if manning == _MIXED else "")
+                found.append(_Raw(
+                    RULE_DAILY_REST, ref, multi_end, longest // 60, REDUCED_DAILY_REST_MIN, "minutes",
+                    f"No daily rest of at least 9h within the 30 hours after the previous rest ended "
+                    f"(multi-manning, art. 8(5)); the longest rest inside that window is "
+                    f"{format_minutes(longest // 60)}.{partly}", article=MULTI_MANNING_DAILY_REST[0],
+                    title=MULTI_MANNING_DAILY_REST[1]))
+            elif multi_end <= t1:
+                assessed_rest += 1
             if j == len(runs):
                 periods.append(_Period(ref, t1, ref_open))
                 break
@@ -1092,16 +1306,32 @@ def _daily(runs, t0, t1, drive=None, transport=None):
         periods.append(_Period(ref, run.start, ref_open))
         inside = run.net_until(window_end)
         if run.length >= REDUCED_WEEKLY_REST_MIN * 60 or run.open_end:
-            reduced = 0
-        elif not late and not ref_open and inside < REGULAR_DAILY_REST_MIN * 60 and not split:
-            reduced += 1
-            assessed_reduced += 1
-            if reduced > MAX_REDUCED_DAILY_RESTS:
-                found.append(_Raw(
-                    RULE_REDUCED_REST_COUNT, run.start, run.end, reduced, MAX_REDUCED_DAILY_RESTS, "count",
-                    f"Reduced daily rest ({format_minutes(inside // 60)} inside its 24-hour window) is "
-                    f"number {reduced} since the last weekly rest; at most "
-                    f"{MAX_REDUCED_DAILY_RESTS} are allowed."))
+            reduced = sure = 0
+        elif not ref_open:
+            # One driver: the part inside 24 h decides (art. 8(2)). Multi-manned: the
+            # rest itself (art. 4(g)), taken inside the 30 h of art. 8(5).
+            alone = not late and inside < REGULAR_DAILY_REST_MIN * 60 and not split
+            inside_30h = run.net_until(ref + MULTI_MANNING_REST_WINDOW_MIN * 60)
+            team_rest = (inside_30h >= REDUCED_DAILY_REST_MIN * 60
+                         and not any(runs[k].length >= SPLIT_REST_FIRST_MIN * 60 for k in range(i, chosen)))
+            team_sure = team_rest and run.length < REGULAR_DAILY_REST_MIN * 60
+            team_may = team_rest and inside_30h < REGULAR_DAILY_REST_MIN * 60
+            manning = _manning(team, ref, run.start)
+            shown, possible = {_SINGLE: (alone, alone), _MULTI: (team_sure, team_may),
+                               _MIXED: (alone and team_sure, alone or team_may)}[manning]
+            if possible:
+                reduced += 1
+                sure += shown
+                assessed_reduced += 1
+                if reduced > MAX_REDUCED_DAILY_RESTS:
+                    proven = shown and sure > MAX_REDUCED_DAILY_RESTS
+                    number = sure if proven else reduced
+                    measure = (f"{format_minutes(inside // 60)} inside its 24-hour window" if manning != _MULTI
+                               else f"{format_minutes(run.length // 60)}, multi-manned")
+                    found.append(_Raw(
+                        RULE_REDUCED_REST_COUNT, run.start, run.end, number, MAX_REDUCED_DAILY_RESTS, "count",
+                        f"Reduced daily rest ({measure}) is number {number} since the last weekly rest; "
+                        f"at most {MAX_REDUCED_DAILY_RESTS} are allowed.", "" if proven else _WHY_CREW_COUNT))
         ref, ref_open, i = run.end, False, chosen + 1
         if run.open_end:
             break
@@ -2173,8 +2403,9 @@ class _DailySplitReading:
             merged = _merge(merged + segs[previous:])
             sub = self.timeline._replace(start=lo, end=hi, segments=tuple(merged))
             segments, _, bridges = _interpret(sub, favourable=True)
-            found, _, _ = _daily(_rest_runs(segments, bridges, lo, hi), lo, hi, None, self.transport)
-            if not any(f.rule == RULE_REDUCED_REST_COUNT and _periods_meet(raw, f) for f in found):
+            found, _, _ = _daily(_rest_runs(segments, bridges, lo, hi), lo, hi, None, self.transport,
+                                 _Team(self.timeline.crew, self.timeline.manual, _DriveIndex(segments)))
+            if not any(f.rule == RULE_REDUCED_REST_COUNT and not f.why and _periods_meet(raw, f) for f in found):
                 return True
         return False
 
@@ -2192,12 +2423,13 @@ def _evaluate(timeline, favourable, transport=None, zone=_UTC):
     assessed.update(counts)
     weekly_runs = [run for k, run in enumerate(runs) if k not in made_up]
     for part, counts in (
-            _breaks_rule(segments, transport),
+            _breaks_rule(segments, transport, timeline.co_driver),
             _weekly_driving(t0, t1, drive, zone),
             _weekly_rest(weekly_runs, t0, t1, transport, zone=zone)):
         found.extend(part)
         assessed.update(counts)
-    daily_found, periods, counts = _daily(runs, t0, t1, drive, transport)
+    daily_found, periods, counts = _daily(runs, t0, t1, drive, transport,
+                                          _Team(timeline.crew, timeline.manual, drive))
     found.extend(daily_found)
     assessed.update(counts)
     part, counts = _daily_driving(periods, drive, zone)
@@ -2214,8 +2446,19 @@ _WHY_FAVOURABLE_ONLY = (
     "Reached only when the unrecorded periods are read as rest; read as not rest, the periods line "
     "up differently and this result is not reproduced, so it is left undecided.")
 _WHY_CREW = (
-    "Crew (multi-manning) driving was recorded in this period, and the multi-manning provisions "
-    "(art. 7 fourth paragraph, art. 8(5)) are not modelled.")
+    "The card does not show whether there was a second driver for the whole of this daily driving "
+    "period: crew (multi-manning) status was recorded for part of it only, or part of it was entered "
+    "by hand without the card. With a second driver (optional in the first hour, art. 4(o)) a daily "
+    "rest of 9 h within 30 h is enough (art. 8(5)).")
+_WHY_CREW_BREAK = (
+    "A multi-manned driver may take the break, or a part of a split break, in the vehicle driven by "
+    "the other driver, if not assisting (art. 7). The card shows availability in the co-driver slot "
+    "that may be that break; it does not record whether the driver was assisting.")
+_WHY_CREW_COUNT = (
+    "At least one of the rests counted here is a reduced daily rest on one reading of the card only: "
+    "the card does not show whether there was a second driver, which decides between the 24-hour "
+    "window (art. 8(2)) and the 30 hours (art. 8(5)), or the rest runs past the 30th hour. So no "
+    "infringement is claimed.")
 _WHY_OUT_OF_SCOPE = (
     "Out-of-scope (OUT) driving recorded in this period is not driving time; whether it was other "
     "work (art. 6(5), 9(3)) or free time is not recorded, so no infringement is claimed.")
@@ -2255,6 +2498,8 @@ _WHY_TWELVE_DAYS = (
 REASON_UNRECORDED = "unrecorded"
 REASON_FAVOURABLE_ONLY = "favourable_only"
 REASON_CREW = "crew"
+REASON_CREW_BREAK = "crew_break"
+REASON_CREW_COUNT = "crew_count"
 REASON_OUT_OF_SCOPE = "out_of_scope"
 REASON_CROSSING = "crossing"
 REASON_PASSENGER_BREAK = "passenger_break"
@@ -2269,6 +2514,8 @@ REASONS = {
     REASON_UNRECORDED: _WHY_UNRECORDED,
     REASON_FAVOURABLE_ONLY: _WHY_FAVOURABLE_ONLY,
     REASON_CREW: _WHY_CREW,
+    REASON_CREW_BREAK: _WHY_CREW_BREAK,
+    REASON_CREW_COUNT: _WHY_CREW_COUNT,
     REASON_OUT_OF_SCOPE: _WHY_OUT_OF_SCOPE,
     REASON_CROSSING: _WHY_CROSSING,
     REASON_PASSENGER_BREAK: _WHY_PASSENGER_BREAK,
@@ -2312,7 +2559,7 @@ def _finding(raw, status, why, timeline, window=None, zone=_UTC):
     """``window``: the (start, end) to count the unrecorded minutes in, if not the finding's own.
     ``zone``: when it is not UTC, a finding of a :data:`_WEEK_RULES` rule also gives its week
     boundaries as ``local_start`` / ``local_end`` (Monday 00:00 in the zone, with the offset)."""
-    article, title = RULES[raw.rule]
+    article, title = (raw.article, raw.title) if raw.article else RULES[raw.rule]
     lo, hi = window or (raw.start, raw.end)
     unknown_s = sum(_overlap(s, e, lo, hi) for s, e, k in timeline.segments if k == UNKNOWN)
     explanation = raw.detail if not why else f"{raw.detail} {why}"
@@ -2370,9 +2617,6 @@ def _combine(timeline, favourable, unfavourable, split=None, daily_split=None, z
     for raw, status, why in combined:
         if within is not None and not (raw.start < within[1] and raw.end > within[0]):
             continue
-        if status == STATUS_INFRINGEMENT and raw.rule in _CREW_SENSITIVE and any(
-                _overlap(s, e, raw.start, raw.end) for s, e in timeline.crew):
-            status, why = STATUS_INDETERMINATE, _WHY_CREW
         # What decides a reduced daily rest count is the unrecorded time between the
         # weekly rests around it, not the (usually recorded) rest itself.
         window = daily_split.stretch(raw) if why == _WHY_SPLIT_DAILY_REST and daily_split is not None else None

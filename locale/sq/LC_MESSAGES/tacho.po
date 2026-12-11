@@ -2720,8 +2720,8 @@ msgstr "Analizë treguese vetëm e të dhënave të regjistruara të tahografit;
 msgid "Two drivers (crew mode)."
 msgstr "Dy drejtues (regjimi i ekuipazhit)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Pushimi ditor 9 orë brenda 30 orëve dhe pauzat e bëra ndërsa drejton drejtuesi tjetër nuk vlerësohen; në periudhat me regjimin e ekuipazhit, rezultatet për pauzën, drejtimin ditor dhe pushimin ditor janë «Për verifikim»."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Lexohet vetëm regjimi i ekuipazhit i regjistruar në kartë. Nuk dihet nëse drejtuesi po ndihmonte atë që drejtonte dhe nëse mjeti ishte në lëvizje, dhe shënimet e bëra me dorë pa kartën nuk tregojnë nëse kishte një drejtues të dytë: rezultatet që varen prej kësaj janë «Për verifikim»."
 
 msgid "Occasional passenger services."
 msgstr "Shërbime të rastit për pasagjerë."
@@ -2926,6 +2926,12 @@ msgstr "neni 8, par. 1 dhe 2"
 msgid "Art. 8(4)"
 msgstr "neni 8, par. 4"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Pushimi ditor brenda 30 orëve (dy drejtues)"
+
+msgid "Art. 8(5)"
+msgstr "neni 8, par. 5"
+
 msgid "Art. 8(6)"
 msgstr "neni 8, par. 6"
 
@@ -2971,8 +2977,14 @@ msgstr "Periudhë pa regjistrime: {duration} (karta nuk ishte e vendosur ose mun
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Rezultati varet nga mënyra si lexohet periudha pa regjistrime ({duration}): e lexuar si pushim, jep këtë rezultat; e lexuar si veprimtari tjetër, jo. Të dhënat e kartës nuk mund ta përcaktojnë këtë: kontrolloni me prova të tjera."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "Në këtë periudhë është regjistruar drejtim me një drejtues të dytë (regjimi i ekuipazhit). Rregullat për dy drejtues nuk vlerësohen nga ky program: kontrolloni rezultatin sipas tyre."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Karta nuk tregon nëse kishte një drejtues të dytë gjatë gjithë kësaj periudhe: regjimi i ekuipazhit është regjistruar vetëm për një pjesë të saj, ose një pjesë është futur me dorë pa kartën. Me dy drejtues (përveç orës së parë) mjafton një pushim ditor 9 orë brenda 30 orëve. Kontrolloni kush ishte në mjet."
+
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Në regjimin e ekuipazhit drejtuesi mund ta bëjë pauzën, ose një pjesë të një pauze të ndarë, në mjet ndërsa drejton tjetri, nëse nuk e ndihmon. Karta tregon disponueshmëri në folenë e drejtuesit të dytë që mund të jetë ajo pauzë, por jo nëse drejtuesi po ndihmonte. Kontrolloni çfarë bëri drejtuesi."
+
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Të paktën një nga pushimet e numëruara këtu është pushim ditor i reduktuar vetëm sipas njërit lexim të kartës: karta nuk tregon nëse kishte një drejtues të dytë (rast në të cilin lejohen 9 orë brenda 30 orëve në vend të 24), ose pushimi shkon përtej orës së 30-të. Prandaj nuk pretendohet shkelje."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Është regjistruar drejtim jashtë fushës së zbatimit të Rregullores (OUT). Nuk është kohë drejtimi; karta nuk regjistron nëse llogaritet si punë tjetër apo si kohë e lirë. Kontrolloni çfarë udhëtimi ishte."

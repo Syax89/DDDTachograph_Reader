@@ -2720,8 +2720,8 @@ msgstr "Vejledende analyse udelukkende af de registrerede takografdata; ikke en 
 msgid "Two drivers (crew mode)."
 msgstr "To førere (flermandsbetjening)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Den daglige hviletid på 9 t inden for 30 t og pauser, der holdes, mens den anden fører kører, vurderes ikke; i perioder med flermandsbetjening er resultaterne for pause, daglig køretid og daglig hviletid »Skal kontrolleres«."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Kun den flermandsbetjening, der er registreret på kortet, læses. Det vides ikke, om føreren hjalp den, der kørte, eller om køretøjet var i bevægelse, og manuelle indlæsninger uden kortet viser ikke, om der var en anden fører: resultater, der afhænger heraf, er »Skal kontrolleres«."
 
 msgid "Occasional passenger services."
 msgstr "Lejlighedsvis kørsel med personer."
@@ -2926,6 +2926,12 @@ msgstr "art. 8, stk. 1 og 2"
 msgid "Art. 8(4)"
 msgstr "art. 8, stk. 4"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Daglig hviletid inden for 30 timer (to førere)"
+
+msgid "Art. 8(5)"
+msgstr "art. 8, stk. 5"
+
 msgid "Art. 8(6)"
 msgstr "art. 8, stk. 6"
 
@@ -2971,8 +2977,14 @@ msgstr "{duration} uden registreringer (kort ikke isat, eller manglende dage). H
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Resultatet afhænger af, hvordan {duration} uden registreringer tolkes: tolket som hvile giver de dette resultat; tolket som anden aktivitet gør de ikke. Kortdataene kan ikke afgøre dette: kontrollér med anden dokumentation."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "I denne periode er der registreret kørsel med en anden fører (flermandsbetjening). Reglerne for to førere vurderes ikke af dette program: kontrollér resultatet i forhold til dem."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Kortet viser ikke, om der var en anden fører i hele denne periode: flermandsbetjening er kun registreret for en del af den, eller en del er indlæst manuelt uden kortet. Med to førere (bortset fra den første time) er en daglig hviletid på 9 t inden for 30 t nok. Kontrollér, hvem der var i køretøjet."
+
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Ved flermandsbetjening kan en fører holde pausen eller en del af en opdelt pause i køretøjet, mens den anden kører, hvis føreren ikke hjælper. Kortet viser rådighed i medførerens kortlæser, som kan være denne pause, men ikke, om føreren hjalp. Kontrollér, hvad føreren lavede."
+
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Mindst ét af de her medregnede hvil er kun efter den ene læsning af kortet en reduceret daglig hviletid: kortet viser ikke, om der var en anden fører (så tillades 9 t inden for 30 t i stedet for 24 t), eller hvilet løber ud over den 30. time. Derfor påstås ingen overtrædelse."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Der er registreret kørsel uden for forordningens anvendelsesområde (OUT). Det er ikke køretid; om det tæller som andet arbejde eller som fritid, registreres ikke. Kontrollér, hvilken tur det drejede sig om."

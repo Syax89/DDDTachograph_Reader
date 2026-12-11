@@ -2720,8 +2720,8 @@ msgstr "Análise indicativa apenas dos dados registados pelo tacógrafo; não é
 msgid "Two drivers (crew mode)."
 msgstr "Dois condutores (tripulação múltipla)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "O período de repouso diário de 9 h no prazo de 30 h e as pausas gozadas enquanto o outro condutor conduz não são avaliados; nos períodos de tripulação múltipla, os resultados de pausa, tempo diário de condução e período de repouso diário são «A verificar»."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Só é lida a tripulação múltipla registada no cartão. Não se sabe se o condutor ajudava quem conduzia nem se o veículo estava em marcha, e as entradas manuais feitas sem o cartão não mostram se havia um segundo condutor: os resultados que dependem disso são «A verificar»."
 
 msgid "Occasional passenger services."
 msgstr "Serviços ocasionais de passageiros."
@@ -2926,6 +2926,12 @@ msgstr "art. 8.º, n.ºs 1 e 2"
 msgid "Art. 8(4)"
 msgstr "art. 8.º, n.º 4"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Repouso diário no prazo de 30 horas (dois condutores)"
+
+msgid "Art. 8(5)"
+msgstr "art. 8.º, n.º 5"
+
 msgid "Art. 8(6)"
 msgstr "art. 8.º, n.º 6"
 
@@ -2971,8 +2977,14 @@ msgstr "{duration} sem registos (cartão não inserido, ou dias em falta). Se o 
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "O resultado depende de como é interpretado o período de {duration} sem registos: considerado repouso, dá este resultado; considerado outra atividade, não. Os dados do cartão não permitem decidir: verifique com outras provas."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "Foi registada condução com um segundo condutor (tripulação múltipla) neste período. As regras para dois condutores não são avaliadas por este programa: verifique o resultado à luz dessas regras."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "O cartão não mostra se houve um segundo condutor durante todo este período: a tripulação múltipla está registada apenas para parte dele, ou uma parte foi introduzida manualmente sem o cartão. Com dois condutores (exceto a primeira hora) basta um repouso diário de 9 h no prazo de 30 h. Verifique quem estava no veículo."
+
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Em tripulação múltipla, um condutor pode fazer a pausa, ou uma parte de uma pausa repartida, no veículo enquanto o outro conduz, se não o ajudar. O cartão mostra disponibilidade na ranhura do segundo condutor que pode ser essa pausa, mas não se o condutor ajudava. Verifique o que o condutor fez."
+
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Pelo menos um dos repousos aqui contados é um repouso diário reduzido apenas segundo uma das leituras do cartão: o cartão não mostra se havia um segundo condutor (caso em que se admitem 9 h no prazo de 30 h em vez de 24 h), ou o repouso prolonga-se para além da 30.ª hora. Por isso não se afirma qualquer infração."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Foi registada condução fora do âmbito do Regulamento (OUT). Não é tempo de condução; não fica registado se conta como outro trabalho ou como tempo livre. Verifique de que viagem se tratou."

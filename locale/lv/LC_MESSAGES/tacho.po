@@ -2724,8 +2724,8 @@ msgstr "Tikai reģistrēto tahogrāfa datu indikatīva analīze; tas nav juridis
 msgid "Two drivers (crew mode)."
 msgstr "Divi transportlīdzekļa vadītāji (pārvadājums ar vairākiem transportlīdzekļa vadītājiem)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "9 h ikdienas atpūtas laikposms 30 h laikā un pārtraukumi, kas izmantoti, kamēr otrs vadītājs vada transportlīdzekli, netiek vērtēti; pārvadājuma ar vairākiem vadītājiem laikposmos pārtraukuma, transportlīdzekļa ikdienas vadīšanas laika un ikdienas atpūtas laikposma rezultāti ir „Jāpārbauda”."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Tiek nolasīts tikai kartē ierakstītais pārvadājums ar vairākiem vadītājiem. Nav zināms, vai vadītājs palīdzēja tam, kurš vadīja, un vai transportlīdzeklis bija kustībā, un bez kartes ar roku veiktie ieraksti neparāda, vai bija otrs vadītājs: no tā atkarīgie rezultāti ir „Jāpārbauda”."
 
 msgid "Occasional passenger services."
 msgstr "Pasažieru neregulārie pārvadājumi."
@@ -2930,6 +2930,12 @@ msgstr "8. panta 1. un 2. punkts"
 msgid "Art. 8(4)"
 msgstr "8. panta 4. punkts"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Ikdienas atpūtas laikposms 30 stundu laikā (divi vadītāji)"
+
+msgid "Art. 8(5)"
+msgstr "8. panta 5. punkts"
+
 msgid "Art. 8(6)"
 msgstr "8. panta 6. punkts"
 
@@ -2975,8 +2981,14 @@ msgstr "{duration} bez ierakstiem (karte nav ievietota vai trūkst dienu). Ja va
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Rezultāts ir atkarīgs no tā, kā tiek vērtēts {duration} ilgais laikposms bez ierakstiem: ja to uzskata par atpūtu, iegūst šo rezultātu; ja par citu darbību, tad ne. Kartes dati to nevar noteikt: pārbaudiet ar citiem pierādījumiem."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "Šajā laikposmā reģistrēta transportlīdzekļa vadīšana ar otru vadītāju (pārvadājums ar vairākiem transportlīdzekļa vadītājiem). Šī programma nevērtē noteikumus diviem vadītājiem: pārbaudiet rezultātu atbilstoši tiem."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Karte neparāda, vai visu šo laikposmu bija otrs vadītājs: pārvadājums ar vairākiem vadītājiem ierakstīts tikai daļai no tā, vai daļa ievadīta ar roku bez kartes. Ar diviem vadītājiem (izņemot pirmo stundu) pietiek ar 9 h ikdienas atpūtas laikposmu 30 h laikā. Pārbaudiet, kas bija transportlīdzeklī."
+
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Pārvadājumā ar vairākiem vadītājiem vadītājs var izmantot pārtraukumu vai dalīta pārtraukuma daļu transportlīdzeklī, kamēr vada otrs, ja viņam nepalīdz. Karte rāda pieejamību otrā vadītāja slotā, kas var būt šis pārtraukums, bet ne to, vai vadītājs palīdzēja. Pārbaudiet, ko vadītājs darīja."
+
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Vismaz viens no šeit skaitītajiem atpūtas laikposmiem ir saīsināta ikdienas atpūta tikai pēc viena kartes lasījuma: karte neparāda, vai bija otrs vadītājs (tad 24 h vietā atļautas 9 h 30 h laikā), vai arī atpūta turpinās pēc 30. stundas. Tāpēc pārkāpums netiek apgalvots."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Reģistrēta braukšana ārpus Regulas darbības jomas (OUT). Tas nav transportlīdzekļa vadīšanas laiks; nav reģistrēts, vai tas uzskatāms par citu darbu vai brīvo laiku. Pārbaudiet, kāds bija brauciens."

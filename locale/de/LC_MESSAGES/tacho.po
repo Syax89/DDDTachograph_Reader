@@ -2720,8 +2720,8 @@ msgstr "Orientierende Auswertung ausschließlich der aufgezeichneten Fahrtenschr
 msgid "Two drivers (crew mode)."
 msgstr "Zwei Fahrer (Mehrfahrerbetrieb)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Die tägliche Ruhezeit von 9 h innerhalb von 30 h und Fahrtunterbrechungen, die eingelegt werden, während der andere Fahrer lenkt, werden nicht bewertet; in Zeiträumen mit Mehrfahrerbetrieb sind die Ergebnisse zu Fahrtunterbrechung, täglicher Lenkzeit und täglicher Ruhezeit „Zu prüfen“."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Ausgewertet wird nur der auf der Karte aufgezeichnete Mehrfahrerbetrieb. Ob der Fahrer dem lenkenden geholfen hat und ob das Fahrzeug fuhr, ist nicht bekannt, und ohne Karte von Hand eingegebene Zeiten zeigen nicht, ob ein zweiter Fahrer dabei war: Ergebnisse, die davon abhängen, sind „Zu prüfen“."
 
 msgid "Occasional passenger services."
 msgstr "Personengelegenheitsverkehr."
@@ -2926,6 +2926,12 @@ msgstr "Art. 8 Abs. 1 und 2"
 msgid "Art. 8(4)"
 msgstr "Art. 8 Abs. 4"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Tägliche Ruhezeit innerhalb von 30 Stunden (zwei Fahrer)"
+
+msgid "Art. 8(5)"
+msgstr "Art. 8 Abs. 5"
+
 msgid "Art. 8(6)"
 msgstr "Art. 8 Abs. 6"
 
@@ -2971,8 +2977,14 @@ msgstr "{duration} ohne Aufzeichnungen (Karte nicht eingesteckt oder fehlende Ta
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Das Ergebnis hängt davon ab, wie {duration} ohne Aufzeichnungen gewertet werden: Als Ruhezeit gewertet, ergeben sie dieses Ergebnis; als andere Tätigkeit gewertet, nicht. Die Kartendaten können das nicht entscheiden: Prüfen Sie es anhand anderer Nachweise."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "In diesem Zeitraum wurde Fahren mit einem zweiten Fahrer (Mehrfahrerbetrieb) aufgezeichnet. Die Regeln für zwei Fahrer werden von diesem Programm nicht bewertet: Prüfen Sie das Ergebnis anhand dieser Regeln."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Die Karte zeigt nicht, ob während dieses ganzen Zeitraums ein zweiter Fahrer dabei war: Mehrfahrerbetrieb ist nur für einen Teil aufgezeichnet, oder ein Teil wurde ohne Karte von Hand eingegeben. Mit zwei Fahrern (außer der ersten Stunde) genügt eine tägliche Ruhezeit von 9 h innerhalb von 30 h. Prüfen Sie, wer im Fahrzeug war."
+
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Im Mehrfahrerbetrieb darf ein Fahrer die Fahrtunterbrechung oder einen Teil einer aufgeteilten Unterbrechung im Fahrzeug einlegen, während der andere lenkt, wenn er ihn dabei nicht unterstützt. Die Karte zeigt Bereitschaft im Beifahrer-Steckplatz, die diese Unterbrechung sein kann, aber nicht, ob der Fahrer geholfen hat. Prüfen Sie, was der Fahrer getan hat."
+
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Mindestens eine der hier gezählten Ruhezeiten ist nur nach einer Lesart der Karte eine reduzierte tägliche Ruhezeit: Die Karte zeigt nicht, ob ein zweiter Fahrer dabei war (dann sind 9 h innerhalb von 30 h statt 24 h zulässig), oder die Ruhezeit reicht über die 30. Stunde hinaus. Daher wird kein Verstoß behauptet."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Fahrten außerhalb des Geltungsbereichs der Verordnung (OUT) wurden aufgezeichnet. Sie sind keine Lenkzeit; ob sie als andere Arbeit oder als Freizeit gelten, wird nicht aufgezeichnet. Prüfen Sie, um welche Fahrt es sich handelte."

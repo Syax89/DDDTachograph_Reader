@@ -62,7 +62,15 @@ SCENARIOS = {
     "favourable_only": (_card(make_days(LEAD + cycle(540, 540) * 3 + duty(540) + [("UNKNOWN", 570)]
                                         + duty(240) + [("REST", 3000)])), None,
                         {r561.REASON_UNRECORDED, r561.REASON_FAVOURABLE_ONLY}),
-    "crew": (_card(make_days(LEAD + [("DRIVE", 300, True)])), None, {r561.REASON_CREW}),
+    # Two drivers for part of the period only: 9 h at the 30th hour, not within 24.
+    "crew": (_card(make_days(LEAD + [("WORK", 600), ("WORK", 660, True), ("REST", 540, True)])), None,
+             {r561.REASON_CREW}),
+    "crew_break": (_card(make_days(LEAD + [("DRIVE", 270, True), ("AVAILABLE", 45, True, "Second"),
+                                           ("DRIVE", 60, True)])), None, {r561.REASON_CREW_BREAK}),
+    # A fourth rest that is a reduced one for a single driver (10 h inside 24), not for a crew.
+    "crew_count": (_card(make_days(LEAD + cycle(540, 540) * 3 + [("WORK", 600), ("WORK", 240, True),
+                                   ("REST", 700, True)] + duty(240) + [("REST", 3000)])), None,
+                   {r561.REASON_CREW_COUNT}),
     "out_of_scope": (_card(make_days(OUT_DAY), [condition(18 * 60 + 30, OUT_END)]), None,
                      {r561.REASON_OUT_OF_SCOPE}),
     "crossing": (_card(make_days(FERRY), CROSSING), None, {r561.REASON_CROSSING}),

@@ -2720,8 +2720,8 @@ msgstr "Ενδεικτική ανάλυση μόνο των καταγεγραμ
 msgid "Two drivers (crew mode)."
 msgstr "Δύο οδηγοί (πολλαπλή επάνδρωση)."
 
-msgid "The 9 h daily rest within 30 h and breaks taken while the other driver drives are not assessed; in crew-mode periods, break, daily driving and daily rest results are “To be checked”."
-msgstr "Η περίοδος ημερήσιας ανάπαυσης 9 ωρών εντός 30 ωρών και τα διαλείμματα που λαμβάνονται ενώ οδηγεί ο άλλος οδηγός δεν αξιολογούνται· στις περιόδους πολλαπλής επάνδρωσης, τα αποτελέσματα για διάλειμμα, ημερήσια διάρκεια οδήγησης και περίοδο ημερήσιας ανάπαυσης είναι «Προς έλεγχο»."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Διαβάζεται μόνο η πολλαπλή επάνδρωση που καταγράφεται στην κάρτα. Δεν είναι γνωστό αν ο οδηγός βοηθούσε αυτόν που οδηγούσε και αν το όχημα κινούνταν, και οι χειροκίνητες καταχωρίσεις χωρίς την κάρτα δεν δείχνουν αν υπήρχε δεύτερος οδηγός: τα αποτελέσματα που εξαρτώνται από αυτά είναι «Προς έλεγχο»."
 
 msgid "Occasional passenger services."
 msgstr "Έκτακτες υπηρεσίες επιβατικών μεταφορών."
@@ -2926,6 +2926,12 @@ msgstr "άρθ. 8 παρ. 1 και 2"
 msgid "Art. 8(4)"
 msgstr "άρθ. 8 παρ. 4"
 
+msgid "Daily rest within 30 hours (two drivers)"
+msgstr "Ημερήσια ανάπαυση εντός 30 ωρών (δύο οδηγοί)"
+
+msgid "Art. 8(5)"
+msgstr "άρθ. 8 παρ. 5"
+
 msgid "Art. 8(6)"
 msgstr "άρθ. 8 παρ. 6"
 
@@ -2971,8 +2977,14 @@ msgstr "{duration} χωρίς καταγραφές (κάρτα μη τοποθε
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Το αποτέλεσμα εξαρτάται από το πώς ερμηνεύεται το διάστημα {duration} χωρίς καταγραφές: αν θεωρηθεί ανάπαυση, δίνει αυτό το αποτέλεσμα· αν θεωρηθεί άλλη δραστηριότητα, όχι. Τα δεδομένα της κάρτας δεν επιτρέπουν να κριθεί αυτό: ελέγξτε με άλλα αποδεικτικά στοιχεία."
 
-msgid "Driving with a second driver (crew mode) was recorded in this period. The rules for two drivers are not assessed by this program: check the result against them."
-msgstr "Σε αυτή την περίοδο καταγράφηκε οδήγηση με δεύτερο οδηγό (πολλαπλή επάνδρωση). Οι κανόνες για δύο οδηγούς δεν αξιολογούνται από αυτό το πρόγραμμα: ελέγξτε το αποτέλεσμα με βάση αυτούς τους κανόνες."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Η κάρτα δεν δείχνει αν υπήρχε δεύτερος οδηγός σε όλη αυτή την περίοδο: η πολλαπλή επάνδρωση καταγράφεται μόνο για μέρος της ή ένα μέρος καταχωρίστηκε χειροκίνητα χωρίς την κάρτα. Με δύο οδηγούς (εκτός της πρώτης ώρας) αρκεί ημερήσια ανάπαυση 9 ωρών εντός 30 ωρών. Ελέγξτε ποιος ήταν στο όχημα."
+
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Σε πολλαπλή επάνδρωση ο οδηγός μπορεί να κάνει το διάλειμμα, ή μέρος διαιρεμένου διαλείμματος, μέσα στο όχημα ενώ οδηγεί ο άλλος, αν δεν τον βοηθά. Η κάρτα δείχνει διαθεσιμότητα στην υποδοχή του συνοδηγού που μπορεί να είναι αυτό το διάλειμμα, αλλά όχι αν ο οδηγός βοηθούσε. Ελέγξτε τι έκανε ο οδηγός."
+
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Τουλάχιστον μία από τις αναπαύσεις που μετρώνται εδώ είναι μειωμένη ημερήσια ανάπαυση μόνο κατά τη μία ανάγνωση της κάρτας: η κάρτα δεν δείχνει αν υπήρχε δεύτερος οδηγός (οπότε επιτρέπονται 9 ώρες εντός 30 αντί 24 ωρών), ή η ανάπαυση ξεπερνά την 30ή ώρα. Γι' αυτό δεν διατυπώνεται παράβαση."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Καταγράφηκε οδήγηση εκτός του πεδίου εφαρμογής του κανονισμού (OUT). Δεν είναι χρόνος οδήγησης· δεν καταγράφεται αν λογίζεται ως άλλη εργασία ή ως ελεύθερος χρόνος. Ελέγξτε ποιο ήταν το ταξίδι."
