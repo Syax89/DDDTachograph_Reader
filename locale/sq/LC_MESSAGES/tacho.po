@@ -2821,8 +2821,8 @@ msgstr "Nënshkrimet u verifikuan"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Kontroll teknik, jo verifikim zyrtar; revokimi i certifikatave nuk kontrollohet."
 
-msgid "Reg. 561/2006"
-msgstr "Rregullorja 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Rregullorja 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Shkelje · {rule}"
@@ -2833,11 +2833,11 @@ msgstr "Për verifikim · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Rregullorja 561/2006 · shkelje"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Rregullorja 561/2006 + 165/2014 · shkelje"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Rregullorja 561/2006 · për verifikim"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Rregullorja 561/2006 + 165/2014 · për verifikim"
 
 msgid "{n} infringement"
 msgstr "{n} shkelje"
@@ -3205,8 +3205,8 @@ msgstr "Karta nuk përmban asnjë shtet të futur për fundin e kësaj periudhe 
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Karta nuk përmban asnjë shtet të futur për fillimin e kësaj periudhe ditore pune."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Shteti që duhet futur pas kalimit të një kufiri (neni 34, par. 7, i Rregullores (BE) nr. 165/2014, nga 2 shkurti 2022) nuk kontrollohet: një kartë nuk tregon kur u kalua një kufi, përveç nëse e ka regjistruar një tahograf inteligjent (versioni 2), dhe një tahograf i tillë e regjistron vetë kalimin."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Shteti që duhet futur pas kalimit të një kufiri (neni 34, par. 7, i Rregullores (BE) nr. 165/2014, nga 2 shkurti 2022) nuk kontrollohet: një kartë nuk tregon kur u kalua një kufi, përveç nëse e ka regjistruar një tahograf inteligjent (versioni 2), dhe një tahograf i tillë e regjistron vetë kalimin. Njësitë e automjetit të versionit 2 i regjistrojnë kalimet nga 21 gushti 2023 (Rregullorja (BE) 2021/1228), dhe këtë regjistrim mund ta përmbajnë vetëm kartat e versionit 2 (G2.2)."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Skedari është i prerë ose përmban një regjistrim vendi që nuk lexohet: mund të jetë ai i kësaj periudhe."

@@ -299,12 +299,12 @@ def counts(findings):
 
 # ── Texts ────────────────────────────────────────────────────────────────────
 def column_title():
-    return _("Reg. 561/2006")                                        # P5-1
+    return _("Reg. 561/2006 + 165/2014")                                        # P5-1
 
 
 def card_titles():
     """The captions of the two KPI cards (P5-6, P5-7)."""
-    return _("Reg. 561/2006 · infringements"), _("Reg. 561/2006 · to be checked")
+    return _("Reg. 561/2006 + 165/2014 · infringements"), _("Reg. 561/2006 + 165/2014 · to be checked")
 
 
 def notice():

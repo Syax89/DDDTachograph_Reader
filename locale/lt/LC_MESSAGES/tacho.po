@@ -2825,8 +2825,8 @@ msgstr "Parašai patikrinti"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Techninis patikrinimas, o ne oficiali patikra; sertifikatų atšaukimas netikrinamas."
 
-msgid "Reg. 561/2006"
-msgstr "Reglamentas 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Reglamentas 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Pažeidimas · {rule}"
@@ -2837,11 +2837,11 @@ msgstr "Reikia patikrinti · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Reglamentas 561/2006 · pažeidimai"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Reglamentas 561/2006 + 165/2014 · pažeidimai"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Reglamentas 561/2006 · reikia patikrinti"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Reglamentas 561/2006 + 165/2014 · reikia patikrinti"
 
 msgid "{n} infringement"
 msgstr "{n} pažeidimas"
@@ -3209,8 +3209,8 @@ msgstr "Kortelėje nėra įvestos šalies šio kasdienio darbo laikotarpio pabai
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Kortelėje nėra įvestos šalies šio kasdienio darbo laikotarpio pradžiai."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Šalis, kurią reikia įvesti kirtus sieną (Reglamento (ES) Nr. 165/2014 34 str. 7 d., nuo 2022 m. vasario 2 d.), netikrinama: kortelė nerodo, kada buvo kirsta siena, nebent tai užregistravo išmanusis tachografas (2 versija), o toks tachografas sienos kirtimą registruoja pats."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Šalis, kurią reikia įvesti kirtus sieną (Reglamento (ES) Nr. 165/2014 34 str. 7 d., nuo 2022 m. vasario 2 d.), netikrinama: kortelė nerodo, kada buvo kirsta siena, nebent tai užregistravo išmanusis tachografas (2 versija), o toks tachografas sienos kirtimą registruoja pats. 2 versijos transporto priemonės blokai sienos kirtimus registruoja nuo 2023 m. rugpjūčio 21 d. (Reglamentas (ES) 2021/1228), o šį įrašą gali turėti tik 2 versijos (G2.2) kortelės."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Failas yra nutrūkęs arba jame yra neperskaitomas vietos įrašas: tai gali būti šio laikotarpio įrašas."

@@ -2829,8 +2829,8 @@ msgstr "Firem ivverifikati"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Kontroll tekniku, mhux verifika uffiċjali; ir-revoka taċ-ċertifikati mhix iċċekkjata."
 
-msgid "Reg. 561/2006"
-msgstr "Reg. 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Reg. 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Ksur · {rule}"
@@ -2841,11 +2841,11 @@ msgstr "Għall-verifika · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Reg. 561/2006 · ksur"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Reg. 561/2006 + 165/2014 · ksur"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Reg. 561/2006 · għall-verifika"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Reg. 561/2006 + 165/2014 · għall-verifika"
 
 msgid "{n} infringement"
 msgstr "{n} ksur"
@@ -3213,8 +3213,8 @@ msgstr "Il-karta ma fiha l-ebda pajjiż imdaħħal għat-tmiem ta' dan il-perijo
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Il-karta ma fiha l-ebda pajjiż imdaħħal għall-bidu ta' dan il-perijodu ta' xogħol ta' kuljum."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Il-pajjiż li għandu jiddaħħal wara li tinqasam fruntiera (Art. 34(7) tar-Regolament (UE) Nru 165/2014, mit-2 ta' Frar 2022) ma jiġix iċċekkjat: karta ma turix meta nqasmet fruntiera sakemm ma rreġistrahx takografu intelliġenti (verżjoni 2), u takografu bħal dan jirreġistra l-qsim waħdu."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Il-pajjiż li għandu jiddaħħal wara li tinqasam fruntiera (Art. 34(7) tar-Regolament (UE) Nru 165/2014, mit-2 ta' Frar 2022) ma jiġix iċċekkjat: karta ma turix meta nqasmet fruntiera sakemm ma rreġistrahx takografu intelliġenti (verżjoni 2), u takografu bħal dan jirreġistra l-qsim waħdu. L-unitajiet tal-vettura tal-verżjoni 2 jirreġistraw il-qsim mill-21 ta' Awwissu 2023 (Regolament (UE) 2021/1228), u dak ir-rekord jistgħu jżommuh biss il-karti tal-verżjoni 2 (G2.2)."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Il-fajl huwa maqtugħ, jew fih rekord ta' post li ma jistax jinqara: jista' jkun dak ta' dan il-perijodu."

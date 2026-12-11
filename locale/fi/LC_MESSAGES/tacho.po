@@ -2821,8 +2821,8 @@ msgstr "Allekirjoitukset varmennettu"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Tekninen tarkistus, ei virallinen todentaminen; varmenteiden peruutusta ei tarkisteta."
 
-msgid "Reg. 561/2006"
-msgstr "Asetus 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Asetus 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Rikkomus · {rule}"
@@ -2833,11 +2833,11 @@ msgstr "Tarkistettava · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Asetus 561/2006 · rikkomukset"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Asetus 561/2006 + 165/2014 · rikkomukset"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Asetus 561/2006 · tarkistettavat"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Asetus 561/2006 + 165/2014 · tarkistettavat"
 
 msgid "{n} infringement"
 msgstr "{n} rikkomus"
@@ -3205,8 +3205,8 @@ msgstr "Kortilla ei ole syötettyä maata tämän vuorokautisen työjakson lopul
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Kortilla ei ole syötettyä maata tämän vuorokautisen työjakson alulle."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Rajanylityksen jälkeen syötettävää maata (asetuksen (EU) N:o 165/2014 34 art. 7 kohta, 2. helmikuuta 2022 alkaen) ei tarkisteta: kortti ei näytä, milloin raja ylitettiin, ellei älykäs ajopiirturi (versio 2) ole tallentanut sitä, ja sellainen ajopiirturi tallentaa ylityksen itse."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Rajanylityksen jälkeen syötettävää maata (asetuksen (EU) N:o 165/2014 34 art. 7 kohta, 2. helmikuuta 2022 alkaen) ei tarkisteta: kortti ei näytä, milloin raja ylitettiin, ellei älykäs ajopiirturi (versio 2) ole tallentanut sitä, ja sellainen ajopiirturi tallentaa ylityksen itse. Version 2 ajoneuvoyksiköt tallentavat rajanylitykset 21. elokuuta 2023 alkaen (asetus (EU) 2021/1228), ja merkintä voi olla vain version 2 korteilla (G2.2)."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Tiedosto on katkennut tai siinä on paikkamerkintä, jota ei voi lukea: se voi olla tämän jakson merkintä."

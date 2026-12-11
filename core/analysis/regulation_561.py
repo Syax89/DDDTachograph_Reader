@@ -368,8 +368,10 @@ NOT_MODELLED = (
     "Art. 34(7) of Regulation (EU) No 165/2014, the country entered after crossing "
     "a border (from 2 February 2022), is not checked: a card does not show when a "
     "border was crossed unless a smart tachograph (version 2) recorded it, and "
-    "such a tachograph records the crossing by itself. Only the countries at the "
-    "start and end of the daily working period are checked.",
+    "such a tachograph records the crossing by itself: the vehicle unit does so "
+    "from 21 August 2023 (Implementing Regulation (EU) 2021/1228), and only "
+    "version 2 (G2.2) cards can hold the record (EF 0x0528). Only the countries "
+    "at the start and end of the daily working period are checked.",
     "Vehicle-unit downloads: the timeline there belongs to a vehicle and its "
     "card slots, not to one driver, so they are not analysed.",
     "Art. 4(i) week: weeks run from Monday 00:00 to Sunday 24:00 in the time "

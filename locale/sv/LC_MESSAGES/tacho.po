@@ -2821,8 +2821,8 @@ msgstr "Signaturer verifierade"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Teknisk kontroll, inte en officiell verifiering; återkallelse av certifikat kontrolleras inte."
 
-msgid "Reg. 561/2006"
-msgstr "Förordn. 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Förordn. 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Överträdelse · {rule}"
@@ -2833,11 +2833,11 @@ msgstr "Ska kontrolleras · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Förordn. 561/2006 · överträdelser"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Förordn. 561/2006 + 165/2014 · överträdelser"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Förordn. 561/2006 · ska kontrolleras"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Förordn. 561/2006 + 165/2014 · ska kontrolleras"
 
 msgid "{n} infringement"
 msgstr "{n} överträdelse"
@@ -3205,8 +3205,8 @@ msgstr "Kortet innehåller inget angivet land för slutet av denna dagliga arbet
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Kortet innehåller inget angivet land för början av denna dagliga arbetsperiod."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Det land som ska anges efter en gränspassage (art. 34.7 i förordning (EU) nr 165/2014, från den 2 februari 2022) kontrolleras inte: ett kort visar inte när en gräns passerades, om inte en smart färdskrivare (version 2) har registrerat det, och en sådan färdskrivare registrerar själv passagen."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Det land som ska anges efter en gränspassage (art. 34.7 i förordning (EU) nr 165/2014, från den 2 februari 2022) kontrolleras inte: ett kort visar inte när en gräns passerades, om inte en smart färdskrivare (version 2) har registrerat det, och en sådan färdskrivare registrerar själv passagen. Fordonsenheter av version 2 registrerar gränspassager från den 21 augusti 2023 (förordning (EU) 2021/1228), och bara kort av version 2 (G2.2) kan innehålla den uppgiften."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Filen är avkortad eller innehåller en platsuppgift som inte kan läsas: det kan vara den för denna period."

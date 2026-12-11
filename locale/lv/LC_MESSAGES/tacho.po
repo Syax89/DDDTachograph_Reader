@@ -2825,8 +2825,8 @@ msgstr "Paraksti pārbaudīti"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Tehniska pārbaude, nevis oficiāla verifikācija; sertifikātu atsaukšana netiek pārbaudīta."
 
-msgid "Reg. 561/2006"
-msgstr "Regula 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Regula 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Pārkāpums · {rule}"
@@ -2837,11 +2837,11 @@ msgstr "Jāpārbauda · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Regula 561/2006 · pārkāpumi"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Regula 561/2006 + 165/2014 · pārkāpumi"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Regula 561/2006 · jāpārbauda"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Regula 561/2006 + 165/2014 · jāpārbauda"
 
 msgid "{n} infringement"
 msgstr "{n} pārkāpums"
@@ -3209,8 +3209,8 @@ msgstr "Kartē nav ievadītas valsts šī ikdienas darba laikposma beigām."
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Kartē nav ievadītas valsts šī ikdienas darba laikposma sākumam."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Valsts, kas jāievada pēc robežas šķērsošanas (Regulas (ES) Nr. 165/2014 34. panta 7. punkts, no 2022. gada 2. februāra), netiek pārbaudīta: karte nerāda, kad šķērsota robeža, ja vien to nav reģistrējis viedais tahogrāfs (2. versija), un šāds tahogrāfs šķērsošanu reģistrē pats."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Valsts, kas jāievada pēc robežas šķērsošanas (Regulas (ES) Nr. 165/2014 34. panta 7. punkts, no 2022. gada 2. februāra), netiek pārbaudīta: karte nerāda, kad šķērsota robeža, ja vien to nav reģistrējis viedais tahogrāfs (2. versija), un šāds tahogrāfs šķērsošanu reģistrē pats. 2. versijas transportlīdzekļa vienības šķērsojumus reģistrē no 2023. gada 21. augusta (Regula (ES) 2021/1228), un šo ierakstu var saturēt tikai 2. versijas (G2.2) kartes."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Fails ir nogriezts vai satur nenolasāmu vietas ierakstu: tas var būt šī laikposma ieraksts."

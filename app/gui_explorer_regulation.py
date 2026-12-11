@@ -2,7 +2,7 @@
 
 The Daily Activities dashboard of a driver card shows the results of
 :func:`core.analysis.regulation_561.analyse_result` — the analysis of the CLI
-and the exports — in a "Reg. 561/2006" column, two KPI cards and a panel under
+and the exports — in a "Reg. 561/2006 + 165/2014" column, two KPI cards and a panel under
 the table that explains the selected day's results. Two menus choose the
 transport type and the time zone the weeks are counted in (F05); the analysis
 then runs again on a worker thread. A vehicle-unit file gets one sentence

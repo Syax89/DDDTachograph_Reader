@@ -2821,8 +2821,8 @@ msgstr "Assinaturas verificadas"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Verificação técnica, não verificação oficial; revogação de certificados não verificada."
 
-msgid "Reg. 561/2006"
-msgstr "Reg. 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Reg. 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Infração · {rule}"
@@ -2833,11 +2833,11 @@ msgstr "A verificar · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Reg. 561/2006 · infrações"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Reg. 561/2006 + 165/2014 · infrações"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Reg. 561/2006 · a verificar"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Reg. 561/2006 + 165/2014 · a verificar"
 
 msgid "{n} infringement"
 msgstr "{n} infração"
@@ -3205,8 +3205,8 @@ msgstr "O cartão não contém nenhum país introduzido para o fim deste períod
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "O cartão não contém nenhum país introduzido para o início deste período de trabalho diário."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "O país a introduzir após a passagem de uma fronteira (art. 34.º, n.º 7, do Regulamento (UE) n.º 165/2014, a partir de 2 de fevereiro de 2022) não é verificado: um cartão não mostra quando uma fronteira foi passada, salvo se um tacógrafo inteligente (versão 2) o tiver registado, e esse tacógrafo regista a passagem por si."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "O país a introduzir após a passagem de uma fronteira (art. 34.º, n.º 7, do Regulamento (UE) n.º 165/2014, a partir de 2 de fevereiro de 2022) não é verificado: um cartão não mostra quando uma fronteira foi passada, salvo se um tacógrafo inteligente (versão 2) o tiver registado, e esse tacógrafo regista a passagem por si. As unidades do veículo da versão 2 registam as passagens a partir de 21 de agosto de 2023 (Regulamento (UE) 2021/1228), e só os cartões da versão 2 (G2.2) podem conter esse registo."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "O ficheiro está truncado ou contém um registo de local ilegível: pode ser o deste período."

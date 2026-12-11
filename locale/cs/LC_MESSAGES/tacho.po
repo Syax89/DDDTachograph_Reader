@@ -2825,8 +2825,8 @@ msgstr "Podpisy ověřeny"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Technická kontrola, nikoli úřední ověření; zneplatnění certifikátů se nekontroluje."
 
-msgid "Reg. 561/2006"
-msgstr "Nařízení 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Nařízení 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Porušení · {rule}"
@@ -2837,11 +2837,11 @@ msgstr "K ověření · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Nařízení 561/2006 · porušení"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Nařízení 561/2006 + 165/2014 · porušení"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Nařízení 561/2006 · k ověření"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Nařízení 561/2006 + 165/2014 · k ověření"
 
 msgid "{n} infringement"
 msgstr "{n} porušení"
@@ -3209,8 +3209,8 @@ msgstr "Karta neobsahuje zadanou zemi pro konec této denní pracovní doby."
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Karta neobsahuje zadanou zemi pro začátek této denní pracovní doby."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Země, která se zadává po překročení hranice (čl. 34 odst. 7 nařízení (EU) č. 165/2014, od 2. února 2022), se nekontroluje: karta neukazuje, kdy byla hranice překročena, pokud to nezaznamenal inteligentní tachograf (verze 2), a takový tachograf zaznamenává překročení sám."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Země, která se zadává po překročení hranice (čl. 34 odst. 7 nařízení (EU) č. 165/2014, od 2. února 2022), se nekontroluje: karta neukazuje, kdy byla hranice překročena, pokud to nezaznamenal inteligentní tachograf (verze 2), a takový tachograf zaznamenává překročení sám. Palubní jednotky verze 2 zaznamenávají překročení od 21. srpna 2023 (nařízení (EU) 2021/1228) a tento záznam mohou obsahovat jen karty verze 2 (G2.2)."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Soubor je useknutý nebo obsahuje nečitelný záznam místa: může jít o záznam tohoto období."

@@ -44,9 +44,9 @@
 
 ---
 
-## No "Reg. 561/2006" Column in Daily Activities
+## No "Reg. 561/2006 + 165/2014" Column in Daily Activities
 
-**Symptom**: The Daily Activities table of a file has no *Reg. 561/2006* column, no results cards and no explanation panel.
+**Symptom**: The Daily Activities table of a file has no *Reg. 561/2006 + 165/2014* column, no results cards and no explanation panel.
 
 **Explanation**: The driving and rest times are analysed only for **driver-card** downloads. For a vehicle-unit download the table says so ("Driving and rest times are analysed only for driver-card downloads."): a vehicle unit records per vehicle and card slot, not per driver. A card file with no dated activity has nothing to analyse either. A column that shows only "—" means the analysis ran and found nothing, which is not a statement that the driver complied: see *What is not assessed ›*.
 

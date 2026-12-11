@@ -201,7 +201,9 @@ def not_assessed_items():
          _("The country to be entered after crossing a border (art. 34(7) of Regulation "
            "(EU) No 165/2014, from 2 February 2022) is not checked: a card does not show "
            "when a border was crossed unless a smart tachograph (version 2) recorded it, "
-           "and such a tachograph records the crossing by itself.")),
+           "and such a tachograph records the crossing by itself. Version 2 vehicle "
+           "units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), "
+           "and only version 2 cards (G2.2) can hold that record.")),
         (_("Travel to take charge of a vehicle."),
          _("Time spent travelling to or from a vehicle that is not at home or at "
            "the operating centre is not assessed.")),

@@ -210,8 +210,11 @@ of the start or end of the period (the hour is this program's choice). It is an
   holds are not listed one by one, one result per side says how many they are;
 - a place record cannot be read, or the end entered at withdrawal may have been
   replaced (a smart tachograph keeps it only provisionally);
-- from 15 June 2019 the card does not show which tachograph was used, so a smart
-  one may have recorded the position by itself;
+- from 15 June 2019, when Annex IC starts to apply (art. 6 of Implementing
+  Regulation [(EU) 2016/799](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0799),
+  as replaced by [(EU) 2018/502](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0502)),
+  the card does not show which tachograph was used, so a smart one may have
+  recorded the position by itself;
 - no driving is recorded in the period, or out-of-scope driving is.
 
 No result at all is given for a period for which the card shows an automatically
@@ -221,7 +224,9 @@ G1 and G2 data is judged once. Without place records on the card the two rules
 are not assessed. The country to be entered after **crossing a border** (from
 2 February 2022) is not checked (listed under *Not modelled*): without a smart
 tachograph version 2 the card does not show the crossing, and such a tachograph
-records it by itself.
+records it by itself (the vehicle unit from 21 August 2023, Implementing
+Regulation [(EU) 2021/1228](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1228);
+on a card only version 2, G2.2, cards can hold the record, EF 0x0528).
 
 When more than 56 days in a row have no day record (two downloads far apart, or
 a wrong date in the file), the middle of that gap is left out: the report has a

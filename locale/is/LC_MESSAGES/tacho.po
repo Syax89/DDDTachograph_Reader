@@ -2821,8 +2821,8 @@ msgstr "Undirskriftir staðfestar"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Tæknileg athugun, ekki opinber sannprófun; afturköllun skírteina er ekki athuguð."
 
-msgid "Reg. 561/2006"
-msgstr "Rg. 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Rg. 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Brot · {rule}"
@@ -2833,11 +2833,11 @@ msgstr "Þarf að athuga · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Rg. 561/2006 · brot"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Rg. 561/2006 + 165/2014 · brot"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Rg. 561/2006 · þarf að athuga"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Rg. 561/2006 + 165/2014 · þarf að athuga"
 
 msgid "{n} infringement"
 msgstr "{n} brot"
@@ -3205,8 +3205,8 @@ msgstr "Kortið inniheldur ekkert innfært land fyrir lok þessa daglega vinnut�
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Kortið inniheldur ekkert innfært land fyrir upphaf þessa daglega vinnutímabils."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Landið sem færa á inn eftir að farið er yfir landamæri (7. mgr. 34. gr. reglugerðar (ESB) nr. 165/2014, frá 2. febrúar 2022) er ekki athugað: kort sýnir ekki hvenær farið var yfir landamæri nema snjallökuriti (útgáfa 2) hafi skráð það, og slíkur ökuriti skráir yfirferðina sjálfur."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Landið sem færa á inn eftir að farið er yfir landamæri (7. mgr. 34. gr. reglugerðar (ESB) nr. 165/2014, frá 2. febrúar 2022) er ekki athugað: kort sýnir ekki hvenær farið var yfir landamæri nema snjallökuriti (útgáfa 2) hafi skráð það, og slíkur ökuriti skráir yfirferðina sjálfur. Ökutækiseiningar af útgáfu 2 skrá yfirferðir frá 21. ágúst 2023 (reglugerð (ESB) 2021/1228) og aðeins kort af útgáfu 2 (G2.2) geta geymt þá færslu."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Skráin er stytt eða inniheldur staðarfærslu sem ekki er hægt að lesa: það kann að vera færslan fyrir þetta tímabil."

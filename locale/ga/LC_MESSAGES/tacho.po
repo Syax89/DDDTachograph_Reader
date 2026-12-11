@@ -2833,8 +2833,8 @@ msgstr "Fíoraíodh na sínithe"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Seiceáil theicniúil, ní fíorú oifigiúil; ní sheiceáiltear cúlghairm teastas."
 
-msgid "Reg. 561/2006"
-msgstr "Rial. 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Rial. 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Sárú · {rule}"
@@ -2845,11 +2845,11 @@ msgstr "Le seiceáil · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Rial. 561/2006 · sáruithe"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Rial. 561/2006 + 165/2014 · sáruithe"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Rial. 561/2006 · le seiceáil"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Rial. 561/2006 + 165/2014 · le seiceáil"
 
 msgid "{n} infringement"
 msgstr "{n} sárú"
@@ -3217,8 +3217,8 @@ msgstr "Níl aon tír iontráilte ar an gcárta do dheireadh na tréimhse oibre 
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Níl aon tír iontráilte ar an gcárta do thús na tréimhse oibre laethúla seo."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Ní sheiceáiltear an tír atá le hiontráil tar éis teorainn a thrasnú (Airt. 34(7) de Rialachán (AE) Uimh. 165/2014, ón 2 Feabhra 2022): ní thaispeánann cárta cathain a trasnaíodh teorainn mura ndearna tacagraf cliste (leagan 2) é a thaifeadadh, agus taifeadann tacagraf den sórt sin an trasnú uaidh féin."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Ní sheiceáiltear an tír atá le hiontráil tar éis teorainn a thrasnú (Airt. 34(7) de Rialachán (AE) Uimh. 165/2014, ón 2 Feabhra 2022): ní thaispeánann cárta cathain a trasnaíodh teorainn mura ndearna tacagraf cliste (leagan 2) é a thaifeadadh, agus taifeadann tacagraf den sórt sin an trasnú uaidh féin. Taifeadann aonaid feithicle leagan 2 trasnuithe ón 21 Lúnasa 2023 (Rialachán (AE) 2021/1228), agus is ar chártaí leagan 2 (G2.2) amháin is féidir an taifead sin a bheith."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Tá an comhad giorraithe, nó tá taifead áite ann nach féidir a léamh: d'fhéadfadh gurb é taifead na tréimhse seo é."

@@ -2825,8 +2825,8 @@ msgstr "Потписи проверени"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Техничка провера, а не службена; опозив сертификата се не проверава."
 
-msgid "Reg. 561/2006"
-msgstr "Уредба 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Уредба 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Прекршај · {rule}"
@@ -2837,11 +2837,11 @@ msgstr "За проверу · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Уредба 561/2006 · прекршаји"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Уредба 561/2006 + 165/2014 · прекршаји"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Уредба 561/2006 · за проверу"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Уредба 561/2006 + 165/2014 · за проверу"
 
 msgid "{n} infringement"
 msgstr "{n} прекршај"
@@ -3209,8 +3209,8 @@ msgstr "Картица не садржи унету државу за крај �
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Картица не садржи унету државу за почетак овог дневног радног периода."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Држава коју треба унети после преласка границе (чл. 34 ст. 7 Уредбе (ЕУ) бр. 165/2014, од 2. фебруара 2022.) не проверава се: картица не показује када је граница пређена, осим ако је то забележио паметни тахограф (верзија 2), а такав тахограф сам бележи прелазак."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Држава коју треба унети после преласка границе (чл. 34 ст. 7 Уредбе (ЕУ) бр. 165/2014, од 2. фебруара 2022.) не проверава се: картица не показује када је граница пређена, осим ако је то забележио паметни тахограф (верзија 2), а такав тахограф сам бележи прелазак. Јединице возила верзије 2 бележе преласке од 21. августа 2023. (Уредба (ЕУ) 2021/1228), а тај запис могу садржати само картице верзије 2 (G2.2)."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Датотека је прекинута или садржи запис места који се не може прочитати: то може бити запис овог периода."

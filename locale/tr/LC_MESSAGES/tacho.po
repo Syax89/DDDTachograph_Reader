@@ -2821,8 +2821,8 @@ msgstr "İmzalar doğrulandı"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Teknik kontrol, resmî doğrulama değildir; sertifika iptali kontrol edilmez."
 
-msgid "Reg. 561/2006"
-msgstr "561/2006 sayılı Tüzük"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "561/2006 + 165/2014 sayılı Tüzük"
 
 msgid "Infringement · {rule}"
 msgstr "İhlal · {rule}"
@@ -2833,11 +2833,11 @@ msgstr "Kontrol edilmeli · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "561/2006 sayılı Tüzük · ihlaller"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "561/2006 + 165/2014 sayılı Tüzük · ihlaller"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "561/2006 sayılı Tüzük · kontrol edilmeli"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "561/2006 + 165/2014 sayılı Tüzük · kontrol edilmeli"
 
 msgid "{n} infringement"
 msgstr "{n} ihlal"
@@ -3205,8 +3205,8 @@ msgstr "Kartta bu günlük çalışma süresinin sonu için girilmiş ülke yok.
 msgid "The card holds no country entered for the start of this daily working period."
 msgstr "Kartta bu günlük çalışma süresinin başlangıcı için girilmiş ülke yok."
 
-msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself."
-msgstr "Sınır geçildikten sonra girilmesi gereken ülke (165/2014 sayılı (AB) Tüzüğü md. 34/7, 2 Şubat 2022'den itibaren) denetlenmez: bir akıllı takograf (sürüm 2) kaydetmediyse kart sınırın ne zaman geçildiğini göstermez ve böyle bir takograf geçişi kendisi kaydeder."
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Sınır geçildikten sonra girilmesi gereken ülke (165/2014 sayılı (AB) Tüzüğü md. 34/7, 2 Şubat 2022'den itibaren) denetlenmez: bir akıllı takograf (sürüm 2) kaydetmediyse kart sınırın ne zaman geçildiğini göstermez ve böyle bir takograf geçişi kendisi kaydeder. Sürüm 2 araç üniteleri sınır geçişlerini 21 Ağustos 2023'ten itibaren kaydeder (2021/1228 sayılı (AB) Tüzüğü) ve bu kaydı yalnızca sürüm 2 (G2.2) kartlar içerebilir."
 
 msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
 msgstr "Dosya yarıda kesilmiş veya okunamayan bir yer kaydı içeriyor: bu, o sürenin kaydı olabilir."

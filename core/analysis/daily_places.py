@@ -34,7 +34,9 @@ _DAY = 86400
 
 #: Art. 48: art. 34 applies from 2 March 2015.
 APPLIES_FROM = int(datetime(2015, 3, 2, tzinfo=timezone.utc).timestamp())
-#: Annex IC applies from 15 June 2019: no smart tachograph in service before it.
+#: Annex IC applies from 15 June 2019 (art. 6 of Implementing Regulation (EU)
+#: 2016/799, as replaced by Implementing Regulation (EU) 2018/502). Reading it as
+#: "no smart tachograph in service before that day" is this program's inference.
 SMART_FROM = int(datetime(2019, 6, 15, tzinfo=timezone.utc).timestamp())
 #: A stretch without activity this long separates two daily working periods.
 PERIOD_BREAK_S = 9 * _HOUR
