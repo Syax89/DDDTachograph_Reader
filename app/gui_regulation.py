@@ -536,20 +536,21 @@ def _cause(code, finding):
                  "The card data cannot decide this: check with other evidence.").format(
             duration=gap)
     if code == r561.REASON_CREW:                                         # W3
-        return _("Driving with a second driver (crew mode) was recorded for part of this "
-                 "period only. If two drivers covered the whole period (the first hour "
-                 "apart), a daily rest of 9 h within 30 h is enough. The card does not show "
-                 "whether they did: check who was in the vehicle.")
+        return _("The card does not show whether there was a second driver for the whole "
+                 "of this period: crew mode was recorded for part of it only, or part of "
+                 "it was entered by hand without the card. With two drivers (the first "
+                 "hour apart), a daily rest of 9 h within 30 h is enough. Check who was "
+                 "in the vehicle.")
     if code == r561.REASON_CREW_BREAK:                                   # W12
-        return _("In crew mode a driver may take the 45 min break in the vehicle while the "
-                 "other one drives, if not helping them. The card shows availability in the "
-                 "co-driver slot that may be that break, but not whether the driver was "
-                 "helping. Check what the driver did.")
+        return _("In crew mode a driver may take the break, or a part of a split break, "
+                 "in the vehicle while the other one drives, if not helping them. The "
+                 "card shows availability in the co-driver slot that may be that break, "
+                 "but not whether the driver was helping. Check what the driver did.")
     if code == r561.REASON_CREW_COUNT:                                   # W13
-        return _("At least one of these reduced daily rests was taken in a period with two "
-                 "drivers (crew mode), where a rest of 9 h within 30 h is the rule. The "
-                 "Regulation does not clearly say whether such a rest counts as a reduced "
-                 "one, so no infringement is claimed.")
+        return _("At least one of the rests counted here is a reduced daily rest on one "
+                 "reading of the card only: the card does not show whether there was a "
+                 "second driver, which allows 9 h within 30 h instead of 24 h, or the "
+                 "rest runs past the 30th hour. So no infringement is claimed.")
     if code == r561.REASON_OUT_OF_SCOPE:                                 # W4
         return _("Driving outside the scope of the Regulation (OUT) was recorded. It is "
                  "not driving time; whether it counts as other work or as free time is "

@@ -846,7 +846,7 @@ def test_a_core_cause_without_a_window_text_shows_the_core_text(monkeypatch):
     """A code the core names but the window does not: the core's text for it."""
     monkeypatch.setitem(reg.r561.REASONS, "new_core_code", "Core text of the new cause.")
     body = reg.panel_body(_to_check("crew", "new_core_code"))
-    assert body[0].startswith("Driving with a second driver")
+    assert body[0].startswith("The card does not show whether there was a second driver")
     assert body[1] == "Core text of the new cause."
 
 

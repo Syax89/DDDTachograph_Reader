@@ -2724,8 +2724,8 @@ msgstr "Оквирна анализа искључиво забележених 
 msgid "Two drivers (crew mode)."
 msgstr "Два возача (режим посаде)."
 
-msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
-msgstr "Чита се само режим посаде забележен на картици. Није познато да ли је возач помагао ономе ко вози, да ли се возило кретало и да ли се одмор од 9 ч у посади рачуна као скраћени: резултати који од тога зависе су „За проверу“."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Чита се само режим посаде забележен на картици. Није познато да ли је возач помагао ономе ко вози и да ли се возило кретало, а ручни уноси направљени без картице не показују да ли је био други возач: резултати који од тога зависе су „За проверу“."
 
 msgid "Occasional passenger services."
 msgstr "Повремени превоз путника."
@@ -2981,14 +2981,14 @@ msgstr "Период без записа: {duration} (картица није б
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Резултат зависи од тога како се тумачи период без записа ({duration}): ако се сматра одмором, даје овај резултат; ако се сматра другом активношћу, не даје. На основу података са картице то није могуће утврдити: проверите другим доказима."
 
-msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
-msgstr "Вожња с другим возачем (режим посаде) забележена је само за део овог периода. Ако су два возача покрила цео период (осим првог сата), довољан је дневни одмор од 9 ч у оквиру 30 ч. Картица не показује да ли је тако било: проверите ко је био у возилу."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Картица не показује да ли је током целог овог периода био други возач: режим посаде забележен је само за његов део или је део унет ручно без картице. С два возача (осим првог сата) довољан је дневни одмор од 9 ч у оквиру 30 ч. Проверите ко је био у возилу."
 
-msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
-msgstr "У режиму посаде возач може да искористи паузу од 45 мин у возилу док други вози, ако му не помаже. Картица показује расположивост у отвору сувозача која може бити та пауза, али не и да ли је возач помагао. Проверите шта је возач радио."
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "У режиму посаде возач може да искористи паузу, или део подељене паузе, у возилу док други вози, ако му не помаже. Картица показује расположивост у отвору сувозача која може бити та пауза, али не и да ли је возач помагао. Проверите шта је возач радио."
 
-msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
-msgstr "Најмање један од ових скраћених дневних одмора искоришћен је у периоду с два возача (режим посаде), у којем је правило одмор од 9 ч у оквиру 30 ч. Уредба не каже јасно да ли се такав одмор рачуна као скраћени, па се прекршај не тврди."
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Најмање један од овде урачунатих одмора је скраћени дневни одмор само према једном читању картице: картица не показује да ли је био други возач (тада је дозвољено 9 ч у оквиру 30 ч уместо 24 ч) или одмор прелази 30. сат. Зато се прекршај не тврди."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Забележена је вожња ван обима примене Уредбе (OUT). То није време вожње; картица не бележи да ли се рачуна као други рад или као слободно време. Проверите о каквој вожњи се радило."

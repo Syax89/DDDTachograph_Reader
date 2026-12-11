@@ -165,15 +165,19 @@ was rest, it is indeterminate. That includes the weekly rests of two consecutive
 weeks: unrecorded time that, read as two weekly rests with a short activity
 between them, would meet art. 8(6) and 8(9) makes the result indeterminate, not
 an infringement. Two drivers (multi-manning, art. 4(o)) are read from the crew
-status of the card. Where it covers the whole daily driving period (the first hour
-apart; a change of seats of up to 10 minutes without driving does not count against
-it, a choice of this program), a daily rest of 9 h within 30 h is enough (art. 8(5)).
-A period recorded only partly in crew mode is indeterminate, unless it fails the 30 h
-too: then it is an infringement. In the co-driver slot, 45 minutes of availability
-(with any rest next to it) may be the break taken in the moving vehicle (art. 7): the
-card does not say whether the driver was helping, so that result is indeterminate. So
-is a fourth reduced daily rest that depends on a rest taken in crew mode. Driving
-limits are the same for one driver and two. Art. 12 departures and exemptions are not
+status of the card. Where it covers the whole daily driving period, from one hour
+after its first driving, a daily rest of 9 h within 30 h is enough (art. 8(5)),
+and a rest of 9 h to under 11 h taken that way is a reduced daily rest (art. 8(4)),
+also when it ends after the 24th hour. Any time without crew status after the
+first hour counts, a change of seats or of card included. Entries made by hand
+without the card do not say whether there was a second driver. A period recorded
+only partly in crew mode is indeterminate, unless it fails the 30 h too: then it
+is an infringement. In the co-driver slot, availability (with any rest next to it)
+may be the break, or a part of a split break, taken in the vehicle (art. 7): the
+card does not say whether the driver was helping, so a break or driving-time
+result that only this could clear is indeterminate. So is a fourth reduced daily
+rest that is one on one reading of the card only. Driving limits are the same for
+one driver and two. Art. 12 departures and exemptions are not
 modelled, and a closed rest under 45 h that
 makes up a reduced weekly rest no longer counts as a weekly rest (the report lists
 the rule under *Not modelled*).

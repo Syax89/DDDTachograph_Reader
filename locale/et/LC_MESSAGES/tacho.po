@@ -2720,8 +2720,8 @@ msgstr "Üksnes sõidumeerikusse salvestatud andmete indikatiivne analüüs; see
 msgid "Two drivers (crew mode)."
 msgstr "Kaks juhti (mitme juhiga vedu)."
 
-msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
-msgstr "Loetakse ainult kaardile salvestatud mitme juhiga vedu. Ei ole teada, kas juht aitas sõidukit juhtinud juhti, kas sõiduk liikus ja kas 9 h puhkeperiood meeskonnas loetakse lühendatuks: sellest sõltuvad tulemused on „Kontrollida“."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Loetakse ainult kaardile salvestatud mitme juhiga vedu. Ei ole teada, kas juht aitas sõidukit juhtinud juhti ja kas sõiduk liikus, ning ilma kaardita käsitsi tehtud sissekanded ei näita, kas oli teine juht: sellest sõltuvad tulemused on „Kontrollida“."
 
 msgid "Occasional passenger services."
 msgstr "Reisijate juhuvedu."
@@ -2977,14 +2977,14 @@ msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või pä
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Tulemus sõltub sellest, kuidas tõlgendada salvestisteta ajavahemikku ({duration}): puhkusena tõlgendatuna annab see selle tulemuse, muu tegevusena tõlgendatuna mitte. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega."
 
-msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
-msgstr "Sõit teise juhiga (mitme juhiga vedu) on salvestatud ainult osale sellest ajavahemikust. Kui kaks juhti olid kohal kogu ajavahemiku (peale esimese tunni), piisab 9 h ööpäevasest puhkeperioodist 30 h jooksul. Kaart ei näita, kas see oli nii: kontrollige, kes oli sõidukis."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Kaart ei näita, kas teine juht oli kohal kogu selle ajavahemiku: mitme juhiga vedu on salvestatud ainult osale sellest või osa sisestati käsitsi ilma kaardita. Kahe juhiga (peale esimese tunni) piisab 9 h ööpäevasest puhkeperioodist 30 h jooksul. Kontrollige, kes oli sõidukis."
 
-msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
-msgstr "Mitme juhiga veo korral võib juht 45 min vaheaja võtta sõidukis, kui teine juht sõidab, kui ta teda ei aita. Kaart näitab teise juhi pesas valmisolekuaega, mis võib olla see vaheaeg, kuid mitte seda, kas juht aitas. Kontrollige, mida juht tegi."
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Mitme juhiga veo korral võib juht vaheaja või osa jagatud vaheajast võtta sõidukis, kui teine juht sõidab, kui ta teda ei aita. Kaart näitab teise juhi pesas valmisolekuaega, mis võib olla see vaheaeg, kuid mitte seda, kas juht aitas. Kontrollige, mida juht tegi."
 
-msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
-msgstr "Vähemalt üks neist lühendatud ööpäevastest puhkeperioodidest võeti kahe juhiga ajavahemikul (mitme juhiga vedu), kus reegel on 9 h puhkust 30 h jooksul. Määrus ei ütle selgelt, kas selline puhkus loetakse lühendatuks, seetõttu rikkumist ei väideta."
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Vähemalt üks siin loetud puhkeperioodidest on lühendatud ööpäevane puhkeperiood ainult kaardi ühe tõlgenduse järgi: kaart ei näita, kas oli teine juht (siis on 24 h asemel lubatud 9 h 30 h jooksul), või ulatub puhkus üle 30. tunni. Seetõttu rikkumist ei väideta."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Salvestatud on sõit väljaspool määruse reguleerimisala (OUT). See ei ole sõiduaeg; kas seda arvestatakse muu tööna või vaba ajana, ei salvestata. Kontrollige, mis sõiduga oli tegemist."

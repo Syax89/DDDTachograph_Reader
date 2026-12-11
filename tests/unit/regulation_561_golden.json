@@ -4,7 +4,7 @@
    {
     "article": "Art. 8(1)-(2)",
     "end": "2024-01-02T06:00Z",
-    "explanation": "No daily rest of at least 9h within the 24 hours after the previous rest ended; the longest rest inside that window is 3h00. Crew (multi-manning) status was recorded for part of this daily driving period only. If it was multi-manning (a second driver throughout, the first hour apart, art. 4(o)), a daily rest of 9 h within 30 h is enough (art. 8(5)); the card does not show that it was or was not. Indicative only; not a legal determination.",
+    "explanation": "No daily rest of at least 9h within the 24 hours after the previous rest ended; the longest rest inside that window is 3h00. The card does not show whether there was a second driver for the whole of this daily driving period: crew (multi-manning) status was recorded for part of it only, or part of it was entered by hand without the card. With a second driver (optional in the first hour, art. 4(o)) a daily rest of 9 h within 30 h is enough (art. 8(5)). Indicative only; not a legal determination.",
     "indicative": true,
     "limit": 540,
     "measured": 180,
@@ -112,7 +112,7 @@
    {
     "article": "Art. 7",
     "end": "2024-01-01T12:15Z",
-    "explanation": "5h30 of driving without a qualifying break (45 min, or 15 min then 30 min); limit 4h30. A multi-manned driver may take the 45 min break in the vehicle driven by the other driver, if not assisting (art. 7 fourth paragraph). The card shows availability in the co-driver slot that may be that break; it does not record whether the driver was assisting. Indicative only; not a legal determination.",
+    "explanation": "5h30 of driving without a qualifying break (45 min, or 15 min then 30 min); limit 4h30. A multi-manned driver may take the break, or a part of a split break, in the vehicle driven by the other driver, if not assisting (art. 7). The card shows availability in the co-driver slot that may be that break; it does not record whether the driver was assisting. Indicative only; not a legal determination.",
     "indicative": true,
     "limit": 270,
     "measured": 330,
@@ -219,13 +219,13 @@
   "findings": [
    {
     "article": "Art. 8(4)",
-    "end": "2024-01-04T09:00Z",
-    "explanation": "Reduced daily rest (9h00 inside its 24-hour window) is number 4 since the last weekly rest; at most 3 are allowed. At least one of the reduced daily rests counted here was taken in a period with crew (multi-manning) status, where a rest of 9 h within 30 h is the rule (art. 8(5)). Whether it then counts as a reduced daily rest of art. 8(4) is not settled, so no infringement is claimed. Indicative only; not a legal determination.",
+    "end": "2024-01-04T15:55Z",
+    "explanation": "Reduced daily rest (10h00 inside its 24-hour window) is number 4 since the last weekly rest; at most 3 are allowed. At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which decides between the 24-hour window (art. 8(2)) and the 30 hours (art. 8(5)), or the rest runs past the 30th hour. So no infringement is claimed. Indicative only; not a legal determination.",
     "indicative": true,
     "limit": 3,
     "measured": 4,
     "rule": "reduced_daily_rest_count",
-    "start": "2024-01-04T00:00Z",
+    "start": "2024-01-04T04:15Z",
     "status": "indeterminate",
     "title": "Reduced daily rests between weekly rests",
     "unit": "count",
@@ -248,7 +248,7 @@
    "by_rule": {
     "break_after_driving": {
      "article": "Art. 7",
-     "assessed": 9,
+     "assessed": 7,
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"

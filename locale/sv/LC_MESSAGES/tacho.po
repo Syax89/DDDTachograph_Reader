@@ -2720,8 +2720,8 @@ msgstr "Vägledande analys av enbart registrerade färdskrivardata; inte ett rä
 msgid "Two drivers (crew mode)."
 msgstr "Två förare (multibemanning)."
 
-msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
-msgstr "Endast den multibemanning som registrerats på kortet läses. Det är okänt om föraren hjälpte den som körde, om fordonet var i rörelse och om en vila på 9 h i en besättning räknas som reducerad: resultat som beror på detta är ”Ska kontrolleras”."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Endast den multibemanning som registrerats på kortet läses. Det är okänt om föraren hjälpte den som körde och om fordonet var i rörelse, och manuella inmatningar utan kortet visar inte om det fanns en andra förare: resultat som beror på detta är ”Ska kontrolleras”."
 
 msgid "Occasional passenger services."
 msgstr "Tillfällig persontrafik."
@@ -2977,14 +2977,14 @@ msgstr "{duration} utan registreringar (kortet inte isatt, eller dagar saknas). 
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Resultatet beror på hur {duration} utan registreringar tolkas: tolkade som vila ger de detta resultat; tolkade som annan aktivitet gör de det inte. Kortets data kan inte avgöra detta: kontrollera med andra underlag."
 
-msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
-msgstr "Körning med en andra förare (multibemanning) är registrerad bara för en del av denna period. Om två förare täckte hela perioden (bortsett från den första timmen) räcker en dygnsvila på 9 h inom 30 h. Kortet visar inte om det var så: kontrollera vem som var i fordonet."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Kortet visar inte om det fanns en andra förare under hela denna period: multibemanning är registrerad bara för en del av den, eller en del har matats in manuellt utan kortet. Med två förare (bortsett från den första timmen) räcker en dygnsvila på 9 h inom 30 h. Kontrollera vem som var i fordonet."
 
-msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
-msgstr "Vid multibemanning får en förare ta rasten på 45 min i fordonet medan den andra kör, om föraren inte hjälper till. Kortet visar tillgänglighet i medförarens kortplats som kan vara den rasten, men inte om föraren hjälpte till. Kontrollera vad föraren gjorde."
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Vid multibemanning får en förare ta rasten, eller en del av en uppdelad rast, i fordonet medan den andra kör, om föraren inte hjälper till. Kortet visar tillgänglighet i medförarens kortplats som kan vara den rasten, men inte om föraren hjälpte till. Kontrollera vad föraren gjorde."
 
-msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
-msgstr "Minst en av dessa reducerade dygnsvilor togs under en period med två förare (multibemanning), där regeln är vila på 9 h inom 30 h. Förordningen säger inte klart om en sådan vila räknas som reducerad, så ingen överträdelse påstås."
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Minst en av vilorna som räknas här är en reducerad dygnsvila bara enligt den ena tolkningen av kortet: kortet visar inte om det fanns en andra förare (då tillåts 9 h inom 30 h i stället för 24 h), eller så sträcker sig vilan förbi den 30:e timmen. Därför påstås ingen överträdelse."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Körning utanför förordningens tillämpningsområde (OUT) har registrerats. Det är inte körtid; kortet registrerar inte om det räknas som annat arbete eller som fritid. Kontrollera vad det var för resa."

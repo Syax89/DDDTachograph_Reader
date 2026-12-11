@@ -2720,8 +2720,8 @@ msgstr "Yalnızca kaydedilmiş takograf verilerinin gösterge niteliğinde anali
 msgid "Two drivers (crew mode)."
 msgstr "İki sürücü (ekip modu)."
 
-msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
-msgstr "Yalnızca karta kaydedilen ekip modu okunur. Sürücünün araç kullanana yardım edip etmediği, aracın hareket halinde olup olmadığı ve ekipteki 9 saatlik dinlenmenin kısaltılmış sayılıp sayılmadığı bilinmez: bunlara bağlı sonuçlar “Kontrol edilmeli” durumundadır."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Yalnızca karta kaydedilen ekip modu okunur. Sürücünün araç kullanana yardım edip etmediği ve aracın hareket halinde olup olmadığı bilinmez; kart olmadan elle yapılan girişler de ikinci bir sürücü olup olmadığını göstermez: bunlara bağlı sonuçlar “Kontrol edilmeli” durumundadır."
 
 msgid "Occasional passenger services."
 msgstr "Arızi yolcu taşıma hizmetleri."
@@ -2977,14 +2977,14 @@ msgstr "Kayıt bulunmayan süre: {duration} (kart takılı değildi veya günler
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Sonuç, kayıt bulunmayan sürenin ({duration}) nasıl yorumlandığına bağlıdır: dinlenme olarak yorumlanırsa bu sonuç çıkar, başka bir faaliyet olarak yorumlanırsa çıkmaz. Kart verileri bunu belirleyemez: başka kanıtlarla kontrol edin."
 
-msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
-msgstr "İkinci sürücüyle sürüş (ekip modu) bu dönemin yalnızca bir bölümü için kayıtlı. İki sürücü tüm dönemi (ilk saat dışında) kapsadıysa, 30 saat içinde 9 saatlik günlük dinlenme yeterlidir. Kart bunun böyle olup olmadığını göstermez: araçta kimin olduğunu kontrol edin."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Kart, bu dönemin tamamında ikinci bir sürücü olup olmadığını göstermiyor: ekip modu yalnızca bir bölümü için kayıtlı veya bir bölümü kart olmadan elle girilmiş. İki sürücüyle (ilk saat dışında) 30 saat içinde 9 saatlik günlük dinlenme yeterlidir. Araçta kimin olduğunu kontrol edin."
 
-msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
-msgstr "Ekip modunda sürücü, yardım etmiyorsa, diğeri araç kullanırken 45 dakikalık molayı araçta yapabilir. Kart, ikinci sürücü yuvasında bu mola olabilecek hazır bekleme gösteriyor, ancak sürücünün yardım edip etmediğini göstermiyor. Sürücünün ne yaptığını kontrol edin."
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Ekip modunda sürücü, yardım etmiyorsa, diğeri araç kullanırken molayı veya bölünmüş molanın bir parçasını araçta yapabilir. Kart, ikinci sürücü yuvasında bu mola olabilecek hazır bekleme gösteriyor, ancak sürücünün yardım edip etmediğini göstermiyor. Sürücünün ne yaptığını kontrol edin."
 
-msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
-msgstr "Bu kısaltılmış günlük dinlenmelerden en az biri iki sürücülü bir dönemde (ekip modu) yapıldı; bu dönemde kural, 30 saat içinde 9 saatlik dinlenmedir. Tüzük böyle bir dinlenmenin kısaltılmış sayılıp sayılmadığını açıkça söylemediğinden ihlal ileri sürülmez."
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Burada sayılan dinlenmelerden en az biri yalnızca kartın bir okumasına göre kısaltılmış günlük dinlenmedir: kart ikinci bir sürücü olup olmadığını göstermiyor (bu durumda 24 saat yerine 30 saat içinde 9 saat yeterlidir) ya da dinlenme 30. saati aşıyor. Bu nedenle ihlal ileri sürülmez."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Tüzüğün kapsamı dışında sürüş (OUT) kaydedilmiş. Bu, sürüş süresi değildir; başka iş mi yoksa serbest zaman mı sayılacağı kaydedilmez. Yolculuğun ne olduğunu kontrol edin."

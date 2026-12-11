@@ -2724,8 +2724,8 @@ msgstr "Арыенціровачны аналіз толькі запісаны�
 msgid "Two drivers (crew mode)."
 msgstr "Два кіроўцы (рэжым экіпажа)."
 
-msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
-msgstr "Улічваецца толькі рэжым экіпажа, запісаны на картцы. Ці дапамагаў вадзіцель таму, хто кіраваў, ці рухаўся транспартны сродак і ці лічыцца адпачынак 9 г у экіпажы скарочаным, невядома: вынікі, якія ад гэтага залежаць, — «Патрабуе праверкі»."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Улічваецца толькі рэжым экіпажа, запісаны на картцы. Ці дапамагаў вадзіцель таму, хто кіраваў, і ці рухаўся транспартны сродак, невядома, а ўведзеныя ўручную без карткі запісы не паказваюць, ці быў другі кіроўца: вынікі, якія ад гэтага залежаць, — «Патрабуе праверкі»."
 
 msgid "Occasional passenger services."
 msgstr "Нерэгулярныя пасажырскія перавозкі."
@@ -2981,14 +2981,14 @@ msgstr "{duration} без запісаў (картка не ўстаўлена �
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Вынік залежыць ад таго, як трактаваць {duration} без запісаў: калі лічыць іх адпачынкам, атрымліваецца гэты вынік; калі іншай дзейнасцю, то не. Даныя карткі не дазваляюць гэта вырашыць: праверце па іншых доказах."
 
-msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
-msgstr "Кіраванне з другім кіроўцам (рэжым экіпажа) запісана толькі для часткі гэтага перыяду. Калі ўвесь перыяд (акрамя першай гадзіны) ехалі два кіроўцы, дастаткова штодзённага адпачынку 9 г на працягу 30 г. Картка не паказвае, ці так гэта было: праверце, хто быў у транспартным сродку."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Картка не паказвае, ці быў другі кіроўца на працягу ўсяго гэтага перыяду: рэжым экіпажа запісаны толькі для яго часткі або частка ўведзена ўручную без карткі. З двума кіроўцамі (акрамя першай гадзіны) дастаткова штодзённага адпачынку 9 г на працягу 30 г. Праверце, хто быў у транспартным сродку."
 
-msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
-msgstr "У рэжыме экіпажа кіроўца можа выкарыстаць перапынак 45 хв у транспартным сродку, пакуль кіруе другі, калі не дапамагае яму. Картка паказвае гатоўнасць у слоце другога кіроўцы, якая можа быць гэтым перапынкам, але не паказвае, ці дапамагаў кіроўца. Праверце, што рабіў кіроўца."
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "У рэжыме экіпажа кіроўца можа выкарыстаць перапынак (або частку падзеленага перапынку) у транспартным сродку, пакуль кіруе другі, калі не дапамагае яму. Картка паказвае гатоўнасць у слоце другога кіроўцы, якая можа быць гэтым перапынкам, але не паказвае, ці дапамагаў кіроўца. Праверце, што рабіў кіроўца."
 
-msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
-msgstr "Прынамсі адзін з гэтых скарочаных штодзённых адпачынкаў выкарыстаны ў перыяд з двума кіроўцамі (рэжым экіпажа), калі дзейнічае правіла: адпачынак 9 г на працягу 30 г. Рэгламент не кажа ясна, ці лічыцца такі адпачынак скарочаным, таму парушэнне не сцвярджаецца."
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Прынамсі адзін з улічаных тут адпачынкаў з'яўляецца скарочаным штодзённым адпачынкам толькі пры адным прачытанні карткі: картка не паказвае, ці быў другі кіроўца (тады замест 24 г дапускаецца 9 г на працягу 30 г), або адпачынак выходзіць за 30-ю гадзіну. Таму парушэнне не сцвярджаецца."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Запісана кіраванне па-за сферай дзеяння Рэгламенту (OUT). Гэта не час кіравання; ці залічваецца яно як іншая праца або як вольны час, не запісваецца. Праверце, што гэта была за паездка."

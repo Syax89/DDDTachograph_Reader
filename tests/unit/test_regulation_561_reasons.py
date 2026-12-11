@@ -67,8 +67,10 @@ SCENARIOS = {
              {r561.REASON_CREW}),
     "crew_break": (_card(make_days(LEAD + [("DRIVE", 270, True), ("AVAILABLE", 45, True, "Second"),
                                            ("DRIVE", 60, True)])), None, {r561.REASON_CREW_BREAK}),
-    "crew_count": (_card(make_days(LEAD + [(*block, True) for block in cycle(540, 540) * 4 + duty(240)
-                                           + [("REST", 3000)]])), None, {r561.REASON_CREW_COUNT}),
+    # A fourth rest that is a reduced one for a single driver (10 h inside 24), not for a crew.
+    "crew_count": (_card(make_days(LEAD + cycle(540, 540) * 3 + [("WORK", 600), ("WORK", 240, True),
+                                   ("REST", 700, True)] + duty(240) + [("REST", 3000)])), None,
+                   {r561.REASON_CREW_COUNT}),
     "out_of_scope": (_card(make_days(OUT_DAY), [condition(18 * 60 + 30, OUT_END)]), None,
                      {r561.REASON_OUT_OF_SCOPE}),
     "crossing": (_card(make_days(FERRY), CROSSING), None, {r561.REASON_CROSSING}),

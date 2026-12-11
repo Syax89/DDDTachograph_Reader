@@ -2720,8 +2720,8 @@ msgstr "Indicatieve analyse van uitsluitend de geregistreerde tachograafgegevens
 msgid "Two drivers (crew mode)."
 msgstr "Twee bestuurders (meervoudige bemanning)."
 
-msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
-msgstr "Alleen de meervoudige bemanning die op de kaart is geregistreerd, wordt gelezen. Niet bekend is of de bestuurder de rijdende collega hielp, of het voertuig reed en of een rust van 9 u in een bemanning als verkort telt: resultaten die daarvan afhangen zijn “Te controleren”."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Alleen de meervoudige bemanning die op de kaart is geregistreerd, wordt gelezen. Niet bekend is of de bestuurder de rijdende collega hielp en of het voertuig reed, en handmatige invoer zonder de kaart toont niet of er een tweede bestuurder was: resultaten die daarvan afhangen zijn “Te controleren”."
 
 msgid "Occasional passenger services."
 msgstr "Ongeregeld personenvervoer."
@@ -2977,14 +2977,14 @@ msgstr "{duration} zonder registraties (kaart niet ingevoerd, of ontbrekende dag
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Het resultaat hangt af van hoe {duration} zonder registraties worden gelezen: gelezen als rust geven ze dit resultaat, gelezen als andere activiteit niet. De kaartgegevens kunnen dit niet beslissen: controleer met ander bewijs."
 
-msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
-msgstr "Rijden met een tweede bestuurder (meervoudige bemanning) is slechts voor een deel van deze periode geregistreerd. Als twee bestuurders de hele periode dekten (behalve het eerste uur), is een dagelijkse rusttijd van 9 u binnen 30 u genoeg. De kaart toont niet of dat zo was: controleer wie in het voertuig zat."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "De kaart toont niet of er gedurende deze hele periode een tweede bestuurder was: meervoudige bemanning is slechts voor een deel geregistreerd, of een deel is handmatig zonder de kaart ingevoerd. Met twee bestuurders (behalve het eerste uur) is een dagelijkse rusttijd van 9 u binnen 30 u genoeg. Controleer wie in het voertuig zat."
 
-msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
-msgstr "Bij meervoudige bemanning mag een bestuurder de onderbreking van 45 min in het voertuig nemen terwijl de ander rijdt, als hij niet helpt. De kaart toont beschikbaarheid in de sleuf van de bijrijder die deze onderbreking kan zijn, maar niet of de bestuurder hielp. Controleer wat de bestuurder deed."
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Bij meervoudige bemanning mag een bestuurder de onderbreking, of een deel van een gesplitste onderbreking, in het voertuig nemen terwijl de ander rijdt, als hij niet helpt. De kaart toont beschikbaarheid in de sleuf van de bijrijder die deze onderbreking kan zijn, maar niet of de bestuurder hielp. Controleer wat de bestuurder deed."
 
-msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
-msgstr "Ten minste één van deze verkorte dagelijkse rusttijden is genomen in een periode met twee bestuurders (meervoudige bemanning), waarin rust van 9 u binnen 30 u de regel is. De verordening zegt niet duidelijk of zo'n rust als verkort telt, dus er wordt geen overtreding gesteld."
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Ten minste één van de hier getelde rusttijden is alleen volgens één lezing van de kaart een verkorte dagelijkse rusttijd: de kaart toont niet of er een tweede bestuurder was (dan mag 9 u binnen 30 u in plaats van 24 u), of de rust loopt door na het 30e uur. Daarom wordt geen overtreding gesteld."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Er is rijden buiten het toepassingsgebied van de Verordening (OUT) geregistreerd. Dat is geen rijtijd; of het als andere werkzaamheden of als vrije tijd telt, wordt niet geregistreerd. Controleer wat voor rit het was."

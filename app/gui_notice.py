@@ -169,9 +169,9 @@ def not_assessed_items():
     return (
         (_("Two drivers (crew mode)."),
          _("Only the crew mode recorded on the card is read. Whether the driver helped "
-           "the one driving, whether the vehicle was moving, and whether a 9 h rest in "
-           "a crew counts as a reduced one are not known: results that depend on them "
-           "are “To be checked”.")),
+           "the one driving and whether the vehicle was moving are not known, and "
+           "entries made by hand without the card do not show whether there was a second "
+           "driver: results that depend on this are “To be checked”.")),
         (_("Occasional passenger services."),
          _("The break split into two breaks of at least 15 min each (45 min in "
            "total), the daily rest within 25 h and the weekly rest postponed up to "

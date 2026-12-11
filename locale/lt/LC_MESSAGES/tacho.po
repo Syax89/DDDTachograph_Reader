@@ -2724,8 +2724,8 @@ msgstr "Tik užregistruotų tachografo duomenų orientacinė analizė; tai nėra
 msgid "Two drivers (crew mode)."
 msgstr "Du vairuotojai (darbas su porininkais)."
 
-msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving, whether the vehicle was moving, and whether a 9 h rest in a crew counts as a reduced one are not known: results that depend on them are “To be checked”."
-msgstr "Skaitomas tik kortelėje įrašytas darbas su porininkais. Nežinoma, ar vairuotojas padėjo vairuojančiajam, ar transporto priemonė judėjo ir ar 9 val. poilsis įguloje laikomas sutrumpintu: nuo to priklausantys rezultatai yra „Reikia patikrinti“."
+msgid "Only the crew mode recorded on the card is read. Whether the driver helped the one driving and whether the vehicle was moving are not known, and entries made by hand without the card do not show whether there was a second driver: results that depend on this are “To be checked”."
+msgstr "Skaitomas tik kortelėje įrašytas darbas su porininkais. Nežinoma, ar vairuotojas padėjo vairuojančiajam ir ar transporto priemonė judėjo, o rankiniu būdu be kortelės padaryti įrašai neparodo, ar buvo antras vairuotojas: nuo to priklausantys rezultatai yra „Reikia patikrinti“."
 
 msgid "Occasional passenger services."
 msgstr "Vienkartinės keleivių vežimo paslaugos."
@@ -2981,14 +2981,14 @@ msgstr "{duration} be įrašų (kortelė neįdėta arba trūksta dienų). Jei va
 msgid "The result depends on how {duration} without records are read: read as rest, they give this result; read as other activity, they do not. The card data cannot decide this: check with other evidence."
 msgstr "Rezultatas priklauso nuo to, kaip vertinamas {duration} laikotarpis be įrašų: laikant jį poilsiu, gaunamas šis rezultatas; laikant kita veikla – ne. Kortelės duomenimis to nustatyti negalima: patikrinkite kitais įrodymais."
 
-msgid "Driving with a second driver (crew mode) was recorded for part of this period only. If two drivers covered the whole period (the first hour apart), a daily rest of 9 h within 30 h is enough. The card does not show whether they did: check who was in the vehicle."
-msgstr "Vairavimas su antruoju vairuotoju (darbas su porininkais) įrašytas tik daliai šio laikotarpio. Jei visą laikotarpį (išskyrus pirmą valandą) buvo du vairuotojai, užtenka 9 val. kasdienio poilsio per 30 val. Kortelė neparodo, ar taip buvo: patikrinkite, kas buvo transporto priemonėje."
+msgid "The card does not show whether there was a second driver for the whole of this period: crew mode was recorded for part of it only, or part of it was entered by hand without the card. With two drivers (the first hour apart), a daily rest of 9 h within 30 h is enough. Check who was in the vehicle."
+msgstr "Kortelė neparodo, ar visą šį laikotarpį buvo antras vairuotojas: darbas su porininkais įrašytas tik daliai jo arba dalis įvesta rankiniu būdu be kortelės. Su dviem vairuotojais (išskyrus pirmą valandą) užtenka 9 val. kasdienio poilsio per 30 val. Patikrinkite, kas buvo transporto priemonėje."
 
-msgid "In crew mode a driver may take the 45 min break in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
-msgstr "Dirbant su porininkais vairuotojas gali daryti 45 min pertrauką transporto priemonėje, kol vairuoja kitas, jei jam nepadeda. Kortelė rodo budėjimo laiką antrojo vairuotojo lizde, kuris gali būti ši pertrauka, bet ne tai, ar vairuotojas padėjo. Patikrinkite, ką vairuotojas darė."
+msgid "In crew mode a driver may take the break, or a part of a split break, in the vehicle while the other one drives, if not helping them. The card shows availability in the co-driver slot that may be that break, but not whether the driver was helping. Check what the driver did."
+msgstr "Dirbant su porininkais vairuotojas gali daryti pertrauką arba dalį skaidomos pertraukos transporto priemonėje, kol vairuoja kitas, jei jam nepadeda. Kortelė rodo budėjimo laiką antrojo vairuotojo lizde, kuris gali būti ši pertrauka, bet ne tai, ar vairuotojas padėjo. Patikrinkite, ką vairuotojas darė."
 
-msgid "At least one of these reduced daily rests was taken in a period with two drivers (crew mode), where a rest of 9 h within 30 h is the rule. The Regulation does not clearly say whether such a rest counts as a reduced one, so no infringement is claimed."
-msgstr "Bent vienas iš šių sutrumpintų kasdienio poilsio laikotarpių buvo laikotarpiu su dviem vairuotojais (darbas su porininkais), kai taikoma taisyklė: 9 val. poilsis per 30 val. Reglamente aiškiai nepasakyta, ar toks poilsis laikomas sutrumpintu, todėl pažeidimas neteigiamas."
+msgid "At least one of the rests counted here is a reduced daily rest on one reading of the card only: the card does not show whether there was a second driver, which allows 9 h within 30 h instead of 24 h, or the rest runs past the 30th hour. So no infringement is claimed."
+msgstr "Bent vienas iš čia skaičiuojamų poilsio laikotarpių yra sutrumpintas kasdienis poilsis tik pagal vieną kortelės aiškinimą: kortelė neparodo, ar buvo antras vairuotojas (tada vietoj 24 val. leidžiama 9 val. per 30 val.), arba poilsis tęsiasi po 30-osios valandos. Todėl pažeidimas neteigiamas."
 
 msgid "Driving outside the scope of the Regulation (OUT) was recorded. It is not driving time; whether it counts as other work or as free time is not recorded. Check what the trip was."
 msgstr "Užregistruotas vairavimas, kuriam Reglamentas netaikomas (OUT). Tai nėra vairavimo laikas; neužregistruota, ar jis laikomas kitu darbu, ar laisvu laiku. Patikrinkite, kokia tai buvo kelionė."
