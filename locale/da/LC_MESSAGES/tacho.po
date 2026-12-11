@@ -3219,3 +3219,24 @@ msgstr "land ved arbejdsdagens slutning"
 
 msgid "country at start of work day"
 msgstr "land ved arbejdsdagens start"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "En manuel indtastning dækker kun en del af den tid, kortet var ude af kontrolapparatet: {duration} er ikke dækket. Kortet viser ikke, hvad føreren gjorde i den tid: den læses hverken som hvile eller som pause. Kontrollér med andre beviser (for eksempel førerens forklaring)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "art. 34, stk. 3, forordn. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Kort fjernet, ingen manuel indtastning"
+
+msgid "Card out, time not entered."
+msgstr "Kort fjernet, tid ikke indtastet."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Kortet var ude af kontrolapparatet i {duration}, og ingen manuel indtastning dækker den tid. Kortet viser ikke, hvad føreren gjorde: den læses hverken som hvile eller som pause. Kontrollér med andre beviser (for eksempel førerens forklaring)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Når kortet var ude af kontrolapparatet, og en manuel indtastning ikke dækker tiden eller kun dækker en del af den (art. 34, stk. 3, forordn. (EU) nr. 165/2014, fra 2. marts 2015), melder programmet hullet som „Skal kontrolleres“, aldrig som en overtrædelse. Det læser det hverken som hvile eller som pause og anvender ingen tolerance. Fjernelser, føreren havde ret til at foretage, kørsel uden kort og data fra køretøjsenheden vurderes ikke."
+
+msgid "card out, no manual entry"
+msgstr "kort fjernet, ingen manuel indtastning"

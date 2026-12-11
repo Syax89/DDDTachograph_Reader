@@ -3223,3 +3223,24 @@ msgstr "šalis darbo dienos pabaigoje"
 
 msgid "country at start of work day"
 msgstr "šalis darbo dienos pradžioje"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Rankinis įrašas apima tik dalį laiko, kai kortelė buvo ne tachografe: {duration} neapima. Kortelė nerodo, ką vairuotojas tuo metu veikė: tai neskaitoma nei poilsiu, nei pertrauka. Patikrinkite kitais įrodymais (pavyzdžiui, vairuotojo paaiškinimu)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "Regl. 165/2014 34 str. 3 d."
+
+msgid "Card out, no manual entry"
+msgstr "Kortelė ištraukta, rankinio įrašo nėra"
+
+msgid "Card out, time not entered."
+msgstr "Kortelė ištraukta, laikas neįvestas."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Kortelė buvo ne tachografe {duration}, ir joks rankinis įrašas šio laiko neapima. Kortelė nerodo, ką vairuotojas veikė: tai neskaitoma nei poilsiu, nei pertrauka. Patikrinkite kitais įrodymais (pavyzdžiui, vairuotojo paaiškinimu)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Kai kortelė buvo ne tachografe, o rankinis įrašas to laiko neapima arba apima tik iš dalies (Reglamento (ES) Nr. 165/2014 34 straipsnio 3 dalis, nuo 2015 m. kovo 2 d.), programa spragą praneša kaip „Reikia patikrinti“, niekada kaip pažeidimo. Ji neskaito jos nei poilsiu, nei pertrauka ir netaiko jokios tolerancijos. Ištraukimai, kuriuos vairuotojas turėjo teisę atlikti, vairavimas be kortelės ir transporto priemonės įrenginio duomenys nevertinami."
+
+msgid "card out, no manual entry"
+msgstr "kortelė ištraukta, rankinio įrašo nėra"

@@ -3219,3 +3219,24 @@ msgstr "maa työpäivän lopussa"
 
 msgid "country at start of work day"
 msgstr "maa työpäivän alussa"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Manuaalinen merkintä kattaa vain osan siitä ajasta, jonka kortti oli ajopiirturin ulkopuolella: {duration} ei ole katettu. Kortti ei näytä, mitä kuljettaja teki sinä aikana: sitä ei lueta lepoajaksi eikä tauoksi. Tarkista muilla todisteilla (esimerkiksi kuljettajan kertomuksella)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "asetuksen 165/2014 34 art. 3 kohta"
+
+msgid "Card out, no manual entry"
+msgstr "Kortti poistettu, ei manuaalista merkintää"
+
+msgid "Card out, time not entered."
+msgstr "Kortti poistettu, aikaa ei merkitty."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Kortti oli ajopiirturin ulkopuolella {duration}, eikä mikään manuaalinen merkintä kata tuota aikaa. Kortti ei näytä, mitä kuljettaja teki: sitä ei lueta lepoajaksi eikä tauoksi. Tarkista muilla todisteilla (esimerkiksi kuljettajan kertomuksella)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Kun kortti oli ajopiirturin ulkopuolella eikä manuaalinen merkintä kata aikaa tai kattaa sitä vain osittain (asetuksen (EU) N:o 165/2014 34 artiklan 3 kohta, 2. maaliskuuta 2015 alkaen), ohjelma ilmoittaa aukon tilassa ”Tarkistettava”, ei koskaan rikkomuksena. Se ei lue aukkoa lepoajaksi eikä tauoksi eikä sovella mitään toleranssia. Poistoja, joihin kuljettajalla oli oikeus, ajoa ilman korttia ja ajoneuvolaitteen tietoja ei arvioida."
+
+msgid "card out, no manual entry"
+msgstr "kortti poistettu, ei manuaalista merkintää"

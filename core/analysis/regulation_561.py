@@ -178,6 +178,14 @@ rules (:data:`PLACE_RULES`) are decided by :mod:`core.analysis.daily_places`
 from the card's place records, not from the two readings above: an infringement
 only when the card proves the entry is missing, indeterminate otherwise.
 
+Time away from the vehicle
+--------------------------
+Another check of the same Regulation, art. 34(3), is judged by
+:mod:`core.analysis.card_gaps` (:data:`RULE_CARD_GAP`): the card proves only a
+*gap*, the time between a withdrawal and the next insertion that no manual entry
+covers. It is never an infringement, always indeterminate ("to be checked"), and
+is never read as rest or break.
+
 :data:`NOT_MODELLED` lists every provision left out.
 """
 
@@ -191,7 +199,7 @@ from math import prod
 from typing import Iterable, NamedTuple
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from core.analysis import daily_places
+from core.analysis import card_gaps, daily_places
 from core.utils.activity_stats import UNKNOWN_ACTIVITY, day_segments, parse_time, recorded_until_seconds
 
 REGULATION = "Regulation (EC) No 561/2006"
@@ -302,6 +310,8 @@ RULE_REST_COMPENSATION = "weekly_rest_compensation"
 #: Reg. (EU) No 165/2014 art. 34(7), judged by :mod:`core.analysis.daily_places`.
 RULE_PLACE_START = "place_start_country"
 RULE_PLACE_END = "place_end_country"
+#: Reg. (EU) No 165/2014 art. 34(3), judged by :mod:`core.analysis.card_gaps`.
+RULE_CARD_GAP = "card_gap_not_entered"
 
 #: ``rule id -> (article, short title)``, in report order.
 RULES = {
@@ -317,6 +327,7 @@ RULES = {
     RULE_REST_COMPENSATION: ("Art. 8(6b)-(7)", "Compensation of a reduced weekly rest"),
     RULE_PLACE_START: ("Art. 34(7) Reg. 165/2014", "Country at start of work day"),
     RULE_PLACE_END: ("Art. 34(7) Reg. 165/2014", "Country at end of work day"),
+    RULE_CARD_GAP: ("Art. 34(3) Reg. 165/2014", "Card out, no manual entry"),
 }
 #: Rules reported only when the file holds place records.
 PLACE_RULES = (RULE_PLACE_START, RULE_PLACE_END)
@@ -380,6 +391,14 @@ NOT_MODELLED = (
     "not know which one a check uses: results near the start or end of a week "
     "may differ. The tachograph's own calculations use UTC weeks (Annex IC of "
     "Regulation (EU) 2016/799).",
+    "Art. 34(3) of Regulation (EU) No 165/2014, time away from the vehicle "
+    "entered by hand: the card proves only a gap, the time between a withdrawal "
+    "and the next insertion that no manual entry covers, and what the driver did "
+    "in it is not on the card. Such a gap is reported as to be checked, never as "
+    "an infringement and never as rest or break; no tolerance is applied. A "
+    "withdrawal the driver was authorised to make (art. 34(1)) is not on the "
+    "card. Only a gap whose withdrawal and next insertion are both on the card, "
+    "and which does not reach into a stretch left out of the analysis, is judged.",
     "Seriousness of infringements (Regulation (EU) 2016/403) and penalties: "
     "findings are not classified and no penalty is indicated.",
 )
@@ -419,6 +438,8 @@ class Timeline(NamedTuple):
     co_driver: tuple[tuple[int, int], ...] = ()
     #: Work and availability entered by hand (card out): crew status not recorded either way.
     manual: tuple[tuple[int, int], ...] = ()
+    #: ``(start_s, end_s, state)`` of the card over the whole timeline, the states of :mod:`core.analysis.card_gaps`.
+    card_states: tuple[tuple[int, int, str], ...] = ()
 
 
 class _Run(NamedTuple):
@@ -771,6 +792,7 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
     manual: list[tuple[int, int]] = []
     card_out: list[tuple[int, int]] = []
     long_gaps: list[tuple[int, int]] = []
+    states: list[tuple[int, int, str]] = []
     missing = 0
     previous_end = t0
     t1 = t0
@@ -781,6 +803,9 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
             missing += (base - previous_end) // _DAY
             segments.append((previous_end, base, UNKNOWN))
             card_out.append((previous_end, base))
+            # No record of a day after a withdrawal: the card stayed out, nothing entered.
+            after_out = states and states[-1][2] in (card_gaps.UNKNOWN, card_gaps.KNOWN)
+            states.append((previous_end, base, card_gaps.UNKNOWN if after_out else card_gaps.NO_DATA))
             if base - previous_end > LONG_GAP_DAYS * _DAY:
                 long_gaps.append((previous_end, base))
         # One driver, one timeline: the slot only says where the card sat.
@@ -802,6 +827,14 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
                 if kind in (WORK, AVAILABLE):
                     manual.append((base + start, base + end))
             segments.append((base + start, base + end, kind))
+            # Card out: ``c`` = 1 is a manual entry (KNOWN), ``c`` = 0 is UNKNOWN (Annex IC §2.1).
+            if start not in out_at:
+                state = card_gaps.NO_DATA                  # the 00:00 status the record lacks
+            elif out_at[start]:
+                state = card_gaps.KNOWN if crew_at.get(start) else card_gaps.UNKNOWN
+            else:
+                state = card_gaps.IN
+            states.append((base + start, base + end, state))
             # Without the card the crew bit says "entered by hand", not "two drivers".
             if kind != UNKNOWN and crew_at.get(start) and not out_at.get(start):
                 crew.append((base + start, base + end))
@@ -813,13 +846,15 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
     segments = [(s, min(e, t1), k) for s, e, k in segments if s < t1]
     if t1 <= t0:
         return None
+    states = [(s, min(e, t1), k) for s, e, k in states if s < t1]
     out_of_scope, crossings = condition_intervals(conditions, t0, t1, generation, _merge_intervals(card_out))
     return Timeline(start=t0, end=t1, segments=tuple(_merge(segments)),
                     crew=tuple(_merge_intervals((s, min(e, t1)) for s, e in crew if s < t1)),
                     days=len(ordered), missing_days=missing,
                     out_of_scope=out_of_scope, crossings=crossings, long_gaps=tuple(long_gaps),
                     co_driver=tuple(_merge_intervals((s, min(e, t1)) for s, e in co_driver if s < t1)),
-                    manual=tuple(_merge_intervals((s, min(e, t1)) for s, e in manual if s < t1)))
+                    manual=tuple(_merge_intervals((s, min(e, t1)) for s, e in manual if s < t1)),
+                    card_states=card_gaps.merge(states))
 
 
 def _clip(items, lo, hi):
@@ -2533,6 +2568,10 @@ _WHY_PLACE_CROSSING = (
     "A ferry/train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain.")
 _WHY_PLACE_OVERWRITTEN = (
     "A smart tachograph keeps the country entered at a card withdrawal only provisionally: the next end of a work day may have replaced it.")
+_WHY_GAP_NONE = (
+    "The card shows no manual entry for this time, so it does not show what the driver did: it is never read as rest or as a break.")
+_WHY_GAP_PARTIAL = (
+    "A manual entry covers only part of this time: the card does not show what the driver did in the rest of it, and that is never read as rest or as a break.")
 
 #: The causes of :mod:`core.analysis.daily_places` -> English text.
 _PLACE_WHY = {
@@ -2572,6 +2611,8 @@ REASON_PLACE_NO_DRIVING = "place_no_driving"
 REASON_PLACE_OUT = "place_out_of_scope"
 REASON_PLACE_OVERWRITTEN = "place_overwritten"
 REASON_PLACE_CROSSING = "place_crossing"
+REASON_GAP_NONE = "gap_not_entered"
+REASON_GAP_PARTIAL = "gap_partly_entered"
 
 #: ``cause code -> English text`` the explanation carries for it.
 REASONS = {
@@ -2597,6 +2638,8 @@ REASONS = {
     REASON_PLACE_OUT: _WHY_PLACE_OUT,
     REASON_PLACE_OVERWRITTEN: _WHY_PLACE_OVERWRITTEN,
     REASON_PLACE_CROSSING: _WHY_PLACE_CROSSING,
+    REASON_GAP_NONE: _WHY_GAP_NONE,
+    REASON_GAP_PARTIAL: _WHY_GAP_PARTIAL,
 }
 
 
@@ -2733,6 +2776,29 @@ def _place_findings(timeline, downloads):
     return findings, judged
 
 
+def _gap_findings(timeline):
+    """The findings of art. 34(3) Reg. 165/2014, and the gaps judged.
+
+    Every one is indeterminate: the card proves a gap, never an infringement.
+    """
+    gaps, judged = card_gaps.judge(timeline.card_states, timeline.long_gaps)
+    findings = []
+    for gap in gaps:
+        minutes = gap.unknown // 60
+        total = (gap.end - gap.start) // 60
+        if gap.coverage == card_gaps.COVERAGE_PARTIAL:
+            detail = (f"The card was out for {format_minutes(total)} between a withdrawal and the next "
+                      f"insertion; {format_minutes(minutes)} of it are not covered by a manual entry.")
+            why = _WHY_GAP_PARTIAL
+        else:
+            detail = (f"The card was out for {format_minutes(total)} between a withdrawal and the next "
+                      f"insertion; no manual entry covers it.")
+            why = _WHY_GAP_NONE
+        raw = _Raw(RULE_CARD_GAP, gap.start, gap.end, minutes, 0, "minutes", detail)
+        findings.append(_finding(raw, STATUS_INDETERMINATE, why, timeline))
+    return findings, judged
+
+
 # ── Public API ───────────────────────────────────────────────────────────────
 def _report(status, message, **extra):
     report = {
@@ -2789,12 +2855,15 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None, week
         for rule, count in counts.items():
             assessed[rule] = assessed.get(rule, 0) + count
     downloads = [d for d in places or () if d]
+    found, judged = _gap_findings(timeline)
+    findings += found
+    assessed[RULE_CARD_GAP] = judged
     if downloads:
         found, judged = _place_findings(timeline, downloads)
         findings += found
-        order = list(RULES)
-        findings.sort(key=lambda f: (f["start"], order.index(f["rule"]), f["end"]))
         assessed.update(dict.fromkeys(PLACE_RULES, judged))
+    order = list(RULES)
+    findings.sort(key=lambda f: (f["start"], order.index(f["rule"]), f["end"]))
     by_rule = {}
     for rule, (article, title) in RULES.items():
         if rule in PLACE_RULES and not downloads:

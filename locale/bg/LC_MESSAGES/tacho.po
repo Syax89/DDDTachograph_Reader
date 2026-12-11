@@ -3219,3 +3219,24 @@ msgstr "държава в края на работния ден"
 
 msgid "country at start of work day"
 msgstr "държава в началото на работния ден"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Ръчен запис покрива само част от времето, в което картата е била извън тахографа: {duration} не са покрити. Картата не показва какво е правил водачът през това време: то не се чете нито като почивка, нито като прекъсване. Проверете с други доказателства (например с обяснението на водача)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "чл. 34, пар. 3 от Регл. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Картата е извадена, няма ръчен запис"
+
+msgid "Card out, time not entered."
+msgstr "Картата е извадена, времето не е въведено."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Картата е била извън тахографа {duration} и никой ръчен запис не покрива това време. Картата не показва какво е правил водачът: то не се чете нито като почивка, нито като прекъсване. Проверете с други доказателства (например с обяснението на водача)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Когато картата е била извън тахографа и ръчен запис не покрива това време или го покрива само отчасти (чл. 34, пар. 3 от Регламент (ЕС) № 165/2014, от 2 март 2015 г.), програмата отчита празнината като „За проверка“, никога като нарушение. Не я чете като почивка или прекъсване и не прилага никакъв толеранс. Изваждания, които водачът е бил упълномощен да извършва, шофирането без карта и данните от монтираното в превозното средство устройство не се оценяват."
+
+msgid "card out, no manual entry"
+msgstr "картата е извадена, няма ръчен запис"

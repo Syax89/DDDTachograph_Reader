@@ -3219,3 +3219,24 @@ msgstr "shteti në fund të ditës së punës"
 
 msgid "country at start of work day"
 msgstr "shteti në fillim të ditës së punës"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Një regjistrim manual mbulon vetëm një pjesë të kohës kur karta ishte jashtë tahografit: {duration} nuk janë të mbuluara. Karta nuk tregon çfarë bëri shoferi në atë kohë: nuk lexohet as si pushim as si pauzë. Kontrollo me prova të tjera (për shembull deklaratën e shoferit)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "neni 34, par. 3, Rreg. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Karta e hequr, pa regjistrim manual"
+
+msgid "Card out, time not entered."
+msgstr "Karta e hequr, koha nuk është regjistruar."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Karta ishte jashtë tahografit për {duration} dhe asnjë regjistrim manual nuk e mbulon atë kohë. Karta nuk tregon çfarë bëri shoferi: nuk lexohet as si pushim as si pauzë. Kontrollo me prova të tjera (për shembull deklaratën e shoferit)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Kur karta ishte jashtë tahografit dhe një regjistrim manual nuk e mbulon atë kohë ose e mbulon vetëm pjesërisht (neni 34, par. 3, Rregullorja (BE) nr. 165/2014, nga 2 marsi 2015), programi e raporton boshllëkun si “Për verifikim”, kurrë si shkelje. Nuk e lexon as si pushim as si pauzë dhe nuk zbaton asnjë tolerancë. Heqjet që shoferi kishte të drejtë t'i bënte, drejtimi pa kartë dhe të dhënat e njësisë së automjetit nuk vlerësohen."
+
+msgid "card out, no manual entry"
+msgstr "karta e hequr, pa regjistrim manual"

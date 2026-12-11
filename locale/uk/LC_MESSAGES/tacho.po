@@ -3223,3 +3223,24 @@ msgstr "країна наприкінці робочого дня"
 
 msgid "country at start of work day"
 msgstr "країна на початку робочого дня"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Ручний запис покриває лише частину часу, коли картка була поза тахографом: {duration} не покрито. Картка не показує, що робив водій у цей час: його не вважають ні відпочинком, ні перервою. Перевірте за іншими доказами (наприклад, за поясненням водія)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "ст. 34 п. 3 Регл. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Картку вилучено, ручного запису немає"
+
+msgid "Card out, time not entered."
+msgstr "Картку вилучено, час не внесено."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Картка була поза тахографом {duration}, і жоден ручний запис не покриває цей час. Картка не показує, що робив водій: його не вважають ні відпочинком, ні перервою. Перевірте за іншими доказами (наприклад, за поясненням водія)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Якщо картка була поза тахографом, а ручний запис не покриває цей час або покриває лише його частину (ст. 34 п. 3 Регл. (ЄС) № 165/2014, з 2 березня 2015 р.), програма позначає прогалину як «Потребує перевірки», але не як порушення. Вона не вважає її ні відпочинком, ні перервою і не застосовує жодного допуску. Вилучення, які водій мав право робити, водіння без картки та дані бортового пристрою не оцінюються."
+
+msgid "card out, no manual entry"
+msgstr "картку вилучено, ручного запису немає"

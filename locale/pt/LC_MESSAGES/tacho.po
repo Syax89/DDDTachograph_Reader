@@ -3219,3 +3219,24 @@ msgstr "país no fim da jornada"
 
 msgid "country at start of work day"
 msgstr "país no início da jornada"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Uma entrada manual cobre apenas parte do tempo em que o cartão esteve fora do tacógrafo: {duration} não estão cobertos. O cartão não mostra o que o condutor fez nesse tempo: não é lido como descanso nem como pausa. Verifique com outras provas (por exemplo, a declaração do condutor)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "Art. 34.º, n.º 3, Reg. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Cartão retirado, sem entrada manual"
+
+msgid "Card out, time not entered."
+msgstr "Cartão retirado, tempo não introduzido."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "O cartão esteve fora do tacógrafo durante {duration} e nenhuma entrada manual cobre esse tempo. O cartão não mostra o que o condutor fez: não é lido como descanso nem como pausa. Verifique com outras provas (por exemplo, a declaração do condutor)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Quando o cartão esteve fora do tacógrafo e uma entrada manual não cobre esse tempo, ou cobre-o apenas em parte (art. 34.º, n.º 3, Regulamento (UE) n.º 165/2014, desde 2 de março de 2015), o programa assinala a lacuna como «A verificar», nunca como infração. Não a lê como descanso nem como pausa e não aplica qualquer tolerância. As retiradas que o condutor estava autorizado a fazer, a condução sem cartão e os dados da unidade instalada no veículo não são avaliados."
+
+msgid "card out, no manual entry"
+msgstr "cartão retirado, sem entrada manual"

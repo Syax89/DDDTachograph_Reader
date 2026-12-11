@@ -3223,3 +3223,24 @@ msgstr "kraj na końcu dnia pracy"
 
 msgid "country at start of work day"
 msgstr "kraj na początku dnia pracy"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Wpis ręczny obejmuje tylko część czasu, w którym karta była poza tachografem: {duration} nie jest objęte. Karta nie pokazuje, co kierowca robił w tym czasie: nie jest on traktowany ani jako odpoczynek, ani jako przerwa. Sprawdź na podstawie innych dowodów (na przykład oświadczenia kierowcy)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "Art. 34 ust. 3 rozp. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Karta wyjęta, brak wpisu ręcznego"
+
+msgid "Card out, time not entered."
+msgstr "Karta wyjęta, czas niewpisany."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Karta była poza tachografem przez {duration}, a żaden wpis ręczny nie obejmuje tego czasu. Karta nie pokazuje, co kierowca robił: nie jest to traktowane ani jako odpoczynek, ani jako przerwa. Sprawdź na podstawie innych dowodów (na przykład oświadczenia kierowcy)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Gdy karta była poza tachografem, a wpis ręczny nie obejmuje tego czasu lub obejmuje go tylko częściowo (art. 34 ust. 3 rozp. (UE) nr 165/2014, od 2 marca 2015 r.), program zgłasza lukę jako „Do sprawdzenia”, nigdy jako naruszenie. Nie traktuje jej jako odpoczynku ani przerwy i nie stosuje żadnej tolerancji. Wyjęcia karty, do których kierowca był upoważniony, jazda bez karty i dane z urządzenia w pojeździe nie są oceniane."
+
+msgid "card out, no manual entry"
+msgstr "karta wyjęta, brak wpisu ręcznego"

@@ -35,6 +35,7 @@ import app.gui as gui
 import app.gui_regulation as reg
 import app.icons as icons
 from app.gui import TachoExplorer
+from app.gui_explorer_regulation import PANEL_MAX_LINES
 from app.i18n import _
 from app.theme import DANGER, DANGER_BAND, TEXT_SECONDARY, WARNING, WARNING_BAND
 from tests.unit import regulation_561_samples as samples
@@ -346,7 +347,7 @@ def test_the_column_states_each_days_results(explorer):
     assert "flagged" in tags
     _iid, values, tags = _row(explorer, "08/05/2025")
     assert values[col] == _("{text} (+{n})").format(
-        text=_("To be checked · {rule}").format(rule=_("daily driving")), n=1)
+        text=_("To be checked · {rule}").format(rule=_("daily driving")), n=2)  # + the card-out gap
     assert "tocheck" in tags
     _iid, values, tags = _row(explorer, "06/05/2025")
     assert values[col] == "—"
@@ -360,7 +361,7 @@ def test_the_month_total_counts_both_kinds(explorer):
     _open_daily(explorer, _card(samples.FLEET_WEEK))
     total = [values for _d, values, tags in _rows(explorer) if "total" in tags][0]
     assert total[_column(explorer)] == _("{a} · {b}").format(
-        a=_("{n} infringement").format(n=1), b=_("{n} to be checked").format(n=2))
+        a=_("{n} infringement").format(n=1), b=_("{n} to be checked").format(n=3))
 
 
 def test_count_text_joins_and_drops_zero_parts():
@@ -378,7 +379,7 @@ def test_the_two_cards_count_the_results(explorer):
     infringements, to_check = reg.card_titles()
     assert _kpi_value(explorer, infringements).cget("text") == "1"
     assert _kpi_value(explorer, infringements).cget("foreground") == DANGER
-    assert _kpi_value(explorer, to_check).cget("text") == "2"
+    assert _kpi_value(explorer, to_check).cget("text") == "3"
     assert _kpi_value(explorer, to_check).cget("foreground") == WARNING
     _open_daily(explorer, _card(samples.TO_CHECK_WEEK))
     assert _kpi_value(explorer, infringements).cget("text") == "0"
@@ -414,13 +415,17 @@ def test_selecting_a_row_explains_all_its_results_once(explorer):
     assert heading.format(date="07/05/2025 → 08/05/2025", title=_("Daily rest within 24 hours"),
                           article=_("Art. 8(1)-(2)")) in text
     assert _("Daily driving time") in text
-    assert text.count(heading.split(" — ")[0]) == 2       # both results
+    assert text.count(heading.split(" — ")[0]) == 3       # the two results and the card-out gap
+    assert _("Card out, no manual entry") in text
+    assert "it is not read as rest or as a break" in text
     assert "2 h 10 min" in text                            # W1b, {duration}
     assert "the rest is sufficient" in text
     assert _panel_ends_with_the_note(explorer)
-    # The panel grows to its text, so its last line is on screen.
+    # The panel grows to its text up to its limit; what is beyond is reached by scrolling.
     explorer.geometry("1360x900")
     explorer.update()
+    assert int(explorer._regulation_text.cget("height")) == PANEL_MAX_LINES
+    explorer._regulation_text.yview_moveto(1)
     assert explorer._regulation_text.yview()[1] == 1.0
     # A row without results leaves the panel as it was.
     _select(explorer, "06/05/2025")

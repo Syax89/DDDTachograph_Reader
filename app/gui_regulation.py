@@ -347,6 +347,7 @@ def short_name(rule):
         r561.RULE_REST_COMPENSATION: _("weekly rest compensation"),
         r561.RULE_PLACE_START: _("country at start of work day"),
         r561.RULE_PLACE_END: _("country at end of work day"),
+        r561.RULE_CARD_GAP: _("card out, no manual entry"),
     }
     return names.get(rule, rule)
 
@@ -372,6 +373,7 @@ def full_title(rule):
                                 _("Art. 34(7) Reg. 165/2014")),
         r561.RULE_PLACE_END: (_("Country at the end of the daily working period"),
                               _("Art. 34(7) Reg. 165/2014")),
+        r561.RULE_CARD_GAP: (_("Card out, no manual entry"), _("Art. 34(3) Reg. 165/2014")),
     }
     if rule in titles:
         return titles[rule]
@@ -569,6 +571,17 @@ def _cause(code, finding):
                  "not recorded. Check what the trip was.")
     if code in _PLACE_CAUSES:
         return _place_cause(code, finding)
+    if code == r561.REASON_GAP_NONE:
+        return _("The card was out of the tachograph for {duration} and no manual entry "
+                 "covers that time. The card does not show what the driver did: it is not "
+                 "read as rest or as a break. Check with other evidence (for example the "
+                 "driver's statement).").format(duration=duration(finding.get("measured")))
+    if code == r561.REASON_GAP_PARTIAL:
+        return _("A manual entry covers only part of the time the card was out of the "
+                 "tachograph: {duration} are not covered. The card does not show what the "
+                 "driver did in them: it is not read as rest or as a break. Check with other "
+                 "evidence (for example the driver's statement).").format(
+            duration=duration(finding.get("measured")))
     if code == r561.REASON_CROSSING:                                     # W5
         return _("A ferry or train crossing was recorded. A regular daily rest (or a "
                  "reduced weekly rest) taken on board may be interrupted at most twice, "

@@ -3219,3 +3219,24 @@ msgstr "riik tööpäeva lõpus"
 
 msgid "country at start of work day"
 msgstr "riik tööpäeva alguses"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Käsitsi sisestus katab ainult osa ajast, mil kaart oli sõidumeerikust väljas: {duration} ei ole kaetud. Kaart ei näita, mida juht sel ajal tegi: seda ei loeta ei puhkeajaks ega pausiks. Kontrolli muude tõenditega (näiteks juhi seletusega)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "määruse 165/2014 art 34 lg 3"
+
+msgid "Card out, no manual entry"
+msgstr "Kaart eemaldatud, käsitsi sisestust pole"
+
+msgid "Card out, time not entered."
+msgstr "Kaart eemaldatud, aega pole sisestatud."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Kaart oli sõidumeerikust väljas {duration} ja ükski käsitsi sisestus ei kata seda aega. Kaart ei näita, mida juht tegi: seda ei loeta ei puhkeajaks ega pausiks. Kontrolli muude tõenditega (näiteks juhi seletusega)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Kui kaart oli sõidumeerikust väljas ja käsitsi sisestus ei kata seda aega või katab seda vaid osaliselt (määruse (EL) nr 165/2014 art 34 lg 3, alates 2. märtsist 2015), teatab programm lünga olekuga „Kontrollida“, mitte kunagi rikkumisena. See ei loe lünka puhkeajaks ega pausiks ega kohalda mingit tolerantsi. Eemaldamisi, milleks juhil oli luba, kaardita sõitmist ja sõidukiseadme andmeid ei hinnata."
+
+msgid "card out, no manual entry"
+msgstr "kaart eemaldatud, käsitsi sisestust pole"

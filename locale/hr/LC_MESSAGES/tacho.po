@@ -3223,3 +3223,24 @@ msgstr "država na kraju radnog dana"
 
 msgid "country at start of work day"
 msgstr "država na početku radnog dana"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Ručni unos pokriva samo dio vremena u kojem je kartica bila izvan tahografa: {duration} nije pokriveno. Kartica ne pokazuje što je vozač radio u tom vremenu: ne tumači se ni kao odmor ni kao stanka. Provjerite drugim dokazima (na primjer izjavom vozača)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "čl. 34. st. 3. Uredbe 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Kartica izvađena, bez ručnog unosa"
+
+msgid "Card out, time not entered."
+msgstr "Kartica izvađena, vrijeme nije uneseno."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Kartica je bila izvan tahografa {duration}, a nijedan ručni unos ne pokriva to vrijeme. Kartica ne pokazuje što je vozač radio: ne tumači se ni kao odmor ni kao stanka. Provjerite drugim dokazima (na primjer izjavom vozača)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Kada je kartica bila izvan tahografa, a ručni unos to vrijeme ne pokriva ili ga pokriva samo djelomično (čl. 34. st. 3. Uredbe (EU) br. 165/2014, od 2. ožujka 2015.), program prazninu prijavljuje kao „Za provjeru“, nikada kao kršenje. Ne tumači je kao odmor ni kao stanku i ne primjenjuje nikakvu toleranciju. Vađenja koja je vozač smio obaviti, vožnja bez kartice i podaci iz uređaja u vozilu ne ocjenjuju se."
+
+msgid "card out, no manual entry"
+msgstr "kartica izvađena, bez ručnog unosa"

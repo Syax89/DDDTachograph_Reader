@@ -3219,3 +3219,24 @@ msgstr "land við lok vinnudags"
 
 msgid "country at start of work day"
 msgstr "land við upphaf vinnudags"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Handvirk færsla nær aðeins yfir hluta þess tíma sem kortið var utan ökurita: {duration} eru ekki huldar. Kortið sýnir ekki hvað ökumaðurinn gerði á þeim tíma: hann er hvorki lesinn sem hvíld né hlé. Athugaðu með öðrum sönnunargögnum (til dæmis framburði ökumannsins)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "3. mgr. 34. gr. reglug. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Kort fjarlægt, engin handvirk færsla"
+
+msgid "Card out, time not entered."
+msgstr "Kort fjarlægt, tími ekki færður inn."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Kortið var utan ökurita í {duration} og engin handvirk færsla nær yfir þann tíma. Kortið sýnir ekki hvað ökumaðurinn gerði: hann er hvorki lesinn sem hvíld né hlé. Athugaðu með öðrum sönnunargögnum (til dæmis framburði ökumannsins)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Þegar kortið var utan ökurita og handvirk færsla nær ekki yfir þann tíma, eða aðeins yfir hluta hans (3. mgr. 34. gr. reglugerðar (ESB) nr. 165/2014, frá 2. mars 2015), tilkynnir forritið eyðuna sem „Þarf að athuga“, aldrei sem brot. Það les hana hvorki sem hvíld né hlé og beitir engu vikmarki. Úrtökur sem ökumaðurinn hafði heimild til, akstur án korts og gögn úr ökutækisbúnaði eru ekki metin."
+
+msgid "card out, no manual entry"
+msgstr "kort fjarlægt, engin handvirk færsla"

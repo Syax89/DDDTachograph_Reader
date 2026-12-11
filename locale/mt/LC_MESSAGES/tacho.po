@@ -3227,3 +3227,24 @@ msgstr "pajjiż fi tmiem il-ġurnata tax-xogħol"
 
 msgid "country at start of work day"
 msgstr "pajjiż fil-bidu tal-ġurnata tax-xogħol"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Dħul manwali jkopri biss parti mill-ħin li l-karta kienet barra mit-takografu: {duration} mhumiex koperti. Il-karta ma turix x'għamel is-sewwieq f'dak il-ħin: ma jinqarax bħala mistrieħ jew bħala waqfa. Iċċekkja b'evidenza oħra (pereżempju d-dikjarazzjoni tas-sewwieq)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "Art. 34(3) Reg. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Karta mneħħija, ebda dħul manwali"
+
+msgid "Card out, time not entered."
+msgstr "Karta mneħħija, ħin mhux imdaħħal."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Il-karta kienet barra mit-takografu għal {duration} u ebda dħul manwali ma jkopri dak il-ħin. Il-karta ma turix x'għamel is-sewwieq: ma jinqarax bħala mistrieħ jew bħala waqfa. Iċċekkja b'evidenza oħra (pereżempju d-dikjarazzjoni tas-sewwieq)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Meta l-karta kienet barra mit-takografu u dħul manwali ma jkoprix dak il-ħin, jew jikopri biss parti minnu (Art. 34(3) tar-Regolament (UE) Nru 165/2014, mit-2 ta' Marzu 2015), il-programm jirrapporta d-distakk bħala “Għall-verifika”, qatt bħala ksur. Ma jaqrahx bħala mistrieħ jew bħala waqfa u ma japplika ebda tolleranza. It-tneħħijiet li s-sewwieq kien awtorizzat jagħmel, is-sewqan mingħajr karta u d-dejta tal-unità tal-vettura ma jiġux evalwati."
+
+msgid "card out, no manual entry"
+msgstr "karta mneħħija, ebda dħul manwali"

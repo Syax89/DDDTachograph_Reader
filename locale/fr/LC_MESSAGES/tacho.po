@@ -3219,3 +3219,24 @@ msgstr "pays en fin de journée de travail"
 
 msgid "country at start of work day"
 msgstr "pays en début de journée de travail"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Une saisie manuelle ne couvre qu'une partie du temps où la carte était hors du tachygraphe : {duration} ne sont pas couverts. La carte ne montre pas ce que le conducteur a fait pendant ce temps : il n'est lu ni comme un repos ni comme une pause. À vérifier avec d'autres preuves (par exemple la déclaration du conducteur)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "Art. 34, par. 3, règl. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Carte retirée, aucune saisie manuelle"
+
+msgid "Card out, time not entered."
+msgstr "Carte retirée, temps non saisi."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "La carte était hors du tachygraphe pendant {duration} et aucune saisie manuelle ne couvre ce temps. La carte ne montre pas ce que le conducteur a fait : il n'est lu ni comme un repos ni comme une pause. À vérifier avec d'autres preuves (par exemple la déclaration du conducteur)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Lorsque la carte était hors du tachygraphe et qu'une saisie manuelle ne couvre pas ce temps, ou seulement en partie (art. 34, par. 3, règl. (UE) n° 165/2014, à partir du 2 mars 2015), le programme signale le trou comme « À vérifier », jamais comme une infraction. Il ne le lit ni comme un repos ni comme une pause et n'applique aucune tolérance. Les retraits que le conducteur était autorisé à faire, la conduite sans carte et les données de l'unité embarquée ne sont pas évalués."
+
+msgid "card out, no manual entry"
+msgstr "carte retirée, aucune saisie manuelle"

@@ -3223,3 +3223,24 @@ msgstr "țara la sfârșitul zilei de lucru"
 
 msgid "country at start of work day"
 msgstr "țara la începutul zilei de lucru"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "O introducere manuală acoperă doar o parte din timpul în care cartela a fost în afara tahografului: {duration} nu sunt acoperite. Cartela nu arată ce a făcut conducătorul în acest timp: nu este citit nici ca odihnă, nici ca pauză. Verifică cu alte dovezi (de exemplu declarația conducătorului)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "art. 34 alin. (3) Reg. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Cartelă scoasă, fără introducere manuală"
+
+msgid "Card out, time not entered."
+msgstr "Cartelă scoasă, timp neintrodus."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Cartela a fost în afara tahografului {duration}, iar nicio introducere manuală nu acoperă acest timp. Cartela nu arată ce a făcut conducătorul: nu este citit nici ca odihnă, nici ca pauză. Verifică cu alte dovezi (de exemplu declarația conducătorului)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Când cartela a fost în afara tahografului, iar o introducere manuală nu acoperă acel timp sau îl acoperă doar în parte (art. 34 alin. (3) din Reg. (UE) nr. 165/2014, din 2 martie 2015), programul semnalează golul ca „De verificat”, niciodată ca abatere. Nu îl citește nici ca odihnă, nici ca pauză și nu aplică nicio toleranță. Scoaterile pe care conducătorul era autorizat să le facă, conducerea fără cartelă și datele unității montate pe vehicul nu sunt evaluate."
+
+msgid "card out, no manual entry"
+msgstr "cartelă scoasă, fără introducere manuală"

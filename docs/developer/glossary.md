@@ -86,7 +86,7 @@
 
 ## Regulations
 
-**EU 561/2006** — The main driving and rest time regulation (4.5h continuous driving limit, daily/weekly rest minimums). The project's one analysis of it is `core/analysis/regulation_561.py`, used by the CLI (`--rules`), the exports and the Daily Activities dashboard (behind `app.gui.SHOW_DRIVING_INFRACTIONS`, shipped on). It also reports the art. 34(7) country check of Reg. (EU) No 165/2014 (`core/analysis/daily_places.py`). Its results are indicative, not a legal determination.
+**EU 561/2006** — The main driving and rest time regulation (4.5h continuous driving limit, daily/weekly rest minimums). The project's one analysis of it is `core/analysis/regulation_561.py`, used by the CLI (`--rules`), the exports and the Daily Activities dashboard (behind `app.gui.SHOW_DRIVING_INFRACTIONS`, shipped on). It also reports the art. 34(7) country check of Reg. (EU) No 165/2014 (`core/analysis/daily_places.py`) and the art. 34(3) card-out gaps (`core/analysis/card_gaps.py`). Its results are indicative, not a legal determination.
 
 ## Other Terms
 

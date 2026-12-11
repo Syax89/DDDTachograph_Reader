@@ -11,8 +11,8 @@ more (it showed P2-1/P2-2 on every screen until P-2b). One note per screen; it
 cannot be closed.
 
 The link opens :class:`NotAssessedWindow`: P2-5b, then what the 561 analysis
-does not assess (N1–N14 and the border crossings of art. 34(7)). Help ›
-Legal notice opens :class:`LegalNoticeWindow`.
+does not assess (N1–N14, the border crossings of art. 34(7) and the card-out
+gaps of art. 34(3)). Help › Legal notice opens :class:`LegalNoticeWindow`.
 Every text here was agreed with DDD Normativa (``testi-gui-P2-P5.md``,
 ``testi-avviso-legale.md``); a change of wording goes through them first.
 """
@@ -222,6 +222,13 @@ def not_assessed_items():
          _("When the card was not inserted, or days are missing, the program never "
            "assumes driving: those periods can only make a result “To be "
            "checked”.")),
+        (_("Card out, time not entered."),
+         _("When the card was out of the tachograph and a manual entry covers none or "
+           "only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from "
+           "2 March 2015), the program reports the gap as “To be checked”, never as an "
+           "infringement. It does not read the gap as rest or as a break, and applies no "
+           "tolerance. Withdrawals the driver was allowed to make, driving without a "
+           "card and vehicle-unit data are not assessed.")),
         (_("Vehicle-unit downloads."),
          _("They are not analysed: their data belong to a vehicle and its card "
            "slots, not to one driver.")),

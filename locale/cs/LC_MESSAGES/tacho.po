@@ -3223,3 +3223,24 @@ msgstr "země na konci pracovního dne"
 
 msgid "country at start of work day"
 msgstr "země na začátku pracovního dne"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Ruční záznam pokrývá jen část doby, kdy byla karta mimo tachograf: {duration} není pokryto. Karta neukazuje, co řidič v této době dělal: nečte se ani jako odpočinek, ani jako přestávka. Ověřte jinými důkazy (například výpovědí řidiče)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "čl. 34 odst. 3 nař. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Karta vyjmuta, žádný ruční záznam"
+
+msgid "Card out, time not entered."
+msgstr "Karta vyjmuta, doba nezapsána."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Karta byla mimo tachograf {duration} a žádný ruční záznam tuto dobu nepokrývá. Karta neukazuje, co řidič dělal: nečte se ani jako odpočinek, ani jako přestávka. Ověřte jinými důkazy (například výpovědí řidiče)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Když byla karta mimo tachograf a ruční záznam tuto dobu nepokrývá nebo ji pokrývá jen zčásti (čl. 34 odst. 3 nař. (EU) č. 165/2014, od 2. března 2015), program hlásí mezeru jako „K ověření“, nikdy jako porušení. Nečte ji jako odpočinek ani jako přestávku a neuplatňuje žádnou toleranci. Vyjmutí, k nimž byl řidič oprávněn, jízda bez karty a údaje z jednotky ve vozidle se nehodnotí."
+
+msgid "card out, no manual entry"
+msgstr "karta vyjmuta, žádný ruční záznam"

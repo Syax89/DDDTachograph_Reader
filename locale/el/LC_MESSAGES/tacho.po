@@ -3219,3 +3219,24 @@ msgstr "χώρα στο τέλος της ημέρας εργασίας"
 
 msgid "country at start of work day"
 msgstr "χώρα στην αρχή της ημέρας εργασίας"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Μια χειροκίνητη καταχώριση καλύπτει μόνο μέρος του χρόνου που η κάρτα ήταν εκτός ταχογράφου: {duration} δεν καλύπτονται. Η κάρτα δεν δείχνει τι έκανε ο οδηγός εκείνο το διάστημα: δεν διαβάζεται ούτε ως ανάπαυση ούτε ως διάλειμμα. Ελέγξτε με άλλα αποδεικτικά στοιχεία (για παράδειγμα τη δήλωση του οδηγού)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "άρθ. 34 παρ. 3 Καν. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Κάρτα εξαγμένη, χωρίς χειροκίνητη καταχώριση"
+
+msgid "Card out, time not entered."
+msgstr "Κάρτα εξαγμένη, ο χρόνος δεν καταχωρίστηκε."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Η κάρτα ήταν εκτός ταχογράφου για {duration} και καμία χειροκίνητη καταχώριση δεν καλύπτει αυτόν τον χρόνο. Η κάρτα δεν δείχνει τι έκανε ο οδηγός: δεν διαβάζεται ούτε ως ανάπαυση ούτε ως διάλειμμα. Ελέγξτε με άλλα αποδεικτικά στοιχεία (για παράδειγμα τη δήλωση του οδηγού)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Όταν η κάρτα ήταν εκτός ταχογράφου και μια χειροκίνητη καταχώριση δεν καλύπτει τον χρόνο αυτόν ή τον καλύπτει μόνο εν μέρει (άρθ. 34 παρ. 3 Καν. (ΕΕ) αριθ. 165/2014, από τις 2 Μαρτίου 2015), το πρόγραμμα αναφέρει το κενό ως «Προς έλεγχο», ποτέ ως παράβαση. Δεν το διαβάζει ούτε ως ανάπαυση ούτε ως διάλειμμα και δεν εφαρμόζει καμία ανοχή. Οι εξαγωγές που ο οδηγός είχε δικαίωμα να κάνει, η οδήγηση χωρίς κάρτα και τα δεδομένα της μονάδας του οχήματος δεν αξιολογούνται."
+
+msgid "card out, no manual entry"
+msgstr "κάρτα εξαγμένη, χωρίς χειροκίνητη καταχώριση"

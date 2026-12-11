@@ -3223,3 +3223,24 @@ msgstr "страна в конце рабочего дня"
 
 msgid "country at start of work day"
 msgstr "страна в начале рабочего дня"
+
+msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Ручная запись покрывает лишь часть времени, когда карта была вне тахографа: {duration} не покрыто. Карта не показывает, что делал водитель в это время: оно не считается ни отдыхом, ни перерывом. Проверьте по другим доказательствам (например, по объяснению водителя)."
+
+msgid "Art. 34(3) Reg. 165/2014"
+msgstr "ст. 34 п. 3 Регл. 165/2014"
+
+msgid "Card out, no manual entry"
+msgstr "Карта извлечена, ручной записи нет"
+
+msgid "Card out, time not entered."
+msgstr "Карта извлечена, время не внесено."
+
+msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
+msgstr "Карта была вне тахографа {duration}, и никакая ручная запись не покрывает это время. Карта не показывает, что делал водитель: оно не считается ни отдыхом, ни перерывом. Проверьте по другим доказательствам (например, по объяснению водителя)."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
+msgstr "Если карта была вне тахографа, а ручная запись не покрывает это время или покрывает лишь часть его (ст. 34 п. 3 Регл. (ЕС) № 165/2014, с 2 марта 2015 г.), программа отмечает пробел как «Требует проверки», но не как нарушение. Она не считает его ни отдыхом, ни перерывом и не применяет никакого допуска. Извлечения, которые водитель имел право делать, вождение без карты и данные бортового устройства не оцениваются."
+
+msgid "card out, no manual entry"
+msgstr "карта извлечена, ручной записи нет"
