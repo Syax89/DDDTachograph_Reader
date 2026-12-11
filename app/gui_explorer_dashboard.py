@@ -144,7 +144,7 @@ class DashboardMixin:
         self.table.tv.tag_configure("separator", background=SURFACE_SUNKEN)
         # A day with a Reg. (EC) 561/2006 result (P-5): an infringement, or a
         # result to be checked. ttk.Treeview can only style a whole row, so
-        # the result tints the row; the "Reg. 561/2006" cell says it in words,
+        # the result tints the row; the "Reg. 561/2006 + 165/2014" cell says it in words,
         # so the day is recognisable without relying on colour. Neither tag is
         # configured while :data:`SHOW_DRIVING_INFRACTIONS` is off, so a tint
         # cannot reappear on a stale row either.
@@ -205,7 +205,7 @@ class DashboardMixin:
         """Grid the KPI cards for the room the table has.
 
         Four cards a row; five when there are more than eight (a driver card
-        with its two Reg. 561/2006 cards), so they take two rows, not three.
+        with its two result cards), so they take two rows, not three.
         On a short window (the table under :data:`COMPACT_KPI_BELOW` px) the
         cards go compact (:func:`compact_kpi_card`), as many a row as fit at
         :data:`COMPACT_KPI_WIDTH` px, and the Reg. 561/2006 panel keeps two

@@ -2825,8 +2825,8 @@ msgstr "Підписи перевірено"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Технічна перевірка, а не офіційна; відкликання сертифікатів не перевіряється."
 
-msgid "Reg. 561/2006"
-msgstr "Регламент 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Регламент 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Порушення · {rule}"
@@ -2837,11 +2837,11 @@ msgstr "Потребує перевірки · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Регламент 561/2006 · порушення"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Регламент 561/2006 + 165/2014 · порушення"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Регламент 561/2006 · потребує перевірки"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Регламент 561/2006 + 165/2014 · потребує перевірки"
 
 msgid "{n} infringement"
 msgstr "{n} порушення"
@@ -3169,3 +3169,57 @@ msgstr "Цей період є частиною пробілу понад {days}
 
 msgid "This stretch is left out of the analysis."
 msgstr "Цей період виключено з аналізу."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Поруч із початком або кінцем цього щоденного робочого періоду записано перетин поромом або поїздом: неясно, де робота почалася чи закінчилася, а отже, і яку країну слід було ввести. Перевірте документи на переправу."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Інтелектуальний тахограф зберігає країну, введену під час виймання картки, лише попередньо: наступне завершення робочого дня могло її замінити."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "ст. 34 п. 7 Регл. 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Країна після перетину кордону."
+
+msgid "Country at the end of the daily working period"
+msgstr "Країна наприкінці щоденного робочого періоду"
+
+msgid "Country at the start of the daily working period"
+msgstr "Країна на початку щоденного робочого періоду"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Відповідних щоденних робочих періодів: {n}. Вони старіші за місця, які картка ще зберігає: найновіші замінюють найстаріші, тому картка не може показати, чи було введено країну."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "У цьому періоді записано керування поза сферою дії Регламенту (OUT): обов'язок може не діяти. Перевірте, що це була за поїздка."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "З 15 червня 2019 року інтелектуальний тахограф може сам записувати місцеперебування, і тоді країну вводити не потрібно. Ця картка не показує, який тахограф використовувався."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "У цьому періоді на картці не записано керування, тому картка не показує, що тахограф використовувався."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Картка містить країну в інший момент цього періоду або країну, припущену тахографом. Можливо, це саме та, що вимагалася."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Картка не містить введеної країни для кінця цього щоденного робочого періоду."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Картка не містить введеної країни для початку цього щоденного робочого періоду."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Країна, яку вводять після перетину кордону (ст. 34 п. 7 Регламенту (ЄС) № 165/2014, з 2 лютого 2022 року), не перевіряється: картка не показує, коли перетнули кордон, якщо це не записав інтелектуальний тахограф (версія 2), а такий тахограф сам записує перетин. Бортові пристрої версії 2 записують перетини з 21 серпня 2023 року (Регламент (ЄС) 2021/1228), а містити цей запис можуть лише картки версії 2 (G2.2)."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Файл обрізаний або містить запис про місце, який неможливо прочитати: це може бути запис цього періоду."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Неясно, де починається чи закінчується цей щоденний робочий період: поруч є час без записів або край даних, роботу введено вручну без картки або минає понад 24 години без перерви у 9 годин. Перевірте, коли робота справді почалася і закінчилася."
+
+msgid "country at end of work day"
+msgstr "країна наприкінці робочого дня"
+
+msgid "country at start of work day"
+msgstr "країна на початку робочого дня"

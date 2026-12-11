@@ -170,6 +170,14 @@ limits are the same for one driver and for two.
   the first part of a split one. A finding is an infringement only if it stands
   whichever of those minutes were breaks; otherwise it is indeterminate.
 
+Country of the daily working period
+-----------------------------------
+One check comes from another act: art. 34(7) of Regulation (EU) No 165/2014,
+the country entered at the start and end of the daily working period. Its
+rules (:data:`PLACE_RULES`) are decided by :mod:`core.analysis.daily_places`
+from the card's place records, not from the two readings above: an infringement
+only when the card proves the entry is missing, indeterminate otherwise.
+
 :data:`NOT_MODELLED` lists every provision left out.
 """
 
@@ -183,6 +191,7 @@ from math import prod
 from typing import Iterable, NamedTuple
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from core.analysis import daily_places
 from core.utils.activity_stats import UNKNOWN_ACTIVITY, day_segments, parse_time, recorded_until_seconds
 
 REGULATION = "Regulation (EC) No 561/2006"
@@ -290,6 +299,9 @@ RULE_REDUCED_REST_COUNT = "reduced_daily_rest_count"
 RULE_WEEKLY_REST_START = "weekly_rest_interval"
 RULE_WEEKLY_REST_TWO_WEEKS = "weekly_rests_two_weeks"
 RULE_REST_COMPENSATION = "weekly_rest_compensation"
+#: Reg. (EU) No 165/2014 art. 34(7), judged by :mod:`core.analysis.daily_places`.
+RULE_PLACE_START = "place_start_country"
+RULE_PLACE_END = "place_end_country"
 
 #: ``rule id -> (article, short title)``, in report order.
 RULES = {
@@ -303,7 +315,11 @@ RULES = {
     RULE_WEEKLY_REST_START: ("Art. 8(6)", "Weekly rest within six 24-hour periods"),
     RULE_WEEKLY_REST_TWO_WEEKS: ("Art. 8(6), 8(9)", "Weekly rests in two consecutive weeks"),
     RULE_REST_COMPENSATION: ("Art. 8(6b)-(7)", "Compensation of a reduced weekly rest"),
+    RULE_PLACE_START: ("Art. 34(7) Reg. 165/2014", "Country at start of work day"),
+    RULE_PLACE_END: ("Art. 34(7) Reg. 165/2014", "Country at end of work day"),
 }
+#: Rules reported only when the file holds place records.
+PLACE_RULES = (RULE_PLACE_START, RULE_PLACE_END)
 
 #: ``(article, title)`` of a :data:`RULE_DAILY_REST` finding judged against the 30 h of art. 8(5).
 MULTI_MANNING_DAILY_REST = ("Art. 8(5)", "Daily rest within 30 hours (multi-manning)")
@@ -349,6 +365,13 @@ NOT_MODELLED = (
     "6(5) recording of other work.",
     "Driving during unrecorded periods (card not inserted, missing days) is "
     "never inferred; such periods only make results indeterminate.",
+    "Art. 34(7) of Regulation (EU) No 165/2014, the country entered after crossing "
+    "a border (from 2 February 2022), is not checked: a card does not show when a "
+    "border was crossed unless a smart tachograph (version 2) recorded it, and "
+    "such a tachograph records the crossing by itself: the vehicle unit does so "
+    "from 21 August 2023 (Implementing Regulation (EU) 2021/1228), and only "
+    "version 2 (G2.2) cards can hold the record (EF 0x0528). Only the countries "
+    "at the start and end of the daily working period are checked.",
     "Vehicle-unit downloads: the timeline there belongs to a vehicle and its "
     "card slots, not to one driver, so they are not analysed.",
     "Art. 4(i) week: weeks run from Monday 00:00 to Sunday 24:00 in the time "
@@ -2492,6 +2515,38 @@ _WHY_TWELVE_DAYS = (
     "24-hour periods after a regular weekly rest (art. 8(6a), as amended by Regulation (EU) 2024/1258); "
     "the card does not record the kind of service.")
 
+_WHY_PLACE_BOUNDARY = (
+    "Where this daily working period starts or ends is not certain: there is unrecorded time or an edge of the data next to it, work entered by hand without the card, or more than 24 hours with no 9-hour break.")
+_WHY_PLACE_ENTRY_ELSEWHERE = (
+    "A country is on the card at another time of this period, or one assumed by the tachograph: it may be the one that was due.")
+_WHY_PLACE_BUFFER = (
+    "The card keeps only a limited number of places, the newest replacing the oldest: it may no longer hold those of these periods.")
+_WHY_PLACE_UNREADABLE = (
+    "The file is cut short, or holds a place record that cannot be read, which may be the one of this period.")
+_WHY_PLACE_SMART = (
+    "From 15 June 2019 a smart tachograph may record the position by itself, and then the driver need not enter the country; this card does not show which tachograph was used.")
+_WHY_PLACE_NO_DRIVING = (
+    "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use.")
+_WHY_PLACE_OUT = (
+    "Out-of-scope (OUT) driving was recorded in this period; the obligation may not apply.")
+_WHY_PLACE_CROSSING = (
+    "A ferry/train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain.")
+_WHY_PLACE_OVERWRITTEN = (
+    "A smart tachograph keeps the country entered at a card withdrawal only provisionally: the next end of a work day may have replaced it.")
+
+#: The causes of :mod:`core.analysis.daily_places` -> English text.
+_PLACE_WHY = {
+    daily_places.DOUBT_BOUNDARY: _WHY_PLACE_BOUNDARY,
+    daily_places.DOUBT_ENTRY_ELSEWHERE: _WHY_PLACE_ENTRY_ELSEWHERE,
+    daily_places.DOUBT_BUFFER: _WHY_PLACE_BUFFER,
+    daily_places.DOUBT_UNREADABLE: _WHY_PLACE_UNREADABLE,
+    daily_places.DOUBT_SMART: _WHY_PLACE_SMART,
+    daily_places.DOUBT_NO_DRIVING: _WHY_PLACE_NO_DRIVING,
+    daily_places.DOUBT_OUT: _WHY_PLACE_OUT,
+    daily_places.DOUBT_OVERWRITTEN: _WHY_PLACE_OVERWRITTEN,
+    daily_places.DOUBT_CROSSING: _WHY_PLACE_CROSSING,
+}
+
 #: Cause codes of an indeterminate finding, in its ``reasons`` field: stable
 #: names for the causes its English ``explanation`` gives, so a user interface
 #: can show them in its own language.
@@ -2508,6 +2563,15 @@ REASON_TWO_REDUCED = "two_reduced"
 REASON_TWELVE_DAYS = "twelve_days"
 REASON_SPLIT_REST = "unrecorded_split"
 REASON_SPLIT_DAILY_REST = "unrecorded_split_daily"
+REASON_PLACE_BOUNDARY = "place_boundary"
+REASON_PLACE_ENTRY_ELSEWHERE = "place_entry_elsewhere"
+REASON_PLACE_BUFFER = "place_buffer"
+REASON_PLACE_UNREADABLE = "place_unreadable"
+REASON_PLACE_SMART = "place_smart"
+REASON_PLACE_NO_DRIVING = "place_no_driving"
+REASON_PLACE_OUT = "place_out_of_scope"
+REASON_PLACE_OVERWRITTEN = "place_overwritten"
+REASON_PLACE_CROSSING = "place_crossing"
 
 #: ``cause code -> English text`` the explanation carries for it.
 REASONS = {
@@ -2524,6 +2588,15 @@ REASONS = {
     REASON_TWELVE_DAYS: _WHY_TWELVE_DAYS,
     REASON_SPLIT_REST: _WHY_SPLIT_REST,
     REASON_SPLIT_DAILY_REST: _WHY_SPLIT_DAILY_REST,
+    REASON_PLACE_BOUNDARY: _WHY_PLACE_BOUNDARY,
+    REASON_PLACE_ENTRY_ELSEWHERE: _WHY_PLACE_ENTRY_ELSEWHERE,
+    REASON_PLACE_BUFFER: _WHY_PLACE_BUFFER,
+    REASON_PLACE_UNREADABLE: _WHY_PLACE_UNREADABLE,
+    REASON_PLACE_SMART: _WHY_PLACE_SMART,
+    REASON_PLACE_NO_DRIVING: _WHY_PLACE_NO_DRIVING,
+    REASON_PLACE_OUT: _WHY_PLACE_OUT,
+    REASON_PLACE_OVERWRITTEN: _WHY_PLACE_OVERWRITTEN,
+    REASON_PLACE_CROSSING: _WHY_PLACE_CROSSING,
 }
 
 
@@ -2626,6 +2699,40 @@ def _combine(timeline, favourable, unfavourable, split=None, daily_split=None, z
     return out
 
 
+_PLACE_DETAIL = {
+    daily_places.SIDE_START: (RULE_PLACE_START, "No country entered for the start of the daily working period."),
+    daily_places.SIDE_END: (RULE_PLACE_END, "No country entered for the end of the daily working period."),
+}
+
+
+#: One result for all the periods the place buffer no longer reaches.
+_PLACE_OLD_DETAIL = {
+    daily_places.SIDE_START: "No country on the card for the start of these daily working periods.",
+    daily_places.SIDE_END: "No country on the card for the end of these daily working periods.",
+}
+
+
+def _place_findings(timeline, downloads):
+    """The findings of art. 34(7) Reg. 165/2014, and the periods judged."""
+    missing, judged = daily_places.judge(
+        timeline.segments, timeline.manual, timeline.out_of_scope, downloads,
+        drive=DRIVE, work=WORK, available=AVAILABLE, unknown=UNKNOWN, rest=REST,
+        bridges=_crossing_interruptions(list(timeline.segments), timeline.crossings),
+        crossings=timeline.crossings)
+    findings = []
+    for item in missing:
+        rule, detail = _PLACE_DETAIL[item.side]
+        why = " ".join(_PLACE_WHY[code] for code in item.doubts)
+        status = STATUS_INDETERMINATE if why else STATUS_INFRINGEMENT
+        if daily_places.DOUBT_BUFFER in item.doubts:
+            raw = _Raw(rule, item.start, item.end, item.periods, 0, "periods",
+                       f"{_PLACE_OLD_DETAIL[item.side]} Daily working periods concerned: {item.periods}.")
+        else:
+            raw = _Raw(rule, item.start, item.end, 0, 1, "entries", detail)
+        findings.append(_finding(raw, status, why, timeline, item.window))
+    return findings, judged
+
+
 # ── Public API ───────────────────────────────────────────────────────────────
 def _report(status, message, **extra):
     report = {
@@ -2639,7 +2746,8 @@ def _report(status, message, **extra):
     return report
 
 
-def analyse_days(days, conditions=None, *, generation=None, transport=None, week_timezone="UTC") -> dict:
+def analyse_days(days, conditions=None, *, generation=None, transport=None, week_timezone="UTC",
+                 places=None) -> dict:
     """Analyse one driver's day records (``results["activities"]`` of a card).
 
     ``conditions`` are the card's SpecificConditions records
@@ -2655,6 +2763,10 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None, week
     judged: driving stretches (art. 7), daily driving periods, weeks holding a
     daily driving period (extensions), fully covered weeks / pairs of weeks,
     24-hour rest windows, reduced daily rests found, and weekly-rest intervals.
+
+    ``places`` is the :func:`core.analysis.daily_places.evidence` of each
+    download of the driver; without it art. 34(7) of Regulation (EU) No
+    165/2014 is not judged and its rules are not listed.
 
     A run of more than :data:`LONG_GAP_DAYS` days with no record splits the
     analysis: the report then has ``not_analysed``, one ``{"start", "end",
@@ -2676,8 +2788,17 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None, week
                              _DailySplitReading(part, transport), zone, within=recorded)
         for rule, count in counts.items():
             assessed[rule] = assessed.get(rule, 0) + count
+    downloads = [d for d in places or () if d]
+    if downloads:
+        found, judged = _place_findings(timeline, downloads)
+        findings += found
+        order = list(RULES)
+        findings.sort(key=lambda f: (f["start"], order.index(f["rule"]), f["end"]))
+        assessed.update(dict.fromkeys(PLACE_RULES, judged))
     by_rule = {}
     for rule, (article, title) in RULES.items():
+        if rule in PLACE_RULES and not downloads:
+            continue
         by_rule[rule] = {
             "article": article,
             "title": title,
@@ -2722,7 +2843,8 @@ def analyse_result(result, *, transport=None, week_timezone="UTC") -> dict:
             week_timezone=zone.name)
     return analyse_days((result or {}).get("activities") or [],
                         (result or {}).get("specific_conditions") or [],
-                        generation=meta.get("generation"), transport=transport, week_timezone=zone.name)
+                        generation=meta.get("generation"), transport=transport, week_timezone=zone.name,
+                        places=[daily_places.evidence(result)])
 
 
 def format_report(report) -> list[str]:

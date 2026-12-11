@@ -429,7 +429,7 @@ _BADGE_WORDS = {
 #: Whether the Regulation (EC) No 561/2006 results are *shown*. **On** (P-5).
 #:
 #: The one switch for every 561 surface of the Daily Activities dashboard of a
-#: driver card: the "Reg. 561/2006" column, the row tints (an infringement, a
+#: driver card: the "Reg. 561/2006 + 165/2014" column, the row tints (an infringement, a
 #: result to be checked), the two KPI cards, the transport type menu and the
 #: explanation panel under the table; and, on a vehicle-unit file, the sentence
 #: that says it is not analysed. While they are on screen the notice bar shows
@@ -1085,7 +1085,7 @@ class DataTable(ttk.Frame):
     def _copy_selection(self, _event=None):
         """Put the selected rows on the clipboard (TSV, no header).
 
-        Rows with a Reg. 561/2006 cell are followed by its note (P5-11).
+        Rows with a Reg. 561/2006 + 165/2014 cell are followed by its note (P5-11).
 
         Returns ``"break"`` so the key does not fall through to the class
         binding, which would copy something else (or nothing).
@@ -1096,7 +1096,7 @@ class DataTable(ttk.Frame):
         rows = ["\t".join(str(cell) for cell in self.tv.item(iid, "values"))
                 for iid in selected]
         if regulation_view.column_title() in self._cols:
-            # The rows carry a Reg. 561/2006 result: its note goes with them,
+            # The rows carry a 561 / art. 34(7) result: its note goes with them,
             # on a line of its own after the rows (P5-11, Normativa §4.3).
             rows.append(regulation_view.notice())
         self.clipboard_clear()

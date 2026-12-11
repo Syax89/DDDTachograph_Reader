@@ -2821,8 +2821,8 @@ msgstr "Allekirjoitukset varmennettu"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Tekninen tarkistus, ei virallinen todentaminen; varmenteiden peruutusta ei tarkisteta."
 
-msgid "Reg. 561/2006"
-msgstr "Asetus 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Asetus 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Rikkomus · {rule}"
@@ -2833,11 +2833,11 @@ msgstr "Tarkistettava · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Asetus 561/2006 · rikkomukset"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Asetus 561/2006 + 165/2014 · rikkomukset"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Asetus 561/2006 · tarkistettavat"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Asetus 561/2006 + 165/2014 · tarkistettavat"
 
 msgid "{n} infringement"
 msgstr "{n} rikkomus"
@@ -3165,3 +3165,57 @@ msgstr "Tämä jakso kuuluu yli {days} päivän aukkoon, jolta ei ole tallenteit
 
 msgid "This stretch is left out of the analysis."
 msgstr "Tämä jakso jätetään analyysin ulkopuolelle."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Tämän vuorokautisen työjakson alun tai lopun viereen on tallennettu lautta- tai junamatka: ei ole varmaa, missä työ alkoi tai päättyi, eikä siten, mikä maa olisi pitänyt syöttää. Tarkista matkan asiakirjat."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Älykäs ajopiirturi säilyttää kortin poistamisen yhteydessä syötetyn maan vain alustavasti: seuraava työpäivän päättyminen on voinut korvata sen."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "asetuksen 165/2014 34 art. 7 kohta"
+
+msgid "Country after a border crossing."
+msgstr "Maa rajanylityksen jälkeen."
+
+msgid "Country at the end of the daily working period"
+msgstr "Maa vuorokautisen työjakson lopussa"
+
+msgid "Country at the start of the daily working period"
+msgstr "Maa vuorokautisen työjakson alussa"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Kyseessä olevia vuorokautisia työjaksoja: {n}. Ne ovat vanhempia kuin kortilla yhä säilyvät paikat: uusimmat korvaavat vanhimmat, joten kortti ei voi näyttää, syötettiinkö maa."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "Tälle jaksolle on tallennettu ajoa asetuksen soveltamisalan ulkopuolella (OUT): velvollisuus ei ehkä päde. Tarkista, mikä matka oli kyseessä."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "15. kesäkuuta 2019 alkaen älykäs ajopiirturi voi tallentaa sijainnin itse, jolloin maata ei tarvitse syöttää. Tämä kortti ei näytä, mitä ajopiirturia käytettiin."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "Tällä jaksolla kortille ei ole tallennettu ajoa, joten kortti ei näytä, että ajopiirturi olisi ollut käytössä."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Kortilla on maa tämän jakson muulta ajankohdalta tai ajopiirturin olettama maa. Se voi olla se, joka olisi pitänyt syöttää."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Kortilla ei ole syötettyä maata tämän vuorokautisen työjakson lopulle."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Kortilla ei ole syötettyä maata tämän vuorokautisen työjakson alulle."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Rajanylityksen jälkeen syötettävää maata (asetuksen (EU) N:o 165/2014 34 art. 7 kohta, 2. helmikuuta 2022 alkaen) ei tarkisteta: kortti ei näytä, milloin raja ylitettiin, ellei älykäs ajopiirturi (versio 2) ole tallentanut sitä, ja sellainen ajopiirturi tallentaa ylityksen itse. Version 2 ajoneuvoyksiköt tallentavat rajanylitykset 21. elokuuta 2023 alkaen (asetus (EU) 2021/1228), ja merkintä voi olla vain version 2 korteilla (G2.2)."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Tiedosto on katkennut tai siinä on paikkamerkintä, jota ei voi lukea: se voi olla tämän jakson merkintä."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Ei ole varmaa, missä tämä vuorokautinen työjakso alkaa tai päättyy: sen vieressä on aikaa ilman tallenteita tai tietojen reuna, työtä on syötetty käsin ilman korttia, tai yli 24 tuntia kuluu ilman 9 tunnin taukoa. Tarkista, milloin työ todella alkoi ja päättyi."
+
+msgid "country at end of work day"
+msgstr "maa työpäivän lopussa"
+
+msgid "country at start of work day"
+msgstr "maa työpäivän alussa"

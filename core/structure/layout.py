@@ -39,7 +39,10 @@ HEX_DUMP_LIMIT = 64 * 1024
 
 #: Result keys that are bookkeeping, never content of one unit.
 _NOT_CONTENT = {"metadata", "raw_tags", "coverage", "sections", "generations",
-                "signature_verification", "ef_signature_verification"}
+                "signature_verification", "ef_signature_verification",
+                # What the analyses need to know about a data element, not
+                # something recorded in it (core.analysis.daily_places).
+                "places_coverage", "g2_vehicle_use"}
 
 _SECTION_TITLES = {
     "Overview": "Overview",

@@ -2825,8 +2825,8 @@ msgstr "Paraksti pārbaudīti"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Tehniska pārbaude, nevis oficiāla verifikācija; sertifikātu atsaukšana netiek pārbaudīta."
 
-msgid "Reg. 561/2006"
-msgstr "Regula 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Regula 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Pārkāpums · {rule}"
@@ -2837,11 +2837,11 @@ msgstr "Jāpārbauda · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Regula 561/2006 · pārkāpumi"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Regula 561/2006 + 165/2014 · pārkāpumi"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Regula 561/2006 · jāpārbauda"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Regula 561/2006 + 165/2014 · jāpārbauda"
 
 msgid "{n} infringement"
 msgstr "{n} pārkāpums"
@@ -3169,3 +3169,57 @@ msgstr "Šis posms ir daļa no vairāk nekā {days} dienu roba bez ierakstiem, t
 
 msgid "This stretch is left out of the analysis."
 msgstr "Šis posms nav iekļauts analīzē."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Blakus šī ikdienas darba laikposma sākumam vai beigām ir reģistrēta šķērsošana ar prāmi vai vilcienu: nav skaidrs, kur darbs sākās vai beidzās, un tātad arī, kura valsts bija jāievada. Pārbaudiet šķērsošanas dokumentus."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Viedais tahogrāfs kartes izņemšanas brīdī ievadīto valsti saglabā tikai provizoriski: nākamās darba dienas beigas to varēja aizstāt."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "Reg. 165/2014 34. panta 7. punkts"
+
+msgid "Country after a border crossing."
+msgstr "Valsts pēc robežas šķērsošanas."
+
+msgid "Country at the end of the daily working period"
+msgstr "Valsts ikdienas darba laikposma beigās"
+
+msgid "Country at the start of the daily working period"
+msgstr "Valsts ikdienas darba laikposma sākumā"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Attiecīgie ikdienas darba laikposmi: {n}. Tie ir senāki par vietām, ko karte vēl glabā: jaunākās aizstāj vecākās, tāpēc karte nevar parādīt, vai valsts tika ievadīta."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "Šajā laikposmā reģistrēta vadīšana ārpus regulas darbības jomas (OUT): pienākums var nebūt piemērojams. Pārbaudiet, kāds tas bija brauciens."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "No 2019. gada 15. jūnija viedais tahogrāfs var pats reģistrēt atrašanās vietu, un tad valsts nav jāievada. Šī karte nerāda, kurš tahogrāfs tika izmantots."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "Šajā laikposmā kartē nav reģistrēta vadīšana, tāpēc karte nerāda, ka tahogrāfs tika lietots."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Kartē ir valsts citā šī laikposma brīdī vai tahogrāfa pieņemta valsts. Iespējams, tā ir tā, kas bija jāievada."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Kartē nav ievadītas valsts šī ikdienas darba laikposma beigām."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Kartē nav ievadītas valsts šī ikdienas darba laikposma sākumam."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Valsts, kas jāievada pēc robežas šķērsošanas (Regulas (ES) Nr. 165/2014 34. panta 7. punkts, no 2022. gada 2. februāra), netiek pārbaudīta: karte nerāda, kad šķērsota robeža, ja vien to nav reģistrējis viedais tahogrāfs (2. versija), un šāds tahogrāfs šķērsošanu reģistrē pats. 2. versijas transportlīdzekļa vienības šķērsojumus reģistrē no 2023. gada 21. augusta (Regula (ES) 2021/1228), un šo ierakstu var saturēt tikai 2. versijas (G2.2) kartes."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Fails ir nogriezts vai satur nenolasāmu vietas ierakstu: tas var būt šī laikposma ieraksts."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Nav skaidrs, kur šis ikdienas darba laikposms sākas vai beidzas: blakus tam ir laiks bez ierakstiem vai datu mala, darbs ievadīts ar roku bez kartes, vai paiet vairāk nekā 24 stundas bez 9 stundu pārtraukuma. Pārbaudiet, kad darbs patiesībā sākās un beidzās."
+
+msgid "country at end of work day"
+msgstr "valsts darba dienas beigās"
+
+msgid "country at start of work day"
+msgstr "valsts darba dienas sākumā"

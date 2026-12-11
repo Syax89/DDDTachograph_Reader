@@ -39,6 +39,7 @@
    "overspeeding_control": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "overspeeding_events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "places": "963b8a2fa0e33e51595d291c960d5a55ddc5d2fa407ad62802b06b620232a624",
+   "places_coverage": "fb36068265003f7c14ad4eac59c5a27bf0a16fa87ec43129a118965fa96e8ce1",
    "power_interruptions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "previous_vehicle": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
    "sensor_daily_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -64,7 +65,7 @@
    "vu_record_arrays": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "workshops": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "sha256": "a82c9369209aa3250d09b62823807f6e298f3922c1b104da3f3ad3bbffdc8bd6"
+  "sha256": "269a587a4b3f41f0a25d4d714f9e37c4637b633ae7a653a032cd99f69ba2950e"
  },
  "C01-G1-V1.ddd": {
   "keys": {
@@ -163,6 +164,7 @@
    "ef_signature_verification": "cff725fd91771c81aa2e30e4053a0ba814c1a642791318cf1ba930db70185390",
    "events": "a185fa1fab2a2ccf1ed37b998c88dd43380f6cb721e8686fa3e5b5c12f18f07b",
    "faults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "g2_vehicle_use": "5e16aeafaa07fec64a2a3dcd6ef9b97b29462ab2eb17f3f6973977aa36dda971",
    "generations": "4bb557c874d0965a9d37406791538001720038bdaa78e44e8ffd1432abaa9617",
    "gnss_ad_records": "c5f400d06fc4b20d416738f06295c5905c4a3394500005976a5fb4cae0ca2381",
    "gnss_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -177,6 +179,7 @@
    "overspeeding_control": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "overspeeding_events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "places": "4922381543f0953a660adfff73ae2c4642c48849899130206ed2d8c6603ef9d3",
+   "places_coverage": "5888e0685075e48c45289c5b5ab03bc743eed6c68eb529d0b553164baa5bd960",
    "power_interruptions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "previous_vehicle": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
    "sensor_daily_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -202,7 +205,7 @@
    "vu_record_arrays": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "workshops": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "sha256": "801e5da8b310595ca052ee6d5d93a86a061dac32d4e6b3a8cd0ee081eee07c52"
+  "sha256": "4a59bbe93775f5f9e2e336cd5c3a5fa814a20e8bfb7a34ac3f1e26da9fa663e9"
  },
  "C01-G2-V1.ddd": {
   "keys": {

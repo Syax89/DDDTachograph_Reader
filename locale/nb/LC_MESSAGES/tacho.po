@@ -2821,8 +2821,8 @@ msgstr "Signaturer verifisert"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Teknisk kontroll, ikke en offisiell verifisering; tilbakekalling av sertifikater kontrolleres ikke."
 
-msgid "Reg. 561/2006"
-msgstr "Forordn. 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Forordn. 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Overtredelse · {rule}"
@@ -2833,11 +2833,11 @@ msgstr "Må kontrolleres · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Forordn. 561/2006 · overtredelser"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Forordn. 561/2006 + 165/2014 · overtredelser"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Forordn. 561/2006 · må kontrolleres"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Forordn. 561/2006 + 165/2014 · må kontrolleres"
 
 msgid "{n} infringement"
 msgstr "{n} overtredelse"
@@ -3165,3 +3165,57 @@ msgstr "Denne perioden er del av et hull på mer enn {days} dager uten registrer
 
 msgid "This stretch is left out of the analysis."
 msgstr "Denne perioden er utelatt fra analysen."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Det er registrert en overfart med ferje eller tog ved starten eller slutten av denne daglige arbeidsperioden: det er ikke sikkert hvor arbeidet begynte eller sluttet, og dermed hvilket land som skulle legges inn. Kontroller dokumentene for overfarten."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "En smart fartsskriver lagrer bare foreløpig landet som legges inn når kortet tas ut: neste avslutning av en arbeidsdag kan ha erstattet det."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "art. 34 nr. 7 forordn. 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Land etter en grensepassering."
+
+msgid "Country at the end of the daily working period"
+msgstr "Land ved slutten av den daglige arbeidsperioden"
+
+msgid "Country at the start of the daily working period"
+msgstr "Land ved starten av den daglige arbeidsperioden"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Berørte daglige arbeidsperioder: {n}. De er eldre enn stedene kortet fortsatt har lagret: de nyeste erstatter de eldste, så kortet kan ikke vise om landet ble lagt inn."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "I denne perioden er det registrert kjøring utenfor forordningens virkeområde (OUT): plikten gjelder kanskje ikke. Kontroller hva slags tur det var."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "Siden 15. juni 2019 kan en smart fartsskriver registrere posisjonen selv, og da trenger ikke landet legges inn. Dette kortet viser ikke hvilken fartsskriver som ble brukt."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "Det er ikke registrert kjøring med kortet i denne perioden, så kortet viser ikke at en fartsskriver var i bruk."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Kortet inneholder et land på et annet tidspunkt i denne perioden, eller et land fartsskriveren har antatt. Det kan være det som skulle legges inn."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Kortet inneholder ikke noe innlagt land for slutten av denne daglige arbeidsperioden."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Kortet inneholder ikke noe innlagt land for starten av denne daglige arbeidsperioden."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Landet som skal legges inn etter en grensepassering (art. 34 nr. 7 i forordning (EU) nr. 165/2014, fra 2. februar 2022) kontrolleres ikke: et kort viser ikke når en grense ble passert, med mindre en smart fartsskriver (versjon 2) har registrert det, og en slik fartsskriver registrerer selv passeringen. Kjøretøyenheter versjon 2 registrerer grensepasseringer fra 21. august 2023 (forordning (EU) 2021/1228), og bare kort versjon 2 (G2.2) kan inneholde den registreringen."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Filen er avkortet eller inneholder en stedsregistrering som ikke kan leses: det kan være den for denne perioden."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Det er ikke sikkert hvor denne daglige arbeidsperioden begynner eller slutter: ved siden av den er det tid uten registreringer eller kanten av dataene, arbeid er lagt inn manuelt uten kortet, eller det går mer enn 24 timer uten en pause på 9 timer. Kontroller når arbeidet faktisk begynte og sluttet."
+
+msgid "country at end of work day"
+msgstr "land ved arbeidsdagens slutt"
+
+msgid "country at start of work day"
+msgstr "land ved arbeidsdagens start"

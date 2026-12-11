@@ -52,6 +52,8 @@
 - Reg. (EC) No 561/2006 results in the **Daily Activities** of a driver card: a
   column, two cards and an explanation panel; what the card cannot decide is
   shown as *To be checked*, never as an infringement
+- The country entered at the start and end of the daily working period (Reg. (EU)
+  No 165/2014 art. 34(7)) is checked the same way
 
 ### Export
 - PDF, Excel, CSV, JSON export

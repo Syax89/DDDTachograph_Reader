@@ -2821,8 +2821,8 @@ msgstr "Οι υπογραφές επαληθεύτηκαν"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Τεχνικός έλεγχος, όχι επίσημη επαλήθευση· η ανάκληση πιστοποιητικών δεν ελέγχεται."
 
-msgid "Reg. 561/2006"
-msgstr "Καν. 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Καν. 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Παράβαση · {rule}"
@@ -2833,11 +2833,11 @@ msgstr "Προς έλεγχο · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Καν. 561/2006 · παραβάσεις"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Καν. 561/2006 + 165/2014 · παραβάσεις"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Καν. 561/2006 · προς έλεγχο"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Καν. 561/2006 + 165/2014 · προς έλεγχο"
 
 msgid "{n} infringement"
 msgstr "{n} παράβαση"
@@ -3165,3 +3165,57 @@ msgstr "Αυτό το διάστημα ανήκει σε κενό άνω των 
 
 msgid "This stretch is left out of the analysis."
 msgstr "Αυτό το διάστημα εξαιρείται από την ανάλυση."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Δίπλα στην αρχή ή στο τέλος αυτής της ημερήσιας περιόδου εργασίας καταγράφηκε διέλευση με πορθμείο ή τρένο: δεν είναι βέβαιο πού άρχισε ή τελείωσε η εργασία, άρα ούτε ποια χώρα έπρεπε να καταχωριστεί. Ελέγξτε τα έγγραφα της διέλευσης."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Ο έξυπνος ταχογράφος διατηρεί μόνο προσωρινά τη χώρα που καταχωρίζεται κατά την εξαγωγή της κάρτας: το επόμενο τέλος εργάσιμης ημέρας μπορεί να την έχει αντικαταστήσει."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "άρθ. 34 παρ. 7 Καν. 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Χώρα μετά τη διέλευση συνόρων."
+
+msgid "Country at the end of the daily working period"
+msgstr "Χώρα στο τέλος της ημερήσιας περιόδου εργασίας"
+
+msgid "Country at the start of the daily working period"
+msgstr "Χώρα στην αρχή της ημερήσιας περιόδου εργασίας"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Ημερήσιες περίοδοι εργασίας που αφορά: {n}. Είναι παλαιότερες από τους τόπους που διατηρεί ακόμη η κάρτα: οι νεότεροι αντικαθιστούν τους παλαιότερους, άρα η κάρτα δεν μπορεί να δείξει αν καταχωρίστηκε η χώρα."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "Σε αυτή την περίοδο καταγράφηκε οδήγηση εκτός του πεδίου εφαρμογής του κανονισμού (OUT): η υποχρέωση ίσως δεν ισχύει. Ελέγξτε ποιο ήταν το ταξίδι."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "Από τις 15 Ιουνίου 2019 ο έξυπνος ταχογράφος μπορεί να καταγράφει μόνος του τη θέση, και τότε η χώρα δεν χρειάζεται να καταχωριστεί. Αυτή η κάρτα δεν δείχνει ποιος ταχογράφος χρησιμοποιήθηκε."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "Σε αυτή την περίοδο δεν έχει καταγραφεί οδήγηση με την κάρτα, άρα η κάρτα δεν δείχνει ότι χρησιμοποιήθηκε ταχογράφος."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Η κάρτα περιέχει χώρα σε άλλη στιγμή αυτής της περιόδου ή χώρα που υπέθεσε ο ταχογράφος. Μπορεί να είναι αυτή που έπρεπε."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Η κάρτα δεν περιέχει καταχωρισμένη χώρα για το τέλος αυτής της ημερήσιας περιόδου εργασίας."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Η κάρτα δεν περιέχει καταχωρισμένη χώρα για την αρχή αυτής της ημερήσιας περιόδου εργασίας."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Η χώρα που καταχωρίζεται μετά τη διέλευση συνόρων (άρθ. 34 παρ. 7 του κανονισμού (ΕΕ) αριθ. 165/2014, από τις 2 Φεβρουαρίου 2022) δεν ελέγχεται: η κάρτα δεν δείχνει πότε έγινε διέλευση συνόρων, εκτός αν την κατέγραψε έξυπνος ταχογράφος (έκδοση 2), και ένας τέτοιος ταχογράφος καταγράφει μόνος του τη διέλευση. Οι μονάδες οχήματος έκδοσης 2 καταγράφουν τις διελεύσεις από τις 21 Αυγούστου 2023 (Κανονισμός (ΕΕ) 2021/1228), και μόνο οι κάρτες έκδοσης 2 (G2.2) μπορούν να περιέχουν αυτή την εγγραφή."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Το αρχείο είναι κομμένο ή περιέχει εγγραφή τόπου που δεν διαβάζεται: μπορεί να είναι αυτή της περιόδου."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Δεν είναι βέβαιο πού αρχίζει ή τελειώνει αυτή η ημερήσια περίοδος εργασίας: δίπλα της υπάρχει χρόνος χωρίς καταγραφές ή το όριο των δεδομένων, καταχωρίστηκε εργασία με το χέρι χωρίς την κάρτα, ή περνούν πάνω από 24 ώρες χωρίς διακοπή 9 ωρών. Ελέγξτε πότε πραγματικά άρχισε και τελείωσε η εργασία."
+
+msgid "country at end of work day"
+msgstr "χώρα στο τέλος της ημέρας εργασίας"
+
+msgid "country at start of work day"
+msgstr "χώρα στην αρχή της ημέρας εργασίας"

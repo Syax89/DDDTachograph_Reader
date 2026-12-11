@@ -2825,8 +2825,8 @@ msgstr "Podpisy overené"
 msgid "Technical check, not an official verification; certificate revocation not checked."
 msgstr "Technická kontrola, nie úradné overenie; zrušenie platnosti certifikátov sa nekontroluje."
 
-msgid "Reg. 561/2006"
-msgstr "Nar. 561/2006"
+msgid "Reg. 561/2006 + 165/2014"
+msgstr "Nar. 561/2006 + 165/2014"
 
 msgid "Infringement · {rule}"
 msgstr "Porušenie · {rule}"
@@ -2837,11 +2837,11 @@ msgstr "Na overenie · {rule}"
 msgid "{text} (+{n})"
 msgstr "{text} (+{n})"
 
-msgid "Reg. 561/2006 · infringements"
-msgstr "Nar. 561/2006 · porušenia"
+msgid "Reg. 561/2006 + 165/2014 · infringements"
+msgstr "Nar. 561/2006 + 165/2014 · porušenia"
 
-msgid "Reg. 561/2006 · to be checked"
-msgstr "Nar. 561/2006 · na overenie"
+msgid "Reg. 561/2006 + 165/2014 · to be checked"
+msgstr "Nar. 561/2006 + 165/2014 · na overenie"
 
 msgid "{n} infringement"
 msgstr "{n} porušenie"
@@ -3169,3 +3169,57 @@ msgstr "Tento úsek je súčasťou medzery dlhšej ako {days} dní bez záznamu,
 
 msgid "This stretch is left out of the analysis."
 msgstr "Tento úsek je z analýzy vynechaný."
+
+msgid "A ferry or train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain. Check the crossing documents."
+msgstr "Vedľa začiatku alebo konca tohto denného pracovného času bol zaznamenaný prechod trajektom alebo vlakom: nie je isté, kde sa práca začala alebo skončila, a teda ktorá krajina sa mala zadať. Skontrolujte doklady o prechode."
+
+msgid "A smart tachograph keeps the country entered when the card is withdrawn only provisionally: the next end of a work day may have replaced it."
+msgstr "Inteligentný tachograf uchováva krajinu zadanú pri vybratí karty len predbežne: ďalší koniec pracovného dňa ju mohol nahradiť."
+
+msgid "Art. 34(7) Reg. 165/2014"
+msgstr "čl. 34 ods. 7 nar. 165/2014"
+
+msgid "Country after a border crossing."
+msgstr "Krajina po prekročení hranice."
+
+msgid "Country at the end of the daily working period"
+msgstr "Krajina na konci denného pracovného času"
+
+msgid "Country at the start of the daily working period"
+msgstr "Krajina na začiatku denného pracovného času"
+
+msgid "Daily working periods concerned: {n}. They are older than the places the card still holds: the newest replace the oldest, so the card cannot show whether the country was entered."
+msgstr "Dotknuté denné pracovné časy: {n}. Sú staršie než miesta, ktoré karta ešte uchováva: najnovšie nahrádzajú najstaršie, karta preto nemôže ukázať, či bola krajina zadaná."
+
+msgid "Driving outside the scope of the Regulation (OUT) was recorded in this period: the obligation may not apply. Check what the trip was."
+msgstr "V tomto období bola zaznamenaná jazda mimo pôsobnosti nariadenia (OUT): povinnosť sa nemusí uplatniť. Overte, o akú jazdu išlo."
+
+msgid "From 15 June 2019 a smart tachograph may record the position by itself, and then the country need not be entered. This card does not show which tachograph was used."
+msgstr "Od 15. júna 2019 môže inteligentný tachograf zaznamenávať polohu sám a vtedy netreba krajinu zadávať. Táto karta neukazuje, ktorý tachograf sa použil."
+
+msgid "No driving is recorded with the card in this period, so the card does not show that a tachograph was in use."
+msgstr "V tomto období nie je na karte zaznamenaná žiadna jazda, karta teda neukazuje, že sa tachograf používal."
+
+msgid "The card holds a country at another time of this period, or one assumed by the tachograph. It may be the one that was due."
+msgstr "Karta obsahuje krajinu z iného okamihu tohto obdobia alebo krajinu predpokladanú tachografom. Môže to byť tá, ktorá sa mala zadať."
+
+msgid "The card holds no country entered for the end of this daily working period."
+msgstr "Karta neobsahuje zadanú krajinu pre koniec tohto denného pracovného času."
+
+msgid "The card holds no country entered for the start of this daily working period."
+msgstr "Karta neobsahuje zadanú krajinu pre začiatok tohto denného pracovného času."
+
+msgid "The country to be entered after crossing a border (art. 34(7) of Regulation (EU) No 165/2014, from 2 February 2022) is not checked: a card does not show when a border was crossed unless a smart tachograph (version 2) recorded it, and such a tachograph records the crossing by itself. Version 2 vehicle units record crossings from 21 August 2023 (Regulation (EU) 2021/1228), and only version 2 cards (G2.2) can hold that record."
+msgstr "Krajina, ktorá sa zadáva po prekročení hranice (čl. 34 ods. 7 nariadenia (EÚ) č. 165/2014, od 2. februára 2022), sa nekontroluje: karta neukazuje, kedy bola hranica prekročená, ak to nezaznamenal inteligentný tachograf (verzia 2), a taký tachograf zaznamenáva prekročenie sám. Palubné jednotky verzie 2 zaznamenávajú prekročenia od 21. augusta 2023 (nariadenie (EÚ) 2021/1228) a tento záznam môžu obsahovať len karty verzie 2 (G2.2)."
+
+msgid "The file is cut short, or holds a place record that cannot be read: it may be the one of this period."
+msgstr "Súbor je skrátený alebo obsahuje nečitateľný záznam miesta: môže to byť záznam tohto obdobia."
+
+msgid "Where this daily working period starts or ends is not certain: next to it there is time without records or the edge of the data, work was entered by hand without the card, or more than 24 hours pass with no 9-hour break. Check when the work really started and ended."
+msgstr "Nie je isté, kde sa tento denný pracovný čas začína alebo končí: vedľa neho je čas bez záznamov alebo okraj údajov, práca bola zadaná ručne bez karty, alebo uplynie viac než 24 hodín bez 9-hodinového prerušenia. Overte, kedy sa práca skutočne začala a skončila."
+
+msgid "country at end of work day"
+msgstr "krajina na konci pracovného dňa"
+
+msgid "country at start of work day"
+msgstr "krajina na začiatku pracovného dňa"

@@ -19,6 +19,9 @@ import pytest
 
 from core.analysis import regulation_561 as r561
 from core.analysis.regulation_561 import STATUS_INDETERMINATE, STATUS_INFRINGEMENT, analyse_result
+from tests.unit.test_daily_places_34 import (
+    BEGIN, DAY_SHIFT, END, SMART_ERA, T, TestAcrossMidnight, card as place_card, framed, iso, overwritten,
+)
 from tests.unit.test_regulation_561 import (
     CROSSING_BEGIN, CROSSING_END, LEAD, MONDAY_2024_1258, OUT_END, SUNDAY_BEFORE, _fill, condition, cycle,
     day_cycle, duty, length, make_days,
@@ -101,6 +104,24 @@ SCENARIOS = {
                         + [("REST", 3000)]),
               [condition(15 * 60 + 45, CROSSING_BEGIN), condition(15 * 60 + 45 + 1420, CROSSING_END)]),
         "goods", {r561.REASON_CROSSING}),
+    # Art. 34(7) Reg. 165/2014: countries that are not on the card (core.analysis.daily_places).
+    "place_boundary": (place_card([("DRIVE", 240)], []), None, {r561.REASON_PLACE_BOUNDARY}),
+    "place_entry_elsewhere": (framed(DAY_SHIFT, [(T + 61, BEGIN), (T + 464, END)]), None,
+                              {r561.REASON_PLACE_ENTRY_ELSEWHERE}),
+    "place_buffer": (place_card((DAY_SHIFT + [("REST", 915)]) * 4, [(3 * 1440, BEGIN), (3 * 1440 + 525, END)],
+                                coverage=[{"empty_slots": 0, "oldest_entry": iso(3 * 1440 - 200),
+                                           "unreadable": []}]), None, {r561.REASON_PLACE_BUFFER}),
+    "place_unreadable": (framed(DAY_SHIFT, coverage=[{"empty_slots": 50, "oldest_entry": iso(0),
+                                                      "unreadable": [iso(T + 5)]}]), None,
+                         {r561.REASON_PLACE_UNREADABLE}),
+    "place_smart": (framed(DAY_SHIFT, start=SMART_ERA), None, {r561.REASON_PLACE_SMART}),
+    "place_no_driving": (framed([("WORK", 300)]), None, {r561.REASON_PLACE_NO_DRIVING}),
+    "place_out_of_scope": (framed(DAY_SHIFT, conditions=[{"timestamp": iso(T + 10), "type_code": 1},
+                                                         {"timestamp": iso(T + 200), "type_code": 2}]), None,
+                           {r561.REASON_PLACE_OUT}),
+    "place_overwritten": (overwritten(), None, {r561.REASON_PLACE_OVERWRITTEN}),
+    "place_crossing": (framed(TestAcrossMidnight.ON_BOARD, conditions=TestAcrossMidnight.CROSSINGS[0]), None,
+                       {r561.REASON_CROSSING, r561.REASON_PLACE_CROSSING}),
 }
 
 
