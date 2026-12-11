@@ -365,21 +365,17 @@ class TestMultiManningDailyRest:
         assert build_timeline(days).crew == ()
         assert statuses(analyse_days(days), RULE_DAILY_REST) == [status]
 
-    @pytest.mark.parametrize("first, status", [
-        ([("WORK", 600, True, "Manual")], STATUS_INDETERMINATE),
-        ([("AVAILABLE", 600, True, "Manual")], STATUS_INDETERMINATE),
-        ([("WORK", 600)], STATUS_INFRINGEMENT),                                   # the card in
-        ([("REST", 60, True, "Manual"), ("WORK", 540)], STATUS_INFRINGEMENT),     # only rest by hand
-    ])
-    def test_solo_driving_after_an_entry_by_hand_does_not_show_one_driver(self, first, status):
-        blocks = first + [("DRIVE", 270), ("WORK", 150), ("REST", 540)]
+    def test_solo_driving_after_an_entry_by_hand_shows_a_single_driver(self):
+        blocks = [("WORK", 60, True, "Manual"), ("DRIVE", 270), ("WORK", 870), ("REST", 540)]
         report = analyse_days(make_days(LEAD + blocks))
-        assert statuses(report, RULE_DAILY_REST) == [status]
+        assert statuses(report, RULE_DAILY_REST) == [STATUS_INFRINGEMENT]
 
-    def test_a_period_with_a_hand_entry_failing_both_windows_is_an_infringement(self):
-        blocks = [("WORK", 600, True, "Manual"), ("DRIVE", 270), ("WORK", 150), ("REST", 480), ("WORK", 600)]
+    def test_ten_hours_entered_by_hand_then_solo_driving_is_judged_on_24_hours(self):
+        # Art. 4(o): no second driver after the first hour, whatever was entered
+        # by hand before it. The 9 h rest ends in the 26th hour.
+        blocks = [("WORK", 600, True, "Manual"), ("DRIVE", 270), ("WORK", 150), ("REST", 540)]
         report = analyse_days(make_days(LEAD + blocks))
-        assert daily(report) == [(STATUS_INFRINGEMENT, "Art. 8(5)", 480, "2024-01-02T12:00Z", [])]
+        assert daily(report) == [(STATUS_INFRINGEMENT, "Art. 8(1)-(2)", 420, "2024-01-02T06:00Z", [])]
 
     def test_crew_driving_over_ten_hours_is_an_infringement(self):
         blocks = crewed(duty(660) + [("REST", 540)])

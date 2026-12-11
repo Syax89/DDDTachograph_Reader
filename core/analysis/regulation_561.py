@@ -144,13 +144,15 @@ limits are the same for one driver and for two.
   optional in the first hour; Commission enforcement guidance, TRACE, not
   binding) to the start of the next rest of at least 9 h, or to the end of the
   30 h, is recorded in crew status. A rest of 9 h inside 30 h is then enough. A
-  period with no crew status and no work or availability entered by hand in its
-  first 24 h is a single driver's. Any other period is mixed, a gap without crew
-  status of any length included: the 24 h window is not applied against the
-  driver, so what only that window fails is indeterminate, and what fails the
-  30 h window too is an infringement. An entry made by hand (card out) does not
-  say whether there was a second driver, and solo driving later in the period is
-  not taken as proof that there was none: a cautious choice of this program.
+  period with no crew status in its first 24 h (no second card in the
+  tachograph) is a single driver's: art. 4(o) requires the second driver after
+  the first hour, so solo driving recorded later than that excludes
+  multi-manning. But one with work or availability entered by hand (card out, so
+  no crew status either way) and no driving after the first hour does not show
+  it. Any other period is mixed, a gap without crew status of any length
+  included: the 24 h window is not applied against the driver, so what only that
+  window fails is indeterminate, and what fails the 30 h window too is an
+  infringement.
 * **Reduced daily rests (art. 4(g), 8(4)).** A multi-manned driver's rest of 9 h
   to 11 h is a reduced daily rest like any other and counts toward the three,
   also when it ends between the 24th and the 30th hour, unless a rest of 3 h
@@ -1206,17 +1208,17 @@ class _Team(NamedTuple):
 def _manning(team, ref, until):
     """Whether the daily driving period from ``ref`` to ``until`` was multi-manned (art. 4(o)).
 
-    ``_SINGLE``: no crew status and nothing entered by hand in its first 24 h.
-    ``_MULTI``: crew status all the way from one hour after the first driving to
-    ``until`` (at most 30 h after ``ref``). ``_MIXED``: anything else; an entry
-    made by hand cannot say whether there was a second driver.
+    ``_SINGLE``: no crew status in its first 24 h. ``_MULTI``: crew status all
+    the way from one hour after the first driving to ``until`` (at most 30 h
+    after ``ref``). ``_MIXED``: anything else, and a period with no crew status
+    but with entries made by hand and no driving after the first hour.
     """
     day_end = min(until, ref + _DAY)
-    if not any(_overlap(s, e, ref, day_end) for s, e in team.crew):
-        by_hand = any(_overlap(s, e, ref, day_end) for s, e in team.manual)
-        return _MIXED if by_hand else _SINGLE
     first = team.drive.first(ref, until)
     start = (ref if first is None else first) + MULTI_MANNING_OPTIONAL_MIN * 60
+    if not any(_overlap(s, e, ref, day_end) for s, e in team.crew):
+        by_hand = any(_overlap(s, e, ref, day_end) for s, e in team.manual)
+        return _MIXED if by_hand and not team.drive.between(start, day_end) else _SINGLE
     end = min(until, ref + MULTI_MANNING_REST_WINDOW_MIN * 60)
     covered = start < end and sum(_overlap(s, e, start, end) for s, e in team.crew) >= end - start
     return _MULTI if covered else _MIXED
