@@ -1973,7 +1973,7 @@ class ActivityTimelineChart(ttk.Frame):
             # or two wider than that budget, which would poke the frame past the
             # right edge: shrink the budget by the excess actually measured.
             budget = max(1, width - 2 * margin)
-            for _ in range(3):
+            for _attempt in range(3):
                 canvas.itemconfigure(text_id, width=budget)
                 x1, y1, x2, y2 = canvas.bbox(text_id)
                 excess = (x2 - x1) - (width - 2 * margin)
