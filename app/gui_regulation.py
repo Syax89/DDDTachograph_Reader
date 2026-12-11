@@ -170,6 +170,59 @@ def not_analysed(report):
     return lines
 
 
+def _gap_count(report):
+    gaps = (report or {}).get("card_gaps") if is_analysed(report) else None
+    return (gaps or {}).get("count") or 0
+
+
+def card_gap_note(report):
+    """The short line for the periods with the card out and no manual entry, or ``None`` (art. 34(3)).
+
+    One line, so that it takes little room: they are information the card
+    gives, not results, and the line says it in the chosen language.
+    ``None`` when the card has no such period.
+    """
+    count = _gap_count(report)
+    if count <= 0:
+        return None
+    return _("Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an "
+             "infringement.").format(count=count)
+
+
+def card_gap_explanation(report):
+    """The full sentence that heads the list of the periods, or ``None`` without periods."""
+    count = _gap_count(report)
+    if count <= 0:
+        return None
+    return _("Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) "
+             "No 165/2014): {count}. Data of the card, not an infringement: they are not "
+             "counted among the results. The card does not show what the driver did; it is "
+             "not read as rest or as a break.").format(count=count)
+
+
+def card_gap_lines(report):
+    """The detail of :func:`card_gap_note`, one line for each period (UTC), in time order."""
+    if not is_analysed(report):
+        return []
+    lines = []
+    for item in (report.get("card_gaps") or {}).get("items") or []:
+        if not isinstance(item, dict):
+            continue
+        start, end = _when(item.get("start")), _when(item.get("end"))
+        if start is None or end is None:
+            continue
+        lines.append(_("{start} → {end} (UTC): card out for {total}, {entered} not covered by a "
+                       "manual entry.").format(
+            start=start.strftime("%d/%m/%Y %H:%M"), end=end.strftime("%d/%m/%Y %H:%M"),
+            total=duration(item.get("card_out_min")), entered=duration(item.get("uncovered_min"))))
+    return lines
+
+
+def card_gap_button(shown):
+    """The label of the button that shows or hides the list of the periods."""
+    return _("Hide the periods") if shown else _("Show the periods")
+
+
 # ── Where a result goes ──────────────────────────────────────────────────────
 def _when(text):
     """``'YYYY-MM-DDTHH:MMZ'`` → aware datetime, or ``None``."""
@@ -347,7 +400,6 @@ def short_name(rule):
         r561.RULE_REST_COMPENSATION: _("weekly rest compensation"),
         r561.RULE_PLACE_START: _("country at start of work day"),
         r561.RULE_PLACE_END: _("country at end of work day"),
-        r561.RULE_CARD_GAP: _("card out, no manual entry"),
     }
     return names.get(rule, rule)
 
@@ -373,7 +425,6 @@ def full_title(rule):
                                 _("Art. 34(7) Reg. 165/2014")),
         r561.RULE_PLACE_END: (_("Country at the end of the daily working period"),
                               _("Art. 34(7) Reg. 165/2014")),
-        r561.RULE_CARD_GAP: (_("Card out, no manual entry"), _("Art. 34(3) Reg. 165/2014")),
     }
     if rule in titles:
         return titles[rule]
@@ -571,17 +622,6 @@ def _cause(code, finding):
                  "not recorded. Check what the trip was.")
     if code in _PLACE_CAUSES:
         return _place_cause(code, finding)
-    if code == r561.REASON_GAP_NONE:
-        return _("The card was out of the tachograph for {duration} and no manual entry "
-                 "covers that time. The card does not show what the driver did: it is not "
-                 "read as rest or as a break. Check with other evidence (for example the "
-                 "driver's statement).").format(duration=duration(finding.get("measured")))
-    if code == r561.REASON_GAP_PARTIAL:
-        return _("A manual entry covers only part of the time the card was out of the "
-                 "tachograph: {duration} are not covered. The card does not show what the "
-                 "driver did in them: it is not read as rest or as a break. Check with other "
-                 "evidence (for example the driver's statement).").format(
-            duration=duration(finding.get("measured")))
     if code == r561.REASON_CROSSING:                                     # W5
         return _("A ferry or train crossing was recorded. A regular daily rest (or a "
                  "reduced weekly rest) taken on board may be interrupted at most twice, "

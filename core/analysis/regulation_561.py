@@ -180,11 +180,13 @@ only when the card proves the entry is missing, indeterminate otherwise.
 
 Time away from the vehicle
 --------------------------
-Another check of the same Regulation, art. 34(3), is judged by
-:mod:`core.analysis.card_gaps` (:data:`RULE_CARD_GAP`): the card proves only a
-*gap*, the time between a withdrawal and the next insertion that no manual entry
-covers. It is never an infringement, always indeterminate ("to be checked"), and
-is never read as rest or break.
+Art. 34(3) of the same Regulation is read by :mod:`core.analysis.card_gaps`: the
+card proves only a *gap*, the time between a withdrawal and the next insertion
+that no manual entry covers. That is a fact about the card, not a result: it is
+not a finding, is in no count of infringements or "to be checked" results and
+does not change the verdict. The report gives it apart, as ``card_gaps`` (see
+:func:`_card_gaps`): the number of such periods, and one ``{"kind": "gap", ...}``
+item for each. It is never read as rest or break.
 
 :data:`NOT_MODELLED` lists every provision left out.
 """
@@ -310,8 +312,11 @@ RULE_REST_COMPENSATION = "weekly_rest_compensation"
 #: Reg. (EU) No 165/2014 art. 34(7), judged by :mod:`core.analysis.daily_places`.
 RULE_PLACE_START = "place_start_country"
 RULE_PLACE_END = "place_end_country"
-#: Reg. (EU) No 165/2014 art. 34(3), judged by :mod:`core.analysis.card_gaps`.
-RULE_CARD_GAP = "card_gap_not_entered"
+#: Reg. (EU) No 165/2014 art. 34(3), read by :mod:`core.analysis.card_gaps`: given
+#: apart as ``report["card_gaps"]``, never as a rule or a finding.
+CARD_GAP_ARTICLE = "Art. 34(3) Reg. 165/2014"
+#: The ``kind`` of each item of ``report["card_gaps"]["items"]``.
+CARD_GAP_KIND = "gap"
 
 #: ``rule id -> (article, short title)``, in report order.
 RULES = {
@@ -327,7 +332,6 @@ RULES = {
     RULE_REST_COMPENSATION: ("Art. 8(6b)-(7)", "Compensation of a reduced weekly rest"),
     RULE_PLACE_START: ("Art. 34(7) Reg. 165/2014", "Country at start of work day"),
     RULE_PLACE_END: ("Art. 34(7) Reg. 165/2014", "Country at end of work day"),
-    RULE_CARD_GAP: ("Art. 34(3) Reg. 165/2014", "Card out, no manual entry"),
 }
 #: Rules reported only when the file holds place records.
 PLACE_RULES = (RULE_PLACE_START, RULE_PLACE_END)
@@ -394,11 +398,13 @@ NOT_MODELLED = (
     "Art. 34(3) of Regulation (EU) No 165/2014, time away from the vehicle "
     "entered by hand: the card proves only a gap, the time between a withdrawal "
     "and the next insertion that no manual entry covers, and what the driver did "
-    "in it is not on the card. Such a gap is reported as to be checked, never as "
-    "an infringement and never as rest or break; no tolerance is applied. A "
-    "withdrawal the driver was authorised to make (art. 34(1)) is not on the "
-    "card. Only a gap whose withdrawal and next insertion are both on the card, "
-    "and which does not reach into a stretch left out of the analysis, is judged.",
+    "in it is not on the card. Such a gap is given apart, as information "
+    "(``card_gaps``): it is not a finding, it is in no count and does not change "
+    "the verdict, and it is never read as rest or break; no tolerance is applied. "
+    "The authorisation for a withdrawal (art. 34(1)) is not on the card; the "
+    "withdrawal itself is. Only a gap whose withdrawal and next insertion are both "
+    "on the card, and which does not reach into a stretch left out of the "
+    "analysis, is listed.",
     "Seriousness of infringements (Regulation (EU) 2016/403) and penalties: "
     "findings are not classified and no penalty is indicated.",
 )
@@ -2568,10 +2574,6 @@ _WHY_PLACE_CROSSING = (
     "A ferry/train crossing was recorded next to the start or end of this daily working period: where the work started or ended, and so which country was due, is not certain.")
 _WHY_PLACE_OVERWRITTEN = (
     "A smart tachograph keeps the country entered at a card withdrawal only provisionally: the next end of a work day may have replaced it.")
-_WHY_GAP_NONE = (
-    "The card shows no manual entry for this time, so it does not show what the driver did: it is never read as rest or as a break.")
-_WHY_GAP_PARTIAL = (
-    "A manual entry covers only part of this time: the card does not show what the driver did in the rest of it, and that is never read as rest or as a break.")
 
 #: The causes of :mod:`core.analysis.daily_places` -> English text.
 _PLACE_WHY = {
@@ -2611,8 +2613,6 @@ REASON_PLACE_NO_DRIVING = "place_no_driving"
 REASON_PLACE_OUT = "place_out_of_scope"
 REASON_PLACE_OVERWRITTEN = "place_overwritten"
 REASON_PLACE_CROSSING = "place_crossing"
-REASON_GAP_NONE = "gap_not_entered"
-REASON_GAP_PARTIAL = "gap_partly_entered"
 
 #: ``cause code -> English text`` the explanation carries for it.
 REASONS = {
@@ -2638,8 +2638,6 @@ REASONS = {
     REASON_PLACE_OUT: _WHY_PLACE_OUT,
     REASON_PLACE_OVERWRITTEN: _WHY_PLACE_OVERWRITTEN,
     REASON_PLACE_CROSSING: _WHY_PLACE_CROSSING,
-    REASON_GAP_NONE: _WHY_GAP_NONE,
-    REASON_GAP_PARTIAL: _WHY_GAP_PARTIAL,
 }
 
 
@@ -2776,27 +2774,41 @@ def _place_findings(timeline, downloads):
     return findings, judged
 
 
-def _gap_findings(timeline):
-    """The findings of art. 34(3) Reg. 165/2014, and the gaps judged.
+#: What the report says about the periods of ``report["card_gaps"]``.
+CARD_GAP_NOTE = (
+    "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No "
+    "165/2014): data of the card, not an infringement. They are not counted among the "
+    "results and do not change the verdict; the card does not show what the driver did, "
+    "which is never read as rest or as a break.")
 
-    Every one is indeterminate: the card proves a gap, never an infringement.
+
+def _card_gaps(timeline):
+    """The information of art. 34(3) Reg. 165/2014: ``report["card_gaps"]``.
+
+    Not findings: every item is a fact the card shows (``kind`` ``"gap"``).
+    ``count`` is the number of periods, ``judged`` the number of gaps looked at
+    (those with no manual entry left included), ``uncovered_min`` the total of
+    the minutes no manual entry covers.
     """
     gaps, judged = card_gaps.judge(timeline.card_states, timeline.long_gaps)
-    findings = []
-    for gap in gaps:
-        minutes = gap.unknown // 60
-        total = (gap.end - gap.start) // 60
-        if gap.coverage == card_gaps.COVERAGE_PARTIAL:
-            detail = (f"The card was out for {format_minutes(total)} between a withdrawal and the next "
-                      f"insertion; {format_minutes(minutes)} of it are not covered by a manual entry.")
-            why = _WHY_GAP_PARTIAL
-        else:
-            detail = (f"The card was out for {format_minutes(total)} between a withdrawal and the next "
-                      f"insertion; no manual entry covers it.")
-            why = _WHY_GAP_NONE
-        raw = _Raw(RULE_CARD_GAP, gap.start, gap.end, minutes, 0, "minutes", detail)
-        findings.append(_finding(raw, STATUS_INDETERMINATE, why, timeline))
-    return findings, judged
+    items = [{
+        "kind": CARD_GAP_KIND,
+        "article": CARD_GAP_ARTICLE,
+        "start": iso_utc(gap.start),
+        "end": iso_utc(gap.end),
+        "card_out_min": (gap.end - gap.start) // 60,
+        "uncovered_min": gap.unknown // 60,
+        "coverage": gap.coverage,
+    } for gap in gaps]
+    return {
+        "kind": CARD_GAP_KIND,
+        "article": CARD_GAP_ARTICLE,
+        "note": CARD_GAP_NOTE,
+        "judged": judged,
+        "count": len(items),
+        "uncovered_min": sum(item["uncovered_min"] for item in items),
+        "items": items,
+    }
 
 
 # ── Public API ───────────────────────────────────────────────────────────────
@@ -2855,15 +2867,12 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None, week
         for rule, count in counts.items():
             assessed[rule] = assessed.get(rule, 0) + count
     downloads = [d for d in places or () if d]
-    found, judged = _gap_findings(timeline)
-    findings += found
-    assessed[RULE_CARD_GAP] = judged
     if downloads:
         found, judged = _place_findings(timeline, downloads)
         findings += found
+        order = list(RULES)
+        findings.sort(key=lambda f: (f["start"], order.index(f["rule"]), f["end"]))
         assessed.update(dict.fromkeys(PLACE_RULES, judged))
-    order = list(RULES)
-    findings.sort(key=lambda f: (f["start"], order.index(f["rule"]), f["end"]))
     by_rule = {}
     for rule, (article, title) in RULES.items():
         if rule in PLACE_RULES and not downloads:
@@ -2890,7 +2899,8 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None, week
                 "out_of_scope_min": sum(e - s for s, e in _merge_intervals(
                     (s, e) for s, e, _ in timeline.out_of_scope)) // 60,
                 "crossings": len(timeline.crossings)},
-        transport=transport, summary=summary, findings=findings, week_timezone=zone.name)
+        transport=transport, summary=summary, findings=findings, card_gaps=_card_gaps(timeline),
+        week_timezone=zone.name)
 
 
 def analyse_result(result, *, transport=None, week_timezone="UTC") -> dict:
@@ -2949,6 +2959,13 @@ def format_report(report) -> list[str]:
         end = finding.get("local_end", finding["end"])
         lines.append(f"[{finding['status'].upper()}] {finding['article']} {start} -> {end}")
         lines.append(f"    {finding['explanation']}")
+    gaps = report.get("card_gaps") or {}
+    if gaps.get("count"):
+        lines += ["", f"[INFORMATION] {gaps['article']}: {gaps['count']} period(s) with the card out and "
+                      f"no manual entry, {format_minutes(gaps['uncovered_min'])} not entered in all.",
+                  f"    {gaps['note']}"]
+        lines += [f"    {item['start']} -> {item['end']}: card out {format_minutes(item['card_out_min'])}, "
+                  f"{format_minutes(item['uncovered_min'])} not entered" for item in gaps["items"]]
     lines += ["", "Not modelled:"]
     lines += [f"  - {item}" for item in report["not_modelled"]]
     lines.append("=" * 60)

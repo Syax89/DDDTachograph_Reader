@@ -2,13 +2,15 @@
 
 When a driver is away from the vehicle and cannot use its tachograph, the
 periods of other work, availability and break or rest are entered with the
-manual entry facility when the card is next inserted (art. 34(3)(b)). Art. 34
-applies from 2 March 2015 (art. 48).
+manual entry facility when the card is next inserted (art. 34(3)(b); not the
+driving, which the tachograph records). Art. 34 applies from 2 March 2015
+(art. 48).
 
 What the card proves is the **gap**, not an infringement. A driver card writes,
 for the time between a withdrawal and the next insertion, one ActivityChangeInfo
-word per change (Annex IC §2.1 of Implementing Regulation (EU) 2016/799; Annex IB
-§2.1 of Regulation (EC) No 1360/2002 for generation 1, same bits): with ``p`` = 1
+word per change (Annex IC §2.1 of Implementing Regulation (EU) 2016/799; Annex IB,
+Appendix 1 (data dictionary), §2.1 of Regulation (EC) No 1360/2002 for generation 1,
+same bits): with ``p`` = 1
 (card not inserted) the bit ``c`` is ``0`` = UNKNOWN, ``1`` = KNOWN (manually
 entered). UNKNOWN is what no manual entry covers (Annex IC chapter 1, note 2 to
 the definitions of continuous driving time and cumulative break); the cardholder
@@ -22,11 +24,15 @@ next insertion is
 
 What the driver did in an UNKNOWN part is not on the card: it is never read as
 rest or as a break, and there is no infringement of art. 34(3) or of Regulation
-(EC) No 561/2006 to prove. Every result is *indeterminate*. The regulations give
-no tolerance for such a gap: none is made up. Withdrawals the driver was
-authorised to make (art. 34(1)) are not on the card either.
+(EC) No 561/2006 to prove. So the gap is information, not a result: the analysis
+gives it apart (``report["card_gaps"]``), in no count of infringements or of
+results to be checked, and it does not change the verdict. The regulations give
+no tolerance for such a gap: none is made up. The authorisation for a
+withdrawal (art. 34(1)) is not on the card; the withdrawal itself is.
 
-Only a gap whose withdrawal **and** next insertion are both on the card is
+The withdrawal record is written with ``c`` = 0, and an entry by hand can be
+written over it (same minute, later record): each record is read by its own
+``c``. Only a gap whose withdrawal **and** next insertion are both on the card is
 judged: a card out since before the first record, or when the records end, is
 not. Neither is a gap that reaches into a stretch left out of the analysis
 because no day is recorded for too long

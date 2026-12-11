@@ -3224,23 +3224,23 @@ msgstr "krajina na konci pracovného dňa"
 msgid "country at start of work day"
 msgstr "krajina na začiatku pracovného dňa"
 
-msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Manuálny záznam pokrýva len časť času, keď bola karta mimo tachografu: {duration} nie je pokrytých. Karta nezobrazuje, čo vodič v tom čase robil: nečíta sa ani ako odpočinok, ani ako prestávka. Overte inými dôkazmi (napríklad výpoveďou vodiča)."
-
-msgid "Art. 34(3) Reg. 165/2014"
-msgstr "čl. 34 ods. 3 nar. 165/2014"
-
-msgid "Card out, no manual entry"
-msgstr "Karta vybratá, žiadny manuálny záznam"
-
 msgid "Card out, time not entered."
 msgstr "Karta vybratá, čas nezapísaný."
 
-msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Karta bola mimo tachografu {duration} a žiadny manuálny záznam tento čas nepokrýva. Karta nezobrazuje, čo vodič robil: nečíta sa ani ako odpočinok, ani ako prestávka. Overte inými dôkazmi (napríklad výpoveďou vodiča)."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Obdobia s vybratou kartou a bez manuálneho záznamu (čl. 34 ods. 3 nariadenia (EÚ) č. 165/2014): {count}. Údaj z karty, nie porušenie: nepočítajú sa medzi výsledky. Karta neukazuje, čo vodič robil; nečíta sa to ako odpočinok ani prestávka."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
-msgstr "Keď bola karta mimo tachografu a manuálny záznam tento čas nepokrýva alebo ho pokrýva len sčasti (čl. 34 ods. 3 nar. (EÚ) č. 165/2014, od 2. marca 2015), program hlási medzeru ako „Na overenie“, nikdy ako porušenie. Nečíta ju ako odpočinok ani ako prestávku a neuplatňuje žiadnu toleranciu. Vybratia, na ktoré bol vodič oprávnený, jazda bez karty a údaje z jednotky vo vozidle sa nehodnotia."
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): karta vybratá na {total}, {entered} nie je pokrytých manuálnym záznamom."
 
-msgid "card out, no manual entry"
-msgstr "karta vybratá, žiadny manuálny záznam"
+msgid "Show the periods"
+msgstr "Zobraziť obdobia"
+
+msgid "Hide the periods"
+msgstr "Skryť obdobia"
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Ak bola karta mimo tachografu a manuálny záznam tento čas nepokrýva alebo len sčasti (čl. 34 ods. 3 nariadenia (EÚ) č. 165/2014, od 2. marca 2015), záznam mohol byť požadovaný. Program ukáže medzeru len ako poznámku, nikdy ako porušenie a nie medzi výsledkami, pretože karta neukazuje, čo vodič robil. Nečíta ju ako odpočinok ani prestávku a nepoužíva žiadnu toleranciu. Karta ukazuje vybratia, nie ich povolenie (čl. 34 ods. 1); jazda bez karty a údaje z jednotky vo vozidle sa nehodnotia."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
+msgstr "Karta vybratá bez ručného zadania (čl. 34 ods. 3): {count}. Údaj z karty, nie porušenie."

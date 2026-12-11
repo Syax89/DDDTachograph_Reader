@@ -225,10 +225,12 @@ def not_assessed_items():
         (_("Card out, time not entered."),
          _("When the card was out of the tachograph and a manual entry covers none or "
            "only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from "
-           "2 March 2015), the program reports the gap as “To be checked”, never as an "
-           "infringement. It does not read the gap as rest or as a break, and applies no "
-           "tolerance. Withdrawals the driver was allowed to make, driving without a "
-           "card and vehicle-unit data are not assessed.")),
+           "2 March 2015), an entry may have been due. The program shows the gap only "
+           "as a note, never as an infringement and not among the results, because the "
+           "card does not show what the driver did. It does not read the gap as rest or "
+           "as a break, and applies no tolerance. The card shows the withdrawals but "
+           "not the authorisation for them (art. 34(1)); driving without a card and "
+           "vehicle-unit data are not assessed.")),
         (_("Vehicle-unit downloads."),
          _("They are not analysed: their data belong to a vehicle and its card "
            "slots, not to one driver.")),

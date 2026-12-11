@@ -3220,23 +3220,23 @@ msgstr "land aan einde werkdag"
 msgid "country at start of work day"
 msgstr "land aan begin werkdag"
 
-msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Een handmatige invoer dekt slechts een deel van de tijd dat de kaart uit de tachograaf was: {duration} zijn niet gedekt. De kaart toont niet wat de bestuurder in die tijd deed: het wordt niet gelezen als rust of als pauze. Controleer met ander bewijs (bijvoorbeeld de verklaring van de bestuurder)."
-
-msgid "Art. 34(3) Reg. 165/2014"
-msgstr "Art. 34, lid 3, Vo. 165/2014"
-
-msgid "Card out, no manual entry"
-msgstr "Kaart verwijderd, geen handmatige invoer"
-
 msgid "Card out, time not entered."
 msgstr "Kaart verwijderd, tijd niet ingevoerd."
 
-msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "De kaart was {duration} uit de tachograaf en geen handmatige invoer dekt die tijd. De kaart toont niet wat de bestuurder deed: het wordt niet gelezen als rust of als pauze. Controleer met ander bewijs (bijvoorbeeld de verklaring van de bestuurder)."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Perioden met de kaart verwijderd en zonder handmatige invoer (art. 34, lid 3, Verordening (EU) nr. 165/2014): {count}. Gegeven van de kaart, geen overtreding: ze worden niet meegeteld bij de resultaten. De kaart toont niet wat de bestuurder deed; het wordt niet gelezen als rust of als onderbreking."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
-msgstr "Als de kaart uit de tachograaf was en een handmatige invoer die tijd niet of slechts gedeeltelijk dekt (art. 34, lid 3, Vo. (EU) nr. 165/2014, vanaf 2 maart 2015), meldt het programma de leemte als „Te controleren”, nooit als overtreding. Het leest haar niet als rust of als pauze en past geen tolerantie toe. Verwijderingen waartoe de bestuurder gemachtigd was, rijden zonder kaart en gegevens van de voertuigunit worden niet beoordeeld."
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): kaart {total} verwijderd, {entered} niet gedekt door een handmatige invoer."
 
-msgid "card out, no manual entry"
-msgstr "kaart verwijderd, geen handmatige invoer"
+msgid "Show the periods"
+msgstr "Perioden tonen"
+
+msgid "Hide the periods"
+msgstr "Perioden verbergen"
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Als de kaart uit de tachograaf was en een handmatige invoer die tijd niet of slechts gedeeltelijk dekt (art. 34, lid 3, Verordening (EU) nr. 165/2014, vanaf 2 maart 2015), kan een invoer verschuldigd zijn geweest. Het programma toont de leemte alleen als opmerking, nooit als overtreding en niet bij de resultaten, omdat de kaart niet toont wat de bestuurder deed. Het leest haar niet als rust of als onderbreking en past geen tolerantie toe. De kaart toont de verwijderingen, niet de toestemming ervoor (art. 34, lid 1); rijden zonder kaart en gegevens van de voertuigunit worden niet beoordeeld."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
+msgstr "Kaart verwijderd zonder handmatige invoer (art. 34, lid 3): {count}. Gegeven van de kaart, geen overtreding."

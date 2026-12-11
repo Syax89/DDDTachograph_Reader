@@ -3220,23 +3220,23 @@ msgstr "Land bei Arbeitsende"
 msgid "country at start of work day"
 msgstr "Land bei Arbeitsbeginn"
 
-msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Eine manuelle Eingabe deckt nur einen Teil der Zeit ab, in der die Karte nicht im Fahrtschreiber steckte: {duration} sind nicht abgedeckt. Die Karte zeigt nicht, was der Fahrer in dieser Zeit getan hat: sie wird weder als Ruhezeit noch als Fahrtunterbrechung gewertet. Mit anderen Nachweisen prüfen (zum Beispiel der Aussage des Fahrers)."
-
-msgid "Art. 34(3) Reg. 165/2014"
-msgstr "Art. 34 Abs. 3 VO 165/2014"
-
-msgid "Card out, no manual entry"
-msgstr "Karte entnommen, keine manuelle Eingabe"
-
 msgid "Card out, time not entered."
 msgstr "Karte entnommen, Zeit nicht eingegeben."
 
-msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Die Karte war {duration} lang nicht im Fahrtschreiber, und keine manuelle Eingabe deckt diese Zeit ab. Die Karte zeigt nicht, was der Fahrer getan hat: sie wird weder als Ruhezeit noch als Fahrtunterbrechung gewertet. Mit anderen Nachweisen prüfen (zum Beispiel der Aussage des Fahrers)."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Zeiträume mit entnommener Karte und ohne manuelle Eingabe (Art. 34 Abs. 3 VO (EU) Nr. 165/2014): {count}. Angabe der Karte, kein Verstoß: Sie werden nicht unter den Ergebnissen gezählt. Die Karte zeigt nicht, was der Fahrer getan hat; es wird weder als Ruhezeit noch als Fahrtunterbrechung gelesen."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
-msgstr "Wenn die Karte nicht im Fahrtschreiber steckte und eine manuelle Eingabe diese Zeit nicht oder nur zum Teil abdeckt (Art. 34 Abs. 3 VO (EU) Nr. 165/2014, ab 2. März 2015), meldet das Programm die Lücke als „Zu prüfen“, nie als Verstoß. Sie wird weder als Ruhezeit noch als Fahrtunterbrechung gelesen, und es wird keine Toleranz angewendet. Entnahmen, zu denen der Fahrer berechtigt war, Fahren ohne Karte und Daten der Fahrzeugeinheit werden nicht bewertet."
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): Karte {total} lang entnommen, {entered} nicht durch eine manuelle Eingabe abgedeckt."
 
-msgid "card out, no manual entry"
-msgstr "Karte entnommen, keine manuelle Eingabe"
+msgid "Show the periods"
+msgstr "Zeiträume anzeigen"
+
+msgid "Hide the periods"
+msgstr "Zeiträume ausblenden"
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Wenn die Karte nicht im Fahrtschreiber steckte und eine manuelle Eingabe diese Zeit nicht oder nur zum Teil abdeckt (Art. 34 Abs. 3 VO (EU) Nr. 165/2014, ab 2. März 2015), kann eine Eingabe fällig gewesen sein. Das Programm zeigt die Lücke nur als Hinweis, nie als Verstoß und nicht unter den Ergebnissen, weil die Karte nicht zeigt, was der Fahrer getan hat. Sie wird weder als Ruhezeit noch als Fahrtunterbrechung gelesen, und es wird keine Toleranz angewendet. Die Karte zeigt die Entnahmen, nicht deren Genehmigung (Art. 34 Abs. 1); Fahren ohne Karte und Daten der Fahrzeugeinheit werden nicht bewertet."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
+msgstr "Karte entnommen, ohne manuelle Eingabe (Art. 34 Abs. 3): {count}. Angabe der Karte, kein Verstoß."

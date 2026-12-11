@@ -246,8 +246,9 @@ def test_xlsx_keeps_the_table_alone_and_the_notes_on_their_sheet(tmp_path, case)
     headings = {cell.value: cell.comment for cell in sheet[1]}
     for label in ("561 infringements (indicative)", "561 indeterminate"):
         assert "not a legal determination" in headings[label].text
+    assert "not an infringement" in headings["Card out, no manual entry (periods, information)"].text
     assert all(comment is None for label, comment in headings.items()
-               if not str(label).startswith("561"))
+               if not str(label).startswith("561") and "no manual entry" not in str(label))
     notes = [list(row) for row in book["Notes"].iter_rows(values_only=True)]
     assert notes == [list(note) for note in NOTES]
 
@@ -255,3 +256,50 @@ def test_xlsx_keeps_the_table_alone_and_the_notes_on_their_sheet(tmp_path, case)
 def test_the_terminal_table_ends_with_the_561_note():
     for case in CASES:
         assert format_table(_report(case))[-1] == "561 counts: Indicative only; not a legal determination."
+
+
+# ── art. 34(3): card out, no manual entry: a column of its own, in no 561 count ──
+def _night(date, entered=False):
+    """A day that ends with the card taken out; the next one starts with it still out, then inserted."""
+    return {"date": date, "day_distance_km": 10, "changes": [
+        _ch("00:00", "REST"), _ch("06:00", "DRIVE"), _ch("10:00", "REST"),
+        {"time": "12:00", "activity": "REST", "slot": "First", "crew": entered, "card_inserted": False}]}
+
+
+def _morning(date):
+    return {"date": date, "day_distance_km": 10, "changes": [
+        {"time": "00:00", "activity": "REST", "slot": "First", "crew": False, "card_inserted": False},
+        {"time": "06:00", "activity": "REST", "slot": "First", "crew": False, "card_inserted": True},
+        _ch("07:00", "DRIVE"), _ch("11:00", "REST")]}
+
+
+def test_card_out_periods_have_their_own_column_and_are_in_no_561_count():
+    days = [_night("29/01/2025"), _morning("30/01/2025"), _night("31/01/2025"), _morning("01/02/2025")]
+    rows = build_period_report([("a.ddd", _card(days))])
+    assert "card_gaps_34" in [key for key, _label in COLUMNS]
+    assert [(r["month"], r["card_gaps_34"]) for r in rows] == [("2025-01", 2), ("2025-02", 0)]
+    report = analyse_days(days)
+    assert report["card_gaps"]["count"] == 2
+    # the 561 columns hold the analysis's own counts: the card-out periods are not among them
+    assert (sum(r["infringements_561"] for r in rows), sum(r["indeterminate_561"] for r in rows)) == _totals(days)
+    assert not [f for f in report["findings"] if f.get("article") == "Art. 34(3) Reg. 165/2014"]
+    # entered by hand: no period
+    entered = build_period_report([("a.ddd", _card([
+        _night("29/01/2025", True), {**_morning("30/01/2025"), "changes": [
+            {"time": "00:00", "activity": "REST", "slot": "First", "crew": True, "card_inserted": False},
+            *_morning("30/01/2025")["changes"][1:]]},
+        _night("31/01/2025", True), {**_morning("01/02/2025"), "changes": [
+            {"time": "00:00", "activity": "REST", "slot": "First", "crew": True, "card_inserted": False},
+            *_morning("01/02/2025")["changes"][1:]]}]))])
+    assert [r["card_gaps_34"] for r in entered] == [0, 0]
+
+
+def test_a_vehicle_has_no_card_out_count():
+    rows = _report("vehicle only")
+    assert rows and all(r["card_gaps_34"] == "" for r in rows)
+
+
+def test_the_terminal_table_has_the_column_and_says_what_it_is():
+    lines = format_table(_report("driver with 561 counts"))
+    assert lines[0].endswith("| 34(3) info")
+    assert any(line.startswith("34(3) info: Periods with the card out") for line in lines)

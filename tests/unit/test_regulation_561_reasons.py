@@ -58,14 +58,13 @@ OUT_DAY = LEAD + [("DRIVE", 270), ("REST", 45), ("DRIVE", 270), ("REST", 45), ("
 #: name -> (parsed result, transport, cause codes expected on its indeterminate findings)
 SCENARIOS = {
     "unrecorded": (_card(make_days(LEAD + [("DRIVE", 135), ("UNKNOWN", 60), ("DRIVE", 136)])), None,
-                   {r561.REASON_UNRECORDED, r561.REASON_GAP_NONE}),
+                   {r561.REASON_UNRECORDED}),
     "mixed": (_card(make_days(LEAD + [("DRIVE", 300), ("REST", 60)] + day_cycle(601)
-                              + [("UNKNOWN", 600)] + duty(300))), None,
-              {r561.REASON_UNRECORDED, r561.REASON_GAP_NONE}),
+                              + [("UNKNOWN", 600)] + duty(300))), None, {r561.REASON_UNRECORDED}),
     # Read as rest, the 9h30 gap is a fourth reduced daily rest; read as not rest, it is none.
     "favourable_only": (_card(make_days(LEAD + cycle(540, 540) * 3 + duty(540) + [("UNKNOWN", 570)]
                                         + duty(240) + [("REST", 3000)])), None,
-                        {r561.REASON_UNRECORDED, r561.REASON_FAVOURABLE_ONLY, r561.REASON_GAP_NONE}),
+                        {r561.REASON_UNRECORDED, r561.REASON_FAVOURABLE_ONLY}),
     # Two drivers for part of the period only: 9 h at the 30th hour, not within 24.
     "crew": (_card(make_days(LEAD + [("WORK", 600), ("WORK", 660, True), ("REST", 540, True)])), None,
              {r561.REASON_CREW}),
@@ -92,15 +91,14 @@ SCENARIOS = {
     # 20 h rest, 30 h unrecorded, 25 h rest: one 75 h rest, or 45 h + 29 h (art. 8(6), 8(9)).
     "unrecorded_split": (_card(make_days(_fill(9 * 1440) + [("REST", 1200), ("UNKNOWN", 1800), ("REST", 1500)]
                                          + _fill(5 * 1440 - 4500), pad="WORK")), "goods",
-                         {r561.REASON_UNRECORDED, r561.REASON_SPLIT_REST, r561.REASON_GAP_NONE}),
+                         {r561.REASON_UNRECORDED, r561.REASON_SPLIT_REST}),
     # Three reduced daily rests, then 20 h unrecorded and 3 h unrecorded: read all as rest or all as not
     # rest, a fourth reduced rest; with a minute of activity in the 20 h, none (art. 8(4)).
     "unrecorded_split_daily": (_card(make_days(
         [("WORK", 60), ("REST", 2880)] + _DUTY + [("REST", 540)] + _DUTY + [("REST", 540)] + _DUTY
         + [("UNKNOWN", 1200)] + _DUTY + [("REST", 540), ("DRIVE", 255), ("UNKNOWN", 180), ("DRIVE", 225),
                                          ("REST", 540)] + _DUTY + [("REST", 540)] + _DUTY
-        + [("REST", 3150)], pad="WORK")), "goods",
-        {r561.REASON_UNRECORDED, r561.REASON_SPLIT_DAILY_REST, r561.REASON_GAP_NONE}),
+        + [("REST", 3150)], pad="WORK")), "goods", {r561.REASON_UNRECORDED, r561.REASON_SPLIT_DAILY_REST}),
     "five_crossing_interruptions": (
         _card(make_days(LEAD + duty(540) + [("REST", 220), ("DRIVE", 20)] * 5 + [("REST", 220)] + duty(540)
                         + [("REST", 3000)]),
@@ -122,10 +120,6 @@ SCENARIOS = {
                                                          {"timestamp": iso(T + 200), "type_code": 2}]), None,
                            {r561.REASON_PLACE_OUT}),
     "place_overwritten": (overwritten(), None, {r561.REASON_PLACE_OVERWRITTEN}),
-    # Art. 34(3) Reg. 165/2014: time with the card out that no manual entry covers (core.analysis.card_gaps).
-    "gap_partly_entered": (_card(make_days(LEAD + [("DRIVE", 100), ("UNKNOWN", 40), ("WORK", 30, True, "Manual"),
-                                                   ("DRIVE", 100)])), None,
-                           {r561.REASON_GAP_PARTIAL}),
     "place_crossing": (framed(TestAcrossMidnight.ON_BOARD, conditions=TestAcrossMidnight.CROSSINGS[0]), None,
                        {r561.REASON_CROSSING, r561.REASON_PLACE_CROSSING}),
 }
@@ -142,9 +136,13 @@ def _reports():
 
 
 def _without_additions(report):
-    """The report as it was before ``reasons``; disclaimer and list are checked apart."""
+    """The report as it was before ``reasons``; disclaimer and list are checked apart.
+
+    ``card_gaps`` (art. 34(3), information given apart: tests/unit/test_card_gaps_34.py) is
+    left out too: everything else, counts and findings, is the golden file's, unchanged.
+    """
     report = json.loads(json.dumps(report))
-    for key in ("disclaimer", "not_modelled"):
+    for key in ("disclaimer", "not_modelled", "card_gaps"):
         report.pop(key, None)
     for finding in report.get("findings", []):
         finding.pop("reasons", None)

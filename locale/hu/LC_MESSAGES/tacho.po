@@ -3220,23 +3220,23 @@ msgstr "ország a munkanap végén"
 msgid "country at start of work day"
 msgstr "ország a munkanap elején"
 
-msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Egy kézi bejegyzés csak a menetíró adatrögzítőn kívül töltött idő egy részét fedi le: {duration} nincs lefedve. A kártya nem mutatja, mit csinált a vezető ez idő alatt: nem tekinthető sem pihenőnek, sem szünetnek. Ellenőrizze más bizonyítékokkal (például a vezető nyilatkozatával)."
-
-msgid "Art. 34(3) Reg. 165/2014"
-msgstr "165/2014 rend. 34. cikk (3) bek."
-
-msgid "Card out, no manual entry"
-msgstr "Kártya kivéve, nincs kézi bejegyzés"
-
 msgid "Card out, time not entered."
 msgstr "Kártya kivéve, az idő nincs bejegyezve."
 
-msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "A kártya {duration} ideig nem volt a menetíróban, és egyetlen kézi bejegyzés sem fedi le ezt az időt. A kártya nem mutatja, mit csinált a vezető: nem tekinthető sem pihenőnek, sem szünetnek. Ellenőrizze más bizonyítékokkal (például a vezető nyilatkozatával)."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "A kártya kivételével járó, kézi bejegyzés nélküli időszakok (a 165/2014/EU rendelet 34. cikkének (3) bekezdése): {count}. A kártya adata, nem szabálysértés: nem számítanak bele az eredmények közé. A kártya nem mutatja, mit csinált a járművezető; ezt nem olvassa pihenőidőnek vagy szünetnek."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
-msgstr "Ha a kártya nem volt a menetíróban, és kézi bejegyzés nem fedi le ezt az időt, vagy csak részben fedi le (a 165/2014/EU rendelet 34. cikk (3) bekezdése, 2015. március 2-tól), a program a hiányt „Ellenőrizendő” állapotban jelzi, soha nem szabálysértésként. Nem tekinti sem pihenőnek, sem szünetnek, és nem alkalmaz tűréshatárt. A vezető által jogosan végzett kivételeket, a kártya nélküli vezetést és a járműegység adatait nem értékeli."
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): a kártya {total} ideig ki volt véve, ebből {entered} nincs kézi bejegyzéssel fedve."
 
-msgid "card out, no manual entry"
-msgstr "kártya kivéve, nincs kézi bejegyzés"
+msgid "Show the periods"
+msgstr "Időszakok megjelenítése"
+
+msgid "Hide the periods"
+msgstr "Időszakok elrejtése"
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Ha a kártya a menetíró készüléken kívül volt, és kézi bejegyzés nem fedi ezt az időt, vagy csak részben (a 165/2014/EU rendelet 34. cikkének (3) bekezdése, 2015. március 2-től), bejegyzés lehetett esedékes. A program a hiányt csak megjegyzésként mutatja, soha nem szabálysértésként és nem az eredmények között, mert a kártya nem mutatja, mit csinált a járművezető. Nem olvassa pihenőidőnek vagy szünetnek, és nem alkalmaz tűrést. A kártya a kivételeket mutatja, nem az engedélyüket (34. cikk (1) bekezdés); a kártya nélküli vezetést és a járműegység adatait nem értékeli."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
+msgstr "Kivett kártya kézi bejegyzés nélkül (34. cikk (3) bekezdés): {count}. A kártya adata, nem szabálysértés."

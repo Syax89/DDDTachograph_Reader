@@ -3224,23 +3224,23 @@ msgstr "држава на крају радног дана"
 msgid "country at start of work day"
 msgstr "држава на почетку радног дана"
 
-msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Ручни унос покрива само део времена у којем је картица била ван тахографа: {duration} није покривено. Картица не показује шта је возач радио у том времену: не тумачи се ни као одмор ни као пауза. Проверите другим доказима (на пример изјавом возача)."
-
-msgid "Art. 34(3) Reg. 165/2014"
-msgstr "чл. 34 ст. 3 Уредбе 165/2014"
-
-msgid "Card out, no manual entry"
-msgstr "Картица извађена, без ручног уноса"
-
 msgid "Card out, time not entered."
 msgstr "Картица извађена, време није унето."
 
-msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Картица је била ван тахографа {duration}, а ниједан ручни унос не покрива то време. Картица не показује шта је возач радио: не тумачи се ни као одмор ни као пауза. Проверите другим доказима (на пример изјавом возача)."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Периоди са извађеном картицом и без ручног уноса (члан 34. став 3. Уредбе (ЕУ) бр. 165/2014): {count}. Податак са картице, а не прекршај: не убрајају се међу резултате. Картица не показује шта је возач радио; то се не чита као одмор нити као пауза."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
-msgstr "Када је картица била ван тахографа, а ручни унос то време не покрива или га покрива само делимично (чл. 34 ст. 3 Уредбе (ЕУ) бр. 165/2014, од 2. марта 2015), програм празнину пријављује као „За проверу“, никада као прекршај. Не тумачи је као одмор ни као паузу и не примењује никакву толеранцију. Вађења која је возач смео да обави, вожња без картице и подаци из уређаја у возилу се не оцењују."
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): картица извађена {total}, {entered} није покривено ручним уносом."
 
-msgid "card out, no manual entry"
-msgstr "картица извађена, без ручног уноса"
+msgid "Show the periods"
+msgstr "Прикажи периоде"
+
+msgid "Hide the periods"
+msgstr "Сакриј периоде"
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Када је картица била изван тахографа, а ручни унос то време не покрива или га покрива само делимично (члан 34. став 3. Уредбе (ЕУ) бр. 165/2014, од 2. марта 2015.), унос је могао бити потребан. Програм празнину приказује само као напомену, никада као прекршај и не међу резултатима, јер картица не показује шта је возач радио. Не чита је као одмор нити као паузу и не примењује никакву толеранцију. Картица показује вађења, а не одобрење за њих (члан 34. став 1.); вожња без картице и подаци уређаја у возилу не оцењују се."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
+msgstr "Kartica izvađena bez ručnog unosa (čl. 34. st. 3.): {count}. Podatak kartice, a ne prekršaj."

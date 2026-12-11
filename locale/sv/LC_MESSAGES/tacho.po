@@ -3220,23 +3220,23 @@ msgstr "land vid arbetsdagens slut"
 msgid "country at start of work day"
 msgstr "land vid arbetsdagens början"
 
-msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "En manuell inmatning täcker bara en del av tiden då kortet var ute ur färdskrivaren: {duration} är inte täckta. Kortet visar inte vad föraren gjorde under den tiden: den läses varken som vila eller som rast. Kontrollera med andra bevis (till exempel förarens uppgifter)."
-
-msgid "Art. 34(3) Reg. 165/2014"
-msgstr "art. 34.3 förordn. 165/2014"
-
-msgid "Card out, no manual entry"
-msgstr "Kort uttaget, ingen manuell inmatning"
-
 msgid "Card out, time not entered."
 msgstr "Kort uttaget, tid inte inmatad."
 
-msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Kortet var ute ur färdskrivaren i {duration} och ingen manuell inmatning täcker den tiden. Kortet visar inte vad föraren gjorde: den läses varken som vila eller som rast. Kontrollera med andra bevis (till exempel förarens uppgifter)."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Perioder med kortet uttaget och utan manuell inmatning (art. 34.3 i förordning (EU) nr 165/2014): {count}. Uppgift från kortet, inte en överträdelse: de räknas inte bland resultaten. Kortet visar inte vad föraren gjorde; det läses varken som vila eller som rast."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
-msgstr "När kortet var ute ur färdskrivaren och en manuell inmatning inte täcker tiden eller bara täcker en del av den (art. 34.3 förordn. (EU) nr 165/2014, från och med den 2 mars 2015), rapporterar programmet luckan som ”Ska kontrolleras”, aldrig som en överträdelse. Det läser den varken som vila eller som rast och tillämpar ingen tolerans. Uttag som föraren hade rätt att göra, körning utan kort och uppgifter från fordonsenheten bedöms inte."
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): kortet var uttaget i {total}, {entered} täcks inte av en manuell inmatning."
 
-msgid "card out, no manual entry"
-msgstr "kort uttaget, ingen manuell inmatning"
+msgid "Show the periods"
+msgstr "Visa perioderna"
+
+msgid "Hide the periods"
+msgstr "Dölj perioderna"
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "När kortet var utanför färdskrivaren och en manuell inmatning inte täcker tiden eller bara delvis (art. 34.3 i förordning (EU) nr 165/2014, från den 2 mars 2015), kan en inmatning ha varit påkrävd. Programmet visar luckan bara som en anmärkning, aldrig som en överträdelse och inte bland resultaten, eftersom kortet inte visar vad föraren gjorde. Den läses varken som vila eller som rast, och ingen tolerans tillämpas. Kortet visar uttagen, inte tillståndet för dem (art. 34.1); körning utan kort och data från fordonsenheten bedöms inte."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
+msgstr "Kort uttaget utan manuell inmatning (art. 34.3): {count}. Uppgift från kortet, inte en överträdelse."

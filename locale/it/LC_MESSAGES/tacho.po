@@ -3220,23 +3220,23 @@ msgstr "paese a fine lavoro giornaliero"
 msgid "country at start of work day"
 msgstr "paese a inizio lavoro giornaliero"
 
-msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Un inserimento manuale copre solo una parte del tempo in cui la carta era fuori dal tachigrafo: {duration} non sono coperti. La carta non mostra che cosa abbia fatto il conducente in quel tempo: non viene letto come riposo né come pausa. Controlla con altre prove (per esempio la dichiarazione del conducente)."
-
-msgid "Art. 34(3) Reg. 165/2014"
-msgstr "Art. 34, par. 3, Reg. 165/2014"
-
-msgid "Card out, no manual entry"
-msgstr "Carta estratta, nessun inserimento manuale"
-
 msgid "Card out, time not entered."
 msgstr "Carta estratta, tempo non inserito."
 
-msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "La carta era fuori dal tachigrafo per {duration} e nessun inserimento manuale copre quel tempo. La carta non mostra che cosa abbia fatto il conducente: non viene letto come riposo né come pausa. Controlla con altre prove (per esempio la dichiarazione del conducente)."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Periodi con la carta estratta e senza inserimento manuale (art. 34, par. 3, Reg. (UE) n. 165/2014): {count}. Dato della carta, non un'infrazione: non sono conteggiati fra i risultati. La carta non mostra che cosa abbia fatto il conducente; non viene letto come riposo né come pausa."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
-msgstr "Quando la carta era fuori dal tachigrafo e un inserimento manuale non copre quel tempo, o lo copre solo in parte (art. 34, par. 3, Reg. (UE) n. 165/2014, dal 2 marzo 2015), il programma segnala il buco come “Da verificare”, mai come infrazione. Non lo legge come riposo né come pausa e non applica alcuna tolleranza. Le estrazioni che il conducente era autorizzato a fare, la guida senza carta e i dati dell'apparecchio sul veicolo non sono valutati."
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): carta estratta per {total}, {entered} non coperti da un inserimento manuale."
 
-msgid "card out, no manual entry"
-msgstr "carta estratta, nessun inserimento manuale"
+msgid "Show the periods"
+msgstr "Mostra i periodi"
+
+msgid "Hide the periods"
+msgstr "Nascondi i periodi"
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Quando la carta era fuori dal tachigrafo e un inserimento manuale non copre quel tempo, o lo copre solo in parte (art. 34, par. 3, Reg. (UE) n. 165/2014, dal 2 marzo 2015), un inserimento poteva essere dovuto. Il programma mostra il buco solo come nota, mai come infrazione e non fra i risultati, perché la carta non mostra che cosa abbia fatto il conducente. Non lo legge come riposo né come pausa e non applica alcuna tolleranza. La carta mostra i ritiri, non la loro autorizzazione (art. 34, par. 1); la guida senza carta e i dati dell'apparecchio sul veicolo non sono valutati."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
+msgstr "Carta estratta senza inserimento manuale (art. 34, par. 3): {count}. Dato della carta, non un'infrazione."

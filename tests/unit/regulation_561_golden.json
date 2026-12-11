@@ -37,13 +37,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 1,
@@ -152,13 +145,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 1,
@@ -266,13 +252,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -395,13 +374,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -530,20 +502,6 @@
     "title": "Reduced daily rests between weekly rests",
     "unit": "count",
     "unrecorded_min": 570
-   },
-   {
-    "article": "Art. 34(3) Reg. 165/2014",
-    "end": "2024-01-04T09:30Z",
-    "explanation": "The card was out for 9h30 between a withdrawal and the next insertion; no manual entry covers it. The card shows no manual entry for this time, so it does not show what the driver did: it is never read as rest or as a break. Indicative only; not a legal determination.",
-    "indicative": true,
-    "limit": 0,
-    "measured": 570,
-    "rule": "card_gap_not_entered",
-    "start": "2024-01-04T00:00Z",
-    "status": "indeterminate",
-    "title": "Card out, no manual entry",
-    "unit": "minutes",
-    "unrecorded_min": 570
    }
   ],
   "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
@@ -566,13 +524,6 @@
      "indeterminate": 1,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 1,
-     "indeterminate": 1,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -638,7 +589,7 @@
      "title": "Weekly rests in two consecutive weeks"
     }
    },
-   "indeterminate": 5,
+   "indeterminate": 4,
    "infringements": 0
   },
   "transport": null,
@@ -695,13 +646,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -773,121 +717,6 @@
   "transport": "goods",
   "week_timezone": "UTC"
  },
- "gap_partly_entered": {
-  "findings": [
-   {
-    "article": "Art. 34(3) Reg. 165/2014",
-    "end": "2024-01-01T08:50Z",
-    "explanation": "The card was out for 1h10 between a withdrawal and the next insertion; 0h40 of it are not covered by a manual entry. A manual entry covers only part of this time: the card does not show what the driver did in the rest of it, and that is never read as rest or as a break. Indicative only; not a legal determination.",
-    "indicative": true,
-    "limit": 0,
-    "measured": 40,
-    "rule": "card_gap_not_entered",
-    "start": "2024-01-01T07:40Z",
-    "status": "indeterminate",
-    "title": "Card out, no manual entry",
-    "unit": "minutes",
-    "unrecorded_min": 40
-   }
-  ],
-  "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
-  "period": {
-   "crossings": 0,
-   "days_missing": 0,
-   "days_recorded": 1,
-   "end": "2024-01-02T00:00Z",
-   "out_of_scope_min": 0,
-   "start": "2024-01-01T00:00Z",
-   "unrecorded_min": 40
-  },
-  "regulation": "Regulation (EC) No 561/2006",
-  "status": "analysed",
-  "summary": {
-   "by_rule": {
-    "break_after_driving": {
-     "article": "Art. 7",
-     "assessed": 1,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 1,
-     "indeterminate": 1,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
-    "daily_driving": {
-     "article": "Art. 6(1)",
-     "assessed": 1,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Daily driving time"
-    },
-    "daily_driving_extensions": {
-     "article": "Art. 6(1)",
-     "assessed": 1,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Extended (10 h) driving days per week"
-    },
-    "daily_rest": {
-     "article": "Art. 8(1)-(2)",
-     "assessed": 1,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Daily rest within 24 hours"
-    },
-    "fortnightly_driving": {
-     "article": "Art. 6(3)",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Driving time in two consecutive weeks"
-    },
-    "reduced_daily_rest_count": {
-     "article": "Art. 8(4)",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Reduced daily rests between weekly rests"
-    },
-    "weekly_driving": {
-     "article": "Art. 6(2)",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Weekly driving time"
-    },
-    "weekly_rest_compensation": {
-     "article": "Art. 8(6b)-(7)",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Compensation of a reduced weekly rest"
-    },
-    "weekly_rest_interval": {
-     "article": "Art. 8(6)",
-     "assessed": 1,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Weekly rest within six 24-hour periods"
-    },
-    "weekly_rests_two_weeks": {
-     "article": "Art. 8(6), 8(9)",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Weekly rests in two consecutive weeks"
-    }
-   },
-   "indeterminate": 1,
-   "infringements": 0
-  },
-  "transport": null,
-  "week_timezone": "UTC"
- },
  "goods_transport": {
   "findings": [
    {
@@ -939,13 +768,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -1054,13 +876,6 @@
      "indeterminate": 0,
      "infringement": 1,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -1189,20 +1004,6 @@
     "title": "Daily rest within 24 hours",
     "unit": "minutes",
     "unrecorded_min": 600
-   },
-   {
-    "article": "Art. 34(3) Reg. 165/2014",
-    "end": "2024-01-02T22:00Z",
-    "explanation": "The card was out for 10h00 between a withdrawal and the next insertion; no manual entry covers it. The card shows no manual entry for this time, so it does not show what the driver did: it is never read as rest or as a break. Indicative only; not a legal determination.",
-    "indicative": true,
-    "limit": 0,
-    "measured": 600,
-    "rule": "card_gap_not_entered",
-    "start": "2024-01-02T12:00Z",
-    "status": "indeterminate",
-    "title": "Card out, no manual entry",
-    "unit": "minutes",
-    "unrecorded_min": 600
    }
   ],
   "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
@@ -1225,13 +1026,6 @@
      "indeterminate": 0,
      "infringement": 1,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 1,
-     "indeterminate": 1,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -1297,7 +1091,7 @@
      "title": "Weekly rests in two consecutive weeks"
     }
    },
-   "indeterminate": 2,
+   "indeterminate": 1,
    "infringements": 3
   },
   "transport": null,
@@ -1325,13 +1119,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -1452,13 +1239,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 1,
@@ -1577,13 +1357,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -1719,13 +1492,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 0,
@@ -1834,13 +1600,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 1,
@@ -1948,13 +1707,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -2106,13 +1858,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 16,
@@ -2234,13 +1979,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -2377,13 +2115,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -2591,13 +2322,6 @@
      "infringement": 1,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 4,
@@ -2733,13 +2457,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -2877,13 +2594,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 3,
@@ -3020,13 +2730,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 3,
@@ -3148,13 +2851,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -3292,13 +2988,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 3,
@@ -3435,13 +3124,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 3,
@@ -3577,13 +3259,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -3735,13 +3410,6 @@
      "infringement": 0,
      "title": "Break after 4h30 of driving"
     },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 0,
-     "indeterminate": 0,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
-    },
     "daily_driving": {
      "article": "Art. 6(1)",
      "assessed": 16,
@@ -3827,20 +3495,6 @@
     "title": "Break after 4h30 of driving",
     "unit": "minutes",
     "unrecorded_min": 60
-   },
-   {
-    "article": "Art. 34(3) Reg. 165/2014",
-    "end": "2024-01-01T09:15Z",
-    "explanation": "The card was out for 1h00 between a withdrawal and the next insertion; no manual entry covers it. The card shows no manual entry for this time, so it does not show what the driver did: it is never read as rest or as a break. Indicative only; not a legal determination.",
-    "indicative": true,
-    "limit": 0,
-    "measured": 60,
-    "rule": "card_gap_not_entered",
-    "start": "2024-01-01T08:15Z",
-    "status": "indeterminate",
-    "title": "Card out, no manual entry",
-    "unit": "minutes",
-    "unrecorded_min": 60
    }
   ],
   "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
@@ -3863,13 +3517,6 @@
      "indeterminate": 1,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 1,
-     "indeterminate": 1,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -3935,7 +3582,7 @@
      "title": "Weekly rests in two consecutive weeks"
     }
    },
-   "indeterminate": 2,
+   "indeterminate": 1,
    "infringements": 0
   },
   "transport": null,
@@ -3998,20 +3645,6 @@
     "title": "Daily rest within 24 hours",
     "unit": "minutes",
     "unrecorded_min": 1440
-   },
-   {
-    "article": "Art. 34(3) Reg. 165/2014",
-    "end": "2024-01-12T02:00Z",
-    "explanation": "The card was out for 30h00 between a withdrawal and the next insertion; no manual entry covers it. The card shows no manual entry for this time, so it does not show what the driver did: it is never read as rest or as a break. Indicative only; not a legal determination.",
-    "indicative": true,
-    "limit": 0,
-    "measured": 1800,
-    "rule": "card_gap_not_entered",
-    "start": "2024-01-10T20:00Z",
-    "status": "indeterminate",
-    "title": "Card out, no manual entry",
-    "unit": "minutes",
-    "unrecorded_min": 1800
    }
   ],
   "message": "Driver card activity analysed as one driver's continuous UTC timeline.",
@@ -4034,13 +3667,6 @@
      "indeterminate": 0,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 1,
-     "indeterminate": 1,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -4106,7 +3732,7 @@
      "title": "Weekly rests in two consecutive weeks"
     }
    },
-   "indeterminate": 3,
+   "indeterminate": 2,
    "infringements": 2
   },
   "transport": "goods",
@@ -4157,20 +3783,6 @@
     "unrecorded_min": 1200
    },
    {
-    "article": "Art. 34(3) Reg. 165/2014",
-    "end": "2024-01-05T17:15Z",
-    "explanation": "The card was out for 20h00 between a withdrawal and the next insertion; no manual entry covers it. The card shows no manual entry for this time, so it does not show what the driver did: it is never read as rest or as a break. Indicative only; not a legal determination.",
-    "indicative": true,
-    "limit": 0,
-    "measured": 1200,
-    "rule": "card_gap_not_entered",
-    "start": "2024-01-04T21:15Z",
-    "status": "indeterminate",
-    "title": "Card out, no manual entry",
-    "unit": "minutes",
-    "unrecorded_min": 1200
-   },
-   {
     "article": "Art. 7",
     "end": "2024-01-06T22:00Z",
     "explanation": "8h00 of driving without a qualifying break (45 min, or 15 min then 30 min); limit 4h30. Reached only when the unrecorded periods (card not inserted, missing days) are read as not rest; the record cannot tell, so no infringement is claimed. Indicative only; not a legal determination.",
@@ -4181,20 +3793,6 @@
     "start": "2024-01-06T11:00Z",
     "status": "indeterminate",
     "title": "Break after 4h30 of driving",
-    "unit": "minutes",
-    "unrecorded_min": 180
-   },
-   {
-    "article": "Art. 34(3) Reg. 165/2014",
-    "end": "2024-01-06T18:15Z",
-    "explanation": "The card was out for 3h00 between a withdrawal and the next insertion; no manual entry covers it. The card shows no manual entry for this time, so it does not show what the driver did: it is never read as rest or as a break. Indicative only; not a legal determination.",
-    "indicative": true,
-    "limit": 0,
-    "measured": 180,
-    "rule": "card_gap_not_entered",
-    "start": "2024-01-06T15:15Z",
-    "status": "indeterminate",
-    "title": "Card out, no manual entry",
     "unit": "minutes",
     "unrecorded_min": 180
    },
@@ -4233,13 +3831,6 @@
      "indeterminate": 2,
      "infringement": 0,
      "title": "Break after 4h30 of driving"
-    },
-    "card_gap_not_entered": {
-     "article": "Art. 34(3) Reg. 165/2014",
-     "assessed": 2,
-     "indeterminate": 2,
-     "infringement": 0,
-     "title": "Card out, no manual entry"
     },
     "daily_driving": {
      "article": "Art. 6(1)",
@@ -4305,7 +3896,7 @@
      "title": "Weekly rests in two consecutive weeks"
     }
    },
-   "indeterminate": 7,
+   "indeterminate": 5,
    "infringements": 0
   },
   "transport": "goods",

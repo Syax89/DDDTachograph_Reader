@@ -3220,23 +3220,23 @@ msgstr "iş günü sonundaki ülke"
 msgid "country at start of work day"
 msgstr "iş günü başındaki ülke"
 
-msgid "A manual entry covers only part of the time the card was out of the tachograph: {duration} are not covered. The card does not show what the driver did in them: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Elle giriş, kartın takograf dışında kaldığı sürenin yalnızca bir bölümünü kapsıyor: {duration} kapsanmıyor. Kart, sürücünün bu sürede ne yaptığını göstermez: dinlenme olarak da mola olarak da okunmaz. Başka kanıtlarla kontrol edin (örneğin sürücünün beyanı)."
-
-msgid "Art. 34(3) Reg. 165/2014"
-msgstr "165/2014 sayılı Tüzük md. 34/3"
-
-msgid "Card out, no manual entry"
-msgstr "Kart çıkarıldı, elle giriş yok"
-
 msgid "Card out, time not entered."
 msgstr "Kart çıkarıldı, süre girilmedi."
 
-msgid "The card was out of the tachograph for {duration} and no manual entry covers that time. The card does not show what the driver did: it is not read as rest or as a break. Check with other evidence (for example the driver's statement)."
-msgstr "Kart {duration} boyunca takograf dışındaydı ve hiçbir elle giriş bu süreyi kapsamıyor. Kart, sürücünün ne yaptığını göstermez: dinlenme olarak da mola olarak da okunmaz. Başka kanıtlarla kontrol edin (örneğin sürücünün beyanı)."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Kart çıkarılmış ve elle giriş yapılmamış dönemler (165/2014 sayılı AB Tüzüğü madde 34/3): {count}. Kartın verisidir, ihlal değildir: sonuçlar arasında sayılmaz. Kart sürücünün ne yaptığını göstermez; dinlenme veya mola olarak okunmaz."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), the program reports the gap as “To be checked”, never as an infringement. It does not read the gap as rest or as a break, and applies no tolerance. Withdrawals the driver was allowed to make, driving without a card and vehicle-unit data are not assessed."
-msgstr "Kart takograf dışındayken elle giriş bu süreyi kapsamıyorsa ya da yalnızca kısmen kapsıyorsa (165/2014 sayılı (AB) Tüzük md. 34/3, 2 Mart 2015'ten itibaren), program bu boşluğu “Kontrol edilmeli” olarak bildirir, asla ihlal olarak değil. Boşluğu dinlenme ya da mola olarak okumaz ve hiçbir tolerans uygulamaz. Sürücünün yetkili olduğu çıkarmalar, kartsız sürüş ve araç ünitesi verileri değerlendirilmez."
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): kart {total} çıkarılmıştı, {entered} elle girişle karşılanmamış."
 
-msgid "card out, no manual entry"
-msgstr "kart çıkarıldı, elle giriş yok"
+msgid "Show the periods"
+msgstr "Dönemleri göster"
+
+msgid "Hide the periods"
+msgstr "Dönemleri gizle"
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Kart takograftan çıkarılmışken ve elle giriş bu süreyi karşılamıyorsa ya da yalnızca kısmen karşılıyorsa (165/2014 sayılı AB Tüzüğü madde 34/3, 2 Mart 2015'ten itibaren), bir giriş gerekli olabilirdi. Program boşluğu yalnızca not olarak gösterir; asla ihlal olarak ve sonuçlar arasında göstermez, çünkü kart sürücünün ne yaptığını göstermez. Dinlenme veya mola olarak okumaz ve hiçbir tolerans uygulamaz. Kart çıkarmaları gösterir, izinlerini değil (madde 34/1); kartsız sürüş ve araç ünitesi verileri değerlendirilmez."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
+msgstr "Kart manuel giriş olmadan çıkarılmış (md. 34/3): {count}. Kartın verisi, ihlal değil."
