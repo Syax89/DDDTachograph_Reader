@@ -2950,6 +2950,18 @@ msgstr "Μεγαλύτερη ανάπαυση στο διάστημα: {measured
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Περίοδοι εβδομαδιαίας ανάπαυσης στις δύο εβδομάδες: {measured}. Απαιτούνται δύο κανονικές περίοδοι εβδομαδιαίας ανάπαυσης ή μία κανονική και μία μειωμένη τουλάχιστον 24 ωρών."
 
+msgid "weekly rest compensation"
+msgstr "αντιστάθμιση μειωμένης εβδομαδιαίας ανάπαυσης"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "άρθ. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Αντιστάθμιση μειωμένης εβδομαδιαίας ανάπαυσης"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Η μεγαλύτερη ανάπαυση που θα μπορούσε να την αντισταθμίσει: {measured}. Απαιτούνται: {limit} (οι λείπουσες ώρες συν 9 ώρες)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} χωρίς καταγραφές (κάρτα μη τοποθετημένη ή ημέρες που λείπουν). Αν ο οδηγός αναπαύθηκε σε αυτό το διάστημα, ο κανόνας τηρείται· διαφορετικά δεν τηρείται. Τα δεδομένα της κάρτας δεν επιτρέπουν να κριθεί αυτό: ελέγξτε με άλλα αποδεικτικά στοιχεία (για παράδειγμα μια χειροκίνητη καταχώριση ή τη δήλωση του οδηγού)."
 

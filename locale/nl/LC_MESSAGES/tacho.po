@@ -2950,6 +2950,18 @@ msgstr "Langste rusttijd in het venster: {measured}. Minimum: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Wekelijkse rusttijden in de twee weken: {measured}. Vereist: twee normale wekelijkse rusttijden, of één normale en één verkorte van ten minste 24 uur."
 
+msgid "weekly rest compensation"
+msgstr "compensatie van een verkorte wekelijkse rusttijd"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "art. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Compensatie van een verkorte wekelijkse rusttijd"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Langste rusttijd die dit kan compenseren: {measured}. Nodig: {limit} (de ontbrekende uren plus 9 u)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} zonder registraties (kaart niet ingevoerd, of ontbrekende dagen). Als de bestuurder in die tijd heeft gerust, wordt aan de regel voldaan; anders niet. De kaartgegevens kunnen dit niet beslissen: controleer met ander bewijs (bijvoorbeeld een handmatige invoer of de verklaring van de bestuurder)."
 

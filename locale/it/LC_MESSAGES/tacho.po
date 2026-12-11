@@ -2950,6 +2950,18 @@ msgstr "Riposo più lungo nella finestra: {measured}. Minimo: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Riposi settimanali nelle due settimane: {measured}. Servono due riposi settimanali regolari, oppure uno regolare e uno ridotto di almeno 24 ore."
 
+msgid "weekly rest compensation"
+msgstr "compensazione del riposo settimanale ridotto"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "art. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Compensazione del riposo settimanale ridotto"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Riposo più lungo che potrebbe compensarlo: {measured}. Necessario: {limit} (le ore mancanti più 9 h)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Ci sono {duration} senza registrazioni (carta non inserita o giorni mancanti). Se in quel tempo il conducente ha riposato, la regola è rispettata; altrimenti no. I dati della carta non permettono di deciderlo: serve un controllo con altre prove (per esempio un inserimento manuale o la dichiarazione del conducente)."
 

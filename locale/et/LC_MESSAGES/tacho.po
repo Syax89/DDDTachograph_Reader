@@ -2950,6 +2950,18 @@ msgstr "Pikim puhkeperiood ajavahemikus: {measured}. Miinimum: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Iganädalased puhkeperioodid kahe nädala jooksul: {measured}. Nõutav: kaks regulaarset iganädalast puhkeperioodi või üks regulaarne ja üks vähemalt 24 h pikkune lühendatud puhkeperiood."
 
+msgid "weekly rest compensation"
+msgstr "lühendatud nädalapuhkuse kompenseerimine"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "art 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Lühendatud nädalapuhkuse kompenseerimine"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Pikim puhkeaeg, mis võiks selle kompenseerida: {measured}. Vaja: {limit} (puuduvad tunnid pluss 9 h)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "Salvestisteta ajavahemik: {duration} (kaart ei olnud sisestatud või päevi puudub). Kui juht puhkas sel ajal, on reegel täidetud; vastasel juhul mitte. Kaardi andmete põhjal ei saa seda otsustada: kontrollige seda muude tõenditega (näiteks käsitsi kande või juhi selgitusega)."
 

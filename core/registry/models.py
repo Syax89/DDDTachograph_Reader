@@ -459,9 +459,9 @@ def _build_gen2(results: Dict[str, Any], driver: Dict[str, Any],
         flat = {}
         for cert_name, cert_info in ctv.items():
             prefix = cert_name.upper()
-            for field, value in cert_info.items():
-                label = _STATUS_LABELS.get(str(value), str(value)) if field == "status" else str(value)
-                flat[f"{prefix} {field}"] = label
+            for key, value in cert_info.items():
+                label = _STATUS_LABELS.get(str(value), str(value)) if key == "status" else str(value)
+                flat[f"{prefix} {key}"] = label
         g["Certificate Temporal Validity"] = flat
 
     _add(0x0000, "Sensor Pairings", results.get("sensor_pairings"))

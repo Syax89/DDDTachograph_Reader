@@ -2950,6 +2950,18 @@ msgstr "Pisin lepo tarkastelujaksolla: {measured}. Vähintään: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Viikoittaiset lepoajat kahden viikon aikana: {measured}. Vaaditaan kaksi säännöllistä viikoittaista lepoaikaa tai yksi säännöllinen ja yksi vähintään 24 h:n lyhennetty."
 
+msgid "weekly rest compensation"
+msgstr "lyhennetyn viikkolevon korvaus"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "8(6b)-(7) art."
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Lyhennetyn viikkolevon korvaaminen"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Pisin lepo, joka voisi korvata sen: {measured}. Tarvitaan: {limit} (puuttuvat tunnit ja 9 h)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} ilman tallennuksia (korttia ei asetettu tai päiviä puuttuu). Jos kuljettaja lepäsi tuona aikana, sääntö täyttyy; muuten ei. Korttitiedoista tätä ei voi ratkaista: tarkista muun näytön avulla (esimerkiksi käsin tehdyn merkinnän tai kuljettajan selvityksen perusteella)."
 

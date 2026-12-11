@@ -2954,6 +2954,18 @@ msgstr "Ilgiausias poilsis intervale: {measured}. Minimumas: {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Kassavaitinio poilsio laikotarpiai per abi savaites: {measured}. Reikalaujama: du normalūs kassavaitinio poilsio laikotarpiai arba vienas normalus ir vienas sutrumpintas, ne trumpesnis kaip 24 val."
 
+msgid "weekly rest compensation"
+msgstr "sumažinto savaitinio poilsio kompensavimas"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "8(6b)-(7) str."
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Sumažinto savaitinio poilsio kompensavimas"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Ilgiausias poilsis, galintis tai kompensuoti: {measured}. Reikia: {limit} (trūkstamos valandos ir 9 val.)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} be įrašų (kortelė neįdėta arba trūksta dienų). Jei vairuotojas tuo metu ilsėjosi, taisyklė įvykdyta; jei ne – neįvykdyta. Kortelės duomenimis to nustatyti negalima: patikrinkite kitais įrodymais (pavyzdžiui, rankiniu įrašu arba vairuotojo paaiškinimu)."
 

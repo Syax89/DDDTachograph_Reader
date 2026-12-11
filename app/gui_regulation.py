@@ -344,6 +344,7 @@ def short_name(rule):
         r561.RULE_REDUCED_REST_COUNT: _("reduced daily rests"),
         r561.RULE_WEEKLY_REST_START: _("weekly rest"),
         r561.RULE_WEEKLY_REST_TWO_WEEKS: _("weekly rests over two weeks"),
+        r561.RULE_REST_COMPENSATION: _("weekly rest compensation"),
     }
     return names.get(rule, rule)
 
@@ -363,6 +364,8 @@ def full_title(rule):
                                       _("Art. 8(6)")),
         r561.RULE_WEEKLY_REST_TWO_WEEKS: (_("Weekly rests in two consecutive weeks"),
                                           _("Art. 8(6), 8(9)")),
+        r561.RULE_REST_COMPENSATION: (_("Compensation of a reduced weekly rest"),
+                                      _("Art. 8(6b)-(7)")),
     }
     if rule in titles:
         return titles[rule]
@@ -481,6 +484,9 @@ def _infringement_body(finding):
     if rule == r561.RULE_DAILY_REST:
         return [_("Longest rest in the window: {measured}. Minimum: {limit}.").format(
             measured=measured, limit=limit)]
+    if rule == r561.RULE_REST_COMPENSATION:
+        return [_("Longest rest that could make it up: {measured}. Needed: {limit} (the "
+                  "missing hours plus 9 h).").format(measured=measured, limit=limit)]
     if rule == r561.RULE_WEEKLY_REST_TWO_WEEKS:
         return [_("Weekly rests in the two weeks: {measured}. Required: two regular "
                   "weekly rests, or one regular and one reduced of at least 24 h.").format(

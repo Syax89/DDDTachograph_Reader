@@ -2950,6 +2950,18 @@ msgstr "Repos le plus long dans la fenêtre : {measured}. Minimum : {limit}."
 msgid "Weekly rests in the two weeks: {measured}. Required: two regular weekly rests, or one regular and one reduced of at least 24 h."
 msgstr "Repos hebdomadaires sur les deux semaines : {measured}. Requis : deux temps de repos hebdomadaires normaux, ou un normal et un réduit d'au moins 24 h."
 
+msgid "weekly rest compensation"
+msgstr "compensation d'un repos hebdomadaire réduit"
+
+msgid "Art. 8(6b)-(7)"
+msgstr "art. 8(6b)-(7)"
+
+msgid "Compensation of a reduced weekly rest"
+msgstr "Compensation d'un repos hebdomadaire réduit"
+
+msgid "Longest rest that could make it up: {measured}. Needed: {limit} (the missing hours plus 9 h)."
+msgstr "Repos le plus long qui pourrait la compenser : {measured}. Requis : {limit} (les heures manquantes plus 9 h)."
+
 msgid "{duration} without records (card not inserted, or days missing). If the driver rested during that time, the rule is met; otherwise it is not. The card data cannot decide this: check with other evidence (for example a manual entry or the driver's statement)."
 msgstr "{duration} sans enregistrement (carte non insérée ou jours manquants). Si le conducteur s'est reposé pendant ce temps, la règle est respectée ; sinon, elle ne l'est pas. Les données de la carte ne permettent pas de trancher : vérifiez avec d'autres éléments (par exemple une saisie manuelle ou la déclaration du conducteur)."
 
