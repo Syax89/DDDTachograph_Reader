@@ -3237,14 +3237,11 @@ msgstr "Perjodi bil-karta mneħħija u mingħajr dħul manwali (Artikolu 34(3) t
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): il-karta kienet imneħħija għal {total}, {entered} mhux koperti minn dħul manwali."
 
-msgid "Show the periods"
-msgstr "Uri l-perjodi"
-
-msgid "Hide the periods"
-msgstr "Aħbi l-perjodi"
-
 msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
 msgstr "Meta l-karta kienet barra mit-takografu u dħul manwali ma jkoprix dak iż-żmien, jew ikopri biss parti minnu (Artikolu 34(3) tar-Regolament (UE) Nru 165/2014, mit-2 ta' Marzu 2015), seta' kien dovut dħul. Il-programm juri d-distakk biss bħala nota, qatt bħala ksur u mhux fost ir-riżultati, għax il-karta ma turix x'għamel is-sewwieq. Ma jaqrahx bħala mistrieħ jew waqfa u ma japplika ebda tolleranza. Il-karta turi t-tneħħijiet, mhux l-awtorizzazzjoni tagħhom (Artikolu 34(1)); is-sewqan mingħajr karta u d-data tal-unità tal-vettura ma jiġux evalwati."
 
-msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
-msgstr "Karta mneħħija mingħajr dħul manwali (Artikolu 34(3)): {count}. Data tal-karta, mhux ksur."
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Karta mneħħija mingħajr dħul manwali (Artikolu 34(3)): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Data tal-karta, mhux ksur."

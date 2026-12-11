@@ -175,18 +175,37 @@ def _gap_count(report):
     return (gaps or {}).get("count") or 0
 
 
-def card_gap_note(report):
-    """The short line for the periods with the card out and no manual entry, or ``None`` (art. 34(3)).
+def card_gap_note_short(report):
+    """The first part of the note on the card-out periods: the count, or ``None`` without periods (art. 34(3))."""
+    count = _gap_count(report)
+    if count <= 0:
+        return None
+    return _("Card out, no manual entry (art. 34(3)): {count}.").format(count=count)
 
-    One line, so that it takes little room: they are information the card
-    gives, not results, and the line says it in the chosen language.
-    ``None`` when the card has no such period.
+
+def card_gap_note_compact(report):
+    """The smallest form of the note (article and count, no words), or ``None`` without periods.
+
+    For a status bar with no room for a sentence: the number is the article's
+    own and the count is a number, so it needs no translation. The window it
+    opens says the rest.
     """
     count = _gap_count(report)
     if count <= 0:
         return None
-    return _("Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an "
-             "infringement.").format(count=count)
+    return f"34(3): {count} \u203a"
+
+
+def card_gap_note(report):
+    """The whole one-line note on the periods with the card out and no manual entry, or ``None``.
+
+    They are information the card gives, not results: the second sentence says
+    it, in the chosen language. ``None`` when the card has no such period.
+    """
+    short = card_gap_note_short(report)
+    if short is None:
+        return None
+    return short + " " + _("Data of the card, not an infringement.")
 
 
 def card_gap_explanation(report):
@@ -216,11 +235,6 @@ def card_gap_lines(report):
             start=start.strftime("%d/%m/%Y %H:%M"), end=end.strftime("%d/%m/%Y %H:%M"),
             total=duration(item.get("card_out_min")), entered=duration(item.get("uncovered_min"))))
     return lines
-
-
-def card_gap_button(shown):
-    """The label of the button that shows or hides the list of the periods."""
-    return _("Hide the periods") if shown else _("Show the periods")
 
 
 # ── Where a result goes ──────────────────────────────────────────────────────

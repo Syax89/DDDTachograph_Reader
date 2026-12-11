@@ -3229,14 +3229,11 @@ msgstr "Périodes avec la carte retirée et sans saisie manuelle (art. 34, par. 
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC) : carte retirée pendant {total}, {entered} non couverts par une saisie manuelle."
 
-msgid "Show the periods"
-msgstr "Afficher les périodes"
-
-msgid "Hide the periods"
-msgstr "Masquer les périodes"
-
 msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
 msgstr "Lorsque la carte était hors du tachygraphe et qu'une saisie manuelle ne couvre pas ce temps, ou seulement en partie (art. 34, par. 3, règl. (UE) n° 165/2014, à partir du 2 mars 2015), une saisie pouvait être due. Le programme montre le trou seulement comme une note, jamais comme une infraction et pas parmi les résultats, car la carte ne montre pas ce que le conducteur a fait. Il ne le lit ni comme un repos ni comme une pause et n'applique aucune tolérance. La carte montre les retraits, pas leur autorisation (art. 34, par. 1) ; la conduite sans carte et les données de l'unité embarquée ne sont pas évaluées."
 
-msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
-msgstr "Carte retirée sans saisie manuelle (art. 34, par. 3) : {count}. Donnée de la carte, pas une infraction."
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Carte retirée sans saisie manuelle (art. 34, par. 3) : {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Donnée de la carte, pas une infraction."

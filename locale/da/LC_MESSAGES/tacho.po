@@ -3229,14 +3229,11 @@ msgstr "Perioder med kortet fjernet og uden manuel indtastning (art. 34, stk. 3,
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): kortet var fjernet i {total}, {entered} er ikke dækket af en manuel indtastning."
 
-msgid "Show the periods"
-msgstr "Vis perioderne"
-
-msgid "Hide the periods"
-msgstr "Skjul perioderne"
-
 msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
 msgstr "Når kortet var ude af fartskriveren, og en manuel indtastning ikke dækker tiden eller kun delvist (art. 34, stk. 3, forordning (EU) nr. 165/2014, fra 2. marts 2015), kunne en indtastning have været påkrævet. Programmet viser hullet kun som en note, aldrig som en overtrædelse og ikke blandt resultaterne, fordi kortet ikke viser, hvad føreren lavede. Det læses hverken som hvile eller som pause, og der anvendes ingen tolerance. Kortet viser udtagningerne, ikke tilladelsen til dem (art. 34, stk. 1); kørsel uden kort og data fra køretøjsenheden vurderes ikke."
 
-msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
-msgstr "Kort taget ud uden manuel indtastning (art. 34, stk. 3): {count}. Oplysning fra kortet, ikke en overtrædelse."
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Kort taget ud uden manuel indtastning (art. 34, stk. 3): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Oplysning fra kortet, ikke en overtrædelse."

@@ -3229,14 +3229,11 @@ msgstr "Zeiträume mit entnommener Karte und ohne manuelle Eingabe (Art. 34 Abs.
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): Karte {total} lang entnommen, {entered} nicht durch eine manuelle Eingabe abgedeckt."
 
-msgid "Show the periods"
-msgstr "Zeiträume anzeigen"
-
-msgid "Hide the periods"
-msgstr "Zeiträume ausblenden"
-
 msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
 msgstr "Wenn die Karte nicht im Fahrtschreiber steckte und eine manuelle Eingabe diese Zeit nicht oder nur zum Teil abdeckt (Art. 34 Abs. 3 VO (EU) Nr. 165/2014, ab 2. März 2015), kann eine Eingabe fällig gewesen sein. Das Programm zeigt die Lücke nur als Hinweis, nie als Verstoß und nicht unter den Ergebnissen, weil die Karte nicht zeigt, was der Fahrer getan hat. Sie wird weder als Ruhezeit noch als Fahrtunterbrechung gelesen, und es wird keine Toleranz angewendet. Die Karte zeigt die Entnahmen, nicht deren Genehmigung (Art. 34 Abs. 1); Fahren ohne Karte und Daten der Fahrzeugeinheit werden nicht bewertet."
 
-msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
-msgstr "Karte entnommen, ohne manuelle Eingabe (Art. 34 Abs. 3): {count}. Angabe der Karte, kein Verstoß."
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Karte entnommen, ohne manuelle Eingabe (Art. 34 Abs. 3): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Angabe der Karte, kein Verstoß."

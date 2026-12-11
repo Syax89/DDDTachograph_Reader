@@ -3233,14 +3233,11 @@ msgstr "Періоди з вилученою карткою та без ручн
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): картку вилучено на {total}, {entered} не покрито ручним записом."
 
-msgid "Show the periods"
-msgstr "Показати періоди"
-
-msgid "Hide the periods"
-msgstr "Сховати періоди"
-
 msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
 msgstr "Якщо картка була поза тахографом, а ручний запис не покриває цей час або покриває його лише частково (ст. 34, п. 3 Регламенту (ЄС) № 165/2014, з 2 березня 2015 р.), запис міг бути потрібним. Програма показує пропуск лише як примітку, ніколи як порушення і не серед результатів, бо картка не показує, що робив водій. Вона не читає його як відпочинок чи перерву й не застосовує жодного допуску. Картка показує вилучення, але не дозвіл на них (ст. 34, п. 1); водіння без картки та дані бортового пристрою не оцінюються."
 
-msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
-msgstr "Картку вийнято без ручного введення (ст. 34, п. 3): {count}. Дані картки, а не порушення."
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Картку вийнято без ручного введення (ст. 34, п. 3): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Дані картки, а не порушення."

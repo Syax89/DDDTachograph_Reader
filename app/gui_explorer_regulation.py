@@ -14,9 +14,10 @@ builds the widgets. ``TachoExplorer`` inherits it from :class:`RegulationMixin`.
 
 from app import gui_regulation as reg
 from app import i18n
-from app.gui_notice import DAILY_ACTIVITIES, note_shown
+from app.gui_notice import DAILY_ACTIVITIES, note_shown, show_card_gaps
 from app.gui_base import (
     ACCENT,
+    ACTIVE_BG,
     BORDER,
     DANGER,
     FONT_BODY,
@@ -293,62 +294,57 @@ class RegulationMixin:
         self._not_analysed_label = label
 
     def _show_card_gaps(self, report):
-        """One note for the periods with the card out and no manual entry, with the list behind a button.
+        """One line in the status bar for the periods with the card out and no manual entry.
 
         Information the card gives (art. 34(3)), not a result: it is in no
-        count and no panel. The list of the periods is hidden until the button
-        shows it.
+        count and no panel. The line takes no room from the table: it sits at
+        the end of the status bar, behind the status text and the integrity
+        link, and says the whole note when it fits, its first sentence when it
+        does not, and only the article and the count when even that does not. A click, Return or space opens the periods in a window.
         """
-        note = reg.card_gap_note(report)
-        if note is None:
+        full = reg.card_gap_note(report)
+        short = reg.card_gap_note_short(report)
+        compact = reg.card_gap_note_compact(report)
+        if full is None or short is None or compact is None:
             return
-        items = reg.card_gap_lines(report)
-        frame = tk.Frame(self.table, bg=SURFACE)
-        row = tk.Frame(frame, bg=SURFACE)
-        row.pack(fill=tk.X)
-        label = tk.Label(row, text=note, bg=SURFACE, fg=TEXT_PRIMARY, font=FONT_SMALL,
-                         justify=tk.LEFT, anchor="w", wraplength=_px(400))
-        label.pack(side=tk.LEFT, fill=tk.X, expand=True)
-        holder = tk.Frame(frame, bg=SURFACE)
-        detail = tk.Text(holder, height=min(len(items) + 2, 9), wrap=tk.WORD, relief=tk.FLAT,
-                         borderwidth=0, background=SURFACE_RAISED, foreground=TEXT_PRIMARY,
-                         font=FONT_SMALL, padx=_px(8), pady=_px(4), takefocus=1,
-                         highlightthickness=0)
-        detail.insert("1.0", "\n".join([reg.card_gap_explanation(report), ""] + items))
-        detail.configure(state=tk.DISABLED)
-        detail.pack(fill=tk.X)
-        shown = {"on": False}
-        # A flat text button, not a ttk one: the row is as high as its text, so the
-        # table keeps its room on a short window.
-        button = tk.Button(row, relief=tk.FLAT, borderwidth=0, padx=_px(6), pady=0,
-                           font=FONT_SMALL, bg=SURFACE, fg=ACCENT, activebackground=SURFACE,
-                           activeforeground=ACCENT, cursor="hand2", highlightthickness=0,
-                           takefocus=1)
+        bar = self.integrity_banner.master
+        font = FONT_SMALL + ("underline",)
+        label = ttk.Label(bar, text=full, font=font, foreground=ACCENT, cursor="hand2",
+                          padding=(6, 2), takefocus=True)
+        label.pack(side=tk.RIGHT)
+        measure = tkfont.Font(font=font)
 
-        def toggle():
-            shown["on"] = not shown["on"]
-            if shown["on"]:
-                holder.pack(fill=tk.X, pady=(4, 0))
+        def fit(_event=None):
+            if not label.winfo_exists():
+                return
+            others = sum(child.winfo_reqwidth() for child in bar.winfo_children()
+                         if child is not label and child.winfo_manager())
+            room = bar.winfo_width() - others - _px(16)
+            for text in (full, short):
+                if measure.measure(text) <= room:
+                    break
             else:
-                holder.pack_forget()
-            button.configure(text=reg.card_gap_button(shown["on"]))
+                text = compact
+            label.configure(text=text)
 
-        button.configure(text=reg.card_gap_button(False), command=toggle)
-        if items:
-            button.pack(side=tk.RIGHT, padx=(8, 0), before=label)
+        def open_periods(_event=None):
+            show_card_gaps(self, report)
+            return "break"
 
-        def wrap(_event=None):
-            # The note wraps inside the room the button leaves, never under it.
-            room = row.winfo_width() - button.winfo_reqwidth() - _px(16)
-            if room > _px(120):
-                label.configure(wraplength=room)
-        row.bind("<Configure>", wrap)
-        after = self.__dict__.get("_not_analysed_label") or self.__dict__.get("_transport_frame")
-        where = {"after": after} if after is not None else {"before": self.table.tv.master}
-        frame.pack(fill=tk.X, padx=8, pady=(0, 2), **where)
-        self._card_gaps_frame = frame
-        self._card_gaps_detail = detail
-        self._card_gaps_toggle = toggle
+        label.bind("<Button-1>", open_periods)
+        for sequence in ("<Return>", "<KP_Enter>", "<space>"):
+            label.bind(sequence, open_periods)
+        label.bind("<FocusIn>", lambda _e: label.configure(background=ACTIVE_BG))
+        label.bind("<FocusOut>", lambda _e: label.configure(background=SURFACE))
+        if not self.__dict__.get("_card_gaps_bound"):
+            # Once for the window: the handler follows whichever line is current.
+            bar.bind("<Configure>", lambda e: (self.__dict__.get("_card_gaps_fit") or (lambda: None))(),
+                     add="+")
+            self._card_gaps_bound = True
+        self._card_gaps_label = label
+        self._card_gaps_fit = fit
+        self._card_gaps_open = open_periods
+        self.after_idle(fit)
 
     def _build_regulation_panel(self):
         """The explanation panel under the table (read-only, focusable text)."""
@@ -425,10 +421,8 @@ class RegulationMixin:
         # pixels and rounded up to whole lines of the body font.
         lines = -(-int(pixels) // linespace)
         if self.__dict__.get("_dashboard_compact"):
-            # A short window: the table keeps its rows, the panel scrolls. The
-            # note of the card-out periods takes a row of its own, so the panel
-            # gives it a line.
-            low = high = PANEL_COMPACT_LINES - (1 if self.__dict__.get("_card_gaps_frame") else 0)
+            # A short window: the table keeps its rows, the panel scrolls.
+            low = high = PANEL_COMPACT_LINES
         else:
             low, high = PANEL_MIN_LINES, PANEL_MAX_LINES
         height = max(low, min(high, int(lines)))
@@ -473,7 +467,7 @@ class RegulationMixin:
     def _cleanup_regulation_view(self):
         """Drop the 561 widgets with the dashboard they belong to."""
         for name in ("_transport_tip", "_week_tip", "_zone_error_label", "_transport_frame",
-                     "_not_analysed_label", "_card_gaps_frame", "_regulation_frame"):
+                     "_not_analysed_label", "_card_gaps_label", "_regulation_frame"):
             widget = self.__dict__.get(name)
             if widget is not None:
                 try:
@@ -481,6 +475,7 @@ class RegulationMixin:
                 except tk.TclError:
                     pass
             setattr(self, name, None)
+        self._card_gaps_fit = None
         bind_id = self.__dict__.get("_regulation_select_bind")
         if bind_id is not None:
             try:

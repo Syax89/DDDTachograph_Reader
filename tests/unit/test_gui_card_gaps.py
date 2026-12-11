@@ -1,8 +1,8 @@
 """The window gives the card-out periods (art. 34(3)) as one note, apart from the results.
 
-``report["card_gaps"]`` is information: the window says it once, above the table, with the
-list of the periods behind a button. It is in no count, no KPI card and no panel. Synthetic
-data only.
+``report["card_gaps"]`` is information: the window says it once, in one line at the end of the
+status bar (no room taken from the table), and opens the list of the periods in a window of
+its own. It is in no count, no KPI card and no panel. Synthetic data only.
 """
 import os
 
@@ -10,6 +10,7 @@ import pytest
 
 pytest.importorskip("tkinter")
 
+from app import gui_notice as notice  # noqa: E402
 from app import gui_regulation as reg  # noqa: E402
 from app import i18n  # noqa: E402
 from core.analysis import regulation_561 as r561  # noqa: E402
@@ -21,6 +22,7 @@ WITH_GAPS = make_days(LEAD + BETWEEN + [("UNKNOWN", 600)] + BETWEEN + [("UNKNOWN
 WITHOUT = make_days(LEAD + BETWEEN + [("REST", 600), ("WORK", 60)])
 
 NOTE_EN = "Card out, no manual entry (art. 34(3)): 2. Data of the card, not an infringement."
+SHORT_EN = "Card out, no manual entry (art. 34(3)): 2."
 NOTE_IT = "Carta estratta senza inserimento manuale (art. 34, par. 3): 2. Dato della carta, non un'infrazione."
 EXPLANATION_EN = ("Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No "
                   "165/2014): 2. Data of the card, not an infringement: they are not counted among the "
@@ -35,10 +37,11 @@ def test_the_note_gives_the_number_and_says_it_is_no_result():
     assert reg.card_gap_note(report) == NOTE_EN
     assert reg.card_gap_lines(report) == LINES_EN
     assert reg.card_gap_explanation(report) == EXPLANATION_EN
+    assert reg.card_gap_note_short(report) == SHORT_EN
+    assert reg.card_gap_note_compact(report) == "34(3): 2 \u203a"
     i18n.install("it")
     try:
         assert reg.card_gap_note(report) == NOTE_IT
-        assert reg.card_gap_button(False) == "Mostra i periodi" and reg.card_gap_button(True) == "Nascondi i periodi"
     finally:
         i18n.install("en")
 
@@ -49,46 +52,74 @@ def test_no_period_no_note():
     assert reg.card_gap_note(report) is None and reg.card_gap_lines(report) == []
     assert reg.card_gap_note({"status": "not_applicable"}) is None
     assert reg.card_gap_note(None) is None and reg.card_gap_lines(None) == []
+    assert reg.card_gap_note_short(report) is None and reg.card_gap_note_compact(report) is None
     assert reg.card_gap_explanation(report) is None
     assert reg.card_gap_lines({"status": "analysed", "card_gaps": {"items": [{"start": "x"}, "y"]}}) == []
 
 
-def test_every_catalog_translates_the_note_the_lines_and_the_button():
+def test_every_catalog_translates_the_note_the_explanation_and_the_lines():
     report = r561.analyse_days(WITH_GAPS)
-    english = (reg.card_gap_note(report), reg.card_gap_explanation(report), reg.card_gap_lines(report)[0], reg.card_gap_button(False),
-               reg.card_gap_button(True))
+    def texts():
+        return (reg.card_gap_note(report), reg.card_gap_note_short(report),
+                reg.card_gap_explanation(report), reg.card_gap_lines(report)[0])
+    english = texts()
     try:
         for code in i18n.LANGUAGES:
             if code == i18n.DEFAULT_LANGUAGE:
                 continue
             i18n.install(code)
-            shown = (reg.card_gap_note(report), reg.card_gap_explanation(report), reg.card_gap_lines(report)[0], reg.card_gap_button(False),
-                     reg.card_gap_button(True))
+            shown = texts()
             for text, base in zip(shown, english, strict=True):
                 assert text != base, code
-            assert "01/01/2024 09:30" in shown[2] and "2" in shown[0] and "2" in shown[1], code
+            assert shown[0].startswith(shown[1]) and "2" in shown[1] and "2" in shown[2], code
+            assert "01/01/2024 09:30" in shown[3], code
     finally:
         i18n.install("en")
 
 
+def _settle(window, size="900x560"):
+    window.geometry(size)
+    for _ in range(8):
+        window.update()
+
+
+def _whole_rows(tv):
+    height = tv.winfo_height()
+    return [iid for iid in tv.get_children("")
+            if (box := tv.bbox(iid)) and box[1] + box[3] <= height]
+
+
+def _open_periods(view):
+    """Click the note and return the window it opens."""
+    view._card_gaps_open()
+    for _ in range(4):
+        view.update()
+    window = notice.CardGapsWindow._open_window
+    assert window is not None and window.winfo_exists()
+    return window
+
+
+def _close(window):
+    window._on_close()
+
+
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="needs a display")
-def test_the_window_shows_the_note_and_the_list_only_on_request(explorer):  # noqa: F811
+def test_the_window_shows_the_note_in_the_status_bar_and_the_periods_in_a_window(explorer):  # noqa: F811
+    _settle(explorer, "1100x700")
     _open_daily(explorer, _card(WITH_GAPS))
     explorer.update()
-    frame = explorer.__dict__.get("_card_gaps_frame")
-    assert frame is not None and frame.winfo_ismapped()
-    row = frame.winfo_children()[0]
-    texts = [child.cget("text") for child in row.winfo_children() if child.winfo_class() == "Label"]
-    assert texts == [NOTE_EN]
-    detail = explorer._card_gaps_detail
-    assert not detail.winfo_ismapped()
-    explorer._card_gaps_toggle()
-    explorer.update()
-    assert detail.winfo_ismapped()
-    assert detail.get("1.0", "end").strip().splitlines() == [EXPLANATION_EN, ""] + LINES_EN
-    explorer._card_gaps_toggle()
-    explorer.update()
-    assert not detail.winfo_ismapped()
+    label = explorer.__dict__.get("_card_gaps_label")
+    assert label is not None and label.winfo_ismapped()
+    assert label.master is explorer.integrity_banner.master
+    assert label.cget("text") == NOTE_EN
+    window = _open_periods(explorer)
+    try:
+        text = window.list
+        assert text.get("1.0", "end").strip().splitlines() == [EXPLANATION_EN] + LINES_EN
+        assert window.title() == SHORT_EN
+    finally:
+        _close(window)
+    assert notice.CardGapsWindow._open_window is None
 
 
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="needs a display")
@@ -108,25 +139,61 @@ def test_the_periods_are_in_no_count_of_the_window(explorer):  # noqa: F811
 def test_a_card_without_a_period_has_no_note(explorer):  # noqa: F811
     _open_daily(explorer, _card(WITHOUT))
     explorer.update()
-    assert explorer.__dict__.get("_card_gaps_frame") is None
+    assert explorer.__dict__.get("_card_gaps_label") is None
 
 
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="needs a display")
-def test_the_note_fits_the_minimum_window_and_leaves_a_row(explorer):  # noqa: F811
-    """At 900x560 the note is whole on screen (wrapped, not cut) and the table keeps a row."""
-    explorer.geometry("900x560")
-    for _ in range(8):
-        explorer.update()
+def test_the_note_goes_with_the_view(explorer):  # noqa: F811
     _open_daily(explorer, _card(WITH_GAPS))
-    for _ in range(8):
-        explorer.update()
-    frame = explorer._card_gaps_frame
-    assert frame.winfo_ismapped()
-    top = frame.winfo_rooty() - explorer.winfo_rooty()
-    assert top >= 0 and top + frame.winfo_height() <= explorer.winfo_height()
-    label = [w for w in frame.winfo_children()[0].winfo_children() if w.winfo_class() == "Label"][0]
-    assert label.winfo_height() >= label.winfo_reqheight()
-    tv = explorer.table.tv
-    whole = [iid for iid in tv.get_children("")
-             if (box := tv.bbox(iid)) and box[1] + box[3] <= tv.winfo_height()]
-    assert len(whole) >= 1
+    explorer.update()
+    label = explorer._card_gaps_label
+    explorer._cleanup_regulation_view()
+    assert explorer._card_gaps_label is None
+    assert not label.winfo_exists()
+
+
+@pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="needs a display")
+def test_in_every_language_at_the_minimum_size_the_note_takes_no_room_and_the_periods_are_seen(explorer):  # noqa: F811
+    """900x560, the note not switched off: the table keeps what it has without the note.
+
+    The note is read whole or as its first sentence, the integrity link stays on
+    screen, and the window of the periods shows every period line (visible, not
+    only present in the widget) and lies on the screen.
+    """
+    try:
+        for code in i18n.LANGUAGES:
+            i18n.install(code)
+            _settle(explorer)
+            _open_daily(explorer, _card(WITH_GAPS))
+            _settle(explorer)
+            label = explorer._card_gaps_label
+            assert label is not None and label.winfo_ismapped(), code
+            tv = explorer.table.tv
+            with_note = (len(_whole_rows(tv)), tv.winfo_height())
+            # The note's own width: whole, not cut at the right edge; the link beside it too.
+            assert label.winfo_width() >= label.winfo_reqwidth(), (code, label.cget("text"))
+            right = label.winfo_rootx() + label.winfo_width() - explorer.winfo_rootx()
+            assert 0 <= right <= explorer.winfo_width(), code
+            assert explorer.integrity_banner.winfo_width() >= explorer.integrity_banner.winfo_reqwidth(), code
+            assert explorer.integrity_banner.winfo_rootx() + explorer.integrity_banner.winfo_width() \
+                <= explorer.winfo_rootx() + explorer.winfo_width(), code
+            shown = label.cget("text")
+            report = explorer._regulation_report(explorer._dashboard_data)
+            assert shown in (reg.card_gap_note(report), reg.card_gap_note_short(report),
+                             reg.card_gap_note_compact(report)), code
+            label.pack_forget()
+            _settle(explorer)
+            assert (len(_whole_rows(tv)), tv.winfo_height()) == with_note, code
+            window = _open_periods(explorer)
+            try:
+                window.update()
+                assert window.list.winfo_ismapped(), code
+                for number in (1, 2, 3):            # the explanation, then each period, in view
+                    assert window.list.dlineinfo(f"{number}.0") is not None, (code, number)
+                assert window.winfo_rootx() >= 0 and window.winfo_rooty() >= 0, code
+                assert window.winfo_rootx() + window.winfo_width() <= window.winfo_screenwidth(), code
+                assert window.winfo_rooty() + window.winfo_height() <= window.winfo_screenheight(), code
+            finally:
+                _close(window)
+    finally:
+        i18n.install("en")

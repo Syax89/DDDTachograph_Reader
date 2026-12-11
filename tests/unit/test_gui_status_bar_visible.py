@@ -18,7 +18,6 @@ import tkinter as tk
 
 import app.engine as engine
 import app.gui as gui
-import app.gui_regulation as reg
 import app.gui_explorer_regulation as regulation_view
 from tests.unit import regulation_561_samples as samples
 from tests.unit.test_regulation_561 import make_days
@@ -98,10 +97,7 @@ def _assert_on_screen(app, widget, what):
 
 
 @pytest.mark.parametrize("size", ["minimum", "860"])
-def test_a_tall_561_panel_leaves_the_status_bar_and_the_note_on_screen(explorer, size, monkeypatch):
-    # The note of the card-out periods has its own row (tests/unit/test_gui_card_gaps.py checks
-    # that it fits); here the table's room is measured without it.
-    monkeypatch.setattr(reg, "card_gap_note", lambda report: None)
+def test_a_tall_561_panel_leaves_the_status_bar_and_the_note_on_screen(explorer, size):
     app = explorer
     width, height = app.minsize()
     if size == "860":

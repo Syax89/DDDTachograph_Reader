@@ -12,7 +12,6 @@ import pytest
 
 pytest.importorskip("tkinter")
 
-from app import gui_regulation as reg  # noqa: E402
 from app import i18n  # noqa: E402
 import app.gui as gui  # noqa: E402
 from tests.unit import regulation_561_samples as samples  # noqa: E402
@@ -57,10 +56,7 @@ def _clipped(label):
 
 
 @pytest.mark.parametrize("lang", list(i18n.LANGUAGES))
-def test_the_daily_table_keeps_whole_rows_at_the_minimum_size(app, lang, monkeypatch):
-    # The note of the card-out periods has its own row (tests/unit/test_gui_card_gaps.py checks
-    # that it fits); here the table's room is measured without it.
-    monkeypatch.setattr(reg, "card_gap_note", lambda report: None)
+def test_the_daily_table_keeps_whole_rows_at_the_minimum_size(app, lang):
     i18n.install(lang)
     _settle(app, MINIMUM)
     _open_daily(app, _card(samples.FLEET_WEEK))

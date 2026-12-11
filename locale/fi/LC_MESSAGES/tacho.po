@@ -3229,14 +3229,11 @@ msgstr "Jaksot, joissa kortti oli poistettu eikä manuaalista merkintää ole (a
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): kortti oli poistettuna {total}, {entered} ei ole katettu manuaalisella merkinnällä."
 
-msgid "Show the periods"
-msgstr "Näytä jaksot"
-
-msgid "Hide the periods"
-msgstr "Piilota jaksot"
-
 msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
 msgstr "Kun kortti oli tahografin ulkopuolella eikä manuaalinen merkintä kata aikaa tai kattaa sitä vain osittain (asetuksen (EU) N:o 165/2014 34 artiklan 3 kohta, 2. maaliskuuta 2015 alkaen), merkintä on voinut olla tarpeen. Ohjelma näyttää aukon vain huomautuksena, ei koskaan rikkomuksena eikä tulosten joukossa, koska kortti ei näytä, mitä kuljettaja teki. Sitä ei tulkita lepoajaksi eikä tauoksi, eikä toleranssia sovelleta. Kortti näyttää poistot, ei niiden lupaa (34 artiklan 1 kohta); ajoa ilman korttia ja ajoneuvolaitteen tietoja ei arvioida."
 
-msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
-msgstr "Kortti poistettu ilman manuaalista kirjausta (34 artiklan 3 kohta): {count}. Kortin tieto, ei rikkomus."
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Kortti poistettu ilman manuaalista kirjausta (34 artiklan 3 kohta): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Kortin tieto, ei rikkomus."

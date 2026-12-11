@@ -417,6 +417,47 @@ class LegalNoticeWindow(_NoticeWindow):
         self._finish(parent)
 
 
+class CardGapsWindow(_NoticeWindow):
+    """The periods with the card out and no manual entry (art. 34(3)): the explanation, then one line each.
+
+    Opened from the note in the status bar. Information the card gives, not a
+    result: it is in no count. The list scrolls.
+    """
+
+    _open_window: "_NoticeWindow | None" = None
+
+    def __init__(self, parent, report):
+        super().__init__(parent, reg.card_gap_note_short(report) or "")
+        lines = reg.card_gap_lines(report)
+        self.list = self._text(min(len(lines) + 4, 18))
+        self.list.insert(tk.END, reg.card_gap_explanation(report) or "")
+        for line in lines:
+            self.list.insert(tk.END, "\n" + line, ("item",))
+        self.list.configure(state=tk.DISABLED)
+        # The explanation wraps, in some languages over many rows: size the box by the rows
+        # it really takes, so the first period is in view; a long list scrolls.
+        try:
+            self.update_idletasks()
+            rows = self.list.count("1.0", "end-1c", "displaylines")
+            rows = int(rows[0]) if rows else len(lines) + 1
+            self.list.configure(height=max(4, min(rows + 1, 18)))
+        except (tk.TclError, TypeError, ValueError):
+            pass
+        self._finish(parent)
+
+
+def show_card_gaps(parent, report):
+    """Open the one window of the card-out periods (lifting the open one)."""
+    existing = CardGapsWindow._open_window
+    if existing is not None:
+        try:
+            existing.destroy()
+        except tk.TclError:
+            pass
+        CardGapsWindow._open_window = None
+    return CardGapsWindow(parent, report)
+
+
 def show_not_assessed(parent):
     """Open the one "What is not assessed" window (lifting the open one)."""
     return NotAssessedWindow.show(parent)

@@ -3233,14 +3233,11 @@ msgstr "Periodi ar izņemtu karti un bez manuāla ieraksta (Regulas (ES) Nr. 165
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): karte bija izņemta {total}, {entered} nav segti ar manuālu ierakstu."
 
-msgid "Show the periods"
-msgstr "Rādīt periodus"
-
-msgid "Hide the periods"
-msgstr "Slēpt periodus"
-
 msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
 msgstr "Ja karte bija ārpus tahogrāfa un manuāls ieraksts šo laiku nesedz vai sedz tikai daļēji (Regulas (ES) Nr. 165/2014 34. panta 3. punkts, no 2015. gada 2. marta), ieraksts varēja būt nepieciešams. Programma parāda robu tikai kā piezīmi, nekad kā pārkāpumu un ne starp rezultātiem, jo karte nerāda, ko vadītājs darīja. Tā to nelasa kā atpūtu vai pārtraukumu un nepiemēro nekādu pielaidi. Karte rāda izņemšanu, nevis tās atļauju (34. panta 1. punkts); braukšana bez kartes un transportlīdzekļa iekārtas dati netiek vērtēti."
 
-msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
-msgstr "Karte izņemta bez manuāla ieraksta (34. panta 3. punkts): {count}. Kartes dati, nevis pārkāpums."
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Karte izņemta bez manuāla ieraksta (34. panta 3. punkts): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Kartes dati, nevis pārkāpums."

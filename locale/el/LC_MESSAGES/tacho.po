@@ -3229,14 +3229,11 @@ msgstr "Περίοδοι με εξαγμένη κάρτα και χωρίς χε
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): η κάρτα ήταν εξαγμένη επί {total}, {entered} δεν καλύπτονται από χειροκίνητη καταχώριση."
 
-msgid "Show the periods"
-msgstr "Εμφάνιση των περιόδων"
-
-msgid "Hide the periods"
-msgstr "Απόκρυψη των περιόδων"
-
 msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
 msgstr "Όταν η κάρτα ήταν εκτός ταχογράφου και η χειροκίνητη καταχώριση δεν καλύπτει τον χρόνο αυτόν ή τον καλύπτει μόνο εν μέρει (άρθρο 34 παρ. 3 του κανονισμού (ΕΕ) αριθ. 165/2014, από 2 Μαρτίου 2015), μπορεί να οφειλόταν καταχώριση. Το πρόγραμμα δείχνει το κενό μόνο ως σημείωση, ποτέ ως παράβαση και όχι στα αποτελέσματα, επειδή η κάρτα δεν δείχνει τι έκανε ο οδηγός. Δεν το διαβάζει ως ανάπαυση ή διάλειμμα και δεν εφαρμόζει καμία ανοχή. Η κάρτα δείχνει τις εξαγωγές, όχι την άδεια γι' αυτές (άρθρο 34 παρ. 1)· η οδήγηση χωρίς κάρτα και τα δεδομένα της μονάδας οχήματος δεν αξιολογούνται."
 
-msgid "Card out, no manual entry (art. 34(3)): {count}. Data of the card, not an infringement."
-msgstr "Κάρτα εξαγμένη χωρίς χειροκίνητη καταχώριση (άρθρο 34 παρ. 3): {count}. Στοιχείο της κάρτας, όχι παράβαση."
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Κάρτα εξαγμένη χωρίς χειροκίνητη καταχώριση (άρθρο 34 παρ. 3): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Στοιχείο της κάρτας, όχι παράβαση."
