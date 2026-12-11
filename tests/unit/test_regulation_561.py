@@ -365,10 +365,21 @@ class TestMultiManningDailyRest:
         assert build_timeline(days).crew == ()
         assert statuses(analyse_days(days), RULE_DAILY_REST) == [status]
 
-    def test_solo_driving_after_an_entry_by_hand_shows_a_single_driver(self):
-        blocks = [("WORK", 60, True, "Manual"), ("DRIVE", 270), ("WORK", 870), ("REST", 540)]
+    @pytest.mark.parametrize("first, status", [
+        ([("WORK", 600, True, "Manual")], STATUS_INDETERMINATE),
+        ([("AVAILABLE", 600, True, "Manual")], STATUS_INDETERMINATE),
+        ([("WORK", 600)], STATUS_INFRINGEMENT),                                   # the card in
+        ([("REST", 60, True, "Manual"), ("WORK", 540)], STATUS_INFRINGEMENT),     # only rest by hand
+    ])
+    def test_solo_driving_after_an_entry_by_hand_does_not_show_one_driver(self, first, status):
+        blocks = first + [("DRIVE", 270), ("WORK", 150), ("REST", 540)]
         report = analyse_days(make_days(LEAD + blocks))
-        assert statuses(report, RULE_DAILY_REST) == [STATUS_INFRINGEMENT]
+        assert statuses(report, RULE_DAILY_REST) == [status]
+
+    def test_a_period_with_a_hand_entry_failing_both_windows_is_an_infringement(self):
+        blocks = [("WORK", 600, True, "Manual"), ("DRIVE", 270), ("WORK", 150), ("REST", 480), ("WORK", 600)]
+        report = analyse_days(make_days(LEAD + blocks))
+        assert daily(report) == [(STATUS_INFRINGEMENT, "Art. 8(5)", 480, "2024-01-02T12:00Z", [])]
 
     def test_crew_driving_over_ten_hours_is_an_infringement(self):
         blocks = crewed(duty(660) + [("REST", 540)])
@@ -430,6 +441,14 @@ class TestMultiManningReducedRests:
         day = [("WORK", 600)] + crewed([("WORK", rest_at - 600), ("REST", rest_min)])
         assert self.counted(self.THREE + day) == [(STATUS_INDETERMINATE, 4, ["crew_count"])]
 
+    @pytest.mark.parametrize("slot, expected", [
+        ("Manual", [(STATUS_INDETERMINATE, 4, ["crew_count"])]),
+        ("First", [(STATUS_INFRINGEMENT, 4, [])]),                # the card in: one driver
+    ])
+    def test_a_hand_entry_leaves_a_rest_reduced_for_one_driver_only_to_be_checked(self, slot, expected):
+        day = [("WORK", 600, slot == "Manual", slot), ("WORK", 240), ("REST", 720)]
+        assert self.counted(self.THREE + day) == expected
+
     def test_a_partly_crewed_rest_reduced_on_both_readings_is_an_infringement(self):
         day = [("WORK", 600)] + crewed([("WORK", 240), ("REST", 540)])
         assert self.counted(self.THREE + day) == [(STATUS_INFRINGEMENT, 4, [])]
@@ -485,6 +504,45 @@ class TestMultiManningBreaks:
                          ("AVAILABLE", 30, True, slot), ("DRIVE", 120, True), ("REST", 30, True),
                          ("DRIVE", 180, True)]
         assert statuses(analyse_days(make_days(blocks)), RULE_BREAK) == [status]
+
+    @staticmethod
+    def in_one_piece(*stretches, second=30, slot="Second"):
+        """4h30 of driving, then each stretch of (kind, minutes) blocks between two crew duties."""
+        blocks = LEAD + [("DRIVE", 270, True)]
+        for stretch in stretches:
+            blocks += [(kind, minutes, True, slot if kind == "AVAILABLE" else "First")
+                       for kind, minutes in stretch]
+            blocks += [("DRIVE", 200, True), ("AVAILABLE", second, True, slot), ("DRIVE", 200, True)]
+        return blocks
+
+    #: A full break, then (after a minute of assisting) the first part of a split one.
+    BOTH = [("AVAILABLE", 60), ("REST", 5), ("AVAILABLE", 15)]
+
+    @pytest.mark.parametrize("stretches", [
+        (BOTH,),
+        ([("AVAILABLE", 61)],),                                  # 45 + 1 of assisting + 15
+        ([("REST", 30), ("AVAILABLE", 31)],),
+        ([("AVAILABLE", 20), ("REST", 14), ("AVAILABLE", 20), ("REST", 5), ("AVAILABLE", 15)],),
+        (BOTH, [("AVAILABLE", 61)]),
+        ([("AVAILABLE", 61)], BOTH, [("REST", 30), ("AVAILABLE", 31)]),
+    ])
+    def test_one_stretch_may_hold_a_break_and_a_part_of_a_split_one(self, stretches):
+        report = analyse_days(make_days(self.in_one_piece(*stretches)))
+        assert [(f["status"], f["reasons"]) for f in findings(report, RULE_BREAK)] == [
+            (STATUS_INDETERMINATE, ["crew_break"])]
+
+    @pytest.mark.parametrize("stretches, kwargs", [
+        (([("AVAILABLE", 60)],), {}),                            # a minute short of both
+        (([("AVAILABLE", 44), ("REST", 5), ("AVAILABLE", 11)],), {}),
+        (([("AVAILABLE", 45), ("REST", 5), ("AVAILABLE", 11)],), {}),    # recorded rest is never assisting
+        (([("REST", 30), ("AVAILABLE", 30)],), {}),
+        ((BOTH,), {"second": 29}),
+        ((BOTH,), {"slot": "First"}),                            # the driver's own slot
+        (([("AVAILABLE", 60)], BOTH), {}),                       # the first stretch is short
+    ])
+    def test_a_stretch_too_short_for_both_leaves_the_infringement(self, stretches, kwargs):
+        report = analyse_days(make_days(self.in_one_piece(*stretches, **kwargs)))
+        assert STATUS_INFRINGEMENT in statuses(report, RULE_BREAK)
 
     def test_rest_and_availability_in_one_piece_count_together(self):
         blocks = LEAD + [("DRIVE", 270, True), ("REST", 15, True), ("AVAILABLE", 30, True, "Second"),

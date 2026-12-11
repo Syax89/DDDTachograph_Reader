@@ -170,13 +170,20 @@ after its first driving, a daily rest of 9 h within 30 h is enough (art. 8(5)),
 and a rest of 9 h to under 11 h taken that way is a reduced daily rest (art. 8(4)),
 also when it ends after the 24th hour. Any time without crew status after the
 first hour counts, a change of seats or of card included. Entries made by hand
-without the card do not say whether there was a second driver. A period recorded
-only partly in crew mode is indeterminate, unless it fails the 30 h too: then it
-is an infringement. In the co-driver slot, availability (with any rest next to it)
-may be the break, or a part of a split break, taken in the vehicle (art. 7): the
-card does not say whether the driver was helping, so a break or driving-time
-result that only this could clear is indeterminate. So is a fourth reduced daily
-rest that is one on one reading of the card only. Driving limits are the same for
+without the card do not say whether there was a second driver: a daily driving
+period holding work or availability entered that way, and not recorded in crew
+mode all the way, is not judged on the 24 hours alone, even when the driver is
+later recorded driving alone (a cautious choice of this program). A period
+recorded only partly in crew mode, or with such entries, is indeterminate unless
+it fails the 30 h too: then it is an infringement. In the co-driver slot,
+availability (with any rest next to it) may be the break, or a part of a split
+break, taken in the vehicle (art. 7): the card does not say whether the driver
+was helping, or when, so one stretch may hold both a break and, after a moment of
+helping, the first part of a split one. A break or driving-time result that only
+this could clear is indeterminate. So is a fourth reduced daily rest that is one
+on one reading of the card only. That includes a rest of 11 h or more with less
+than 11 h of it inside the 30 hours: readings of that case differ, a limit of
+this program. Driving limits are the same for
 one driver and two. Art. 12 departures and exemptions are not
 modelled, and a closed rest under 45 h that
 makes up a reduced weekly rest no longer counts as a weekly rest (the report lists

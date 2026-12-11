@@ -144,24 +144,29 @@ limits are the same for one driver and for two.
   optional in the first hour; Commission enforcement guidance, TRACE, not
   binding) to the start of the next rest of at least 9 h, or to the end of the
   30 h, is recorded in crew status. A rest of 9 h inside 30 h is then enough. A
-  period with no crew status in its first 24 h is a single driver's; but one with
-  work or availability entered by hand (card out, so no crew status either way)
-  and no driving after the first hour does not show it. Any other period is
-  mixed, a gap without crew status of any length included: the 24 h window is not
-  applied against the driver, so what only that window fails is indeterminate,
-  and what fails the 30 h window too is an infringement.
+  period with no crew status and no work or availability entered by hand in its
+  first 24 h is a single driver's. Any other period is mixed, a gap without crew
+  status of any length included: the 24 h window is not applied against the
+  driver, so what only that window fails is indeterminate, and what fails the
+  30 h window too is an infringement. An entry made by hand (card out) does not
+  say whether there was a second driver, and solo driving later in the period is
+  not taken as proof that there was none: a cautious choice of this program.
 * **Reduced daily rests (art. 4(g), 8(4)).** A multi-manned driver's rest of 9 h
   to 11 h is a reduced daily rest like any other and counts toward the three,
   also when it ends between the 24th and the 30th hour, unless a rest of 3 h
   before it makes it a split regular one. A rest counts as proven where both
   readings of a mixed period agree; a count that needs a rest only one of them
-  (or a rest running past the 30th hour) makes reduced is indeterminate.
+  (or a rest running past the 30th hour) makes reduced is indeterminate. This
+  includes a rest of 11 h or more of which less than 11 h lie inside the 30 h: a
+  limit of this program, as readings of that case differ.
 * **Break (art. 7 first and fourth paragraphs).** In crew status with the card in
   the co-driver slot, availability may be a break, or a part of a split break,
   taken in the vehicle driven by the other driver (Commission questions and
   answers, not binding: a team may split its break). The card does not record
-  whether the driver was assisting, so a finding is an infringement only if it
-  stands whichever of those times were breaks; otherwise it is indeterminate.
+  whether the driver was assisting, nor when, so any minute of that availability
+  may have been break or not: one stretch can hold a break and, apart from it,
+  the first part of a split one. A finding is an infringement only if it stands
+  whichever of those minutes were breaks; otherwise it is indeterminate.
 
 :data:`NOT_MODELLED` lists every provision left out.
 """
@@ -170,6 +175,7 @@ from __future__ import annotations
 
 from bisect import bisect_right
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from itertools import product
 from math import prod
 from typing import Iterable, NamedTuple
@@ -208,6 +214,9 @@ BREAK_FULL_MIN = 45
 #: ... or a break of at least 15 min followed by one of at least 30 min.
 BREAK_SPLIT_FIRST_MIN = 15
 BREAK_SPLIT_SECOND_MIN = 30
+#: Minutes of one co-driver availability beyond which no further choice appears:
+#: a full break to end the one going on, one of its own and one running on.
+_RIDING_CAP_MIN = 3 * (BREAK_FULL_MIN + 1)
 #: Art. 6(1): daily driving time, and its twice-a-week extension.
 DAILY_DRIVING_MIN = 540
 DAILY_DRIVING_EXTENDED_MIN = 600
@@ -1022,13 +1031,42 @@ def _best(states):
     return {state for state in states if not any(covers(other, state) for other in states)}
 
 
-def _may_be_compliant(segments, co_driver, raw):
-    """Whether, for some choice of the co-driver availability taken as break,
-    no driving over the limit reaches into ``raw``.
+def _after_block(states, block):
+    """``states`` after a block of rest and co-driver availability, for every
+    choice of its availability minutes taken as break (the others cut it)."""
+    shape = tuple((min((end - start) // 60, BREAK_FULL_MIN if kind == REST else _RIDING_CAP_MIN), kind == REST)
+                  for start, end, kind in block)
+    return _best({(acc if kept else 0, split_after, touched_after)
+                  for acc, split, touched in states
+                  for kept, split_after, touched_after in _block_outcomes(shape, split, touched)})
 
-    Every choice is followed at once, block by block (a block is rest and such
-    availability in one piece): a block is a break as a whole, or only its rest.
-    A rest of 45 min starts the count anew whatever was chosen before it.
+
+@lru_cache(maxsize=4096)
+def _block_outcomes(shape, split, touched):
+    """The ``(driving kept, split started, touched)`` results of a block given as
+    ``(minutes, is rest)`` pieces. A block only keeps or clears the driving
+    before it, so 1 stands for it and the result is shared by every amount."""
+    running = {(0, (1, split, touched))}    # (minutes of the break going on, state)
+    for minutes, is_rest in shape:
+        if is_rest:
+            running = {(min(run + minutes, BREAK_FULL_MIN), state) for run, state in running}
+            continue
+        for _ in range(minutes):
+            running = ({(min(run + 1, BREAK_FULL_MIN), state) for run, state in running}
+                       | {(0, _take_break(state, run * 60)) for run, state in running})
+    return frozenset(_take_break(state, run * 60) for run, state in running)
+
+
+def _may_be_compliant(segments, co_driver, raw):
+    """Whether, for some choice of the co-driver availability minutes taken as
+    break, no driving over the limit reaches into ``raw``.
+
+    The card does not record when the driver was assisting: any minute of that
+    availability may be break or not, so one stretch can hold a 45 min break and,
+    after a minute of assisting, the first part of a split one. Recorded rest is
+    always break. Every choice is followed at once, block by block (a block is
+    rest and such availability in one piece); a rest of 45 min starts the count
+    anew whatever was chosen before it.
     """
     full = [(s, e) for s, e, k in segments if k == REST and e - s >= BREAK_FULL_MIN * 60]
     lo = max((e for _, e in full if e <= raw.start), default=segments[0][0])
@@ -1042,11 +1080,7 @@ def _may_be_compliant(segments, co_driver, raw):
             block.append((start, end, kind))
             continue
         if block:
-            taken = {_take_break(state, block[-1][1] - block[0][0]) for state in states}
-            for s, e, k in block:
-                if k == REST:
-                    states = {_take_break(state, e - s) for state in states}
-            states = _best(states | taken)
+            states = _after_block(states, block)
             block = []
         if kind == DRIVE:
             hit = start < raw.end and end > raw.start
@@ -1061,8 +1095,10 @@ def _breaks_rule(segments, transport=None, co_driver=()):
 
     Where a shorter stretch is over the limit whichever availability in the
     vehicle was a break, that stretch is the finding: it is what the record
-    proves. The passenger split applies from :data:`PASSENGER_RULES_FROM` only:
-    a finding whose driving starts earlier is never lifted by it.
+    proves. Each is checked on its own: where each can be cleared by a choice,
+    but not all by the same one, the whole is left indeterminate. The passenger
+    split applies from :data:`PASSENGER_RULES_FROM` only: a finding whose
+    driving starts earlier is never lifted by it.
     """
     found, counts = _breaks(segments)
     if co_driver and found:
@@ -1170,17 +1206,17 @@ class _Team(NamedTuple):
 def _manning(team, ref, until):
     """Whether the daily driving period from ``ref`` to ``until`` was multi-manned (art. 4(o)).
 
-    ``_SINGLE``: no crew status in its first 24 h. ``_MULTI``: crew status all
-    the way from one hour after the first driving to ``until`` (at most 30 h
-    after ``ref``). ``_MIXED``: anything else, and a period with no crew status
-    but with entries made by hand and no driving after the first hour.
+    ``_SINGLE``: no crew status and nothing entered by hand in its first 24 h.
+    ``_MULTI``: crew status all the way from one hour after the first driving to
+    ``until`` (at most 30 h after ``ref``). ``_MIXED``: anything else; an entry
+    made by hand cannot say whether there was a second driver.
     """
     day_end = min(until, ref + _DAY)
-    first = team.drive.first(ref, until)
-    start = (ref if first is None else first) + MULTI_MANNING_OPTIONAL_MIN * 60
     if not any(_overlap(s, e, ref, day_end) for s, e in team.crew):
         by_hand = any(_overlap(s, e, ref, day_end) for s, e in team.manual)
-        return _MIXED if by_hand and not team.drive.between(start, day_end) else _SINGLE
+        return _MIXED if by_hand else _SINGLE
+    first = team.drive.first(ref, until)
+    start = (ref if first is None else first) + MULTI_MANNING_OPTIONAL_MIN * 60
     end = min(until, ref + MULTI_MANNING_REST_WINDOW_MIN * 60)
     covered = start < end and sum(_overlap(s, e, start, end) for s, e in team.crew) >= end - start
     return _MULTI if covered else _MIXED
