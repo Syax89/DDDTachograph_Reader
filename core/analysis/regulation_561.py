@@ -376,8 +376,9 @@ NOT_MODELLED = (
     "National and art. 13-14 exemptions. Out-of-scope (OUT) driving recorded on "
     "the card is never counted as driving time; whether it was other work or "
     "free time is not known.",
-    "Art. 6(2) limits on weekly working time (Directive 2002/15/EC) and art. "
-    "6(5) recording of other work.",
+    "Art. 6(2) limits on weekly working time (Directive 2002/15/EC), which are not "
+    "part of these results (see the working-time results), and art. 6(5) recording "
+    "of other work.",
     "Driving during unrecorded periods (card not inserted, missing days) is "
     "never inferred; such periods only make results indeterminate.",
     "Art. 34(7) of Regulation (EU) No 165/2014, the country entered after crossing "

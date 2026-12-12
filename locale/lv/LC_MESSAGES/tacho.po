@@ -2778,9 +2778,6 @@ msgstr "Valsts izņēmumi un izņēmumi saskaņā ar 13.–14. pantu netiek vēr
 msgid "Working time."
 msgstr "Darba laiks."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Iknedēļas darba laika ierobežojumi un cita darba reģistrēšana netiek vērtēti."
-
 msgid "Unrecorded periods."
 msgstr "Nereģistrēti laikposmi."
 
@@ -3241,3 +3238,162 @@ msgstr "Karte izņemta bez manuāla ieraksta (34. panta 3. punkts): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Kartes dati, nevis pārkāpums."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Iknedēļas darba laika ierobežojumi un cita darba reģistrēšana nav daļa no Regulas (EK) Nr. 561/2006 rezultātiem. Saskaņā ar Direktīvu 2002/15/EK sadaļa Darba laiks no kartes darbībām nolasa tikai pārtraukumus, nedēļas stundas un nakts ierobežojumu; atpūtas laiki, atkāpes, darbs citiem darba devējiem un darba devēja uzskaite netiek vērtēti."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Darba laiks (Dir. 2002/15/EK)"
+
+msgid "Weekly working time"
+msgstr "Nedēļas darba laiks"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Direktīva 2002/15/EK (Itālija: D.Lgs. 234/2007), atsevišķi no Regulas (EK) Nr. 561/2006 rezultātiem. Laiks UTC."
+
+msgid "Infringement"
+msgstr "Pārkāpums"
+
+msgid "To be checked"
+msgstr "Jāpārbauda"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Darbs bez pārtraukuma (ne vairāk kā 6 stundas)"
+
+msgid "Break total in the working day"
+msgstr "Pārtraukumi kopā darba dienā"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 stundas 24 stundās ar nakts darbu"
+
+msgid "60 hours of work in a week"
+msgstr "60 darba stundas nedēļā"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Vidēji 48 stundas nedēļā 4 mēnešos"
+
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Dir. 2002/15, 5. panta 1. punkts"
+
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Dir. 2002/15, 5. panta 1-2. punkts"
+
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Dir. 2002/15, 7. panta 1. punkts"
+
+msgid "Dir. 2002/15 art. 4"
+msgstr "Dir. 2002/15, 4. pants"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} darba bez vismaz 15 minūšu pārtraukuma."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} darba bez reģistrēta pārtraukuma."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} darba darba dienā ar {taken} pārtraukumu (vajag {needed})."
+
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} darba 24 stundās, kas ietver darbu 03:00-04:00 UTC, kurš var būt nakts darbs (valstī noteikto nakti nosaka pēc vietējā laika)."
+
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} darba nedēļā (absolūtais ierobežojums 60 stundas, atļautas tikai tad, ja 4 mēnešu vidējais nepārsniedz 48 stundas)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Vidēji {time} darba nedēļā šo 4 mēnešu nedēļās ar datiem (bez datiem: {missing}): 48 stundu ierobežojumu nevar novērtēt."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Vidēji {time} darba nedēļā 4 mēnešos (ierobežojums 48 stundas)."
+
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Kā gatavība atzīmēts laiks netiek skaitīts par pārtraukumu, taču pārtraukums varēja būt atzīmēts šādi."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Nereģistrēts laiks var slēpt pārtraukumu vai atpūtu."
+
+msgid "The data start or end inside this working day."
+msgstr "Dati sākas vai beidzas šīs darba dienas laikā."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Vispārējs noteikums: koplīgumi vai valsts tiesību akti var paredzēt atkāpes (8. panta 1. punkts), un programma nezina, kuras ir spēkā."
+
+msgid "A collective agreement may set other limits."
+msgstr "Koplīgums var noteikt citus ierobežojumus."
+
+msgid "Some weeks of the period have no data."
+msgstr "Par dažām perioda nedēļām nav datu."
+
+msgid "Over 10 h across 2 days ({count})"
+msgstr "10+ st. divu dienu mijā ({count})"
+
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Laikposmi, kuros ar darbu 03:00-04:00 UTC (iespējams nakts darbs) darbs 24 stundās pārsniedz 10 stundas tikai tad, ja divas darba dienas skaita kopā: {count}. Direktīva ierobežo dienas darba laiku katrā 24 stundu laikposmā, tāpēc šis lasījums ir nenoteikts: tie nav iekļauti rezultātos."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Laikposmi ir uzskaitīti kokā zem šīs sadaļas."
+
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Darba laiks ir vadīšana un cits darbs, kā atzīmēts kartē. Saskaņā ar direktīvu gatavība nav darba laiks, ja vien valsts tiesību akti vai koplīgums nenosaka citādi; programma to neskaita."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Darbs citiem darba devējiem kartē nav, un karte nerāda, vai turētājs ir pašnodarbināts."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Koplīgumi vai valsts tiesību akti var atkāpties no nedēļas un nakts ierobežojumiem, ne no pārtraukumiem."
+
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "4 mēnešu periods ir programmas interpretācija: teksti to nosaka 60 stundu gadījumam; koplīgums var izmantot līdz 6 mēnešiem."
+
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Nakti nosaka pēc vietējā laika; šeit norādītie laiki ir UTC un no vietējā laika atšķiras līdz 3 stundām."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Gatavība periodā, neskaitīta: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Nereģistrēts laiks darba dienās: {time}. Var trūkt pārtraukumu vai atpūtas."
+
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Darba dienas ar darbu no 21:00 līdz 07:00 UTC, bet ne no 03:00 līdz 04:00, iespējams nakts darbs, nav vērtētas: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Pārkāpumi: {infringements} · Jāpārbauda: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Kartes ierakstos nekas nav atrasts. Tas nepierāda, ka ierobežojumi ir ievēroti."
+
+msgid "From"
+msgstr "No"
+
+msgid "Rule"
+msgstr "Noteikums"
+
+msgid "Measured"
+msgstr "Izmērīts"
+
+msgid "To"
+msgstr "Līdz"
+
+msgid "Explanation"
+msgstr "Skaidrojums"
+
+msgid "Week from"
+msgstr "Nedēļa no"
+
+msgid "Driving"
+msgstr "Vadīšana"
+
+msgid "Other work"
+msgstr "Cits darbs"
+
+msgid "Working time"
+msgstr "Darba laiks"
+
+msgid "Availability"
+msgstr "Gatavība"
+
+msgid "Unrecorded"
+msgstr "Nereģistrēts"
+
+msgid "Weekly average, 4 months"
+msgstr "Nedēļas vidējais, 4 mēn."

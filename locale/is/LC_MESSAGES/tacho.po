@@ -2774,9 +2774,6 @@ msgstr "Innlendar undanþágur og undanþágur skv. 13.–14. gr. eru ekki metna
 msgid "Working time."
 msgstr "Vinnutími."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Mörk vikulegs vinnutíma og skráning annarra starfa eru ekki metin."
-
 msgid "Unrecorded periods."
 msgstr "Óskráð tímabil."
 
@@ -3237,3 +3234,162 @@ msgstr "Kort tekið úr án handvirkrar færslu (34. gr. 3. mgr.): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Gögn kortsins, ekki brot."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Vikuleg mörk vinnutíma og skráning annarrar vinnu eru ekki hluti af niðurstöðum reglugerðar (EB) nr. 561/2006. Samkvæmt tilskipun 2002/15/EB les hlutinn Vinnutími aðeins hlé, vikustundir og næturmörk úr virkninni á kortinu; hvíldartímar, frávik, vinna fyrir aðra vinnuveitendur og skrár vinnuveitanda eru ekki metin."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Vinnutími (tilsk. 2002/15/EB)"
+
+msgid "Weekly working time"
+msgstr "Vikulegur vinnutími"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Tilskipun 2002/15/EB (Ítalía: D.Lgs. 234/2007), aðskilið frá niðurstöðum reglugerðar (EB) nr. 561/2006. Tímar í UTC."
+
+msgid "Infringement"
+msgstr "Brot"
+
+msgid "To be checked"
+msgstr "Þarf að athuga"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Vinna án hlés (mest 6 klst.)"
+
+msgid "Break total in the working day"
+msgstr "Hlé samtals á vinnudegi"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 klst. á 24 með næturvinnu"
+
+msgid "60 hours of work in a week"
+msgstr "60 vinnustundir á viku"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Meðaltal 48 klst. á viku yfir 4 mánuði"
+
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Tilsk. 2002/15, 1. mgr. 5. gr."
+
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Tilsk. 2002/15, 1-2. mgr. 5. gr."
+
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Tilsk. 2002/15, 1. mgr. 7. gr."
+
+msgid "Dir. 2002/15 art. 4"
+msgstr "Tilsk. 2002/15, 4. gr."
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} vinna án hlés í minnst 15 mínútur."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} vinna án skráðs hlés."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} vinna á vinnudegi með {taken} hléi ({needed} þarf)."
+
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} vinna innan 24 klst. með vinnu kl. 03:00-04:00 UTC, sem getur verið næturvinna (nótt samkvæmt landslögum miðast við staðartíma)."
+
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} vinna í vikunni (algjör mörk 60 klst., aðeins leyfðar ef 4 mánaða meðaltalið helst innan 48 klst.)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Meðaltal {time} vinna á viku í vikum með gögnum þessa 4 mánuði ({missing} án): ekki er hægt að meta 48 klst. mörkin."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Meðaltal {time} vinna á viku yfir 4 mánuðina (mörk 48 klst.)."
+
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Tími merktur sem biðtími telst ekki hlé, en hlé gæti hafa verið merkt þannig."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Óskráður tími getur falið hlé eða hvíld."
+
+msgid "The data start or end inside this working day."
+msgstr "Gögnin byrja eða enda inni í þessum vinnudegi."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Almenn regla: kjarasamningar eða landslög geta vikið frá (1. mgr. 8. gr.) og forritið veit ekki hvaða eiga við."
+
+msgid "A collective agreement may set other limits."
+msgstr "Kjarasamningur getur sett önnur mörk."
+
+msgid "Some weeks of the period have no data."
+msgstr "Engin gögn eru fyrir sumar vikur tímabilsins."
+
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Yfir 10 klst. yfir 2 daga ({count})"
+
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Tímabil með yfir 10 vinnustundum á 24 með vinnu kl. 03:00-04:00 UTC (hugsanlega næturvinnu) aðeins þegar tveir vinnudagar eru taldir saman: {count}. Tilskipunin takmarkar daglegan vinnutíma á hverju 24 klst. tímabili og því er þessi túlkun óviss: þau eru ekki meðal niðurstaðnanna."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Tímabilin eru talin upp í trénu undir þessum hluta."
+
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Vinnutími er akstur og önnur vinna eins og merkt er á kortinu. Samkvæmt tilskipuninni er biðtími ekki vinnutími nema landslög eða kjarasamningur kveði á um annað; forritið telur hann ekki."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Vinna fyrir aðra vinnuveitendur er ekki á kortinu og kortið segir ekki hvort korthafinn sé sjálfstætt starfandi."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Kjarasamningar eða landslög geta vikið frá viku- og næturmörkum, ekki frá hléum."
+
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "4 mánaða tímabilið er túlkun forritsins: textarnir ákveða það fyrir 60 klst. tilvikið; kjarasamningur getur notað allt að 6 mánuði."
+
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Nóttin miðast við staðartíma; tímarnir hér eru í UTC og víkja allt að 3 klst. frá staðartíma."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Biðtími á tímabilinu, ekki talinn: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Óskráður tími innan vinnudaga: {time}. Hlé eða hvíld geta vantað."
+
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Vinnudagar með vinnu milli 21:00 og 07:00 UTC en ekki milli 03:00 og 04:00, hugsanlega næturvinna, ekki metnir: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Brot: {infringements} · Þarf að athuga: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Ekkert fannst í því sem kortið skráir. Það sýnir ekki að mörkin hafi verið virt."
+
+msgid "From"
+msgstr "Frá"
+
+msgid "Rule"
+msgstr "Regla"
+
+msgid "Measured"
+msgstr "Mælt"
+
+msgid "To"
+msgstr "Til"
+
+msgid "Explanation"
+msgstr "Skýring"
+
+msgid "Week from"
+msgstr "Vika frá"
+
+msgid "Driving"
+msgstr "Akstur"
+
+msgid "Other work"
+msgstr "Önnur vinna"
+
+msgid "Working time"
+msgstr "Vinnutími"
+
+msgid "Availability"
+msgstr "Biðtími"
+
+msgid "Unrecorded"
+msgstr "Óskráð"
+
+msgid "Weekly average, 4 months"
+msgstr "Vikumeðaltal, 4 mánuðir"

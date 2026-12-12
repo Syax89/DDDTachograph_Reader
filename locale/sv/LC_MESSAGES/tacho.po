@@ -2774,9 +2774,6 @@ msgstr "Nationella undantag och undantag enligt art. 13–14 bedöms inte. Körn
 msgid "Working time."
 msgstr "Arbetstid."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Gränserna för veckoarbetstid och registreringen av annat arbete bedöms inte."
-
 msgid "Unrecorded periods."
 msgstr "Oregistrerade perioder."
 
@@ -3237,3 +3234,162 @@ msgstr "Kort uttaget utan manuell inmatning (art. 34.3): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Uppgift från kortet, inte en överträdelse."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Veckogränserna för arbetstid och registreringen av annat arbete ingår inte i resultaten enligt förordning (EG) nr 561/2006. Enligt direktiv 2002/15/EG läser avsnittet Arbetstid bara raster, veckotimmar och nattgränsen ur aktiviteten på kortet; viloperioder, undantag, arbete för andra arbetsgivare och arbetsgivarens register bedöms inte."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Arbetstid (dir. 2002/15/EG)"
+
+msgid "Weekly working time"
+msgstr "Veckoarbetstid"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Direktiv 2002/15/EG (Italien: D.Lgs. 234/2007), skilt från resultaten enligt förordning (EG) nr 561/2006. Tider i UTC."
+
+msgid "Infringement"
+msgstr "Överträdelse"
+
+msgid "To be checked"
+msgstr "Ska kontrolleras"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Arbete utan rast (högst 6 timmar)"
+
+msgid "Break total in the working day"
+msgstr "Sammanlagd rast under arbetsdagen"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 timmar under 24 med nattarbete"
+
+msgid "60 hours of work in a week"
+msgstr "60 arbetstimmar under en vecka"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "I genomsnitt 48 timmar per vecka under 4 månader"
+
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Dir. 2002/15 art. 5.1"
+
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Dir. 2002/15 art. 5.1-2"
+
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Dir. 2002/15 art. 7.1"
+
+msgid "Dir. 2002/15 art. 4"
+msgstr "Dir. 2002/15 art. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} arbete utan rast på minst 15 minuter."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} arbete utan registrerad rast."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} arbete under arbetsdagen med {taken} rast ({needed} krävs)."
+
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} arbete inom 24 timmar med arbete kl. 03:00-04:00 UTC, som kan vara nattarbete (den nationella natten bestäms efter lokal tid)."
+
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} arbete under veckan (absolut gräns 60 timmar, tillåten bara om genomsnittet över 4 månader håller sig inom 48 timmar)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "I genomsnitt {time} arbete per vecka under veckorna med data i dessa 4 månader ({missing} utan): 48-timmarsgränsen kan inte bedömas."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "I genomsnitt {time} arbete per vecka under de 4 månaderna (gräns 48 timmar)."
+
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Tid markerad som tillgänglighet räknas inte som rast, men en rast kan ha markerats så."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Oregistrerad tid kan dölja en rast eller vila."
+
+msgid "The data start or end inside this working day."
+msgstr "Uppgifterna börjar eller slutar inne i denna arbetsdag."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Allmän regel: kollektivavtal eller nationell rätt kan göra undantag (art. 8.1), och programmet vet inte vilka som gäller."
+
+msgid "A collective agreement may set other limits."
+msgstr "Ett kollektivavtal kan ange andra gränser."
+
+msgid "Some weeks of the period have no data."
+msgstr "Vissa veckor i perioden saknar uppgifter."
+
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Över 10 tim över 2 dagar ({count})"
+
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perioder med över 10 timmars arbete under 24 med arbete kl. 03:00-04:00 UTC (möjligen nattarbete) bara när två arbetsdagar räknas ihop: {count}. Direktivet begränsar den dagliga arbetstiden under varje 24-timmarsperiod, så denna tolkning är osäker: de finns inte bland resultaten."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Perioderna listas i trädet under det här avsnittet."
+
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Arbetstid är körning och annat arbete så som det markerats på kortet. Enligt direktivet är tillgänglighet inte arbetstid om inte nationell lag eller ett kollektivavtal säger något annat; programmet räknar den inte."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Arbete för andra arbetsgivare finns inte på kortet, och kortet säger inte om innehavaren är egenföretagare."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Kollektivavtal eller nationell rätt kan göra undantag från vecko- och nattgränserna, inte från rasterna."
+
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "Perioden på 4 månader är programmets tolkning: texterna fastställer den för 60-timmarsfallet; ett kollektivavtal kan använda upp till 6 månader."
+
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Natten bestäms efter lokal tid; tiderna här är i UTC och skiljer sig med upp till 3 timmar från lokal tid."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Tillgänglighet under perioden, inte räknad: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Oregistrerad tid under arbetsdagar: {time}. Raster eller vila kan saknas."
+
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Arbetsdagar med arbete mellan 21:00 och 07:00 UTC men inte mellan 03:00 och 04:00, möjligen nattarbete, ej bedömda: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Överträdelser: {infringements} · Ska kontrolleras: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Inget hittat i det kortet registrerar. Det visar inte att gränserna följdes."
+
+msgid "From"
+msgstr "Från"
+
+msgid "Rule"
+msgstr "Regel"
+
+msgid "Measured"
+msgstr "Uppmätt"
+
+msgid "To"
+msgstr "Till"
+
+msgid "Explanation"
+msgstr "Förklaring"
+
+msgid "Week from"
+msgstr "Vecka från"
+
+msgid "Driving"
+msgstr "Körning"
+
+msgid "Other work"
+msgstr "Annat arbete"
+
+msgid "Working time"
+msgstr "Arbetstid"
+
+msgid "Availability"
+msgstr "Tillgänglighet"
+
+msgid "Unrecorded"
+msgstr "Oregistrerat"
+
+msgid "Weekly average, 4 months"
+msgstr "Veckosnitt, 4 månader"

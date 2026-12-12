@@ -2774,9 +2774,6 @@ msgstr "Kansallisia poikkeuksia ja 13–14 art:n mukaisia poikkeuksia ei arvioid
 msgid "Working time."
 msgstr "Työaika."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Viikoittaisen työajan rajoja ja muun työn tallentamista ei arvioida."
-
 msgid "Unrecorded periods."
 msgstr "Tallentamattomat jaksot."
 
@@ -3237,3 +3234,162 @@ msgstr "Kortti poistettu ilman manuaalista kirjausta (34 artiklan 3 kohta): {cou
 
 msgid "Data of the card, not an infringement."
 msgstr "Kortin tieto, ei rikkomus."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Viikoittaiset työaikarajat ja muun työn kirjaaminen eivät kuulu asetuksen (EY) N:o 561/2006 tuloksiin. Direktiivin 2002/15/EY nojalla Työaika-osio lukee kortin toiminnasta vain tauot, viikkotunnit ja yörajan; lepoaikoja, poikkeuksia, muille työnantajille tehtyä työtä ja työnantajan kirjanpitoa ei arvioida."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Työaika (dir. 2002/15/EY)"
+
+msgid "Weekly working time"
+msgstr "Viikoittainen työaika"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Direktiivi 2002/15/EY (Italia: D.Lgs. 234/2007), erillään asetuksen (EY) N:o 561/2006 tuloksista. Ajat UTC-aikana."
+
+msgid "Infringement"
+msgstr "Rikkomus"
+
+msgid "To be checked"
+msgstr "Tarkistettava"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Työ ilman taukoa (enintään 6 tuntia)"
+
+msgid "Break total in the working day"
+msgstr "Tauot yhteensä työpäivässä"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 tuntia 24 tunnissa, kun tehdään yötyötä"
+
+msgid "60 hours of work in a week"
+msgstr "60 työtuntia viikossa"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Keskimäärin 48 tuntia viikossa 4 kuukauden aikana"
+
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Dir. 2002/15, 5 art. 1 kohta"
+
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Dir. 2002/15, 5 art. 1-2 kohta"
+
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Dir. 2002/15, 7 art. 1 kohta"
+
+msgid "Dir. 2002/15 art. 4"
+msgstr "Dir. 2002/15, 4 art."
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} työtä ilman vähintään 15 minuutin taukoa."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} työtä ilman kirjattua taukoa."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} työtä työpäivässä ja {taken} taukoa (tarvitaan {needed})."
+
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} työtä 24 tunnissa, johon sisältyy työtä klo 03:00–04:00 UTC, mikä voi olla yötyötä (kansallinen yö määräytyy paikallisen ajan mukaan)."
+
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} työtä viikossa (ehdoton raja 60 tuntia, sallittu vain, jos 4 kuukauden keskiarvo pysyy enintään 48 tunnissa)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Keskimäärin {time} työtä viikossa näiden 4 kuukauden viikoilla, joilta on tietoja (ilman tietoja: {missing}): 48 tunnin rajaa ei voi arvioida."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Keskimäärin {time} työtä viikossa 4 kuukauden aikana (raja 48 tuntia)."
+
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Valmiudeksi merkittyä aikaa ei lasketa tauoksi, mutta tauko on voitu merkitä niin."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Kirjaamaton aika voi kätkeä tauon tai levon."
+
+msgid "The data start or end inside this working day."
+msgstr "Tiedot alkavat tai päättyvät tämän työpäivän sisällä."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Pääsääntö: työehtosopimukset tai kansallinen laki voivat poiketa (8 art. 1 kohta), eikä ohjelma tiedä, mitkä soveltuvat."
+
+msgid "A collective agreement may set other limits."
+msgstr "Työehtosopimus voi asettaa muut rajat."
+
+msgid "Some weeks of the period have no data."
+msgstr "Joiltakin jakson viikoilta ei ole tietoja."
+
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Yli 10 h kahden päivän yli ({count})"
+
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Jaksot, joissa klo 03:00–04:00 UTC tehdyn työn (mahdollisesti yötyötä) yhteydessä työtä on yli 10 tuntia 24 tunnissa vain, kun kaksi työpäivää lasketaan yhteen: {count}. Direktiivi rajoittaa päivittäistä työaikaa kullakin 24 tunnin jaksolla, joten tämä tulkinta on epävarma: ne eivät ole tulosten joukossa."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Jaksot on lueteltu puussa tämän osion alla."
+
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Työaikaa on ajo ja muu työ kortille merkityllä tavalla. Direktiivin mukaan valmiusaika ei ole työaikaa, ellei kansallinen laki tai työehtosopimus toisin määrää; ohjelma ei laske sitä."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Muille työnantajille tehty työ ei ole kortilla, eikä kortti kerro, onko haltija itsenäinen ammatinharjoittaja."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Työehtosopimukset tai kansallinen laki voivat poiketa viikko- ja yörajoista, eivät tauoista."
+
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "4 kuukauden jakso on ohjelman tulkinta: tekstit määräävät sen 60 tunnin tapaukseen; työehtosopimus voi käyttää enintään 6 kuukautta."
+
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Yö määräytyy paikallisen ajan mukaan; tässä näytetyt ajat ovat UTC-aikaa ja poikkeavat paikallisesta ajasta enintään 3 tuntia."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Valmiusaika jaksolla, ei laskettu: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Kirjaamaton aika työpäivien sisällä: {time}. Taukoja tai lepoa voi puuttua."
+
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Työpäivät, joissa työtä klo 21:00–07:00 UTC mutta ei klo 03:00–04:00, mahdollisesti yötyötä, ei arvioitu: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Rikkomukset: {infringements} · Tarkistettava: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Kortin kirjauksista ei löytynyt mitään. Tämä ei osoita, että rajoja olisi noudatettu."
+
+msgid "From"
+msgstr "Alkaen"
+
+msgid "Rule"
+msgstr "Sääntö"
+
+msgid "Measured"
+msgstr "Mitattu"
+
+msgid "To"
+msgstr "Päättyen"
+
+msgid "Explanation"
+msgstr "Selitys"
+
+msgid "Week from"
+msgstr "Viikko alkaen"
+
+msgid "Driving"
+msgstr "Ajo"
+
+msgid "Other work"
+msgstr "Muu työ"
+
+msgid "Working time"
+msgstr "Työaika"
+
+msgid "Availability"
+msgstr "Valmius"
+
+msgid "Unrecorded"
+msgstr "Kirjaamaton"
+
+msgid "Weekly average, 4 months"
+msgstr "Viikkokeskiarvo, 4 kk"

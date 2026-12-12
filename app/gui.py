@@ -255,10 +255,12 @@ from app.gui_explorer_structure import StructureMixin
 from app.gui_explorer_dashboard import DashboardMixin
 from app.gui_explorer_summary import SummaryMixin
 from app.gui_explorer_regulation import RegulationMixin
+from app.gui_explorer_working_time import WorkingTimeMixin
 
 
 class TachoExplorer(ShellMixin, LoadMixin, ExportMixin, StatusMixin, TreeMixin,
-                   StructureMixin, DashboardMixin, SummaryMixin, RegulationMixin, tk.Tk):
+                   StructureMixin, DashboardMixin, SummaryMixin, RegulationMixin,
+                   WorkingTimeMixin, tk.Tk):
     #: Idle defaults for the busy/render state read by ``_parse_done``,
     #: ``_start_parse`` and ``_pump_render``. They exist on the class as well as
     #: on the instance because a tkinter widget resolves a missing attribute

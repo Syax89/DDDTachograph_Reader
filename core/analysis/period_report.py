@@ -35,6 +35,12 @@ The periods with the card out and no manual entry (art. 34(3) of Regulation (EU)
 No 165/2014, ``report["card_gaps"]``) have a column of their own, counted in the
 month they start in: information beside the results, in neither of the 561
 counts.
+
+The working time under Directive 2002/15/EC (:mod:`core.analysis.working_time`,
+in UTC) has two columns of its own, never added to the 561 counts. A result is
+counted as a 561 one, except the 4-month average, counted in the month its 4
+months end in. The night periods over 10 h only across two working days are no
+results and are not counted.
 """
 
 from __future__ import annotations
@@ -42,7 +48,7 @@ from __future__ import annotations
 import csv
 from datetime import date, datetime, timedelta
 
-from core.analysis import daily_places
+from core.analysis import daily_places, working_time
 from core.analysis.regulation_561 import CARD_GAP_NOTE, FINDING_NOTICE
 from core.utils.activity_stats import compute_activity_totals, recorded_until_seconds
 from core.utils.legal_notice import LABEL_NOTICE, LEGAL_NOTICE
@@ -63,13 +69,20 @@ COLUMNS = (
     ("distance_km", "Distance (km)"),
     ("infringements_561", "561 infringements (indicative)"),
     ("indeterminate_561", "561 indeterminate"),
+    ("infringements_2002_15", "Working time 2002/15: infringements (breaks, indicative)"),
+    ("indeterminate_2002_15", "Working time 2002/15: to be checked"),
     ("card_gaps_34", "Card out, no manual entry (periods, information)"),
     ("sources", "Source files"),
 )
 
 #: ``(label, text)`` notes every output of the report carries, whatever its rows.
 LABEL_561 = "561 counts"
-NOTES = ((LABEL_561, FINDING_NOTICE), (LABEL_NOTICE, LEGAL_NOTICE))
+LABEL_2002_15 = "2002/15 counts"
+NOTE_2002_15 = (f"{FINDING_NOTICE} Working time (driving and other work) in UTC, apart from the 561 counts; "
+                "availability is not counted (national law or a collective agreement may say otherwise), "
+                "work for other employers is not on the card. Over 10 hours in 24 with work at 03:00-04:00 "
+                "UTC (possibly night work) only across two working days is uncertain and not counted.")
+NOTES = ((LABEL_561, FINDING_NOTICE), (LABEL_2002_15, NOTE_2002_15), (LABEL_NOTICE, LEGAL_NOTICE))
 
 
 def _notes(week_timezone="UTC"):
@@ -201,7 +214,7 @@ def build_period_report(results: list[tuple[str, dict]], week_timezone: str = "U
                 "days_recorded": 0, "days_driving": 0,
                 **{key: 0 for key in _TOTAL_KEYS.values()},
                 "distance_km": 0, "infringements_561": "", "indeterminate_561": "",
-                "card_gaps_34": "",
+                "card_gaps_34": "", "infringements_2002_15": "", "indeterminate_2002_15": "",
                 "sources": ", ".join(sorted(set(slot["sources"]))),
             })
             totals = compute_activity_totals(day.get("changes") or [],
@@ -217,6 +230,8 @@ def build_period_report(results: list[tuple[str, dict]], week_timezone: str = "U
             _add_561_counts(months, [days[when] for when in sorted(days)],
                             list(slot["conditions"].values()), slot["generation"], week_timezone,
                             slot["places"])
+            _add_working_time_counts(months, [days[when] for when in sorted(days)],
+                                     list(slot["conditions"].values()), slot["generation"])
         rows.extend(months[month] for month in sorted(months))
     return rows
 
@@ -239,7 +254,8 @@ def _month_row(months: dict, month: str, recorded: list[str]) -> dict:
         row = months[month] = {**months[recorded[0]], "month": month, "days_recorded": 0,
                                "days_driving": 0, **{key: 0 for key in _TOTAL_KEYS.values()},
                                "distance_km": 0, "infringements_561": 0, "indeterminate_561": 0,
-                               "card_gaps_34": 0}
+                               "card_gaps_34": 0, "infringements_2002_15": 0,
+                               "indeterminate_2002_15": 0}
     return row
 
 
@@ -267,6 +283,26 @@ def _add_561_counts(months: dict, days: list[dict], conditions=None, generation=
         row["card_gaps_34"] += 1
 
 
+def _add_working_time_counts(months: dict, days: list[dict], conditions=None, generation=None) -> None:
+    report = working_time.analyse_days(days, conditions, generation=generation)
+    for row in months.values():
+        row["infringements_2002_15"] = 0
+        row["indeterminate_2002_15"] = 0
+    # months with days only: a row the 561 step added for a result has no day of its own
+    recorded = sorted(month for month, row in months.items() if row["days_recorded"])
+    for finding in report["findings"]:
+        if finding["rule"] == working_time.RULE_AVERAGE:
+            # the 4 months end where the average is judged: a month boundary counts the month before
+            last = datetime.strptime(finding["end"], "%Y-%m-%dT%H:%MZ") - timedelta(minutes=1)
+            finding = {**finding, "start": f"{last:%Y-%m-%dT%H:%MZ}"}
+        month = _finding_month(finding, recorded)
+        row = _month_row(months, month, recorded)
+        if finding["status"] == working_time.STATUS_INFRINGEMENT:
+            row["infringements_2002_15"] += 1
+        else:
+            row["indeterminate_2002_15"] += 1
+
+
 def _hm(minutes) -> str:
     return f"{int(minutes) // 60}:{int(minutes) % 60:02d}"
 
@@ -274,7 +310,8 @@ def _hm(minutes) -> str:
 def format_table(rows: list[dict], week_timezone: str = "UTC") -> list[str]:
     """Plain-text table for the terminal (durations as h:mm)."""
     header = ("Type", "Card / vehicle", "Month", "Days", "Drv days", "Drive", "Work",
-              "Rest", "Avail", "Unknown", "km", "561 inf.", "561 ind.", "34(3) info")
+              "Rest", "Avail", "Unknown", "km", "561 inf.", "561 ind.", "2002/15 inf.",
+              "2002/15 check", "34(3) info")
     lines = [" | ".join(header)]
     for r in rows:
         lines.append(" | ".join(str(v) for v in (
@@ -282,10 +319,11 @@ def format_table(rows: list[dict], week_timezone: str = "UTC") -> list[str]:
             r["days_driving"], _hm(r["drive_min"]), _hm(r["work_min"]),
             _hm(r["rest_min"]), _hm(r["available_min"]), _hm(r["unknown_min"]),
             r["distance_km"], r["infringements_561"], r["indeterminate_561"],
-            r["card_gaps_34"])))
+            r["infringements_2002_15"], r["indeterminate_2002_15"], r["card_gaps_34"])))
     if not rows:
         lines.append("(no driver card or vehicle unit with a known identity)")
     lines.append(f"34(3) info: {CARD_GAP_NOTE}")
+    lines.append(f"{LABEL_2002_15}: {NOTE_2002_15}")
     lines.append(f"{LABEL_561}: {_notes(week_timezone)[0][1]}")
     return lines
 
@@ -323,6 +361,9 @@ def _write_xlsx(rows: list[dict], path: str, week_timezone: str) -> None:
         if key in ("infringements_561", "indeterminate_561"):
             sheet.cell(row=1, column=column).comment = Comment(
                 f"{LABEL_561}: {_notes(week_timezone)[0][1]}", "DDD Tachograph Reader")
+        elif key in ("infringements_2002_15", "indeterminate_2002_15"):
+            sheet.cell(row=1, column=column).comment = Comment(
+                f"{LABEL_2002_15}: {NOTE_2002_15}", "DDD Tachograph Reader")
         elif key == "card_gaps_34":
             sheet.cell(row=1, column=column).comment = Comment(CARD_GAP_NOTE, "DDD Tachograph Reader")
     notes = book.create_sheet("Notes")

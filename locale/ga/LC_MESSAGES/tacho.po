@@ -2786,9 +2786,6 @@ msgstr "Ní dhéantar measúnú ar dhíolúintí náisiúnta ná ar dhíolúint�
 msgid "Working time."
 msgstr "Am oibre."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Ní dhéantar measúnú ar theorainneacha an ama oibre seachtainiúil ná ar thaifeadadh oibre eile."
-
 msgid "Unrecorded periods."
 msgstr "Tréimhsí neamhthaifeadta."
 
@@ -3249,3 +3246,162 @@ msgstr "Cárta bainte gan iontráil láimhe (Airteagal 34(3)): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Sonraí na cárta, ní sárú."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Níl teorainneacha seachtainiúla an ama oibre ná taifeadadh oibre eile mar chuid de thorthaí Rialachán (CE) Uimh. 561/2006. Faoi Threoir 2002/15/CE, ní léann an rannán Am oibre ón ngníomhaíocht ar an gcárta ach na sosanna, na huaireanta seachtainiúla agus teorainn na hoíche; ní mheasúnaítear tréimhsí scíthe, maoluithe, obair d'fhostóirí eile ná taifid an fhostóra."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Am oibre (Tr. 2002/15/CE)"
+
+msgid "Weekly working time"
+msgstr "Am oibre seachtainiúil"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Treoir 2002/15/CE (an Iodáil: D.Lgs. 234/2007), ar leithligh ó thorthaí Rialachán (CE) Uimh. 561/2006. Amanna in UTC."
+
+msgid "Infringement"
+msgstr "Sárú"
+
+msgid "To be checked"
+msgstr "Le seiceáil"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Obair gan sos (6 huaire ar a mhéad)"
+
+msgid "Break total in the working day"
+msgstr "Sosanna san iomlán sa lá oibre"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 n-uaire in 24 le hobair oíche"
+
+msgid "60 hours of work in a week"
+msgstr "60 uair oibre in aon seachtain"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Meán 48 uair sa tseachtain thar 4 mhí"
+
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Tr. 2002/15 Airt. 5(1)"
+
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Tr. 2002/15 Airt. 5(1)-(2)"
+
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Tr. 2002/15 Airt. 7(1)"
+
+msgid "Dir. 2002/15 art. 4"
+msgstr "Tr. 2002/15 Airt. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} oibre gan sos 15 nóiméad ar a laghad."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} oibre gan sos taifeadta."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} oibre sa lá oibre le {taken} sosa ({needed} ag teastáil)."
+
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} oibre laistigh de 24 uair a chuimsíonn obair idir 03:00 agus 04:00 UTC, a d'fhéadfadh a bheith ina hobair oíche (socraítear an oíche náisiúnta de réir an ama áitiúil)."
+
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} oibre sa tseachtain (teorainn iomlán 60 uair, ní cheadaítear í ach amháin má fhanann an meán 4 mhí laistigh de 48 uair)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Meán {time} oibre sa tseachtain sna seachtainí a bhfuil sonraí orthu sna 4 mhí seo ({missing} gan sonraí): ní féidir an teorainn 48 uair a mheas."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Meán {time} oibre sa tseachtain thar na 4 mhí (teorainn 48 uair)."
+
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Ní chomhairtear mar shos am a marcáladh mar am ar fáil, ach d'fhéadfadh gur marcáladh sos ar an gcaoi sin."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "D'fhéadfadh sos nó scíth a bheith i bhfolach san am neamhthaifeadta."
+
+msgid "The data start or end inside this working day."
+msgstr "Tosaíonn nó críochnaíonn na sonraí laistigh den lá oibre seo."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Riail ghinearálta: féadfaidh comhaontuithe comhchoiteanna nó an dlí náisiúnta maolú (Airt. 8(1)), agus níl a fhios ag an ríomhchlár cé acu a bhfuil feidhm leo."
+
+msgid "A collective agreement may set other limits."
+msgstr "Féadfaidh comhaontú comhchoiteann teorainneacha eile a leagan síos."
+
+msgid "Some weeks of the period have no data."
+msgstr "Níl sonraí ann do roinnt seachtainí den tréimhse."
+
+msgid "Over 10 h across 2 days ({count})"
+msgstr "10+ u. thar 2 lá ({count})"
+
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Tréimhsí os cionn 10 n-uaire oibre in 24 le hobair idir 03:00 agus 04:00 UTC (obair oíche b'fhéidir), ach amháin nuair a chomhairtear dhá lá oibre le chéile: {count}. Cuireann an Treoir teorainn leis an am oibre laethúil i ngach tréimhse 24 uair, mar sin tá an léamh seo éiginnte: níl siad i measc na dtorthaí."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Tá na tréimhsí liostaithe sa chrann faoin rannán seo."
+
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Is é is am oibre ann tiomáint agus obair eile mar atá marcáilte ar an gcárta. De réir na Treorach ní am oibre é am ar fáil, mura ndeir an dlí náisiúnta nó comhaontú comhchoiteann a mhalairt; ní chomhaireann an clár é."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Níl obair d'fhostóirí eile ar an gcárta, agus ní deir an cárta an bhfuil an sealbhóir féinfhostaithe."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Féadfaidh comhaontuithe comhchoiteanna nó an dlí náisiúnta maolú ar na teorainneacha seachtaine agus oíche, ní ar na sosanna."
+
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "Is é léamh an chláir an tréimhse 4 mhí: leagann na téacsanna síos í don chás 60 uair; féadfaidh comhaontú comhchoiteann suas le 6 mhí a úsáid."
+
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Socraítear an oíche de réir an ama áitiúil; in UTC atá na hamanna anseo agus bíonn suas le 3 uair an chloig de dhifríocht idir iad agus an t-am áitiúil."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Am ar fáil sa tréimhse, gan chomhaireamh: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Am neamhthaifeadta laistigh de laethanta oibre: {time}. D'fhéadfadh sosanna nó scíth a bheith ar iarraidh."
+
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Laethanta oibre le hobair idir 21:00 agus 07:00 UTC ach ní idir 03:00 agus 04:00, obair oíche b'fhéidir, gan mheas: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Sáruithe: {infringements} · Le seiceáil: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Ní bhfuarthas aon rud sa mhéid a thaifeadann an cárta. Ní chruthaíonn sé sin gur cloíodh leis na teorainneacha."
+
+msgid "From"
+msgstr "Ó"
+
+msgid "Rule"
+msgstr "Riail"
+
+msgid "Measured"
+msgstr "Tomhaiste"
+
+msgid "To"
+msgstr "Go"
+
+msgid "Explanation"
+msgstr "Míniú"
+
+msgid "Week from"
+msgstr "Seachtain ó"
+
+msgid "Driving"
+msgstr "Tiomáint"
+
+msgid "Other work"
+msgstr "Obair eile"
+
+msgid "Working time"
+msgstr "Am oibre"
+
+msgid "Availability"
+msgstr "Am ar fáil"
+
+msgid "Unrecorded"
+msgstr "Neamhthaifeadta"
+
+msgid "Weekly average, 4 months"
+msgstr "Meán seachtaine, 4 mhí"

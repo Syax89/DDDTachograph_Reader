@@ -2778,9 +2778,6 @@ msgstr "Нацыянальныя выключэнні і выключэнні п
 msgid "Working time."
 msgstr "Рабочы час."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Тыднёвыя межы рабочага часу і запіс іншай працы не ацэньваюцца."
-
 msgid "Unrecorded periods."
 msgstr "Незапісаныя перыяды."
 
@@ -3241,3 +3238,162 @@ msgstr "Картка вынятая без ручнога ўводу (арт. 34
 
 msgid "Data of the card, not an infringement."
 msgstr "Звесткі карткі, а не парушэнне."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Тыднёвыя абмежаванні працоўнага часу і ўлік іншай працы не ўваходзяць у вынікі паводле Рэгламента (ЕС) № 561/2006. Паводле Дырэктывы 2002/15/ЕС раздзел «Працоўны час» счытвае з актыўнасці на картцы толькі перапынкі, тыднёвыя гадзіны і начное абмежаванне; перыяды адпачынку, адступленні, праца ў іншых наймальнікаў і ўліковыя запісы наймальніка не ацэньваюцца."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Працоўны час (дыр. 2002/15/ЕС)"
+
+msgid "Weekly working time"
+msgstr "Тыднёвы працоўны час"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Дырэктыва 2002/15/ЕС (Італія: D.Lgs. 234/2007), асобна ад вынікаў паводле Рэгламента (ЕС) № 561/2006. Час у UTC."
+
+msgid "Infringement"
+msgstr "Парушэнне"
+
+msgid "To be checked"
+msgstr "Патрабуе праверкі"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Праца без перапынку (не больш за 6 гадзін)"
+
+msgid "Break total in the working day"
+msgstr "Усяго перапынкаў за працоўны дзень"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 гадзін з 24 пры начной працы"
+
+msgid "60 hours of work in a week"
+msgstr "60 гадзін працы за тыдзень"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "У сярэднім 48 гадзін на тыдзень за 4 месяцы"
+
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Дыр. 2002/15 арт. 5 п. 1"
+
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Дыр. 2002/15 арт. 5 п. 1-2"
+
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Дыр. 2002/15 арт. 7 п. 1"
+
+msgid "Dir. 2002/15 art. 4"
+msgstr "Дыр. 2002/15 арт. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} працы без перапынку не менш за 15 хвілін."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} працы без зарэгістраванага перапынку."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} працы за працоўны дзень і {taken} перапынку (патрабуецца {needed})."
+
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} працы за 24 гадзіны, якія ўключаюць працу ў 03:00-04:00 UTC: гэта можа быць начная праца (нацыянальная ноч вызначаецца паводле мясцовага часу)."
+
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} працы за тыдзень (абсалютная мяжа 60 гадзін, дапускаецца, толькі калі сярэдняе за 4 месяцы не перавышае 48 гадзін)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "У сярэднім {time} працы на тыдзень па тыднях з данымі за гэтыя 4 месяцы (без даных: {missing}): абмежаванне 48 гадзін ацаніць нельга."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "У сярэднім {time} працы на тыдзень за 4 месяцы (абмежаванне 48 гадзін)."
+
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Час, пазначаны як гатоўнасць, не лічыцца перапынкам, але перапынак мог быць пазначаны менавіта так."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Незарэгістраваны час можа хаваць перапынак або адпачынак."
+
+msgid "The data start or end inside this working day."
+msgstr "Даныя пачынаюцца або заканчваюцца ўсярэдзіне гэтага працоўнага дня."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Агульнае правіла: калектыўныя дагаворы або нацыянальнае права могуць прадугледжваць адступленні (арт. 8 п. 1), і праграма не ведае, якія прымяняюцца."
+
+msgid "A collective agreement may set other limits."
+msgstr "Калектыўны дагавор можа ўстанаўліваць іншыя абмежаванні."
+
+msgid "Some weeks of the period have no data."
+msgstr "Для некаторых тыдняў перыяду няма даных."
+
+msgid "Over 10 h across 2 days ({count})"
+msgstr "10+ гадз на стыку 2 дзён ({count})"
+
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Перыяды, калі з працай у 03:00-04:00 UTC (магчыма начная праца) атрымліваецца больш за 10 гадзін працы з 24 толькі пры сумесным уліку двух працоўных дзён: {count}. Дырэктыва абмяжоўвае штодзённы працоўны час у кожным 24-гадзінным перыядзе, таму такое прачытанне няпэўнае: гэтыя перыяды не ўваходзяць у вынікі."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Перыяды пералічаны ў дрэве пад гэтым раздзелам."
+
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Працоўны час — гэта кіраванне і іншая праца, як пазначана на картцы. Паводле Дырэктывы час гатоўнасці не з'яўляецца працоўным часам, калі нацыянальнае права або калектыўны дагавор не кажуць іншага; праграма яго не ўлічвае."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Працы ў іншых наймальнікаў на картцы няма, і картка не паказвае, ці з'яўляецца ўладальнік самазанятым."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Калектыўныя дагаворы або нацыянальнае права могуць адступаць ад тыднёвых і начных абмежаванняў, але не ад перапынкаў."
+
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "Перыяд у 4 месяцы — гэта прачытанне праграмы: тэксты ўстанаўліваюць яго для выпадку 60 гадзін; калектыўны дагавор можа выкарыстоўваць да 6 месяцаў."
+
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Ноч вызначаецца паводле мясцовага часу; час тут пададзены ў UTC і адрозніваецца ад мясцовага не больш чым на 3 гадзіны."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Час гатоўнасці за перыяд, не ўлічаны: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Незарэгістраваны час усярэдзіне працоўных дзён: {time}. Перапынкі або адпачынак могуць адсутнічаць."
+
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Дні з працай паміж 21:00 і 07:00 UTC, але не паміж 03:00 і 04:00, магчыма начная праца, не ацэнены: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Парушэнні: {infringements} · Патрабуе праверкі: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "У запісах карткі нічога не знойдзена. Гэта не даказвае, што абмежаванні выконваліся."
+
+msgid "From"
+msgstr "З"
+
+msgid "Rule"
+msgstr "Правіла"
+
+msgid "Measured"
+msgstr "Вымерана"
+
+msgid "To"
+msgstr "Па"
+
+msgid "Explanation"
+msgstr "Тлумачэнне"
+
+msgid "Week from"
+msgstr "Тыдзень з"
+
+msgid "Driving"
+msgstr "Кіраванне"
+
+msgid "Other work"
+msgstr "Іншая праца"
+
+msgid "Working time"
+msgstr "Працоўны час"
+
+msgid "Availability"
+msgstr "Гатоўнасць"
+
+msgid "Unrecorded"
+msgstr "Не зарэгістравана"
+
+msgid "Weekly average, 4 months"
+msgstr "Сярэдняе за тыдзень, 4 мес."

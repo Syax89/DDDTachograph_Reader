@@ -4,7 +4,7 @@ Wherever the window shows a judgment it computed and that can read as a legal
 one, :class:`AnalysisNote` sits under it: P5-11 ("Indicative only; not a legal
 determination.") and the link P2-3. :func:`note_shown` is the one rule that
 says where (DDD Normativa, ``testi-avviso-legale.md`` §2): the Reg. (EC) No
-561/2006 results of a driver card, the Detailed Speed views (time over a fixed
+561/2006 results of a driver card, its working-time results, the Detailed Speed views (time over a fixed
 90 km/h threshold) and a summary that shows the calibration status computed
 against today or the download interval (B06). Nowhere else is a notice shown: no bar under the toolbar any
 more (it showed P2-1/P2-2 on every screen until P-2b). One note per screen; it
@@ -52,6 +52,7 @@ DAILY_ACTIVITIES = "daily_activities"   # the Daily Activities dashboard
 DETAILED_SPEED = "detailed_speed"       # the Detailed Speed dashboard
 SPEED_DAY = "speed_day"                 # one day's speed chart
 SUMMARY = "summary"                     # a summary panel (overview, vehicle)
+WORKING_TIME = "working_time"           # the working-time results (Dir. 2002/15/EC)
 
 
 def note_shown(surface, report=None, calibration=False, download_interval=False):
@@ -63,6 +64,8 @@ def note_shown(surface, report=None, calibration=False, download_interval=False)
     * :data:`DAILY_ACTIVITIES` — with every Reg. 561/2006 result of an
       analysed driver card (*report*): infringements, "To be checked" and
       nothing found ("—", 0) alike.
+    * :data:`WORKING_TIME` — always: the view exists only for an analysed
+      driver card.
     * :data:`DETAILED_SPEED`, :data:`SPEED_DAY` — always: their time over
       90 km/h, overspeed events and limit line are judged on a fixed
       threshold.
@@ -75,7 +78,7 @@ def note_shown(surface, report=None, calibration=False, download_interval=False)
     """
     if surface == DAILY_ACTIVITIES:
         return reg.is_analysed(report)
-    if surface in (DETAILED_SPEED, SPEED_DAY):
+    if surface in (WORKING_TIME, DETAILED_SPEED, SPEED_DAY):
         return True
     if surface == SUMMARY:
         return bool(calibration or download_interval)
@@ -216,8 +219,11 @@ def not_assessed_items():
            "assessed. Driving recorded as OUT is never counted as driving time; "
            "whether it was other work or free time is not known.")),
         (_("Working time."),
-         _("Weekly working time limits and the recording of other work are not "
-           "assessed.")),
+         _("Weekly working time limits and the recording of other work are not part of "
+           "the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the "
+           "Working time section reads only the breaks, the weekly hours and the night "
+           "limit from the activity on the card; rest periods, derogations, work for "
+           "other employers and the employer's records are not assessed.")),
         (_("Unrecorded periods."),
          _("When the card was not inserted, or days are missing, the program never "
            "assumes driving: those periods can only make a result “To be "
@@ -254,7 +260,7 @@ class AnalysisNote(tk.Frame):
     9 pt, the type of the KPI captions, which follows the system's scale;
     secondary text and the accent on the window's surface (*background*), all
     above 4.5:1. The sentence wraps to the width it is given, so it is never
-    cut. The link is a keyboard control (Tab, Enter, keypad Enter, Space) and
+    cut; a view short of room can put the link under it (:meth:`set_stacked`). The link is a keyboard control (Tab, Enter, keypad Enter, Space) and
     calls *on_link*; its text is its name. The note has no close button: it
     belongs to the results.
     """
@@ -262,6 +268,7 @@ class AnalysisNote(tk.Frame):
     def __init__(self, parent, text, on_link, background=SURFACE):
         super().__init__(parent, background=background)
         self._on_link = on_link
+        self.stacked = False
         self.text = tk.Label(self, text=text, font=FONT_SMALL, foreground=TEXT_SECONDARY,
                              background=background, justify=tk.LEFT, anchor=tk.W)
         self.text.pack(side=tk.LEFT, anchor=tk.W)
@@ -280,10 +287,39 @@ class AnalysisNote(tk.Frame):
         self._on_link()
         return "break"
 
+    def _beside(self, width):
+        """The width the link leaves free for the sentence."""
+        free = width - self.link.winfo_reqwidth() - _px(6) - 2 * FOCUS_RING
+        return max(_px(120), free)
+
     def _rewrap(self, event):
-        """Wrap the sentence in the width the link leaves free."""
-        free = event.width - self.link.winfo_reqwidth() - _px(6) - 2 * FOCUS_RING
-        self.text.configure(wraplength=max(_px(120), free))
+        """Wrap the sentence in the width it has."""
+        self.text.configure(
+            wraplength=event.width if self.stacked else self._beside(event.width))
+
+    def heights(self, width):
+        """Height at *width* with the link beside the sentence, and under it."""
+        probe = tk.Label(self, text=self.text.cget("text"), font=self.text.cget("font"),
+                         justify=tk.LEFT, wraplength=self._beside(width))
+        probe.update_idletasks()
+        beside = max(probe.winfo_reqheight(), self.link.winfo_reqheight())
+        probe.configure(wraplength=width)
+        probe.update_idletasks()
+        under = probe.winfo_reqheight() + self.link.winfo_reqheight()
+        probe.destroy()
+        return beside, under
+
+    def set_stacked(self, stacked):
+        """Put the link under the sentence, or back beside it."""
+        if stacked == self.stacked:
+            return
+        self.stacked = stacked
+        side = tk.TOP if stacked else tk.LEFT
+        self.text.pack_configure(side=side)
+        self.link.pack_configure(side=side, padx=0 if stacked else (_px(6), 0))
+        width = self.winfo_width()
+        if width > 1:
+            self.text.configure(wraplength=width if stacked else self._beside(width))
 
 
 class _NoticeWindow(tk.Toplevel):

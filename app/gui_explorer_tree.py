@@ -49,8 +49,8 @@ class TreeMixin:
         ``_judged_sections``: it gets the note under the results (P-2b).
         """
         text = label
-        iid = self.tree.insert(parent, tk.END, text=text,
-                               image=_icon(icon, 16, self.tree) or "")
+        image = _icon(icon, 16, self.tree) if icon else None
+        iid = self.tree.insert(parent, tk.END, text=text, image=image or "")
         self._payloads[iid] = (label, columns, rows, meta, summary)
         if note:
             self._section_notes[iid] = note
@@ -544,6 +544,11 @@ class TreeMixin:
                 "", _("Driver / Cardholder"), cols, rows, summary=True,
                 icon="driver", note=_(SCOPE_NOTE) if efv.get("summary") else "")
 
+        # Working time (Directive 2002/15/EC): a section apart from the 561
+        # results, for driver cards only.
+        if not is_vu:
+            self._populate_working_time(data)
+
         if is_vu:
             try:
                 sensor = data.get("sensor_info") or {}
@@ -870,6 +875,9 @@ class TreeMixin:
         self.table.set_note(getattr(self, "_section_notes", {}).get(sel[0], ""))
         payload = self._payloads.get(sel[0])
         if payload:
+            if payload[0] == "__working_time__":
+                self._show_working_time(*payload[1:])
+                return
             if payload[0] == "__unit__":
                 self._show_unit(payload[1], payload[2])
                 return
@@ -899,6 +907,7 @@ class TreeMixin:
             else:
                 label, cols, rows, meta = payload[:4]
                 self._show_table(label, cols, rows, meta)
+                self._show_working_time_section(sel[0])
         else:
             children = self.tree.get_children(sel[0])
             rows = [[self.tree.item(c, "text")] for c in children]

@@ -2778,9 +2778,6 @@ msgstr "Vnitrostátní výjimky a výjimky podle čl. 13–14 se neposuzují. J�
 msgid "Working time."
 msgstr "Pracovní doba."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Limity týdenní pracovní doby a zaznamenávání jiné práce se neposuzují."
-
 msgid "Unrecorded periods."
 msgstr "Nezaznamenaná období."
 
@@ -3241,3 +3238,162 @@ msgstr "Karta vyjmuta bez ručního zadání (čl. 34 odst. 3): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Údaj z karty, nikoli porušení."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Týdenní limity pracovní doby a zaznamenávání jiné práce nejsou součástí výsledků nařízení (ES) č. 561/2006. Podle směrnice 2002/15/ES čte oddíl Pracovní doba z činnosti na kartě jen přestávky, týdenní hodiny a noční limit; doby odpočinku, odchylky, práce pro jiné zaměstnavatele a záznamy zaměstnavatele se neposuzují."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Pracovní doba (směr. 2002/15/ES)"
+
+msgid "Weekly working time"
+msgstr "Týdenní pracovní doba"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Směrnice 2002/15/ES (Itálie: D.Lgs. 234/2007), odděleně od výsledků nařízení (ES) č. 561/2006. Časy v UTC."
+
+msgid "Infringement"
+msgstr "Porušení"
+
+msgid "To be checked"
+msgstr "K ověření"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Práce bez přestávky (nejvýše 6 hodin)"
+
+msgid "Break total in the working day"
+msgstr "Přestávky celkem za pracovní den"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 hodin během 24 s noční prací"
+
+msgid "60 hours of work in a week"
+msgstr "60 hodin práce za týden"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Průměr 48 hodin týdně za 4 měsíce"
+
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Směr. 2002/15 čl. 5 odst. 1"
+
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Směr. 2002/15 čl. 5 odst. 1-2"
+
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Směr. 2002/15 čl. 7 odst. 1"
+
+msgid "Dir. 2002/15 art. 4"
+msgstr "Směr. 2002/15 čl. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} práce bez přestávky alespoň 15 minut."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} práce bez zaznamenané přestávky."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} práce za pracovní den a {taken} přestávky (potřeba {needed})."
+
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} práce během 24 hodin zahrnujících práci v 03:00-04:00 UTC, což může být noční práce (vnitrostátní noc se určuje podle místního času)."
+
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} práce za týden (absolutní limit 60 hodin, přípustný jen když průměr za 4 měsíce nepřesáhne 48 hodin)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Průměr {time} práce týdně v týdnech s daty z těchto 4 měsíců (bez dat: {missing}): limit 48 hodin nelze posoudit."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Průměr {time} práce týdně za 4 měsíce (limit 48 hodin)."
+
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Čas označený jako pohotovost se nepočítá jako přestávka, ale přestávka takto označena být mohla."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Nezaznamenaný čas může skrývat přestávku nebo odpočinek."
+
+msgid "The data start or end inside this working day."
+msgstr "Data začínají nebo končí uvnitř tohoto pracovního dne."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Obecné pravidlo: kolektivní smlouvy nebo vnitrostátní právo se mohou odchýlit (čl. 8 odst. 1) a program neví, které platí."
+
+msgid "A collective agreement may set other limits."
+msgstr "Kolektivní smlouva může stanovit jiné limity."
+
+msgid "Some weeks of the period have no data."
+msgstr "Pro některé týdny období nejsou data."
+
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Přes 10 h napříč 2 dny ({count})"
+
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Období s více než 10 hodinami práce během 24 s prací v 03:00-04:00 UTC (možná noční práce), jen když se dva pracovní dny počítají dohromady: {count}. Směrnice omezuje denní pracovní dobu v každém období 24 hodin, takže tento výklad je nejistý: nejsou mezi výsledky."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Období jsou uvedena ve stromu pod tímto oddílem."
+
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Pracovní doba je řízení a jiná práce, jak jsou označeny na kartě. Podle směrnice pohotovost není pracovní dobou, pokud vnitrostátní právo nebo kolektivní smlouva nestanoví jinak; program ji nepočítá."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Práce pro jiné zaměstnavatele na kartě není a karta neuvádí, zda je držitel samostatně výdělečně činný."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Kolektivní smlouvy nebo vnitrostátní právo se mohou odchýlit od týdenních a nočních limitů, ne od přestávek."
+
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "Období 4 měsíců je výklad programu: texty je stanoví pro případ 60 hodin; kolektivní smlouva může použít až 6 měsíců."
+
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Noc se určuje podle místního času; časy zde jsou v UTC a od místního času se liší až o 3 hodiny."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Pohotovost v období, nezapočtená: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Nezaznamenaný čas v pracovních dnech: {time}. Mohou chybět přestávky nebo odpočinek."
+
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Dny s prací mezi 21:00 a 07:00 UTC, ale ne mezi 03:00 a 04:00, možná noční práce, neposouzeny: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Porušení: {infringements} · K ověření: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "V záznamech karty nebylo nic nalezeno. To nedokazuje, že byly limity dodrženy."
+
+msgid "From"
+msgstr "Od"
+
+msgid "Rule"
+msgstr "Pravidlo"
+
+msgid "Measured"
+msgstr "Naměřeno"
+
+msgid "To"
+msgstr "Do"
+
+msgid "Explanation"
+msgstr "Vysvětlení"
+
+msgid "Week from"
+msgstr "Týden od"
+
+msgid "Driving"
+msgstr "Řízení"
+
+msgid "Other work"
+msgstr "Jiná práce"
+
+msgid "Working time"
+msgstr "Pracovní doba"
+
+msgid "Availability"
+msgstr "Pohotovost"
+
+msgid "Unrecorded"
+msgstr "Nezaznamenáno"
+
+msgid "Weekly average, 4 months"
+msgstr "Týdenní průměr, 4 měsíce"
