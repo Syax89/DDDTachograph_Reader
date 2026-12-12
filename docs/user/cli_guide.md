@@ -312,8 +312,10 @@ cannot make a false infringement; these are the program's inferences):
 - **Night work**: work that touches 03:00-04:00 UTC is taken as night work. This
   is a reading: the national night is set by the local clock, and at UTC+1 or
   UTC+2 that hour is 04:00-06:00 local, which not every admissible night period
-  contains, so the result stays **To be checked**. Work between 00:00 and 07:00
-  UTC that does not touch it is only noted.
+  contains, so the result stays **To be checked**. Work between 21:00 and 07:00
+  UTC that does not touch 03:00-04:00 is only possibly night work (a note): the
+  night is set by the local clock, and in summer it is 22:00-05:00 UTC in Italy.
+  The counts are in UTC and may differ by 1-3 hours.
 - **10 hours with night work**: a result is a working day whose own work is over
   10 hours within 24 hours that hold its own night work. Art. 7(1)
   ([CELEX:32002L0015](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0015))

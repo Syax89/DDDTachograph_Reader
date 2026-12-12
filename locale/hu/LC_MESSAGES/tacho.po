@@ -3319,8 +3319,8 @@ msgstr "Kollektív szerződés más korlátokat is megállapíthat."
 msgid "Some weeks of the period have no data."
 msgstr "Az időszak egyes heteiről nincs adat."
 
-msgid "Over 10 hours across two working days ({count})"
-msgstr "10 óra felett, két munkanapon átívelve ({count})"
+msgid "Over 10 h across 2 days ({count})"
+msgstr "10 óra felett, 2 napon át ({count})"
 
 msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
 msgstr "Olyan időszakok, amelyekben 03:00-04:00 UTC közötti munka (lehetséges éjszakai munka) mellett a 24 órán belüli munka csak két munkanap együttes számításával haladja meg a 10 órát: {count}. Az irányelv a napi munkaidőt minden 24 órás időszakban korlátozza, ezért ez az értelmezés bizonytalan: nem szerepelnek az eredmények között."
@@ -3340,14 +3340,17 @@ msgstr "Kollektív szerződés vagy nemzeti jog eltérhet a heti és éjszakai k
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "A 4 hónapos időszak a program értelmezése: a szövegek a 60 órás esetre írják elő; kollektív szerződés legfeljebb 6 hónapot alkalmazhat."
 
+msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
+msgstr "Az éjszakát a helyi idő szerint határozzák meg; a számlálások UTC szerintiek, és 1–3 órával eltérhetnek."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Rendelkezésre állás az időszakban, nem számítva: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Nem rögzített idő a munkanapokon: {time}. Szünetek vagy pihenők hiányozhatnak."
 
-msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Munkanapok, amelyeken 00:00 és 07:00 UTC között volt munka, de 03:00 és 04:00 között nem; lehetséges éjszakai munka, nem értékelve: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Munkanapok, amelyeken 21:00 és 07:00 UTC között volt munka, de 03:00 és 04:00 között nem; lehetséges éjszakai munka, nem értékelve: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Jogsértések: {infringements} · Ellenőrizendő: {indeterminate}"

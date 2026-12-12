@@ -109,7 +109,7 @@ def reason_text(code):
 
 
 def night_title(report):
-    return _("Over 10 hours across two working days ({count})").format(
+    return _("Over 10 h across 2 days ({count})").format(
         count=len(report["night_across_days"]))
 
 
@@ -146,6 +146,7 @@ def about(report):
           "not from the breaks."),
         _("The 4-month period is the program's reading: the texts fix it for the 60-hour case; a "
           "collective agreement may use up to 6 months."),
+        _("The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."),
     ]
     if totals["available_min"]:
         lines.append(_("Availability in the period, not counted: {time}.").format(
@@ -155,7 +156,7 @@ def about(report):
                        "missing.").format(
                            time=_fmt_duration_minutes(totals["unrecorded_in_working_days_min"])))
     if totals["possible_night_work_days"]:
-        lines.append(_("Working days with work between 00:00 and 07:00 UTC but not between 03:00 and "
+        lines.append(_("Working days with work between 21:00 and 07:00 UTC but not between 03:00 and "
                        "04:00, possibly night work, not judged: {count}.").format(
                            count=totals["possible_night_work_days"]))
     return lines

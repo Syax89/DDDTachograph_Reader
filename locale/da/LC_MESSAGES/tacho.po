@@ -3319,8 +3319,8 @@ msgstr "En overenskomst kan fastsætte andre grænser."
 msgid "Some weeks of the period have no data."
 msgstr "Nogle uger i perioden har ingen data."
 
-msgid "Over 10 hours across two working days ({count})"
-msgstr "Over 10 timer på tværs af to arbejdsdage ({count})"
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Over 10 t. fordelt på 2 dage ({count})"
 
 msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
 msgstr "Perioder med over 10 timers arbejde inden for 24 med arbejde kl. 03:00-04:00 UTC (muligvis natarbejde), kun når to arbejdsdage lægges sammen: {count}. Direktivet begrænser den daglige arbejdstid i hver periode på 24 timer, så denne læsning er usikker: de er ikke blandt resultaterne."
@@ -3340,14 +3340,17 @@ msgstr "Overenskomster eller national ret kan fravige uge- og natgrænserne, ikk
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Perioden på 4 måneder er programmets læsning: teksterne fastsætter den for 60-timers tilfældet; en overenskomst kan bruge op til 6 måneder."
 
+msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
+msgstr "Natten fastsættes efter lokal tid; optællingerne er i UTC og kan afvige med 1–3 timer."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Rådighed i perioden, ikke talt med: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Ikke-registreret tid inden for arbejdsdage: {time}. Pauser eller hvile kan mangle."
 
-msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Arbejdsdage med arbejde mellem 00:00 og 07:00 UTC, men ikke mellem 03:00 og 04:00, muligvis natarbejde, ikke vurderet: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Arbejdsdage med arbejde mellem 21:00 og 07:00 UTC, men ikke mellem 03:00 og 04:00, muligvis natarbejde, ikke vurderet: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Overtrædelser: {infringements} · Skal kontrolleres: {indeterminate}"

@@ -82,6 +82,7 @@ def test_the_text_gives_the_national_reservation_and_the_reading_of_the_four_mon
     text = "\n".join(view.about(view.analyse(_data())))
     assert "unless national law or a collective agreement says otherwise" in text
     assert "The 4-month period is the program's reading" in text
+    assert "the counts are in UTC and may differ by 1-3 hours" in text
 
 
 def test_every_catalog_translates_the_section():
@@ -145,7 +146,7 @@ def test_periods_across_two_days_are_noted_once_and_can_be_seen(explorer):  # no
     assert app.table.tv.get_children("") == () and report["findings"] == []
     assert _panel(app).count(view.night_note(report)) == 1
     weeks, night = app.tree.get_children(node)
-    assert app.tree.item(night, "text") == "Over 10 hours across two working days (1)"
+    assert app.tree.item(night, "text") == "Over 10 h across 2 days (1)"
     assert app.tree.item(node, "open")
     app.tree.selection_set(night)
     app.update()

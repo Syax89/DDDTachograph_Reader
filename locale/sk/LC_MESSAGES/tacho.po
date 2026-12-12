@@ -3323,8 +3323,8 @@ msgstr "Kolektívna zmluva môže stanoviť iné limity."
 msgid "Some weeks of the period have no data."
 msgstr "Pre niektoré týždne obdobia nie sú údaje."
 
-msgid "Over 10 hours across two working days ({count})"
-msgstr "Vyše 10 hodín naprieč dvoma pracovnými dňami ({count})"
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Vyše 10 h naprieč 2 dňami ({count})"
 
 msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
 msgstr "Obdobia s viac ako 10 hodinami práce počas 24 s prácou v 03:00-04:00 UTC (možná nočná práca), len keď sa dva pracovné dni počítajú spolu: {count}. Smernica obmedzuje denný pracovný čas v každom období 24 hodín, takže tento výklad je neistý: nie sú medzi výsledkami."
@@ -3344,14 +3344,17 @@ msgstr "Kolektívne zmluvy alebo vnútroštátne právo sa môžu odchýliť od 
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Obdobie 4 mesiacov je výklad programu: texty ho stanovujú pre prípad 60 hodín; kolektívna zmluva môže použiť až 6 mesiacov."
 
+msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
+msgstr "Noc sa určuje podľa miestneho času; počty sú v UTC a môžu sa líšiť o 1–3 hodiny."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Pohotovosť v období, nezapočítaná: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Nezaznamenaný čas v pracovných dňoch: {time}. Môžu chýbať prestávky alebo odpočinok."
 
-msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Dni s prácou medzi 00:00 a 07:00 UTC, ale nie medzi 03:00 a 04:00, možná nočná práca, neposúdené: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Dni s prácou medzi 21:00 a 07:00 UTC, ale nie medzi 03:00 a 04:00, možná nočná práca, neposúdené: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Porušenia: {infringements} · Na overenie: {indeterminate}"

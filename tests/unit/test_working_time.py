@@ -4,6 +4,8 @@ Synthetic driver cards only. The cases T1-T18 are those of the specification.
 """
 from datetime import timedelta
 
+import pytest
+
 from core.analysis import working_time as wt
 from tests.unit.test_regulation_561 import MONDAY, make_days
 
@@ -159,6 +161,40 @@ def test_t15_work_before_three_is_only_possibly_night_work():
     report = run(at("02:30"), ("WORK", 30))
     assert report["findings"] == []
     assert (report["totals"]["possible_night_work_days"], report["totals"]["night_work_days"]) == (1, 0)
+
+
+@pytest.mark.parametrize("start, minutes, possible", [
+    ("20:00", 59, 0),           # ends at 20:59
+    ("20:00", 60, 0),           # ends at 21:00, where the window starts
+    ("20:59", 2, 1),            # one minute inside
+    ("21:00", 1, 1),
+    ("23:30", 60, 1),           # across midnight
+    ("00:00", 30, 1),
+    ("06:59", 1, 1),
+    ("07:00", 60, 0),           # where the window ends
+])
+def test_the_edges_of_the_possible_night(start, minutes, possible):
+    report = run(at(start), ("WORK", minutes))
+    totals = report["totals"]
+    assert (totals["possible_night_work_days"], totals["night_work_days"]) == (possible, 0)
+    assert report["findings"] == []
+    assert ("possible_night" in codes(report)) == bool(possible)
+
+
+def test_possible_night_from_sunday_into_monday_is_one_day():
+    # Sunday 22:00 to Monday 01:00: one working day across the midnight that starts a week.
+    report = run(at("22:00", 6), ("WORK", 180))
+    assert report["totals"]["possible_night_work_days"] == 1
+    assert [(w["start"], w["working_min"]) for w in report["weeks"] if w["working_min"]] == [
+        ("2024-01-01", 120), ("2024-01-08", 60)]
+
+
+def test_the_possible_night_adds_no_result():
+    # Over 10 h of work that touches 21:00-03:00 only: a note, never a night result.
+    report = run(at("14:00"), ("WORK", 300), ("REST", 45), ("WORK", 320))
+    assert report["totals"]["possible_night_work_days"] == 1
+    assert [f for f in report["findings"] if f["rule"] == wt.RULE_NIGHT] == []
+    assert report["night_across_days"] == []
 
 
 def test_t16_t17_notes_on_other_employers_and_the_self_employed():

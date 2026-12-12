@@ -3319,8 +3319,8 @@ msgstr "Un convenio colectivo puede fijar otros límites."
 msgid "Some weeks of the period have no data."
 msgstr "Algunas semanas del periodo no tienen datos."
 
-msgid "Over 10 hours across two working days ({count})"
-msgstr "Más de 10 horas entre dos jornadas ({count})"
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Más de 10 h entre 2 días ({count})"
 
 msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
 msgstr "Períodos con más de 10 horas de trabajo en 24 con trabajo entre las 03:00 y las 04:00 UTC (posible trabajo nocturno) solo cuando se cuentan juntas dos jornadas: {count}. La Directiva limita el tiempo de trabajo diario en cada período de 24 horas, por lo que esta lectura es incierta: no figuran entre los resultados."
@@ -3340,14 +3340,17 @@ msgstr "Los convenios colectivos o la legislación nacional pueden exceptuar los
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "El período de 4 meses es la lectura del programa: los textos lo fijan para el caso de las 60 horas; un convenio colectivo puede usar hasta 6 meses."
 
+msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
+msgstr "La noche se fija por la hora local; los recuentos están en UTC y pueden diferir en 1–3 horas."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Disponibilidad en el periodo, no contada: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Tiempo no registrado dentro de las jornadas: {time}. Pueden faltar pausas o descansos."
 
-msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Jornadas con trabajo entre las 00:00 y las 07:00 UTC pero no entre las 03:00 y las 04:00, posible trabajo nocturno, no juzgadas: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Jornadas con trabajo entre las 21:00 y las 07:00 UTC pero no entre las 03:00 y las 04:00, posible trabajo nocturno, no juzgadas: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Infracciones: {infringements} · Por verificar: {indeterminate}"

@@ -3323,8 +3323,8 @@ msgstr "Колективний договір може встановлюват�
 msgid "Some weeks of the period have no data."
 msgstr "Для деяких тижнів періоду немає даних."
 
-msgid "Over 10 hours across two working days ({count})"
-msgstr "Понад 10 годин на стику двох робочих днів ({count})"
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Понад 10 год на стику 2 днів ({count})"
 
 msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
 msgstr "Періоди, коли за роботи о 03:00-04:00 UTC (можливо нічна робота) виходить понад 10 годин роботи з 24 лише за спільного врахування двох робочих днів: {count}. Директива обмежує щоденний робочий час у кожному 24-годинному періоді, тому таке прочитання непевне: ці періоди не входять до результатів."
@@ -3344,14 +3344,17 @@ msgstr "Колективні договори або національне пр
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Період у 4 місяці — це прочитання програми: тексти встановлюють його для випадку 60 годин; колективний договір може використовувати до 6 місяців."
 
+msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
+msgstr "Ніч визначається за місцевим часом; підрахунки ведуться в UTC і можуть відрізнятися на 1–3 години."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Час готовності за період, не враховано: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Незареєстрований час усередині робочих днів: {time}. Перерви або відпочинок можуть бути відсутні."
 
-msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Дні з роботою між 00:00 і 07:00 UTC, але не між 03:00 і 04:00, можливо нічна робота, не оцінені: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Дні з роботою між 21:00 і 07:00 UTC, але не між 03:00 і 04:00, можливо нічна робота, не оцінені: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Порушення: {infringements} · Потребує перевірки: {indeterminate}"

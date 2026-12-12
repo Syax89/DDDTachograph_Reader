@@ -3327,8 +3327,8 @@ msgstr "Ftehim kollettiv jista' jistabbilixxi limiti oħra."
 msgid "Some weeks of the period have no data."
 msgstr "Xi ġimgħat tal-perjodu m'għandhomx data."
 
-msgid "Over 10 hours across two working days ({count})"
-msgstr "Aktar minn 10 sigħat fuq żewġ ijiem tax-xogħol ({count})"
+msgid "Over 10 h across 2 days ({count})"
+msgstr "10+ sigħat fuq jumejn ({count})"
 
 msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
 msgstr "Perjodi b'aktar minn 10 sigħat xogħol f'24 b'xogħol fit-03:00-04:00 UTC (possibbilment xogħol bil-lejl) biss meta żewġ ijiem tax-xogħol jingħaddu flimkien: {count}. Id-Direttiva tillimita l-ħin tax-xogħol ta' kuljum f'kull perjodu ta' 24 siegħa, għalhekk dan il-qari mhuwiex ċert: mhumiex fost ir-riżultati."
@@ -3348,14 +3348,17 @@ msgstr "Ftehimiet kollettivi jew il-liġi nazzjonali jistgħu jidderogaw mil-lim
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Il-perjodu ta' 4 xhur huwa l-qari tal-programm: it-testi jistabbilixxuh għall-każ tas-60 siegħa; ftehim kollettiv jista' juża sa 6 xhur."
 
+msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
+msgstr "Il-lejl jiġi stabbilit bil-ħin lokali; l-għadd huwa f'UTC u jista' jvarja b'1–3 sigħat."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Disponibbiltà fil-perjodu, mhux magħduda: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Ħin mhux irreġistrat fil-jiem tax-xogħol: {time}. Jistgħu jkunu neqsin pawżi jew mistrieħ."
 
-msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Jiem b'xogħol bejn 00:00 u 07:00 UTC iżda mhux bejn 03:00 u 04:00, possibbilment xogħol bil-lejl, mhux iġġudikati: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Jiem b'xogħol bejn 21:00 u 07:00 UTC iżda mhux bejn 03:00 u 04:00, possibbilment xogħol bil-lejl, mhux iġġudikati: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Ksur: {infringements} · Għall-verifika: {indeterminate}"

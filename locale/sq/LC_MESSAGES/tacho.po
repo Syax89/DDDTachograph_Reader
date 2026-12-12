@@ -3319,8 +3319,8 @@ msgstr "Një kontratë kolektive mund të caktojë kufij të tjerë."
 msgid "Some weeks of the period have no data."
 msgstr "Për disa javë të periudhës nuk ka të dhëna."
 
-msgid "Over 10 hours across two working days ({count})"
-msgstr "Mbi 10 orë përgjatë dy ditëve pune ({count})"
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Mbi 10 orë mes 2 ditëve ({count})"
 
 msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
 msgstr "Periudha me mbi 10 orë punë në 24 me punë në 03:00-04:00 UTC (ndoshta punë nate) vetëm kur dy ditë pune numërohen së bashku: {count}. Direktiva e kufizon kohën ditore të punës në çdo periudhë 24 orë, prandaj ky lexim është i pasigurt: ato nuk janë ndër rezultatet."
@@ -3340,14 +3340,17 @@ msgstr "Kontratat kolektive ose ligji kombëtar mund të shmangen nga kufijtë j
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Periudha 4-mujore është leximi i programit: tekstet e caktojnë për rastin e 60 orëve; një kontratë kolektive mund të përdorë deri në 6 muaj."
 
+msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
+msgstr "Nata përcaktohet sipas orës lokale; numërimet janë në UTC dhe mund të ndryshojnë me 1–3 orë."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Disponueshmëri në periudhë, e pallogaritur: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Kohë e paregjistruar brenda ditëve të punës: {time}. Mund të mungojnë ndërprerje ose pushime."
 
-msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Ditë me punë midis 00:00 dhe 07:00 UTC, por jo midis 03:00 dhe 04:00, ndoshta punë nate, të pagjykuara: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Ditë me punë midis 21:00 dhe 07:00 UTC, por jo midis 03:00 dhe 04:00, ndoshta punë nate, të pagjykuara: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Shkelje: {infringements} · Për verifikim: {indeterminate}"

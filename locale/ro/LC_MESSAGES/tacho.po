@@ -3323,8 +3323,8 @@ msgstr "Un contract colectiv poate stabili alte limite."
 msgid "Some weeks of the period have no data."
 msgstr "Pentru unele săptămâni din perioadă nu există date."
 
-msgid "Over 10 hours across two working days ({count})"
-msgstr "Peste 10 ore pe parcursul a două zile de lucru ({count})"
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Peste 10 h între două zile ({count})"
 
 msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
 msgstr "Perioade cu peste 10 ore de muncă în 24 cu muncă între 03:00 și 04:00 UTC (posibil muncă de noapte) numai când două zile de lucru sunt numărate împreună: {count}. Directiva limitează timpul de lucru zilnic în fiecare perioadă de 24 de ore, deci această interpretare este nesigură: nu figurează printre rezultate."
@@ -3344,14 +3344,17 @@ msgstr "Contractele colective sau legea națională pot deroga de la limitele s�
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Perioada de 4 luni este interpretarea programului: textele o stabilesc pentru cazul celor 60 de ore; un contract colectiv poate folosi până la 6 luni."
 
+msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
+msgstr "Noaptea se stabilește după ora locală; numărătorile sunt în UTC și pot diferi cu 1–3 ore."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Disponibilitate în perioadă, nenumărată: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Timp neînregistrat în zilele de lucru: {time}. Pot lipsi pauze sau odihnă."
 
-msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Zile cu muncă între 00:00 și 07:00 UTC, dar nu între 03:00 și 04:00, posibil muncă de noapte, neevaluate: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Zile cu muncă între 21:00 și 07:00 UTC, dar nu între 03:00 și 04:00, posibil muncă de noapte, neevaluate: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Încălcări: {infringements} · De verificat: {indeterminate}"

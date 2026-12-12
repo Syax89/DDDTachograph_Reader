@@ -3319,8 +3319,8 @@ msgstr "Συλλογική σύμβαση μπορεί να ορίζει άλλ�
 msgid "Some weeks of the period have no data."
 msgstr "Για ορισμένες εβδομάδες της περιόδου δεν υπάρχουν δεδομένα."
 
-msgid "Over 10 hours across two working days ({count})"
-msgstr "Πάνω από 10 ώρες σε δύο εργάσιμες ημέρες μαζί ({count})"
+msgid "Over 10 h across 2 days ({count})"
+msgstr "10+ ώρ. μεταξύ 2 ημερών ({count})"
 
 msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
 msgstr "Περίοδοι με πάνω από 10 ώρες εργασίας σε 24 με εργασία στις 03:00-04:00 UTC (πιθανή νυχτερινή εργασία) μόνο όταν δύο εργάσιμες ημέρες μετρώνται μαζί: {count}. Η οδηγία περιορίζει τον ημερήσιο χρόνο εργασίας σε κάθε περίοδο 24 ωρών, άρα αυτή η ανάγνωση είναι αβέβαιη: δεν περιλαμβάνονται στα αποτελέσματα."
@@ -3340,14 +3340,17 @@ msgstr "Συλλογικές συμβάσεις ή το εθνικό δίκαι�
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Η περίοδος των 4 μηνών είναι ανάγνωση του προγράμματος: τα κείμενα την ορίζουν για την περίπτωση των 60 ωρών· συλλογική σύμβαση μπορεί να χρησιμοποιεί έως 6 μήνες."
 
+msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
+msgstr "Η νύχτα ορίζεται με την τοπική ώρα· οι μετρήσεις είναι σε UTC και μπορεί να διαφέρουν κατά 1–3 ώρες."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Διαθεσιμότητα στην περίοδο, δεν μετρήθηκε: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Μη καταγεγραμμένος χρόνος μέσα στις εργάσιμες ημέρες: {time}. Μπορεί να λείπουν διαλείμματα ή ανάπαυση."
 
-msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Ημέρες με εργασία μεταξύ 00:00 και 07:00 UTC αλλά όχι μεταξύ 03:00 και 04:00, πιθανή νυχτερινή εργασία, δεν κρίθηκαν: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Ημέρες με εργασία μεταξύ 21:00 και 07:00 UTC αλλά όχι μεταξύ 03:00 και 04:00, πιθανή νυχτερινή εργασία, δεν κρίθηκαν: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Παραβάσεις: {infringements} · Προς έλεγχο: {indeterminate}"

@@ -44,8 +44,10 @@ infringement)
   touches 03:00-04:00 UTC is taken as night work. This is a reading: the
   national night is set by the local clock, and at UTC+1 or UTC+2 that hour is
   04:00-06:00 local, which not every admissible night period contains. Night
-  results stay To be checked. Work between 00:00 and 07:00 UTC that does not
-  touch it is only possibly night work (a note).
+  results stay To be checked. Work between 21:00 and 07:00 UTC that does not
+  touch 03:00-04:00 is only possibly night work (a note): the night is set by
+  the local clock, and in summer it is 22:00-05:00 UTC in Italy. The window
+  is the 00:00-07:00 local ones at UTC+0 to UTC+3 put together.
 * **10 hours (art. 7(1)).** A result is a working day whose own work is over
   10 h within 24 h that hold its own night work. The Directive limits the
   "daily" working time "in each 24 period", so whether 24 h that take in parts
@@ -90,9 +92,9 @@ WEEK_MAX_MIN = 60 * 60
 AVERAGE_WEEK_MIN = 48 * 60
 REFERENCE_MONTHS = 4
 #: Seconds after 00:00 UTC of the hour taken as night work (a reading, see above), and of the
-#: widest night counted as possible.
+#: widest night counted as possible: from 21:00 of the day before (hence below zero).
 CERTAIN_NIGHT = (3 * _HOUR, 4 * _HOUR)
-POSSIBLE_NIGHT = (0, 7 * _HOUR)
+POSSIBLE_NIGHT = (-3 * _HOUR, 7 * _HOUR)
 
 STATUS_INFRINGEMENT = r561.STATUS_INFRINGEMENT
 STATUS_INDETERMINATE = r561.STATUS_INDETERMINATE
@@ -103,11 +105,11 @@ RULE_NIGHT = "night_work_day"
 RULE_WEEK = "week_60h"
 RULE_AVERAGE = "average_48h"
 RULES = {
-    RULE_CONSECUTIVE: ("Art. 5(1)", "No more than 6 hours of work without a break"),
-    RULE_BREAKS: ("Art. 5(1)-(2)", "Break of 30 min (45 min over 9 h) in a working day"),
-    RULE_NIGHT: ("Art. 7(1)", "10 hours of work in 24 h with night work"),
-    RULE_WEEK: ("Art. 4", "60 hours of work in a week"),
-    RULE_AVERAGE: ("Art. 4", "Average of 48 hours a week over 4 months"),
+    RULE_CONSECUTIVE: ("Dir. 2002/15 art. 5(1)", "No more than 6 hours of work without a break"),
+    RULE_BREAKS: ("Dir. 2002/15 art. 5(1)-(2)", "Break of 30 min (45 min over 9 h) in a working day"),
+    RULE_NIGHT: ("Dir. 2002/15 art. 7(1)", "10 hours of work in 24 h with night work"),
+    RULE_WEEK: ("Dir. 2002/15 art. 4", "60 hours of work in a week"),
+    RULE_AVERAGE: ("Dir. 2002/15 art. 4", "Average of 48 hours a week over 4 months"),
 }
 
 #: Why a result is indeterminate, by code (``finding["reasons"]``).
@@ -132,8 +134,8 @@ NOT_ASSESSED = (
 #: Notes every report carries, whatever the data.
 FIXED_NOTES = (
     ("marked_activities", "Working time is driving and other work as marked on the card."),
-    ("utc", "Weeks, days and night hours are in UTC, the time the tachograph records, not local time: "
-            "the national night is set by the local clock."),
+    ("utc", "Weeks, days and night hours are in UTC, the time the tachograph records, not local time. "
+            "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."),
     ("reference_period", "The 4-month period is the program's reading: the texts fix it for the 60-hour "
                          "case; a collective agreement may use up to 6 months."),
     ("other_employers", "Work for other employers is not on the card (art. 4(b) counts it): "
@@ -301,9 +303,10 @@ def _break_total(runs, blocks, is_open):
 
 
 def _day_hits(t0, t1, hours):
-    """Whether ``[t0, t1)`` overlaps the daily window ``hours`` (seconds after 00:00)."""
+    """Whether ``[t0, t1)`` overlaps the daily window ``hours`` (seconds after 00:00;
+    a negative start is on the day before)."""
     day = t0 - t0 % _DAY
-    while day < t1:
+    while day + hours[0] < t1:
         if t0 < day + hours[1] and t1 > day + hours[0]:
             return True
         day += _DAY
@@ -516,9 +519,10 @@ def analyse_days(days, conditions=None, *, generation=None) -> dict:
         notes.append(("unrecorded", f"{r561.format_minutes(totals['unrecorded_in_working_days_min'])} of "
                                     "unrecorded time inside working days: breaks or rest may be missing."))
     if possible_night_days:
-        notes.append(("possible_night", f"{possible_night_days} working day(s) with work between 00:00 and "
+        notes.append(("possible_night", f"{possible_night_days} working day(s) with work between 21:00 and "
                                         "07:00 UTC but not between 03:00 and 04:00: possibly night work, "
-                                        "not judged."))
+                                        "not judged (the night is set by the local clock, and in summer "
+                                        "it is 22:00-05:00 UTC in Italy)."))
     if night_across:
         notes.append(("night_across_days", f"{len(night_across)} period(s) over 10 hours of work in 24 "
                       "with work at 03:00-04:00 UTC (possibly night work) appear only when two working "
@@ -560,11 +564,11 @@ def format_report(report) -> list[str]:
         "These results are not counted among those of Regulation (EC) No 561/2006.",
         f"Infringements (breaks): {summary['infringements']}   To be checked: {summary['indeterminate']}",
         "",
-        f"{'Rule':<64}{'Infr.':>7}{'Check':>8}",
+        f"{'Rule':<79}{'Infr.':>7}{'Check':>8}",
     ]
     for item in summary["by_rule"].values():
         name = f"{item['article']} {item['title']}"
-        lines.append(f"{name:<64}{item['infringement']:>7}{item['indeterminate']:>8}")
+        lines.append(f"{name:<79}{item['infringement']:>7}{item['indeterminate']:>8}")
     if report["findings"]:
         lines.append("")
     for finding in report["findings"]:

@@ -3319,8 +3319,8 @@ msgstr "Kollektiivleping võib kehtestada muud piirid."
 msgid "Some weeks of the period have no data."
 msgstr "Mõne perioodi nädala kohta andmed puuduvad."
 
-msgid "Over 10 hours across two working days ({count})"
-msgstr "Üle 10 tunni kahe tööpäeva peale kokku ({count})"
+msgid "Over 10 h across 2 days ({count})"
+msgstr "Üle 10 h kahe päeva peale ({count})"
 
 msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
 msgstr "Ajavahemikud, kus kella 03:00–04:00 UTC töö korral (võimalik öötöö) on 24 tunni jooksul üle 10 töötunni ainult siis, kui kaks tööpäeva kokku arvestada: {count}. Direktiiv piirab päevast tööaega igas 24-tunnises ajavahemikus, seega on see tõlgendus ebakindel: neid tulemuste hulgas ei ole."
@@ -3340,14 +3340,17 @@ msgstr "Kollektiivlepingud või riigisisene õigus võivad teha erandi nädala- 
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "4-kuuline ajavahemik on programmi tõlgendus: tekstid määravad selle 60 tunni juhtumiks; kollektiivleping võib kasutada kuni 6 kuud."
 
+msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
+msgstr "Öö määratakse kohaliku aja järgi; loendused on UTC-s ja võivad erineda 1–3 tundi."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Valmisolek perioodil, arvestamata: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Registreerimata aeg tööpäevade sees: {time}. Pause või puhkust võib puudu olla."
 
-msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Tööpäevad tööga 00:00–07:00 UTC, kuid mitte 03:00–04:00, võimalik öötöö, hindamata: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Tööpäevad tööga 21:00–07:00 UTC, kuid mitte 03:00–04:00, võimalik öötöö, hindamata: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Rikkumised: {infringements} · Kontrollida: {indeterminate}"
