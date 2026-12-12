@@ -10,9 +10,12 @@ import pytest
 
 pytest.importorskip("tkinter")
 
+from tkinter import font as tkfont  # noqa: E402
+
 from app import gui_notice as notice  # noqa: E402
 from app import gui_regulation as reg  # noqa: E402
 from app import i18n  # noqa: E402
+from app.gui_base import _px  # noqa: E402
 from core.analysis import regulation_561 as r561  # noqa: E402
 from tests.unit.test_gui_regulation_561 import _card, _kpi_value, _open_daily, explorer  # noqa: E402,F401
 from tests.unit.test_regulation_561 import LEAD, make_days  # noqa: E402
@@ -89,6 +92,36 @@ def _whole_rows(tv):
             if (box := tv.bbox(iid)) and box[1] + box[3] <= height]
 
 
+def _forms(view):
+    """The three forms of the note in the current language, longest first."""
+    report = view._regulation_report(view._dashboard_data)
+    return [reg.card_gap_note(report), reg.card_gap_note_short(report), reg.card_gap_note_compact(report)]
+
+
+def _cut(widget):
+    return widget.winfo_width() < widget.winfo_reqwidth()
+
+
+def _assert_form_rule(view, code=""):
+    """The rule, whatever the fonts of the machine: the longest form that fits, never cut.
+
+    A form longer than the one shown would not have fitted beside the rest of the
+    bar; a whole note or first sentence takes nothing from the status text.
+    """
+    label = view._card_gaps_label
+    forms, shown = _forms(view), str(label.cget("text"))
+    assert shown in forms, (code, shown)
+    assert label.winfo_ismapped() and not _cut(label), (code, shown, label.winfo_width(), label.winfo_reqwidth())
+    bar = label.master
+    room = bar.winfo_width() - sum(w.winfo_reqwidth() for w in bar.pack_slaves() if w is not label) - _px(16)
+    measure = tkfont.Font(font=label.cget("font")).measure
+    padding = label.winfo_reqwidth() - measure(shown)
+    for longer in forms[:forms.index(shown)]:
+        assert measure(longer) + padding > room, (code, shown, longer, room)
+    if shown != forms[-1]:
+        assert label.winfo_reqwidth() <= room and not _cut(view.status), (code, shown, room)
+
+
 def _open_periods(view):
     """Click the note and return the window it opens."""
     view._card_gaps_open()
@@ -111,7 +144,7 @@ def test_the_window_shows_the_note_in_the_status_bar_and_the_periods_in_a_window
     label = explorer.__dict__.get("_card_gaps_label")
     assert label is not None and label.winfo_ismapped()
     assert label.master is explorer.integrity_banner.master
-    assert label.cget("text") == NOTE_EN
+    _assert_form_rule(explorer)
     window = _open_periods(explorer)
     try:
         text = window.list
@@ -120,6 +153,50 @@ def test_the_window_shows_the_note_in_the_status_bar_and_the_periods_in_a_window
     finally:
         _close(window)
     assert notice.CardGapsWindow._open_window is None
+
+
+def _status_leaving(view, room):
+    """Fill the status text until only about *room* pixels are left to the note."""
+    bar = view.status.master
+    target = bar.winfo_width() - view.integrity_banner.winfo_reqwidth() - _px(16) - room
+    measure = tkfont.Font(font=view.status.cget("font") or "TkDefaultFont").measure
+    view.status.config(text="")
+    empty = view.status.winfo_reqwidth()
+    view.status.config(text="i" * max(0, (target - empty) // measure("i")))
+
+
+@pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="needs a display")
+def test_the_note_has_its_room_before_the_status_text_and_the_integrity_link(explorer):  # noqa: F811
+    """Each form in turn, with the room made by the status text, not by a font or a screen."""
+    _open_daily(explorer, _card(WITH_GAPS))
+    explorer.update()
+    label = explorer._card_gaps_label
+    full, short, compact = _forms(explorer)
+    measure = tkfont.Font(font=label.cget("font")).measure
+    padding = label.winfo_reqwidth() - measure(str(label.cget("text")))
+    explorer.integrity_banner.config(text="1 integrity warning")
+    _settle(explorer, f"{measure(full) + explorer.integrity_banner.winfo_reqwidth() + _px(200)}x700")
+    wanted = [(measure(full) + padding + 30, full),
+              ((measure(short) + measure(full)) // 2 + padding, short),
+              (measure(compact) // 2, compact)]
+    for room, form in wanted:
+        _status_leaving(explorer, room)
+        explorer._card_gaps_fit()
+        explorer.update()
+        assert str(label.cget("text")) == form
+        _assert_form_rule(explorer)
+        assert not _cut(explorer.integrity_banner)
+    # A status text far too long: it is what gives way.
+    explorer.status.config(text="i" * 2000)
+    explorer._card_gaps_fit()
+    explorer.update()
+    assert str(label.cget("text")) == compact and not _cut(label)
+    assert _cut(explorer.status) and not _cut(explorer.integrity_banner)
+    # A link wider than the whole bar: the note still keeps its own room.
+    explorer.integrity_banner.config(text="w" * 2000)
+    explorer._card_gaps_fit()
+    explorer.update()
+    assert str(label.cget("text")) == compact and not _cut(label)
 
 
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="needs a display")
@@ -144,20 +221,23 @@ def test_a_card_without_a_period_has_no_note(explorer):  # noqa: F811
 
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="needs a display")
 def test_the_note_goes_with_the_view(explorer):  # noqa: F811
+    bar = explorer.status.master
+    before = bar.pack_slaves()
     _open_daily(explorer, _card(WITH_GAPS))
     explorer.update()
     label = explorer._card_gaps_label
     explorer._cleanup_regulation_view()
     assert explorer._card_gaps_label is None
     assert not label.winfo_exists()
+    assert bar.pack_slaves() == before
 
 
 @pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="needs a display")
 def test_in_every_language_at_the_minimum_size_the_note_takes_no_room_and_the_periods_are_seen(explorer):  # noqa: F811
     """900x560, the note not switched off: the table keeps what it has without the note.
 
-    The note is read whole or as its first sentence, the integrity link stays on
-    screen, and the window of the periods shows every period line (visible, not
+    The note is shown in the longest form that fits and is never cut, the
+    integrity link stays on screen, and the window of the periods shows every period line (visible, not
     only present in the widget) and lies on the screen.
     """
     try:
@@ -170,17 +250,18 @@ def test_in_every_language_at_the_minimum_size_the_note_takes_no_room_and_the_pe
             assert label is not None and label.winfo_ismapped(), code
             tv = explorer.table.tv
             with_note = (len(_whole_rows(tv)), tv.winfo_height())
-            # The note's own width: whole, not cut at the right edge; the link beside it too.
-            assert label.winfo_width() >= label.winfo_reqwidth(), (code, label.cget("text"))
+            _assert_form_rule(explorer, code)
+            # The note ends inside the window; the link beside it is whole whenever
+            # the two fit in the bar together (the note has its room first).
             right = label.winfo_rootx() + label.winfo_width() - explorer.winfo_rootx()
             assert 0 <= right <= explorer.winfo_width(), code
-            assert explorer.integrity_banner.winfo_width() >= explorer.integrity_banner.winfo_reqwidth(), code
+            banner = explorer.integrity_banner
+            if banner.winfo_reqwidth() + label.winfo_reqwidth() <= label.master.winfo_width() - _px(16):
+                assert not _cut(banner), code
             assert explorer.integrity_banner.winfo_rootx() + explorer.integrity_banner.winfo_width() \
                 <= explorer.winfo_rootx() + explorer.winfo_width(), code
             shown = label.cget("text")
             report = explorer._regulation_report(explorer._dashboard_data)
-            assert shown in (reg.card_gap_note(report), reg.card_gap_note_short(report),
-                             reg.card_gap_note_compact(report)), code
             # Whatever form is shown, its tip is the whole note in this language, read on
             # keyboard focus, whole inside the window; with the whole note shown, no tip.
             tip = explorer._card_gaps_tip

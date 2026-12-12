@@ -298,9 +298,12 @@ class RegulationMixin:
 
         Information the card gives (art. 34(3)), not a result: it is in no
         count and no panel. The line takes no room from the table: it sits at
-        the end of the status bar, behind the status text and the integrity
-        link, and says the whole note when it fits, its first sentence when it
-        does not, and only a sign, the article and the count when even that does not (the whole note is then its tip). A click, Return or space opens the periods in a window.
+        the right end of the status bar and says the longest of three forms
+        that fits beside the rest of the bar (the whole note, its first
+        sentence, or a sign, the article and the count; the whole note is then
+        its tip). The packer serves it first, so it is never cut: when the bar
+        is too narrow the status text gives way first, then the integrity
+        link. A click, Return or space opens the periods in a window.
         """
         full = reg.card_gap_note(report)
         short = reg.card_gap_note_short(report)
@@ -311,21 +314,21 @@ class RegulationMixin:
         font = FONT_SMALL + ("underline",)
         label = ttk.Label(bar, text=full, font=font, foreground=ACCENT, cursor="hand2",
                           padding=(6, 2), takefocus=True)
-        label.pack(side=tk.RIGHT)
-        measure = tkfont.Font(font=font)
+        # Packing order is who gets room first: the note, the integrity link,
+        # the status text. _cleanup_regulation_view gives the status its place back.
+        label.pack(side=tk.RIGHT, before=self.status)
+        self.status.pack_configure(after=self.integrity_banner)
 
         def fit(_event=None):
             if not label.winfo_exists():
                 return
-            others = sum(child.winfo_reqwidth() for child in bar.winfo_children()
-                         if child is not label and child.winfo_manager())
+            others = sum(child.winfo_reqwidth() for child in bar.pack_slaves()
+                         if child is not label)
             room = bar.winfo_width() - others - _px(16)
-            for text in (full, short):
-                if measure.measure(text) <= room:
+            for text in (full, short, compact):
+                label.configure(text=text)
+                if label.winfo_reqwidth() <= room:     # the font's own width
                     break
-            else:
-                text = compact
-            label.configure(text=text)
 
         # The whole note as a tip, on hover and on keyboard focus: the short forms
         # leave words out, so what they stand for is read here, in the current
@@ -498,6 +501,11 @@ class RegulationMixin:
 
     def _cleanup_regulation_view(self):
         """Drop the 561 widgets with the dashboard they belong to."""
+        if self.__dict__.get("_card_gaps_label") is not None:
+            try:        # the status bar as it was: status text before the link
+                self.status.pack_configure(before=self.integrity_banner)
+            except tk.TclError:
+                pass
         for name in ("_transport_tip", "_week_tip", "_zone_error_label", "_transport_frame",
                      "_not_analysed_label", "_card_gaps_label", "_card_gaps_tip", "_regulation_frame"):
             widget = self.__dict__.get(name)
