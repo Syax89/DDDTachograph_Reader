@@ -124,7 +124,7 @@ def test_the_texts_are_the_agreed_ones():
     assert legal_notice_paragraphs() == NOTICE
     assert legal_notice_label() == "Legal notice"
     items = not_assessed_items()
-    assert len(items) == 15                  # N1–N14, and the country after a border
+    assert len(items) == 16                  # N1–N14, the country after a border and the card-out gaps
     assert [title for title, _sentence in items].index("Country after a border crossing.") == 6
     assert items[0][0] == "Two drivers (crew mode)."
     assert items[-1] == ("Severity and penalties.",
@@ -199,12 +199,12 @@ def test_the_link_opens_one_window(explorer, sequence):
                 if isinstance(w, NotAssessedWindow)]) == 1
 
 
-def test_the_window_starts_with_p2_5b_then_the_15_points(explorer):
+def test_the_window_starts_with_p2_5b_then_the_16_points(explorer):
     explorer._show_not_assessed()
     explorer.update()
     window = NotAssessedWindow._open_window
     text = window.list.get("1.0", "end")
-    # B06: a general opening, then the 561 sentence, the 15 points and the
+    # B06: a general opening, then the 561 sentence, the 16 points and the
     # download intervals last.
     assert text.startswith("\n".join((P2_5B,
                                        "The program does not assess the points below.",
@@ -212,7 +212,7 @@ def test_the_window_starts_with_p2_5b_then_the_15_points(explorer):
                                        "Regulation (EC) No 561/2006")))
     assert window.list.yview()[0] == 0.0                     # opens at its top
     titles = window.list.tag_ranges("title")
-    assert len(titles) == 2 * (15 + 1)
+    assert len(titles) == 2 * (16 + 1)
     for title, sentence in not_assessed_items():
         assert f"{title} {sentence}" in text
     assert str(window.list.cget("state")) == "disabled"

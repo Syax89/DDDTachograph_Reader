@@ -228,6 +228,15 @@ records it by itself (the vehicle unit from 21 August 2023, Implementing
 Regulation [(EU) 2021/1228](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1228);
 on a card only version 2, G2.2, cards can hold the record, EF 0x0528).
 
+**Card out, no manual entry** (art. 34(3) of Regulation (EU) No 165/2014): information, not a rule. When the driver is away from the vehicle, other work, availability and rest while away must be entered by hand at the next insertion (art. 34(3)(b); from 2 March 2015); the card cannot show whether such work happened, so a gap is never an infringement. The card shows, for the time between a withdrawal and the next insertion, which parts were entered (*known*) and which not (*unknown*; Annex IC §2.1 of Regulation (EU) 2016/799, and Annex IB, Appendix 1 (data dictionary), §2.1 of Regulation (EC) No 1360/2002 for first-generation cards, the same bits). The device lets the driver leave any part of that time undeclared (Annex IC requirement 61), so the card cannot show that an entry was missed: whether it had to be made is a question of art. 34(3)(b) that the card does not answer, and the card proves a **gap**, not an infringement. A withdrawal is written with the *unknown* mark and a manual entry written over it replaces it, so an entry that covers the whole time leaves no gap.
+
+- The gaps are **not** results: they are not counted among the infringements or the *indeterminate* results, in `--rules`, in the window or in the period report, and they never change the outcome.
+- `--rules` prints one `[INFORMATION]` block per card (number of periods and time not entered, the note, one line per period with start, end, time out and time not covered); the analysis keeps the same list in a separate field (`card_gaps`, kind `gap`).
+- No tolerance is applied (the regulations give none) and no severity level (Regulation (EU) 2016/403 has no entry for the gap itself).
+- The uncovered time is never read as rest or as a break, and what the driver did in it is not on the card.
+
+Only a gap whose withdrawal and next insertion are both on the card is listed: not one open at the first or last record, and not one that reaches into a stretch left out because no day is recorded for too long (see below). A day with no record after a withdrawal is part of the gap. The country rules (art. 34(7)) cover the start and end of the daily working period; this rule does not check them. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not modelled either (listed under *Not modelled*).
+
 When more than 56 days in a row have no day record (two downloads far apart, or
 a wrong date in the file), the middle of that gap is left out: the report has a
 *Not analysed* line with the period and the reason, and nothing in it is judged.
@@ -314,6 +323,8 @@ of the same driver or vehicle are merged day by day, so a day held by two files
 counts once (the more complete copy wins). Distance is the card's daily distance, or for a VU
 the odometer increase from the previous calendar day. The report can be
 combined with any other option; without FILE the table goes to the screen.
+
+A further column, *Card out, no manual entry (periods, information)* (*34(3) info* on the screen), counts the periods of the note above for drivers, in the month the period starts, and is empty for vehicles. It is information outside the totals: the infringement and indeterminate counts do not include it. A line under the table repeats the note.
 
 The 561 counts are indicative, and every output says so: the terminal table ends
 with the line *561 counts: Indicative only; not a legal determination.*; the

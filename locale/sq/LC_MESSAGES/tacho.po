@@ -3219,3 +3219,21 @@ msgstr "shteti në fund të ditës së punës"
 
 msgid "country at start of work day"
 msgstr "shteti në fillim të ditës së punës"
+
+msgid "Card out, time not entered."
+msgstr "Karta e hequr, koha nuk është regjistruar."
+
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Periudha me kartën e hequr dhe pa regjistrim manual (neni 34, paragrafi 3, i Rregullores (BE) nr. 165/2014): {count}. Të dhëna të kartës, jo shkelje: nuk numërohen ndër rezultatet. Karta nuk tregon çfarë bëri shoferi; nuk lexohet as si pushim as si pauzë."
+
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): karta ishte e hequr për {total}, {entered} nuk mbulohen nga një regjistrim manual."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Kur karta ishte jashtë tahografit dhe një regjistrim manual nuk e mbulon atë kohë, ose e mbulon vetëm pjesërisht (neni 34, paragrafi 3, i Rregullores (BE) nr. 165/2014, nga 2 marsi 2015), mund të ketë qenë i detyrueshëm një regjistrim. Programi e shfaq boshllëkun vetëm si shënim, kurrë si shkelje dhe jo ndër rezultatet, sepse karta nuk tregon çfarë bëri shoferi. Nuk e lexon as si pushim as si pauzë dhe nuk zbaton asnjë tolerancë. Karta tregon heqjet, jo autorizimin për to (neni 34, paragrafi 1); drejtimi pa kartë dhe të dhënat e njësisë së automjetit nuk vlerësohen."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Karta e hequr pa hyrje manuale (neni 34, par. 3): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Të dhëna të kartës, jo shkelje."

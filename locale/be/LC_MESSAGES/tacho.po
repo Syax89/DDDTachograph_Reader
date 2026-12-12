@@ -3223,3 +3223,21 @@ msgstr "краіна ў канцы рабочага дня"
 
 msgid "country at start of work day"
 msgstr "краіна ў пачатку рабочага дня"
+
+msgid "Card out, time not entered."
+msgstr "Картка вынята, час не ўнесены."
+
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Перыяды з вынятай карткай і без ручнога запісу (арт. 34, п. 3 Рэгламенту (ЕС) № 165/2014): {count}. Даныя карткі, а не парушэнне: яны не ўваходзяць у лік вынікаў. Картка не паказвае, што рабіў кіроўца; гэта не чытаецца як адпачынак або перапынак."
+
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): картка была вынята на {total}, {entered} не пакрыта ручным запісам."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Калі картка была па-за тахографам, а ручны запіс не пакрывае гэты час або пакрывае яго толькі часткова (арт. 34, п. 3 Рэгламенту (ЕС) № 165/2014, з 2 сакавіка 2015 г.), запіс мог быць патрэбны. Праграма паказвае прагал толькі як заўвагу, ніколі як парушэнне і не сярод вынікаў, бо картка не паказвае, што рабіў кіроўца. Яна не чытае яго як адпачынак або перапынак і не прымяняе ніякага допуску. Картка паказвае вымання, але не дазвол на іх (арт. 34, п. 1); кіраванне без карткі і даныя бартавой прылады не ацэньваюцца."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Картка вынятая без ручнога ўводу (арт. 34, п. 3): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Звесткі карткі, а не парушэнне."

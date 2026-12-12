@@ -30,6 +30,11 @@ section-block layout of the other CSV exports), so the header stays the first
 row and every data row keeps its shape; the XLSX keeps them on a sheet of their
 own, *Notes*, and as comments on the two 561 headings, so the *Period report*
 sheet holds the table and nothing else.
+
+The periods with the card out and no manual entry (art. 34(3) of Regulation (EU)
+No 165/2014, ``report["card_gaps"]``) have a column of their own, counted in the
+month they start in: information beside the results, in neither of the 561
+counts.
 """
 
 from __future__ import annotations
@@ -38,7 +43,7 @@ import csv
 from datetime import date, datetime, timedelta
 
 from core.analysis import daily_places
-from core.analysis.regulation_561 import FINDING_NOTICE
+from core.analysis.regulation_561 import CARD_GAP_NOTE, FINDING_NOTICE
 from core.utils.activity_stats import compute_activity_totals, recorded_until_seconds
 from core.utils.legal_notice import LABEL_NOTICE, LEGAL_NOTICE
 from core.utils.safe_output import atomic_target, spreadsheet_text
@@ -58,6 +63,7 @@ COLUMNS = (
     ("distance_km", "Distance (km)"),
     ("infringements_561", "561 infringements (indicative)"),
     ("indeterminate_561", "561 indeterminate"),
+    ("card_gaps_34", "Card out, no manual entry (periods, information)"),
     ("sources", "Source files"),
 )
 
@@ -195,6 +201,7 @@ def build_period_report(results: list[tuple[str, dict]], week_timezone: str = "U
                 "days_recorded": 0, "days_driving": 0,
                 **{key: 0 for key in _TOTAL_KEYS.values()},
                 "distance_km": 0, "infringements_561": "", "indeterminate_561": "",
+                "card_gaps_34": "",
                 "sources": ", ".join(sorted(set(slot["sources"]))),
             })
             totals = compute_activity_totals(day.get("changes") or [],
@@ -225,6 +232,17 @@ def _finding_month(finding: dict, months: list[str]) -> str:
     return min((m for m in months if first <= m <= last), default=first)
 
 
+def _month_row(months: dict, month: str, recorded: list[str]) -> dict:
+    """The row of *month*; a month with no record at all gets a row of its own."""
+    row = months.get(month)
+    if row is None:
+        row = months[month] = {**months[recorded[0]], "month": month, "days_recorded": 0,
+                               "days_driving": 0, **{key: 0 for key in _TOTAL_KEYS.values()},
+                               "distance_km": 0, "infringements_561": 0, "indeterminate_561": 0,
+                               "card_gaps_34": 0}
+    return row
+
+
 def _add_561_counts(months: dict, days: list[dict], conditions=None, generation=None,
                     week_timezone="UTC", places=None) -> None:
     from core.analysis.regulation_561 import analyse_days
@@ -233,18 +251,20 @@ def _add_561_counts(months: dict, days: list[dict], conditions=None, generation=
     for row in months.values():
         row["infringements_561"] = 0
         row["indeterminate_561"] = 0
+        row["card_gaps_34"] = 0
     recorded = sorted(months)
     for finding in report.get("findings") or []:
         month = _finding_month(finding, recorded)
-        row = months.get(month)
-        if row is None:                                   # a month with no record at all
-            row = months[month] = {**months[recorded[0]], "month": month, "days_recorded": 0,
-                                   "days_driving": 0, **{key: 0 for key in _TOTAL_KEYS.values()},
-                                   "distance_km": 0, "infringements_561": 0, "indeterminate_561": 0}
+        row = _month_row(months, month, recorded)
         if finding.get("status") == "infringement":
             row["infringements_561"] += 1
         elif finding.get("status") == "indeterminate":
             row["indeterminate_561"] += 1
+    # the card-out periods of art. 34(3): information beside the results, in no count of them
+    for gap in (report.get("card_gaps") or {}).get("items") or []:
+        month = _finding_month(gap, recorded)
+        row = _month_row(months, month, recorded)
+        row["card_gaps_34"] += 1
 
 
 def _hm(minutes) -> str:
@@ -254,16 +274,18 @@ def _hm(minutes) -> str:
 def format_table(rows: list[dict], week_timezone: str = "UTC") -> list[str]:
     """Plain-text table for the terminal (durations as h:mm)."""
     header = ("Type", "Card / vehicle", "Month", "Days", "Drv days", "Drive", "Work",
-              "Rest", "Avail", "Unknown", "km", "561 inf.", "561 ind.")
+              "Rest", "Avail", "Unknown", "km", "561 inf.", "561 ind.", "34(3) info")
     lines = [" | ".join(header)]
     for r in rows:
         lines.append(" | ".join(str(v) for v in (
             r["entity_type"], r["entity_id"], r["month"], r["days_recorded"],
             r["days_driving"], _hm(r["drive_min"]), _hm(r["work_min"]),
             _hm(r["rest_min"]), _hm(r["available_min"]), _hm(r["unknown_min"]),
-            r["distance_km"], r["infringements_561"], r["indeterminate_561"])))
+            r["distance_km"], r["infringements_561"], r["indeterminate_561"],
+            r["card_gaps_34"])))
     if not rows:
         lines.append("(no driver card or vehicle unit with a known identity)")
+    lines.append(f"34(3) info: {CARD_GAP_NOTE}")
     lines.append(f"{LABEL_561}: {_notes(week_timezone)[0][1]}")
     return lines
 
@@ -301,6 +323,8 @@ def _write_xlsx(rows: list[dict], path: str, week_timezone: str) -> None:
         if key in ("infringements_561", "indeterminate_561"):
             sheet.cell(row=1, column=column).comment = Comment(
                 f"{LABEL_561}: {_notes(week_timezone)[0][1]}", "DDD Tachograph Reader")
+        elif key == "card_gaps_34":
+            sheet.cell(row=1, column=column).comment = Comment(CARD_GAP_NOTE, "DDD Tachograph Reader")
     notes = book.create_sheet("Notes")
     for label, text in _notes(week_timezone):
         notes.append([spreadsheet_text(label), spreadsheet_text(text)])

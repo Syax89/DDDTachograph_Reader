@@ -178,6 +178,16 @@ rules (:data:`PLACE_RULES`) are decided by :mod:`core.analysis.daily_places`
 from the card's place records, not from the two readings above: an infringement
 only when the card proves the entry is missing, indeterminate otherwise.
 
+Time away from the vehicle
+--------------------------
+Art. 34(3) of the same Regulation is read by :mod:`core.analysis.card_gaps`: the
+card proves only a *gap*, the time between a withdrawal and the next insertion
+that no manual entry covers. That is a fact about the card, not a result: it is
+not a finding, is in no count of infringements or "to be checked" results and
+does not change the verdict. The report gives it apart, as ``card_gaps`` (see
+:func:`_card_gaps`): the number of such periods, and one ``{"kind": "gap", ...}``
+item for each. It is never read as rest or break.
+
 :data:`NOT_MODELLED` lists every provision left out.
 """
 
@@ -191,7 +201,7 @@ from math import prod
 from typing import Iterable, NamedTuple
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from core.analysis import daily_places
+from core.analysis import card_gaps, daily_places
 from core.utils.activity_stats import UNKNOWN_ACTIVITY, day_segments, parse_time, recorded_until_seconds
 
 REGULATION = "Regulation (EC) No 561/2006"
@@ -302,6 +312,11 @@ RULE_REST_COMPENSATION = "weekly_rest_compensation"
 #: Reg. (EU) No 165/2014 art. 34(7), judged by :mod:`core.analysis.daily_places`.
 RULE_PLACE_START = "place_start_country"
 RULE_PLACE_END = "place_end_country"
+#: Reg. (EU) No 165/2014 art. 34(3), read by :mod:`core.analysis.card_gaps`: given
+#: apart as ``report["card_gaps"]``, never as a rule or a finding.
+CARD_GAP_ARTICLE = "Art. 34(3) Reg. 165/2014"
+#: The ``kind`` of each item of ``report["card_gaps"]["items"]``.
+CARD_GAP_KIND = "gap"
 
 #: ``rule id -> (article, short title)``, in report order.
 RULES = {
@@ -380,6 +395,16 @@ NOT_MODELLED = (
     "not know which one a check uses: results near the start or end of a week "
     "may differ. The tachograph's own calculations use UTC weeks (Annex IC of "
     "Regulation (EU) 2016/799).",
+    "Art. 34(3) of Regulation (EU) No 165/2014, time away from the vehicle "
+    "entered by hand: the card proves only a gap, the time between a withdrawal "
+    "and the next insertion that no manual entry covers, and what the driver did "
+    "in it is not on the card. Such a gap is given apart, as information "
+    "(``card_gaps``): it is not a finding, it is in no count and does not change "
+    "the verdict, and it is never read as rest or break; no tolerance is applied. "
+    "The authorisation for a withdrawal (art. 34(1)) is not on the card; the "
+    "withdrawal itself is. Only a gap whose withdrawal and next insertion are both "
+    "on the card, and which does not reach into a stretch left out of the "
+    "analysis, is listed.",
     "Seriousness of infringements (Regulation (EU) 2016/403) and penalties: "
     "findings are not classified and no penalty is indicated.",
 )
@@ -419,6 +444,8 @@ class Timeline(NamedTuple):
     co_driver: tuple[tuple[int, int], ...] = ()
     #: Work and availability entered by hand (card out): crew status not recorded either way.
     manual: tuple[tuple[int, int], ...] = ()
+    #: ``(start_s, end_s, state)`` of the card over the whole timeline, the states of :mod:`core.analysis.card_gaps`.
+    card_states: tuple[tuple[int, int, str], ...] = ()
 
 
 class _Run(NamedTuple):
@@ -771,6 +798,7 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
     manual: list[tuple[int, int]] = []
     card_out: list[tuple[int, int]] = []
     long_gaps: list[tuple[int, int]] = []
+    states: list[tuple[int, int, str]] = []
     missing = 0
     previous_end = t0
     t1 = t0
@@ -781,6 +809,9 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
             missing += (base - previous_end) // _DAY
             segments.append((previous_end, base, UNKNOWN))
             card_out.append((previous_end, base))
+            # No record of a day after a withdrawal: the card stayed out, nothing entered.
+            after_out = states and states[-1][2] in (card_gaps.UNKNOWN, card_gaps.KNOWN)
+            states.append((previous_end, base, card_gaps.UNKNOWN if after_out else card_gaps.NO_DATA))
             if base - previous_end > LONG_GAP_DAYS * _DAY:
                 long_gaps.append((previous_end, base))
         # One driver, one timeline: the slot only says where the card sat.
@@ -802,6 +833,14 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
                 if kind in (WORK, AVAILABLE):
                     manual.append((base + start, base + end))
             segments.append((base + start, base + end, kind))
+            # Card out: ``c`` = 1 is a manual entry (KNOWN), ``c`` = 0 is UNKNOWN (Annex IC §2.1).
+            if start not in out_at:
+                state = card_gaps.NO_DATA                  # the 00:00 status the record lacks
+            elif out_at[start]:
+                state = card_gaps.KNOWN if crew_at.get(start) else card_gaps.UNKNOWN
+            else:
+                state = card_gaps.IN
+            states.append((base + start, base + end, state))
             # Without the card the crew bit says "entered by hand", not "two drivers".
             if kind != UNKNOWN and crew_at.get(start) and not out_at.get(start):
                 crew.append((base + start, base + end))
@@ -813,13 +852,15 @@ def build_timeline(days: Iterable, conditions=None, generation=None) -> Timeline
     segments = [(s, min(e, t1), k) for s, e, k in segments if s < t1]
     if t1 <= t0:
         return None
+    states = [(s, min(e, t1), k) for s, e, k in states if s < t1]
     out_of_scope, crossings = condition_intervals(conditions, t0, t1, generation, _merge_intervals(card_out))
     return Timeline(start=t0, end=t1, segments=tuple(_merge(segments)),
                     crew=tuple(_merge_intervals((s, min(e, t1)) for s, e in crew if s < t1)),
                     days=len(ordered), missing_days=missing,
                     out_of_scope=out_of_scope, crossings=crossings, long_gaps=tuple(long_gaps),
                     co_driver=tuple(_merge_intervals((s, min(e, t1)) for s, e in co_driver if s < t1)),
-                    manual=tuple(_merge_intervals((s, min(e, t1)) for s, e in manual if s < t1)))
+                    manual=tuple(_merge_intervals((s, min(e, t1)) for s, e in manual if s < t1)),
+                    card_states=card_gaps.merge(states))
 
 
 def _clip(items, lo, hi):
@@ -2733,6 +2774,43 @@ def _place_findings(timeline, downloads):
     return findings, judged
 
 
+#: What the report says about the periods of ``report["card_gaps"]``.
+CARD_GAP_NOTE = (
+    "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No "
+    "165/2014): data of the card, not an infringement. They are not counted among the "
+    "results and do not change the verdict; the card does not show what the driver did, "
+    "which is never read as rest or as a break.")
+
+
+def _card_gaps(timeline):
+    """The information of art. 34(3) Reg. 165/2014: ``report["card_gaps"]``.
+
+    Not findings: every item is a fact the card shows (``kind`` ``"gap"``).
+    ``count`` is the number of periods, ``examined`` the number of gaps looked at
+    (those with no manual entry left included), ``uncovered_min`` the total of
+    the minutes no manual entry covers.
+    """
+    gaps, examined = card_gaps.examine(timeline.card_states, timeline.long_gaps)
+    items = [{
+        "kind": CARD_GAP_KIND,
+        "article": CARD_GAP_ARTICLE,
+        "start": iso_utc(gap.start),
+        "end": iso_utc(gap.end),
+        "card_out_min": (gap.end - gap.start) // 60,
+        "uncovered_min": gap.unknown // 60,
+        "coverage": gap.coverage,
+    } for gap in gaps]
+    return {
+        "kind": CARD_GAP_KIND,
+        "article": CARD_GAP_ARTICLE,
+        "note": CARD_GAP_NOTE,
+        "examined": examined,
+        "count": len(items),
+        "uncovered_min": sum(item["uncovered_min"] for item in items),
+        "items": items,
+    }
+
+
 # ── Public API ───────────────────────────────────────────────────────────────
 def _report(status, message, **extra):
     report = {
@@ -2821,7 +2899,8 @@ def analyse_days(days, conditions=None, *, generation=None, transport=None, week
                 "out_of_scope_min": sum(e - s for s, e in _merge_intervals(
                     (s, e) for s, e, _ in timeline.out_of_scope)) // 60,
                 "crossings": len(timeline.crossings)},
-        transport=transport, summary=summary, findings=findings, week_timezone=zone.name)
+        transport=transport, summary=summary, findings=findings, card_gaps=_card_gaps(timeline),
+        week_timezone=zone.name)
 
 
 def analyse_result(result, *, transport=None, week_timezone="UTC") -> dict:
@@ -2880,6 +2959,13 @@ def format_report(report) -> list[str]:
         end = finding.get("local_end", finding["end"])
         lines.append(f"[{finding['status'].upper()}] {finding['article']} {start} -> {end}")
         lines.append(f"    {finding['explanation']}")
+    gaps = report.get("card_gaps") or {}
+    if gaps.get("count"):
+        lines += ["", f"[INFORMATION] {gaps['article']}: {gaps['count']} period(s) with the card out and "
+                      f"no manual entry, {format_minutes(gaps['uncovered_min'])} not entered, in total.",
+                  f"    {gaps['note']}"]
+        lines += [f"    {item['start']} -> {item['end']}: card out {format_minutes(item['card_out_min'])}, "
+                  f"{format_minutes(item['uncovered_min'])} not entered" for item in gaps["items"]]
     lines += ["", "Not modelled:"]
     lines += [f"  - {item}" for item in report["not_modelled"]]
     lines.append("=" * 60)

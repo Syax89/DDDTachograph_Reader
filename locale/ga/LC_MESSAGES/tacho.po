@@ -3231,3 +3231,21 @@ msgstr "tír ag deireadh an lae oibre"
 
 msgid "country at start of work day"
 msgstr "tír ag tús an lae oibre"
+
+msgid "Card out, time not entered."
+msgstr "Cárta bainte, am gan iontráil."
+
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Tréimhsí le cárta bainte agus gan iontráil láimhe (Airteagal 34(3) de Rialachán (AE) Uimh. 165/2014): {count}. Sonraí ón gcárta, ní sárú: ní chuirtear sna torthaí iad. Ní léiríonn an cárta cad a rinne an tiománaí; ní léitear é mar scíth ná mar sos."
+
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): bhí an cárta bainte ar feadh {total}, {entered} nach gclúdaítear le hiontráil láimhe."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Nuair a bhí an cárta lasmuigh den tachagraf agus nach gclúdaíonn iontráil láimhe an t-am sin, nó nach gclúdaíonn ach cuid de (Airteagal 34(3) de Rialachán (AE) Uimh. 165/2014, ón 2 Márta 2015), d'fhéadfadh iontráil a bheith dlite. Ní thaispeánann an clár an bhearna ach mar nóta, ní mar sárú choíche agus ní i measc na dtorthaí, mar nach léiríonn an cárta cad a rinne an tiománaí. Ní léann sé mar scíth ná mar sos í agus ní chuireann sé caoinfhulaingt ar bith i bhfeidhm. Léiríonn an cárta na baintí, ní an t-údarú orthu (Airteagal 34(1)); ní mheastar tiomáint gan cárta ná sonraí aonaid an ghluaisteáin."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Cárta bainte gan iontráil láimhe (Airteagal 34(3)): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Sonraí na cárta, ní sárú."

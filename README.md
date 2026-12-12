@@ -54,6 +54,8 @@
   shown as *To be checked*, never as an infringement
 - The country entered at the start and end of the daily working period (Reg. (EU)
   No 165/2014 art. 34(7)) is checked the same way
+- Time with the card out and no manual entry (art. 34(3)) is shown only as a
+  note (information), never as an infringement or among the results
 
 ### Export
 - PDF, Excel, CSV, JSON export

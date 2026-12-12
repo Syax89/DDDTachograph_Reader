@@ -136,9 +136,13 @@ def _reports():
 
 
 def _without_additions(report):
-    """The report as it was before ``reasons``; disclaimer and list are checked apart."""
+    """The report as it was before ``reasons``; disclaimer and list are checked apart.
+
+    ``card_gaps`` (art. 34(3), information given apart: tests/unit/test_card_gaps_34.py) is
+    left out too: everything else, counts and findings, is the golden file's, unchanged.
+    """
     report = json.loads(json.dumps(report))
-    for key in ("disclaimer", "not_modelled"):
+    for key in ("disclaimer", "not_modelled", "card_gaps"):
         report.pop(key, None)
     for finding in report.get("findings", []):
         finding.pop("reasons", None)

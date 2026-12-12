@@ -11,8 +11,8 @@ more (it showed P2-1/P2-2 on every screen until P-2b). One note per screen; it
 cannot be closed.
 
 The link opens :class:`NotAssessedWindow`: P2-5b, then what the 561 analysis
-does not assess (N1–N14 and the border crossings of art. 34(7)). Help ›
-Legal notice opens :class:`LegalNoticeWindow`.
+does not assess (N1–N14, the border crossings of art. 34(7) and the card-out
+gaps of art. 34(3)). Help › Legal notice opens :class:`LegalNoticeWindow`.
 Every text here was agreed with DDD Normativa (``testi-gui-P2-P5.md``,
 ``testi-avviso-legale.md``); a change of wording goes through them first.
 """
@@ -222,6 +222,15 @@ def not_assessed_items():
          _("When the card was not inserted, or days are missing, the program never "
            "assumes driving: those periods can only make a result “To be "
            "checked”.")),
+        (_("Card out, time not entered."),
+         _("When the card was out of the tachograph and a manual entry covers none or "
+           "only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from "
+           "2 March 2015), an entry may have been due. The program shows the gap only "
+           "as a note, never as an infringement and not among the results, because the "
+           "card does not show what the driver did. It does not read the gap as rest or "
+           "as a break, and applies no tolerance. The card shows the withdrawals but "
+           "not the authorisation for them (art. 34(1)); driving without a card and "
+           "vehicle-unit data are not assessed.")),
         (_("Vehicle-unit downloads."),
          _("They are not analysed: their data belong to a vehicle and its card "
            "slots, not to one driver.")),
@@ -406,6 +415,47 @@ class LegalNoticeWindow(_NoticeWindow):
             self.text.insert(tk.END, ("\n" if i else "") + paragraph, ("item",) if i else ())
         self.text.configure(state=tk.DISABLED)
         self._finish(parent)
+
+
+class CardGapsWindow(_NoticeWindow):
+    """The periods with the card out and no manual entry (art. 34(3)): the explanation, then one line each.
+
+    Opened from the note in the status bar. Information the card gives, not a
+    result: it is in no count. The list scrolls.
+    """
+
+    _open_window: "_NoticeWindow | None" = None
+
+    def __init__(self, parent, report):
+        super().__init__(parent, reg.card_gap_note_short(report) or "")
+        lines = reg.card_gap_lines(report)
+        self.list = self._text(min(len(lines) + 4, 18))
+        self.list.insert(tk.END, reg.card_gap_explanation(report) or "")
+        for line in lines:
+            self.list.insert(tk.END, "\n" + line, ("item",))
+        self.list.configure(state=tk.DISABLED)
+        # The explanation wraps, in some languages over many rows: size the box by the rows
+        # it really takes, so the first period is in view; a long list scrolls.
+        try:
+            self.update_idletasks()
+            rows = self.list.count("1.0", "end-1c", "displaylines")
+            rows = int(rows[0]) if rows else len(lines) + 1
+            self.list.configure(height=max(4, min(rows + 1, 18)))
+        except (tk.TclError, TypeError, ValueError):
+            pass
+        self._finish(parent)
+
+
+def show_card_gaps(parent, report):
+    """Open the one window of the card-out periods (lifting the open one)."""
+    existing = CardGapsWindow._open_window
+    if existing is not None:
+        try:
+            existing.destroy()
+        except tk.TclError:
+            pass
+        CardGapsWindow._open_window = None
+    return CardGapsWindow(parent, report)
 
 
 def show_not_assessed(parent):

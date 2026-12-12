@@ -3223,3 +3223,21 @@ msgstr "země na konci pracovního dne"
 
 msgid "country at start of work day"
 msgstr "země na začátku pracovního dne"
+
+msgid "Card out, time not entered."
+msgstr "Karta vyjmuta, doba nezapsána."
+
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Doby s vyjmutou kartou a bez ručního záznamu (čl. 34 odst. 3 nařízení (EU) č. 165/2014): {count}. Údaj z karty, nikoli porušení: nepočítají se mezi výsledky. Karta neukazuje, co řidič dělal; nečte se to jako odpočinek ani přestávka."
+
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): karta vyjmuta na {total}, {entered} nepokryto ručním záznamem."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Pokud byla karta mimo tachograf a ruční záznam tuto dobu nepokrývá nebo jen zčásti (čl. 34 odst. 3 nařízení (EU) č. 165/2014, od 2. března 2015), mohl být záznam požadován. Program ukáže mezeru jen jako poznámku, nikdy jako porušení a ne mezi výsledky, protože karta neukazuje, co řidič dělal. Nečte ji jako odpočinek ani přestávku a nepoužívá žádnou toleranci. Karta ukazuje vyjmutí, ne jeho povolení (čl. 34 odst. 1); jízda bez karty a data z jednotky ve vozidle se nehodnotí."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Karta vyjmuta bez ručního zadání (čl. 34 odst. 3): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Údaj z karty, nikoli porušení."

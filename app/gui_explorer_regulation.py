@@ -14,8 +14,10 @@ builds the widgets. ``TachoExplorer`` inherits it from :class:`RegulationMixin`.
 
 from app import gui_regulation as reg
 from app import i18n
-from app.gui_notice import DAILY_ACTIVITIES, note_shown
+from app.gui_notice import DAILY_ACTIVITIES, note_shown, show_card_gaps
 from app.gui_base import (
+    ACCENT,
+    ACTIVE_BG,
     BORDER,
     DANGER,
     FONT_BODY,
@@ -219,7 +221,7 @@ class RegulationMixin:
         menu.pack(side=tk.LEFT, padx=(6, 0))
         self._week_menu = menu
         error = tk.Label(self.table, text="", bg=SURFACE, fg=DANGER, font=FONT_SMALL,
-                         justify=tk.LEFT, anchor="w", wraplength=_px(640))
+                         justify=tk.LEFT, anchor="w", wraplength=_px(400))
         self._zone_error_label = error
         problem = self.__dict__.get("_week_zone_problem")
         if problem:
@@ -290,6 +292,94 @@ class RegulationMixin:
         where = {"after": frame} if frame is not None else {"before": self.table.tv.master}
         label.pack(fill=tk.X, padx=8, pady=(0, 4), **where)
         self._not_analysed_label = label
+
+    def _show_card_gaps(self, report):
+        """One line in the status bar for the periods with the card out and no manual entry.
+
+        Information the card gives (art. 34(3)), not a result: it is in no
+        count and no panel. The line takes no room from the table: it sits at
+        the right end of the status bar and says the longest of three forms
+        that fits beside the rest of the bar (the whole note, its first
+        sentence, or a sign, the article and the count; the whole note is then
+        its tip). The packer serves it first, so it is never cut: when the bar
+        is too narrow the status text gives way first, then the integrity
+        link. A click, Return or space opens the periods in a window.
+        """
+        full = reg.card_gap_note(report)
+        short = reg.card_gap_note_short(report)
+        compact = reg.card_gap_note_compact(report)
+        if full is None or short is None or compact is None:
+            return
+        bar = self.integrity_banner.master
+        font = FONT_SMALL + ("underline",)
+        label = ttk.Label(bar, text=full, font=font, foreground=ACCENT, cursor="hand2",
+                          padding=(6, 2), takefocus=True)
+        # Packing order is who gets room first: the note, the integrity link,
+        # the status text. _cleanup_regulation_view gives the status its place back.
+        label.pack(side=tk.RIGHT, before=self.status)
+        self.status.pack_configure(after=self.integrity_banner)
+
+        def fit(_event=None):
+            if not label.winfo_exists():
+                return
+            others = sum(child.winfo_reqwidth() for child in bar.pack_slaves()
+                         if child is not label)
+            room = bar.winfo_width() - others - _px(16)
+            for text in (full, short, compact):
+                label.configure(text=text)
+                if label.winfo_reqwidth() <= room:     # the font's own width
+                    break
+
+        # The whole note as a tip, on hover and on keyboard focus: the short forms
+        # leave words out, so what they stand for is read here, in the current
+        # language. Above the label (it is at the bottom edge), kept inside the window.
+        tip = tk.Label(self, text=full, bg=TOOLTIP_BG, fg=TOOLTIP_FG, font=FONT_SMALL,
+                       justify=tk.LEFT, relief=tk.FLAT, highlightthickness=1,
+                       highlightbackground=TOOLTIP_BORDER, padx=6, pady=3,
+                       wraplength=_px(420))
+
+        def show_tip(_event=None):
+            if not label.winfo_exists() or str(label.cget("text")) == full:
+                return              # the whole note is already on screen
+            tip.update_idletasks()
+            # Above the label, from its left edge, pulled back inside the window.
+            x = label.winfo_rootx() - self.winfo_rootx()
+            x = max(0, min(x, self.winfo_width() - tip.winfo_reqwidth()))
+            y = label.winfo_rooty() - self.winfo_rooty() - tip.winfo_reqheight() - _px(4)
+            tip.place(x=x, y=max(0, y))
+            tip.lift()
+
+        def hide_tip(_event=None):
+            try:
+                if self.focus_get() is not label:
+                    tip.place_forget()
+            except (tk.TclError, KeyError):
+                tip.place_forget()
+
+        def open_periods(_event=None):
+            tip.place_forget()
+            show_card_gaps(self, report)
+            return "break"
+
+        label.bind("<Button-1>", open_periods)
+        for sequence in ("<Return>", "<KP_Enter>", "<space>"):
+            label.bind(sequence, open_periods)
+        label.bind("<FocusIn>", lambda _e: (label.configure(background=ACTIVE_BG), show_tip()))
+        label.bind("<FocusOut>", lambda _e: (label.configure(background=SURFACE), tip.place_forget()))
+        label.bind("<Enter>", show_tip, add="+")
+        label.bind("<Leave>", hide_tip, add="+")
+        label.bind("<Escape>", lambda _e: tip.place_forget(), add="+")
+        label.bind("<Destroy>", lambda e: tip.destroy() if e.widget is label else None, add="+")
+        if not self.__dict__.get("_card_gaps_bound"):
+            # Once for the window: the handler follows whichever line is current.
+            bar.bind("<Configure>", lambda e: (self.__dict__.get("_card_gaps_fit") or (lambda: None))(),
+                     add="+")
+            self._card_gaps_bound = True
+        self._card_gaps_label = label
+        self._card_gaps_tip = tip
+        self._card_gaps_fit = fit
+        self._card_gaps_open = open_periods
+        self.after_idle(fit)
 
     def _build_regulation_panel(self):
         """The explanation panel under the table (read-only, focusable text)."""
@@ -398,6 +488,7 @@ class RegulationMixin:
         self._regulation_rows = rows
         self._build_transport_menu()
         self._show_not_analysed(self._regulation_report(self._dashboard_data))
+        self._show_card_gaps(self._regulation_report(self._dashboard_data))
         if first:
             self._build_regulation_panel()
             self._show_regulation_panel(first)
@@ -410,8 +501,13 @@ class RegulationMixin:
 
     def _cleanup_regulation_view(self):
         """Drop the 561 widgets with the dashboard they belong to."""
+        if self.__dict__.get("_card_gaps_label") is not None:
+            try:        # the status bar as it was: status text before the link
+                self.status.pack_configure(before=self.integrity_banner)
+            except tk.TclError:
+                pass
         for name in ("_transport_tip", "_week_tip", "_zone_error_label", "_transport_frame",
-                     "_not_analysed_label", "_regulation_frame"):
+                     "_not_analysed_label", "_card_gaps_label", "_card_gaps_tip", "_regulation_frame"):
             widget = self.__dict__.get(name)
             if widget is not None:
                 try:
@@ -419,6 +515,7 @@ class RegulationMixin:
                 except tk.TclError:
                     pass
             setattr(self, name, None)
+        self._card_gaps_fit = None
         bind_id = self.__dict__.get("_regulation_select_bind")
         if bind_id is not None:
             try:

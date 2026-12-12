@@ -3219,3 +3219,21 @@ msgstr "país no fim da jornada"
 
 msgid "country at start of work day"
 msgstr "país no início da jornada"
+
+msgid "Card out, time not entered."
+msgstr "Cartão retirado, tempo não introduzido."
+
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
+msgstr "Períodos com o cartão retirado e sem entrada manual (art. 34.º, n.º 3, Regulamento (UE) n.º 165/2014): {count}. Dado do cartão, não uma infração: não são contados entre os resultados. O cartão não mostra o que o condutor fez; não é lido como descanso nem como pausa."
+
+msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
+msgstr "{start} → {end} (UTC): cartão retirado durante {total}, {entered} não cobertos por uma entrada manual."
+
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Quando o cartão estava fora do tacógrafo e uma entrada manual não cobre esse tempo, ou cobre-o só em parte (art. 34.º, n.º 3, Regulamento (UE) n.º 165/2014, desde 2 de março de 2015), podia ser devida uma entrada. O programa mostra a lacuna apenas como nota, nunca como infração nem entre os resultados, porque o cartão não mostra o que o condutor fez. Não a lê como descanso nem como pausa e não aplica nenhuma tolerância. O cartão mostra as retiradas, não a sua autorização (art. 34.º, n.º 1); a condução sem cartão e os dados da unidade do veículo não são avaliados."
+
+msgid "Card out, no manual entry (art. 34(3)): {count}."
+msgstr "Cartão retirado sem introdução manual (art. 34.º, n.º 3): {count}."
+
+msgid "Data of the card, not an infringement."
+msgstr "Dado do cartão, não uma infração."

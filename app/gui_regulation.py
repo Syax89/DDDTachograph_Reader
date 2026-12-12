@@ -170,6 +170,73 @@ def not_analysed(report):
     return lines
 
 
+def _gap_count(report):
+    gaps = (report or {}).get("card_gaps") if is_analysed(report) else None
+    return (gaps or {}).get("count") or 0
+
+
+def card_gap_note_short(report):
+    """The first part of the note on the card-out periods: the count, or ``None`` without periods (art. 34(3))."""
+    count = _gap_count(report)
+    if count <= 0:
+        return None
+    return _("Card out, no manual entry (art. 34(3)): {count}.").format(count=count)
+
+
+def card_gap_note_compact(report):
+    """The smallest form of the note (an information sign, the article and the count, no words), or ``None`` without periods.
+
+    For a status bar with no room for a sentence: the number is the article's
+    own and the count is a number, so it needs no translation. The whole note
+    is its tip (hover and keyboard focus) and the window it opens says the rest.
+    """
+    count = _gap_count(report)
+    if count <= 0:
+        return None
+    return f"\u24d8 34(3): {count}"
+
+
+def card_gap_note(report):
+    """The whole one-line note on the periods with the card out and no manual entry, or ``None``.
+
+    They are information the card gives, not results: the second sentence says
+    it, in the chosen language. ``None`` when the card has no such period.
+    """
+    short = card_gap_note_short(report)
+    if short is None:
+        return None
+    return short + " " + _("Data of the card, not an infringement.")
+
+
+def card_gap_explanation(report):
+    """The full sentence that heads the list of the periods, or ``None`` without periods."""
+    count = _gap_count(report)
+    if count <= 0:
+        return None
+    return _("Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) "
+             "No 165/2014): {count}. Data of the card, not an infringement: they are not "
+             "counted among the results. The card does not show what the driver did; it is "
+             "not read as rest or as a break.").format(count=count)
+
+
+def card_gap_lines(report):
+    """The detail of :func:`card_gap_note`, one line for each period (UTC), in time order."""
+    if not is_analysed(report):
+        return []
+    lines = []
+    for item in (report.get("card_gaps") or {}).get("items") or []:
+        if not isinstance(item, dict):
+            continue
+        start, end = _when(item.get("start")), _when(item.get("end"))
+        if start is None or end is None:
+            continue
+        lines.append(_("{start} → {end} (UTC): card out for {total}, {entered} not covered by a "
+                       "manual entry.").format(
+            start=start.strftime("%d/%m/%Y %H:%M"), end=end.strftime("%d/%m/%Y %H:%M"),
+            total=duration(item.get("card_out_min")), entered=duration(item.get("uncovered_min"))))
+    return lines
+
+
 # ── Where a result goes ──────────────────────────────────────────────────────
 def _when(text):
     """``'YYYY-MM-DDTHH:MMZ'`` → aware datetime, or ``None``."""
