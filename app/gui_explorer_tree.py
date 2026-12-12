@@ -907,6 +907,7 @@ class TreeMixin:
             else:
                 label, cols, rows, meta = payload[:4]
                 self._show_table(label, cols, rows, meta)
+                self._show_working_time_section(sel[0])
         else:
             children = self.tree.get_children(sel[0])
             rows = [[self.tree.item(c, "text")] for c in children]

@@ -260,7 +260,7 @@ class AnalysisNote(tk.Frame):
     9 pt, the type of the KPI captions, which follows the system's scale;
     secondary text and the accent on the window's surface (*background*), all
     above 4.5:1. The sentence wraps to the width it is given, so it is never
-    cut. The link is a keyboard control (Tab, Enter, keypad Enter, Space) and
+    cut; a view short of room can put the link under it (:meth:`set_stacked`). The link is a keyboard control (Tab, Enter, keypad Enter, Space) and
     calls *on_link*; its text is its name. The note has no close button: it
     belongs to the results.
     """
@@ -268,6 +268,7 @@ class AnalysisNote(tk.Frame):
     def __init__(self, parent, text, on_link, background=SURFACE):
         super().__init__(parent, background=background)
         self._on_link = on_link
+        self.stacked = False
         self.text = tk.Label(self, text=text, font=FONT_SMALL, foreground=TEXT_SECONDARY,
                              background=background, justify=tk.LEFT, anchor=tk.W)
         self.text.pack(side=tk.LEFT, anchor=tk.W)
@@ -286,10 +287,39 @@ class AnalysisNote(tk.Frame):
         self._on_link()
         return "break"
 
+    def _beside(self, width):
+        """The width the link leaves free for the sentence."""
+        free = width - self.link.winfo_reqwidth() - _px(6) - 2 * FOCUS_RING
+        return max(_px(120), free)
+
     def _rewrap(self, event):
-        """Wrap the sentence in the width the link leaves free."""
-        free = event.width - self.link.winfo_reqwidth() - _px(6) - 2 * FOCUS_RING
-        self.text.configure(wraplength=max(_px(120), free))
+        """Wrap the sentence in the width it has."""
+        self.text.configure(
+            wraplength=event.width if self.stacked else self._beside(event.width))
+
+    def heights(self, width):
+        """Height at *width* with the link beside the sentence, and under it."""
+        probe = tk.Label(self, text=self.text.cget("text"), font=self.text.cget("font"),
+                         justify=tk.LEFT, wraplength=self._beside(width))
+        probe.update_idletasks()
+        beside = max(probe.winfo_reqheight(), self.link.winfo_reqheight())
+        probe.configure(wraplength=width)
+        probe.update_idletasks()
+        under = probe.winfo_reqheight() + self.link.winfo_reqheight()
+        probe.destroy()
+        return beside, under
+
+    def set_stacked(self, stacked):
+        """Put the link under the sentence, or back beside it."""
+        if stacked == self.stacked:
+            return
+        self.stacked = stacked
+        side = tk.TOP if stacked else tk.LEFT
+        self.text.pack_configure(side=side)
+        self.link.pack_configure(side=side, padx=0 if stacked else (_px(6), 0))
+        width = self.winfo_width()
+        if width > 1:
+            self.text.configure(wraplength=width if stacked else self._beside(width))
 
 
 class _NoticeWindow(tk.Toplevel):

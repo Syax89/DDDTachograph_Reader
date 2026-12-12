@@ -32,6 +32,11 @@ def section_title():
     return _("Working time (Dir. 2002/15/EC)")
 
 
+def section_short_title():
+    """The title over the table when the whole one does not fit."""
+    return _("Working time")
+
+
 def weeks_title():
     return _("Weekly working time")
 
