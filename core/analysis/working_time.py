@@ -135,7 +135,8 @@ NOT_ASSESSED = (
 FIXED_NOTES = (
     ("marked_activities", "Working time is driving and other work as marked on the card."),
     ("utc", "Weeks, days and night hours are in UTC, the time the tachograph records, not local time. "
-            "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."),
+            "The night is set by the local clock; the times here are in UTC and differ from local "
+            "time by up to 3 hours."),
     ("reference_period", "The 4-month period is the program's reading: the texts fix it for the 60-hour "
                          "case; a collective agreement may use up to 6 months."),
     ("other_employers", "Work for other employers is not on the card (art. 4(b) counts it): "

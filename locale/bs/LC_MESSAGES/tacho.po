@@ -3344,8 +3344,8 @@ msgstr "Kolektivni ugovori ili državni propisi mogu odstupiti od sedmičnih i n
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Period od 4 mjeseca je tumačenje programa: tekstovi ga određuju za slučaj od 60 sati; kolektivni ugovor može koristiti do 6 mjeseci."
 
-msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
-msgstr "Noć se određuje po lokalnom vremenu; brojanja su u UTC i mogu se razlikovati za 1–3 sata."
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Noć se određuje po lokalnom vremenu; vremena su ovdje u UTC i razlikuju se od lokalnog vremena do 3 sata."
 
 msgid "Availability in the period, not counted: {time}."
 msgstr "Raspoloživost u periodu, nije računata: {time}."

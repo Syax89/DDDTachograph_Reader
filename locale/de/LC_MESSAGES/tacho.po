@@ -3340,8 +3340,8 @@ msgstr "Tarifverträge oder nationales Recht können von den Wochen- und Nachtgr
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Der 4-Monats-Zeitraum ist die Auslegung des Programms: Die Texte legen ihn für den 60-Stunden-Fall fest; ein Tarifvertrag kann bis zu 6 Monate verwenden."
 
-msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
-msgstr "Die Nacht richtet sich nach der Ortszeit; die Zählungen sind in UTC und können um 1–3 Stunden abweichen."
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Die Nacht richtet sich nach der Ortszeit; die Zeiten hier sind in UTC und weichen um bis zu 3 Stunden von der Ortszeit ab."
 
 msgid "Availability in the period, not counted: {time}."
 msgstr "Bereitschaft im Zeitraum, nicht gezählt: {time}."

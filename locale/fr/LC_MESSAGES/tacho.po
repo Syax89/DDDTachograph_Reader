@@ -3340,8 +3340,8 @@ msgstr "Des conventions collectives ou le droit national peuvent déroger aux li
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "La période de 4 mois est la lecture du programme : les textes la fixent pour le cas des 60 heures ; une convention collective peut retenir jusqu'à 6 mois."
 
-msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
-msgstr "La nuit est fixée à l'heure locale ; les décomptes sont en UTC et peuvent différer de 1 à 3 heures."
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "La nuit est fixée à l'heure locale ; les heures indiquées ici sont en UTC et diffèrent de l'heure locale de 3 heures au maximum."
 
 msgid "Availability in the period, not counted: {time}."
 msgstr "Disponibilité sur la période, non comptée : {time}."

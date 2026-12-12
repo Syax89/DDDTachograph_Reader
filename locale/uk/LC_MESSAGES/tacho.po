@@ -3344,8 +3344,8 @@ msgstr "Колективні договори або національне пр
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Період у 4 місяці — це прочитання програми: тексти встановлюють його для випадку 60 годин; колективний договір може використовувати до 6 місяців."
 
-msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
-msgstr "Ніч визначається за місцевим часом; підрахунки ведуться в UTC і можуть відрізнятися на 1–3 години."
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Ніч визначається за місцевим часом; час тут подано в UTC, і він відрізняється від місцевого не більш ніж на 3 години."
 
 msgid "Availability in the period, not counted: {time}."
 msgstr "Час готовності за період, не враховано: {time}."

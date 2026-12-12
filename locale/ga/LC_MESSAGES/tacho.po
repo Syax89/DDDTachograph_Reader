@@ -3352,8 +3352,8 @@ msgstr "Féadfaidh comhaontuithe comhchoiteanna nó an dlí náisiúnta maolú a
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Is é léamh an chláir an tréimhse 4 mhí: leagann na téacsanna síos í don chás 60 uair; féadfaidh comhaontú comhchoiteann suas le 6 mhí a úsáid."
 
-msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
-msgstr "Socraítear an oíche de réir an ama áitiúil; in UTC atá na comhairimh agus d'fhéadfadh difríocht 1–3 uair a bheith ann."
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Socraítear an oíche de réir an ama áitiúil; in UTC atá na hamanna anseo agus bíonn suas le 3 uair an chloig de dhifríocht idir iad agus an t-am áitiúil."
 
 msgid "Availability in the period, not counted: {time}."
 msgstr "Am ar fáil sa tréimhse, gan chomhaireamh: {time}."

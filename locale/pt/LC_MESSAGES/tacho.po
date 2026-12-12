@@ -3340,8 +3340,8 @@ msgstr "Convenções coletivas ou a lei nacional podem derrogar os limites seman
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "O período de 4 meses é a leitura do programa: os textos fixam-no para o caso das 60 horas; uma convenção coletiva pode usar até 6 meses."
 
-msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
-msgstr "A noite é fixada pela hora local; as contagens estão em UTC e podem diferir 1–3 horas."
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "A noite é fixada pela hora local; as horas aqui apresentadas estão em UTC e diferem da hora local até 3 horas."
 
 msgid "Availability in the period, not counted: {time}."
 msgstr "Disponibilidade no período, não contada: {time}."

@@ -3340,8 +3340,8 @@ msgstr "Toplu iş sözleşmeleri veya ulusal hukuk haftalık ve gece sınırlar�
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "4 aylık dönem programın yorumudur: metinler bunu 60 saatlik durum için belirler; toplu iş sözleşmesi 6 aya kadar kullanabilir."
 
-msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
-msgstr "Gece yerel saate göre belirlenir; sayımlar UTC'dir ve 1–3 saat farklı olabilir."
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Gece yerel saate göre belirlenir; buradaki saatler UTC'dir ve yerel saatten en fazla 3 saat farklıdır."
 
 msgid "Availability in the period, not counted: {time}."
 msgstr "Dönemdeki müsaitlik, sayılmadı: {time}."

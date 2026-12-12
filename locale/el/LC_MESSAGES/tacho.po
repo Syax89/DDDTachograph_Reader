@@ -3340,8 +3340,8 @@ msgstr "Συλλογικές συμβάσεις ή το εθνικό δίκαι�
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Η περίοδος των 4 μηνών είναι ανάγνωση του προγράμματος: τα κείμενα την ορίζουν για την περίπτωση των 60 ωρών· συλλογική σύμβαση μπορεί να χρησιμοποιεί έως 6 μήνες."
 
-msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
-msgstr "Η νύχτα ορίζεται με την τοπική ώρα· οι μετρήσεις είναι σε UTC και μπορεί να διαφέρουν κατά 1–3 ώρες."
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Η νύχτα ορίζεται με την τοπική ώρα· οι ώρες εδώ είναι σε UTC και διαφέρουν από την τοπική ώρα έως και 3 ώρες."
 
 msgid "Availability in the period, not counted: {time}."
 msgstr "Διαθεσιμότητα στην περίοδο, δεν μετρήθηκε: {time}."

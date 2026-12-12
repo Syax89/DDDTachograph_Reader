@@ -3340,8 +3340,8 @@ msgstr "Cao's of nationaal recht kunnen afwijken van de week- en nachtgrenzen, n
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "De periode van 4 maanden is de lezing van het programma: de teksten leggen die vast voor het geval van 60 uur; een cao kan tot 6 maanden gebruiken."
 
-msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
-msgstr "De nacht wordt in lokale tijd bepaald; de tellingen zijn in UTC en kunnen 1–3 uur afwijken."
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "De nacht wordt in lokale tijd bepaald; de tijden hier zijn in UTC en wijken tot 3 uur af van de lokale tijd."
 
 msgid "Availability in the period, not counted: {time}."
 msgstr "Beschikbaarheid in de periode, niet meegeteld: {time}."

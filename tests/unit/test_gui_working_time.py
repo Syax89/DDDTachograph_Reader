@@ -82,7 +82,7 @@ def test_the_text_gives_the_national_reservation_and_the_reading_of_the_four_mon
     text = "\n".join(view.about(view.analyse(_data())))
     assert "unless national law or a collective agreement says otherwise" in text
     assert "The 4-month period is the program's reading" in text
-    assert "the counts are in UTC and may differ by 1-3 hours" in text
+    assert "the times here are in UTC and differ from local time by up to 3 hours" in text
 
 
 def test_every_catalog_translates_the_section():

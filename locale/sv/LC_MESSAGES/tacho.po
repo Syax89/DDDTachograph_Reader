@@ -3340,8 +3340,8 @@ msgstr "Kollektivavtal eller nationell rätt kan göra undantag från vecko- och
 msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
 msgstr "Perioden på 4 månader är programmets tolkning: texterna fastställer den för 60-timmarsfallet; ett kollektivavtal kan använda upp till 6 månader."
 
-msgid "The night is set by the local clock; the counts are in UTC and may differ by 1-3 hours."
-msgstr "Natten bestäms efter lokal tid; räkningarna är i UTC och kan skilja sig med 1–3 timmar."
+msgid "The night is set by the local clock; the times here are in UTC and differ from local time by up to 3 hours."
+msgstr "Natten bestäms efter lokal tid; tiderna här är i UTC och skiljer sig med upp till 3 timmar från lokal tid."
 
 msgid "Availability in the period, not counted: {time}."
 msgstr "Tillgänglighet under perioden, inte räknad: {time}."
