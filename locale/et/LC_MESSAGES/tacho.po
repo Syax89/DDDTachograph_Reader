@@ -3268,17 +3268,17 @@ msgstr "60 töötundi nädalas"
 msgid "Average of 48 hours a week over 4 months"
 msgstr "Keskmiselt 48 tundi nädalas 4 kuu jooksul"
 
-msgid "Art. 5(1)"
-msgstr "art 5 lg 1"
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Dir 2002/15 art 5 lg 1"
 
-msgid "Art. 5(1)-(2)"
-msgstr "art 5 lg 1-2"
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Dir 2002/15 art 5 lg 1-2"
 
-msgid "Art. 7(1)"
-msgstr "art 7 lg 1"
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Dir 2002/15 art 7 lg 1"
 
-msgid "Art. 4"
-msgstr "art 4"
+msgid "Dir. 2002/15 art. 4"
+msgstr "Dir 2002/15 art 4"
 
 msgid "{time} of work with no break of at least 15 minutes."
 msgstr "{time} tööd ilma vähemalt 15-minutilise pausita."
@@ -3289,11 +3289,11 @@ msgstr "{time} tööd ilma registreeritud pausita."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} tööd tööpäeval ja {taken} pausi (vaja {needed})."
 
-msgid "{time} of work within 24 hours that include night work."
-msgstr "{time} tööd 24 tunni jooksul, mis sisaldavad öötööd."
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} tööd 24 tunni jooksul, mis sisaldavad tööd kell 03:00–04:00 UTC; see võib olla öötöö (riigisisene öö määratakse kohaliku aja järgi)."
 
-msgid "{time} of work in the week (limit 60 hours)."
-msgstr "{time} tööd nädalas (piir 60 tundi)."
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} tööd nädalas (absoluutne piir 60 tundi, lubatud ainult siis, kui 4 kuu keskmine jääb 48 tunni piiresse)."
 
 msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
 msgstr "Keskmiselt {time} tööd nädalas nende 4 kuu andmetega nädalatel (andmeteta: {missing}): 48 tunni piiri ei saa hinnata."
@@ -3301,8 +3301,8 @@ msgstr "Keskmiselt {time} tööd nädalas nende 4 kuu andmetega nädalatel (andm
 msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
 msgstr "Keskmiselt {time} tööd nädalas 4 kuu jooksul (piir 48 tundi)."
 
-msgid "Time recorded as availability is not a break; it may have been one marked as availability."
-msgstr "Valmisolekuna registreeritud aeg ei ole paus; see võis olla valmisolekuks märgitud paus."
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Valmisolekuks märgitud aega ei loeta pausiks, kuid paus võis olla nii märgitud."
 
 msgid "Unrecorded time may hide a break or rest."
 msgstr "Registreerimata aeg võib varjata pausi või puhkust."
@@ -3313,8 +3313,8 @@ msgstr "Andmed algavad või lõpevad selle tööpäeva sees."
 msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
 msgstr "Üldreegel: kollektiivlepingud või riigisisene õigus võivad teha erandi (art 8 lg 1) ja programm ei tea, millised kehtivad."
 
-msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
-msgstr "Kollektiivleping võib kehtestada muud piirid; ka 60 tundi on lubatud ainult siis, kui 4 kuu keskmine jääb 48 tunni piiresse."
+msgid "A collective agreement may set other limits."
+msgstr "Kollektiivleping võib kehtestada muud piirid."
 
 msgid "Some weeks of the period have no data."
 msgstr "Mõne perioodi nädala kohta andmed puuduvad."
@@ -3322,14 +3322,14 @@ msgstr "Mõne perioodi nädala kohta andmed puuduvad."
 msgid "Over 10 hours across two working days ({count})"
 msgstr "Üle 10 tunni kahe tööpäeva peale kokku ({count})"
 
-msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Ajavahemikud, kus öötöö korral on 24 tunni jooksul üle 10 töötunni ainult siis, kui kaks tööpäeva kokku arvestada: {count}. Direktiiv piirab päevast tööaega igas 24-tunnises ajavahemikus, seega on see tõlgendus ebakindel: neid tulemuste hulgas ei ole."
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Ajavahemikud, kus kella 03:00–04:00 UTC töö korral (võimalik öötöö) on 24 tunni jooksul üle 10 töötunni ainult siis, kui kaks tööpäeva kokku arvestada: {count}. Direktiiv piirab päevast tööaega igas 24-tunnises ajavahemikus, seega on see tõlgendus ebakindel: neid tulemuste hulgas ei ole."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Ajavahemikud on loetletud puus selle jaotise all."
 
-msgid "Working time is driving and other work as marked on the card. Availability is not counted."
-msgstr "Tööaeg on sõit ja muu töö, nagu kaardil märgitud. Valmisolekuaega ei arvestata."
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Tööaeg on sõit ja muu töö, nagu kaardil märgitud. Direktiivi järgi ei ole valmisolekuaeg tööaeg, kui riigisisene õigus või kollektiivleping ei sätesta teisiti; programm seda ei arvesta."
 
 msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
 msgstr "Teistele tööandjatele tehtud töö ei ole kaardil ja kaart ei näita, kas omanik on füüsilisest isikust ettevõtja."
@@ -3337,14 +3337,17 @@ msgstr "Teistele tööandjatele tehtud töö ei ole kaardil ja kaart ei näita, 
 msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
 msgstr "Kollektiivlepingud või riigisisene õigus võivad teha erandi nädala- ja öötöö piiridest, mitte pausidest."
 
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "4-kuuline ajavahemik on programmi tõlgendus: tekstid määravad selle 60 tunni juhtumiks; kollektiivleping võib kasutada kuni 6 kuud."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Valmisolek perioodil, arvestamata: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Registreerimata aeg tööpäevade sees: {time}. Pause või puhkust võib puudu olla."
 
-msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Tööpäevad tööga 00:00–07:00, kuid mitte 03:00–04:00, võimalik öötöö, hindamata: {count}."
+msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Tööpäevad tööga 00:00–07:00 UTC, kuid mitte 03:00–04:00, võimalik öötöö, hindamata: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Rikkumised: {infringements} · Kontrollida: {indeterminate}"

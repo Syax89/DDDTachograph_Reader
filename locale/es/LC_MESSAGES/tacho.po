@@ -3268,17 +3268,17 @@ msgstr "60 horas de trabajo en una semana"
 msgid "Average of 48 hours a week over 4 months"
 msgstr "Media de 48 horas semanales en 4 meses"
 
-msgid "Art. 5(1)"
-msgstr "art. 5, apdo. 1"
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Dir. 2002/15 art. 5, apdo. 1"
 
-msgid "Art. 5(1)-(2)"
-msgstr "art. 5, apdo. 1-2"
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Dir. 2002/15 art. 5, apdo. 1-2"
 
-msgid "Art. 7(1)"
-msgstr "art. 7, apdo. 1"
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Dir. 2002/15 art. 7, apdo. 1"
 
-msgid "Art. 4"
-msgstr "art. 4"
+msgid "Dir. 2002/15 art. 4"
+msgstr "Dir. 2002/15 art. 4"
 
 msgid "{time} of work with no break of at least 15 minutes."
 msgstr "{time} de trabajo sin una pausa de al menos 15 minutos."
@@ -3289,11 +3289,11 @@ msgstr "{time} de trabajo sin pausa registrada."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} de trabajo en la jornada con {taken} de pausa (se necesitan {needed})."
 
-msgid "{time} of work within 24 hours that include night work."
-msgstr "{time} de trabajo en 24 horas que incluyen trabajo nocturno."
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} de trabajo en 24 horas que incluyen trabajo entre las 03:00 y las 04:00 UTC, que puede ser trabajo nocturno (la noche nacional se fija por la hora local)."
 
-msgid "{time} of work in the week (limit 60 hours)."
-msgstr "{time} de trabajo en la semana (límite 60 horas)."
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} de trabajo en la semana (límite absoluto de 60 horas, admitido solo si la media de 4 meses no supera las 48 horas)."
 
 msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
 msgstr "Media de {time} de trabajo por semana en las semanas con datos de estos 4 meses ({missing} sin datos): no se puede juzgar el límite de 48 horas."
@@ -3301,8 +3301,8 @@ msgstr "Media de {time} de trabajo por semana en las semanas con datos de estos 
 msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
 msgstr "Media de {time} de trabajo por semana en los 4 meses (límite 48 horas)."
 
-msgid "Time recorded as availability is not a break; it may have been one marked as availability."
-msgstr "El tiempo registrado como disponibilidad no es una pausa; pudo ser una pausa marcada como disponibilidad."
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "El tiempo marcado como disponibilidad no cuenta como pausa, pero una pausa pudo marcarse así."
 
 msgid "Unrecorded time may hide a break or rest."
 msgstr "El tiempo no registrado puede ocultar una pausa o un descanso."
@@ -3313,8 +3313,8 @@ msgstr "Los datos empiezan o terminan dentro de esta jornada."
 msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
 msgstr "Regla general: los convenios colectivos o la legislación nacional pueden establecer excepciones (art. 8, apdo. 1), y el programa no sabe cuáles se aplican."
 
-msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
-msgstr "Un convenio colectivo puede fijar otros límites; incluso las 60 horas solo se admiten si la media de 4 meses no supera las 48 horas."
+msgid "A collective agreement may set other limits."
+msgstr "Un convenio colectivo puede fijar otros límites."
 
 msgid "Some weeks of the period have no data."
 msgstr "Algunas semanas del periodo no tienen datos."
@@ -3322,14 +3322,14 @@ msgstr "Algunas semanas del periodo no tienen datos."
 msgid "Over 10 hours across two working days ({count})"
 msgstr "Más de 10 horas entre dos jornadas ({count})"
 
-msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Períodos con más de 10 horas de trabajo en 24 con trabajo nocturno solo cuando se cuentan juntas dos jornadas: {count}. La Directiva limita el tiempo de trabajo diario en cada período de 24 horas, por lo que esta lectura es incierta: no figuran entre los resultados."
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Períodos con más de 10 horas de trabajo en 24 con trabajo entre las 03:00 y las 04:00 UTC (posible trabajo nocturno) solo cuando se cuentan juntas dos jornadas: {count}. La Directiva limita el tiempo de trabajo diario en cada período de 24 horas, por lo que esta lectura es incierta: no figuran entre los resultados."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Los períodos figuran en el árbol, debajo de esta sección."
 
-msgid "Working time is driving and other work as marked on the card. Availability is not counted."
-msgstr "El tiempo de trabajo es la conducción y otros trabajos tal como se marcan en la tarjeta. La disponibilidad no se cuenta."
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "El tiempo de trabajo es la conducción y otros trabajos tal como se marcan en la tarjeta. Según la Directiva, la disponibilidad no es tiempo de trabajo salvo que la ley nacional o un convenio colectivo disponga lo contrario; el programa no la cuenta."
 
 msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
 msgstr "El trabajo para otros empleadores no está en la tarjeta, y la tarjeta no dice si el titular es autónomo."
@@ -3337,14 +3337,17 @@ msgstr "El trabajo para otros empleadores no está en la tarjeta, y la tarjeta n
 msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
 msgstr "Los convenios colectivos o la legislación nacional pueden exceptuar los límites semanales y nocturnos, no las pausas."
 
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "El período de 4 meses es la lectura del programa: los textos lo fijan para el caso de las 60 horas; un convenio colectivo puede usar hasta 6 meses."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Disponibilidad en el periodo, no contada: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Tiempo no registrado dentro de las jornadas: {time}. Pueden faltar pausas o descansos."
 
-msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Jornadas con trabajo entre las 00:00 y las 07:00 pero no entre las 03:00 y las 04:00, posible trabajo nocturno, no juzgadas: {count}."
+msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Jornadas con trabajo entre las 00:00 y las 07:00 UTC pero no entre las 03:00 y las 04:00, posible trabajo nocturno, no juzgadas: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Infracciones: {infringements} · Por verificar: {indeterminate}"

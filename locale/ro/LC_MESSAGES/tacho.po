@@ -3272,17 +3272,17 @@ msgstr "60 de ore de muncă într-o săptămână"
 msgid "Average of 48 hours a week over 4 months"
 msgstr "Medie de 48 de ore pe săptămână în 4 luni"
 
-msgid "Art. 5(1)"
-msgstr "art. 5 alin. (1)"
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Dir. 2002/15 art. 5 alin. (1)"
 
-msgid "Art. 5(1)-(2)"
-msgstr "art. 5 alin. (1)-(2)"
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Dir. 2002/15 art. 5 alin. (1)-(2)"
 
-msgid "Art. 7(1)"
-msgstr "art. 7 alin. (1)"
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Dir. 2002/15 art. 7 alin. (1)"
 
-msgid "Art. 4"
-msgstr "art. 4"
+msgid "Dir. 2002/15 art. 4"
+msgstr "Dir. 2002/15 art. 4"
 
 msgid "{time} of work with no break of at least 15 minutes."
 msgstr "{time} de muncă fără o pauză de cel puțin 15 minute."
@@ -3293,11 +3293,11 @@ msgstr "{time} de muncă fără pauză înregistrată."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} de muncă în ziua de lucru cu {taken} de pauză (necesar {needed})."
 
-msgid "{time} of work within 24 hours that include night work."
-msgstr "{time} de muncă în 24 de ore care includ muncă de noapte."
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} de muncă în 24 de ore care includ muncă între 03:00 și 04:00 UTC, care poate fi muncă de noapte (noaptea națională se stabilește după ora locală)."
 
-msgid "{time} of work in the week (limit 60 hours)."
-msgstr "{time} de muncă în săptămână (limită 60 de ore)."
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} de muncă în săptămână (limită absolută de 60 de ore, permisă doar dacă media pe 4 luni rămâne în 48 de ore)."
 
 msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
 msgstr "Medie de {time} de muncă pe săptămână în săptămânile cu date din aceste 4 luni ({missing} fără date): limita de 48 de ore nu poate fi apreciată."
@@ -3305,8 +3305,8 @@ msgstr "Medie de {time} de muncă pe săptămână în săptămânile cu date di
 msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
 msgstr "Medie de {time} de muncă pe săptămână în cele 4 luni (limită 48 de ore)."
 
-msgid "Time recorded as availability is not a break; it may have been one marked as availability."
-msgstr "Timpul înregistrat ca disponibilitate nu este pauză; poate a fost o pauză marcată ca disponibilitate."
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Timpul marcat ca disponibilitate nu se numără ca pauză, dar o pauză poate să fi fost marcată astfel."
 
 msgid "Unrecorded time may hide a break or rest."
 msgstr "Timpul neînregistrat poate ascunde o pauză sau o odihnă."
@@ -3317,8 +3317,8 @@ msgstr "Datele încep sau se termină în interiorul acestei zile de lucru."
 msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
 msgstr "Regulă generală: contractele colective sau legea națională pot deroga (art. 8 alin. (1)), iar programul nu știe care se aplică."
 
-msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
-msgstr "Un contract colectiv poate stabili alte limite; și 60 de ore sunt permise doar dacă media pe 4 luni rămâne în 48 de ore."
+msgid "A collective agreement may set other limits."
+msgstr "Un contract colectiv poate stabili alte limite."
 
 msgid "Some weeks of the period have no data."
 msgstr "Pentru unele săptămâni din perioadă nu există date."
@@ -3326,14 +3326,14 @@ msgstr "Pentru unele săptămâni din perioadă nu există date."
 msgid "Over 10 hours across two working days ({count})"
 msgstr "Peste 10 ore pe parcursul a două zile de lucru ({count})"
 
-msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Perioade cu peste 10 ore de muncă în 24 cu muncă de noapte numai când două zile de lucru sunt numărate împreună: {count}. Directiva limitează timpul de lucru zilnic în fiecare perioadă de 24 de ore, deci această interpretare este nesigură: nu figurează printre rezultate."
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perioade cu peste 10 ore de muncă în 24 cu muncă între 03:00 și 04:00 UTC (posibil muncă de noapte) numai când două zile de lucru sunt numărate împreună: {count}. Directiva limitează timpul de lucru zilnic în fiecare perioadă de 24 de ore, deci această interpretare este nesigură: nu figurează printre rezultate."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Perioadele sunt enumerate în arbore sub această secțiune."
 
-msgid "Working time is driving and other work as marked on the card. Availability is not counted."
-msgstr "Timpul de lucru înseamnă conducere și altă muncă, așa cum sunt marcate pe card. Disponibilitatea nu se numără."
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Timpul de lucru înseamnă conducere și altă muncă, așa cum sunt marcate pe card. Potrivit directivei, disponibilitatea nu este timp de lucru, cu excepția cazului în care legea națională sau un contract colectiv prevede altfel; programul nu o numără."
 
 msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
 msgstr "Munca pentru alți angajatori nu este pe card, iar cardul nu spune dacă titularul este lucrător independent."
@@ -3341,14 +3341,17 @@ msgstr "Munca pentru alți angajatori nu este pe card, iar cardul nu spune dacă
 msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
 msgstr "Contractele colective sau legea națională pot deroga de la limitele săptămânale și de noapte, nu de la pauze."
 
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "Perioada de 4 luni este interpretarea programului: textele o stabilesc pentru cazul celor 60 de ore; un contract colectiv poate folosi până la 6 luni."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Disponibilitate în perioadă, nenumărată: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Timp neînregistrat în zilele de lucru: {time}. Pot lipsi pauze sau odihnă."
 
-msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Zile cu muncă între 00:00 și 07:00, dar nu între 03:00 și 04:00, posibil muncă de noapte, neevaluate: {count}."
+msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Zile cu muncă între 00:00 și 07:00 UTC, dar nu între 03:00 și 04:00, posibil muncă de noapte, neevaluate: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Încălcări: {infringements} · De verificat: {indeterminate}"

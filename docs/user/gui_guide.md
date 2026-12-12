@@ -216,7 +216,7 @@ Periods the card did not record never produce an infringement: when a result dep
 A driver card has a section of its own, **Working time (Dir. 2002/15/EC)** (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results: nothing in it enters their column, cards, month rows or counts. A vehicle-unit download does not have it.
 
 - **The table** lists one result per row: **Infringement** or **To be checked**, its start and end (UTC), the rule with its article, the value measured and the explanation.
-- **The panel** under the table explains the selected result and then says what holds for all of them: what counts as working time, availability not counted, other employers and self-employed drivers, derogations.
+- **The panel** under the table explains the selected result and then says what holds for all of them: what counts as working time, availability not counted (unless national law or a collective agreement says otherwise), the 4-month reading, other employers and self-employed drivers, derogations.
 - **Weekly working time**, under the section, lists every week (Monday to Sunday, UTC) with driving, other work, availability, unrecorded time and, when the data reach back 4 months, the weekly average.
 - **Over 10 hours across two working days**, under the section and only when there are such periods, lists the periods over 10 hours of work in 24 with night work that appear only when two working days are counted together. They are not results: whether the "daily" limit of art. 7(1) reaches them is uncertain. A note above the list and in the panel gives their number.
 - Copying rows adds the line *Working time (Dir. 2002/15/EC): Indicative only; not a legal determination.*

@@ -3276,17 +3276,17 @@ msgstr "60 siegħa xogħol f'ġimgħa"
 msgid "Average of 48 hours a week over 4 months"
 msgstr "Medja ta' 48 siegħa fil-ġimgħa fuq 4 xhur"
 
-msgid "Art. 5(1)"
-msgstr "Art. 5(1)"
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Dir. 2002/15 Art. 5(1)"
 
-msgid "Art. 5(1)-(2)"
-msgstr "Art. 5(1)-(2)"
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Dir. 2002/15 Art. 5(1)-(2)"
 
-msgid "Art. 7(1)"
-msgstr "Art. 7(1)"
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Dir. 2002/15 Art. 7(1)"
 
-msgid "Art. 4"
-msgstr "Art. 4"
+msgid "Dir. 2002/15 art. 4"
+msgstr "Dir. 2002/15 Art. 4"
 
 msgid "{time} of work with no break of at least 15 minutes."
 msgstr "{time} ta' xogħol mingħajr pawża ta' mill-inqas 15-il minuta."
@@ -3297,11 +3297,11 @@ msgstr "{time} ta' xogħol mingħajr pawża rreġistrata."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} ta' xogħol f'jum tax-xogħol b'{taken} pawża (meħtieġa {needed})."
 
-msgid "{time} of work within 24 hours that include night work."
-msgstr "{time} ta' xogħol f'24 siegħa li jinkludu xogħol bil-lejl."
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} ta' xogħol f'24 siegħa li jinkludu xogħol fit-03:00-04:00 UTC, li jista' jkun xogħol bil-lejl (il-lejl nazzjonali jiġi stabbilit bil-ħin lokali)."
 
-msgid "{time} of work in the week (limit 60 hours)."
-msgstr "{time} ta' xogħol fil-ġimgħa (limitu 60 siegħa)."
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} ta' xogħol fil-ġimgħa (limitu assolut 60 siegħa, permess biss jekk il-medja fuq 4 xhur tibqa' sa 48 siegħa)."
 
 msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
 msgstr "Medja ta' {time} xogħol fil-ġimgħa fil-ġimgħat bid-data ta' dawn l-4 xhur ({missing} mingħajr): il-limitu ta' 48 siegħa ma jistax jiġi ġġudikat."
@@ -3309,8 +3309,8 @@ msgstr "Medja ta' {time} xogħol fil-ġimgħa fil-ġimgħat bid-data ta' dawn l-
 msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
 msgstr "Medja ta' {time} xogħol fil-ġimgħa fuq l-4 xhur (limitu 48 siegħa)."
 
-msgid "Time recorded as availability is not a break; it may have been one marked as availability."
-msgstr "Ħin irreġistrat bħala disponibbiltà mhuwiex pawża; seta' kien pawża mmarkata bħala disponibbiltà."
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Ħin immarkat bħala disponibbiltà ma jingħaddx bħala pawża, iżda pawża setgħet ġiet immarkata hekk."
 
 msgid "Unrecorded time may hide a break or rest."
 msgstr "Ħin mhux irreġistrat jista' jaħbi pawża jew mistrieħ."
@@ -3321,8 +3321,8 @@ msgstr "Id-data tibda jew tispiċċa ġewwa dan il-jum tax-xogħol."
 msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
 msgstr "Regola ġenerali: ftehimiet kollettivi jew il-liġi nazzjonali jistgħu jidderogaw (Art. 8(1)), u l-programm ma jafx liema japplikaw."
 
-msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
-msgstr "Ftehim kollettiv jista' jistabbilixxi limiti oħra; anke 60 siegħa huma permessi biss jekk il-medja fuq 4 xhur tibqa' sa 48 siegħa."
+msgid "A collective agreement may set other limits."
+msgstr "Ftehim kollettiv jista' jistabbilixxi limiti oħra."
 
 msgid "Some weeks of the period have no data."
 msgstr "Xi ġimgħat tal-perjodu m'għandhomx data."
@@ -3330,14 +3330,14 @@ msgstr "Xi ġimgħat tal-perjodu m'għandhomx data."
 msgid "Over 10 hours across two working days ({count})"
 msgstr "Aktar minn 10 sigħat fuq żewġ ijiem tax-xogħol ({count})"
 
-msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Perjodi b'aktar minn 10 sigħat xogħol f'24 b'xogħol bil-lejl biss meta żewġ ijiem tax-xogħol jingħaddu flimkien: {count}. Id-Direttiva tillimita l-ħin tax-xogħol ta' kuljum f'kull perjodu ta' 24 siegħa, għalhekk dan il-qari mhuwiex ċert: mhumiex fost ir-riżultati."
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perjodi b'aktar minn 10 sigħat xogħol f'24 b'xogħol fit-03:00-04:00 UTC (possibbilment xogħol bil-lejl) biss meta żewġ ijiem tax-xogħol jingħaddu flimkien: {count}. Id-Direttiva tillimita l-ħin tax-xogħol ta' kuljum f'kull perjodu ta' 24 siegħa, għalhekk dan il-qari mhuwiex ċert: mhumiex fost ir-riżultati."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Il-perjodi huma elenkati fis-siġra taħt din it-taqsima."
 
-msgid "Working time is driving and other work as marked on the card. Availability is not counted."
-msgstr "Il-ħin tax-xogħol huwa sewqan u xogħol ieħor kif immarkati fuq il-karta. Id-disponibbiltà ma tingħaddx."
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Il-ħin tax-xogħol huwa sewqan u xogħol ieħor kif immarkati fuq il-karta. Skont id-Direttiva d-disponibbiltà mhijiex ħin tax-xogħol, sakemm il-liġi nazzjonali jew ftehim kollettiv ma jgħidux mod ieħor; il-programm ma jgħoddhiex."
 
 msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
 msgstr "Ix-xogħol għal impjegaturi oħra mhuwiex fuq il-karta, u l-karta ma tgħidx jekk id-detentur jaħdimx għal rasu."
@@ -3345,14 +3345,17 @@ msgstr "Ix-xogħol għal impjegaturi oħra mhuwiex fuq il-karta, u l-karta ma tg
 msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
 msgstr "Ftehimiet kollettivi jew il-liġi nazzjonali jistgħu jidderogaw mil-limiti ta' kull ġimgħa u ta' bil-lejl, mhux mill-pawżi."
 
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "Il-perjodu ta' 4 xhur huwa l-qari tal-programm: it-testi jistabbilixxuh għall-każ tas-60 siegħa; ftehim kollettiv jista' juża sa 6 xhur."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Disponibbiltà fil-perjodu, mhux magħduda: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Ħin mhux irreġistrat fil-jiem tax-xogħol: {time}. Jistgħu jkunu neqsin pawżi jew mistrieħ."
 
-msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Jiem b'xogħol bejn 00:00 u 07:00 iżda mhux bejn 03:00 u 04:00, possibbilment xogħol bil-lejl, mhux iġġudikati: {count}."
+msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Jiem b'xogħol bejn 00:00 u 07:00 UTC iżda mhux bejn 03:00 u 04:00, possibbilment xogħol bil-lejl, mhux iġġudikati: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Ksur: {infringements} · Għall-verifika: {indeterminate}"

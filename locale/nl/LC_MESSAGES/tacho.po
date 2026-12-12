@@ -3268,17 +3268,17 @@ msgstr "60 werkuren in een week"
 msgid "Average of 48 hours a week over 4 months"
 msgstr "Gemiddeld 48 uur per week over 4 maanden"
 
-msgid "Art. 5(1)"
-msgstr "art. 5, lid 1"
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Richtl. 2002/15 art. 5, lid 1"
 
-msgid "Art. 5(1)-(2)"
-msgstr "art. 5, lid 1-2"
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Richtl. 2002/15 art. 5, lid 1-2"
 
-msgid "Art. 7(1)"
-msgstr "art. 7, lid 1"
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Richtl. 2002/15 art. 7, lid 1"
 
-msgid "Art. 4"
-msgstr "art. 4"
+msgid "Dir. 2002/15 art. 4"
+msgstr "Richtl. 2002/15 art. 4"
 
 msgid "{time} of work with no break of at least 15 minutes."
 msgstr "{time} werk zonder pauze van ten minste 15 minuten."
@@ -3289,11 +3289,11 @@ msgstr "{time} werk zonder geregistreerde pauze."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} werk op de werkdag met {taken} pauze ({needed} vereist)."
 
-msgid "{time} of work within 24 hours that include night work."
-msgstr "{time} werk binnen 24 uur met nachtarbeid."
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} werk binnen 24 uur met werk om 03:00-04:00 UTC, wat nachtarbeid kan zijn (de nationale nacht wordt in lokale tijd bepaald)."
 
-msgid "{time} of work in the week (limit 60 hours)."
-msgstr "{time} werk in de week (grens 60 uur)."
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} werk in de week (absolute grens 60 uur, alleen toegestaan als het gemiddelde over 4 maanden binnen 48 uur blijft)."
 
 msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
 msgstr "Gemiddeld {time} werk per week in de weken met gegevens van deze 4 maanden ({missing} zonder): de grens van 48 uur kan niet worden beoordeeld."
@@ -3301,8 +3301,8 @@ msgstr "Gemiddeld {time} werk per week in de weken met gegevens van deze 4 maand
 msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
 msgstr "Gemiddeld {time} werk per week over de 4 maanden (grens 48 uur)."
 
-msgid "Time recorded as availability is not a break; it may have been one marked as availability."
-msgstr "Als beschikbaarheid geregistreerde tijd is geen pauze; het kan een als beschikbaarheid gemarkeerde pauze zijn geweest."
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Als beschikbaarheid gemarkeerde tijd telt niet als pauze, maar een pauze kan zo gemarkeerd zijn."
 
 msgid "Unrecorded time may hide a break or rest."
 msgstr "Niet-geregistreerde tijd kan een pauze of rust verbergen."
@@ -3313,8 +3313,8 @@ msgstr "De gegevens beginnen of eindigen binnen deze werkdag."
 msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
 msgstr "Algemene regel: cao's of nationaal recht kunnen afwijken (art. 8, lid 1), en het programma weet niet welke gelden."
 
-msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
-msgstr "Een cao kan andere grenzen stellen; ook 60 uur mag alleen als het gemiddelde over 4 maanden binnen 48 uur blijft."
+msgid "A collective agreement may set other limits."
+msgstr "Een cao kan andere grenzen stellen."
 
 msgid "Some weeks of the period have no data."
 msgstr "Voor sommige weken van de periode zijn er geen gegevens."
@@ -3322,14 +3322,14 @@ msgstr "Voor sommige weken van de periode zijn er geen gegevens."
 msgid "Over 10 hours across two working days ({count})"
 msgstr "Meer dan 10 uur over twee werkdagen heen ({count})"
 
-msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Perioden met meer dan 10 uur werk in 24 uur met nachtarbeid alleen wanneer twee werkdagen samen worden geteld: {count}. De richtlijn begrenst de dagelijkse werktijd per periode van 24 uur, dus deze lezing is onzeker: ze staan niet bij de resultaten."
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perioden met meer dan 10 uur werk in 24 uur met werk om 03:00-04:00 UTC (mogelijk nachtarbeid) alleen wanneer twee werkdagen samen worden geteld: {count}. De richtlijn begrenst de dagelijkse werktijd per periode van 24 uur, dus deze lezing is onzeker: ze staan niet bij de resultaten."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "De perioden staan in de boom onder deze sectie."
 
-msgid "Working time is driving and other work as marked on the card. Availability is not counted."
-msgstr "Arbeidstijd is rijden en andere werkzaamheden zoals op de kaart gemarkeerd. Beschikbaarheid telt niet mee."
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Arbeidstijd is rijden en andere werkzaamheden zoals op de kaart gemarkeerd. Volgens de richtlijn is beschikbaarheid geen arbeidstijd, tenzij de nationale wet of een cao anders bepaalt; het programma telt die niet mee."
 
 msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
 msgstr "Werk voor andere werkgevers staat niet op de kaart, en de kaart zegt niet of de houder zelfstandige is."
@@ -3337,14 +3337,17 @@ msgstr "Werk voor andere werkgevers staat niet op de kaart, en de kaart zegt nie
 msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
 msgstr "Cao's of nationaal recht kunnen afwijken van de week- en nachtgrenzen, niet van de pauzes."
 
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "De periode van 4 maanden is de lezing van het programma: de teksten leggen die vast voor het geval van 60 uur; een cao kan tot 6 maanden gebruiken."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Beschikbaarheid in de periode, niet meegeteld: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Niet-geregistreerde tijd binnen werkdagen: {time}. Er kunnen pauzes of rust ontbreken."
 
-msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Werkdagen met werk tussen 00:00 en 07:00 maar niet tussen 03:00 en 04:00, mogelijk nachtarbeid, niet beoordeeld: {count}."
+msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Werkdagen met werk tussen 00:00 en 07:00 UTC maar niet tussen 03:00 en 04:00, mogelijk nachtarbeid, niet beoordeeld: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Overtredingen: {infringements} · Te controleren: {indeterminate}"

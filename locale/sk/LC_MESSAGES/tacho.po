@@ -3272,17 +3272,17 @@ msgstr "60 hodín práce za týždeň"
 msgid "Average of 48 hours a week over 4 months"
 msgstr "Priemer 48 hodín týždenne za 4 mesiace"
 
-msgid "Art. 5(1)"
-msgstr "čl. 5 ods. 1"
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Smer. 2002/15 čl. 5 ods. 1"
 
-msgid "Art. 5(1)-(2)"
-msgstr "čl. 5 ods. 1-2"
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Smer. 2002/15 čl. 5 ods. 1-2"
 
-msgid "Art. 7(1)"
-msgstr "čl. 7 ods. 1"
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Smer. 2002/15 čl. 7 ods. 1"
 
-msgid "Art. 4"
-msgstr "čl. 4"
+msgid "Dir. 2002/15 art. 4"
+msgstr "Smer. 2002/15 čl. 4"
 
 msgid "{time} of work with no break of at least 15 minutes."
 msgstr "{time} práce bez prestávky aspoň 15 minút."
@@ -3293,11 +3293,11 @@ msgstr "{time} práce bez zaznamenanej prestávky."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} práce za pracovný deň a {taken} prestávky (potrebné {needed})."
 
-msgid "{time} of work within 24 hours that include night work."
-msgstr "{time} práce počas 24 hodín zahŕňajúcich nočnú prácu."
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} práce počas 24 hodín zahŕňajúcich prácu v 03:00-04:00 UTC, čo môže byť nočná práca (vnútroštátna noc sa určuje podľa miestneho času)."
 
-msgid "{time} of work in the week (limit 60 hours)."
-msgstr "{time} práce za týždeň (limit 60 hodín)."
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} práce za týždeň (absolútny limit 60 hodín, prípustný len ak priemer za 4 mesiace neprekročí 48 hodín)."
 
 msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
 msgstr "Priemer {time} práce týždenne v týždňoch s údajmi z týchto 4 mesiacov (bez údajov: {missing}): limit 48 hodín nemožno posúdiť."
@@ -3305,8 +3305,8 @@ msgstr "Priemer {time} práce týždenne v týždňoch s údajmi z týchto 4 mes
 msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
 msgstr "Priemer {time} práce týždenne za 4 mesiace (limit 48 hodín)."
 
-msgid "Time recorded as availability is not a break; it may have been one marked as availability."
-msgstr "Čas zaznamenaný ako pohotovosť nie je prestávka; mohlo ísť o prestávku označenú ako pohotovosť."
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Čas označený ako pohotovosť sa nepočíta ako prestávka, ale prestávka takto označená byť mohla."
 
 msgid "Unrecorded time may hide a break or rest."
 msgstr "Nezaznamenaný čas môže skrývať prestávku alebo odpočinok."
@@ -3317,8 +3317,8 @@ msgstr "Údaje sa začínajú alebo končia vnútri tohto pracovného dňa."
 msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
 msgstr "Všeobecné pravidlo: kolektívne zmluvy alebo vnútroštátne právo sa môžu odchýliť (čl. 8 ods. 1) a program nevie, ktoré platia."
 
-msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
-msgstr "Kolektívna zmluva môže stanoviť iné limity; aj 60 hodín je prípustných, len ak priemer za 4 mesiace neprekročí 48 hodín."
+msgid "A collective agreement may set other limits."
+msgstr "Kolektívna zmluva môže stanoviť iné limity."
 
 msgid "Some weeks of the period have no data."
 msgstr "Pre niektoré týždne obdobia nie sú údaje."
@@ -3326,14 +3326,14 @@ msgstr "Pre niektoré týždne obdobia nie sú údaje."
 msgid "Over 10 hours across two working days ({count})"
 msgstr "Vyše 10 hodín naprieč dvoma pracovnými dňami ({count})"
 
-msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Obdobia s viac ako 10 hodinami práce počas 24 s nočnou prácou, len keď sa dva pracovné dni počítajú spolu: {count}. Smernica obmedzuje denný pracovný čas v každom období 24 hodín, takže tento výklad je neistý: nie sú medzi výsledkami."
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Obdobia s viac ako 10 hodinami práce počas 24 s prácou v 03:00-04:00 UTC (možná nočná práca), len keď sa dva pracovné dni počítajú spolu: {count}. Smernica obmedzuje denný pracovný čas v každom období 24 hodín, takže tento výklad je neistý: nie sú medzi výsledkami."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Obdobia sú uvedené v strome pod týmto oddielom."
 
-msgid "Working time is driving and other work as marked on the card. Availability is not counted."
-msgstr "Pracovný čas je vedenie vozidla a iná práca, ako sú označené na karte. Pohotovosť sa nepočíta."
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Pracovný čas je vedenie vozidla a iná práca, ako sú označené na karte. Podľa smernice pohotovosť nie je pracovným časom, ak vnútroštátne právo alebo kolektívna zmluva neustanovuje inak; program ju nepočíta."
 
 msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
 msgstr "Práca pre iných zamestnávateľov na karte nie je a karta neuvádza, či je držiteľ samostatne zárobkovo činný."
@@ -3341,14 +3341,17 @@ msgstr "Práca pre iných zamestnávateľov na karte nie je a karta neuvádza, �
 msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
 msgstr "Kolektívne zmluvy alebo vnútroštátne právo sa môžu odchýliť od týždenných a nočných limitov, nie od prestávok."
 
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "Obdobie 4 mesiacov je výklad programu: texty ho stanovujú pre prípad 60 hodín; kolektívna zmluva môže použiť až 6 mesiacov."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Pohotovosť v období, nezapočítaná: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Nezaznamenaný čas v pracovných dňoch: {time}. Môžu chýbať prestávky alebo odpočinok."
 
-msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Dni s prácou medzi 00:00 a 07:00, ale nie medzi 03:00 a 04:00, možná nočná práca, neposúdené: {count}."
+msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Dni s prácou medzi 00:00 a 07:00 UTC, ale nie medzi 03:00 a 04:00, možná nočná práca, neposúdené: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Porušenia: {infringements} · Na overenie: {indeterminate}"

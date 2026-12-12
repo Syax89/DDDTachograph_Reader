@@ -67,7 +67,7 @@ def test_the_result_table_has_one_row_per_result():
     first = dict(zip(columns, rows[0], strict=True))
     assert first["Result"] == "Infringement"
     assert first["From"] == "02/01/2024 05:00 UTC" and first["To"] == "02/01/2024 12:00 UTC"
-    assert first["Rule"] == "Art. 5(1) · Work without a break (at most 6 hours)"
+    assert first["Rule"] == "Dir. 2002/15 art. 5(1) · Work without a break (at most 6 hours)"
     assert first["Explanation"] == "7h 00m of work with no break of at least 15 minutes."
     assert columns.copy_note == (
         "Working time (Dir. 2002/15/EC): Indicative only; not a legal determination.")
@@ -76,6 +76,12 @@ def test_the_result_table_has_one_row_per_result():
 def test_nothing_to_show_for_a_vehicle_unit_or_no_activity():
     assert view.analyse(_data(is_vu=True)) is None
     assert view.analyse({"metadata": {"is_vu": False}, "activities": []}) is None
+
+
+def test_the_text_gives_the_national_reservation_and_the_reading_of_the_four_months():
+    text = "\n".join(view.about(view.analyse(_data())))
+    assert "unless national law or a collective agreement says otherwise" in text
+    assert "The 4-month period is the program's reading" in text
 
 
 def test_every_catalog_translates_the_section():

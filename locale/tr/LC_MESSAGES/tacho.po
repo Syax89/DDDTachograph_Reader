@@ -3268,17 +3268,17 @@ msgstr "Bir haftada 60 saat çalışma"
 msgid "Average of 48 hours a week over 4 months"
 msgstr "4 ay boyunca haftada ortalama 48 saat"
 
-msgid "Art. 5(1)"
-msgstr "md. 5/1"
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Dir. 2002/15 md. 5/1"
 
-msgid "Art. 5(1)-(2)"
-msgstr "md. 5/1-2"
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Dir. 2002/15 md. 5/1-2"
 
-msgid "Art. 7(1)"
-msgstr "md. 7/1"
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Dir. 2002/15 md. 7/1"
 
-msgid "Art. 4"
-msgstr "md. 4"
+msgid "Dir. 2002/15 art. 4"
+msgstr "Dir. 2002/15 md. 4"
 
 msgid "{time} of work with no break of at least 15 minutes."
 msgstr "En az 15 dakikalık mola olmadan {time} çalışma."
@@ -3289,11 +3289,11 @@ msgstr "Kayıtlı mola olmadan {time} çalışma."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "İş gününde {work} çalışma, {taken} mola ({needed} gerekli)."
 
-msgid "{time} of work within 24 hours that include night work."
-msgstr "Gece çalışması içeren 24 saatte {time} çalışma."
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "03:00–04:00 UTC'deki çalışmayı içeren 24 saatte {time} çalışma; bu gece çalışması olabilir (ulusal gece yerel saate göre belirlenir)."
 
-msgid "{time} of work in the week (limit 60 hours)."
-msgstr "Haftada {time} çalışma (sınır 60 saat)."
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "Haftada {time} çalışma (mutlak sınır 60 saat; yalnızca 4 aylık ortalama 48 saati aşmazsa izin verilir)."
 
 msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
 msgstr "Bu 4 ayın verisi olan haftalarında haftada ortalama {time} çalışma (verisiz: {missing}): 48 saat sınırı değerlendirilemez."
@@ -3301,8 +3301,8 @@ msgstr "Bu 4 ayın verisi olan haftalarında haftada ortalama {time} çalışma 
 msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
 msgstr "4 ay boyunca haftada ortalama {time} çalışma (sınır 48 saat)."
 
-msgid "Time recorded as availability is not a break; it may have been one marked as availability."
-msgstr "Müsaitlik olarak kaydedilen süre mola değildir; müsaitlik olarak işaretlenmiş bir mola olabilir."
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Müsaitlik olarak işaretlenen süre mola sayılmaz, ancak bir mola böyle işaretlenmiş olabilir."
 
 msgid "Unrecorded time may hide a break or rest."
 msgstr "Kaydedilmemiş süre bir molayı veya dinlenmeyi gizleyebilir."
@@ -3313,8 +3313,8 @@ msgstr "Veriler bu iş gününün içinde başlıyor veya bitiyor."
 msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
 msgstr "Genel kural: toplu iş sözleşmeleri veya ulusal hukuk istisna getirebilir (md. 8/1) ve program hangilerinin geçerli olduğunu bilmez."
 
-msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
-msgstr "Toplu iş sözleşmesi başka sınırlar koyabilir; 60 saate de yalnızca 4 aylık ortalama 48 saati aşmazsa izin verilir."
+msgid "A collective agreement may set other limits."
+msgstr "Toplu iş sözleşmesi başka sınırlar koyabilir."
 
 msgid "Some weeks of the period have no data."
 msgstr "Dönemin bazı haftaları için veri yok."
@@ -3322,14 +3322,14 @@ msgstr "Dönemin bazı haftaları için veri yok."
 msgid "Over 10 hours across two working days ({count})"
 msgstr "İki iş gününe yayılan 10 saat üstü ({count})"
 
-msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Yalnızca iki iş günü birlikte sayıldığında, gece çalışmasıyla 24 saatte 10 saati aşan çalışma dönemleri: {count}. Direktif, günlük çalışma süresini her 24 saatlik dönemde sınırlar; bu nedenle bu yorum belirsizdir: sonuçlar arasında yer almazlar."
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Yalnızca iki iş günü birlikte sayıldığında, 03:00–04:00 UTC'deki çalışmayla (olası gece çalışması) 24 saatte 10 saati aşan çalışma dönemleri: {count}. Direktif, günlük çalışma süresini her 24 saatlik dönemde sınırlar; bu nedenle bu yorum belirsizdir: sonuçlar arasında yer almazlar."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Dönemler ağaçta bu bölümün altında listelenir."
 
-msgid "Working time is driving and other work as marked on the card. Availability is not counted."
-msgstr "Çalışma süresi, kartta işaretlendiği biçimde sürüş ve diğer işlerdir. Müsaitlik sayılmaz."
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Çalışma süresi, kartta işaretlendiği biçimde sürüş ve diğer işlerdir. Direktife göre, ulusal hukuk veya toplu iş sözleşmesi aksini söylemedikçe müsaitlik çalışma süresi değildir; program onu saymaz."
 
 msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
 msgstr "Başka işverenler için yapılan iş kartta yoktur ve kart, sahibinin kendi hesabına çalışıp çalışmadığını göstermez."
@@ -3337,14 +3337,17 @@ msgstr "Başka işverenler için yapılan iş kartta yoktur ve kart, sahibinin k
 msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
 msgstr "Toplu iş sözleşmeleri veya ulusal hukuk haftalık ve gece sınırlarına istisna getirebilir, molalara getiremez."
 
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "4 aylık dönem programın yorumudur: metinler bunu 60 saatlik durum için belirler; toplu iş sözleşmesi 6 aya kadar kullanabilir."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Dönemdeki müsaitlik, sayılmadı: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "İş günleri içinde kaydedilmemiş süre: {time}. Molalar veya dinlenme eksik olabilir."
 
-msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "00:00–07:00 arasında çalışılan ama 03:00–04:00 arasında çalışılmayan günler, olası gece çalışması, değerlendirilmedi: {count}."
+msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "00:00–07:00 UTC arasında çalışılan ama 03:00–04:00 arasında çalışılmayan günler, olası gece çalışması, değerlendirilmedi: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "İhlaller: {infringements} · Kontrol edilmeli: {indeterminate}"

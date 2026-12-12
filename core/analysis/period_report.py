@@ -79,8 +79,9 @@ COLUMNS = (
 LABEL_561 = "561 counts"
 LABEL_2002_15 = "2002/15 counts"
 NOTE_2002_15 = (f"{FINDING_NOTICE} Working time (driving and other work) in UTC, apart from the 561 counts; "
-                "availability is not counted, work for other employers is not on the card. Over 10 hours "
-                "in 24 with night work only across two working days is uncertain and not counted.")
+                "availability is not counted (national law or a collective agreement may say otherwise), "
+                "work for other employers is not on the card. Over 10 hours in 24 with work at 03:00-04:00 "
+                "UTC (possibly night work) only across two working days is uncertain and not counted.")
 NOTES = ((LABEL_561, FINDING_NOTICE), (LABEL_2002_15, NOTE_2002_15), (LABEL_NOTICE, LEGAL_NOTICE))
 
 

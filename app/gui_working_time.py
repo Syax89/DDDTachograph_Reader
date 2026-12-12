@@ -59,11 +59,11 @@ def rule_name(rule):
 
 def _article(rule):
     return {
-        wt.RULE_CONSECUTIVE: _("Art. 5(1)"),
-        wt.RULE_BREAKS: _("Art. 5(1)-(2)"),
-        wt.RULE_NIGHT: _("Art. 7(1)"),
-        wt.RULE_WEEK: _("Art. 4"),
-        wt.RULE_AVERAGE: _("Art. 4"),
+        wt.RULE_CONSECUTIVE: _("Dir. 2002/15 art. 5(1)"),
+        wt.RULE_BREAKS: _("Dir. 2002/15 art. 5(1)-(2)"),
+        wt.RULE_NIGHT: _("Dir. 2002/15 art. 7(1)"),
+        wt.RULE_WEEK: _("Dir. 2002/15 art. 4"),
+        wt.RULE_AVERAGE: _("Dir. 2002/15 art. 4"),
     }[rule]
 
 
@@ -80,9 +80,11 @@ def explanation(finding):
             work=_fmt_duration_minutes(finding["work_min"]), taken=measured,
             needed=_fmt_duration_minutes(finding["limit"]))
     elif rule == wt.RULE_NIGHT:
-        first = _("{time} of work within 24 hours that include night work.").format(time=measured)
+        first = _("{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be "
+                  "night work (the national night is set by the local clock).").format(time=measured)
     elif rule == wt.RULE_WEEK:
-        first = _("{time} of work in the week (limit 60 hours).").format(time=measured)
+        first = _("{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month "
+                  "average stays within 48 hours).").format(time=measured)
     elif finding.get("over_weeks_with_data"):
         first = _("Average of {time} of work a week over the weeks with data of these 4 months "
                   "({missing} without): the 48-hour limit cannot be judged.").format(
@@ -95,14 +97,13 @@ def explanation(finding):
 
 def reason_text(code):
     return {
-        "availability": _("Time recorded as availability is not a break; it may have been one "
-                          "marked as availability."),
+        "availability": _("Time marked as availability is not counted as a break, but a break may "
+                          "have been marked that way."),
         "unrecorded": _("Unrecorded time may hide a break or rest."),
         "data_edge": _("The data start or end inside this working day."),
         "night_derogation": _("General rule: collective agreements or national law may derogate "
                               "(art. 8(1)), and the program does not know which apply."),
-        "week_derogation": _("A collective agreement may set other limits; 60 hours are also "
-                             "allowed only if the 4-month average stays within 48 hours."),
+        "week_derogation": _("A collective agreement may set other limits."),
         "missing_weeks": _("Some weeks of the period have no data."),
     }[code]
 
@@ -114,9 +115,10 @@ def night_title(report):
 
 def night_note(report):
     """The one note on the periods over 10 h only across two working days."""
-    return _("Periods over 10 hours of work in 24 with night work only when two working days are "
-             "counted together: {count}. The Directive limits daily working time in each 24-hour "
-             "period, so this reading is uncertain: they are not among the results.").format(
+    return _("Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) "
+             "only when two working days are counted together: {count}. The Directive limits daily "
+             "working time in each 24-hour period, so this reading is uncertain: they are not among "
+             "the results.").format(
                  count=len(report["night_across_days"]))
 
 
@@ -135,12 +137,15 @@ def about(report):
     if report["night_across_days"]:
         lines.append(f"{night_note(report)} {_('The periods are listed under this section in the tree.')}")
     lines += [
-        _("Working time is driving and other work as marked on the card. Availability is not "
-          "counted."),
+        _("Working time is driving and other work as marked on the card. Under the Directive, "
+          "availability is not working time unless national law or a collective agreement says "
+          "otherwise; the program does not count it."),
         _("Work for other employers is not on the card, and the card does not say whether the "
           "holder is self-employed."),
         _("Collective agreements or national law may derogate from the weekly and night limits, "
           "not from the breaks."),
+        _("The 4-month period is the program's reading: the texts fix it for the 60-hour case; a "
+          "collective agreement may use up to 6 months."),
     ]
     if totals["available_min"]:
         lines.append(_("Availability in the period, not counted: {time}.").format(
@@ -150,7 +155,7 @@ def about(report):
                        "missing.").format(
                            time=_fmt_duration_minutes(totals["unrecorded_in_working_days_min"])))
     if totals["possible_night_work_days"]:
-        lines.append(_("Working days with work between 00:00 and 07:00 but not between 03:00 and "
+        lines.append(_("Working days with work between 00:00 and 07:00 UTC but not between 03:00 and "
                        "04:00, possibly night work, not judged: {count}.").format(
                            count=totals["possible_night_work_days"]))
     return lines

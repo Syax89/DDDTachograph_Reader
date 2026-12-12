@@ -303,23 +303,31 @@ How the card is read (where the texts leave a question open, the reading that
 cannot make a false infringement; these are the program's inferences):
 
 - **Working time** is driving and other work, as marked on the card. Availability
-  is not counted and is not a break.
+  is not counted as working time (unless national law or a collective agreement
+  says otherwise) and is not a break.
 - **Break** is recorded rest of at least 15 minutes.
 - **Working day**: the work between two stretches without work that hold 9 hours
   of rest in one piece, or that hold unrecorded time and last 9 hours. The
   Directive does not define it. A shorter rest counts as a break of the day.
-- **Night work**: work that touches 03:00-04:00 UTC. Work between 00:00 and 07:00
-  that does not touch it is only noted. National law fixes the night period.
+- **Night work**: work that touches 03:00-04:00 UTC is taken as night work. This
+  is a reading: the national night is set by the local clock, and at UTC+1 or
+  UTC+2 that hour is 04:00-06:00 local, which not every admissible night period
+  contains, so the result stays **To be checked**. Work between 00:00 and 07:00
+  UTC that does not touch it is only noted.
 - **10 hours with night work**: a result is a working day whose own work is over
   10 hours within 24 hours that hold its own night work. Art. 7(1)
   ([CELEX:32002L0015](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0015))
-  limits the "daily working time" "in each 24 period" (sic), so whether 24 hours
+  limits the "daily" working time "in each 24 period" (the words of the English
+  text), so whether 24 hours
   that take in parts of two working days count is **uncertain**: those periods
   are not results. One note gives their number, the report lists them after the
   results and `--json` has them in `night_across_days` (`start`, `end`,
   `measured`, `limit`, `unit`). Periods that overlap a result are not listed
   again.
 - **Week**: Monday 00:00 to Sunday 24:00, in UTC.
+- **4 months**: the period of the 48-hour average is the program's reading: the
+  texts fix it for the 60-hour case; a collective agreement may use up to 6
+  months.
 - **Infringement** only when the card proves it. Availability or unrecorded time
   that may hide a break, and data that start or end inside the working day, make
   the result **To be checked**.
@@ -327,7 +335,7 @@ cannot make a false infringement; these are the program's inferences):
 Not assessed: penalties, derogations of collective agreements or national law and
 compensation for night work, rest periods (art. 6: see the driving and rest times
 above), the employer's working-time records, work not marked on the card (also for
-other employers, which art. 4 counts: the hours are a minimum), and vehicle-unit
+other employers, which art. 4(b) counts: the hours are a minimum), and vehicle-unit
 downloads. The card does not say whether the holder is self-employed.
 
 ### Verbose Output

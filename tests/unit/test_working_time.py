@@ -83,6 +83,7 @@ def test_t5_night_work_over_ten_hours_is_to_be_checked():
     assert (night["measured"], night["limit"]) == (610, 600)
     assert night["reasons"] == ["night_derogation"]
     assert "derogate" in night["explanation"]
+    assert "work at 03:00-04:00 UTC, which may be night work" in night["explanation"]
 
 
 def test_t6_two_parts_of_fifteen_minutes_add_up():
@@ -110,7 +111,8 @@ def test_t9_availability_is_not_working_time():
     assert report["findings"] == []
     assert report["totals"]["working_min"] == 240
     assert report["totals"]["available_min"] == 720
-    assert "availability" in codes(report)
+    (note,) = [n["text"] for n in report["notes"] if n["code"] == "availability"]
+    assert "national law or a collective agreement may say otherwise" in note
 
 
 def test_t10_the_week_changes_at_monday_midnight():
@@ -125,6 +127,7 @@ def test_t11_a_week_of_sixty_one_hours_is_to_be_checked():
     assert results(report) == [(wt.RULE_WEEK, CHECK)]
     assert report["findings"][0]["measured"] == 61 * 60
     assert report["findings"][0]["reasons"] == ["week_derogation"]
+    assert "allowed only if the 4-month average" in report["findings"][0]["explanation"]
 
 
 def test_t12_fifty_hours_a_week_for_four_months():
@@ -161,7 +164,7 @@ def test_t15_work_before_three_is_only_possibly_night_work():
 def test_t16_t17_notes_on_other_employers_and_the_self_employed():
     report = wt.analyse_days(make_days(weeks_of(1, [("WORK", 240), ("REST", 30), ("WORK", 240)])))
     assert report["findings"] == []
-    assert {"other_employers", "self_employed", "utc", "derogations"} <= codes(report)
+    assert {"other_employers", "self_employed", "utc", "derogations", "reference_period"} <= codes(report)
 
 
 def test_t18_no_penalties_and_no_infringement_beyond_the_breaks():

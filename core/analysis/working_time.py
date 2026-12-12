@@ -23,7 +23,8 @@ Readings (where the texts leave one open, the one that cannot make a false
 infringement)
 ------------------------------------------------------------------------
 * **Working time** is driving and other work (DRIVE, WORK), as marked on the
-  card. A period of availability (AVAILABLE) is not counted (art. 3(a)-(b)).
+  card. A period of availability (AVAILABLE) is not counted as working time
+  (art. 3(a)-(b); national law or a collective agreement may say otherwise).
 * **Break** is recorded rest (REST) of at least 15 min; parts are added up
   (art. 5(2): "subdivided into periods of at least 15 minutes each").
 * **A working day** is the work between two daily rests: a stretch with no work
@@ -40,8 +41,11 @@ infringement)
   start or end inside the day.
 * **Night (art. 3(h)-(i), art. 7).** Night time is a period of at least four
   hours between 00:00 and 07:00 whose hours national law fixes. Work that
-  touches 03:00-04:00 is in any such period: night work. Work between 00:00 and
-  07:00 that does not touch it is only possibly night work (a note).
+  touches 03:00-04:00 UTC is taken as night work. This is a reading: the
+  national night is set by the local clock, and at UTC+1 or UTC+2 that hour is
+  04:00-06:00 local, which not every admissible night period contains. Night
+  results stay To be checked. Work between 00:00 and 07:00 UTC that does not
+  touch it is only possibly night work (a note).
 * **10 hours (art. 7(1)).** A result is a working day whose own work is over
   10 h within 24 h that hold its own night work. The Directive limits the
   "daily" working time "in each 24 period", so whether 24 h that take in parts
@@ -49,7 +53,9 @@ infringement)
   are listed apart (``night_across_days``) under one note.
 * **Week** Monday 00:00 to Sunday 24:00 (art. 3(g)).
 * **4 months (art. 4).** Any four months ending at the end of a week (or of the
-  data), the average being the work divided by the weeks of the period. Judged
+  data), the average being the work divided by the weeks of the period. The
+  four months are a reading: the texts fix them for the 60 h case, and a
+  collective agreement may use up to 6 months (art. 8(2)). Judged
   only when the data reach back four months. When whole weeks have no data and
   the average of the other weeks is above 48 h, the result is indeterminate.
 """
@@ -83,7 +89,8 @@ NIGHT_WORK_DAY_MIN = 10 * 60
 WEEK_MAX_MIN = 60 * 60
 AVERAGE_WEEK_MIN = 48 * 60
 REFERENCE_MONTHS = 4
-#: Seconds after 00:00 of the hour every admissible night period holds, and of the widest one.
+#: Seconds after 00:00 UTC of the hour taken as night work (a reading, see above), and of the
+#: widest night counted as possible.
 CERTAIN_NIGHT = (3 * _HOUR, 4 * _HOUR)
 POSSIBLE_NIGHT = (0, 7 * _HOUR)
 
@@ -105,13 +112,12 @@ RULES = {
 
 #: Why a result is indeterminate, by code (``finding["reasons"]``).
 REASONS = {
-    "availability": "Time recorded as availability is not a break; it may have been one marked as availability.",
+    "availability": "Time marked as availability is not counted as a break, but a break may have been marked that way.",
     "unrecorded": "Unrecorded time may hide a break or rest.",
     "data_edge": "The data start or end inside this working day.",
     "night_derogation": ("General rule: collective agreements or national law may derogate (art. 8(1)), "
                          "and the program does not know which apply."),
-    "week_derogation": ("A collective agreement may set other limits; 60 hours are also allowed only if "
-                        "the 4-month average stays within 48 hours."),
+    "week_derogation": "A collective agreement may set other limits.",
     "missing_weeks": "Some weeks of the period have no data.",
 }
 
@@ -126,8 +132,11 @@ NOT_ASSESSED = (
 #: Notes every report carries, whatever the data.
 FIXED_NOTES = (
     ("marked_activities", "Working time is driving and other work as marked on the card."),
-    ("utc", "Weeks, days and night hours are in UTC, the time the tachograph records."),
-    ("other_employers", "Work for other employers is not on the card (art. 4 counts it): "
+    ("utc", "Weeks, days and night hours are in UTC, the time the tachograph records, not local time: "
+            "the national night is set by the local clock."),
+    ("reference_period", "The 4-month period is the program's reading: the texts fix it for the 60-hour "
+                         "case; a collective agreement may use up to 6 months."),
+    ("other_employers", "Work for other employers is not on the card (art. 4(b) counts it): "
                         "the hours are a minimum."),
     ("self_employed", "The card does not say whether the holder is self-employed."),
     ("derogations", "Collective agreements or national law may derogate from the weekly and "
@@ -349,7 +358,8 @@ def _night(runs, days):
     alone = [period for day_runs in days for period in _over_ten_hours(day_runs)]
     found = [_finding(
         RULE_NIGHT, STATUS_INDETERMINATE, start, end, seconds // _MINUTE, NIGHT_WORK_DAY_MIN,
-        f"{r561.format_minutes(seconds // _MINUTE)} of work within 24 hours that include night work.",
+        f"{r561.format_minutes(seconds // _MINUTE)} of work within 24 hours that include work at 03:00-04:00 UTC, "
+        "which may be night work (the national night is set by the local clock).",
         {"night_derogation"}) for start, end, seconds in alone]
     across = [{"start": r561.iso_utc(start), "end": r561.iso_utc(end), "measured": seconds // _MINUTE,
                "limit": NIGHT_WORK_DAY_MIN, "unit": "min"}
@@ -485,7 +495,8 @@ def analyse_days(days, conditions=None, *, generation=None) -> dict:
             findings.append(_finding(
                 RULE_WEEK, STATUS_INDETERMINATE, start, min(start + _WEEK, timeline.end),
                 week["working_min"], WEEK_MAX_MIN,
-                f"{r561.format_minutes(week['working_min'])} of work in the week (limit 60h00).",
+                f"{r561.format_minutes(week['working_min'])} of work in the week (absolute limit 60 hours, "
+                "allowed only if the 4-month average stays within 48 hours).",
                 {"week_derogation"}))
     findings += _average(timeline, work, weeks)
     order = list(RULES)
@@ -500,17 +511,18 @@ def analyse_days(days, conditions=None, *, generation=None) -> dict:
     notes = []
     if totals["available_min"]:
         notes.append(("availability", f"{r561.format_minutes(totals['available_min'])} of availability are "
-                                      "not counted as working time; a collective agreement may say otherwise."))
+                                      "not counted as working time; national law or a collective agreement may say otherwise."))
     if totals["unrecorded_in_working_days_min"]:
         notes.append(("unrecorded", f"{r561.format_minutes(totals['unrecorded_in_working_days_min'])} of "
                                     "unrecorded time inside working days: breaks or rest may be missing."))
     if possible_night_days:
         notes.append(("possible_night", f"{possible_night_days} working day(s) with work between 00:00 and "
-                                        "07:00 but not between 03:00 and 04:00: possibly night work, "
+                                        "07:00 UTC but not between 03:00 and 04:00: possibly night work, "
                                         "not judged."))
     if night_across:
         notes.append(("night_across_days", f"{len(night_across)} period(s) over 10 hours of work in 24 "
-                      "with night work appear only when two working days are counted together. The "
+                      "with work at 03:00-04:00 UTC (possibly night work) appear only when two working "
+                      "days are counted together. The "
                       "Directive limits the \"daily\" working time \"in each 24 period\" (art. 7(1)), "
                       "so this reading is uncertain: they are not listed among the results."))
     notes += FIXED_NOTES

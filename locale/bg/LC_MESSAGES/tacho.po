@@ -3268,17 +3268,17 @@ msgstr "60 часа работа в седмица"
 msgid "Average of 48 hours a week over 4 months"
 msgstr "Средно 48 часа седмично за 4 месеца"
 
-msgid "Art. 5(1)"
-msgstr "чл. 5, пар. 1"
+msgid "Dir. 2002/15 art. 5(1)"
+msgstr "Дир. 2002/15 чл. 5, пар. 1"
 
-msgid "Art. 5(1)-(2)"
-msgstr "чл. 5, пар. 1-2"
+msgid "Dir. 2002/15 art. 5(1)-(2)"
+msgstr "Дир. 2002/15 чл. 5, пар. 1-2"
 
-msgid "Art. 7(1)"
-msgstr "чл. 7, пар. 1"
+msgid "Dir. 2002/15 art. 7(1)"
+msgstr "Дир. 2002/15 чл. 7, пар. 1"
 
-msgid "Art. 4"
-msgstr "чл. 4"
+msgid "Dir. 2002/15 art. 4"
+msgstr "Дир. 2002/15 чл. 4"
 
 msgid "{time} of work with no break of at least 15 minutes."
 msgstr "{time} работа без почивка от поне 15 минути."
@@ -3289,11 +3289,11 @@ msgstr "{time} работа без записана почивка."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} работа през работния ден с {taken} почивка (необходими {needed})."
 
-msgid "{time} of work within 24 hours that include night work."
-msgstr "{time} работа в рамките на 24 часа, включващи нощен труд."
+msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} работа в рамките на 24 часа, включващи работа в 03:00-04:00 UTC, което може да е нощен труд (националната нощ се определя по местно време)."
 
-msgid "{time} of work in the week (limit 60 hours)."
-msgstr "{time} работа в седмицата (ограничение 60 часа)."
+msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
+msgstr "{time} работа в седмицата (абсолютна граница 60 часа, допустими само ако средното за 4 месеца остава до 48 часа)."
 
 msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
 msgstr "Средно {time} работа седмично в седмиците с данни от тези 4 месеца (без данни: {missing}): ограничението от 48 часа не може да се прецени."
@@ -3301,8 +3301,8 @@ msgstr "Средно {time} работа седмично в седмиците 
 msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
 msgstr "Средно {time} работа седмично за 4-те месеца (ограничение 48 часа)."
 
-msgid "Time recorded as availability is not a break; it may have been one marked as availability."
-msgstr "Времето, записано като разположение, не е почивка; възможно е да е била почивка, отбелязана като разположение."
+msgid "Time marked as availability is not counted as a break, but a break may have been marked that way."
+msgstr "Времето, отбелязано като разположение, не се брои за почивка, но почивка може да е била отбелязана така."
 
 msgid "Unrecorded time may hide a break or rest."
 msgstr "Незаписаното време може да скрива почивка или отдих."
@@ -3313,8 +3313,8 @@ msgstr "Данните започват или свършват в рамкит�
 msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
 msgstr "Общо правило: колективни договори или националното право могат да дерогират (чл. 8, пар. 1), а програмата не знае кои се прилагат."
 
-msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
-msgstr "Колективен договор може да определи други ограничения; и 60 часа са допустими само ако средното за 4 месеца остава до 48 часа."
+msgid "A collective agreement may set other limits."
+msgstr "Колективен договор може да определи други ограничения."
 
 msgid "Some weeks of the period have no data."
 msgstr "За някои седмици от периода няма данни."
@@ -3322,14 +3322,14 @@ msgstr "За някои седмици от периода няма данни."
 msgid "Over 10 hours across two working days ({count})"
 msgstr "Над 10 часа в два работни дни заедно ({count})"
 
-msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Периоди с над 10 часа работа в рамките на 24 с нощен труд само когато два работни дни се броят заедно: {count}. Директивата ограничава дневното работно време във всеки 24-часов период, затова този прочит е несигурен: те не са сред резултатите."
+msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Периоди с над 10 часа работа в рамките на 24 с работа в 03:00-04:00 UTC (вероятен нощен труд) само когато два работни дни се броят заедно: {count}. Директивата ограничава дневното работно време във всеки 24-часов период, затова този прочит е несигурен: те не са сред резултатите."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Периодите са изброени в дървото под този раздел."
 
-msgid "Working time is driving and other work as marked on the card. Availability is not counted."
-msgstr "Работното време е управление и друга работа, както е отбелязано на картата. Времето на разположение не се брои."
+msgid "Working time is driving and other work as marked on the card. Under the Directive, availability is not working time unless national law or a collective agreement says otherwise; the program does not count it."
+msgstr "Работното време е управление и друга работа, както е отбелязано на картата. Според Директивата времето на разположение не е работно време, освен ако националното право или колективен договор не предвиждат друго; програмата не го брои."
 
 msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
 msgstr "Работата за други работодатели не е на картата, а картата не показва дали титулярят е самостоятелно зает."
@@ -3337,14 +3337,17 @@ msgstr "Работата за други работодатели не е на �
 msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
 msgstr "Колективни договори или националното право могат да дерогират седмичните и нощните ограничения, но не и почивките."
 
+msgid "The 4-month period is the program's reading: the texts fix it for the 60-hour case; a collective agreement may use up to 6 months."
+msgstr "Периодът от 4 месеца е прочит на програмата: текстовете го определят за случая с 60 часа; колективен договор може да използва до 6 месеца."
+
 msgid "Availability in the period, not counted: {time}."
 msgstr "Време на разположение в периода, непреброено: {time}."
 
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Незаписано време в работните дни: {time}. Възможно е да липсват почивки или отдих."
 
-msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Дни с работа между 00:00 и 07:00, но не между 03:00 и 04:00, вероятен нощен труд, неоценени: {count}."
+msgid "Working days with work between 00:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Дни с работа между 00:00 и 07:00 UTC, но не между 03:00 и 04:00, вероятен нощен труд, неоценени: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Нарушения: {infringements} · За проверка: {indeterminate}"
