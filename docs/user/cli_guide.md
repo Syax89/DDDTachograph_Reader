@@ -297,7 +297,7 @@ time of mobile workers under Directive
 | 30 minutes of break for more than 6 and up to 9 hours of work, 45 above 9, in parts of at least 15 | art. 5(1)-(2) | Infringement, or To be checked |
 | 60 hours of work in a week | art. 4 | To be checked |
 | Average of 48 hours a week over 4 months | art. 4 | To be checked |
-| 10 hours of work in 24 hours with night work | art. 7(1) | To be checked |
+| A working day with over 10 hours of work in 24 hours with night work | art. 7(1) | To be checked |
 
 How the card is read (where the texts leave a question open, the reading that
 cannot make a false infringement; these are the program's inferences):
@@ -310,6 +310,15 @@ cannot make a false infringement; these are the program's inferences):
   Directive does not define it. A shorter rest counts as a break of the day.
 - **Night work**: work that touches 03:00-04:00 UTC. Work between 00:00 and 07:00
   that does not touch it is only noted. National law fixes the night period.
+- **10 hours with night work**: a result is a working day whose own work is over
+  10 hours within 24 hours that hold its own night work. Art. 7(1)
+  ([CELEX:32002L0015](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0015))
+  limits the "daily working time" "in each 24 period" (sic), so whether 24 hours
+  that take in parts of two working days count is **uncertain**: those periods
+  are not results. One note gives their number, the report lists them after the
+  results and `--json` has them in `night_across_days` (`start`, `end`,
+  `measured`, `limit`, `unit`). Periods that overlap a result are not listed
+  again.
 - **Week**: Monday 00:00 to Sunday 24:00, in UTC.
 - **Infringement** only when the card proves it. Availability or unrecorded time
   that may hide a break, and data that start or end inside the working day, make

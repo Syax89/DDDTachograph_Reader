@@ -43,6 +43,12 @@ class WorkingTimeMixin:
         self._section_notes[node] = view.section_note(report)
         columns, rows = view.week_table(report)
         self._add_section(node, view.weeks_title(), columns, rows, note=view.section_note())
+        if report["night_across_days"]:
+            columns, rows = view.night_table(report)
+            self._add_section(node, view.night_title(report), columns, rows,
+                              note=view.night_note(report))
+            # Open, so that the periods left out of the results are in sight.
+            self.tree.item(node, open=True)
 
     def _show_working_time(self, report, columns, rows):
         self._show_table(view.section_title(), columns, rows)

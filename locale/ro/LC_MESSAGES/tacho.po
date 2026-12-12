@@ -3323,8 +3323,14 @@ msgstr "Un contract colectiv poate stabili alte limite; și 60 de ore sunt permi
 msgid "Some weeks of the period have no data."
 msgstr "Pentru unele săptămâni din perioadă nu există date."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "Cele 24 de ore cuprind părți din două zile de lucru; niciuna nu depășește singură 10 ore."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Peste 10 ore pe parcursul a două zile de lucru ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perioade cu peste 10 ore de muncă în 24 cu muncă de noapte numai când două zile de lucru sunt numărate împreună: {count}. Directiva limitează timpul de lucru zilnic în fiecare perioadă de 24 de ore, deci această interpretare este nesigură: nu figurează printre rezultate."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Perioadele sunt enumerate în arbore sub această secțiune."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Timpul de lucru înseamnă conducere și altă muncă, așa cum sunt marcate pe card. Disponibilitatea nu se numără."

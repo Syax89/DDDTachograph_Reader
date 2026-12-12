@@ -3327,8 +3327,14 @@ msgstr "Ftehim kollettiv jista' jistabbilixxi limiti oħra; anke 60 siegħa huma
 msgid "Some weeks of the period have no data."
 msgstr "Xi ġimgħat tal-perjodu m'għandhomx data."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "L-24 siegħa jinkludu partijiet minn żewġ ijiem tax-xogħol; l-ebda wieħed waħdu ma jaqbeż l-10 sigħat."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Aktar minn 10 sigħat fuq żewġ ijiem tax-xogħol ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perjodi b'aktar minn 10 sigħat xogħol f'24 b'xogħol bil-lejl biss meta żewġ ijiem tax-xogħol jingħaddu flimkien: {count}. Id-Direttiva tillimita l-ħin tax-xogħol ta' kuljum f'kull perjodu ta' 24 siegħa, għalhekk dan il-qari mhuwiex ċert: mhumiex fost ir-riżultati."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Il-perjodi huma elenkati fis-siġra taħt din it-taqsima."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Il-ħin tax-xogħol huwa sewqan u xogħol ieħor kif immarkati fuq il-karta. Id-disponibbiltà ma tingħaddx."

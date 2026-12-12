@@ -18,6 +18,9 @@ from tests.unit.test_regulation_561 import make_days  # noqa: E402
 # availability, which is no break but hides whether there was one.
 BLOCKS = [("REST", 1740), ("DRIVE", 420), ("REST", 20), ("WORK", 260), ("REST", 740),
           ("DRIVE", 380), ("AVAILABLE", 45), ("WORK", 60), ("REST", 1440)]
+# 06:00-16:45, 9h15 of rest, night work 02:00-06:00: over 10 h only across the two days.
+ACROSS = [("REST", 1800), ("WORK", 300), ("REST", 45), ("WORK", 300), ("REST", 555),
+          ("WORK", 240), ("REST", 1440)]
 
 
 def _data(blocks=BLOCKS, is_vu=False):
@@ -77,10 +80,12 @@ def test_nothing_to_show_for_a_vehicle_unit_or_no_activity():
 
 def test_every_catalog_translates_the_section():
     report = view.analyse(_data())
+    across = view.analyse(_data(ACROSS))
     rules = list(wt.RULES)
 
     def texts():
-        return [view.section_title(), view.weeks_title(), view.section_note(report),
+        return [view.night_title(across), view.night_note(across), view.about(across)[0],
+                view.section_title(), view.weeks_title(), view.section_note(report),
                 view.nothing_found(), *view.about(report),
                 *(view.rule_name(rule) for rule in rules),
                 *(view.reason_text(code) for code in wt.REASONS),
@@ -125,6 +130,23 @@ def test_the_weeks_are_a_table_of_their_own_and_the_panel_goes(explorer):  # noq
     assert not frame.winfo_exists() and app._working_time_text is None
     values = app.table.tv.item(app.table.tv.get_children("")[0], "values")
     assert values[0] == "01/01/2024" and values[-1] == "—"
+
+
+def test_periods_across_two_days_are_noted_once_and_can_be_seen(explorer):  # noqa: F811
+    app = explorer
+    node = _open(app, _data(ACROSS))
+    report = view.analyse(_data(ACROSS))
+    assert app.table.tv.get_children("") == () and report["findings"] == []
+    assert _panel(app).count(view.night_note(report)) == 1
+    weeks, night = app.tree.get_children(node)
+    assert app.tree.item(night, "text") == "Over 10 hours across two working days (1)"
+    assert app.tree.item(node, "open")
+    app.tree.selection_set(night)
+    app.update()
+    (row,) = app.table.tv.get_children("")
+    assert list(app.table.tv.item(row, "values")) == [
+        "02/01/2024 06:00 UTC", "03/01/2024 06:00 UTC", "14h 00m"]
+    assert app.table.note_lbl.cget("text") == view.night_note(report)
 
 
 def test_a_vehicle_unit_has_no_section(explorer):  # noqa: F811

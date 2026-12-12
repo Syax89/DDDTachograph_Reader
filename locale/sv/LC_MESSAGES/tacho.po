@@ -3319,8 +3319,14 @@ msgstr "Ett kollektivavtal kan ange andra gränser; även 60 timmar tillåts bar
 msgid "Some weeks of the period have no data."
 msgstr "Vissa veckor i perioden saknar uppgifter."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "De 24 timmarna omfattar delar av två arbetsdagar; ingen av dem överstiger ensam 10 timmar."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Över 10 timmar över två arbetsdagar ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perioder med över 10 timmars arbete under 24 med nattarbete bara när två arbetsdagar räknas ihop: {count}. Direktivet begränsar den dagliga arbetstiden under varje 24-timmarsperiod, så denna tolkning är osäker: de finns inte bland resultaten."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Perioderna listas i trädet under det här avsnittet."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Arbetstid är körning och annat arbete så som det markerats på kortet. Tillgänglighet räknas inte."

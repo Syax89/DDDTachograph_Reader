@@ -3323,8 +3323,14 @@ msgstr "Колективний договір може встановлюват�
 msgid "Some weeks of the period have no data."
 msgstr "Для деяких тижнів періоду немає даних."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "Ці 24 години охоплюють частини двох робочих днів; жоден із них сам не перевищує 10 годин."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Понад 10 годин на стику двох робочих днів ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Періоди, коли за нічної роботи виходить понад 10 годин роботи з 24 лише за спільного врахування двох робочих днів: {count}. Директива обмежує щоденний робочий час у кожному 24-годинному періоді, тому таке прочитання непевне: ці періоди не входять до результатів."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Періоди перелічено в дереві під цим розділом."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Робочий час — це водіння та інша робота, як позначено на картці. Час готовності не враховують."

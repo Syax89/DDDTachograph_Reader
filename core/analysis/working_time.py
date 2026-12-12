@@ -41,9 +41,12 @@ infringement)
 * **Night (art. 3(h)-(i), art. 7).** Night time is a period of at least four
   hours between 00:00 and 07:00 whose hours national law fixes. Work that
   touches 03:00-04:00 is in any such period: night work. Work between 00:00 and
-  07:00 that does not touch it is only possibly night work (a note). The 10 h
-  limit is read on any 24 h that hold night work, also when they take in parts
-  of two working days (the result then says so).
+  07:00 that does not touch it is only possibly night work (a note).
+* **10 hours (art. 7(1)).** A result is a working day whose own work is over
+  10 h within 24 h that hold its own night work. The Directive limits the
+  "daily" working time "in each 24 period", so whether 24 h that take in parts
+  of two working days count is uncertain: those periods are no results. They
+  are listed apart (``night_across_days``) under one note.
 * **Week** Monday 00:00 to Sunday 24:00 (art. 3(g)).
 * **4 months (art. 4).** Any four months ending at the end of a week (or of the
   data), the average being the work divided by the weeks of the period. Judged
@@ -110,7 +113,6 @@ REASONS = {
     "week_derogation": ("A collective agreement may set other limits; 60 hours are also allowed only if "
                         "the 4-month average stays within 48 hours."),
     "missing_weeks": "Some weeks of the period have no data.",
-    "two_working_days": "The 24 hours take in parts of two working days; neither is over 10 hours on its own.",
 }
 
 NOT_ASSESSED = (
@@ -299,9 +301,10 @@ def _day_hits(t0, t1, hours):
     return False
 
 
-def _night(runs, work, long_days):
-    """Over 10 h of work in 24 h that hold night work: the worst 24 h of each cluster.
-    ``long_days`` are the ``(start, end)`` of the working days over 10 h on their own."""
+def _over_ten_hours(runs, skip=()):
+    """``(start, end, seconds)`` of the worst 24 h of each cluster of 24 h windows with
+    over 10 h of the work of ``runs`` that hold night work of ``runs``. Windows that
+    take in any of the ``skip`` periods are left out."""
     night = []
     for start, end in runs:
         day = start - start % _DAY
@@ -312,16 +315,19 @@ def _night(runs, work, long_days):
             day += _DAY
     if not night:
         return []
-    night_work = _Work(night)
+    work, night_work = _Work(runs), _Work(night)
     # The work of a 24 h window peaks where it starts with a run or ends with one, or
-    # where it just still reaches a piece of night work.
+    # where it just still reaches a piece of night work or clears a skipped period.
     starts = {s for s, _e in runs} | {e - _DAY for _s, e in runs}
     starts |= {s - _DAY + _MINUTE for s, _e in night} | {e - _MINUTE for _s, e in night}
+    starts |= {b for _a, b in skip} | {a - _DAY for a, _b in skip}
     limit = NIGHT_WORK_DAY_MIN * _MINUTE
     clusters = []                                    # [end of the cluster, seconds, window start]
     for t in sorted(starts):
         seconds = work.between(t, t + _DAY)
         if seconds <= limit or not night_work.between(t, t + _DAY):
+            continue
+        if any(t < b and t + _DAY > a for a, b in skip):
             continue
         if clusters and t < clusters[-1][0]:
             clusters[-1][0] = t + _DAY
@@ -333,15 +339,22 @@ def _night(runs, work, long_days):
     for _end, seconds, t in clusters:
         first = bisect_right(work.ends, t)
         last = bisect_left(work.starts, t + _DAY) - 1
-        start, end = max(t, work.starts[first]), min(t + _DAY, work.ends[last])
-        reasons = {"night_derogation"}
-        if not any(a < end and b > start for a, b in long_days):
-            reasons.add("two_working_days")
-        found.append(_finding(
-            RULE_NIGHT, STATUS_INDETERMINATE, start, end, seconds // _MINUTE, NIGHT_WORK_DAY_MIN,
-            f"{r561.format_minutes(seconds // _MINUTE)} of work within 24 hours that include night work.",
-            reasons))
+        found.append((max(t, work.starts[first]), min(t + _DAY, work.ends[last]), seconds))
     return found
+
+
+def _night(runs, days):
+    """The results of the 10 h limit, one per working day over it on its own, and the
+    periods that are over it only when two working days are counted together."""
+    alone = [period for day_runs in days for period in _over_ten_hours(day_runs)]
+    found = [_finding(
+        RULE_NIGHT, STATUS_INDETERMINATE, start, end, seconds // _MINUTE, NIGHT_WORK_DAY_MIN,
+        f"{r561.format_minutes(seconds // _MINUTE)} of work within 24 hours that include night work.",
+        {"night_derogation"}) for start, end, seconds in alone]
+    across = [{"start": r561.iso_utc(start), "end": r561.iso_utc(end), "measured": seconds // _MINUTE,
+               "limit": NIGHT_WORK_DAY_MIN, "unit": "min"}
+              for start, end, seconds in _over_ten_hours(runs, [(s, e) for s, e, _w in alone])]
+    return found, across
 
 
 def _months_before(t, months):
@@ -436,6 +449,8 @@ def _report(status, message, findings=(), **extra):
             "by_rule": by_rule,
         },
         "findings": findings,
+        #: Over 10 h in 24 only with two working days together: listed, not judged.
+        "night_across_days": [],
         "not_assessed": list(NOT_ASSESSED),
         **extra,
     }
@@ -451,10 +466,9 @@ def analyse_days(days, conditions=None, *, generation=None) -> dict:
     work = _Work(runs)
     findings = []
     night_days = possible_night_days = doubt_in_days = 0
-    long_days = []
+    days_worked = []
     for day_runs, blocks, is_open in _days(timeline, segments, runs):
-        if sum(e - s for s, e in day_runs) > NIGHT_WORK_DAY_MIN * _MINUTE:
-            long_days.append((day_runs[0][0], day_runs[-1][1]))
+        days_worked.append(day_runs)
         findings += _consecutive(day_runs, blocks)
         findings += _break_total(day_runs, blocks, is_open)
         if any(_day_hits(s, e, CERTAIN_NIGHT) for s, e in day_runs):
@@ -462,7 +476,8 @@ def analyse_days(days, conditions=None, *, generation=None) -> dict:
         elif any(_day_hits(s, e, POSSIBLE_NIGHT) for s, e in day_runs):
             possible_night_days += 1
         doubt_in_days += sum(b.doubt for b in blocks if "unrecorded" in b.reasons)
-    findings += _night(runs, work, long_days)
+    night_found, night_across = _night(runs, days_worked)
+    findings += night_found
     weeks = _weeks(timeline, segments)
     for week in weeks:
         if week["working_min"] > WEEK_MAX_MIN:
@@ -493,12 +508,18 @@ def analyse_days(days, conditions=None, *, generation=None) -> dict:
         notes.append(("possible_night", f"{possible_night_days} working day(s) with work between 00:00 and "
                                         "07:00 but not between 03:00 and 04:00: possibly night work, "
                                         "not judged."))
+    if night_across:
+        notes.append(("night_across_days", f"{len(night_across)} period(s) over 10 hours of work in 24 "
+                      "with night work appear only when two working days are counted together. The "
+                      "Directive limits the \"daily\" working time \"in each 24 period\" (art. 7(1)), "
+                      "so this reading is uncertain: they are not listed among the results."))
     notes += FIXED_NOTES
     return _report(
         "analysed", "Driver card activity read as one driver's working time.", findings,
         period={"start": r561.iso_utc(timeline.start), "end": r561.iso_utc(timeline.end),
                 "days_recorded": timeline.days, "days_missing": timeline.missing_days},
         totals=totals,
+        night_across_days=night_across,
         weeks=[{**week, "start": r561.iso_utc(week["start"])[:10]} for week in weeks],
         notes=[{"code": code, "text": text} for code, text in notes])
 
@@ -538,6 +559,10 @@ def format_report(report) -> list[str]:
         status = "INFRINGEMENT" if finding["status"] == STATUS_INFRINGEMENT else "TO BE CHECKED"
         lines.append(f"[{status}] {finding['article']} {finding['start']} -> {finding['end']}")
         lines.append(f"    {finding['explanation']}")
+    if report["night_across_days"]:
+        lines += ["", "Over 10 hours in 24 only across two working days (not results, see Notes):"]
+        lines += [f"  {item['start']} -> {item['end']}  {r561.format_minutes(item['measured'])}"
+                  for item in report["night_across_days"]]
     if report["weeks"]:
         lines += ["", f"{'Week of':<12}{'Drive':>8}{'Work':>8}{'Total':>8}{'Avail.':>8}{'4-month avg':>13}"]
         for week in report["weeks"]:

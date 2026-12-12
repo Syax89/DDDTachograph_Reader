@@ -3331,8 +3331,14 @@ msgstr "Féadfaidh comhaontú comhchoiteann teorainneacha eile a leagan síos; n
 msgid "Some weeks of the period have no data."
 msgstr "Níl sonraí ann do roinnt seachtainí den tréimhse."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "Cuimsíonn na 24 uair codanna de dhá lá oibre; níl ceachtar acu os cionn 10 n-uaire as féin."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Os cionn 10 n-uaire thar dhá lá oibre ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Tréimhsí os cionn 10 n-uaire oibre in 24 le hobair oíche, ach amháin nuair a chomhairtear dhá lá oibre le chéile: {count}. Cuireann an Treoir teorainn leis an am oibre laethúil i ngach tréimhse 24 uair, mar sin tá an léamh seo éiginnte: níl siad i measc na dtorthaí."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Tá na tréimhsí liostaithe sa chrann faoin rannán seo."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Is é is am oibre ann tiomáint agus obair eile mar atá marcáilte ar an gcárta. Ní chomhairtear am ar fáil."

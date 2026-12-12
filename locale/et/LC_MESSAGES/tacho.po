@@ -3319,8 +3319,14 @@ msgstr "Kollektiivleping võib kehtestada muud piirid; ka 60 tundi on lubatud ai
 msgid "Some weeks of the period have no data."
 msgstr "Mõne perioodi nädala kohta andmed puuduvad."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "Need 24 tundi hõlmavad osi kahest tööpäevast; kumbki eraldi ei ületa 10 tundi."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Üle 10 tunni kahe tööpäeva peale kokku ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Ajavahemikud, kus öötöö korral on 24 tunni jooksul üle 10 töötunni ainult siis, kui kaks tööpäeva kokku arvestada: {count}. Direktiiv piirab päevast tööaega igas 24-tunnises ajavahemikus, seega on see tõlgendus ebakindel: neid tulemuste hulgas ei ole."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Ajavahemikud on loetletud puus selle jaotise all."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Tööaeg on sõit ja muu töö, nagu kaardil märgitud. Valmisolekuaega ei arvestata."

@@ -3319,8 +3319,14 @@ msgstr "Ein Tarifvertrag kann andere Grenzen setzen; auch 60 Stunden sind nur zu
 msgid "Some weeks of the period have no data."
 msgstr "Für einige Wochen des Zeitraums gibt es keine Daten."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "Die 24 Stunden umfassen Teile zweier Arbeitstage; keiner davon liegt allein über 10 Stunden."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Über 10 Stunden über zwei Arbeitstage hinweg ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Zeiträume mit mehr als 10 Arbeitsstunden in 24 Stunden mit Nachtarbeit, nur wenn zwei Arbeitstage zusammengezählt werden: {count}. Die Richtlinie begrenzt die tägliche Arbeitszeit je 24-Stunden-Zeitraum; diese Auslegung ist daher unsicher: Sie zählen nicht zu den Ergebnissen."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Die Zeiträume stehen im Baum unter diesem Abschnitt."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Arbeitszeit sind Lenken und andere Arbeiten, wie auf der Karte markiert. Bereitschaft wird nicht gezählt."

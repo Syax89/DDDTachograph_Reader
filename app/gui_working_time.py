@@ -104,15 +104,37 @@ def reason_text(code):
         "week_derogation": _("A collective agreement may set other limits; 60 hours are also "
                              "allowed only if the 4-month average stays within 48 hours."),
         "missing_weeks": _("Some weeks of the period have no data."),
-        "two_working_days": _("The 24 hours take in parts of two working days; neither is over "
-                              "10 hours on its own."),
     }[code]
+
+
+def night_title(report):
+    return _("Over 10 hours across two working days ({count})").format(
+        count=len(report["night_across_days"]))
+
+
+def night_note(report):
+    """The one note on the periods over 10 h only across two working days."""
+    return _("Periods over 10 hours of work in 24 with night work only when two working days are "
+             "counted together: {count}. The Directive limits daily working time in each 24-hour "
+             "period, so this reading is uncertain: they are not among the results.").format(
+                 count=len(report["night_across_days"]))
+
+
+def night_table(report):
+    columns = Columns([_("From"), _("To"), _("Measured")])
+    columns.copy_note = copy_note()
+    rows = [[_when(item["start"]), _when(item["end"]), _fmt_duration_minutes(item["measured"])]
+            for item in report["night_across_days"]]
+    return columns, rows
 
 
 def about(report):
     """The paragraphs that hold for every result of *report*."""
     totals = report["totals"]
-    lines = [
+    lines = []
+    if report["night_across_days"]:
+        lines.append(f"{night_note(report)} {_('The periods are listed under this section in the tree.')}")
+    lines += [
         _("Working time is driving and other work as marked on the card. Availability is not "
           "counted."),
         _("Work for other employers is not on the card, and the card does not say whether the "

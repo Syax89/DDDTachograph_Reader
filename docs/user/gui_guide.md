@@ -218,6 +218,7 @@ A driver card has a section of its own, **Working time (Dir. 2002/15/EC)** (Ital
 - **The table** lists one result per row: **Infringement** or **To be checked**, its start and end (UTC), the rule with its article, the value measured and the explanation.
 - **The panel** under the table explains the selected result and then says what holds for all of them: what counts as working time, availability not counted, other employers and self-employed drivers, derogations.
 - **Weekly working time**, under the section, lists every week (Monday to Sunday, UTC) with driving, other work, availability, unrecorded time and, when the data reach back 4 months, the weekly average.
+- **Over 10 hours across two working days**, under the section and only when there are such periods, lists the periods over 10 hours of work in 24 with night work that appear only when two working days are counted together. They are not results: whether the "daily" limit of art. 7(1) reaches them is uncertain. A note above the list and in the panel gives their number.
 - Copying rows adds the line *Working time (Dir. 2002/15/EC): Indicative only; not a legal determination.*
 
 Only a break rule the card proves is an **Infringement**; the weekly and night limits, and anything that rests on unrecorded time, availability or the edge of the data, are **To be checked**. No result does not show that the limits were respected. The rules and how they are read are in the [CLI Guide](cli_guide.md#working-time-directive-200215ec).

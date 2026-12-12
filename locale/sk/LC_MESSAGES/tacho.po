@@ -3323,8 +3323,14 @@ msgstr "Kolektívna zmluva môže stanoviť iné limity; aj 60 hodín je prípus
 msgid "Some weeks of the period have no data."
 msgstr "Pre niektoré týždne obdobia nie sú údaje."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "Týchto 24 hodín zahŕňa časti dvoch pracovných dní; žiadny sám nepresahuje 10 hodín."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Vyše 10 hodín naprieč dvoma pracovnými dňami ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Obdobia s viac ako 10 hodinami práce počas 24 s nočnou prácou, len keď sa dva pracovné dni počítajú spolu: {count}. Smernica obmedzuje denný pracovný čas v každom období 24 hodín, takže tento výklad je neistý: nie sú medzi výsledkami."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Obdobia sú uvedené v strome pod týmto oddielom."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Pracovný čas je vedenie vozidla a iná práca, ako sú označené na karte. Pohotovosť sa nepočíta."

@@ -3319,8 +3319,14 @@ msgstr "Kjarasamningur getur sett önnur mörk; 60 klst. eru líka aðeins leyf�
 msgid "Some weeks of the period have no data."
 msgstr "Engin gögn eru fyrir sumar vikur tímabilsins."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "Þessar 24 klst. ná yfir hluta tveggja vinnudaga; hvorugur fer einn og sér yfir 10 klst."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Yfir 10 klst. yfir tvo vinnudaga ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Tímabil með yfir 10 vinnustundum á 24 með næturvinnu aðeins þegar tveir vinnudagar eru taldir saman: {count}. Tilskipunin takmarkar daglegan vinnutíma á hverju 24 klst. tímabili og því er þessi túlkun óviss: þau eru ekki meðal niðurstaðnanna."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Tímabilin eru talin upp í trénu undir þessum hluta."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Vinnutími er akstur og önnur vinna eins og merkt er á kortinu. Biðtími er ekki talinn."

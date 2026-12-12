@@ -3323,8 +3323,14 @@ msgstr "Koplīgums var noteikt citus ierobežojumus; arī 60 stundas ir atļauta
 msgid "Some weeks of the period have no data."
 msgstr "Par dažām perioda nedēļām nav datu."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "Šīs 24 stundas aptver divu darba dienu daļas; neviena no tām atsevišķi nepārsniedz 10 stundas."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Vairāk nekā 10 stundas divās darba dienās ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Laikposmi, kuros ar nakts darbu darbs 24 stundās pārsniedz 10 stundas tikai tad, ja divas darba dienas skaita kopā: {count}. Direktīva ierobežo dienas darba laiku katrā 24 stundu laikposmā, tāpēc šis lasījums ir nenoteikts: tie nav iekļauti rezultātos."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Laikposmi ir uzskaitīti kokā zem šīs sadaļas."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Darba laiks ir vadīšana un cits darbs, kā atzīmēts kartē. Gatavība netiek skaitīta."

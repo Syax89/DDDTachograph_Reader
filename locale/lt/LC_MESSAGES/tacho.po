@@ -3323,8 +3323,14 @@ msgstr "Kolektyvinė sutartis gali nustatyti kitas ribas; 60 valandų taip pat l
 msgid "Some weeks of the period have no data."
 msgstr "Apie kai kurias laikotarpio savaites duomenų nėra."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "Šios 24 valandos apima dviejų darbo dienų dalis; nė viena atskirai neviršija 10 valandų."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Daugiau kaip 10 valandų per dvi darbo dienas ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Laikotarpiai, kai dirbant naktį darbas per 24 valandas viršija 10 valandų tik skaičiuojant dvi darbo dienas kartu: {count}. Direktyva riboja dienos darbo laiką kiekvienu 24 valandų laikotarpiu, todėl šis aiškinimas neaiškus: jie neįtraukti į rezultatus."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Laikotarpiai išvardyti medyje po šiuo skyriumi."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Darbo laikas yra vairavimas ir kitas darbas, kaip pažymėta kortelėje. Budėjimas neskaičiuojamas."

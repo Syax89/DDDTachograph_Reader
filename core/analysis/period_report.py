@@ -39,7 +39,8 @@ counts.
 The working time under Directive 2002/15/EC (:mod:`core.analysis.working_time`,
 in UTC) has two columns of its own, never added to the 561 counts. A result is
 counted as a 561 one, except the 4-month average, counted in the month its 4
-months end in.
+months end in. The night periods over 10 h only across two working days are no
+results and are not counted.
 """
 
 from __future__ import annotations
@@ -78,7 +79,8 @@ COLUMNS = (
 LABEL_561 = "561 counts"
 LABEL_2002_15 = "2002/15 counts"
 NOTE_2002_15 = (f"{FINDING_NOTICE} Working time (driving and other work) in UTC, apart from the 561 counts; "
-                "availability is not counted, work for other employers is not on the card.")
+                "availability is not counted, work for other employers is not on the card. Over 10 hours "
+                "in 24 with night work only across two working days is uncertain and not counted.")
 NOTES = ((LABEL_561, FINDING_NOTICE), (LABEL_2002_15, NOTE_2002_15), (LABEL_NOTICE, LEGAL_NOTICE))
 
 

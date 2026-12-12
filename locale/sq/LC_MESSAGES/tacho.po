@@ -3319,8 +3319,14 @@ msgstr "Një kontratë kolektive mund të caktojë kufij të tjerë; edhe 60 or�
 msgid "Some weeks of the period have no data."
 msgstr "Për disa javë të periudhës nuk ka të dhëna."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "24 orët përfshijnë pjesë të dy ditëve pune; asnjëra më vete nuk i kalon 10 orë."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Mbi 10 orë përgjatë dy ditëve pune ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Periudha me mbi 10 orë punë në 24 me punë nate vetëm kur dy ditë pune numërohen së bashku: {count}. Direktiva e kufizon kohën ditore të punës në çdo periudhë 24 orë, prandaj ky lexim është i pasigurt: ato nuk janë ndër rezultatet."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Periudhat janë renditur në pemë nën këtë seksion."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Koha e punës është drejtimi i mjetit dhe puna tjetër siç shënohen në kartë. Disponueshmëria nuk llogaritet."

@@ -3319,8 +3319,14 @@ msgstr "Kollektív szerződés más korlátokat is megállapíthat; a 60 óra is
 msgid "Some weeks of the period have no data."
 msgstr "Az időszak egyes heteiről nincs adat."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "A 24 óra két munkanap részeit fogja át; egyik sem haladja meg önmagában a 10 órát."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "10 óra felett, két munkanapon átívelve ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Olyan időszakok, amelyekben éjszakai munka mellett a 24 órán belüli munka csak két munkanap együttes számításával haladja meg a 10 órát: {count}. Az irányelv a napi munkaidőt minden 24 órás időszakban korlátozza, ezért ez az értelmezés bizonytalan: nem szerepelnek az eredmények között."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Az időszakok a fában, e szakasz alatt találhatók."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "A munkaidő a vezetés és az egyéb munka, ahogyan a kártyán jelölve van. A rendelkezésre állás nem számít bele."

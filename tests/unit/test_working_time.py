@@ -212,12 +212,41 @@ def test_a_rest_shorter_than_nine_hours_joins_the_days_and_counts_as_break():
     assert run(at("06:00"), ("WORK", 330), ("REST", 480), ("WORK", 330))["findings"] == []
 
 
-def test_ten_hour_limit_is_read_on_any_24_hours_with_night_work():
+# ── 10 hours: one working day is a result; two counted together are only noted ──
+def test_over_ten_hours_only_across_two_working_days_is_no_result():
     # 06:00-16:45, 9h15 of rest, then night work 02:00-06:00: 14 h of work in 24.
     report = run(at("06:00"), *TEN_HOURS, ("REST", 555), ("WORK", 240))
+    assert report["findings"] == [] and report["summary"]["indeterminate"] == 0
+    assert report["night_across_days"] == [{"start": "2024-01-01T06:00Z", "end": "2024-01-02T06:00Z",
+                                            "measured": 840, "limit": 600, "unit": "min"}]
+    (note,) = [n["text"] for n in report["notes"] if n["code"] == "night_across_days"]
+    assert note.startswith("1 period(s)") and '"in each 24 period"' in note and "uncertain" in note
+    text = "\n".join(wt.format_report(report))
+    assert "only across two working days" in text
+    assert "2024-01-01T06:00Z -> 2024-01-02T06:00Z  14h00" in text and note in text
+
+
+def test_a_long_day_whose_night_work_is_the_next_days_is_no_result():
+    # 10h30 by day, 06:00-17:15, then 02:30-04:30: the night work is the next day's.
+    day = [("WORK", 315), ("REST", 45), ("WORK", 315)]
+    report = run(at("06:00"), *day, ("REST", 555), ("WORK", 120))
+    assert wt.RULE_NIGHT not in {f["rule"] for f in report["findings"]}
+    assert [p["measured"] for p in report["night_across_days"]] == [750]
+
+
+def test_one_day_over_ten_hours_is_a_result_and_the_others_are_listed_apart():
+    # Monday 21:00: 10h10 of night work in one day. Thursday and Friday: 14 h in 24.
+    report = run(at("21:00"), ("WORK", 300), ("REST", 45), ("WORK", 310),
+                 ("REST", 3 * DAY - 655 - 900), *TEN_HOURS, ("REST", 555), ("WORK", 240))
     assert results(report) == [(wt.RULE_NIGHT, CHECK)]
-    assert report["findings"][0]["measured"] == 840
-    assert report["findings"][0]["reasons"] == ["night_derogation", "two_working_days"]
+    assert report["findings"][0]["measured"] == 610
+    assert report["findings"][0]["reasons"] == ["night_derogation"]
+    assert [p["measured"] for p in report["night_across_days"]] == [840]
+
+
+def test_no_periods_across_two_days_no_note():
+    report = run(at("06:00"), ("WORK", 240))
+    assert report["night_across_days"] == [] and "night_across_days" not in codes(report)
 
 
 def test_no_night_work_no_ten_hour_limit():

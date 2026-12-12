@@ -3319,8 +3319,14 @@ msgstr "Toplu iş sözleşmesi başka sınırlar koyabilir; 60 saate de yalnızc
 msgid "Some weeks of the period have no data."
 msgstr "Dönemin bazı haftaları için veri yok."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "24 saat iki iş gününün parçalarını kapsar; hiçbiri tek başına 10 saati aşmaz."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "İki iş gününe yayılan 10 saat üstü ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Yalnızca iki iş günü birlikte sayıldığında, gece çalışmasıyla 24 saatte 10 saati aşan çalışma dönemleri: {count}. Direktif, günlük çalışma süresini her 24 saatlik dönemde sınırlar; bu nedenle bu yorum belirsizdir: sonuçlar arasında yer almazlar."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Dönemler ağaçta bu bölümün altında listelenir."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Çalışma süresi, kartta işaretlendiği biçimde sürüş ve diğer işlerdir. Müsaitlik sayılmaz."

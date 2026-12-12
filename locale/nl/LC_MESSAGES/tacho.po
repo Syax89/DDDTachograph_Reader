@@ -3319,8 +3319,14 @@ msgstr "Een cao kan andere grenzen stellen; ook 60 uur mag alleen als het gemidd
 msgid "Some weeks of the period have no data."
 msgstr "Voor sommige weken van de periode zijn er geen gegevens."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "De 24 uur omvatten delen van twee werkdagen; geen van beide komt op zichzelf boven 10 uur."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Meer dan 10 uur over twee werkdagen heen ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perioden met meer dan 10 uur werk in 24 uur met nachtarbeid alleen wanneer twee werkdagen samen worden geteld: {count}. De richtlijn begrenst de dagelijkse werktijd per periode van 24 uur, dus deze lezing is onzeker: ze staan niet bij de resultaten."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "De perioden staan in de boom onder deze sectie."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Arbeidstijd is rijden en andere werkzaamheden zoals op de kaart gemarkeerd. Beschikbaarheid telt niet mee."

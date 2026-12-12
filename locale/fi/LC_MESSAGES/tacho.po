@@ -3319,8 +3319,14 @@ msgstr "Työehtosopimus voi asettaa muut rajat; myös 60 tuntia sallitaan vain, 
 msgid "Some weeks of the period have no data."
 msgstr "Joiltakin jakson viikoilta ei ole tietoja."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "24 tuntia kattaa osia kahdesta työpäivästä; kumpikaan ei yksin ylitä 10 tuntia."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Yli 10 tuntia kahden työpäivän yli ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Jaksot, joissa yötyön yhteydessä työtä on yli 10 tuntia 24 tunnissa vain, kun kaksi työpäivää lasketaan yhteen: {count}. Direktiivi rajoittaa päivittäistä työaikaa kullakin 24 tunnin jaksolla, joten tämä tulkinta on epävarma: ne eivät ole tulosten joukossa."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Jaksot on lueteltu puussa tämän osion alla."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Työaikaa on ajo ja muu työ kortille merkityllä tavalla. Valmiusaikaa ei lasketa."

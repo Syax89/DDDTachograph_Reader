@@ -3319,8 +3319,14 @@ msgstr "Συλλογική σύμβαση μπορεί να ορίζει άλλ�
 msgid "Some weeks of the period have no data."
 msgstr "Για ορισμένες εβδομάδες της περιόδου δεν υπάρχουν δεδομένα."
 
-msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
-msgstr "Οι 24 ώρες καλύπτουν τμήματα δύο εργάσιμων ημερών· καμία δεν υπερβαίνει μόνη της τις 10 ώρες."
+msgid "Over 10 hours across two working days ({count})"
+msgstr "Πάνω από 10 ώρες σε δύο εργάσιμες ημέρες μαζί ({count})"
+
+msgid "Periods over 10 hours of work in 24 with night work only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Περίοδοι με πάνω από 10 ώρες εργασίας σε 24 με νυχτερινή εργασία μόνο όταν δύο εργάσιμες ημέρες μετρώνται μαζί: {count}. Η οδηγία περιορίζει τον ημερήσιο χρόνο εργασίας σε κάθε περίοδο 24 ωρών, άρα αυτή η ανάγνωση είναι αβέβαιη: δεν περιλαμβάνονται στα αποτελέσματα."
+
+msgid "The periods are listed under this section in the tree."
+msgstr "Οι περίοδοι αναγράφονται στο δέντρο κάτω από αυτή την ενότητα."
 
 msgid "Working time is driving and other work as marked on the card. Availability is not counted."
 msgstr "Χρόνος εργασίας είναι η οδήγηση και η άλλη εργασία όπως σημειώνονται στην κάρτα. Η διαθεσιμότητα δεν μετράται."
