@@ -2774,9 +2774,6 @@ msgstr "Ulusal muafiyetler ve 13–14. maddeler kapsamındaki muafiyetler değer
 msgid "Working time."
 msgstr "Çalışma süresi."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Haftalık çalışma süresi sınırları ve diğer işlerin kaydı değerlendirilmez."
-
 msgid "Unrecorded periods."
 msgstr "Kaydedilmemiş dönemler."
 
@@ -3237,3 +3234,150 @@ msgstr "Kart manuel giriş olmadan çıkarılmış (md. 34/3): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Kartın verisi, ihlal değil."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Haftalık çalışma süresi sınırları ve diğer işlerin kaydı, (AT) 561/2006 sayılı Tüzük sonuçlarının parçası değildir. 2002/15/AT sayılı Direktif uyarınca Çalışma süresi bölümü, karttaki faaliyetlerden yalnızca molaları, haftalık saatleri ve gece sınırını okur; dinlenme süreleri, istisnalar, başka işverenler için yapılan işler ve işverenin kayıtları değerlendirilmez."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Çalışma süresi (Dir. 2002/15/AT)"
+
+msgid "Weekly working time"
+msgstr "Haftalık çalışma süresi"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "2002/15/AT sayılı Direktif (İtalya: D.Lgs. 234/2007), (AT) 561/2006 sayılı Tüzük sonuçlarından ayrı. Saatler UTC."
+
+msgid "Infringement"
+msgstr "İhlal"
+
+msgid "To be checked"
+msgstr "Kontrol edilmeli"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Molasız çalışma (en çok 6 saat)"
+
+msgid "Break total in the working day"
+msgstr "İş gününde toplam mola"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "Gece çalışmasıyla 24 saatte 10 saat"
+
+msgid "60 hours of work in a week"
+msgstr "Bir haftada 60 saat çalışma"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "4 ay boyunca haftada ortalama 48 saat"
+
+msgid "Art. 5(1)"
+msgstr "md. 5/1"
+
+msgid "Art. 5(1)-(2)"
+msgstr "md. 5/1-2"
+
+msgid "Art. 7(1)"
+msgstr "md. 7/1"
+
+msgid "Art. 4"
+msgstr "md. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "En az 15 dakikalık mola olmadan {time} çalışma."
+
+msgid "{time} of work with no recorded break."
+msgstr "Kayıtlı mola olmadan {time} çalışma."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "İş gününde {work} çalışma, {taken} mola ({needed} gerekli)."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "Gece çalışması içeren 24 saatte {time} çalışma."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "Haftada {time} çalışma (sınır 60 saat)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Bu 4 ayın verisi olan haftalarında haftada ortalama {time} çalışma (verisiz: {missing}): 48 saat sınırı değerlendirilemez."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "4 ay boyunca haftada ortalama {time} çalışma (sınır 48 saat)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Müsaitlik olarak kaydedilen süre mola değildir; müsaitlik olarak işaretlenmiş bir mola olabilir."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Kaydedilmemiş süre bir molayı veya dinlenmeyi gizleyebilir."
+
+msgid "The data start or end inside this working day."
+msgstr "Veriler bu iş gününün içinde başlıyor veya bitiyor."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Genel kural: toplu iş sözleşmeleri veya ulusal hukuk istisna getirebilir (md. 8/1) ve program hangilerinin geçerli olduğunu bilmez."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Toplu iş sözleşmesi başka sınırlar koyabilir; 60 saate de yalnızca 4 aylık ortalama 48 saati aşmazsa izin verilir."
+
+msgid "Some weeks of the period have no data."
+msgstr "Dönemin bazı haftaları için veri yok."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "24 saat iki iş gününün parçalarını kapsar; hiçbiri tek başına 10 saati aşmaz."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Çalışma süresi, kartta işaretlendiği biçimde sürüş ve diğer işlerdir. Müsaitlik sayılmaz."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Başka işverenler için yapılan iş kartta yoktur ve kart, sahibinin kendi hesabına çalışıp çalışmadığını göstermez."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Toplu iş sözleşmeleri veya ulusal hukuk haftalık ve gece sınırlarına istisna getirebilir, molalara getiremez."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Dönemdeki müsaitlik, sayılmadı: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "İş günleri içinde kaydedilmemiş süre: {time}. Molalar veya dinlenme eksik olabilir."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "00:00–07:00 arasında çalışılan ama 03:00–04:00 arasında çalışılmayan günler, olası gece çalışması, değerlendirilmedi: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "İhlaller: {infringements} · Kontrol edilmeli: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Kartın kaydettiklerinde bir şey bulunamadı. Bu, sınırlara uyulduğunu göstermez."
+
+msgid "From"
+msgstr "Başlangıç"
+
+msgid "Rule"
+msgstr "Kural"
+
+msgid "Measured"
+msgstr "Ölçülen"
+
+msgid "To"
+msgstr "Bitiş"
+
+msgid "Explanation"
+msgstr "Açıklama"
+
+msgid "Week from"
+msgstr "Hafta başı"
+
+msgid "Driving"
+msgstr "Sürüş"
+
+msgid "Other work"
+msgstr "Diğer iş"
+
+msgid "Working time"
+msgstr "Çalışma süresi"
+
+msgid "Availability"
+msgstr "Müsaitlik"
+
+msgid "Unrecorded"
+msgstr "Kaydedilmemiş"
+
+msgid "Weekly average, 4 months"
+msgstr "Haftalık ortalama, 4 ay"

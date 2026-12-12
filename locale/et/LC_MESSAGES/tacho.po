@@ -2774,9 +2774,6 @@ msgstr "Riiklikke erandeid ja art 13–14 kohaseid erandeid ei hinnata. OUT-rež
 msgid "Working time."
 msgstr "Tööaeg."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Iganädalase tööaja piirmäärasid ja muu töö salvestamist ei hinnata."
-
 msgid "Unrecorded periods."
 msgstr "Salvestamata ajavahemikud."
 
@@ -3237,3 +3234,150 @@ msgstr "Kaart eemaldatud ilma käsitsi sisestuseta (artikli 34 lõige 3): {count
 
 msgid "Data of the card, not an infringement."
 msgstr "Kaardi andmed, mitte rikkumine."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Nädalased tööaja piirangud ja muu töö registreerimine ei kuulu määruse (EÜ) nr 561/2006 tulemuste hulka. Direktiivi 2002/15/EÜ alusel loeb jaotis Tööaeg kaardi tegevusest ainult pause, nädalatunde ja öötöö piiri; puhkeaegu, erandeid, teistele tööandjatele tehtud tööd ja tööandja arvestust ei hinnata."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Tööaeg (dir 2002/15/EÜ)"
+
+msgid "Weekly working time"
+msgstr "Nädalane tööaeg"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Direktiiv 2002/15/EÜ (Itaalia: D.Lgs. 234/2007), eraldi määruse (EÜ) nr 561/2006 tulemustest. Ajad UTC-s."
+
+msgid "Infringement"
+msgstr "Rikkumine"
+
+msgid "To be checked"
+msgstr "Kontrollida"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Töö ilma pausita (kuni 6 tundi)"
+
+msgid "Break total in the working day"
+msgstr "Pausid kokku tööpäeval"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 tundi 24 jooksul koos öötööga"
+
+msgid "60 hours of work in a week"
+msgstr "60 töötundi nädalas"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Keskmiselt 48 tundi nädalas 4 kuu jooksul"
+
+msgid "Art. 5(1)"
+msgstr "art 5 lg 1"
+
+msgid "Art. 5(1)-(2)"
+msgstr "art 5 lg 1-2"
+
+msgid "Art. 7(1)"
+msgstr "art 7 lg 1"
+
+msgid "Art. 4"
+msgstr "art 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} tööd ilma vähemalt 15-minutilise pausita."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} tööd ilma registreeritud pausita."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} tööd tööpäeval ja {taken} pausi (vaja {needed})."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} tööd 24 tunni jooksul, mis sisaldavad öötööd."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} tööd nädalas (piir 60 tundi)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Keskmiselt {time} tööd nädalas nende 4 kuu andmetega nädalatel (andmeteta: {missing}): 48 tunni piiri ei saa hinnata."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Keskmiselt {time} tööd nädalas 4 kuu jooksul (piir 48 tundi)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Valmisolekuna registreeritud aeg ei ole paus; see võis olla valmisolekuks märgitud paus."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Registreerimata aeg võib varjata pausi või puhkust."
+
+msgid "The data start or end inside this working day."
+msgstr "Andmed algavad või lõpevad selle tööpäeva sees."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Üldreegel: kollektiivlepingud või riigisisene õigus võivad teha erandi (art 8 lg 1) ja programm ei tea, millised kehtivad."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Kollektiivleping võib kehtestada muud piirid; ka 60 tundi on lubatud ainult siis, kui 4 kuu keskmine jääb 48 tunni piiresse."
+
+msgid "Some weeks of the period have no data."
+msgstr "Mõne perioodi nädala kohta andmed puuduvad."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "Need 24 tundi hõlmavad osi kahest tööpäevast; kumbki eraldi ei ületa 10 tundi."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Tööaeg on sõit ja muu töö, nagu kaardil märgitud. Valmisolekuaega ei arvestata."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Teistele tööandjatele tehtud töö ei ole kaardil ja kaart ei näita, kas omanik on füüsilisest isikust ettevõtja."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Kollektiivlepingud või riigisisene õigus võivad teha erandi nädala- ja öötöö piiridest, mitte pausidest."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Valmisolek perioodil, arvestamata: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Registreerimata aeg tööpäevade sees: {time}. Pause või puhkust võib puudu olla."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Tööpäevad tööga 00:00–07:00, kuid mitte 03:00–04:00, võimalik öötöö, hindamata: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Rikkumised: {infringements} · Kontrollida: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Kaardi andmetest ei leitud midagi. See ei tõenda, et piiranguid järgiti."
+
+msgid "From"
+msgstr "Alates"
+
+msgid "Rule"
+msgstr "Reegel"
+
+msgid "Measured"
+msgstr "Mõõdetud"
+
+msgid "To"
+msgstr "Kuni"
+
+msgid "Explanation"
+msgstr "Selgitus"
+
+msgid "Week from"
+msgstr "Nädal alates"
+
+msgid "Driving"
+msgstr "Sõit"
+
+msgid "Other work"
+msgstr "Muu töö"
+
+msgid "Working time"
+msgstr "Tööaeg"
+
+msgid "Availability"
+msgstr "Valmisolek"
+
+msgid "Unrecorded"
+msgstr "Registreerimata"
+
+msgid "Weekly average, 4 months"
+msgstr "Nädala keskmine, 4 kuud"

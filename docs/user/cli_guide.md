@@ -281,6 +281,46 @@ card slot, not per driver, so the report only says so. Analyse the driver card.
 > the recorded data and a subset of the Regulation; use it to find periods
 > worth a closer look, not to decide whether a driver broke the law.
 
+### Working Time (Directive 2002/15/EC)
+
+`--rules` also prints, for a driver card, an **indicative** check of the working
+time of mobile workers under Directive
+[2002/15/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0015)
+(Italy: D.Lgs. 234/2007). It is a report of its own, with `--json` under
+`working_time_2002_15`; nothing in it is added to the Regulation (EC) No
+561/2006 results. The window shows the same results (see the
+[GUI Guide](gui_guide.md#working-time-directive-200215ec)).
+
+| Rule | Article | Result |
+|------|---------|--------|
+| No more than 6 consecutive hours of work without a break | art. 5(1) | Infringement, or To be checked |
+| 30 minutes of break for more than 6 and up to 9 hours of work, 45 above 9, in parts of at least 15 | art. 5(1)-(2) | Infringement, or To be checked |
+| 60 hours of work in a week | art. 4 | To be checked |
+| Average of 48 hours a week over 4 months | art. 4 | To be checked |
+| 10 hours of work in 24 hours with night work | art. 7(1) | To be checked |
+
+How the card is read (where the texts leave a question open, the reading that
+cannot make a false infringement; these are the program's inferences):
+
+- **Working time** is driving and other work, as marked on the card. Availability
+  is not counted and is not a break.
+- **Break** is recorded rest of at least 15 minutes.
+- **Working day**: the work between two stretches without work that hold 9 hours
+  of rest in one piece, or that hold unrecorded time and last 9 hours. The
+  Directive does not define it. A shorter rest counts as a break of the day.
+- **Night work**: work that touches 03:00-04:00 UTC. Work between 00:00 and 07:00
+  that does not touch it is only noted. National law fixes the night period.
+- **Week**: Monday 00:00 to Sunday 24:00, in UTC.
+- **Infringement** only when the card proves it. Availability or unrecorded time
+  that may hide a break, and data that start or end inside the working day, make
+  the result **To be checked**.
+
+Not assessed: penalties, derogations of collective agreements or national law and
+compensation for night work, rest periods (art. 6: see the driving and rest times
+above), the employer's working-time records, work not marked on the card (also for
+other employers, which art. 4 counts: the hours are a minimum), and vehicle-unit
+downloads. The card does not say whether the holder is self-employed.
+
 ### Verbose Output
 
 Use `-v` or `--verbose` for detailed debug logs and full Python tracebacks on errors:
@@ -324,14 +364,21 @@ counts once (the more complete copy wins). Distance is the card's daily distance
 the odometer increase from the previous calendar day. The report can be
 combined with any other option; without FILE the table goes to the screen.
 
+Two more columns, for drivers, count the infringements and the results to be checked
+under Directive 2002/15/EC ([working time](#working-time-directive-200215ec), in UTC), apart
+from the 561 counts; the 4-month average is counted in the month its 4 months end
+in. Their line under the table starts with *2002/15 counts*, and the `.csv` and
+`.xlsx` files carry the same note.
+
 A further column, *Card out, no manual entry (periods, information)* (*34(3) info* on the screen), counts the periods of the note above for drivers, in the month the period starts, and is empty for vehicles. It is information outside the totals: the infringement and indeterminate counts do not include it. A line under the table repeats the note.
 
 The 561 counts are indicative, and every output says so: the terminal table ends
 with the line *561 counts: Indicative only; not a legal determination.*; the
 `.csv` file has its header in the first row and the data below it, then a blank
-row and two label/text rows (the 561 note and the legal notice); the `.xlsx`
+row and three label/text rows (the 561 note, the 2002/15 note and the legal notice); the `.xlsx`
 file keeps the table alone on the *Period report* sheet and puts the notes on a
-*Notes* sheet and as comments on the two 561 column headings.
+*Notes* sheet and as comments on the column headings of the 561 and 2002/15
+counts.
 
 ## Complete Option Reference
 
@@ -348,9 +395,9 @@ file keeps the table alone on the *Period report* sheet and puts the notes on a
 | `--period-report` | `[FILE]` | Monthly totals per driver/vehicle over every input (`.csv`/`.xlsx`; printed without FILE) |
 | `--all` | `[DIR]` | Generate all four formats into a directory (in a batch: every file's reports into that one directory) |
 | `--summary` | — | Show the compact text summary on screen |
-| `--rules` | — | Indicative Regulation (EC) No 561/2006 driving/rest-time analysis (driver cards); added to `--json` as `regulation_561` |
+| `--rules` | — | Indicative Regulation (EC) No 561/2006 driving/rest-time analysis (driver cards); added to `--json` as `regulation_561`. Also the [working time](#working-time-directive-200215ec), as `working_time_2002_15` |
 | `--transport` | `goods`\|`passenger` | With `--rules`: the kind of transport; rules out the other sector's derogations |
-| `--week-timezone` | IANA name (default `UTC`) | With `--rules` or `--period-report`: the time zone the weeks of art. 4(i) run in |
+| `--week-timezone` | IANA name (default `UTC`) | With `--rules` or `--period-report`: the time zone the weeks of art. 4(i) of Reg. 561/2006 run in (the working time is always in UTC) |
 | `--version` | — | Print the reader version (`TachoReader 2.11.0`) |
 | `-v`, `--verbose` | — | Verbose debug output |
 | `-q`, `--quiet` | — | Suppress all screen output (files only); `--json -` still writes the JSON to standard output |

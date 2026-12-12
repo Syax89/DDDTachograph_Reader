@@ -211,6 +211,19 @@ Periods the card did not record never produce an infringement: when a result dep
 
 ---
 
+## Working Time (Directive 2002/15/EC)
+
+A driver card has a section of its own, **Working time (Dir. 2002/15/EC)** (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results: nothing in it enters their column, cards, month rows or counts. A vehicle-unit download does not have it.
+
+- **The table** lists one result per row: **Infringement** or **To be checked**, its start and end (UTC), the rule with its article, the value measured and the explanation.
+- **The panel** under the table explains the selected result and then says what holds for all of them: what counts as working time, availability not counted, other employers and self-employed drivers, derogations.
+- **Weekly working time**, under the section, lists every week (Monday to Sunday, UTC) with driving, other work, availability, unrecorded time and, when the data reach back 4 months, the weekly average.
+- Copying rows adds the line *Working time (Dir. 2002/15/EC): Indicative only; not a legal determination.*
+
+Only a break rule the card proves is an **Infringement**; the weekly and night limits, and anything that rests on unrecorded time, availability or the edge of the data, are **To be checked**. No result does not show that the limits were respected. The rules and how they are read are in the [CLI Guide](cli_guide.md#working-time-directive-200215ec).
+
+---
+
 ## Detailed Speed (VU files)
 
 Selecting **Detailed Speed** opens a **speed dashboard** (KPI cards + per-day statistics). Its *Time above 90 km/h* and *Periods above 90 km/h* are measured against a fixed 90 km/h the program chose: it is not the speed limit of the vehicle or of the road, and hovering over the card or the column heading says so. Expanding it lists each day; selecting a day opens the **speed graph**:
@@ -254,12 +267,13 @@ It cannot be closed. It appears:
 | Where | Why |
 |-------|-----|
 | **Daily Activities** of a driver card | The Regulation (EC) No 561/2006 results, including a table with only "—" |
+| **Working time (Dir. 2002/15/EC)** of a driver card | The working-time results, including an empty table |
 | **Detailed Speed**, the dashboard and each day's chart | Time above a fixed 90 km/h, or above the calibration's authorised speed |
 | The **Vehicle** summary, when it shows a calibration status | "EXPIRED" and "Due in" are counted from today |
 
 The **integrity verdict** has its own note instead (a technical check, not an official verification — see [Integrity Status](#integrity-status)). Raw data views, such as a record table or a vehicle unit's activities, show no note: they show what the file holds, not a judgment.
 
-The link *What is not assessed ›* opens a window that starts with the statement above and then lists what the Regulation (EC) No 561/2006 analysis does **not** assess — for example what the card does not say about two drivers (crew mode), occasional passenger services, the compensation of reduced weekly rests, where a rest was taken, ferry and train details, the country after a border crossing, the authorisation for a withdrawal of the card, exemptions, working time, severity and penalties — and what happens when a result could change because of one of them: it is shown as **To be checked**, not as an infringement. **Help › Legal notice** opens the full notice (see [Help and About](#help-and-about)).
+The link *What is not assessed ›* opens a window that starts with the statement above and then lists what the Regulation (EC) No 561/2006 analysis does **not** assess — for example what the card does not say about two drivers (crew mode), occasional passenger services, the compensation of reduced weekly rests, where a rest was taken, ferry and train details, the country after a border crossing, the authorisation for a withdrawal of the card, exemptions, the parts of working time that the *Working time* section does not read (rest periods, derogations, other employers, the employer's records), severity and penalties — and what happens when a result could change because of one of them: it is shown as **To be checked**, not as an infringement. **Help › Legal notice** opens the full notice (see [Help and About](#help-and-about)).
 
 ![Legal notice window](https://raw.githubusercontent.com/Syax89/DDDTachograph_Reader/master/docs/screenshots/05_legal_notice.png)
 

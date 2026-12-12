@@ -2774,9 +2774,6 @@ msgstr "Innlendar undanþágur og undanþágur skv. 13.–14. gr. eru ekki metna
 msgid "Working time."
 msgstr "Vinnutími."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Mörk vikulegs vinnutíma og skráning annarra starfa eru ekki metin."
-
 msgid "Unrecorded periods."
 msgstr "Óskráð tímabil."
 
@@ -3237,3 +3234,150 @@ msgstr "Kort tekið úr án handvirkrar færslu (34. gr. 3. mgr.): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Gögn kortsins, ekki brot."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Vikuleg mörk vinnutíma og skráning annarrar vinnu eru ekki hluti af niðurstöðum reglugerðar (EB) nr. 561/2006. Samkvæmt tilskipun 2002/15/EB les hlutinn Vinnutími aðeins hlé, vikustundir og næturmörk úr virkninni á kortinu; hvíldartímar, frávik, vinna fyrir aðra vinnuveitendur og skrár vinnuveitanda eru ekki metin."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Vinnutími (tilsk. 2002/15/EB)"
+
+msgid "Weekly working time"
+msgstr "Vikulegur vinnutími"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Tilskipun 2002/15/EB (Ítalía: D.Lgs. 234/2007), aðskilið frá niðurstöðum reglugerðar (EB) nr. 561/2006. Tímar í UTC."
+
+msgid "Infringement"
+msgstr "Brot"
+
+msgid "To be checked"
+msgstr "Þarf að athuga"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Vinna án hlés (mest 6 klst.)"
+
+msgid "Break total in the working day"
+msgstr "Hlé samtals á vinnudegi"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 klst. á 24 með næturvinnu"
+
+msgid "60 hours of work in a week"
+msgstr "60 vinnustundir á viku"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Meðaltal 48 klst. á viku yfir 4 mánuði"
+
+msgid "Art. 5(1)"
+msgstr "1. mgr. 5. gr."
+
+msgid "Art. 5(1)-(2)"
+msgstr "1-2. mgr. 5. gr."
+
+msgid "Art. 7(1)"
+msgstr "1. mgr. 7. gr."
+
+msgid "Art. 4"
+msgstr "4. gr."
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} vinna án hlés í minnst 15 mínútur."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} vinna án skráðs hlés."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} vinna á vinnudegi með {taken} hléi ({needed} þarf)."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} vinna innan 24 klst. með næturvinnu."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} vinna í vikunni (mörk 60 klst.)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Meðaltal {time} vinna á viku í vikum með gögnum þessa 4 mánuði ({missing} án): ekki er hægt að meta 48 klst. mörkin."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Meðaltal {time} vinna á viku yfir 4 mánuðina (mörk 48 klst.)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Tími skráður sem biðtími er ekki hlé; hugsanlega var það hlé merkt sem biðtími."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Óskráður tími getur falið hlé eða hvíld."
+
+msgid "The data start or end inside this working day."
+msgstr "Gögnin byrja eða enda inni í þessum vinnudegi."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Almenn regla: kjarasamningar eða landslög geta vikið frá (1. mgr. 8. gr.) og forritið veit ekki hvaða eiga við."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Kjarasamningur getur sett önnur mörk; 60 klst. eru líka aðeins leyfðar ef 4 mánaða meðaltalið helst innan 48 klst."
+
+msgid "Some weeks of the period have no data."
+msgstr "Engin gögn eru fyrir sumar vikur tímabilsins."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "Þessar 24 klst. ná yfir hluta tveggja vinnudaga; hvorugur fer einn og sér yfir 10 klst."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Vinnutími er akstur og önnur vinna eins og merkt er á kortinu. Biðtími er ekki talinn."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Vinna fyrir aðra vinnuveitendur er ekki á kortinu og kortið segir ekki hvort korthafinn sé sjálfstætt starfandi."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Kjarasamningar eða landslög geta vikið frá viku- og næturmörkum, ekki frá hléum."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Biðtími á tímabilinu, ekki talinn: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Óskráður tími innan vinnudaga: {time}. Hlé eða hvíld geta vantað."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Vinnudagar með vinnu milli 00:00 og 07:00 en ekki milli 03:00 og 04:00, hugsanlega næturvinna, ekki metnir: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Brot: {infringements} · Þarf að athuga: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Ekkert fannst í því sem kortið skráir. Það sýnir ekki að mörkin hafi verið virt."
+
+msgid "From"
+msgstr "Frá"
+
+msgid "Rule"
+msgstr "Regla"
+
+msgid "Measured"
+msgstr "Mælt"
+
+msgid "To"
+msgstr "Til"
+
+msgid "Explanation"
+msgstr "Skýring"
+
+msgid "Week from"
+msgstr "Vika frá"
+
+msgid "Driving"
+msgstr "Akstur"
+
+msgid "Other work"
+msgstr "Önnur vinna"
+
+msgid "Working time"
+msgstr "Vinnutími"
+
+msgid "Availability"
+msgstr "Biðtími"
+
+msgid "Unrecorded"
+msgstr "Óskráð"
+
+msgid "Weekly average, 4 months"
+msgstr "Vikumeðaltal, 4 mánuðir"

@@ -9,6 +9,7 @@ import pytest
 
 from core.analysis.period_report import (
     COLUMNS, NOTES, build_period_report, format_table, merge_days, write_period_report)
+from core.analysis import working_time
 from core.analysis.regulation_561 import analyse_days
 from tests.integration import generate_mock_ddd as mock
 
@@ -226,7 +227,7 @@ def test_csv_writes_the_notes_after_the_data(tmp_path, case):
     assert data[1:] == [[str(r[key]) for key, _label in COLUMNS] for r in rows]
     assert notes == [list(note) for note in NOTES]
     assert notes[0][1] == "Indicative only; not a legal determination."
-    assert notes[1][0] == "Legal notice"
+    assert [label for label, _text in notes] == ["561 counts", "2002/15 counts", "Legal notice"]
 
 
 @pytest.mark.parametrize("case", CASES)
@@ -248,7 +249,7 @@ def test_xlsx_keeps_the_table_alone_and_the_notes_on_their_sheet(tmp_path, case)
         assert "not a legal determination" in headings[label].text
     assert "not an infringement" in headings["Card out, no manual entry (periods, information)"].text
     assert all(comment is None for label, comment in headings.items()
-               if not str(label).startswith("561") and "no manual entry" not in str(label))
+               if not str(label).startswith(("561", "Working time 2002/15")) and "no manual entry" not in str(label))
     notes = [list(row) for row in book["Notes"].iter_rows(values_only=True)]
     assert notes == [list(note) for note in NOTES]
 
@@ -303,3 +304,14 @@ def test_the_terminal_table_has_the_column_and_says_what_it_is():
     lines = format_table(_report("driver with 561 counts"))
     assert lines[0].endswith("| 34(3) info")
     assert any(line.startswith("34(3) info: Periods with the card out") for line in lines)
+
+
+def test_the_working_time_has_columns_of_its_own_and_adds_to_no_561_count():
+    days = [_card_day("30/01/2025", 11, 300), _card_day("31/01/2025", 4, 100)]
+    rows = build_period_report([("a.ddd", _card(days))])
+    report = working_time.analyse_days(days)
+    assert report["findings"]                     # 11 h of driving with no break
+    assert (sum(r["infringements_2002_15"] for r in rows), sum(r["indeterminate_2002_15"] for r in rows)) == (
+        report["summary"]["infringements"], report["summary"]["indeterminate"])
+    assert (sum(r["infringements_561"] for r in rows), sum(r["indeterminate_561"] for r in rows)) == _totals(days)
+    assert all(r["infringements_2002_15"] == "" for r in _report("vehicle only"))

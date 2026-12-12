@@ -2774,9 +2774,6 @@ msgstr "As derrogações nacionais e as derrogações previstas nos arts. 13.º�
 msgid "Working time."
 msgstr "Tempo de trabalho."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Os limites do tempo de trabalho semanal e o registo de outro trabalho não são avaliados."
-
 msgid "Unrecorded periods."
 msgstr "Períodos não registados."
 
@@ -3237,3 +3234,150 @@ msgstr "Cartão retirado sem introdução manual (art. 34.º, n.º 3): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Dado do cartão, não uma infração."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Os limites semanais do tempo de trabalho e o registo de outros trabalhos não fazem parte dos resultados do Regulamento (CE) n.º 561/2006. Ao abrigo da Diretiva 2002/15/CE, a secção Tempo de trabalho só lê na atividade do cartão as pausas, as horas semanais e o limite noturno; não são avaliados os repousos, as derrogações, o trabalho para outros empregadores nem os registos do empregador."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Tempo de trabalho (Dir. 2002/15/CE)"
+
+msgid "Weekly working time"
+msgstr "Tempo de trabalho semanal"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Diretiva 2002/15/CE (Itália: D.Lgs. 234/2007), à parte dos resultados do Regulamento (CE) n.º 561/2006. Horas em UTC."
+
+msgid "Infringement"
+msgstr "Infração"
+
+msgid "To be checked"
+msgstr "A verificar"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Trabalho sem pausa (6 horas no máximo)"
+
+msgid "Break total in the working day"
+msgstr "Total de pausas no dia de trabalho"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 horas em 24 com trabalho noturno"
+
+msgid "60 hours of work in a week"
+msgstr "60 horas de trabalho numa semana"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Média de 48 horas semanais em 4 meses"
+
+msgid "Art. 5(1)"
+msgstr "art. 5.º, n.º 1"
+
+msgid "Art. 5(1)-(2)"
+msgstr "art. 5.º, n.º 1-2"
+
+msgid "Art. 7(1)"
+msgstr "art. 7.º, n.º 1"
+
+msgid "Art. 4"
+msgstr "art. 4.º"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} de trabalho sem uma pausa de pelo menos 15 minutos."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} de trabalho sem pausa registada."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} de trabalho no dia com {taken} de pausa (são necessários {needed})."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} de trabalho em 24 horas que incluem trabalho noturno."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} de trabalho na semana (limite 60 horas)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Média de {time} de trabalho por semana nas semanas com dados destes 4 meses ({missing} sem dados): o limite de 48 horas não pode ser avaliado."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Média de {time} de trabalho por semana nos 4 meses (limite 48 horas)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "O tempo registado como disponibilidade não é uma pausa; pode ter sido uma pausa marcada como disponibilidade."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "O tempo não registado pode esconder uma pausa ou um repouso."
+
+msgid "The data start or end inside this working day."
+msgstr "Os dados começam ou acabam dentro deste dia de trabalho."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Regra geral: convenções coletivas ou a lei nacional podem derrogar (art. 8.º, n.º 1), e o programa não sabe quais se aplicam."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Uma convenção coletiva pode fixar outros limites; mesmo as 60 horas só são permitidas se a média de 4 meses não ultrapassar 48 horas."
+
+msgid "Some weeks of the period have no data."
+msgstr "Algumas semanas do período não têm dados."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "As 24 horas abrangem partes de dois dias de trabalho; nenhum ultrapassa sozinho as 10 horas."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "O tempo de trabalho é a condução e outros trabalhos tal como marcados no cartão. A disponibilidade não é contada."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "O trabalho para outros empregadores não está no cartão, e o cartão não diz se o titular é trabalhador independente."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Convenções coletivas ou a lei nacional podem derrogar os limites semanais e noturnos, não as pausas."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Disponibilidade no período, não contada: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Tempo não registado dentro dos dias de trabalho: {time}. Podem faltar pausas ou repousos."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Dias com trabalho entre as 00:00 e as 07:00 mas não entre as 03:00 e as 04:00, possível trabalho noturno, não avaliados: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Infrações: {infringements} · A verificar: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Nada encontrado no que o cartão regista. Isto não demonstra que os limites foram respeitados."
+
+msgid "From"
+msgstr "De"
+
+msgid "Rule"
+msgstr "Regra"
+
+msgid "Measured"
+msgstr "Medido"
+
+msgid "To"
+msgstr "Até"
+
+msgid "Explanation"
+msgstr "Explicação"
+
+msgid "Week from"
+msgstr "Semana de"
+
+msgid "Driving"
+msgstr "Condução"
+
+msgid "Other work"
+msgstr "Outro trabalho"
+
+msgid "Working time"
+msgstr "Tempo de trabalho"
+
+msgid "Availability"
+msgstr "Disponibilidade"
+
+msgid "Unrecorded"
+msgstr "Não registado"
+
+msgid "Weekly average, 4 months"
+msgstr "Média semanal, 4 meses"

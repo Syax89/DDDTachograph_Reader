@@ -2782,9 +2782,6 @@ msgstr "L-eċċezzjonijiet nazzjonali u l-eċċezzjonijiet skont l-Art. 13–14 
 msgid "Working time."
 msgstr "Ħin tax-xogħol."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Il-limiti tal-ħin tax-xogħol ta' kull ġimgħa u r-reġistrazzjoni ta' xogħol ieħor mhumiex ivvalutati."
-
 msgid "Unrecorded periods."
 msgstr "Perijodi mhux irreġistrati."
 
@@ -3245,3 +3242,150 @@ msgstr "Karta mneħħija mingħajr dħul manwali (Artikolu 34(3)): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Data tal-karta, mhux ksur."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Il-limiti ta' kull ġimgħa tal-ħin tax-xogħol u r-reġistrazzjoni ta' xogħol ieħor mhumiex parti mir-riżultati tar-Regolament (KE) Nru 561/2006. Skont id-Direttiva 2002/15/KE, it-taqsima Ħin tax-xogħol taqra mill-attività fuq il-karta biss il-pawżi, is-sigħat ta' kull ġimgħa u l-limitu ta' bil-lejl; il-perjodi ta' mistrieħ, id-derogi, ix-xogħol għal impjegaturi oħra u r-reġistri tal-impjegatur ma jiġux ivvalutati."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Ħin tax-xogħol (Dir. 2002/15/KE)"
+
+msgid "Weekly working time"
+msgstr "Ħin tax-xogħol fil-ġimgħa"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Direttiva 2002/15/KE (l-Italja: D.Lgs. 234/2007), separatament mir-riżultati tar-Regolament (KE) Nru 561/2006. Ħinijiet f'UTC."
+
+msgid "Infringement"
+msgstr "Ksur"
+
+msgid "To be checked"
+msgstr "Għall-verifika"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Xogħol mingħajr pawża (massimu 6 sigħat)"
+
+msgid "Break total in the working day"
+msgstr "Pawżi b'kollox f'jum tax-xogħol"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 sigħat f'24 b'xogħol bil-lejl"
+
+msgid "60 hours of work in a week"
+msgstr "60 siegħa xogħol f'ġimgħa"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Medja ta' 48 siegħa fil-ġimgħa fuq 4 xhur"
+
+msgid "Art. 5(1)"
+msgstr "Art. 5(1)"
+
+msgid "Art. 5(1)-(2)"
+msgstr "Art. 5(1)-(2)"
+
+msgid "Art. 7(1)"
+msgstr "Art. 7(1)"
+
+msgid "Art. 4"
+msgstr "Art. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} ta' xogħol mingħajr pawża ta' mill-inqas 15-il minuta."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} ta' xogħol mingħajr pawża rreġistrata."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} ta' xogħol f'jum tax-xogħol b'{taken} pawża (meħtieġa {needed})."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} ta' xogħol f'24 siegħa li jinkludu xogħol bil-lejl."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} ta' xogħol fil-ġimgħa (limitu 60 siegħa)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Medja ta' {time} xogħol fil-ġimgħa fil-ġimgħat bid-data ta' dawn l-4 xhur ({missing} mingħajr): il-limitu ta' 48 siegħa ma jistax jiġi ġġudikat."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Medja ta' {time} xogħol fil-ġimgħa fuq l-4 xhur (limitu 48 siegħa)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Ħin irreġistrat bħala disponibbiltà mhuwiex pawża; seta' kien pawża mmarkata bħala disponibbiltà."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Ħin mhux irreġistrat jista' jaħbi pawża jew mistrieħ."
+
+msgid "The data start or end inside this working day."
+msgstr "Id-data tibda jew tispiċċa ġewwa dan il-jum tax-xogħol."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Regola ġenerali: ftehimiet kollettivi jew il-liġi nazzjonali jistgħu jidderogaw (Art. 8(1)), u l-programm ma jafx liema japplikaw."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Ftehim kollettiv jista' jistabbilixxi limiti oħra; anke 60 siegħa huma permessi biss jekk il-medja fuq 4 xhur tibqa' sa 48 siegħa."
+
+msgid "Some weeks of the period have no data."
+msgstr "Xi ġimgħat tal-perjodu m'għandhomx data."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "L-24 siegħa jinkludu partijiet minn żewġ ijiem tax-xogħol; l-ebda wieħed waħdu ma jaqbeż l-10 sigħat."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Il-ħin tax-xogħol huwa sewqan u xogħol ieħor kif immarkati fuq il-karta. Id-disponibbiltà ma tingħaddx."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Ix-xogħol għal impjegaturi oħra mhuwiex fuq il-karta, u l-karta ma tgħidx jekk id-detentur jaħdimx għal rasu."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Ftehimiet kollettivi jew il-liġi nazzjonali jistgħu jidderogaw mil-limiti ta' kull ġimgħa u ta' bil-lejl, mhux mill-pawżi."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Disponibbiltà fil-perjodu, mhux magħduda: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Ħin mhux irreġistrat fil-jiem tax-xogħol: {time}. Jistgħu jkunu neqsin pawżi jew mistrieħ."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Jiem b'xogħol bejn 00:00 u 07:00 iżda mhux bejn 03:00 u 04:00, possibbilment xogħol bil-lejl, mhux iġġudikati: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Ksur: {infringements} · Għall-verifika: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Ma nstab xejn f'dak li tirreġistra l-karta. Dan ma jurix li l-limiti ġew osservati."
+
+msgid "From"
+msgstr "Minn"
+
+msgid "Rule"
+msgstr "Regola"
+
+msgid "Measured"
+msgstr "Imkejjel"
+
+msgid "To"
+msgstr "Sa"
+
+msgid "Explanation"
+msgstr "Spjegazzjoni"
+
+msgid "Week from"
+msgstr "Ġimgħa minn"
+
+msgid "Driving"
+msgstr "Sewqan"
+
+msgid "Other work"
+msgstr "Xogħol ieħor"
+
+msgid "Working time"
+msgstr "Ħin tax-xogħol"
+
+msgid "Availability"
+msgstr "Disponibbiltà"
+
+msgid "Unrecorded"
+msgstr "Mhux irreġistrat"
+
+msgid "Weekly average, 4 months"
+msgstr "Medja fil-ġimgħa, 4 xhur"

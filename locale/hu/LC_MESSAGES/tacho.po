@@ -2774,9 +2774,6 @@ msgstr "A nemzeti kivételek és a 13–14. cikk szerinti kivételek nincsenek �
 msgid "Working time."
 msgstr "Munkaidő."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "A heti munkaidő-korlátok és az egyéb munka rögzítése nincsenek értékelve."
-
 msgid "Unrecorded periods."
 msgstr "Nem rögzített időszakok."
 
@@ -3237,3 +3234,150 @@ msgstr "Kivett kártya kézi bejegyzés nélkül (34. cikk (3) bekezdés): {coun
 
 msgid "Data of the card, not an infringement."
 msgstr "A kártya adata, nem szabálysértés."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "A heti munkaidő-korlátok és az egyéb munka rögzítése nem része az 561/2006/EK rendelet eredményeinek. A 2002/15/EK irányelv alapján a Munkaidő rész a kártyán lévő tevékenységből csak a szüneteket, a heti órákat és az éjszakai korlátot olvassa; a pihenőidők, az eltérések, a más munkáltatóknak végzett munka és a munkáltató nyilvántartásai nincsenek értékelve."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Munkaidő (2002/15/EK irányelv)"
+
+msgid "Weekly working time"
+msgstr "Heti munkaidő"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "2002/15/EK irányelv (Olaszország: D.Lgs. 234/2007), az 561/2006/EK rendelet eredményeitől külön. Az időpontok UTC-ben."
+
+msgid "Infringement"
+msgstr "Jogsértés"
+
+msgid "To be checked"
+msgstr "Ellenőrizendő"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Munka szünet nélkül (legfeljebb 6 óra)"
+
+msgid "Break total in the working day"
+msgstr "Összes szünet a munkanapon"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 óra 24 órán belül éjszakai munkával"
+
+msgid "60 hours of work in a week"
+msgstr "60 óra munka egy héten"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Heti átlag 48 óra 4 hónap alatt"
+
+msgid "Art. 5(1)"
+msgstr "5. cikk (1) bek."
+
+msgid "Art. 5(1)-(2)"
+msgstr "5. cikk (1)-(2) bek."
+
+msgid "Art. 7(1)"
+msgstr "7. cikk (1) bek."
+
+msgid "Art. 4"
+msgstr "4. cikk"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} munka legalább 15 perces szünet nélkül."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} munka rögzített szünet nélkül."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} munka a munkanapon {taken} szünettel ({needed} szükséges)."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} munka éjszakai munkát tartalmazó 24 órán belül."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} munka a héten (korlát 60 óra)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Heti átlag {time} munka e 4 hónap adatokkal rendelkező heteiben (adat nélküli hetek: {missing}): a 48 órás korlát nem ítélhető meg."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Heti átlag {time} munka a 4 hónap alatt (korlát 48 óra)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "A rendelkezésre állásként rögzített idő nem szünet; lehet, hogy rendelkezésre állásnak jelölt szünet volt."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "A nem rögzített idő szünetet vagy pihenőt rejthet."
+
+msgid "The data start or end inside this working day."
+msgstr "Az adatok ezen a munkanapon belül kezdődnek vagy végződnek."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Általános szabály: kollektív szerződés vagy nemzeti jog eltérhet (8. cikk (1) bek.), és a program nem tudja, melyik alkalmazandó."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Kollektív szerződés más korlátokat is megállapíthat; a 60 óra is csak akkor megengedett, ha a 4 havi átlag legfeljebb 48 óra."
+
+msgid "Some weeks of the period have no data."
+msgstr "Az időszak egyes heteiről nincs adat."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "A 24 óra két munkanap részeit fogja át; egyik sem haladja meg önmagában a 10 órát."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "A munkaidő a vezetés és az egyéb munka, ahogyan a kártyán jelölve van. A rendelkezésre állás nem számít bele."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "A más munkáltatóknak végzett munka nincs a kártyán, és a kártya nem mutatja, hogy a birtokos önálló vállalkozó-e."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Kollektív szerződés vagy nemzeti jog eltérhet a heti és éjszakai korlátoktól, a szünetektől nem."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Rendelkezésre állás az időszakban, nem számítva: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Nem rögzített idő a munkanapokon: {time}. Szünetek vagy pihenők hiányozhatnak."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Munkanapok, amelyeken 00:00 és 07:00 között volt munka, de 03:00 és 04:00 között nem; lehetséges éjszakai munka, nem értékelve: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Jogsértések: {infringements} · Ellenőrizendő: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "A kártya adataiban nem található semmi. Ez nem bizonyítja, hogy a korlátokat betartották."
+
+msgid "From"
+msgstr "Ettől"
+
+msgid "Rule"
+msgstr "Szabály"
+
+msgid "Measured"
+msgstr "Mért"
+
+msgid "To"
+msgstr "Eddig"
+
+msgid "Explanation"
+msgstr "Magyarázat"
+
+msgid "Week from"
+msgstr "Hét kezdete"
+
+msgid "Driving"
+msgstr "Vezetés"
+
+msgid "Other work"
+msgstr "Egyéb munka"
+
+msgid "Working time"
+msgstr "Munkaidő"
+
+msgid "Availability"
+msgstr "Rendelkezésre állás"
+
+msgid "Unrecorded"
+msgstr "Nem rögzített"
+
+msgid "Weekly average, 4 months"
+msgstr "Heti átlag, 4 hónap"

@@ -1099,6 +1099,8 @@ class DataTable(ttk.Frame):
             # The rows carry a 561 / art. 34(7) result: its note goes with them,
             # on a line of its own after the rows (P5-11, Normativa §4.3).
             rows.append(regulation_view.notice())
+        elif getattr(self, "_copy_note", ""):
+            rows.append(self._copy_note)
         self.clipboard_clear()
         self.clipboard_append("\n".join(rows))
         return "break"
@@ -1148,7 +1150,9 @@ class DataTable(ttk.Frame):
     def _rewrap_note(self, _event=None):
         width = self.winfo_width()
         if width > 1:
-            self.note_lbl.configure(wraplength=max(_px(200), width - _px(16)))
+            # 8 px of packing on each side, and the label's own few pixels
+            # around the text: without them the end of a full line is clipped.
+            self.note_lbl.configure(wraplength=max(_px(200), width - _px(20)))
 
     def _toggle_bytes(self):
         """Flip the current unit between its records and its bytes."""
@@ -1175,6 +1179,8 @@ class DataTable(ttk.Frame):
         self.filter_var.set("")
 
         self._full_cols = list(columns)
+        # A sentence that goes with the rows when they are copied out.
+        self._copy_note = getattr(columns, "copy_note", "")
         self._technical = frozenset(getattr(columns, "technical", ()))
         self._detail_enabled = isinstance(columns, Columns)
         if self._technical:

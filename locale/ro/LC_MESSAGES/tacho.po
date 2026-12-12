@@ -2778,9 +2778,6 @@ msgstr "Derogările naționale și derogările prevăzute la art. 13–14 nu sun
 msgid "Working time."
 msgstr "Timpul de lucru."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Limitele săptămânale ale timpului de lucru și înregistrarea altor munci nu sunt evaluate."
-
 msgid "Unrecorded periods."
 msgstr "Perioade neînregistrate."
 
@@ -3241,3 +3238,150 @@ msgstr "Card scos fără introducere manuală (art. 34 alin. (3)): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Date ale cardului, nu o încălcare."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Limitele săptămânale ale timpului de lucru și înregistrarea altor munci nu fac parte din rezultatele Regulamentului (CE) nr. 561/2006. În temeiul Directivei 2002/15/CE, secțiunea Timp de lucru citește din activitatea de pe card doar pauzele, orele săptămânale și limita de noapte; perioadele de odihnă, derogările, munca pentru alți angajatori și evidențele angajatorului nu sunt evaluate."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Timp de lucru (Dir. 2002/15/CE)"
+
+msgid "Weekly working time"
+msgstr "Timp de lucru săptămânal"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Directiva 2002/15/CE (Italia: D.Lgs. 234/2007), separat de rezultatele Regulamentului (CE) nr. 561/2006. Ore în UTC."
+
+msgid "Infringement"
+msgstr "Încălcare"
+
+msgid "To be checked"
+msgstr "De verificat"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Muncă fără pauză (cel mult 6 ore)"
+
+msgid "Break total in the working day"
+msgstr "Total pauze în ziua de lucru"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 ore în 24 cu muncă de noapte"
+
+msgid "60 hours of work in a week"
+msgstr "60 de ore de muncă într-o săptămână"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Medie de 48 de ore pe săptămână în 4 luni"
+
+msgid "Art. 5(1)"
+msgstr "art. 5 alin. (1)"
+
+msgid "Art. 5(1)-(2)"
+msgstr "art. 5 alin. (1)-(2)"
+
+msgid "Art. 7(1)"
+msgstr "art. 7 alin. (1)"
+
+msgid "Art. 4"
+msgstr "art. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} de muncă fără o pauză de cel puțin 15 minute."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} de muncă fără pauză înregistrată."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} de muncă în ziua de lucru cu {taken} de pauză (necesar {needed})."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} de muncă în 24 de ore care includ muncă de noapte."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} de muncă în săptămână (limită 60 de ore)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Medie de {time} de muncă pe săptămână în săptămânile cu date din aceste 4 luni ({missing} fără date): limita de 48 de ore nu poate fi apreciată."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Medie de {time} de muncă pe săptămână în cele 4 luni (limită 48 de ore)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Timpul înregistrat ca disponibilitate nu este pauză; poate a fost o pauză marcată ca disponibilitate."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Timpul neînregistrat poate ascunde o pauză sau o odihnă."
+
+msgid "The data start or end inside this working day."
+msgstr "Datele încep sau se termină în interiorul acestei zile de lucru."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Regulă generală: contractele colective sau legea națională pot deroga (art. 8 alin. (1)), iar programul nu știe care se aplică."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Un contract colectiv poate stabili alte limite; și 60 de ore sunt permise doar dacă media pe 4 luni rămâne în 48 de ore."
+
+msgid "Some weeks of the period have no data."
+msgstr "Pentru unele săptămâni din perioadă nu există date."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "Cele 24 de ore cuprind părți din două zile de lucru; niciuna nu depășește singură 10 ore."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Timpul de lucru înseamnă conducere și altă muncă, așa cum sunt marcate pe card. Disponibilitatea nu se numără."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Munca pentru alți angajatori nu este pe card, iar cardul nu spune dacă titularul este lucrător independent."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Contractele colective sau legea națională pot deroga de la limitele săptămânale și de noapte, nu de la pauze."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Disponibilitate în perioadă, nenumărată: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Timp neînregistrat în zilele de lucru: {time}. Pot lipsi pauze sau odihnă."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Zile cu muncă între 00:00 și 07:00, dar nu între 03:00 și 04:00, posibil muncă de noapte, neevaluate: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Încălcări: {infringements} · De verificat: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Nimic găsit în ceea ce înregistrează cardul. Aceasta nu dovedește că limitele au fost respectate."
+
+msgid "From"
+msgstr "De la"
+
+msgid "Rule"
+msgstr "Regulă"
+
+msgid "Measured"
+msgstr "Măsurat"
+
+msgid "To"
+msgstr "Până la"
+
+msgid "Explanation"
+msgstr "Explicație"
+
+msgid "Week from"
+msgstr "Săptămâna din"
+
+msgid "Driving"
+msgstr "Conducere"
+
+msgid "Other work"
+msgstr "Altă muncă"
+
+msgid "Working time"
+msgstr "Timp de lucru"
+
+msgid "Availability"
+msgstr "Disponibilitate"
+
+msgid "Unrecorded"
+msgstr "Neînregistrat"
+
+msgid "Weekly average, 4 months"
+msgstr "Medie săptămânală, 4 luni"

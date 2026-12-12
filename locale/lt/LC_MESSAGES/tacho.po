@@ -2778,9 +2778,6 @@ msgstr "Nacionalinės išimtys ir išimtys pagal 13–14 str. nevertinamos. Vair
 msgid "Working time."
 msgstr "Darbo laikas."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Savaitės darbo laiko ribos ir kito darbo registravimas nevertinami."
-
 msgid "Unrecorded periods."
 msgstr "Neužregistruoti laikotarpiai."
 
@@ -3241,3 +3238,150 @@ msgstr "Kortelė išimta be rankinio įrašo (34 straipsnio 3 dalis): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Kortelės duomenys, ne pažeidimas."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Savaitiniai darbo laiko apribojimai ir kito darbo registravimas nėra Reglamento (EB) Nr. 561/2006 rezultatų dalis. Pagal Direktyvą 2002/15/EB skyrius „Darbo laikas“ iš kortelės veiklos skaito tik pertraukas, savaitės valandas ir nakties apribojimą; poilsio laikotarpiai, nukrypti leidžiančios nuostatos, darbas kitiems darbdaviams ir darbdavio apskaita nevertinami."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Darbo laikas (dir. 2002/15/EB)"
+
+msgid "Weekly working time"
+msgstr "Savaitinis darbo laikas"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Direktyva 2002/15/EB (Italija: D.Lgs. 234/2007), atskirai nuo Reglamento (EB) Nr. 561/2006 rezultatų. Laikas UTC."
+
+msgid "Infringement"
+msgstr "Pažeidimas"
+
+msgid "To be checked"
+msgstr "Reikia patikrinti"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Darbas be pertraukos (ne daugiau kaip 6 valandos)"
+
+msgid "Break total in the working day"
+msgstr "Pertraukos iš viso darbo dieną"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 valandų per 24 su naktiniu darbu"
+
+msgid "60 hours of work in a week"
+msgstr "60 darbo valandų per savaitę"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Vidutiniškai 48 valandos per savaitę per 4 mėnesius"
+
+msgid "Art. 5(1)"
+msgstr "5 str. 1 d."
+
+msgid "Art. 5(1)-(2)"
+msgstr "5 str. 1-2 d."
+
+msgid "Art. 7(1)"
+msgstr "7 str. 1 d."
+
+msgid "Art. 4"
+msgstr "4 str."
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} darbo be bent 15 minučių pertraukos."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} darbo be užregistruotos pertraukos."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} darbo darbo dieną su {taken} pertraukos (reikia {needed})."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} darbo per 24 valandas, apimančias naktinį darbą."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} darbo per savaitę (riba 60 valandų)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Vidutiniškai {time} darbo per savaitę šių 4 mėnesių savaitėmis su duomenimis (be duomenų: {missing}): 48 valandų ribos įvertinti negalima."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Vidutiniškai {time} darbo per savaitę per 4 mėnesius (riba 48 valandos)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Kaip budėjimas užregistruotas laikas nėra pertrauka; galbūt tai buvo budėjimu pažymėta pertrauka."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Neužregistruotas laikas gali slėpti pertrauką ar poilsį."
+
+msgid "The data start or end inside this working day."
+msgstr "Duomenys prasideda arba baigiasi šios darbo dienos viduje."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Bendra taisyklė: kolektyvinės sutartys ar nacionalinė teisė gali numatyti išimtis (8 str. 1 d.), o programa nežino, kurios taikomos."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Kolektyvinė sutartis gali nustatyti kitas ribas; 60 valandų taip pat leidžiama tik tada, kai 4 mėnesių vidurkis neviršija 48 valandų."
+
+msgid "Some weeks of the period have no data."
+msgstr "Apie kai kurias laikotarpio savaites duomenų nėra."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "Šios 24 valandos apima dviejų darbo dienų dalis; nė viena atskirai neviršija 10 valandų."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Darbo laikas yra vairavimas ir kitas darbas, kaip pažymėta kortelėje. Budėjimas neskaičiuojamas."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Darbo kitiems darbdaviams kortelėje nėra, ir kortelė nerodo, ar turėtojas dirba savarankiškai."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Kolektyvinės sutartys ar nacionalinė teisė gali nukrypti nuo savaitės ir nakties ribų, bet ne nuo pertraukų."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Budėjimas per laikotarpį, neskaičiuotas: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Neužregistruotas laikas darbo dienomis: {time}. Gali trūkti pertraukų ar poilsio."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Darbo dienos su darbu nuo 00:00 iki 07:00, bet ne nuo 03:00 iki 04:00, galimas naktinis darbas, nevertintos: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Pažeidimai: {infringements} · Reikia patikrinti: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Kortelės įrašuose nieko nerasta. Tai neįrodo, kad ribų buvo laikomasi."
+
+msgid "From"
+msgstr "Nuo"
+
+msgid "Rule"
+msgstr "Taisyklė"
+
+msgid "Measured"
+msgstr "Išmatuota"
+
+msgid "To"
+msgstr "Iki"
+
+msgid "Explanation"
+msgstr "Paaiškinimas"
+
+msgid "Week from"
+msgstr "Savaitė nuo"
+
+msgid "Driving"
+msgstr "Vairavimas"
+
+msgid "Other work"
+msgstr "Kitas darbas"
+
+msgid "Working time"
+msgstr "Darbo laikas"
+
+msgid "Availability"
+msgstr "Budėjimas"
+
+msgid "Unrecorded"
+msgstr "Neužregistruota"
+
+msgid "Weekly average, 4 months"
+msgstr "Savaitės vidurkis, 4 mėn."

@@ -2774,9 +2774,6 @@ msgstr "Οι εθνικές εξαιρέσεις και οι εξαιρέσει�
 msgid "Working time."
 msgstr "Χρόνος εργασίας."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Τα όρια του εβδομαδιαίου χρόνου εργασίας και η καταγραφή άλλης εργασίας δεν αξιολογούνται."
-
 msgid "Unrecorded periods."
 msgstr "Μη καταγεγραμμένες περίοδοι."
 
@@ -3237,3 +3234,150 @@ msgstr "Κάρτα εξαγμένη χωρίς χειροκίνητη καταχ
 
 msgid "Data of the card, not an infringement."
 msgstr "Στοιχείο της κάρτας, όχι παράβαση."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Τα εβδομαδιαία όρια χρόνου εργασίας και η καταγραφή άλλης εργασίας δεν αποτελούν μέρος των αποτελεσμάτων του Κανονισμού (ΕΚ) αριθ. 561/2006. Βάσει της Οδηγίας 2002/15/ΕΚ, η ενότητα Χρόνος εργασίας διαβάζει από τη δραστηριότητα στην κάρτα μόνο τα διαλείμματα, τις εβδομαδιαίες ώρες και το νυχτερινό όριο· οι περίοδοι ανάπαυσης, οι παρεκκλίσεις, η εργασία για άλλους εργοδότες και τα αρχεία του εργοδότη δεν αξιολογούνται."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Χρόνος εργασίας (Οδ. 2002/15/ΕΚ)"
+
+msgid "Weekly working time"
+msgstr "Εβδομαδιαίος χρόνος εργασίας"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Οδηγία 2002/15/ΕΚ (Ιταλία: D.Lgs. 234/2007), χωριστά από τα αποτελέσματα του Κανονισμού (ΕΚ) αριθ. 561/2006. Ώρες σε UTC."
+
+msgid "Infringement"
+msgstr "Παράβαση"
+
+msgid "To be checked"
+msgstr "Προς έλεγχο"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Εργασία χωρίς διάλειμμα (το πολύ 6 ώρες)"
+
+msgid "Break total in the working day"
+msgstr "Σύνολο διαλειμμάτων στην εργάσιμη ημέρα"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 ώρες σε 24 με νυχτερινή εργασία"
+
+msgid "60 hours of work in a week"
+msgstr "60 ώρες εργασίας σε μία εβδομάδα"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Μέσος όρος 48 ωρών την εβδομάδα σε 4 μήνες"
+
+msgid "Art. 5(1)"
+msgstr "άρθ. 5 παρ. 1"
+
+msgid "Art. 5(1)-(2)"
+msgstr "άρθ. 5 παρ. 1-2"
+
+msgid "Art. 7(1)"
+msgstr "άρθ. 7 παρ. 1"
+
+msgid "Art. 4"
+msgstr "άρθ. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} εργασίας χωρίς διάλειμμα τουλάχιστον 15 λεπτών."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} εργασίας χωρίς καταγεγραμμένο διάλειμμα."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} εργασίας στην εργάσιμη ημέρα με {taken} διάλειμμα (απαιτούνται {needed})."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} εργασίας μέσα σε 24 ώρες που περιλαμβάνουν νυχτερινή εργασία."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} εργασίας στην εβδομάδα (όριο 60 ώρες)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Μέσος όρος {time} εργασίας την εβδομάδα στις εβδομάδες με δεδομένα αυτών των 4 μηνών (χωρίς δεδομένα: {missing}): το όριο των 48 ωρών δεν μπορεί να κριθεί."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Μέσος όρος {time} εργασίας την εβδομάδα στους 4 μήνες (όριο 48 ώρες)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Ο χρόνος που καταγράφηκε ως διαθεσιμότητα δεν είναι διάλειμμα· ίσως ήταν διάλειμμα σημειωμένο ως διαθεσιμότητα."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Ο μη καταγεγραμμένος χρόνος μπορεί να κρύβει διάλειμμα ή ανάπαυση."
+
+msgid "The data start or end inside this working day."
+msgstr "Τα δεδομένα αρχίζουν ή τελειώνουν μέσα σε αυτή την εργάσιμη ημέρα."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Γενικός κανόνας: συλλογικές συμβάσεις ή το εθνικό δίκαιο μπορούν να παρεκκλίνουν (άρθ. 8 παρ. 1) και το πρόγραμμα δεν γνωρίζει ποιες ισχύουν."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Συλλογική σύμβαση μπορεί να ορίζει άλλα όρια· και οι 60 ώρες επιτρέπονται μόνο αν ο μέσος όρος 4 μηνών δεν υπερβαίνει τις 48 ώρες."
+
+msgid "Some weeks of the period have no data."
+msgstr "Για ορισμένες εβδομάδες της περιόδου δεν υπάρχουν δεδομένα."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "Οι 24 ώρες καλύπτουν τμήματα δύο εργάσιμων ημερών· καμία δεν υπερβαίνει μόνη της τις 10 ώρες."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Χρόνος εργασίας είναι η οδήγηση και η άλλη εργασία όπως σημειώνονται στην κάρτα. Η διαθεσιμότητα δεν μετράται."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Η εργασία για άλλους εργοδότες δεν είναι στην κάρτα και η κάρτα δεν λέει αν ο κάτοχος είναι αυτοαπασχολούμενος."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Συλλογικές συμβάσεις ή το εθνικό δίκαιο μπορούν να παρεκκλίνουν από τα εβδομαδιαία και νυχτερινά όρια, όχι από τα διαλείμματα."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Διαθεσιμότητα στην περίοδο, δεν μετρήθηκε: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Μη καταγεγραμμένος χρόνος μέσα στις εργάσιμες ημέρες: {time}. Μπορεί να λείπουν διαλείμματα ή ανάπαυση."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Ημέρες με εργασία μεταξύ 00:00 και 07:00 αλλά όχι μεταξύ 03:00 και 04:00, πιθανή νυχτερινή εργασία, δεν κρίθηκαν: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Παραβάσεις: {infringements} · Προς έλεγχο: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Δεν βρέθηκε τίποτα σε όσα καταγράφει η κάρτα. Αυτό δεν αποδεικνύει ότι τηρήθηκαν τα όρια."
+
+msgid "From"
+msgstr "Από"
+
+msgid "Rule"
+msgstr "Κανόνας"
+
+msgid "Measured"
+msgstr "Μέτρηση"
+
+msgid "To"
+msgstr "Έως"
+
+msgid "Explanation"
+msgstr "Επεξήγηση"
+
+msgid "Week from"
+msgstr "Εβδομάδα από"
+
+msgid "Driving"
+msgstr "Οδήγηση"
+
+msgid "Other work"
+msgstr "Άλλη εργασία"
+
+msgid "Working time"
+msgstr "Χρόνος εργασίας"
+
+msgid "Availability"
+msgstr "Διαθεσιμότητα"
+
+msgid "Unrecorded"
+msgstr "Μη καταγεγραμμένο"
+
+msgid "Weekly average, 4 months"
+msgstr "Εβδομαδιαίος Μ.Ο., 4 μήνες"

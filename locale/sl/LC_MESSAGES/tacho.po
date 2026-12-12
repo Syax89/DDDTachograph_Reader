@@ -2782,9 +2782,6 @@ msgstr "Nacionalne izjeme in izjeme iz čl. 13–14 se ne ocenjujejo. Vožnja, z
 msgid "Working time."
 msgstr "Delovni čas."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Omejitve tedenskega delovnega časa in beleženje drugega dela se ne ocenjujejo."
-
 msgid "Unrecorded periods."
 msgstr "Nezabeležena obdobja."
 
@@ -3245,3 +3242,150 @@ msgstr "Kartica odstranjena brez ročnega vnosa (člen 34(3)): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Podatek kartice, ne kršitev."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Tedenske omejitve delovnega časa in beleženje drugega dela niso del rezultatov Uredbe (ES) št. 561/2006. Po Direktivi 2002/15/ES razdelek Delovni čas iz dejavnosti na kartici bere samo odmore, tedenske ure in nočno omejitev; počitki, odstopanja, delo za druge delodajalce in evidence delodajalca niso ocenjeni."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Delovni čas (Dir. 2002/15/ES)"
+
+msgid "Weekly working time"
+msgstr "Tedenski delovni čas"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Direktiva 2002/15/ES (Italija: D.Lgs. 234/2007), ločeno od rezultatov Uredbe (ES) št. 561/2006. Časi v UTC."
+
+msgid "Infringement"
+msgstr "Kršitev"
+
+msgid "To be checked"
+msgstr "Za preverjanje"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Delo brez odmora (največ 6 ur)"
+
+msgid "Break total in the working day"
+msgstr "Skupni odmori v delovnem dnevu"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 ur v 24 z nočnim delom"
+
+msgid "60 hours of work in a week"
+msgstr "60 ur dela v tednu"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Povprečno 48 ur na teden v 4 mesecih"
+
+msgid "Art. 5(1)"
+msgstr "čl. 5(1)"
+
+msgid "Art. 5(1)-(2)"
+msgstr "čl. 5(1)-(2)"
+
+msgid "Art. 7(1)"
+msgstr "čl. 7(1)"
+
+msgid "Art. 4"
+msgstr "čl. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} dela brez odmora vsaj 15 minut."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} dela brez zabeleženega odmora."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} dela v delovnem dnevu in {taken} odmora (potrebno {needed})."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} dela v 24 urah, ki vključujejo nočno delo."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} dela v tednu (omejitev 60 ur)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Povprečno {time} dela na teden v tednih s podatki iz teh 4 mesecev (brez podatkov: {missing}): omejitve 48 ur ni mogoče presoditi."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Povprečno {time} dela na teden v 4 mesecih (omejitev 48 ur)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Čas, zabeležen kot razpoložljivost, ni odmor; morda je bil odmor, označen kot razpoložljivost."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Nezabeležen čas lahko skriva odmor ali počitek."
+
+msgid "The data start or end inside this working day."
+msgstr "Podatki se začnejo ali končajo znotraj tega delovnega dne."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Splošno pravilo: kolektivne pogodbe ali nacionalno pravo lahko odstopajo (čl. 8(1)), program pa ne ve, katere veljajo."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Kolektivna pogodba lahko določi druge omejitve; tudi 60 ur je dovoljenih le, če povprečje za 4 mesece ne preseže 48 ur."
+
+msgid "Some weeks of the period have no data."
+msgstr "Za nekatere tedne obdobja ni podatkov."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "Teh 24 ur zajema dele dveh delovnih dni; nobeden sam ne presega 10 ur."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Delovni čas so vožnja in drugo delo, kot sta označena na kartici. Razpoložljivost se ne šteje."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Dela za druge delodajalce ni na kartici, kartica pa ne pove, ali je imetnik samozaposlen."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Kolektivne pogodbe ali nacionalno pravo lahko odstopajo od tedenskih in nočnih omejitev, ne od odmorov."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Razpoložljivost v obdobju, ni šteta: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Nezabeležen čas znotraj delovnih dni: {time}. Odmori ali počitek lahko manjkajo."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Dnevi z delom med 00:00 in 07:00, ne pa med 03:00 in 04:00, morda nočno delo, niso ocenjeni: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Kršitve: {infringements} · Za preverjanje: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "V zapisih kartice ni bilo najdeno nič. To ne dokazuje, da so bile omejitve spoštovane."
+
+msgid "From"
+msgstr "Od"
+
+msgid "Rule"
+msgstr "Pravilo"
+
+msgid "Measured"
+msgstr "Izmerjeno"
+
+msgid "To"
+msgstr "Do"
+
+msgid "Explanation"
+msgstr "Pojasnilo"
+
+msgid "Week from"
+msgstr "Teden od"
+
+msgid "Driving"
+msgstr "Vožnja"
+
+msgid "Other work"
+msgstr "Drugo delo"
+
+msgid "Working time"
+msgstr "Delovni čas"
+
+msgid "Availability"
+msgstr "Razpoložljivost"
+
+msgid "Unrecorded"
+msgstr "Nezabeleženo"
+
+msgid "Weekly average, 4 months"
+msgstr "Tedensko povprečje, 4 meseci"

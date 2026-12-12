@@ -479,6 +479,7 @@ class DashboardMixin:
         # reveal label (and its bindings on the table) is dropped here too.
         self._cleanup_summary_tooltip()
         self._cleanup_regulation_view()
+        self._cleanup_working_time_view()
         self._drop_judgment_note()
 
     def _show_daily_summary(self, activity_list, data, _fast_refresh=False):

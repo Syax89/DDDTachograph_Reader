@@ -2774,9 +2774,6 @@ msgstr "Përjashtimet kombëtare dhe përjashtimet sipas neneve 13–14 nuk vler
 msgid "Working time."
 msgstr "Koha e punës."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Kufijtë e kohës javore të punës dhe regjistrimi i punës tjetër nuk vlerësohen."
-
 msgid "Unrecorded periods."
 msgstr "Periudha të paregjistruara."
 
@@ -3237,3 +3234,150 @@ msgstr "Karta e hequr pa hyrje manuale (neni 34, par. 3): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Të dhëna të kartës, jo shkelje."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Kufijtë javorë të kohës së punës dhe regjistrimi i punës tjetër nuk janë pjesë e rezultateve të Rregullores (KE) Nr. 561/2006. Sipas Direktivës 2002/15/KE, seksioni Koha e punës lexon nga aktiviteti në kartë vetëm pushimet e shkurtra, orët javore dhe kufirin e natës; periudhat e pushimit, shmangiet, puna për punëdhënës të tjerë dhe regjistrat e punëdhënësit nuk vlerësohen."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Koha e punës (Dir. 2002/15/KE)"
+
+msgid "Weekly working time"
+msgstr "Koha javore e punës"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Direktiva 2002/15/KE (Itali: D.Lgs. 234/2007), veç nga rezultatet e Rregullores (KE) Nr. 561/2006. Orët në UTC."
+
+msgid "Infringement"
+msgstr "Shkelje"
+
+msgid "To be checked"
+msgstr "Për verifikim"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Punë pa ndërprerje (deri në 6 orë)"
+
+msgid "Break total in the working day"
+msgstr "Ndërprerjet gjithsej në ditën e punës"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 orë në 24 me punë nate"
+
+msgid "60 hours of work in a week"
+msgstr "60 orë punë në një javë"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Mesatarisht 48 orë në javë gjatë 4 muajve"
+
+msgid "Art. 5(1)"
+msgstr "neni 5, par. 1"
+
+msgid "Art. 5(1)-(2)"
+msgstr "neni 5, par. 1-2"
+
+msgid "Art. 7(1)"
+msgstr "neni 7, par. 1"
+
+msgid "Art. 4"
+msgstr "neni 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} punë pa një ndërprerje prej të paktën 15 minutash."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} punë pa ndërprerje të regjistruar."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} punë në ditën e punës me {taken} ndërprerje (nevojiten {needed})."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} punë brenda 24 orëve që përfshijnë punë nate."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} punë në javë (kufiri 60 orë)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Mesatarisht {time} punë në javë në javët me të dhëna të këtyre 4 muajve ({missing} pa të dhëna): kufiri 48 orë nuk mund të gjykohet."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Mesatarisht {time} punë në javë gjatë 4 muajve (kufiri 48 orë)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Koha e regjistruar si disponueshmëri nuk është ndërprerje; mund të ketë qenë ndërprerje e shënuar si disponueshmëri."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Koha e paregjistruar mund të fshehë një ndërprerje ose pushim."
+
+msgid "The data start or end inside this working day."
+msgstr "Të dhënat fillojnë ose mbarojnë brenda kësaj dite pune."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Rregull i përgjithshëm: kontratat kolektive ose ligji kombëtar mund të shmangen (neni 8, par. 1), dhe programi nuk e di cilat zbatohen."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Një kontratë kolektive mund të caktojë kufij të tjerë; edhe 60 orë lejohen vetëm nëse mesatarja 4-mujore mbetet brenda 48 orëve."
+
+msgid "Some weeks of the period have no data."
+msgstr "Për disa javë të periudhës nuk ka të dhëna."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "24 orët përfshijnë pjesë të dy ditëve pune; asnjëra më vete nuk i kalon 10 orë."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Koha e punës është drejtimi i mjetit dhe puna tjetër siç shënohen në kartë. Disponueshmëria nuk llogaritet."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Puna për punëdhënës të tjerë nuk është në kartë, dhe karta nuk tregon nëse mbajtësi është i vetëpunësuar."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Kontratat kolektive ose ligji kombëtar mund të shmangen nga kufijtë javorë dhe të natës, jo nga ndërprerjet."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Disponueshmëri në periudhë, e pallogaritur: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Kohë e paregjistruar brenda ditëve të punës: {time}. Mund të mungojnë ndërprerje ose pushime."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Ditë me punë midis 00:00 dhe 07:00, por jo midis 03:00 dhe 04:00, ndoshta punë nate, të pagjykuara: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Shkelje: {infringements} · Për verifikim: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Asgjë nuk u gjet në atë që regjistron karta. Kjo nuk tregon se kufijtë janë respektuar."
+
+msgid "From"
+msgstr "Nga"
+
+msgid "Rule"
+msgstr "Rregulli"
+
+msgid "Measured"
+msgstr "E matur"
+
+msgid "To"
+msgstr "Deri"
+
+msgid "Explanation"
+msgstr "Shpjegim"
+
+msgid "Week from"
+msgstr "Java nga"
+
+msgid "Driving"
+msgstr "Drejtim"
+
+msgid "Other work"
+msgstr "Punë tjetër"
+
+msgid "Working time"
+msgstr "Koha e punës"
+
+msgid "Availability"
+msgstr "Disponueshmëri"
+
+msgid "Unrecorded"
+msgstr "E paregjistruar"
+
+msgid "Weekly average, 4 months"
+msgstr "Mesatarja javore, 4 muaj"

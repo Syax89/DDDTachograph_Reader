@@ -4,7 +4,7 @@ Wherever the window shows a judgment it computed and that can read as a legal
 one, :class:`AnalysisNote` sits under it: P5-11 ("Indicative only; not a legal
 determination.") and the link P2-3. :func:`note_shown` is the one rule that
 says where (DDD Normativa, ``testi-avviso-legale.md`` §2): the Reg. (EC) No
-561/2006 results of a driver card, the Detailed Speed views (time over a fixed
+561/2006 results of a driver card, its working-time results, the Detailed Speed views (time over a fixed
 90 km/h threshold) and a summary that shows the calibration status computed
 against today or the download interval (B06). Nowhere else is a notice shown: no bar under the toolbar any
 more (it showed P2-1/P2-2 on every screen until P-2b). One note per screen; it
@@ -52,6 +52,7 @@ DAILY_ACTIVITIES = "daily_activities"   # the Daily Activities dashboard
 DETAILED_SPEED = "detailed_speed"       # the Detailed Speed dashboard
 SPEED_DAY = "speed_day"                 # one day's speed chart
 SUMMARY = "summary"                     # a summary panel (overview, vehicle)
+WORKING_TIME = "working_time"           # the working-time results (Dir. 2002/15/EC)
 
 
 def note_shown(surface, report=None, calibration=False, download_interval=False):
@@ -63,6 +64,8 @@ def note_shown(surface, report=None, calibration=False, download_interval=False)
     * :data:`DAILY_ACTIVITIES` — with every Reg. 561/2006 result of an
       analysed driver card (*report*): infringements, "To be checked" and
       nothing found ("—", 0) alike.
+    * :data:`WORKING_TIME` — always: the view exists only for an analysed
+      driver card.
     * :data:`DETAILED_SPEED`, :data:`SPEED_DAY` — always: their time over
       90 km/h, overspeed events and limit line are judged on a fixed
       threshold.
@@ -75,7 +78,7 @@ def note_shown(surface, report=None, calibration=False, download_interval=False)
     """
     if surface == DAILY_ACTIVITIES:
         return reg.is_analysed(report)
-    if surface in (DETAILED_SPEED, SPEED_DAY):
+    if surface in (WORKING_TIME, DETAILED_SPEED, SPEED_DAY):
         return True
     if surface == SUMMARY:
         return bool(calibration or download_interval)
@@ -216,8 +219,11 @@ def not_assessed_items():
            "assessed. Driving recorded as OUT is never counted as driving time; "
            "whether it was other work or free time is not known.")),
         (_("Working time."),
-         _("Weekly working time limits and the recording of other work are not "
-           "assessed.")),
+         _("Weekly working time limits and the recording of other work are not part of "
+           "the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the "
+           "Working time section reads only the breaks, the weekly hours and the night "
+           "limit from the activity on the card; rest periods, derogations, work for "
+           "other employers and the employer's records are not assessed.")),
         (_("Unrecorded periods."),
          _("When the card was not inserted, or days are missing, the program never "
            "assumes driving: those periods can only make a result “To be "

@@ -2774,9 +2774,6 @@ msgstr "Nationale undtagelser og undtagelser efter art. 13–14 vurderes ikke. K
 msgid "Working time."
 msgstr "Arbejdstid."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Grænserne for den ugentlige arbejdstid og registreringen af andet arbejde vurderes ikke."
-
 msgid "Unrecorded periods."
 msgstr "Ikke-registrerede perioder."
 
@@ -3237,3 +3234,150 @@ msgstr "Kort taget ud uden manuel indtastning (art. 34, stk. 3): {count}."
 
 msgid "Data of the card, not an infringement."
 msgstr "Oplysning fra kortet, ikke en overtrædelse."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "De ugentlige grænser for arbejdstid og registrering af andet arbejde indgår ikke i resultaterne efter forordning (EF) nr. 561/2006. Efter direktiv 2002/15/EF læser afsnittet Arbejdstid kun pauser, ugentlige timer og natgrænsen ud af aktiviteten på kortet; hviletid, fravigelser, arbejde for andre arbejdsgivere og arbejdsgiverens registreringer vurderes ikke."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Arbejdstid (dir. 2002/15/EF)"
+
+msgid "Weekly working time"
+msgstr "Ugentlig arbejdstid"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Direktiv 2002/15/EF (Italien: D.Lgs. 234/2007), adskilt fra resultaterne efter forordning (EF) nr. 561/2006. Tider i UTC."
+
+msgid "Infringement"
+msgstr "Overtrædelse"
+
+msgid "To be checked"
+msgstr "Skal kontrolleres"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Arbejde uden pause (højst 6 timer)"
+
+msgid "Break total in the working day"
+msgstr "Samlede pauser på arbejdsdagen"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 timer inden for 24 med natarbejde"
+
+msgid "60 hours of work in a week"
+msgstr "60 arbejdstimer på en uge"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "Gennemsnit på 48 timer om ugen over 4 måneder"
+
+msgid "Art. 5(1)"
+msgstr "art. 5, stk. 1"
+
+msgid "Art. 5(1)-(2)"
+msgstr "art. 5, stk. 1-2"
+
+msgid "Art. 7(1)"
+msgstr "art. 7, stk. 1"
+
+msgid "Art. 4"
+msgstr "art. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} arbejde uden en pause på mindst 15 minutter."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} arbejde uden registreret pause."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} arbejde på arbejdsdagen med {taken} pause ({needed} kræves)."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} arbejde inden for 24 timer med natarbejde."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} arbejde i ugen (grænse 60 timer)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "Gennemsnit på {time} arbejde om ugen i ugerne med data i disse 4 måneder ({missing} uden): 48-timersgrænsen kan ikke vurderes."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "Gennemsnit på {time} arbejde om ugen over de 4 måneder (grænse 48 timer)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Tid registreret som rådighed er ikke en pause; det kan have været en pause markeret som rådighed."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Ikke-registreret tid kan skjule en pause eller hvile."
+
+msgid "The data start or end inside this working day."
+msgstr "Dataene begynder eller slutter inde i denne arbejdsdag."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Hovedregel: kollektive overenskomster eller national ret kan fravige (art. 8, stk. 1), og programmet ved ikke, hvilke der gælder."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "En overenskomst kan fastsætte andre grænser; også 60 timer er kun tilladt, hvis gennemsnittet over 4 måneder holder sig inden for 48 timer."
+
+msgid "Some weeks of the period have no data."
+msgstr "Nogle uger i perioden har ingen data."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "De 24 timer omfatter dele af to arbejdsdage; ingen af dem er alene over 10 timer."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Arbejdstid er kørsel og andet arbejde, som markeret på kortet. Rådighed tælles ikke med."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Arbejde for andre arbejdsgivere står ikke på kortet, og kortet siger ikke, om indehaveren er selvstændig."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Overenskomster eller national ret kan fravige uge- og natgrænserne, ikke pauserne."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Rådighed i perioden, ikke talt med: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Ikke-registreret tid inden for arbejdsdage: {time}. Pauser eller hvile kan mangle."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Arbejdsdage med arbejde mellem 00:00 og 07:00, men ikke mellem 03:00 og 04:00, muligvis natarbejde, ikke vurderet: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Overtrædelser: {infringements} · Skal kontrolleres: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "Intet fundet i det, kortet registrerer. Det viser ikke, at grænserne blev overholdt."
+
+msgid "From"
+msgstr "Fra"
+
+msgid "Rule"
+msgstr "Regel"
+
+msgid "Measured"
+msgstr "Målt"
+
+msgid "To"
+msgstr "Til"
+
+msgid "Explanation"
+msgstr "Forklaring"
+
+msgid "Week from"
+msgstr "Uge fra"
+
+msgid "Driving"
+msgstr "Kørsel"
+
+msgid "Other work"
+msgstr "Andet arbejde"
+
+msgid "Working time"
+msgstr "Arbejdstid"
+
+msgid "Availability"
+msgstr "Rådighed"
+
+msgid "Unrecorded"
+msgstr "Ikke registreret"
+
+msgid "Weekly average, 4 months"
+msgstr "Ugegennemsnit, 4 mdr."

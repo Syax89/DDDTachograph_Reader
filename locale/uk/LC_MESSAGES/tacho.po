@@ -2778,9 +2778,6 @@ msgstr "Національні винятки та винятки за ст. 13�
 msgid "Working time."
 msgstr "Робочий час."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Тижневі межі робочого часу та записування іншої роботи не оцінюються."
-
 msgid "Unrecorded periods."
 msgstr "Незаписані періоди."
 
@@ -3241,3 +3238,150 @@ msgstr "Картку вийнято без ручного введення (ст
 
 msgid "Data of the card, not an infringement."
 msgstr "Дані картки, а не порушення."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Тижневі обмеження робочого часу та облік іншої роботи не входять до результатів за Регламентом (ЄС) № 561/2006. За Директивою 2002/15/ЄС розділ «Робочий час» зчитує з активності на картці лише перерви, тижневі години та нічне обмеження; періоди відпочинку, відступи, роботу в інших роботодавців і облікові записи роботодавця не оцінюють."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Робочий час (дир. 2002/15/ЄС)"
+
+msgid "Weekly working time"
+msgstr "Тижневий робочий час"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Директива 2002/15/ЄС (Італія: D.Lgs. 234/2007), окремо від результатів за Регламентом (ЄС) № 561/2006. Час у UTC."
+
+msgid "Infringement"
+msgstr "Порушення"
+
+msgid "To be checked"
+msgstr "Потребує перевірки"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Робота без перерви (не більше 6 годин)"
+
+msgid "Break total in the working day"
+msgstr "Усього перерв за робочий день"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 годин із 24 за нічної роботи"
+
+msgid "60 hours of work in a week"
+msgstr "60 годин роботи за тиждень"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "У середньому 48 годин на тиждень за 4 місяці"
+
+msgid "Art. 5(1)"
+msgstr "п. 1 ст. 5"
+
+msgid "Art. 5(1)-(2)"
+msgstr "п. 1-2 ст. 5"
+
+msgid "Art. 7(1)"
+msgstr "п. 1 ст. 7"
+
+msgid "Art. 4"
+msgstr "ст. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} роботи без перерви щонайменше 15 хвилин."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} роботи без зареєстрованої перерви."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} роботи за робочий день і {taken} перерви (потрібно {needed})."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} роботи за 24 години, що включають нічну роботу."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} роботи за тиждень (обмеження 60 годин)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "У середньому {time} роботи на тиждень за тижнями з даними за ці 4 місяці (без даних: {missing}): обмеження 48 годин оцінити неможливо."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "У середньому {time} роботи на тиждень за 4 місяці (обмеження 48 годин)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Час, записаний як готовність, не є перервою; можливо, це була перерва, позначена як готовність."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Незареєстрований час може приховувати перерву або відпочинок."
+
+msgid "The data start or end inside this working day."
+msgstr "Дані починаються або закінчуються всередині цього робочого дня."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Загальне правило: колективні договори або національне право можуть передбачати відступи (п. 1 ст. 8), і програма не знає, які застосовуються."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Колективний договір може встановлювати інші обмеження; і 60 годин допускаються, лише якщо середнє за 4 місяці не перевищує 48 годин."
+
+msgid "Some weeks of the period have no data."
+msgstr "Для деяких тижнів періоду немає даних."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "Ці 24 години охоплюють частини двох робочих днів; жоден із них сам не перевищує 10 годин."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Робочий час — це водіння та інша робота, як позначено на картці. Час готовності не враховують."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Роботи в інших роботодавців на картці немає, і картка не показує, чи є власник самозайнятим."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Колективні договори або національне право можуть відступати від тижневих і нічних обмежень, але не від перерв."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Час готовності за період, не враховано: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Незареєстрований час усередині робочих днів: {time}. Перерви або відпочинок можуть бути відсутні."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Дні з роботою між 00:00 і 07:00, але не між 03:00 і 04:00, можливо нічна робота, не оцінені: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Порушення: {infringements} · Потребує перевірки: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "У записах картки нічого не знайдено. Це не доводить, що обмеження дотримано."
+
+msgid "From"
+msgstr "З"
+
+msgid "Rule"
+msgstr "Правило"
+
+msgid "Measured"
+msgstr "Виміряно"
+
+msgid "To"
+msgstr "До"
+
+msgid "Explanation"
+msgstr "Пояснення"
+
+msgid "Week from"
+msgstr "Тиждень з"
+
+msgid "Driving"
+msgstr "Водіння"
+
+msgid "Other work"
+msgstr "Інша робота"
+
+msgid "Working time"
+msgstr "Робочий час"
+
+msgid "Availability"
+msgstr "Готовність"
+
+msgid "Unrecorded"
+msgstr "Не зареєстровано"
+
+msgid "Weekly average, 4 months"
+msgstr "Середнє за тиждень, 4 міс."

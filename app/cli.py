@@ -35,7 +35,7 @@ Examples:
   tacho-cli file.ddd --summary           # Text summary only
   tacho-cli a.ddd b.ddd --all out/       # Batch: every report into out/
   tacho-cli downloads/ -r --excel xlsx/  # Batch: a folder, one workbook per file
-  tacho-cli file.ddd --rules             # Indicative 561/2006 driving/rest analysis
+  tacho-cli file.ddd --rules             # Indicative 561/2006 and 2002/15 analysis
   tacho-cli downloads/ --period-report months.xlsx  # Monthly totals per driver/vehicle
         """
     )
@@ -56,13 +56,15 @@ Examples:
     parser.add_argument("--summary", action="store_true", help="Show compact text summary")
     parser.add_argument("--rules", action="store_true",
                         help="Indicative driving/rest-time analysis (Reg. (EC) No 561/2006, driver cards); "
-                             "added to --json under 'regulation_561'")
+                             "added to --json under 'regulation_561'. Also the working time under "
+                             "Directive 2002/15/EC (in UTC, counted apart), under 'working_time_2002_15'")
     parser.add_argument("--transport", choices=("goods", "passenger"),
                         help="With --rules: the kind of transport, which rules out the other sector's "
                              "derogations (art. 7, 8(2a), 8(6), 8(6a)); unknown by default, so findings "
                              "a derogation could lift are reported as indeterminate")
     parser.add_argument("--week-timezone", default="UTC", metavar="NAME",
-                        help="With --rules or --period-report: the time zone the weeks of art. 4(i) "
+                        help="With --rules or --period-report: the time zone the weeks of art. 4(i) of "
+                             "Reg. 561/2006 (not those of the working time, always UTC) "
                              "run in, from Monday 00:00 to Monday 00:00 (an IANA name such as "
                              "Europe/Rome; default UTC, the time the tachograph records). The "
                              "Regulation names no zone: results near a week boundary can differ")
@@ -262,12 +264,15 @@ def _process_file(args, path, batch=False):
 
     # --rules: an indicative Regulation (EC) No 561/2006 analysis. It joins the
     # JSON only when asked for, so the default JSON keeps its shape.
-    rules_report = None
+    rules_report = working_time_report = None
     json_result = result
     if args.rules:
         from core.analysis.regulation_561 import analyse_result
+        from core.analysis import working_time
         rules_report = analyse_result(result, transport=args.transport, week_timezone=args.week_timezone)
-        json_result = {**result, "regulation_561": rules_report}
+        working_time_report = working_time.analyse_result(result)
+        json_result = {**result, "regulation_561": rules_report,
+                       "working_time_2002_15": working_time_report}
 
     # JSON output
     if args.json:
@@ -354,6 +359,7 @@ def _process_file(args, path, batch=False):
     if rules_report is not None and not args.quiet:
         from core.analysis.regulation_561 import format_report
         print("\n".join(format_report(rules_report)), file=notice)
+        print("\n".join(working_time.format_report(working_time_report)), file=notice)
 
     # JSON on standard output: the documented default, or an explicit ``--json -``.
     if stdout_is_json:

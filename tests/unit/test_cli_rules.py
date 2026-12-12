@@ -110,3 +110,16 @@ def test_the_period_report_follows_the_week_timezone(run):
     assert "Weeks counted in" not in plain.out
     rome = run("--period-report", "--week-timezone", "Europe/Rome")
     assert "Weeks counted in Europe/Rome." in rome.out
+
+
+def test_rules_adds_the_working_time_apart(run):
+    out = run("--rules", "--json", "-", "--week-timezone", "Europe/Rome")
+    parsed = json.loads(out.out)
+    report = parsed["working_time_2002_15"]
+    assert report["directive"].startswith("Directive 2002/15/EC")
+    assert "working_time_2002_15" not in parsed["regulation_561"]
+    assert "working_time_2002_15" not in json.loads(run("--json", "-").out)
+
+
+def test_rules_prints_the_working_time(run):
+    assert "WORKING TIME - DIRECTIVE 2002/15/EC" in run("--rules").out

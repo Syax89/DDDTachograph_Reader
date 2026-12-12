@@ -2778,9 +2778,6 @@ msgstr "Национальные исключения и исключения п
 msgid "Working time."
 msgstr "Рабочее время."
 
-msgid "Weekly working time limits and the recording of other work are not assessed."
-msgstr "Еженедельные пределы рабочего времени и запись другой работы не оцениваются."
-
 msgid "Unrecorded periods."
 msgstr "Незаписанные периоды."
 
@@ -3241,3 +3238,150 @@ msgstr "Карта извлечена без ручного ввода (ст. 34
 
 msgid "Data of the card, not an infringement."
 msgstr "Данные карты, а не нарушение."
+
+msgid "Weekly working time limits and the recording of other work are not part of the Regulation (EC) No 561/2006 results. Under Directive 2002/15/EC, the Working time section reads only the breaks, the weekly hours and the night limit from the activity on the card; rest periods, derogations, work for other employers and the employer's records are not assessed."
+msgstr "Недельные ограничения рабочего времени и учёт другой работы не входят в результаты по Регламенту (ЕС) № 561/2006. По Директиве 2002/15/ЕС раздел «Рабочее время» считывает из активности на карте только перерывы, недельные часы и ночное ограничение; периоды отдыха, отступления, работа у других работодателей и учётные записи работодателя не оцениваются."
+
+msgid "Working time (Dir. 2002/15/EC)"
+msgstr "Рабочее время (дир. 2002/15/ЕС)"
+
+msgid "Weekly working time"
+msgstr "Недельное рабочее время"
+
+msgid "Directive 2002/15/EC (Italy: D.Lgs. 234/2007), apart from the Regulation (EC) No 561/2006 results. Times in UTC."
+msgstr "Директива 2002/15/ЕС (Италия: D.Lgs. 234/2007), отдельно от результатов по Регламенту (ЕС) № 561/2006. Время в UTC."
+
+msgid "Infringement"
+msgstr "Нарушение"
+
+msgid "To be checked"
+msgstr "Требует проверки"
+
+msgid "Work without a break (at most 6 hours)"
+msgstr "Работа без перерыва (не более 6 часов)"
+
+msgid "Break total in the working day"
+msgstr "Всего перерывов за рабочий день"
+
+msgid "10 hours in 24 hours with night work"
+msgstr "10 часов из 24 при ночной работе"
+
+msgid "60 hours of work in a week"
+msgstr "60 часов работы за неделю"
+
+msgid "Average of 48 hours a week over 4 months"
+msgstr "В среднем 48 часов в неделю за 4 месяца"
+
+msgid "Art. 5(1)"
+msgstr "ст. 5 п. 1"
+
+msgid "Art. 5(1)-(2)"
+msgstr "ст. 5 п. 1-2"
+
+msgid "Art. 7(1)"
+msgstr "ст. 7 п. 1"
+
+msgid "Art. 4"
+msgstr "ст. 4"
+
+msgid "{time} of work with no break of at least 15 minutes."
+msgstr "{time} работы без перерыва не менее 15 минут."
+
+msgid "{time} of work with no recorded break."
+msgstr "{time} работы без зарегистрированного перерыва."
+
+msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
+msgstr "{work} работы за рабочий день и {taken} перерыва (требуется {needed})."
+
+msgid "{time} of work within 24 hours that include night work."
+msgstr "{time} работы за 24 часа, включающие ночную работу."
+
+msgid "{time} of work in the week (limit 60 hours)."
+msgstr "{time} работы за неделю (ограничение 60 часов)."
+
+msgid "Average of {time} of work a week over the weeks with data of these 4 months ({missing} without): the 48-hour limit cannot be judged."
+msgstr "В среднем {time} работы в неделю по неделям с данными за эти 4 месяца (без данных: {missing}): ограничение 48 часов оценить нельзя."
+
+msgid "Average of {time} of work a week over the 4 months (limit 48 hours)."
+msgstr "В среднем {time} работы в неделю за 4 месяца (ограничение 48 часов)."
+
+msgid "Time recorded as availability is not a break; it may have been one marked as availability."
+msgstr "Время, записанное как готовность, не является перерывом; возможно, это был перерыв, отмеченный как готовность."
+
+msgid "Unrecorded time may hide a break or rest."
+msgstr "Незарегистрированное время может скрывать перерыв или отдых."
+
+msgid "The data start or end inside this working day."
+msgstr "Данные начинаются или заканчиваются внутри этого рабочего дня."
+
+msgid "General rule: collective agreements or national law may derogate (art. 8(1)), and the program does not know which apply."
+msgstr "Общее правило: коллективные договоры или национальное право могут предусматривать отступления (ст. 8 п. 1), и программа не знает, какие применяются."
+
+msgid "A collective agreement may set other limits; 60 hours are also allowed only if the 4-month average stays within 48 hours."
+msgstr "Коллективный договор может устанавливать другие ограничения; и 60 часов допускаются, только если среднее за 4 месяца не превышает 48 часов."
+
+msgid "Some weeks of the period have no data."
+msgstr "Для некоторых недель периода нет данных."
+
+msgid "The 24 hours take in parts of two working days; neither is over 10 hours on its own."
+msgstr "Эти 24 часа захватывают части двух рабочих дней; ни один из них сам по себе не превышает 10 часов."
+
+msgid "Working time is driving and other work as marked on the card. Availability is not counted."
+msgstr "Рабочее время — это вождение и другая работа, как отмечено на карте. Время готовности не учитывается."
+
+msgid "Work for other employers is not on the card, and the card does not say whether the holder is self-employed."
+msgstr "Работа у других работодателей на карте не записана, и карта не показывает, является ли владелец самозанятым."
+
+msgid "Collective agreements or national law may derogate from the weekly and night limits, not from the breaks."
+msgstr "Коллективные договоры или национальное право могут отступать от недельных и ночных ограничений, но не от перерывов."
+
+msgid "Availability in the period, not counted: {time}."
+msgstr "Время готовности за период, не учтено: {time}."
+
+msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
+msgstr "Незарегистрированное время внутри рабочих дней: {time}. Перерывы или отдых могут отсутствовать."
+
+msgid "Working days with work between 00:00 and 07:00 but not between 03:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Дни с работой между 00:00 и 07:00, но не между 03:00 и 04:00, возможно ночная работа, не оценены: {count}."
+
+msgid "Infringements: {infringements} · To be checked: {indeterminate}"
+msgstr "Нарушения: {infringements} · Требует проверки: {indeterminate}"
+
+msgid "Nothing found in what the card records. This does not show that the limits were respected."
+msgstr "В записях карты ничего не найдено. Это не доказывает, что ограничения соблюдались."
+
+msgid "From"
+msgstr "С"
+
+msgid "Rule"
+msgstr "Правило"
+
+msgid "Measured"
+msgstr "Измерено"
+
+msgid "To"
+msgstr "По"
+
+msgid "Explanation"
+msgstr "Пояснение"
+
+msgid "Week from"
+msgstr "Неделя с"
+
+msgid "Driving"
+msgstr "Вождение"
+
+msgid "Other work"
+msgstr "Другая работа"
+
+msgid "Working time"
+msgstr "Рабочее время"
+
+msgid "Availability"
+msgstr "Готовность"
+
+msgid "Unrecorded"
+msgstr "Не зарегистрировано"
+
+msgid "Weekly average, 4 months"
+msgstr "Среднее за неделю, 4 мес."
