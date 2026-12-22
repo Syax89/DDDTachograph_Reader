@@ -148,7 +148,9 @@ Formal **ASN.1 schema** defining the complete tachograph data model. Used as the
 
 ### `scripts/coverage_audit.py`
 
-Byte coverage analysis tool. Parses all DDD files in `DDD/` and reports:
+Byte coverage analysis tool. Parses all DDD files in the private `DDD/` folder, or the
+samples of `tests/c01/samples/` when it is not there (`--ddd-dir` names another
+folder), and reports:
 - Total bytes, covered bytes, coverage percentage per file
 - Unparsed byte ranges with hex snippets
 - Pattern grouping of unparsed blocks
@@ -158,7 +160,7 @@ Usage:
 python3 scripts/coverage_audit.py
 ```
 
-Output includes a JSON report at `scripts/coverage_report.json`.
+A run on `DDD/` also writes a JSON report at `scripts/coverage_report.json`.
 
 ### `scripts/SPEC_REFERENCE.md`
 

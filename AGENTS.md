@@ -51,4 +51,4 @@ Cite EUR-Lex (CELEX number) and mark anything not checked against the text as an
 - Reg. (EU) No 581/2010 — maximum download periods: 28 days driver card, 90 days vehicle unit, counting only days with a recorded activity (recital 3)
 
 ## Coverage guarantee
-Every tracked `.ddd` sample in `DDD/` is parsed with full byte coverage. `DeterministicParser._classify_gaps()` sweeps any bytes missed by the structural walk, classifying them as padding or tracked unknown ranges. Shared interval merging via `core/utils/coverage.merge_intervals()`. Coverage audit: `python3 scripts/coverage_audit.py`.
+Every `.ddd` sample is parsed with full byte coverage: the private `DDD/` folder (never committed) when it is there, otherwise the six anonymised samples of `tests/c01/samples/`. `DeterministicParser._classify_gaps()` sweeps any bytes missed by the structural walk, classifying them as padding or tracked unknown ranges. Shared interval merging via `core/utils/coverage.merge_intervals()`. Coverage audit: `python3 scripts/coverage_audit.py`.

@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Coverage Audit: parse all DDD files and report coverage / unparsed bytes."""
+"""Coverage Audit: parse all DDD files and report coverage / unparsed bytes.
+
+Reads the private ``DDD/`` folder when it is there, otherwise the anonymised
+samples of ``tests/c01/samples``; ``--ddd-dir`` names another folder. Only a run
+on ``DDD/`` writes ``coverage_report.json``.
+"""
+import argparse
 import os
 import sys
 import json
@@ -9,7 +15,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.engine import TachoParser
 
-DDD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "DDD")
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DDD_DIR = os.path.join(ROOT_DIR, "DDD")
+SAMPLES_DIR = os.path.join(ROOT_DIR, "tests", "c01", "samples")
 
 
 def hex_snippet(data: bytes, max_len: int = 32) -> str:
@@ -32,20 +40,31 @@ def group_unparsed_by_pattern(unparsed_list):
     return groups
 
 
-def main():
+def list_ddd_files(folder: str) -> list:
+    """The ``.ddd`` files directly inside *folder* (none when it is missing)."""
+    if not os.path.isdir(folder):
+        return []
+    return sorted(os.path.join(folder, f) for f in os.listdir(folder)
+                  if f.lower().endswith(".ddd"))
+
+
+def main(argv=None):
+    arg_parser = argparse.ArgumentParser(description=__doc__)
+    arg_parser.add_argument(
+        "--ddd-dir", help="folder with the .ddd files (default: DDD/, or the C01 samples)")
+    args = arg_parser.parse_args(argv)
+    ddd_dir = args.ddd_dir or (DDD_DIR if list_ddd_files(DDD_DIR) else SAMPLES_DIR)
+
     print("=" * 80)
     print("DDD FILE COVERAGE AUDIT")
     print("=" * 80)
 
-    ddd_files = sorted([
-        os.path.join(DDD_DIR, f)
-        for f in os.listdir(DDD_DIR)
-        if f.lower().endswith(".ddd")
-    ])
+    print(f"Folder: {ddd_dir}")
 
+    ddd_files = list_ddd_files(ddd_dir)
     if not ddd_files:
-        print("No DDD files found in", DDD_DIR)
-        return
+        print("No DDD files found in", ddd_dir)
+        return 1
 
     report = {}
     global_unparsed_patterns = defaultdict(list)
@@ -146,11 +165,13 @@ def main():
                 snippet = hex_snippet(bytes.fromhex(item["data_hex"].split("...")[0]))
                 print(f"    Offset={item['offset']}, Len={item['length']}, Hex={snippet}")
 
-    report_path = os.path.join(os.path.dirname(__file__), "coverage_report.json")
-    with open(report_path, "w") as f:
-        json.dump(report, f, indent=2)
-    print(f"\nDetailed report written to: {report_path}")
+    if os.path.abspath(ddd_dir) == DDD_DIR:
+        report_path = os.path.join(os.path.dirname(__file__), "coverage_report.json")
+        with open(report_path, "w") as f:
+            json.dump(report, f, indent=2)
+        print(f"\nDetailed report written to: {report_path}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
