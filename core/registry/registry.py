@@ -466,6 +466,14 @@ class DecoderRegistry:
                        annex_ref="Annex 1B §2.29", generation="G1",
                        signature_block=True, record_size=194),
 
+            # In the generation-2 DF (type byte 02h) the same FID is the CardMA
+            # certificate (TCS_152): a CVC whose length follows the key
+            # profile, never the 194-byte generation-1 block (issue #140).
+            TagDecoder(0xC100, "G2_CardMACertificate",
+                       decoders.parse_certificate,
+                       annex_ref="Annex 1C Appendix 2 TCS_152", generation="G2",
+                       signature_block=True, dtypes=(0x02,)),
+
             # C108h is the CA certificate FID in both generations: the flat
             # 194-byte ISO 9796-2 RSA block in the generation-1 DF, a CVC
             # (0x7F21) or DER X.509 certificate in the generation-2 DF, whose

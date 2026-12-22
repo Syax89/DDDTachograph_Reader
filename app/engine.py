@@ -114,6 +114,7 @@ class TachoParser:
         self.msca_cert_raw = None
         self.card_cert_raw = None
         self.link_cert_raw = None
+        self.card_ma_cert_raw = None
         self.card_cert_sign_seen = False
         # A generation-2 (CVC/DER encoded) CA has claimed the generation-2
         # `msca_cert_raw` slot; a later generation-1 CA copy must not take it.
@@ -404,6 +405,7 @@ class TachoParser:
         self.msca_cert_raw = None
         self.card_cert_raw = None
         self.link_cert_raw = None
+        self.card_ma_cert_raw = None
         self.card_cert_sign_seen = False
         self.ca_cert_g2_seen = False
         self.msca_cert_g1 = None
@@ -1499,9 +1501,18 @@ class TachoParser:
         # Decoded records no check covers keep the card unverified; bytes no
         # signature covers (never decoded) make an otherwise verified card
         # partial. See _apply_ef_verdict.
+        # The CardMA certificate (C100, type byte 02) has no EF signature: it is
+        # accounted for only when the card's own trusted CA issued it.
+        ma_check = self._card_ma_certificate_check()
+        verified_ma = None
+        if ma_check is not None:
+            ef_report["card_ma_certificate_check"] = ma_check
+            if ma_check["status"] == "verified":
+                verified_ma = sha256(self.card_ma_cert_raw).hexdigest()
         coverage = card_signature_coverage(
             card_records or [], unsigned_dtype_records or [],
-            unframed_ranges or [], ef_report.get("ef_results", []))
+            unframed_ranges or [], ef_report.get("ef_results", []),
+            verified_card_ma_digest=verified_ma)
         ef_report["unsigned_records"] = coverage["unsigned_records"]
         if coverage["unsigned_by_specification"]:
             # What the result shows from files no signature covers (EF_ICC,
@@ -1520,6 +1531,50 @@ class TachoParser:
             ef_report["unsigned_bytes"] = coverage["unsigned_bytes"]
             ef_report["unsigned_ranges"] = coverage["unsigned_ranges"]
         self.results["ef_signature_verification"] = ef_report
+
+    def _card_ma_certificate_check(self):
+        """Who issued the card's CardMA certificate (C100, type byte 02).
+
+        The Mutual Authentication certificate signs no downloaded data and
+        never supplies the EF-signing key. Its own signature is checked with
+        the key of the card's CA certificate (C108), once that CA is anchored
+        to a trusted root. ``None`` when the card has no such record;
+        otherwise ``status`` is ``verified``, ``failed`` (with ``reason``),
+        ``issuer_not_trusted`` or ``not_decoded`` (not a CVC).
+        """
+        raw = getattr(self, "card_ma_cert_raw", None)
+        if raw is None:
+            return None
+        from core.crypto.chain_rules import (
+            expected_roles, issuer_problem, role_problem)
+        from core.crypto.vu_signature import (
+            cvc_public_key, parse_cvc, verify_cvc_chain_link)
+        try:
+            cvc = parse_cvc(raw)
+        except Exception:
+            cvc = None
+        if not cvc:
+            return {"status": "not_decoded"}
+        out = {"car": cvc.get("car"), "chr": cvc.get("chr")}
+        if not (getattr(self, "_chain_trust", None) or {}).get("G2"):
+            out["status"] = "issuer_not_trusted"
+            return out
+        try:
+            msca = parse_cvc(self.msca_cert_raw)
+            problem = (
+                issuer_problem(cvc.get("car"), msca.get("chr"), "CardMA", "MSCA")
+                or role_problem(cvc.get("cha"), 2,
+                                expected_roles("card", 2, "ma"), "CardMA"))
+            if problem is None and not verify_cvc_chain_link(
+                    cvc, *cvc_public_key(msca)):
+                problem = "the CardMA certificate is not signed by the MSCA"
+        except Exception:
+            problem = "the CardMA certificate could not be checked"
+        if problem:
+            out.update({"status": "failed", "reason": problem})
+        else:
+            out["status"] = "verified"
+        return out
 
     def _link_certificate_check(self):
         """What the card's Link_Certificate (C109) is worth, for the report.

@@ -246,12 +246,9 @@ def test_g2_c100_cardma_never_replaces_cardsign(dtype, position):
     assert integrity_verdict(result) != VERDICT_VERIFIED
     # Explicit failed-signature outcome, never a silent success.
     assert result["ef_signature_verification"]["failed"] >= 1
-    if dtype == 0x02:
-        # C100 is not among the unsigned files of the generation-2 DF
-        # (Annex IC Appendix 7 DDP_035): the record itself reads as unsigned.
-        assert result["metadata"]["integrity_check"] == "Unverified (Unsigned Data: 0xC100)"
-    else:
-        assert result["metadata"]["integrity_check"] == "Unverified (EF Signature Mismatch)"
+    # The CardMA is genuine, so with type byte 02 the record itself is accounted
+    # for by the certificate chain (issue #140); the data signatures still fail.
+    assert result["metadata"]["integrity_check"] == "Unverified (EF Signature Mismatch)"
 
 
 def test_unsupported_c102_c10a_aliases_are_marked_non_native():

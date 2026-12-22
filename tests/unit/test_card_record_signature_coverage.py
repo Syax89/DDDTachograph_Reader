@@ -301,7 +301,7 @@ def test_g2_card_with_a_third_or_different_common_file_is_unverified(g2_card, ex
 
 
 @pytest.mark.parametrize("tag, dtype", [
-    (0xC100, 0x02),   # Card_Certificate is a first-generation application file
+    (0xC100, 0x02),   # CardMA: accepted only once verified against the CA
     (0xC101, 0x00),   # CardSignCertificate is second-generation only
     (0xC109, 0x00),   # Link_Certificate is second-generation only
 ])
