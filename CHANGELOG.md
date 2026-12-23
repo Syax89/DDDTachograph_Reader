@@ -1,5 +1,28 @@
 ## [Unreleased]
 
+## [2.12.0] - 2026-12-23
+
+<!-- release-notes:start -->
+**Working time (Directive 2002/15/EC), new**
+- Driver cards have a new indicative working-time check, in a section of its own in the window, in `--rules` and in `--period-report`. It is separate from the Reg. 561/2006 results and does not change them.
+- Missing or short breaks are shown as an *Infringement* when the card proves them. The 60-hour week, the 48-hour average over 4 months and possible night work are shown as *To be checked*.
+- Working time is driving and other work as marked on the card, in UTC. Work for other employers is not on the card, and national law or collective agreements may set other limits.
+
+**Driving and rest times (Reg. 561/2006 and 165/2014)**
+- Two drivers: breaks, daily driving and daily rests are now assessed from the crew status of the card, with the 9-hour rest within 30 hours. Before, they were *To be checked*.
+- Reduced weekly rests: a new result says whether each one was made up in time.
+- Country at the start and end of the working day (art. 34(7)): a missing entry is now reported.
+- Card out with no manual entry (art. 34(3)): the periods are listed as information only. They are not infringements and are not counted.
+- Results can differ from 2.11.0: the same file can show infringements that were *To be checked* or not assessed before.
+
+**Signatures**
+- Fixed: generation 2 driver cards that contain the certificate for mutual authentication (CardMA) could read *Partial* although their signatures were valid (#140). The certificate is now decoded and checked against the card's CA certificate. If that check fails, the card is not reported as verified. Thanks to @JacobMalle for the report and for testing the fix.
+
+All these results are indicative and have no legal value. New texts are in all languages; they were translated with assistance and may still be improved.
+
+[Full changelog](https://github.com/Syax89/DDDTachograph_Reader/blob/v2.12.0/CHANGELOG.md).
+<!-- release-notes:end -->
+
 **Signatures**
 - The generation-2 card certificate for mutual authentication (CardMA, file C100 with type byte 02) is no longer read as a generation-1 certificate of 194 bytes (#140). It is decoded, and its own signature is checked with the card's CA certificate. When a trusted CA issued it, it no longer makes the card read *Partial*; when the check fails, or the CA is not trusted, the card is not reported as verified. It is never used to check the signatures of the data.
 

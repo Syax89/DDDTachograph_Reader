@@ -56,6 +56,8 @@
   No 165/2014 art. 34(7)) is checked the same way
 - Time with the card out and no manual entry (art. 34(3)) is shown only as a
   note (information), never as an infringement or among the results
+- Indicative **working-time** check for driver cards (Directive 2002/15/EC), in a
+  section apart from the 561 results
 
 ### Export
 - PDF, Excel, CSV, JSON export

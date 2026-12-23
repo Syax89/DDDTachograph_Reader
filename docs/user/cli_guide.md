@@ -417,7 +417,7 @@ counts.
 | `--rules` | — | Indicative Regulation (EC) No 561/2006 driving/rest-time analysis (driver cards); added to `--json` as `regulation_561`. Also the [working time](#working-time-directive-200215ec), as `working_time_2002_15` |
 | `--transport` | `goods`\|`passenger` | With `--rules`: the kind of transport; rules out the other sector's derogations |
 | `--week-timezone` | IANA name (default `UTC`) | With `--rules` or `--period-report`: the time zone the weeks of art. 4(i) of Reg. 561/2006 run in (the working time is always in UTC) |
-| `--version` | — | Print the reader version (`TachoReader 2.11.0`) |
+| `--version` | — | Print the reader version (`TachoReader 2.12.0`) |
 | `-v`, `--verbose` | — | Verbose debug output |
 | `-q`, `--quiet` | — | Suppress all screen output (files only); `--json -` still writes the JSON to standard output |
 
