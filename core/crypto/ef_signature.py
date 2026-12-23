@@ -256,6 +256,8 @@ SPEC_UNSIGNED_APPLICATION_TAGS = {
     0x00: frozenset({0xC100, 0xC108, 0x050E, 0x0509}),
     0x02: frozenset({0xC101, 0xC108, 0xC109, 0x050E, 0x0509}),
 }
+#: The CardMA certificate: (FID, type byte) in the generation-2 DF (TCS_152).
+CARD_MA_RECORD = (0xC100, 0x02)
 #: Every tag that may appear without an EF signature in some position.
 SPEC_UNSIGNED_CARD_TAGS = SPEC_UNSIGNED_COMMON_TAGS.union(
     *SPEC_UNSIGNED_APPLICATION_TAGS.values())
@@ -279,13 +281,19 @@ UNSIGNED_SHOWN_FILES = {
 def card_signature_coverage(card_records: List[Dict[str, Any]],
                             unsigned_dtype_records: List[Dict[str, Any]],
                             unframed_ranges: List[Tuple[int, int]],
-                            ef_results: List[Dict[str, Any]]) -> Dict[str, Any]:
+                            ef_results: List[Dict[str, Any]],
+                            verified_card_ma_digest: Optional[str] = None,
+                            ) -> Dict[str, Any]:
     """Which card bytes no EF signature covers.
 
     ``card_records`` are the top-level records of the card file
     (``{"tag", "dtype", "offset", "length", "decoded", "digest"}``, the digest
     being the SHA-256 of the record's value); ``ef_results`` is
-    :func:`verify_ef_pairs` output.
+    :func:`verify_ef_pairs` output. ``verified_card_ma_digest`` is the digest of
+    the CardMA certificate (C100, type byte 02) when the caller verified it
+    against the card's trusted CA: that record, once, is covered by the
+    certificate chain. DDP_035 does not list the file, so any other C100 record
+    with type byte 02 stays unsigned data.
 
     Returns:
       ``unsigned_records`` — data records that are decoded into the results but
@@ -354,6 +362,10 @@ def card_signature_coverage(card_records: List[Dict[str, Any]],
                         digest is not None and digest == common_digests[tag]):
                     slot = (tag, dtype)
             elif tag in SPEC_UNSIGNED_APPLICATION_TAGS.get(int(dtype or 0), frozenset()):
+                slot = (tag, dtype)
+            elif (tag, dtype) == CARD_MA_RECORD and (
+                    verified_card_ma_digest is not None
+                    and record.get("digest") == verified_card_ma_digest):
                 slot = (tag, dtype)
             if slot is not None and slot not in seen_unsigned_spec:
                 seen_unsigned_spec.add(slot)

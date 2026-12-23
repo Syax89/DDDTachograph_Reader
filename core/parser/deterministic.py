@@ -1153,6 +1153,11 @@ class DeterministicParser:
                 # is kept out of the CardSign slot; a legitimate G1 card
                 # certificate is no longer dropped just because its leading byte
                 # looks G2, and it always feeds the generation-1 chain.
+                if (not self.is_vu and dtype == 0x02
+                        and getattr(self.parser, "card_ma_cert_raw", None) is None):
+                    # Kept apart from every signing slot: the engine only
+                    # checks who issued it (issue #140).
+                    self.parser.card_ma_cert_raw = payload
                 if payload:
                     if length == 194:
                         self.parser.card_cert_g1 = payload

@@ -127,6 +127,7 @@ Note: G2 cards may contain mixed G1 and G2 segments. Detection is per-segment vi
 | Tag | Name | Bytes | Annex Ref | Status |
 |-----|------|-------|-----------|--------|
 | 0xC100 | G1_CardCertificate | 194 | Annex 1B §2.29 | ✅ SPEC |
+| 0xC100 (type 02) | G2_CardMACertificate | var | Annex 1C App. 2 TCS_152 | ✅ SPEC |
 | 0xC108 | G1_CA_Certificate | 194 | Annex 1B §2.30 | ✅ SPEC |
 | 0xC101 | G2_CardCertificate | var | Annex 1C §2.30 | ✅ SPEC |
 | 0xC109 | G2_CA_Certificate | var | Annex 1C §2.31 | ✅ SPEC |
