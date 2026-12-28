@@ -1,5 +1,16 @@
 ## [Unreleased]
 
+## [2.12.1] - 2026-12-28
+
+<!-- release-notes:start -->
+**Fixes**
+- Windows: exports and saved files failed with `TypeError: chmod: path should be string, bytes or os.PathLike, not int` and left a hidden temporary file behind. They work again (#146). Thanks to the reporter.
+- No other change from 2.12.0.
+
+[Full changelog](https://github.com/Syax89/DDDTachograph_Reader/blob/v2.12.1/CHANGELOG.md).
+<!-- release-notes:end -->
+
+**Fixes**
 - Fixed: on Windows, exports and saved files failed with `TypeError: chmod: path should be string, bytes or os.PathLike, not int`, and left a hidden temporary file behind (#146).
 
 ## [2.12.0] - 2026-12-23
