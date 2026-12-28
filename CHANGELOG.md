@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+- Fixed: on Windows, exports and saved files failed with `TypeError: chmod: path should be string, bytes or os.PathLike, not int`, and left a hidden temporary file behind (#146).
+
 ## [2.12.0] - 2026-12-23
 
 <!-- release-notes:start -->

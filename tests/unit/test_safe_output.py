@@ -98,6 +98,32 @@ def test_atomic_target_gives_ordinary_permissions(tmp_path):
     assert kept.stat().st_mode & 0o777 == 0o640
 
 
+def test_atomic_target_works_when_chmod_takes_only_a_path(tmp_path, monkeypatch):
+    """Windows (issue #146): os.chmod() accepts only a path there, whereas
+    mkstemp() returns an int descriptor. An export must still succeed, keep
+    the permissions of the file it replaces and leave no temporary file."""
+    import core.utils.safe_output as safe_output
+
+    real_chmod = os.chmod
+
+    def path_only_chmod(path, mode, *args, **kwargs):
+        if isinstance(path, int):
+            raise TypeError("chmod: path should be string, bytes or os.PathLike, not int")
+        return real_chmod(path, mode, *args, **kwargs)
+
+    target = tmp_path / "out.csv"
+    target.write_text("old")
+    target.chmod(0o640)
+    monkeypatch.setattr(safe_output.os, "chmod", path_only_chmod)
+    with atomic_target(target) as temp:
+        with open(temp, "w") as handle:
+            handle.write("new")
+    assert target.read_text() == "new"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["out.csv"]
+    if os.name == "posix":
+        assert target.stat().st_mode & 0o777 == 0o640
+
+
 def test_writes_atomically_passes_a_temporary_path(tmp_path):
     seen = []
 

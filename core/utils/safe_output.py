@@ -97,7 +97,7 @@ def atomic_target(path: str | os.PathLike[str]) -> Iterator[str]:
             os.umask(umask)
             mode = 0o666 & ~umask
         with contextlib.suppress(OSError, NotImplementedError):
-            os.chmod(handle, mode)
+            os.chmod(temp, mode)
     finally:
         os.close(handle)
     try:
