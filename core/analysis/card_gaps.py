@@ -25,12 +25,14 @@ next insertion is
 * **partly covered**: both KNOWN and UNKNOWN parts: the UNKNOWN part is reported;
 * **not covered**: nothing KNOWN: the whole of it is reported.
 
-What the driver did in an UNKNOWN part is not on the card: it is never read as
-rest or as a break, and there is no infringement of art. 34(3) or of Regulation
-(EC) No 561/2006 to prove. So the gap is information, not a result: the analysis
-gives it apart (``report["card_gaps"]``), in no count of infringements or of
-results to be checked, and it does not change the verdict. The regulations give
-no tolerance for such a gap: none is made up. The authorisation for a
+What the driver did in an UNKNOWN part is not on the card: the gap is not proof
+of rest or of a break, and there is no infringement of art. 34(3) to prove. The
+gap itself is information, not a result: the analysis gives it apart
+(``report["card_gaps"]``) and it is in no count of infringements or of results
+to be checked. The unrecorded time is read like any UNKNOWN period of Regulation
+(EC) No 561/2006: the favourable reading takes it as rest, so the gap can turn
+an infringement into a result to be checked, never into an infringement. The
+regulations give no tolerance for such a gap: none is made up. The authorisation for a
 withdrawal (art. 34(1)) is not on the card; the withdrawal itself is.
 
 The withdrawal record is written with ``c`` = 0, and an entry by hand can be

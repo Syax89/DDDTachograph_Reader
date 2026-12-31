@@ -2743,12 +2743,6 @@ msgstr "Dva zaporedna skrajšana tedenska časa počitka (mednarodni prevoz blag
 msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
 msgstr "Dovoljena sta, če se začneta zunaj države članice sedeža delodajalca in zunaj države prebivališča voznika; kartica teh okoliščin ne beleži. Pogoj štirih tednov (štirje tedenski časi počitka, od tega dva redna) se preverja."
 
-msgid "Compensation of reduced weekly rests."
-msgstr "Nadomestitev skrajšanih tedenskih časov počitka."
-
-msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Ne preverja se, ali je bilo vsako skrajšanje nadomeščeno v enem kosu do konca tretjega naslednjega tedna in priključeno k počitku vsaj 9 h."
-
 msgid "Where the rest is taken."
 msgstr "Kje se izrabi počitek."
 
@@ -3003,8 +2997,8 @@ msgstr "Pri občasnem prevozu potnikov se lahko odmor razdeli na dva odmora po n
 msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
 msgstr "Pri posamičnem občasnem prevozu potnikov, ki traja najmanj 6 zaporednih 24-urnih obdobij, se lahko dnevni čas počitka izrabi v 25 urah namesto v 24, in sicer enkrat (dvakrat pri prevozu, ki traja najmanj 8 zaporednih 24-urnih obdobij), če vožnja tisti dan ne presega 7 h (od 22. maja 2024). Kartica ne beleži vrste prevoza niti njegovega trajanja."
 
-msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
-msgstr "V mednarodnem prevozu blaga se lahko izrabita dva zaporedna skrajšana tedenska časa počitka, če se začneta zunaj države članice sedeža delodajalca in zunaj države prebivališča voznika; nobeno štiritedensko obdobje v datoteki ne krši pogoja štirih tednov. Kartica ne beleži, kje sta bila počitka izrabljena, niti vrste prevoza, nadomestitev skrajšanj pa se ne preverja."
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport; compensation is assessed separately."
+msgstr "V mednarodnem prevozu blaga se lahko izrabita dva zaporedna skrajšana tedenska časa počitka, če se začneta zunaj države članice sedeža delodajalca in zunaj države prebivališča voznika; nobeno štiritedensko obdobje v datoteki ne krši pogoja štirih tednov. Kartica ne beleži, kje sta bila počitka izrabljena, niti vrste prevoza; nadomestitev skrajšanj se presoja ločeno."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
 msgstr "Pri posamičnem občasnem prevozu potnikov se lahko tedenski čas počitka odloži za največ 12 zaporednih 24-urnih obdobij po rednem tedenskem času počitka, pod pogoji, ki jih kartica ne beleži."
@@ -3228,14 +3222,14 @@ msgstr "država ob začetku delovnega dne"
 msgid "Card out, time not entered."
 msgstr "Kartica odstranjena, čas ni vnesen."
 
-msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
-msgstr "Obdobja z odstranjeno kartico in brez ročnega vnosa (člen 34(3) Uredbe (EU) št. 165/2014): {count}. Podatek s kartice, ne kršitev: ne štejejo med rezultate. Kartica ne kaže, kaj je voznik delal; to se ne bere kot počitek ali odmor."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did: the gap is not proof of rest or of a break, but the unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”."
+msgstr "Obdobja z odstranjeno kartico in brez ročnega vnosa (člen 34(3) Uredbe (EU) št. 165/2014): {count}. Podatek s kartice, ne kršitev: ne štejejo med rezultate. Kartica ne kaže, kaj je voznik delal: vrzel ni dokaz o počitku ali odmoru, vendar se njen nezabeleženi čas bere kot vsako nezabeleženo obdobje, zato ga ugodna razlaga šteje za počitek in lahko kršitev spremeni v „Za preverjanje“."
 
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): kartica odstranjena za {total}, {entered} ni pokritih z ročnim vnosom."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
-msgstr "Kadar je bila kartica zunaj tahografa in ročni vnos tega časa ne pokriva ali ga pokriva le deloma (člen 34(3) Uredbe (EU) št. 165/2014, od 2. marca 2015), bi bil vnos lahko potreben. Program vrzel prikaže samo kot opombo, nikoli kot kršitev in ne med rezultati, ker kartica ne kaže, kaj je voznik delal. Ne bere je kot počitek ali odmor in ne uporablja nobene tolerance. Kartica kaže odstranitve, ne dovoljenja zanje (člen 34(1)); vožnja brez kartice in podatki naprave v vozilu se ne ocenjujejo."
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. The gap is not proof of rest or of a break, and no tolerance is applied; its unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Kadar je bila kartica zunaj tahografa in ročni vnos tega časa ne pokriva ali ga pokriva le deloma (člen 34(3) Uredbe (EU) št. 165/2014, od 2. marca 2015), bi bil vnos lahko potreben. Program vrzel prikaže samo kot opombo, nikoli kot kršitev in ne med rezultati, ker kartica ne kaže, kaj je voznik delal. Vrzel ni dokaz o počitku ali odmoru in zanjo se ne uporablja nobena toleranca; njen nezabeleženi čas se bere kot vsako nezabeleženo obdobje, zato ga ugodna razlaga šteje za počitek in lahko kršitev spremeni v „Za preverjanje“. Kartica kaže odstranitve, ne dovoljenja zanje (člen 34(1)); vožnja brez kartice in podatki naprave v vozilu se ne ocenjujejo."
 
 msgid "Card out, no manual entry (art. 34(3)): {count}."
 msgstr "Kartica odstranjena brez ročnega vnosa (člen 34(3)): {count}."

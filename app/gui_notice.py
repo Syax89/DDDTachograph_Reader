@@ -186,10 +186,6 @@ def not_assessed_items():
            "establishment and the country of the driver's residence; the card does "
            "not record that context. The four-week condition (four weekly rests, "
            "two of them regular) is checked.")),
-        (_("Compensation of reduced weekly rests."),
-         _("Whether each reduction was made up en bloc by the end of the third "
-           "following week, and attached to a rest of at least 9 h, is not "
-           "checked.")),
         (_("Where the rest is taken."),
          _("The card does not record where a rest was taken: whether a regular "
            "weekly rest, or one over 45 h taken as compensation, was spent outside "
@@ -233,8 +229,10 @@ def not_assessed_items():
            "only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from "
            "2 March 2015), an entry may have been due. The program shows the gap only "
            "as a note, never as an infringement and not among the results, because the "
-           "card does not show what the driver did. It does not read the gap as rest or "
-           "as a break, and applies no tolerance. The card shows the withdrawals but "
+           "card does not show what the driver did. The gap is not proof of rest or of "
+           "a break, and no tolerance is applied; its unrecorded time is read like any "
+           "unrecorded period, so the favourable reading takes it as rest and can turn "
+           "an infringement into “To be checked”. The card shows the withdrawals but "
            "not the authorisation for them (art. 34(1)); driving without a card and "
            "vehicle-unit data are not assessed.")),
         (_("Vehicle-unit downloads."),

@@ -215,8 +215,10 @@ def card_gap_explanation(report):
         return None
     return _("Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) "
              "No 165/2014): {count}. Data of the card, not an infringement: they are not "
-             "counted among the results. The card does not show what the driver did; it is "
-             "not read as rest or as a break.").format(count=count)
+             "counted among the results. The card does not show what the driver did: the gap "
+             "is not proof of rest or of a break, but the unrecorded time is read like any "
+             "unrecorded period, so the favourable reading takes it as rest and can turn an "
+             "infringement into “To be checked”.").format(count=count)
 
 
 def card_gap_lines(report):
@@ -659,8 +661,8 @@ def _cause(code, finding):
                  "be taken if they start outside both the employer's Member State of "
                  "establishment and the country of the driver's residence; no four-week "
                  "window in the file fails the four-week condition. The card does not "
-                 "record where the rests were taken or the kind of transport, and the "
-                 "compensation of the reductions is not checked.")
+                 "record where the rests were taken or the kind of transport; "
+                 "compensation is assessed separately.")
     if code == r561.REASON_TWELVE_DAYS:                                  # W9
         return _("In a single occasional passenger service the weekly rest may be "
                  "postponed for up to 12 consecutive 24-hour periods after a regular "

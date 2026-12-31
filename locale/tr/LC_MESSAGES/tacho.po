@@ -2735,12 +2735,6 @@ msgstr "Art arda iki kısaltılmış haftalık dinlenme (uluslararası yük taş
 msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
 msgstr "İşverenin yerleşik olduğu Üye Devletin ve sürücünün ikamet ettiği ülkenin her ikisinin de dışında başladıklarında izin verilir; kart bu bağlamı kaydetmez. Dört hafta koşulu (dört adet haftalık dinlenme, bunlardan ikisi düzenli) kontrol edilir."
 
-msgid "Compensation of reduced weekly rests."
-msgstr "Kısaltılmış haftalık dinlenmelerin telafisi."
-
-msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Her bir kısaltmanın izleyen üçüncü haftanın sonuna kadar tek seferde telafi edilip edilmediği ve en az 9 saatlik bir dinlenmeye eklenip eklenmediği kontrol edilmez."
-
 msgid "Where the rest is taken."
 msgstr "Dinlenmenin nerede yapıldığı."
 
@@ -2995,8 +2989,8 @@ msgstr "Arızi yolcu taşıma hizmetinde mola, her biri en az 15 dk olan iki mol
 msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
 msgstr "En az ardışık 6 adet 24 saatlik dönem süren tek bir arızi yolcu taşıma hizmetinde, o günkü sürüş en fazla 7 saat ise, günlük dinlenme 24 yerine 25 saat içinde bir kez (en az ardışık 8 adet 24 saatlik dönem süren bir hizmette iki kez) yapılabilir (22 Mayıs 2024'ten itibaren). Kart, hizmetin türünü ve süresini kaydetmez."
 
-msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
-msgstr "Uluslararası yük taşımacılığında, işverenin yerleşik olduğu Üye Devletin ve sürücünün ikamet ettiği ülkenin her ikisinin de dışında başlıyorlarsa art arda iki kısaltılmış haftalık dinlenme yapılabilir; dosyadaki hiçbir dört haftalık dönem dört hafta koşulunu ihlal etmiyor. Kart, dinlenmelerin nerede yapıldığını ve taşımacılık türünü kaydetmez; kısaltmaların telafisi de kontrol edilmez."
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport; compensation is assessed separately."
+msgstr "Uluslararası yük taşımacılığında, işverenin yerleşik olduğu Üye Devletin ve sürücünün ikamet ettiği ülkenin her ikisinin de dışında başlıyorlarsa art arda iki kısaltılmış haftalık dinlenme yapılabilir; dosyadaki hiçbir dört haftalık dönem dört hafta koşulunu ihlal etmiyor. Kart, dinlenmelerin nerede yapıldığını ve taşımacılık türünü kaydetmez; kısaltmaların telafisi ayrıca değerlendirilir."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
 msgstr "Tek bir arızi yolcu taşıma hizmetinde haftalık dinlenme, düzenli bir haftalık dinlenmeden sonra ardışık 12 adet 24 saatlik döneme kadar, kartın kaydetmediği koşullarla ertelenebilir."
@@ -3220,14 +3214,14 @@ msgstr "iş günü başındaki ülke"
 msgid "Card out, time not entered."
 msgstr "Kart çıkarıldı, süre girilmedi."
 
-msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
-msgstr "Kart çıkarılmış ve elle giriş yapılmamış dönemler (165/2014 sayılı AB Tüzüğü madde 34/3): {count}. Kartın verisidir, ihlal değildir: sonuçlar arasında sayılmaz. Kart sürücünün ne yaptığını göstermez; dinlenme veya mola olarak okunmaz."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did: the gap is not proof of rest or of a break, but the unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”."
+msgstr "Kart çıkarılmış ve elle giriş yapılmamış dönemler (165/2014 sayılı AB Tüzüğü madde 34/3): {count}. Kartın verisidir, ihlal değildir: sonuçlar arasında sayılmaz. Kart sürücünün ne yaptığını göstermez: boşluk, dinlenme veya mola kanıtı değildir, ancak kaydedilmemiş süre herhangi bir kaydedilmemiş dönem gibi okunur, bu nedenle lehine yorum bunu dinlenme olarak alır ve bir ihlali “Kontrol edilmeli” durumuna dönüştürebilir."
 
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): kart {total} çıkarılmıştı, {entered} elle girişle karşılanmamış."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
-msgstr "Kart takograftan çıkarılmışken ve elle giriş bu süreyi karşılamıyorsa ya da yalnızca kısmen karşılıyorsa (165/2014 sayılı AB Tüzüğü madde 34/3, 2 Mart 2015'ten itibaren), bir giriş gerekli olabilirdi. Program boşluğu yalnızca not olarak gösterir; asla ihlal olarak ve sonuçlar arasında göstermez, çünkü kart sürücünün ne yaptığını göstermez. Dinlenme veya mola olarak okumaz ve hiçbir tolerans uygulamaz. Kart çıkarmaları gösterir, izinlerini değil (madde 34/1); kartsız sürüş ve araç ünitesi verileri değerlendirilmez."
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. The gap is not proof of rest or of a break, and no tolerance is applied; its unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Kart takograftan çıkarılmışken ve elle giriş bu süreyi karşılamıyorsa ya da yalnızca kısmen karşılıyorsa (165/2014 sayılı AB Tüzüğü madde 34/3, 2 Mart 2015'ten itibaren), bir giriş gerekli olabilirdi. Program boşluğu yalnızca not olarak gösterir; asla ihlal olarak ve sonuçlar arasında göstermez, çünkü kart sürücünün ne yaptığını göstermez. Boşluk, dinlenme veya mola kanıtı değildir ve hiçbir tolerans uygulanmaz; kaydedilmemiş süresi herhangi bir kaydedilmemiş dönem gibi okunur, bu nedenle lehine yorum bunu dinlenme olarak alır ve bir ihlali “Kontrol edilmeli” durumuna dönüştürebilir. Kart çıkarmaları gösterir, izinlerini değil (madde 34/1); kartsız sürüş ve araç ünitesi verileri değerlendirilmez."
 
 msgid "Card out, no manual entry (art. 34(3)): {count}."
 msgstr "Kart manuel giriş olmadan çıkarılmış (md. 34/3): {count}."

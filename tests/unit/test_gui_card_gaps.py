@@ -29,7 +29,9 @@ SHORT_EN = "Card out, no manual entry (art. 34(3)): 2."
 NOTE_IT = "Carta estratta senza inserimento manuale (art. 34, par. 3): 2. Dato della carta, non un'infrazione."
 EXPLANATION_EN = ("Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No "
                   "165/2014): 2. Data of the card, not an infringement: they are not counted among the "
-                  "results. The card does not show what the driver did; it is not read as rest or as a break.")
+                  "results. The card does not show what the driver did: the gap is not proof of rest or "
+                  "of a break, but the unrecorded time is read like any unrecorded period, so the "
+                  "favourable reading takes it as rest and can turn an infringement into “To be checked”.")
 LINES_EN = ["01/01/2024 09:30 → 01/01/2024 19:30 (UTC): card out for 10 h, 10 h not covered by a manual entry.",
             "01/01/2024 23:00 → 02/01/2024 04:00 (UTC): card out for 5 h, 5 h not covered by a manual entry."]
 

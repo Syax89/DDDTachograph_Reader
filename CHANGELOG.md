@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+**561 texts (audit 31/12/2026: C2, C3)**
+- The window no longer lists the compensation of reduced weekly rests among the points it does not assess, nor says that it is not checked: compensation is checked (Regulation (EC) No 561/2006, art. 8(6b)-(7)); the explanation of two reduced weekly rests in a row says that compensation is assessed separately (all 34 languages).
+- The card-out note and guides no longer say that the gap is never read as rest or as a break, or that it never changes the outcome: the gap itself is information and not a finding, but its unrecorded time is read like any unrecorded period (the favourable reading takes it as rest), so it can turn an infringement into To be checked, never into an infringement.
+
 **Certificate revocation**
 - The program now carries the list of certificates the JRC publishes as revoked (`certs/revoked_certificates.json`: three first-generation certificates, one Slovenian and two Dutch authority certificates, as read from the JRC site on 2026-12-31; none of the second generation). It looks nothing up while running, and the list is renewed at every release (`scripts/update_revoked_certificates.py`, checklist in `docs/developer/release-checklist.md`).
 - A file whose signature chain passes through one of them is now shown as *Not all signatures checked* instead of verified, with the certificate named and the day the list was read: in the window (plain sentence, File Info row *Revoked certificate*, Security & Certificates), in the PDF, Excel and CSV reports, in `--summary` and in the JSON (`certificate_revoked`). It is **not** called a mismatch or corrupt: the JRC gives no date of revocation, so a revoked certificate does not by itself show the data to be false, and the program cannot tell whether the file was signed before or after the revocation. The result of each signature is unchanged.
