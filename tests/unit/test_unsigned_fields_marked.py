@@ -108,7 +108,7 @@ def test_the_clear_car_rule():
 
 # ── B2: the signature array's count ────────────────────────────────────────
 
-@pytest.mark.parametrize("offset", [30491, 101101])
+@pytest.mark.parametrize("offset", [30501, 101111])
 @pytest.mark.parametrize("count", [0x06, 0x40, 0x4E])   # noOfRecords 0x0601..0x4E01
 def test_a_wrong_signature_count_is_a_structure_note(offset, count):
     def change(data):

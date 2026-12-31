@@ -170,18 +170,18 @@ def test_g2_c102_c10a_dtype0203_cannot_replace_normative_certificates(dtype):
         assert integrity_verdict(result) == VERDICT_UNVERIFIED
 
 
-def _cardma_identity(identity, shape="cvc189"):
+def _cardma_identity(identity, shape="cvc193"):
     """A genuine CA-signed CardMA certificate and its private key.
 
     ``shape`` selects the natural encoding of the CardMA certificate:
-      * ``cvc189``  — the common 0x7F-form CVC,
+      * ``cvc193``  — the common 0x7F-form CVC (193 bytes with its CPI),
       * ``cvc194``  — a validly signed CVC padded to the 194-byte G1 length,
       * ``der_0x30`` — a DER-encoded certificate (leading byte 0x30).
     """
     ma_key = ec.generate_private_key(ec.SECP256R1())
-    if shape == "cvc189":
+    if shape == "cvc193":
         ma_cert = cvc(ma_key, identity["msca_key"], b"MSSCA001", b"CARDMA01")
-        assert ma_cert[0] == 0x7F and len(ma_cert) == 189
+        assert ma_cert[0] == 0x7F and len(ma_cert) == 193
     elif shape == "cvc194":
         ma_cert = cvc_pad(ma_key, identity["msca_key"], b"MSSCA001", b"CARDMA01")
         assert ma_cert[0] == 0x7F and len(ma_cert) == 194
@@ -193,7 +193,7 @@ def _cardma_identity(identity, shape="cvc189"):
     return ma_key, ma_cert
 
 
-CARDMA_SHAPES = ("cvc189", "cvc194", "der_0x30")
+CARDMA_SHAPES = ("cvc193", "cvc194", "der_0x30")
 
 
 @pytest.mark.parametrize("dtype", [0x00, 0x01, 0x02, 0x03])
@@ -201,7 +201,7 @@ CARDMA_SHAPES = ("cvc189", "cvc194", "der_0x30")
 def test_c100_cardma_encoding_shapes_never_supply_the_ef_signing_key(shape, dtype):
     """F-1: the C100 CardMA guard is encoding-based, so it must hold for every
     natural shape of the CardMA certificate at every appendix dtype — not only
-    the common 189-byte 0x7F CVC. A genuine CA is present in C108 and the EF
+    the common 193-byte 0x7F CVC. A genuine CA is present in C108 and the EF
     pairs are signed by the CardMA key, so any leak would read as a silent
     `Verified`."""
     erca_cert, identity = trusted_root_and_msca()
