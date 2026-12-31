@@ -33,7 +33,7 @@ import sys
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa, utils
 
-from tests.unit.card_crypto import _rsa_g1_cert, tlv, write_g1_trust
+from tests.unit.card_crypto import CPI, _rsa_g1_cert, tlv, write_g1_trust
 
 #: Curves the generation-2 verifier accepts (core.crypto.vu_signature._CURVES),
 #: with their OID and the hash that goes with them.
@@ -87,11 +87,15 @@ def cvc(subject_key, signer_key, car, chr_, cha=None):
 
     *cha* is the Certificate Holder Authorisation (tachograph application ID
     and equipment type, see :data:`CHA`); ``None`` leaves it out.
+
+    The body starts with the Certificate Profile Identifier (``5F 29``, one
+    byte, ``00`` for profile version 1), which Annex 1C Appendix 11 requires
+    in every certificate (CSM_136, Table 4; CSM_137).
     """
     _curve, oid, _hash = CURVES[_curve_name(subject_key)]
     point = subject_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
-    body = (tlv(b"\x42", car) + (tlv(b"\x5f\x4c", cha) if cha is not None else b"")
+    body = (CPI + tlv(b"\x42", car) + (tlv(b"\x5f\x4c", cha) if cha is not None else b"")
             + tlv(b"\x5f\x20", chr_)
             + tlv(b"\x5f\x25", VALID_FROM.to_bytes(4, "big"))
             + tlv(b"\x5f\x24", VALID_TO.to_bytes(4, "big"))

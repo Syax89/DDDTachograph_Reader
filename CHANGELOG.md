@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+**Tests**
+- The synthetic test certificates (generation 2) now carry the Certificate Profile Identifier (`5F 29`, value `00`) as the first element of the body, as Annex 1C Appendix 11 requires (CSM_136, CSM_137). The four generation-2 and 2.2 C01 samples and their test roots are re-signed with them; only the certificate and signature records change. The reader is unchanged: it reads fields by tag.
+
 ## [2.12.1] - 2026-12-28
 
 <!-- release-notes:start -->

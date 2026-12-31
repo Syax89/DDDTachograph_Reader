@@ -237,8 +237,8 @@
     "shift": "not published"
    },
    "anonymised": true,
-   "bytes": 67278,
-   "sha256": "452144fc9fac8fb571a946e72bb7ee134d90ca8b68e74fad5e845e4dfb95bd95",
+   "bytes": 67293,
+   "sha256": "365b33e9c2d99f82683c7cc9aa52c78ffa6ae84f537f81c53e78ae4779465736",
    "anonymised_sha256": "b4118a961743b8e69b0c0476c6ea6d4a4f9118ab5f0c1c02bd9cb06a8d4b8370",
    "roots": "roots/C01-G2-C1",
    "roots_files": [
@@ -324,8 +324,8 @@
     "shift": "not published"
    },
    "anonymised": true,
-   "bytes": 128767,
-   "sha256": "f7c3add79351622bf260e3268566be2c095ab9e12c83c8996ba1f2fa81224d95",
+   "bytes": 128777,
+   "sha256": "b217cb4c1cfe166d9109f63acd3d85ac25c687da91221d59d1c3e3d4e3652a1f",
    "anonymised_sha256": "f1471678e267b9f2c19953caff5324a77b492625e416507e9fdbe11e763fa3e3",
    "roots": "roots/C01-G2-V1",
    "roots_files": [
@@ -414,8 +414,8 @@
     "shift": "not published"
    },
    "anonymised": true,
-   "bytes": 112402,
-   "sha256": "0cd7b33e09fd5a25ce0d12b445fb94c1250a561c3ada9b151cfadb41ca451817",
+   "bytes": 112412,
+   "sha256": "ea0caf92a83e79450d94d2755e23a693fb8fdf0da4d8bd7c42d71aaeb4bae6ff",
    "anonymised_sha256": "a20b0486de610ee2a236d609bd7213c663a397587097cdabf39dc5288f78fd06",
    "roots": "roots/C01-G22-V1",
    "roots_files": [
@@ -500,8 +500,8 @@
     "shift": "not published"
    },
    "anonymised": true,
-   "bytes": 45290,
-   "sha256": "00dee174d353053ade1f09dc63c3fc36e58474ac8ef4c2d05ad4c522f8b6c903",
+   "bytes": 45300,
+   "sha256": "04c9b5eb4dc73be28c033b1a0d5e05f62f78e4319e084ef65565fdede5271225",
    "anonymised_sha256": "c819dfcea455f893805631f0ccc1d0ba9118130c446e17a7b41a45d615c6428c",
    "roots": "roots/C01-G22-V2",
    "roots_files": [

@@ -22,6 +22,11 @@ from cryptography.x509.oid import NameOID
 
 P256_OID = "2a8648ce3d030107"
 
+#: Certificate Profile Identifier of a generation-2 CVC (Annex 1C Appendix 11,
+#: Table 4 and CSM_137): tag ``5F 29``, one byte, ``00`` for profile version 1.
+#: It is the first element of the certificate body.
+CPI = b"\x5f\x29\x01\x00"
+
 
 def tlv(tag, value):
     """Build a definite-length BER-TLV element (short or one-byte long form)."""
@@ -36,11 +41,12 @@ def cvc(private_key, signer_key, car, chr_, cha=None):
     """Build a real CVC (0x7F21) certificate signed by ``signer_key``.
 
     *cha* is the Certificate Holder Authorisation (``None`` leaves it out).
+    The body starts with the Certificate Profile Identifier (:data:`CPI`).
     """
     point = private_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
     public_key = tlv(b"\x06", bytes.fromhex(P256_OID)) + tlv(b"\x86", point)
-    body = tlv(b"\x42", car)
+    body = CPI + tlv(b"\x42", car)
     if cha is not None:
         body += tlv(b"\x5f\x4c", cha)
     body += tlv(b"\x5f\x20", chr_)

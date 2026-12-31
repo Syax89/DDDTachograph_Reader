@@ -329,6 +329,12 @@ chains:
   certificate record (G1 C100/C108, G2 C100/C101/C108/C109) and recomputes
   every EF signature record. A `76 06` envelope around the card is kept.
 
+The generation-2 test certificates follow the certificate profile of Annex 1C
+Appendix 11 (Table 4, CSM_136): the body starts with the Certificate Profile
+Identifier `5F 29 01 00` (CSM_137), as in the real ERCA root. A reader that
+checks the profile accepts them; `tests/unit/test_synthetic_cvc_profile.py`
+guards the builders, the samples and their roots.
+
 Only certificate and signature records differ from the approved anonymised
 copies (their SHA-256 is `anonymised_sha256` in the manifest).
 `tests/c01/manifest.json` records, for each sample:
