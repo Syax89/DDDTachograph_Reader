@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+**561 compensation (audit 31/12/2026: C1, N1)**
+- C1: after two consecutive reduced weekly rests (art. 8(6), third subparagraph; art. 8(6b), second subparagraph), the compensation must now precede the next weekly rest: a rest taken after it no longer makes the reductions up (attached to the next weekly rest as one block is still accepted).
+- N1: a closed rest of 24–44 h that follows the regular weekly rest of its week and falls within the window of an earlier reduction is no longer treated as a reduced weekly rest of its own: it can make that earlier reduction up (art. 8(6b)-(7)). Without this, a compliant 24 h reduction + 45 h regular rest + 30 h compensation gave two infringements. The shortfall message no longer says "None is recorded in time" when a rest exists in the window but is too short.
+
 **Certificate revocation**
 - The program now carries the list of certificates the JRC publishes as revoked (`certs/revoked_certificates.json`: three first-generation certificates, one Slovenian and two Dutch authority certificates, as read from the JRC site on 2026-12-31; none of the second generation). It looks nothing up while running, and the list is renewed at every release (`scripts/update_revoked_certificates.py`, checklist in `docs/developer/release-checklist.md`).
 - A file whose signature chain passes through one of them is now shown as *Not all signatures checked* instead of verified, with the certificate named and the day the list was read: in the window (plain sentence, File Info row *Revoked certificate*, Security & Certificates), in the PDF, Excel and CSV reports, in `--summary` and in the JSON (`certificate_revoked`). It is **not** called a mismatch or corrupt: the JRC gives no date of revocation, so a revoked certificate does not by itself show the data to be false, and the program cannot tell whether the file was signed before or after the revocation. The result of each signature is unchanged.
