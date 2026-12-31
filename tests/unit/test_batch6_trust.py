@@ -36,6 +36,7 @@ from core.utils.report_format import (
 )
 from tests.unit.card_crypto import (
     cvc,
+    default_cha,
     g2_cert_records,
     g2_core_payloads,
     g1_cert_records,
@@ -152,7 +153,10 @@ def _cvc_dated(private_key, signer, car, chr_, valid_from, valid_to):
     point = private_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
     public_key = _tlv(b"\x06", bytes.fromhex("2a8648ce3d030107")) + _tlv(b"\x86", point)
-    body = _tlv(b"\x42", car) + _tlv(b"\x5f\x20", chr_)
+    cha = default_cha(chr_)
+    body = _tlv(b"\x5f\x29", b"\x00") + _tlv(b"\x42", car)
+    body += _tlv(b"\x5f\x4c", cha) if cha else b""
+    body += _tlv(b"\x5f\x20", chr_)
     body += _tlv(b"\x5f\x25", int(valid_from.timestamp()).to_bytes(4, "big"))
     body += _tlv(b"\x5f\x24", int(valid_to.timestamp()).to_bytes(4, "big"))
     body += _tlv(b"\x7f\x49", public_key)
@@ -164,7 +168,8 @@ def _cvc_dated(private_key, signer, car, chr_, valid_from, valid_to):
 
 def _expired_g2_identity():
     erca_key = ec.generate_private_key(ec.SECP256R1())
-    erca_cert = cvc(erca_key, erca_key, b"EUROOT01", b"EUROOT01")  # root stays valid
+    erca_cert = cvc(erca_key, erca_key, b"EUROOT01", b"EUROOT01",
+                    default_cha(b"EUROOT01"))  # root stays valid
     msca_key = ec.generate_private_key(ec.SECP256R1())
     card_key = ec.generate_private_key(ec.SECP256R1())
     msca_cert = _cvc_dated(msca_key, erca_key, b"EUROOT01", b"MSSCA001",

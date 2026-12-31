@@ -26,7 +26,8 @@ import datetime
 
 from core.crypto import revocation
 from core.crypto.chain_rules import (
-    authority_problem, expected_roles, issuer_problem, judge_undated, role_problem, role_report)
+    authority_problem, cvc_profile_problems, expected_roles, issuer_problem, judge_undated,
+    role_problem, role_report)
 from core.utils.logger import get_logger
 from core.parser.vu_dispatcher import (
     TREP_CARD_DOWNLOAD, TREP_DOWNLOAD_INTERFACE, TREP_SECTIONS, iter_vu_sections)
@@ -162,6 +163,8 @@ def parse_cvc(cert_bytes):
     # 0x5F37 signature. Parsed offsets avoid mistaking marker-like key bytes for tags.
     body_tlv = inner[body_element["element_start"]:signature_element["element_start"]]
     return {
+        # Certificate Profile Identifier (CSM_136, CSM_137): '00'.
+        "cpi": (_tlv_value(fields, 0x5F29) or b"").hex(),
         "car": (_tlv_value(fields, 0x42) or b"").hex(),
         "chr": (_tlv_value(fields, 0x5F20) or b"").hex(),
         # Certificate Holder Authorisation: the role (CSM_141).
@@ -425,6 +428,9 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
          "anchor_warning": str,       # only when the key under the MSCA's CAR fails
          "certificate_revoked": [..], # only when the built-in list of revoked
                                       # certificates names one of the chain's
+         "certificate_profile_problems": [..],  # only when the MSCA or VU
+                                      # certificate lacks a mandatory element
+                                      # of its profile (CSM_136/137)
          "summary": str,
        }
 
@@ -473,6 +479,7 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
             return report
         report["certificate_temporal_validity"]["vu"] = cvc_temporal_status(
             vu, verification_time)
+        profile_problems = cvc_profile_problems(vu, "VU")
         vu_pub, vu_hash = cvc_public_key(vu)
 
         # Is a certificate of the chain on the built-in list of revoked ones?
@@ -497,6 +504,7 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
             if msca is not None:
                 report["certificate_temporal_validity"]["msca"] = cvc_temporal_status(
                     msca, verification_time)
+                profile_problems = cvc_profile_problems(msca, "MSCA") + profile_problems
                 msca_pub, msca_hash = cvc_public_key(msca)
                 # The VU certificate must name the MSCA (CAR = CHR, CSM_138)
                 # and each certificate state its own role (CHA, CSM_141): a
@@ -524,6 +532,12 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
                     if warning:
                         report["anchor_warning"] = warning
                         _log.warning("VU download: ERCA-2 anchor failed: %s", warning)
+
+        # A certificate missing an element of its profile is reported, the
+        # signature results stay what they are: the caller reads it as "not
+        # verified", never as a failed signature.
+        if profile_problems:
+            report["certificate_profile_problems"] = profile_problems
 
         # Per-TREP data signatures, verified with the VU public key. Every
         # section must carry its own signature: accepting a signed subset would
@@ -673,6 +687,9 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
                 f"; {report['unsigned_bytes']} unsigned byte(s) outside signed sections")
         if report.get("certificate_revoked"):
             report["summary"] += "; a certificate of the chain is on the list of revoked certificates"
+        if report.get("certificate_profile_problems"):
+            report["summary"] += ("; certificate profile: "
+                                  + "; ".join(report["certificate_profile_problems"]))
         return report
     except Exception as exc:  # never break parsing on a crypto issue
         _log.debug("VU signature verification failed: %s", exc)

@@ -222,6 +222,10 @@ def _integrity_verdict(result):
             # download was signed: the signatures may hold, but the download is
             # not authenticated by a certificate valid at that moment.
             return VERDICT_UNVERIFIED
+        if sv.get("certificate_profile_problems"):
+            # A certificate in the chain lacks an element of its profile: the
+            # signatures may hold, but it is not a certificate of that profile.
+            return VERDICT_UNVERIFIED
         if sv.get("certificate_revoked"):
             # A certificate in the chain is on the list of revoked certificates
             # built into the program. The JRC gives no date of revocation, so
