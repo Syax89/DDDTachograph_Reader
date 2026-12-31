@@ -128,6 +128,47 @@ def test_a_certificate_matched_twice_is_reported_once():
     assert len(hits) == 1
 
 
+def test_a_shared_reference_is_decided_by_the_hash_of_the_certificate():
+    """The JRC tables reuse a few key identifiers with different hashes (found on the
+    live pages: one generation-2 identifier on two certificates). A revoked entry whose
+    identifier is shared flags the certificate with its hash, not its twin."""
+    revoked, twin = b"the revoked certificate", b"its twin, same identifier"
+    lst = _list(G2=[{"reference": "1747522002FFFF01", "country": "Testland",
+                     "sha256": hashlib.sha256(revoked).hexdigest().upper(),
+                     "reference_shared": True}])
+    ref = bytes.fromhex("1747522002FFFF01")
+    assert [m["matched_by"] for m in lst.find(
+        "G2", references=[("MSCA certificate", ref, revoked)])] == ["reference"]
+    assert lst.find("G2", references=[("MSCA certificate", ref, twin)]) == []
+    assert lst.find("G2", references=[("MSCA certificate", ref, twin)],
+                    certificates=[("MSCA certificate", twin)]) == []
+    # With no certificate bytes the identifier is all there is: it matches.
+    assert lst.find("G2", references=[("issuer of the MSCA certificate", ref)])
+    assert lst.find("G2", references=[("x", ref, None)])
+    # The hash alone still finds the revoked one under another identifier.
+    assert lst.find("G2", certificates=[("MSCA certificate", revoked)])
+
+
+def test_an_unshared_reference_matches_whatever_the_certificate_bytes():
+    """The three entries of today are unique on their pages: the identifier is enough,
+    so a re-encoded copy of the same certificate is still found."""
+    shipped = revocation.load()
+    assert not any(e.get("reference_shared") for e in shipped.entries["G1"])
+    assert shipped.find("G1", references=[("x", SLOVENIA, b"re-encoded bytes")])
+
+
+def test_a_card_with_a_twin_of_a_shared_identifier_is_not_flagged(clean_identity):
+    lst = _list(G1=[{"reference": "4D53434130303031", "country": "Testland",  # b"MSCA0001"
+                     "sha1": "00" * 20, "reference_shared": True}])
+    result = _parse_card(clean_identity, lst)
+    assert "certificate_revoked" not in result
+    assert result["metadata"]["integrity_check"] == "Verified"
+    flagged = _list(G1=[{"reference": "4D53434130303031", "country": "Testland",
+                         "sha1": hashlib.sha1(clean_identity["msca_cert"]).hexdigest().upper(),
+                         "reference_shared": True}])
+    assert integrity_verdict(_parse_card(clean_identity, flagged)) == VERDICT_UNVERIFIED
+
+
 @pytest.mark.parametrize("content", ["", "not json", '{"generations": 3}',
                                      '{"generations": {"G1": [{"country": "X"}]}}'])
 def test_a_list_that_cannot_be_read_is_unavailable_not_an_error(tmp_path, content):
@@ -278,6 +319,10 @@ def test_the_reports_carry_the_revocation_too(revoked_card, clean_identity):
     clean = _parse_card(clean_identity)
     assert "Revoked certificate" not in dict(summary_rows(clean))
     assert signature_category(clean) == CATEGORY_VERIFIED
+
+
+def test_the_pdf_cover_carries_the_revoked_certificate_row():
+    assert "Revoked certificate" in export._PDF_COVER_STATE_LABELS
 
 
 def test_the_json_export_has_the_matches(revoked_card):
@@ -455,6 +500,16 @@ def test_the_release_script_reads_the_revoked_rows_of_both_pages():
     # What the script writes is what the program reads.
     assert RevocationList(document["generations"], document["source"]).find(
         "G2", references=[("x", refs[7])])
+
+
+def test_the_release_script_marks_an_identifier_two_certificates_share():
+    script = _script()
+    refs = [f"{n:016X}" for n in range(1, 31)]
+    # A second certificate, not revoked, with the same identifier as refs[3].
+    page = _page(refs + ["TWIN"], revoked={refs[3], refs[5]}).replace("TWIN", refs[3])
+    entries = script.revoked_rows(page, "G1")
+    assert [(e["reference"], e.get("reference_shared", False)) for e in entries] == [
+        (refs[3], True), (refs[5], False)]
 
 
 def test_the_release_script_refuses_a_page_that_is_not_the_table(tmp_path):

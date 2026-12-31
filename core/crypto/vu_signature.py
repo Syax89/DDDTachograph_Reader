@@ -465,9 +465,9 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
             msca_for_ref = parse_cvc(msca_raw) if msca_raw else None
             references = []
             if msca_for_ref:
-                references += [("MSCA certificate", msca_for_ref.get("chr")),
+                references += [("MSCA certificate", msca_for_ref.get("chr"), msca_raw),
                                ("issuer of the MSCA certificate", msca_for_ref.get("car"))]
-            references.append(("issuer of the VU certificate", vu.get("car")))
+            references.append(("issuer of the VU certificate", vu.get("car"), msca_raw))
             revoked = rlist.find(
                 "G2", references=references,
                 certificates=[("MSCA certificate", msca_raw), ("VU certificate", vu_raw)])

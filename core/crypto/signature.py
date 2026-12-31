@@ -347,18 +347,22 @@ class SignatureValidator:
         if generation == "G1":
             # Sn(128) || C'n(58) || CAR(8): the issuer's key identifier travels
             # in clear at the end of every generation-1 certificate.
-            for where, cert in ((f"issuer of the {label} certificate", card_cert_raw),
-                                ("issuer of the MSCA certificate", msca_cert_raw)):
+            # The card certificate's CAR names the MSCA key (the MSCA certificate
+            # is its holder); the MSCA certificate's CAR names the ERCA's.
+            for where, cert, holder_cert in (
+                    (f"issuer of the {label} certificate", card_cert_raw, msca_cert_raw),
+                    ("issuer of the MSCA certificate", msca_cert_raw, None)):
                 if cert and len(cert) == 194:
-                    references.append((where, bytes(cert)[186:194]))
+                    references.append((where, bytes(cert)[186:194], holder_cert))
         elif card_cert_raw[:1] == b"\x7f" and msca_cert_raw[:1] == b"\x7f":
             from core.crypto.vu_signature import parse_cvc
             card, msca = parse_cvc(card_cert_raw), parse_cvc(msca_cert_raw)
             if msca:
-                references.append(("MSCA certificate", msca.get("chr")))
+                references.append(("MSCA certificate", msca.get("chr"), msca_cert_raw))
                 references.append(("issuer of the MSCA certificate", msca.get("car")))
             if card:
-                references.append((f"issuer of the {label} certificate", card.get("car")))
+                references.append((f"issuer of the {label} certificate",
+                                   card.get("car"), msca_cert_raw))
         return self.revocation_list.find(
             generation, references=references,
             certificates=[("MSCA certificate", msca_cert_raw),

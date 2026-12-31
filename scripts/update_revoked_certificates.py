@@ -11,7 +11,9 @@ The two pages list every certificate the ERCA issued; a row marked
 note describes) is a revoked one. The G1 page has the columns country, End of
 Validity, certificate reference (the key identifier), equipment and SHA-1(C);
 the G2 page adds the Effective Date and gives SHA-2(C) (SHA-256). The End of
-Validity is not a date of revocation: the pages give none. The script refuses
+Validity is not a date of revocation: the pages give none. An identifier that
+two certificates of the page share is marked ``reference_shared`` on a revoked
+entry, so that the hash, not the identifier, decides for it. The script refuses
 to write when a page has too few rows to be the table it expects, so a changed
 layout cannot silently empty the list. (When this was written the G2 page had
 no revoked row, so how it will mark one is taken from the page's own note.)
@@ -43,7 +45,8 @@ SOURCE_TEXT = {
             "reference is the Certificate Holder Reference (key identifier, 8 bytes) in "
             "the Certificate column; sha1 is the SHA-1(C) column, the SHA-1 of the whole "
             "certificate as the JRC publishes it (194 bytes for generation 1); the generation 2 "
-            "page gives sha256 (SHA-2(C)) instead."),
+            "page gives sha256 (SHA-2(C)) instead. reference_shared marks a reference that "
+            "another certificate of the same page also carries: the hash then decides."),
     "end_of_validity": ("The date is the table's End of Validity column. It is not the "
                         "date of revocation: the JRC pages do not give one."),
     "policy": ("ERCA Generation 2 Certificate Policy v1.0, sections 4.1.10 and 7.2: no "
@@ -106,6 +109,11 @@ def revoked_rows(html, label):
     if len(table) < MIN_ROWS:
         raise SystemExit(f"{label}: only {len(table)} certificate rows found; "
                          "the page is not the table this script reads")
+    # A key identifier carried by two certificates of the page (the JRC reuses a
+    # few, with different hashes): the entry says so, and the hash then decides.
+    seen = {}
+    for row in table:
+        seen[row[6].upper()] = seen.get(row[6].upper(), 0) + 1
     entries = []
     for cls, hash_name, hash_len, country, effective, end, reference, equipment, digest in table:
         if "certificateRevoked" not in cls.split():
@@ -117,6 +125,8 @@ def revoked_rows(html, label):
         if effective:
             entry["effective_date"] = _iso(effective)
         entry["end_of_validity"] = _iso(end)
+        if seen[reference.upper()] > 1:
+            entry["reference_shared"] = True
         entries.append(entry)
     return entries
 

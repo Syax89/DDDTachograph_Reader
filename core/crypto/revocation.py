@@ -22,6 +22,13 @@ A certificate is matched by its reference (the key identifier, CHR/CAR) and,
 when the certificate is at hand, by the hash of the whole certificate: the
 SHA-1 of the generation-1 table (``SHA-1(C)``) or the SHA-256 of the
 generation-2 one (``SHA-2(C)``). A match by either is a match.
+
+A key identifier is not always unique in the JRC tables: a few appear on two
+certificates with different hashes. An entry whose reference another
+certificate of its page also carries is marked ``reference_shared``; for it the
+reference alone proves nothing when the certificate itself is at hand, and the
+hash decides (a twin that is not revoked is not flagged). With no certificate
+bytes to compare, the reference is what there is, and it matches.
 """
 import hashlib
 import json
@@ -75,10 +82,12 @@ class RevocationList:
     def find(self, generation, *, references=(), certificates=()):
         """The revoked certificates a chain touches.
 
-        *references* is ``[(where, reference)]``: the key identifiers the chain
-        names (the CAR of the end certificate, the CHR and CAR of the MSCA
-        certificate). *certificates* is ``[(where, bytes)]``: the certificates
-        themselves. Returns one dict per revoked certificate found, once each.
+        *references* is ``[(where, reference)]`` or ``[(where, reference,
+        certificate)]``: the key identifiers the chain names (the CAR of the end
+        certificate, the CHR and CAR of the MSCA certificate), each with the
+        bytes of the certificate it identifies when the chain has them.
+        *certificates* is ``[(where, bytes)]``: the certificates themselves.
+        Returns one dict per revoked certificate found, once each.
         """
         found, seen = [], set()
         entries = self.entries.get(generation) or []
@@ -108,10 +117,19 @@ class RevocationList:
                 "list_read_on": self.read_on,
             })
 
-        for where, reference in references:
+        for where, reference, *rest in references:
             item = by_reference.get(_hex(reference))
-            if item is not None and _hex(reference):
-                add(item, where, "reference")
+            if item is None or not _hex(reference):
+                continue
+            certificate = rest[0] if rest else None
+            if item.get("reference_shared") and certificate and any(
+                    item.get(name) for name in HASHES):
+                # Another certificate carries this identifier: the certificate
+                # itself decides, by the hash the table gives for the revoked one.
+                if not any(item.get(name) and hashlib.new(name, bytes(certificate)).hexdigest()
+                           .upper() == _hex(item[name]) for name in HASHES):
+                    continue
+            add(item, where, "reference")
         for where, certificate in certificates:
             if not certificate:
                 continue
