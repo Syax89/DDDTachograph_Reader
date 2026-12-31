@@ -2667,8 +2667,8 @@ msgstr "Niektoré údaje nezodpovedajú svojmu digitálnemu podpisu: mohli byť 
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Niektoré digitálne podpisy nebolo možné skontrolovať, preto tento program nemôže potvrdiť, že údaje sú pravé."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Ide o technickú kontrolu vykonanú týmto programom, nie o úradné ani právne overenie. Zrušenie platnosti certifikátov sa nekontroluje."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Ide o technickú kontrolu vykonanú týmto programom, nie o úradné ani právne overenie. Zrušenie platnosti certifikátov sa kontroluje len podľa zoznamu zabudovaného do tejto verzie programu, ktorý môže byť zastaraný."
 
 msgid "Technical detail: {detail}"
 msgstr "Technický detail: {detail}"
@@ -2819,8 +2819,8 @@ msgid "Signatures verified"
 msgstr "Podpisy overené"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Technická kontrola, nie úradné overenie; zrušenie platnosti certifikátov sa nekontroluje."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Technická kontrola, nie úradné overenie; zrušenie platnosti certifikátov sa kontroluje len podľa zoznamu zabudovaného do tejto verzie."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Nar. 561/2006 + 165/2014"
@@ -3397,3 +3397,15 @@ msgstr "Nezaznamenané"
 
 msgid "Weekly average, 4 months"
 msgstr "Týždenný priemer, 4 mesiace"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Certifikát v reťazci podpisu je na zozname zrušených certifikátov zabudovanom do tohto programu. Zrušený certifikát sám osebe neznamená, že sú údaje nepravdivé, a program nepozná dátum zrušenia, takže nevie povedať, či bol súbor podpísaný pred ním, alebo po ňom."
+
+msgid "Revoked certificate"
+msgstr "Zrušený certifikát"
+
+msgid "  Revoked certificate"
+msgstr "  Zrušený certifikát"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Zrušené certifikáty (zabudovaný zoznam)"

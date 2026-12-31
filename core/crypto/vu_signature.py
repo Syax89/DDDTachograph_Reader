@@ -24,6 +24,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.exceptions import InvalidSignature
 import datetime
 
+from core.crypto import revocation
 from core.crypto.chain_rules import (
     authority_problem, expected_roles, issuer_problem, judge_undated, role_problem, role_report)
 from core.utils.logger import get_logger
@@ -399,7 +400,8 @@ def _unsigned_gaps(data, sections):
     return [(s, e) for s, e in gaps if not _is_download_trailer(s, e)]
 
 
-def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
+def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
+                       revocation_list=None):
     """Verify the cryptographic integrity of a Gen2/Gen2.2 VU download.
 
     Returns a report dict:
@@ -413,11 +415,16 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
          "unsigned_ranges": [[s, e]], # byte ranges covered by no signature
          "certificate_temporal_validity": {"msca": ..., "vu": ...},
          "anchor_warning": str,       # only when the key under the MSCA's CAR fails
+         "certificate_revoked": [..], # only when the built-in list of revoked
+                                      # certificates names one of the chain's
          "summary": str,
        }
 
     Certificate dates are reported at ``verification_time`` when supplied;
     they never alter the cryptographic chain-link or TREP signature results.
+    The same holds for the list of revoked certificates (*revocation_list*, the
+    program's own by default, core.crypto.revocation): a match is reported in
+    ``certificate_revoked`` and the caller decides what it means.
     """
     data = bytes(raw_data)
     report = {"available": False, "msca_to_vu": False, "root_anchored": False,
@@ -450,6 +457,22 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
         report["certificate_temporal_validity"]["vu"] = cvc_temporal_status(
             vu, verification_time)
         vu_pub, vu_hash = cvc_public_key(vu)
+
+        # Is a certificate of the chain on the built-in list of revoked ones?
+        # Looked up before the chain link: it needs only the certificates.
+        rlist = revocation_list or revocation.default_list()
+        if rlist.available:
+            msca_for_ref = parse_cvc(msca_raw) if msca_raw else None
+            references = []
+            if msca_for_ref:
+                references += [("MSCA certificate", msca_for_ref.get("chr")),
+                               ("issuer of the MSCA certificate", msca_for_ref.get("car"))]
+            references.append(("issuer of the VU certificate", vu.get("car")))
+            revoked = rlist.find(
+                "G2", references=references,
+                certificates=[("MSCA certificate", msca_raw), ("VU certificate", vu_raw)])
+            if revoked:
+                report["certificate_revoked"] = revoked
 
         # MSCA → VU chain link.
         if msca_raw:
@@ -612,6 +635,8 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None):
         if unsigned:
             report["summary"] += (
                 f"; {report['unsigned_bytes']} unsigned byte(s) outside signed sections")
+        if report.get("certificate_revoked"):
+            report["summary"] += "; a certificate of the chain is on the list of revoked certificates"
         return report
     except Exception as exc:  # never break parsing on a crypto issue
         _log.debug("VU signature verification failed: %s", exc)

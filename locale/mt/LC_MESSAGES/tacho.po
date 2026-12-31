@@ -2671,8 +2671,8 @@ msgstr "Xi dejta ma taqbilx mal-firma diġitali tagħha: setgħet inbidlet jew s
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Xi firem diġitali ma setgħux jiġu ċċekkjati, għalhekk dan il-programm ma jistax jikkonferma li d-dejta hija awtentika."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Dan huwa kontroll tekniku magħmul minn dan il-programm, mhux verifika uffiċjali jew legali. Ir-revoka taċ-ċertifikati mhix iċċekkjata."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Dan huwa kontroll tekniku magħmul minn dan il-programm, mhux verifika uffiċjali jew legali. Ir-revoka taċ-ċertifikati tiġi ċċekkjata biss kontra l-lista inkorporata f'din il-verżjoni tal-programm, li tista' tkun skaduta."
 
 msgid "Technical detail: {detail}"
 msgstr "Dettall tekniku: {detail}"
@@ -2823,8 +2823,8 @@ msgid "Signatures verified"
 msgstr "Firem ivverifikati"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Kontroll tekniku, mhux verifika uffiċjali; ir-revoka taċ-ċertifikati mhix iċċekkjata."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Kontroll tekniku, mhux verifika uffiċjali; ir-revoka taċ-ċertifikati tiġi ċċekkjata biss kontra l-lista inkorporata f'din il-verżjoni."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Reg. 561/2006 + 165/2014"
@@ -3401,3 +3401,15 @@ msgstr "Mhux irreġistrat"
 
 msgid "Weekly average, 4 months"
 msgstr "Medja fil-ġimgħa, 4 xhur"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Ċertifikat fil-katina tal-firma jinsab fil-lista taċ-ċertifikati revokati inkorporata f'dan il-programm. Ċertifikat revokat waħdu ma jfissirx li d-dejta hija falza, u l-programm ma jafx id-data tar-revoka, għalhekk ma jistax jgħid jekk il-fajl ġiex iffirmat qabilha jew warajha."
+
+msgid "Revoked certificate"
+msgstr "Ċertifikat revokat"
+
+msgid "  Revoked certificate"
+msgstr "  Ċertifikat revokat"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Ċertifikati revokati (lista inkorporata)"

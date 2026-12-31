@@ -10,6 +10,7 @@ import os
 from core.crypto.chain_rules import (
     authority_problem, expected_roles, g1_clear_car_problem, g1_fields, issuer_problem,
     judge_undated, role_problem, role_report)
+from core.crypto import revocation
 from core.utils.constants import looks_like_g2_certificate
 
 
@@ -35,7 +36,7 @@ class SignatureValidator:
     Implements Certification Chain validation: ERCA -> MSCA -> Card/VU.
     """
 
-    def __init__(self, certs_dir=None):
+    def __init__(self, certs_dir=None, revocation_list=None):
         # Console configuration belongs to the embedding application: the
         # validator only emits records. A private StreamHandler here wrote every
         # event twice (once through it, once through the root handler the host
@@ -59,6 +60,13 @@ class SignatureValidator:
         #: Issuer/role problems and stated roles of the last chain (F04).
         self.last_chain_problems = []
         self.last_chain_roles = {}
+        #: Certificates of the last chain that the built-in list of revoked
+        #: certificates names (core.crypto.revocation); a match never changes
+        #: the chain's own result, the caller decides what it means.
+        self.last_chain_revoked = []
+        # The program's own list, whatever folder of roots is trusted: a test
+        # or an embedding that replaces the roots does not drop the revocations.
+        self.revocation_list = revocation_list or revocation.default_list()
         self._chain_holder = "card"
         
         self._load_root_certificates()
@@ -316,6 +324,48 @@ class SignatureValidator:
 
     def validate_tacho_chain(self, card_cert_raw, msca_cert_raw, erca_key_id=None,
                              verification_time=None, holder="card"):
+        """The chain check of :meth:`_validate_tacho_chain`, plus the revocation
+        lookup: the certificates of the chain that the built-in list names are
+        in ``last_chain_revoked``. The returned result is the chain's own."""
+        self.last_chain_revoked = []
+        result = self._validate_tacho_chain(
+            card_cert_raw, msca_cert_raw, erca_key_id, verification_time, holder)
+        try:
+            self.last_chain_revoked = self._revoked_in_chain(
+                card_cert_raw, msca_cert_raw, holder)
+        except Exception:  # a lookup must never break a verification
+            self.logger.debug("Revocation lookup failed", exc_info=True)
+        return result
+
+    def _revoked_in_chain(self, card_cert_raw, msca_cert_raw, holder="card"):
+        """The certificates of the chain just checked that the list names."""
+        generation = self.last_chain_generation
+        if generation not in revocation.GENERATIONS or not self.revocation_list.available:
+            return []
+        label = "VU" if holder == "vu" else "card"
+        references = []
+        if generation == "G1":
+            # Sn(128) || C'n(58) || CAR(8): the issuer's key identifier travels
+            # in clear at the end of every generation-1 certificate.
+            for where, cert in ((f"issuer of the {label} certificate", card_cert_raw),
+                                ("issuer of the MSCA certificate", msca_cert_raw)):
+                if cert and len(cert) == 194:
+                    references.append((where, bytes(cert)[186:194]))
+        elif card_cert_raw[:1] == b"\x7f" and msca_cert_raw[:1] == b"\x7f":
+            from core.crypto.vu_signature import parse_cvc
+            card, msca = parse_cvc(card_cert_raw), parse_cvc(msca_cert_raw)
+            if msca:
+                references.append(("MSCA certificate", msca.get("chr")))
+                references.append(("issuer of the MSCA certificate", msca.get("car")))
+            if card:
+                references.append((f"issuer of the {label} certificate", card.get("car")))
+        return self.revocation_list.find(
+            generation, references=references,
+            certificates=[("MSCA certificate", msca_cert_raw),
+                          (f"{label} certificate", card_cert_raw)])
+
+    def _validate_tacho_chain(self, card_cert_raw, msca_cert_raw, erca_key_id=None,
+                              verification_time=None, holder="card"):
         """
         Validates the full chain: ERCA -> MSCA -> Card.
         Returns (is_valid, card_public_key)

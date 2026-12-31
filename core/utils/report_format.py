@@ -222,6 +222,12 @@ def _integrity_verdict(result):
             # download was signed: the signatures may hold, but the download is
             # not authenticated by a certificate valid at that moment.
             return VERDICT_UNVERIFIED
+        if sv.get("certificate_revoked"):
+            # A certificate in the chain is on the list of revoked certificates
+            # built into the program. The JRC gives no date of revocation, so
+            # the download cannot be placed before it: the signatures may
+            # hold, but they do not authenticate the download.
+            return VERDICT_UNVERIFIED
         if sv.get("all_treps_valid") and sv.get("msca_to_vu") and sv.get("root_anchored"):
             # Bytes outside every signed section are covered by no signature:
             # the download is authenticated only in part, however well every
@@ -916,6 +922,43 @@ def expand_activities(activities):
     return rows
 
 
+def revoked_certificate_text(data):
+    """What the file's chain has on the list of revoked certificates, or ``""``.
+
+    One sentence for the summary rows (window, PDF, Excel, CSV) and the CLI. It
+    says what the list is, that it gives no date of revocation, and that this
+    neither verifies the file nor shows its data to be false.
+    """
+    revoked = data.get("certificate_revoked")
+    if not isinstance(revoked, list) or not revoked:
+        return ""
+    from core.crypto.revocation import describe
+    matches = [m for m in revoked if isinstance(m, dict)]
+    read_on = next((m.get("list_read_on") for m in matches if m.get("list_read_on")), "")
+    return (
+        "; ".join(describe(m) for m in matches)
+        + " is on the list of revoked certificates built into this version"
+        + (f" (JRC site, read {read_on})" if read_on else "")
+        + ". The list gives no date of revocation: the program cannot tell whether "
+        "the file was signed before or after it, so the signatures do not make "
+        "the file verified. This does not by itself show the data to be false.")
+
+
+def revoked_certificate_short(data):
+    """The revoked certificates in a few words (country and reference), or ``""``.
+
+    For the overview panel, whose value column is narrow; the whole sentence
+    is :func:`revoked_certificate_text`.
+    """
+    revoked = data.get("certificate_revoked")
+    if not isinstance(revoked, list):
+        return ""
+    return "; ".join(
+        " ".join(part for part in (m.get("country"), m.get("reference")
+                                   or m.get("sha1") or m.get("sha256")) if part)
+        for m in revoked if isinstance(m, dict))
+
+
 def summary_rows(data):
     """(Field, Value) rows for the file/driver/vehicle summary."""
     meta = _as_dict(data.get("metadata"))
@@ -973,6 +1016,9 @@ def summary_rows(data):
         rows.append(("Signature verification", sv["summary"]))
     if efv.get("summary"):
         rows.append(("EF card data signatures", efv["summary"]))
+    revoked = revoked_certificate_text(data)
+    if revoked:
+        rows.append(("Revoked certificate", revoked))
     certs = data.get("certificates") or []
     certs = [c for c in certs if isinstance(c, dict)] if isinstance(certs, list) else []
     if certs:

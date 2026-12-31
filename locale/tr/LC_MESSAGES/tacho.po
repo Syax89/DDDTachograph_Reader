@@ -2663,8 +2663,8 @@ msgstr "Bazı veriler dijital imzalarıyla eşleşmiyor: indirildikten sonra de�
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Bazı dijital imzalar kontrol edilemedi; bu nedenle bu program verilerin gerçek olduğunu doğrulayamıyor."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Bu, bu programın yaptığı teknik bir kontroldür; resmî veya hukuki bir doğrulama değildir. Sertifika iptali kontrol edilmez."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Bu, bu programın yaptığı teknik bir kontroldür; resmî veya hukuki bir doğrulama değildir. Sertifika iptali yalnızca programın bu sürümüne gömülü listeye göre kontrol edilir; bu liste güncel olmayabilir."
 
 msgid "Technical detail: {detail}"
 msgstr "Teknik ayrıntı: {detail}"
@@ -2815,8 +2815,8 @@ msgid "Signatures verified"
 msgstr "İmzalar doğrulandı"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Teknik kontrol, resmî doğrulama değildir; sertifika iptali kontrol edilmez."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Teknik kontrol, resmî doğrulama değildir; sertifika iptali yalnızca bu sürüme gömülü listeye göre kontrol edilir."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "561/2006 + 165/2014 sayılı Tüzük"
@@ -3393,3 +3393,15 @@ msgstr "Kaydedilmemiş"
 
 msgid "Weekly average, 4 months"
 msgstr "Haftalık ortalama, 4 ay"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "İmza zincirindeki bir sertifika, bu programa gömülü iptal edilmiş sertifikalar listesinde yer alıyor. İptal edilmiş bir sertifika tek başına verilerin sahte olduğu anlamına gelmez ve program iptal tarihini bilmediği için dosyanın ondan önce mi sonra mı imzalandığını söyleyemez."
+
+msgid "Revoked certificate"
+msgstr "İptal edilmiş sertifika"
+
+msgid "  Revoked certificate"
+msgstr "  İptal edilmiş sertifika"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "İptal edilmiş sertifikalar (gömülü liste)"

@@ -2663,8 +2663,8 @@ msgstr "Nogle data stemmer ikke overens med deres digitale signatur: de kan vær
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Nogle digitale signaturer kunne ikke kontrolleres, så dette program kan ikke bekræfte, at dataene er ægte."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Dette er en teknisk kontrol udført af dette program, ikke en officiel eller juridisk verifikation. Tilbagekaldelse af certifikater kontrolleres ikke."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Dette er en teknisk kontrol udført af dette program, ikke en officiel eller juridisk verifikation. Tilbagekaldelse af certifikater kontrolleres kun mod den liste, der er indbygget i denne version af programmet, og den kan være forældet."
 
 msgid "Technical detail: {detail}"
 msgstr "Teknisk detalje: {detail}"
@@ -2815,8 +2815,8 @@ msgid "Signatures verified"
 msgstr "Signaturer verificeret"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Teknisk kontrol, ikke en officiel verifikation; tilbagekaldelse af certifikater kontrolleres ikke."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Teknisk kontrol, ikke en officiel verifikation; tilbagekaldelse af certifikater kontrolleres kun mod den liste, der er indbygget i denne version."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Forordning 561/2006 + 165/2014"
@@ -3393,3 +3393,15 @@ msgstr "Ikke registreret"
 
 msgid "Weekly average, 4 months"
 msgstr "Ugegennemsnit, 4 mdr."
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Et certifikat i signaturkæden står på den liste over tilbagekaldte certifikater, der er indbygget i dette program. Et tilbagekaldt certifikat betyder ikke i sig selv, at dataene er falske, og programmet kender ikke datoen for tilbagekaldelsen, så det kan ikke afgøre, om filen blev signeret før eller efter."
+
+msgid "Revoked certificate"
+msgstr "Tilbagekaldt certifikat"
+
+msgid "  Revoked certificate"
+msgstr "  Tilbagekaldt certifikat"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Tilbagekaldte certifikater (indbygget liste)"

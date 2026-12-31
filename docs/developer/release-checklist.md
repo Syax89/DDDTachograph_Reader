@@ -25,6 +25,23 @@ In the steps below `X.Y.Z` is the new version and `vX.Y.Z` its tag.
 - [ ] The tag will be `v` + that value. `release.yml` stops the release when the
       tag and `__version__` differ.
 
+### List of revoked certificates
+
+The program checks certificates against a copy of what the JRC marks as revoked
+([`certs/revoked_certificates.json`](../../certs/revoked_certificates.json)); it
+looks nothing up while running. The copy is only as new as the release.
+
+- [ ] Run `python scripts/update_revoked_certificates.py` (it reads the two JRC
+      pages named in the file, and writes the day it read them). Read the diff: a
+      certificate that appears is a new revocation, one that disappears needs an
+      explanation, an empty `G1` or `G2` list when the page still marks rows is a
+      layout change the script should have refused.
+- [ ] The file is committed with the release, and a new entry is mentioned in the
+      CHANGELOG (which authority, which generation; nothing else is known).
+- [ ] If the script refuses the page ("not the table this script reads"), do not
+      edit the file by hand without saying so in the pull request: update the
+      script instead.
+
 ## 3. CHANGELOG
 
 - [ ] The heading `## [X.Y.Z] - Unreleased` in [`CHANGELOG.md`](../../CHANGELOG.md)

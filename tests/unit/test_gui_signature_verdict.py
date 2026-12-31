@@ -46,9 +46,9 @@ AGREED_IT = {
     CATEGORY_VERIFIED: "Firme verificate",
 }
 NOTE_EN = ("Technical check, not an official verification; certificate "
-           "revocation not checked.")
+           "revocation checked only against the list built into this version.")
 NOTE_IT = ("Controllo tecnico, non verifica ufficiale; revoca dei certificati "
-           "non controllata.")
+           "controllata solo in base all'elenco incorporato in questa versione.")
 
 
 @pytest.fixture(autouse=True)

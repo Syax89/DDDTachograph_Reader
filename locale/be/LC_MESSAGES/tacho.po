@@ -2667,8 +2667,8 @@ msgstr "Некаторыя даныя не адпавядаюць свайму �
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Некаторыя лічбавыя подпісы не ўдалося праверыць, таму праграма не можа пацвердзіць сапраўднасць даных."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Гэта тэхнічная праверка, зробленая гэтай праграмай, а не афіцыйная ці юрыдычная праверка. Адкліканне сертыфікатаў не правяраецца."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Гэта тэхнічная праверка, зробленая гэтай праграмай, а не афіцыйная ці юрыдычная праверка. Адкліканне сертыфікатаў правяраецца толькі па спісе, убудаваным у гэтую версію праграмы, які можа быць састарэлым."
 
 msgid "Technical detail: {detail}"
 msgstr "Тэхнічныя звесткі: {detail}"
@@ -2819,8 +2819,8 @@ msgid "Signatures verified"
 msgstr "Подпісы правераны"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Тэхнічная праверка, а не афіцыйная; адкліканне сертыфікатаў не правяраецца."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Тэхнічная праверка, а не афіцыйная; адкліканне сертыфікатаў правяраецца толькі па спісе, убудаваным у гэтую версію."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Рэгл. 561/2006 + 165/2014"
@@ -3397,3 +3397,15 @@ msgstr "Не зарэгістравана"
 
 msgid "Weekly average, 4 months"
 msgstr "Сярэдняе за тыдзень, 4 мес."
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Сертыфікат у ланцужку подпісу ўнесены ў спіс адкліканых сертыфікатаў, убудаваны ў гэту праграму. Адкліканы сертыфікат сам па сабе не азначае, што даныя ілжывыя, а праграма не ведае даты адклікання, таму не можа сказаць, ці быў файл падпісаны да яго, ці пасля."
+
+msgid "Revoked certificate"
+msgstr "Адкліканы сертыфікат"
+
+msgid "  Revoked certificate"
+msgstr "  Адкліканы сертыфікат"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Адкліканыя сертыфікаты (убудаваны спіс)"

@@ -2663,8 +2663,8 @@ msgstr "Osa andmeid ei vasta oma digiallkirjale: neid võidi pärast allalaadimi
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Mõnda digiallkirja ei õnnestunud kontrollida, seega ei saa see programm kinnitada, et andmed on ehtsad."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "See on selle programmi tehtud tehniline kontroll, mitte ametlik ega õiguslik verifitseerimine. Sertifikaatide tühistamist ei kontrollita."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "See on selle programmi tehtud tehniline kontroll, mitte ametlik ega õiguslik verifitseerimine. Sertifikaatide tühistamist kontrollitakse ainult selle programmiversiooni sisse ehitatud nimekirja alusel, mis võib olla aegunud."
 
 msgid "Technical detail: {detail}"
 msgstr "Tehniline üksikasi: {detail}"
@@ -2815,8 +2815,8 @@ msgid "Signatures verified"
 msgstr "Allkirjad kontrollitud"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Tehniline kontroll, mitte ametlik verifitseerimine; sertifikaatide tühistamist ei kontrollita."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Tehniline kontroll, mitte ametlik verifitseerimine; sertifikaatide tühistamist kontrollitakse ainult selle versiooni sisse ehitatud nimekirja alusel."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Määrus 561/2006 + 165/2014"
@@ -3393,3 +3393,15 @@ msgstr "Registreerimata"
 
 msgid "Weekly average, 4 months"
 msgstr "Nädala keskmine, 4 kuud"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Allkirjaahela sertifikaat on selle programmi sisse ehitatud tühistatud sertifikaatide nimekirjas. Tühistatud sertifikaat ei tähenda iseenesest, et andmed on valed, ja programm ei tea tühistamise kuupäeva, seega ei saa ta öelda, kas fail allkirjastati enne või pärast seda."
+
+msgid "Revoked certificate"
+msgstr "Tühistatud sertifikaat"
+
+msgid "  Revoked certificate"
+msgstr "  Tühistatud sertifikaat"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Tühistatud sertifikaadid (sisseehitatud nimekiri)"

@@ -2663,8 +2663,8 @@ msgstr "Sommige gegevens komen niet overeen met hun digitale handtekening: ze zi
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Sommige digitale handtekeningen konden niet worden gecontroleerd, dus dit programma kan niet bevestigen dat de gegevens authentiek zijn."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Dit is een technische controle door dit programma, geen officiële of juridische verificatie. De intrekking van certificaten wordt niet gecontroleerd."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Dit is een technische controle door dit programma, geen officiële of juridische verificatie. De intrekking van certificaten wordt alleen gecontroleerd aan de hand van de lijst die in deze versie van het programma is ingebouwd en die verouderd kan zijn."
 
 msgid "Technical detail: {detail}"
 msgstr "Technisch detail: {detail}"
@@ -2815,8 +2815,8 @@ msgid "Signatures verified"
 msgstr "Handtekeningen geverifieerd"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Technische controle, geen officiële verificatie; intrekking van certificaten niet gecontroleerd."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Technische controle, geen officiële verificatie; intrekking van certificaten alleen gecontroleerd aan de hand van de in deze versie ingebouwde lijst."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Vo. 561/2006 + 165/2014"
@@ -3393,3 +3393,15 @@ msgstr "Niet geregistreerd"
 
 msgid "Weekly average, 4 months"
 msgstr "Weekgemiddelde, 4 maanden"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Een certificaat in de handtekeningketen staat op de in dit programma ingebouwde lijst van ingetrokken certificaten. Een ingetrokken certificaat betekent op zich niet dat de gegevens vals zijn, en het programma kent de datum van de intrekking niet, dus het kan niet zeggen of het bestand ervoor of erna is ondertekend."
+
+msgid "Revoked certificate"
+msgstr "Ingetrokken certificaat"
+
+msgid "  Revoked certificate"
+msgstr "  Ingetrokken certificaat"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Ingetrokken certificaten (ingebouwde lijst)"

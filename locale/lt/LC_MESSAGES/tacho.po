@@ -2667,8 +2667,8 @@ msgstr "Kai kurie duomenys neatitinka savo skaitmeninio parašo: galbūt jie buv
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Kai kurių skaitmeninių parašų nepavyko patikrinti, todėl ši programa negali patvirtinti, kad duomenys autentiški."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Tai šios programos atliekamas techninis patikrinimas, o ne oficiali ar teisinė patikra. Sertifikatų atšaukimas netikrinamas."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Tai šios programos atliekamas techninis patikrinimas, o ne oficiali ar teisinė patikra. Sertifikatų atšaukimas tikrinamas tik pagal sąrašą, įtrauktą į šią programos versiją, kuris gali būti pasenęs."
 
 msgid "Technical detail: {detail}"
 msgstr "Techninė informacija: {detail}"
@@ -2819,8 +2819,8 @@ msgid "Signatures verified"
 msgstr "Parašai patikrinti"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Techninis patikrinimas, o ne oficiali patikra; sertifikatų atšaukimas netikrinamas."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Techninis patikrinimas, o ne oficiali patikra; sertifikatų atšaukimas tikrinamas tik pagal sąrašą, įtrauktą į šią versiją."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Reglamentas 561/2006 + 165/2014"
@@ -3397,3 +3397,15 @@ msgstr "Neužregistruota"
 
 msgid "Weekly average, 4 months"
 msgstr "Savaitės vidurkis, 4 mėn."
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Parašo grandinės sertifikatas yra į šią programą įtrauktame atšauktų sertifikatų sąraše. Atšauktas sertifikatas pats savaime nereiškia, kad duomenys yra netikri, o programa nežino atšaukimo datos, todėl negali pasakyti, ar failas buvo pasirašytas prieš ją, ar po jos."
+
+msgid "Revoked certificate"
+msgstr "Atšauktas sertifikatas"
+
+msgid "  Revoked certificate"
+msgstr "  Atšauktas sertifikatas"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Atšaukti sertifikatai (įtrauktas sąrašas)"

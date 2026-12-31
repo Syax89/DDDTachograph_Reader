@@ -2667,8 +2667,8 @@ msgstr "Neki se podaci ne podudaraju sa svojim digitalnim potpisom: možda su iz
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Neke digitalne potpise nije bilo moguće provjeriti, pa ovaj program ne može potvrditi da su podaci vjerodostojni."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Ovo je tehnička provjera koju obavlja ovaj program, a ne službena ili pravna provjera. Opoziv certifikata ne provjerava se."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Ovo je tehnička provjera koju obavlja ovaj program, a ne službena ili pravna provjera. Opoziv certifikata provjerava se samo prema popisu ugrađenom u ovu verziju programa, koji može biti zastario."
 
 msgid "Technical detail: {detail}"
 msgstr "Tehnički detalj: {detail}"
@@ -2819,8 +2819,8 @@ msgid "Signatures verified"
 msgstr "Potpisi provjereni"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Tehnička provjera, a ne službena provjera; opoziv certifikata ne provjerava se."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Tehnička provjera, a ne službena provjera; opoziv certifikata provjerava se samo prema popisu ugrađenom u ovu verziju."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Uredba 561/2006 + 165/2014"
@@ -3397,3 +3397,15 @@ msgstr "Nezabilježeno"
 
 msgid "Weekly average, 4 months"
 msgstr "Tjedni prosjek, 4 mjeseca"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Certifikat u lancu potpisa nalazi se na popisu opozvanih certifikata ugrađenom u ovaj program. Opozvani certifikat sam po sebi ne znači da su podaci lažni, a program ne zna datum opoziva pa ne može reći je li datoteka potpisana prije njega ili poslije."
+
+msgid "Revoked certificate"
+msgstr "Opozvani certifikat"
+
+msgid "  Revoked certificate"
+msgstr "  Opozvani certifikat"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Opozvani certifikati (ugrađeni popis)"

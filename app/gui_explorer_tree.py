@@ -34,6 +34,7 @@ from app.gui_base import (  # noqa: F401
 )
 from app.gui_notice import SUMMARY, note_shown
 from app.integrity_findings import SCOPE_NOTE
+from core.utils.report_format import revoked_certificate_text
 
 
 class TreeMixin:
@@ -424,6 +425,11 @@ class TreeMixin:
             _("Generation"): meta.get("generation", "?"),
             _("Integrity"): self._integrity_label(data),
         }
+        # A certificate of the chain is on the list of revoked certificates
+        # built into the program: said next to the verdict, in the exports' words.
+        revoked = revoked_certificate_text(data)
+        if revoked:
+            info[_("Revoked certificate")] = revoked
         # C01: a parse given test roots (TachoParser(trust_dir=...)) says so
         # next to the verdict, as the exports' "Trusted roots" row does. The
         # GUI never injects roots itself, so this only shows on data built
@@ -739,7 +745,9 @@ class TreeMixin:
         cvc = data.get("vu_certificates") or []
         chip = data.get("card_chip") or {}
         icc = data.get("card_icc") or {}
-        if not sv and not efv and not certs and not cvc and not chip and not icc:
+        revoked = data.get("certificate_revoked")
+        if not sv and not efv and not certs and not cvc and not chip and not icc \
+                and not revoked:
             return
         gnode = self.tree.insert("", tk.END, text=_("Security & Certificates"),
                                  image=_icon("security", 16, self.tree) or "")
@@ -796,6 +804,12 @@ class TreeMixin:
                 cols, rows = _rows_for(treps, None)
                 self._add_section(gnode, _("Section Signatures (TREP)"), cols, rows,
                                   note=_(SCOPE_NOTE))
+        if revoked:
+            # The chain's certificates the built-in list names, with the day
+            # the list was read: the verdict above says why they matter.
+            cols, rows = _rows_for(revoked, None)
+            self._add_section(gnode, _("Revoked Certificates (built-in list)"), cols, rows,
+                              note=_(SCOPE_NOTE))
         if certs:
             cols, rows = _rows_for(certs, None)
             self._add_section(gnode, _("Certificates"), cols, rows)

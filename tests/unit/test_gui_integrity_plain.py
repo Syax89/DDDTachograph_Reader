@@ -3,7 +3,8 @@
 The warning used to be a list of English diagnostics (TREP, EF, MSCA→VU,
 ERCA) inside an otherwise translated window. Now it opens with one plain,
 translated sentence per kind of problem, then the scope note (a technical
-check by this program, not an official one, no revocation check), and only
+check by this program, not an official one, revocation checked against the
+list built into the version), and only
 then the technical list. The signature sentences and the note were agreed
 with the compliance review; in particular a certificate chain that does not
 validate reads "could not be checked", never "altered".
@@ -23,7 +24,8 @@ INCOMPLETE = "Part of the file could not be read or is missing."
 MISMATCH = "Some data does not match its digital signature"
 UNCHECKED = "Some digital signatures could not be checked"
 NOTE = ("This is a technical check made by this program, not an official or "
-        "legal verification. Certificate revocation is not checked.")
+        "legal verification. Certificate revocation is checked only against "
+        "the list built into this version of the program, which may be out of date.")
 
 
 class _Banner:

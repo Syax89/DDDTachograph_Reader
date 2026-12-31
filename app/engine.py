@@ -7,6 +7,7 @@ import logging
 from hashlib import sha256
 from datetime import datetime, timezone
 
+from core.crypto import revocation
 from core.crypto.signature import SignatureValidator
 from core.registry.registry import DecoderRegistry
 from core.registry.models import TachoResult, build_generations_tree
@@ -715,7 +716,8 @@ class TachoParser:
                 erca_keys = self.validator._g2_erca_keys() or None
                 self.results["signature_verification"] = verify_vu_download(
                     self.raw_data, erca_keys=erca_keys,
-                    verification_time=self._signature_timestamp())
+                    verification_time=self._signature_timestamp(),
+                    revocation_list=self.validator.revocation_list)
                 self.results["vu_certificates"] = decode_vu_certificates(self.raw_data)
             except Exception as exc:
                 logger.warning("VU signature verification unavailable: %s", exc,
@@ -1260,6 +1262,9 @@ class TachoParser:
         # validator keeps only its last chain's, and a G2 card runs its G2
         # chain and then its G1 one.
         chain_roles, chain_problems = {}, []
+        # Certificates of those chains that the built-in list of revoked
+        # certificates names (core.crypto.revocation).
+        chain_revoked = []
         if self.card_cert_raw and self.msca_cert_raw:
             # The last certificates seen in the file may be the G2 copies; a
             # file can also carry distinct G1 (194-byte) certificates whose
@@ -1278,6 +1283,7 @@ class TachoParser:
             temporal.update(self.validator.last_chain_temporal_validity)
             chain_roles.update(getattr(self.validator, "last_chain_roles", None) or {})
             chain_problems.extend(getattr(self.validator, "last_chain_problems", None) or [])
+            chain_revoked.extend(getattr(self.validator, "last_chain_revoked", None) or [])
 
             if self.card_cert_g1 and self.msca_cert_g1 and \
                     (self.card_cert_g1 != self.card_cert_raw
@@ -1296,6 +1302,7 @@ class TachoParser:
                 chain_problems.extend(
                     "G1 chain: " + problem for problem in
                     getattr(self.validator, "last_chain_problems", None) or [])
+                chain_revoked.extend(getattr(self.validator, "last_chain_revoked", None) or [])
                 # Keep the temporal status already reported by the G2 chain;
                 # the G1 path does not populate it.
                 for key, value in self.validator.last_chain_temporal_validity.items():
@@ -1323,6 +1330,22 @@ class TachoParser:
             temporal.update(self.validator.last_chain_temporal_validity)
             chain_roles.update(getattr(self.validator, "last_chain_roles", None) or {})
             chain_problems.extend(getattr(self.validator, "last_chain_problems", None) or [])
+            chain_revoked.extend(getattr(self.validator, "last_chain_revoked", None) or [])
+
+        # A certificate of a chain is on the built-in list of revoked
+        # certificates. The JRC gives no date of revocation, so the file cannot
+        # be placed before or after it: the signatures are not called wrong
+        # (never "invalid"/corrupt), but they cannot make the file "verified"
+        # either. The key stays, the EF/TREP signatures are still checked and
+        # reported; every generation is distrusted, the verdict being the
+        # worst of the parts (as for an expired certificate below).
+        revoked = []
+        for match in chain_revoked:
+            if match not in revoked:
+                revoked.append(match)
+        if status is True and revoked:
+            status = "Revoked certificate in chain"
+            chain_trust = {gen: False for gen in chain_trust}
 
         # Certificate dates are judged at the moment the download was signed
         # (see _signature_timestamp), never against today's clock. The G2 CVC
@@ -1351,6 +1374,8 @@ class TachoParser:
             self.results["certificate_roles"] = chain_roles
         if chain_problems:
             self.results["certificate_chain_problems"] = chain_problems
+        if revoked:
+            self.results["certificate_revoked"] = revoked
         # A generation-2 VU chain is checked by verify_vu_download, which
         # reports its roles and problems under signature_verification. Give
         # them the same top-level keys as a card chain, so one place says
@@ -1361,6 +1386,8 @@ class TachoParser:
             self.results["certificate_roles"] = dict(sv["certificate_roles"])
             if sv.get("chain_problems"):
                 self.results["certificate_chain_problems"] = list(sv["chain_problems"])
+        if self.is_vu and sv.get("certificate_revoked"):
+            self.results["certificate_revoked"] = list(sv["certificate_revoked"])
 
         if status is True:
             self.validation_status = "Verified"
@@ -1378,6 +1405,11 @@ class TachoParser:
             self.card_public_key = pubkey
         elif status == "Cannot Verify (Missing ERCA Root)":
             self.validation_status = "Unverified (Missing ERCA Root)"
+        elif status == "Revoked certificate in chain":
+            self.validation_status = (
+                "Unverified (certificate on the list of revoked certificates: "
+                + "; ".join(revocation.describe(match) for match in revoked) + ")")
+            self.card_public_key = pubkey
         elif status == "Expired at download time":
             self.validation_status = (
                 "Unverified (certificate expired at download time: "
@@ -1409,7 +1441,14 @@ class TachoParser:
                 or str(status).startswith("Invalid Certificate Chain"))
             sv = self.results.get("signature_verification") or {}
             if sv.get("msca_to_vu") is True and not card_chain_failed:
-                if sv.get("certificate_dates_invalid"):
+                if sv.get("certificate_revoked"):
+                    # Signatures hold, but a certificate of the chain is on the
+                    # list of revoked certificates: see the card path above.
+                    self.validation_status = (
+                        "Unverified (certificate on the list of revoked certificates: "
+                        + "; ".join(revocation.describe(match)
+                                    for match in sv["certificate_revoked"]) + ")")
+                elif sv.get("certificate_dates_invalid"):
                     # Signatures hold, but the VU/MSCA certificate was not
                     # valid when the download was signed.
                     self.validation_status = (
@@ -1788,6 +1827,10 @@ class TachoParser:
         expired_roles = getattr(self, "_expired_certificate_roles", None) or []
         if expired_roles:
             report["certificate_dates_invalid"] = list(expired_roles)
+        if self.results.get("certificate_revoked"):
+            # A certificate of the chain is on the list of revoked
+            # certificates: the verdict is "unverified", as for dates.
+            report["certificate_revoked"] = list(self.results["certificate_revoked"])
 
         # The message walk is contiguous from offset 0 and stops at the first
         # position it cannot frame. Bytes after the last framed message are

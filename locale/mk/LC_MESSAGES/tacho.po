@@ -2663,8 +2663,8 @@ msgstr "Некои податоци не се совпаѓаат со својо
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Некои дигитални потписи не можеа да се проверат, па оваа програма не може да потврди дека податоците се автентични."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Ова е техничка проверка направена од оваа програма, а не службена или правна проверка. Отповикувањето на сертификати не се проверува."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Ова е техничка проверка направена од оваа програма, а не службена или правна проверка. Отповикувањето на сертификати се проверува само според списокот вграден во оваа верзија на програмата, кој може да биде застарен."
 
 msgid "Technical detail: {detail}"
 msgstr "Технички детал: {detail}"
@@ -2815,8 +2815,8 @@ msgid "Signatures verified"
 msgstr "Потписите се проверени"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Техничка проверка, а не службена; отповикувањето на сертификати не се проверува."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Техничка проверка, а не службена; отповикувањето на сертификати се проверува само според списокот вграден во оваа верзија."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Рег. 561/2006 + 165/2014"
@@ -3393,3 +3393,15 @@ msgstr "Неевидентирано"
 
 msgid "Weekly average, 4 months"
 msgstr "Неделен просек, 4 месеци"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Сертификат во синџирот на потписот е на списокот на отповикани сертификати вграден во оваа програма. Отповикан сертификат сам по себе не значи дека податоците се лажни, а програмата не го знае датумот на отповикувањето, па не може да каже дали датотеката е потпишана пред него или по него."
+
+msgid "Revoked certificate"
+msgstr "Отповикан сертификат"
+
+msgid "  Revoked certificate"
+msgstr "  Отповикан сертификат"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Отповикани сертификати (вграден список)"

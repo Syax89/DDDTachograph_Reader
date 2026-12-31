@@ -2663,8 +2663,8 @@ msgstr "Einige Daten stimmen nicht mit ihrer digitalen Signatur überein: Sie wu
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Einige digitale Signaturen konnten nicht geprüft werden, daher kann dieses Programm nicht bestätigen, dass die Daten echt sind."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Dies ist eine technische Prüfung durch dieses Programm, keine amtliche oder rechtliche Überprüfung. Der Widerruf von Zertifikaten wird nicht geprüft."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Dies ist eine technische Prüfung durch dieses Programm, keine amtliche oder rechtliche Überprüfung. Der Widerruf von Zertifikaten wird nur anhand der in diese Programmversion eingebauten Liste geprüft, die veraltet sein kann."
 
 msgid "Technical detail: {detail}"
 msgstr "Technisches Detail: {detail}"
@@ -2815,8 +2815,8 @@ msgid "Signatures verified"
 msgstr "Signaturen verifiziert"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Technische Prüfung, keine amtliche Überprüfung; Widerruf von Zertifikaten nicht geprüft."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Technische Prüfung, keine amtliche Überprüfung; Widerruf von Zertifikaten nur anhand der in diese Version eingebauten Liste geprüft."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "VO 561/2006 + 165/2014"
@@ -3393,3 +3393,15 @@ msgstr "Nicht aufgezeichnet"
 
 msgid "Weekly average, 4 months"
 msgstr "Wochenschnitt, 4 Monate"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Ein Zertifikat der Signaturkette steht auf der in dieses Programm eingebauten Liste widerrufener Zertifikate. Ein widerrufenes Zertifikat bedeutet für sich allein nicht, dass die Daten falsch sind, und das Programm kennt das Datum des Widerrufs nicht; es kann deshalb nicht sagen, ob die Datei davor oder danach signiert wurde."
+
+msgid "Revoked certificate"
+msgstr "Widerrufenes Zertifikat"
+
+msgid "  Revoked certificate"
+msgstr "  Widerrufenes Zertifikat"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Widerrufene Zertifikate (eingebaute Liste)"

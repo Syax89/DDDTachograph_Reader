@@ -35,6 +35,7 @@ from app.gui_notice import (
 )
 from app.i18n import ngettext
 from core.utils.legal_notice import download_interval_facts
+from core.utils.report_format import revoked_certificate_short
 from core.utils.activity_stats import is_card_result
 
 
@@ -327,6 +328,10 @@ class SummaryMixin:
         # File Info section and the status badge already show. ──
         rows.append(_SummaryHeader(_("INTEGRITY"), icon="integrity-locked"))
         rows.append((_("  Status"), info.get(_("Integrity"), ""), False))
+        # A certificate of the chain is on the built-in list of revoked
+        # certificates: its country and reference here, the sentence in File Info.
+        if _("Revoked certificate") in info:
+            rows.append((_("  Revoked certificate"), revoked_certificate_short(data), False))
         # C01: the verdict was computed against test roots, not ERCA.
         if _("Trusted roots") in info:
             rows.append((_("  Trusted roots"), info[_("Trusted roots")], False))
