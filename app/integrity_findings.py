@@ -107,8 +107,6 @@ def technical_reason(data):
                       + "; ".join(profile)) if profile else ""
 
     if meta.get("is_vu") is True:
-        if sv.get("embedded_cards_unverified"):
-            return "a card image relayed through the vehicle unit is not verified"
         sv_ok = sv.get("all_treps_valid") is True
         vu_chain_ok = sv.get("msca_to_vu") is True
         if integrity.startswith("Invalid Certificate Chain"):
@@ -119,6 +117,10 @@ def technical_reason(data):
             return "a certificate was not valid when the download was signed"
         if profile_reason:
             return profile_reason
+        if sv_ok and sv.get("embedded_cards_unverified"):
+            # Only when the VU's own signatures hold: a card image that is not
+            # verified must not hide a failed signature or a broken chain.
+            return "a card image relayed through the vehicle unit is not verified"
         if sv_ok and meta.get("decoded_data_limit"):
             # The signatures check out over the raw bytes, but the data
             # shown stops where decoding stopped: never "verified" alone.
