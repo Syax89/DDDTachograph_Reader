@@ -28,14 +28,20 @@ def _tlv(tag, value):
     return tag + encoded_length + value
 
 
-def _cvc(private_key, signer, valid_from=START, valid_to=END):
+_G2_AID = bytes.fromhex("FF534D524454")
+
+
+def _cvc(private_key, signer, valid_from=START, valid_to=END, role=17):
+    """A CVC with the elements Table 4 makes mandatory (CSM_136); *role* is the
+    equipment type of its CHA: 17 Driver Card (Sign), 14 Member State CA."""
     public_point = private_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
     public_key = _tlv(b"\x06", bytes.fromhex("2a8648ce3d030107"))
     public_key += _tlv(b"\x86", public_point)
     # Every certificate here is issued by and holds the reference "issuer", so
     # a card's CAR names its MSCA (CSM_138, checked since F04).
-    body = _tlv(b"\x42", b"issuer")
+    body = _tlv(b"\x5f\x29", b"\x00") + _tlv(b"\x42", b"issuer")
+    body += _tlv(b"\x5f\x4c", _G2_AID + bytes([role]))
     body += _tlv(b"\x5f\x20", b"issuer")
     body += _tlv(b"\x5f\x25", int(valid_from.timestamp()).to_bytes(4, "big"))
     body += _tlv(b"\x5f\x24", int(valid_to.timestamp()).to_bytes(4, "big"))
@@ -96,7 +102,7 @@ def test_expired_x509_still_has_a_valid_historical_signature():
 def test_cvc_dates_are_deterministic_and_separate_from_chain_signature():
     msca_key = ec.generate_private_key(ec.SECP256R1())
     card_key = ec.generate_private_key(ec.SECP256R1())
-    msca = parse_cvc(_cvc(msca_key, msca_key))
+    msca = parse_cvc(_cvc(msca_key, msca_key, role=14))
     card_raw = _cvc(card_key, msca_key)
     card = parse_cvc(card_raw)
 
@@ -109,12 +115,12 @@ def test_cvc_dates_are_deterministic_and_separate_from_chain_signature():
 
     with tempfile.TemporaryDirectory() as certs_dir:
         validator = SignatureValidator(certs_dir=certs_dir)
-        status, _ = validator.validate_tacho_chain(card_raw, _cvc(msca_key, msca_key))
+        status, _ = validator.validate_tacho_chain(card_raw, _cvc(msca_key, msca_key, role=14))
         assert status == "Partial — MSCA→Card verified (no ERCA root)"
         assert validator.last_chain_temporal_validity["card"]["status"] == "not_checked"
 
         status, _ = validator.validate_tacho_chain(
-            card_raw, _cvc(msca_key, msca_key),
+            card_raw, _cvc(msca_key, msca_key, role=14),
             verification_time=END + datetime.timedelta(seconds=1))
         assert status is False
 

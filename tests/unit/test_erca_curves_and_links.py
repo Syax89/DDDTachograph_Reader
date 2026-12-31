@@ -24,6 +24,7 @@ from core.crypto.signature import SignatureValidator
 from core.crypto.vu_signature import cvc_public_key, parse_cvc, verify_cvc_chain_link
 from core.decoders.cert import _CVC_CURVE_NAMES
 from core.utils.constants import EC_CURVE_OIDS
+from tests.unit.card_crypto import CPI
 
 # OID DER bodies as the cryptography library encodes them (SubjectPublicKeyInfo).
 CURVES = {
@@ -50,12 +51,26 @@ def _key(curve):
     return ec.generate_private_key(CURVES[curve][0])
 
 
-def _cvc(subject_key, subject_curve, signer_key, signer_curve, car, chr_):
-    """A CVC whose key is on ``subject_curve``, signed with the signer's hash."""
+#: The equipment type each test holder name stands for (Appendix 1, 2.67): the
+#: roots and links are ``EUROOT*`` (13), the CAs ``MSCA*`` (14), the cards
+#: ``CARD*`` (17, Driver Card (Sign)) and the units ``VU*`` (19).
+_ROLE_OF_HOLDER = {b"EUROOT": 13, b"MSCA": 14, b"CARD": 17, b"VU": 19}
+_G2_AID = bytes.fromhex("FF534D524454")
+
+
+def _cvc(subject_key, subject_curve, signer_key, signer_curve, car, chr_, cha=None):
+    """A CVC whose key is on ``subject_curve``, signed with the signer's hash.
+
+    The body carries the mandatory elements of Table 4 (CSM_136): the CPI, and
+    the CHA, which defaults to the role the holder's name stands for.
+    """
     oid = CURVES[subject_curve][2]
     point = subject_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
-    body = tlv(b"\x42", car) + tlv(b"\x5f\x20", chr_)
+    if cha is None:
+        role = next(r for prefix, r in _ROLE_OF_HOLDER.items() if chr_.startswith(prefix))
+        cha = _G2_AID + bytes([role])
+    body = CPI + tlv(b"\x42", car) + tlv(b"\x5f\x4c", cha) + tlv(b"\x5f\x20", chr_)
     body += tlv(b"\x5f\x25", (1600000000).to_bytes(4, "big"))
     body += tlv(b"\x5f\x24", (2000000000).to_bytes(4, "big"))
     body += tlv(b"\x7f\x49", tlv(b"\x06", bytes.fromhex(oid)) + tlv(b"\x86", point))

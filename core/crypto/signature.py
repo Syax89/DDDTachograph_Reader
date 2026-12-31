@@ -9,7 +9,7 @@ import os
 
 from core.crypto.chain_rules import (
     authority_problem, expected_roles, g1_clear_car_problem, g1_fields, issuer_problem,
-    judge_undated, role_problem, role_report)
+    judge_undated, profile_problem, role_problem, role_report, root_problem)
 from core.crypto import revocation
 from core.utils.constants import looks_like_g2_certificate
 
@@ -476,11 +476,23 @@ class SignatureValidator:
         have been trusted on sight. Links are resolved to a fixpoint, so a chain
         of them (1 → 2 → 3) works in any file order.
         """
-        from core.crypto.vu_signature import cvc_public_key, verify_cvc_chain_link
+        from core.crypto.vu_signature import (
+            TrustedKey, cvc_public_key, verify_cvc_chain_link)
         pending = []
         for cvc in cvc_roots:
             car, chr_ = cvc.get("car", ""), cvc.get("chr", "")
             if not car:
+                self.logger.warning("ERCA-2 certificate without a CAR ignored as a root")
+                continue
+            # A trust anchor must be a certificate of the profile that states
+            # the European root CA as its role (CSM_136, CSM_58). A certificate
+            # that does not is not trusted on sight, whatever its file name.
+            # A link certificate (CAR != CHR) states the same role: there is
+            # no separate equipment type for it (CSM_58, CSM_140, CSM_141), so
+            # an MSCA certificate placed here is not taken for a link.
+            problem = root_problem(cvc, "root" if not chr_ or chr_ == car else "link")
+            if problem:
+                self.logger.warning("ERCA-2 certificate %s ignored as a root: %s", car, problem)
                 continue
             if chr_ and chr_ != car:
                 pending.append(cvc)
@@ -488,7 +500,13 @@ class SignatureValidator:
             pub, hash_algo = cvc_public_key(cvc)
             if pub is None:
                 continue
-            result[car] = (pub, hash_algo)
+            # A root is signed by its own key (CSM_54): a certificate that only
+            # names itself as its issuer is no anchor.
+            if not verify_cvc_chain_link(cvc, pub, hash_algo):
+                self.logger.warning(
+                    "ERCA-2 root certificate %s is not signed by its own key; ignored", car)
+                continue
+            result[car] = TrustedKey(pub, hash_algo, cvc)
             self.logger.info("Registered G2 ERCA-2 CVC key (CAR=%s, curve=%s)",
                              car, pub.curve.name)
         progress = True
@@ -506,7 +524,7 @@ class SignatureValidator:
                         "ERCA-2 link certificate %s→%s does not verify; ignored",
                         cvc["car"], cvc["chr"])
                     continue
-                result.setdefault(cvc["chr"], (pub, hash_algo))
+                result.setdefault(cvc["chr"], TrustedKey(pub, hash_algo, cvc))
                 self.logger.info("Registered G2 ERCA-2 link key (CHR=%s via CAR=%s, curve=%s)",
                                  cvc["chr"], cvc["car"], pub.curve.name)
         for cvc in pending:
@@ -821,6 +839,9 @@ class SignatureValidator:
         self.last_chain_roles = {"msca": role_report(msca_cvc.get("cha"), 2),
                                  "card": role_report(card_cvc.get("cha"), 2)}
         problems = [p for p in (
+            # The fields Table 4 makes mandatory (CSM_136, CSM_137).
+            profile_problem(msca_cvc, "MSCA"),
+            profile_problem(card_cvc, "card"),
             issuer_problem(card_cvc.get("car"), msca_cvc.get("chr"), "card", "MSCA"),
             # The chain ends in the CardSign certificate (C101): a signing role.
             role_problem(card_cvc.get("cha"), 2, expected_roles("card", 2), "card"),
@@ -850,7 +871,8 @@ class SignatureValidator:
             self.logger.warning("G2 CVC chain unanchored: no ERCA root key available")
             return "Partial — MSCA→Card verified (no ERCA root)", None
 
-        anchored, warning = anchor_msca(msca_cvc, erca_keys)
+        anchored, warning = anchor_msca(
+            msca_cvc, erca_keys, verification_time)
         if anchored:
             self.logger.info("G2 CVC chain VERIFIED (ERCA→MSCA→Card)")
             return True, card_pub

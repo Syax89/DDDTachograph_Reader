@@ -126,6 +126,72 @@ def role_report(cha, generation: int) -> str:
     return _role_name(role) if role is not None else "not stated"
 
 
+# ── generation 2: the fields a certificate must carry ────────────────────────
+
+#: Certificate Profile Identifier of the only profile defined (CSM_137).
+CVC_PROFILE_IDENTIFIER = "00"
+
+#: Equipment type of an ERCA certificate (Appendix 1, 2.67).
+ERCA_EQUIPMENT_TYPE = 13
+
+
+def profile_problem(cvc, label: str) -> Optional[str]:
+    """Why a parsed generation-2 CVC lacks a field Table 4 makes mandatory.
+
+    Annex IC Appendix 11 (CSM_136, Table 4) lists the body of a certificate:
+    the Certificate Profile Identifier (CPI), the Certificate Authority
+    Reference (CAR), the Certificate Holder Authorisation (CHA), the public
+    key, the Certificate Holder Reference (CHR), the effective date (CEfD) and
+    the expiration date (CExD). CSM_137 gives the CPI the value '00'. A
+    certificate without one of them is not a certificate of the profile, and
+    the issuer and role rules above cannot judge what is not there. Returns
+    ``None`` for a certificate that has them all.
+
+    Only generation-2 CVCs (tag 7F21) are judged here: a generation-1
+    certificate has another layout, and a bare key or an X.509 certificate has
+    no such fields at all.
+    """
+    missing = [name for name, value in (
+        ("CAR", cvc.get("car")), ("CHA", cvc.get("cha")), ("CHR", cvc.get("chr")),
+        ("effective date", cvc.get("effective_date")),
+        ("expiration date", cvc.get("expiration_date"))) if not value]
+    cpi = cvc.get("cpi")
+    if cpi is None:
+        missing.insert(0, "CPI")
+    parts = []
+    if missing:
+        parts.append("has no " + ", ".join(missing))
+    if cvc.get("cha") and stated_role(cvc.get("cha"), 2) is None:
+        # CSM_141: the CHA is the tachograph application ID and one equipment
+        # type. One that is not cannot say what the certificate is for.
+        parts.append("has a CHA that is not the tachograph application ID and "
+                     "an equipment type")
+    if cpi is not None and cpi != CVC_PROFILE_IDENTIFIER:
+        parts.append(f"states profile identifier {cpi.upper() or 'empty'}, not "
+                     f"{CVC_PROFILE_IDENTIFIER}")
+    if not parts:
+        return None
+    return f"the {label} certificate " + " and ".join(parts)
+
+
+def root_problem(cvc, label: str = "ERCA") -> Optional[str]:
+    """Why a CVC cannot be a trust anchor, or ``None``.
+
+    A root of the trust store must carry the mandatory fields
+    (:func:`profile_problem`) and state the European root CA (13) as its role
+    (CSM_58: the ERCA certificate). Whether it is signed by its own key, and
+    whether it is valid at the time of the download, are checked where the root
+    is used.
+    """
+    problem = profile_problem(cvc, label)
+    if problem:
+        return problem
+    if stated_role(cvc.get("cha"), 2) != ERCA_EQUIPMENT_TYPE:
+        return (f"the {label} certificate does not state the European root "
+                "CA as its role")
+    return None
+
+
 # Generation 1: the recovered content C' = CPI(1) CAR(8) CHA(7) EOV(4) CHR(8) n e.
 
 def g1_fields(content: bytes):

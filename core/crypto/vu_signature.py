@@ -26,7 +26,8 @@ import datetime
 
 from core.crypto import revocation
 from core.crypto.chain_rules import (
-    authority_problem, expected_roles, issuer_problem, judge_undated, role_problem, role_report)
+    authority_problem, expected_roles, issuer_problem, judge_undated, profile_problem,
+    role_problem, role_report)
 from core.utils.logger import get_logger
 from core.parser.vu_dispatcher import (
     TREP_DOWNLOAD_INTERFACE, TREP_SECTIONS, iter_vu_sections)
@@ -161,7 +162,11 @@ def parse_cvc(cert_bytes):
     # The signature covers the encoded 0x7F4E body and any elements before the
     # 0x5F37 signature. Parsed offsets avoid mistaking marker-like key bytes for tags.
     body_tlv = inner[body_element["element_start"]:signature_element["element_start"]]
+    cpi = _tlv_value(fields, 0x5F29)
     return {
+        # Certificate Profile Identifier (CSM_137); None when the certificate
+        # carries none, which is not the same as one with an empty value.
+        "cpi": cpi.hex() if cpi is not None else None,
         "car": (_tlv_value(fields, 0x42) or b"").hex(),
         "chr": (_tlv_value(fields, 0x5F20) or b"").hex(),
         # Certificate Holder Authorisation: the role (CSM_141).
@@ -224,10 +229,49 @@ def is_synthetic_car(reference):
     return isinstance(reference, str) and ":" in reference
 
 
-def anchor_msca(msca, erca_keys):
+class TrustedKey(tuple):
+    """A trusted root key, ``(public key, hash)``, that remembers its certificate.
+
+    Unpacks as the pair every consumer of the trust store already reads. A key
+    loaded from a CVC also carries the parsed certificate (``cvc``), so the
+    dates it states can be judged when the key anchors something; a raw point
+    or a SubjectPublicKeyInfo has none (``cvc`` is ``None``).
+    """
+
+    def __new__(cls, public_key, hash_algo, cvc=None):
+        self = super().__new__(cls, (public_key, hash_algo))
+        self.cvc = cvc
+        return self
+
+
+def _root_validity_warning(key, reference, verification_time):
+    """Why a trusted key's own certificate was not valid at the download, or ``None``.
+
+    Judged at *verification_time*, never at the machine's clock: a historic
+    download is judged at its own date. With no date the expiry is not judged
+    (:func:`cvc_temporal_status`), so a root that expires later does not turn
+    the downloads signed before it into unverified ones.
+    """
+    cvc = getattr(key, "cvc", None)
+    if cvc is None:
+        return None
+    status = cvc_temporal_status(cvc, verification_time)["status"]
+    if status == "expired":
+        return (f"the trusted root certificate {reference} had expired when "
+                "the download was signed")
+    if status == "not_yet_valid":
+        return (f"the trusted root certificate {reference} was not yet valid "
+                "when the download was signed")
+    return None
+
+
+def anchor_msca(msca, erca_keys, verification_time=None):
     """Anchor a parsed MSCA certificate to the ERCA trust store.
 
     Returns ``(anchored, warning)``.
+
+    A trusted key loaded from a certificate is also required to have been
+    valid at *verification_time* (see :func:`_root_validity_warning`).
 
     The MSCA's CAR names the root (or link) key that signed it (Annex IC
     Appendix 11, CSM_138: the CAR of a certificate equals the CHR of its
@@ -246,7 +290,8 @@ def anchor_msca(msca, erca_keys):
     if matched is not None:
         pub, hash_algo = matched
         if pub is not None and verify_cvc_chain_link(msca, pub, hash_algo):
-            return True, None
+            expired = _root_validity_warning(matched, car, verification_time)
+            return (False, expired) if expired else (True, None)
         return False, (
             f"the trusted key registered under CAR {car} does not verify the "
             "MSCA certificate: the trust store may hold a wrong key for this "
@@ -485,6 +530,10 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
                 # and each certificate state its own role (CHA, CSM_141): a
                 # valid signature alone does not say it is that certificate.
                 problems = [p for p in (
+                    # The fields Table 4 makes mandatory (CSM_136, CSM_137):
+                    # the rules below cannot judge a certificate without them.
+                    profile_problem(msca, "MSCA"),
+                    profile_problem(vu, "VU"),
                     issuer_problem(vu.get("car"), msca.get("chr"), "VU", "MSCA"),
                     # The download is signed with the VU signing key (0x0F).
                     role_problem(vu.get("cha"), 2, expected_roles("vu", 2), "VU"),
@@ -502,7 +551,8 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
                 # key carries it (anchor_msca).
                 if erca_keys:
                     anchor_attempted = True
-                    anchored, warning = anchor_msca(msca, erca_keys)
+                    anchored, warning = anchor_msca(
+                        msca, erca_keys, verification_time)
                     report["root_anchored"] = anchored
                     if warning:
                         report["anchor_warning"] = warning

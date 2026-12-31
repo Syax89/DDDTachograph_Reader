@@ -23,3 +23,15 @@ ERCA link certificates (old root -> new root, CVC 0x7F21) can be placed here
 as .bin files next to the root they chain from. A link is trusted only when
 its signature verifies under a root already in this directory; its key is then
 registered under the new root's reference (CHR).
+
+A root given as a certificate (CVC 0x7F21) is trusted only if it is what
+Annex 1C Appendix 11 says an ERCA certificate is: it carries every mandatory
+field (CPI 00, CAR, CHA, CHR, effective and expiration date), states the
+European root CA (equipment type 13) as its role and is signed by its own key.
+A link certificate needs the mandatory fields and a signature that verifies
+under a root already trusted. One that is not is ignored, with a line in the
+log. The dates are judged at the date of the download being checked (never at
+today's date): a root that had expired, or had not started, when the download
+was signed does not anchor it; a download with no usable date is not judged on
+expiry. A raw point or a SubjectPublicKeyInfo has no such fields and is used as
+before.

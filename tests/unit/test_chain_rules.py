@@ -160,6 +160,10 @@ def test_a_g2_vu_link_of_another_issuer_or_role_breaks(tmp_path, certs, reason):
 # ── card chains ──────────────────────────────────────────────────────────────
 
 def _g2_card(card_car=b"MSSCA001", card_cha=None, msca_cha=None):
+    # Each certificate states its role (Table 4: the CHA is mandatory): a
+    # Driver Card (Sign) at the end of the chain, issued by a Member State CA.
+    card_cha = g2_cha(17) if card_cha is None else card_cha
+    msca_cha = g2_cha(14) if msca_cha is None else msca_cha
     erca = ec.generate_private_key(ec.SECP256R1())
     msca = ec.generate_private_key(ec.SECP256R1())
     card = ec.generate_private_key(ec.SECP256R1())

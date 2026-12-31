@@ -148,11 +148,15 @@ def _tlv(tag, value):
     return tag + b"\x81" + bytes([len(value)]) + value
 
 
-def _cvc_dated(private_key, signer, car, chr_, valid_from, valid_to):
+def _cvc_dated(private_key, signer, car, chr_, valid_from, valid_to, role=17):
+    """A CVC with the elements Table 4 makes mandatory (CSM_136); *role* is the
+    equipment type of its CHA: 17 Driver Card (Sign), 14 Member State CA."""
     point = private_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
     public_key = _tlv(b"\x06", bytes.fromhex("2a8648ce3d030107")) + _tlv(b"\x86", point)
-    body = _tlv(b"\x42", car) + _tlv(b"\x5f\x20", chr_)
+    body = _tlv(b"\x5f\x29", b"\x00") + _tlv(b"\x42", car)
+    body += _tlv(b"\x5f\x4c", bytes.fromhex("FF534D524454") + bytes([role]))
+    body += _tlv(b"\x5f\x20", chr_)
     body += _tlv(b"\x5f\x25", int(valid_from.timestamp()).to_bytes(4, "big"))
     body += _tlv(b"\x5f\x24", int(valid_to.timestamp()).to_bytes(4, "big"))
     body += _tlv(b"\x7f\x49", public_key)
@@ -164,11 +168,12 @@ def _cvc_dated(private_key, signer, car, chr_, valid_from, valid_to):
 
 def _expired_g2_identity():
     erca_key = ec.generate_private_key(ec.SECP256R1())
-    erca_cert = cvc(erca_key, erca_key, b"EUROOT01", b"EUROOT01")  # root stays valid
+    erca_cert = cvc(erca_key, erca_key, b"EUROOT01", b"EUROOT01",
+                    bytes.fromhex("FF534D524454") + b"\x0d")  # root stays valid
     msca_key = ec.generate_private_key(ec.SECP256R1())
     card_key = ec.generate_private_key(ec.SECP256R1())
     msca_cert = _cvc_dated(msca_key, erca_key, b"EUROOT01", b"MSSCA001",
-                           _EXPIRED_FROM, _EXPIRED_TO)
+                           _EXPIRED_FROM, _EXPIRED_TO, role=14)
     card_cert = _cvc_dated(card_key, msca_key, b"MSSCA001", b"EUOCARD1",
                            _EXPIRED_FROM, _EXPIRED_TO)
     return {"card_key": card_key, "card_cert": card_cert, "msca_cert": msca_cert,

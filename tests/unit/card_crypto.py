@@ -126,8 +126,10 @@ def new_cvc_identity(msca_signer, *, root_chr=b"EUROOT01"):
     signer = msca_key if msca_signer is None else msca_signer
     msca_chr = b"MSSCA001"
     msca_car = msca_chr if msca_signer is None else root_chr
-    msca_cert = cvc(msca_key, signer, msca_car, msca_chr)
-    card_cert = cvc(card_key, msca_key, msca_chr, b"EUOCARD1")
+    # Each certificate states its role (CSM_141): a Member State CA, and a
+    # Driver Card (Sign) certificate, the one the chain ends in.
+    msca_cert = cvc(msca_key, signer, msca_car, msca_chr, G2_AID + bytes([14]))
+    card_cert = cvc(card_key, msca_key, msca_chr, b"EUOCARD1", G2_AID + bytes([17]))
     return {
         "card_key": card_key,
         "msca_key": msca_key,
@@ -139,7 +141,7 @@ def new_cvc_identity(msca_signer, *, root_chr=b"EUROOT01"):
 def trusted_root_and_msca():
     """Real ERCA→MSCA→Card CVC chain rooted at a synthetic-but-genuine ERCA key."""
     erca_key = ec.generate_private_key(ec.SECP256R1())
-    erca_cert = cvc(erca_key, erca_key, b"EUROOT01", b"EUROOT01")
+    erca_cert = cvc(erca_key, erca_key, b"EUROOT01", b"EUROOT01", G2_AID + bytes([13]))
     identity = new_cvc_identity(erca_key)
     return erca_cert, identity
 
