@@ -153,7 +153,7 @@
    "card_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "certificate_roles": "553a590ca4676dc6ec3529c0a3f734748030786b8558f62239dce813cbd912c6",
    "certificate_temporal_validity": "c16b5967440d95533fc8454a285c0ebdfa10c493ba601273df857fdab752f870",
-   "certificates": "103f387f19c32a190e487ab9c000849038d8d79ff09749b1f8fa54563bead735",
+   "certificates": "57d5821efeafd836926182c7e989517e576ecdf67ba1864567d73cd9fcd09ce3",
    "company_holders": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "company_info": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
    "company_locks": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -165,7 +165,7 @@
    "events": "a185fa1fab2a2ccf1ed37b998c88dd43380f6cb721e8686fa3e5b5c12f18f07b",
    "faults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "g2_vehicle_use": "5e16aeafaa07fec64a2a3dcd6ef9b97b29462ab2eb17f3f6973977aa36dda971",
-   "generations": "bdfad1e1e6165c0cf68f7ff98659a7c55eb70fd94c7984fa5e91c34ec65e4efa",
+   "generations": "1824067cbc83a942bce36b70f9f478317ff8d5a993d1e79b7aa2d69a98e7f798",
    "gnss_ad_records": "c5f400d06fc4b20d416738f06295c5905c4a3394500005976a5fb4cae0ca2381",
    "gnss_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "gnss_places": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -175,7 +175,7 @@
    "load_unload_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "load_unload_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "locations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "metadata": "9118fb2e2699a6e409b2598f46521409cf321f3bfddcde6c41104b6d3671ea4d",
+   "metadata": "8dfce1d7268c3f2a7ea54a9e2227d05166610b33f326b289868ba94498e996af",
    "overspeeding_control": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "overspeeding_events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "places": "4922381543f0953a660adfff73ae2c4642c48849899130206ed2d8c6603ef9d3",
@@ -205,7 +205,7 @@
    "vu_record_arrays": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "workshops": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "sha256": "b6f52d568b00292718bc04e43122b76b80cd88453992e45c37451e93cbb57a5a"
+  "sha256": "4a189eb62dade9744c3ec3f1204f96059f1b2963b0604d9096b6c2afbe8f36d6"
  },
  "C01-G2-V1.ddd": {
   "keys": {
@@ -235,7 +235,7 @@
    "ef_signature_verification": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
    "events": "c9b2ae5119f8cbe143bc74c256bd905c0bb161cd81ac140658231a4ec4a394b5",
    "faults": "86af8f14225fafa2be96d8acf20f680678aa53832ffe1bd75075abab5d65c519",
-   "generations": "8b759645c0ebae42aa997d0db2f65a22d57979b026b18e39e8db49384b49b00a",
+   "generations": "0e66622b9c5ebacd584526c136e8127059ed2dfc646cc93a1956dca1143d2046",
    "gnss_ad_records": "e92f8aae2eeed4295475ce39f6aa50e02e9e6c9a6dabe478aa5b634b8d85f558",
    "gnss_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "gnss_places": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -245,7 +245,7 @@
    "load_unload_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "load_unload_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "locations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "metadata": "d4cda4df29882d0fd8f2034eceb919af02a54332eddc2ab6f02da2e3fe53b1fb",
+   "metadata": "bbcae38a7baa6ca185a39be7c06034b2857e6abd955504ae3cae116d235f7ef5",
    "overspeeding_control": "b5fed9b60c2fbae30612288bbab89b3abf4075c9c37b57b1d0ea49eaed1617ae",
    "overspeeding_events": "9a4722b31dbd98eba39385f746dd374d0351709ac6918003c8826e5e394bbf5b",
    "places": "5c9ecc6cbd85017c83246468e230be570ac090fc61bbf0634f56d534fed8e8bc",
@@ -275,7 +275,7 @@
    "vu_units": "2182d76d2ccb38d1d79166156f7d4cc99737219d23d96da082fcd0e42ce2c069",
    "workshops": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "sha256": "a5c908d3430620937741ee6d499bd9bb5fb8e820d22bb3543f4ffcb90bc05bf8"
+  "sha256": "8eaef39503b744c9e964f83c8a50edabab9e35476a1d32172b0b72c15d0db2a0"
  },
  "C01-G22-V1.ddd": {
   "keys": {
@@ -305,7 +305,7 @@
    "ef_signature_verification": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
    "events": "e2fb7b92defb911b9a4c1976e8a965977846be41c422a235cd48a56ad2b411d6",
    "faults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "generations": "d858362b0d77eecf7626f4418dcc2b159e1a04d39c6ec3ad0575a29914a13c95",
+   "generations": "f790bd618c868775a95abff010e68da272e45e35e1fe91069b86fe3335421a2b",
    "gnss_ad_records": "08126afd95e123a98f1348d1b871f76ff7c052e886e4d297c61f78bf61df8634",
    "gnss_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "gnss_places": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -315,7 +315,7 @@
    "load_unload_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "load_unload_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "locations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "metadata": "0664b1aa503b8e8a98b9ec8fb86c3f92b45dd399db1f880fbf3957bdba19ae08",
+   "metadata": "2861b981e172081078355fa7d6196066d5d6843540f2dfb97c65b8c90d4a641c",
    "overspeeding_control": "2d90902ac249b5f698f460d8d3ae29e90128d9e23fe1fd591ec3c087f6264b08",
    "overspeeding_events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "places": "ae881b021afc7f764f33101da339e5f78bab70db1604f2778cc44d36bffa2306",
@@ -345,7 +345,7 @@
    "vu_units": "da3e6e46a2939a4e35cb12cbfd83b4925e1cd20b958996466247e300e95f21d6",
    "workshops": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "sha256": "3df8d278f43e7358e5aa408d171b896b590820b7639a99f2eb7445747baf670e"
+  "sha256": "4d0dda916de469a42ad587922b645e7c40111de973362b80aa283e7b94bf4ccd"
  },
  "C01-G22-V2.ddd": {
   "keys": {
@@ -375,7 +375,7 @@
    "ef_signature_verification": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
    "events": "a36e97a1a5c21adcc21e2944677fd27c76927f1f15d3ec1b865d90dc2d713d1b",
    "faults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "generations": "c4b838d86cda248d45db6431f6306460a683fb47555c571abc83fda3b05d4641",
+   "generations": "f229e45cbd55646f5bbd457d8e521edab3215ca03f5e1851dd0472ca40cadd21",
    "gnss_ad_records": "1af32f8bb83d88ec9180947357b3402d9c0e17160e271a71218eddd39f7a7aaa",
    "gnss_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "gnss_places": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -385,7 +385,7 @@
    "load_unload_auth": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "load_unload_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "locations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "metadata": "0ac79d665a0a19a3f93b9bd9ac67667acea60b0e99612a26944774f3349d3027",
+   "metadata": "5b8d42c30d60a7b6bfd81d5a5c2449d80bb2d0edd86a2121750a822a7816efde",
    "overspeeding_control": "2d90902ac249b5f698f460d8d3ae29e90128d9e23fe1fd591ec3c087f6264b08",
    "overspeeding_events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "places": "1ae510d3b2fcde65388e1f058f1783c387628050e9c6142dd79a70724d34920e",
@@ -415,6 +415,6 @@
    "vu_units": "fa68f7762a709caf0cfc8f33ab177d309feff421e6954c41b7cc35a72d9bee51",
    "workshops": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
-  "sha256": "01bcb8e0072db5b9bc57a8f63838a8f339161b4023b98fe002ae1413f8b7101f"
+  "sha256": "570ca1789f815f6d08f08a2bfc4ea9e4f9cb893b4f53d788b6d049f206014c75"
  }
 }

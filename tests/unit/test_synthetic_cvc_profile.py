@@ -1,4 +1,4 @@
-"""The synthetic CVC certificates carry the Certificate Profile Identifier.
+"""The synthetic CVC certificates follow the certificate profile of Table 4.
 
 Annex 1C Appendix 11 (Part B, Reg. (EU) 2016/799, unchanged by 2018/502,
 2021/1228 and 2023/980): every generation-2 certificate follows the profile of
@@ -6,7 +6,9 @@ Table 4 (CSM_136), whose first element in the certificate body is the
 Certificate Profile Identifier, tag ``5F 29``, one byte; version 1 is ``00``
 (CSM_137). The test chains of the C01 samples and of the unit tests are built
 by ``card_crypto.cvc`` and ``vu_crypto.cvc``; a strict reader rejects a
-certificate without the field, so none of them may leave it out.
+certificate without the field, so none of them may leave it out. Table 4 also
+fixes the order of the body elements (CPI, CAR, CHA, PK, CHR, CEfD, CExD), as in
+the real ERCA root; the synthetic ones follow it.
 
 The reader itself looks fields up by tag, so it neither requires the field nor
 reads it: real certificates (they all carry it) and these ones parse the same.
@@ -25,6 +27,8 @@ from tests.unit import card_crypto, vu_crypto
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 C01 = ROOT / "tests" / "c01"
 CPI_ELEMENT = bytes.fromhex("5f290100")
+#: Body elements in the order of Table 4: CPI, CAR, CHA, PK, CHR, CEfD, CExD.
+TABLE_4_ORDER = [0x5F29, 0x42, 0x5F4C, 0x7F49, 0x5F20, 0x5F25, 0x5F24]
 
 
 def _body_elements(cert):
@@ -56,9 +60,14 @@ def _cvcs_in(data):
 
 
 def _assert_cpi_first(cert):
+    """The body starts with the CPI and follows Table 4 (CHA is optional)."""
     tags = _body_elements(cert)
     assert tags[0] == (0x5F29, b"\x00"), f"body starts with {tags[0]!r}, not the CPI"
-    assert [t for t, _ in tags].count(0x5F29) == 1
+    order = [t for t, _ in tags]
+    assert order.count(0x5F29) == 1
+    assert order == [t for t in TABLE_4_ORDER if t in order], \
+        [hex(t) for t in order]
+    assert set(order) >= set(TABLE_4_ORDER) - {0x5F4C}
 
 
 def test_cvc_builders_put_the_cpi_first():
@@ -118,8 +127,9 @@ def test_the_c01_sample_certificates_and_roots_carry_the_cpi(code, sample):
 
 
 def test_the_real_erca_root_is_laid_out_the_same_way():
-    """The shipped ERCA root (the real one) starts its body with ``5F 29 01 00``,
-    and the reader parses it: the synthetic roots now match its first element."""
+    """The shipped ERCA root (the real one) starts its body with ``5F 29 01 00``
+    and lists its elements in the order of Table 4, as the synthetic ones do;
+    the reader parses it."""
     pem = (ROOT / "certs" / "ERCA Gen2 (1) Root Certificate.pem").read_text()
     der = base64.b64decode(re.sub(r"-----[^-]+-----|\s", "", pem))
     _assert_cpi_first(der)

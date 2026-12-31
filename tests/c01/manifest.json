@@ -238,7 +238,7 @@
    },
    "anonymised": true,
    "bytes": 67293,
-   "sha256": "365b33e9c2d99f82683c7cc9aa52c78ffa6ae84f537f81c53e78ae4779465736",
+   "sha256": "3f28250b4699dea578b7a2ba6a89ac32a23dd3f9412a429eaf26c69bb89d7689",
    "anonymised_sha256": "b4118a961743b8e69b0c0476c6ea6d4a4f9118ab5f0c1c02bd9cb06a8d4b8370",
    "roots": "roots/C01-G2-C1",
    "roots_files": [
@@ -325,7 +325,7 @@
    },
    "anonymised": true,
    "bytes": 128777,
-   "sha256": "b217cb4c1cfe166d9109f63acd3d85ac25c687da91221d59d1c3e3d4e3652a1f",
+   "sha256": "52e7f7d7e0b9c00fa704c6dac3d4ef6d2e6349da1c9780e7cf4bea46ad286fce",
    "anonymised_sha256": "f1471678e267b9f2c19953caff5324a77b492625e416507e9fdbe11e763fa3e3",
    "roots": "roots/C01-G2-V1",
    "roots_files": [
@@ -415,7 +415,7 @@
    },
    "anonymised": true,
    "bytes": 112412,
-   "sha256": "ea0caf92a83e79450d94d2755e23a693fb8fdf0da4d8bd7c42d71aaeb4bae6ff",
+   "sha256": "16fd254748039e30538886d139e9415186755f7d10b9c822bcd54bfbeedaf069",
    "anonymised_sha256": "a20b0486de610ee2a236d609bd7213c663a397587097cdabf39dc5288f78fd06",
    "roots": "roots/C01-G22-V1",
    "roots_files": [
@@ -501,7 +501,7 @@
    },
    "anonymised": true,
    "bytes": 45300,
-   "sha256": "04c9b5eb4dc73be28c033b1a0d5e05f62f78e4319e084ef65565fdede5271225",
+   "sha256": "fbaccd4397a984ea86fab7b798e5b3f0c8531f2b688c5c1f501cb41254dfc7b0",
    "anonymised_sha256": "c819dfcea455f893805631f0ccc1d0ba9118130c446e17a7b41a45d615c6428c",
    "roots": "roots/C01-G22-V2",
    "roots_files": [

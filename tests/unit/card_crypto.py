@@ -41,18 +41,20 @@ def cvc(private_key, signer_key, car, chr_, cha=None):
     """Build a real CVC (0x7F21) certificate signed by ``signer_key``.
 
     *cha* is the Certificate Holder Authorisation (``None`` leaves it out).
-    The body starts with the Certificate Profile Identifier (:data:`CPI`).
+    The body starts with the Certificate Profile Identifier (:data:`CPI`) and
+    follows the element order of Table 4 (Annex 1C Appendix 11, CSM_136).
     """
     point = private_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
     public_key = tlv(b"\x06", bytes.fromhex(P256_OID)) + tlv(b"\x86", point)
+    # Table 4 order: CPI, CAR, CHA, PK, CHR, CEfD, CExD.
     body = CPI + tlv(b"\x42", car)
     if cha is not None:
         body += tlv(b"\x5f\x4c", cha)
+    body += tlv(b"\x7f\x49", public_key)
     body += tlv(b"\x5f\x20", chr_)
     body += tlv(b"\x5f\x25", (1600000000).to_bytes(4, "big"))
     body += tlv(b"\x5f\x24", (2000000000).to_bytes(4, "big"))
-    body += tlv(b"\x7f\x49", public_key)
     body_tlv = tlv(b"\x7f\x4e", body)
     der = signer_key.sign(body_tlv, ec.ECDSA(hashes.SHA256()))
     r, s = utils.decode_dss_signature(der)
@@ -62,7 +64,12 @@ def cvc(private_key, signer_key, car, chr_, cha=None):
 
 def cvc_pad(private_key, signer_key, car, chr_, pad=5):
     """A real, validly signed CVC whose body carries one extra ignored primitive
-    TLV, so the certificate is exactly 194 bytes (the generation-1 length)."""
+    TLV, so the certificate is exactly 194 bytes (the generation-1 length).
+
+    Deliberately off-profile: no CPI and not in Table 4 order. With the CPI
+    (4 bytes) the body would cross 127 bytes (long-form length, +1) and 194
+    would need a 1-byte filler, which no TLV can be; the tests that use it
+    (size gate, CardMA shapes) need the exact length, not the profile."""
     point = private_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
     public_key = tlv(b"\x06", bytes.fromhex(P256_OID)) + tlv(b"\x86", point)

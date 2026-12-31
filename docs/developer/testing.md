@@ -331,7 +331,8 @@ chains:
 
 The generation-2 test certificates follow the certificate profile of Annex 1C
 Appendix 11 (Table 4, CSM_136): the body starts with the Certificate Profile
-Identifier `5F 29 01 00` (CSM_137), as in the real ERCA root. A reader that
+Identifier `5F 29 01 00` (CSM_137) and the other elements follow in the order of
+Table 4 (CPI, CAR, CHA, PK, CHR, CEfD, CExD), as in the real ERCA root. A reader that
 checks the profile accepts them; `tests/unit/test_synthetic_cvc_profile.py`
 guards the builders, the samples and their roots.
 
