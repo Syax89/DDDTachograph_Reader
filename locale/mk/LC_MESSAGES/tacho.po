@@ -3289,8 +3289,8 @@ msgstr "{time} работа без евидентирана пауза."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} работа во работниот ден со {taken} пауза (потребно {needed})."
 
-msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
-msgstr "{time} работа во рок од 24 часа што вклучуваат работа во 03:00-04:00 UTC, која може да биде ноќна работа (националната ноќ се определува според локалното време)."
+msgid "{time} of work within 24 hours that include work between 01:00 and 04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} работа во рок од 24 часа што вклучуваат работа во 01:00-04:00 UTC, која може да биде ноќна работа (националната ноќ се определува според локалното време)."
 
 msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
 msgstr "{time} работа во неделата (апсолутна граница 60 часа, дозволени само ако просекот за 4 месеци останува во 48 часа)."
@@ -3322,8 +3322,8 @@ msgstr "За некои недели од периодот нема подато
 msgid "Over 10 h across 2 days ({count})"
 msgstr "Над 10 ч преку 2 дена ({count})"
 
-msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Периоди со над 10 часа работа во 24 со работа во 03:00-04:00 UTC (можна ноќна работа) само кога два работни дена се бројат заедно: {count}. Директивата го ограничува дневното работно време во секој период од 24 часа, па ова толкување е несигурно: тие не се меѓу резултатите."
+msgid "Periods over 10 hours of work in 24 with work between 01:00 and 04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Периоди со над 10 часа работа во 24 со работа во 01:00-04:00 UTC (можна ноќна работа) само кога два работни дена се бројат заедно: {count}. Директивата го ограничува дневното работно време во секој период од 24 часа, па ова толкување е несигурно: тие не се меѓу резултатите."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Периодите се наведени во дрвото под овој дел."
@@ -3349,8 +3349,8 @@ msgstr "Достапност во периодот, не е броена: {time}
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Неевидентирано време во работните денови: {time}. Може да недостигаат паузи или одмор."
 
-msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Денови со работа меѓу 21:00 и 07:00 UTC, но не меѓу 03:00 и 04:00, можна ноќна работа, неоценети: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 01:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Денови со работа меѓу 21:00 и 07:00 UTC, но не меѓу 01:00 и 04:00, можна ноќна работа, неоценети: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Прекршоци: {infringements} · За проверка: {indeterminate}"
@@ -3405,3 +3405,9 @@ msgstr "  Отповикан сертификат"
 
 msgid "Revoked Certificates (built-in list)"
 msgstr "Отповикани сертификати (вграден список)"
+
+msgid "This result depends on driving recorded as out of scope (OUT) being counted as work; the card does not say whether that time was work or rest."
+msgstr "Овој резултат зависи од тоа дали возењето запишано како надвор од опсегот (OUT) се смета за работа; картичката не кажува дали тоа време било работа или одмор."
+
+msgid "Driving recorded as out of scope (OUT): {time}. It is counted as work only in the unfavourable reading; results that depend on it are To be checked."
+msgstr "Возење запишано како надвор од опсегот (OUT): {time}. Тоа се смета за работа само во неповолното толкување; резултатите што зависат од тоа се За проверка."

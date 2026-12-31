@@ -3289,8 +3289,8 @@ msgstr "{time} arbete utan registrerad rast."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} arbete under arbetsdagen med {taken} rast ({needed} krävs)."
 
-msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
-msgstr "{time} arbete inom 24 timmar med arbete kl. 03:00-04:00 UTC, som kan vara nattarbete (den nationella natten bestäms efter lokal tid)."
+msgid "{time} of work within 24 hours that include work between 01:00 and 04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} arbete inom 24 timmar med arbete kl. 01:00-04:00 UTC, som kan vara nattarbete (den nationella natten bestäms efter lokal tid)."
 
 msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
 msgstr "{time} arbete under veckan (absolut gräns 60 timmar, tillåten bara om genomsnittet över 4 månader håller sig inom 48 timmar)."
@@ -3322,8 +3322,8 @@ msgstr "Vissa veckor i perioden saknar uppgifter."
 msgid "Over 10 h across 2 days ({count})"
 msgstr "Över 10 tim över 2 dagar ({count})"
 
-msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Perioder med över 10 timmars arbete under 24 med arbete kl. 03:00-04:00 UTC (möjligen nattarbete) bara när två arbetsdagar räknas ihop: {count}. Direktivet begränsar den dagliga arbetstiden under varje 24-timmarsperiod, så denna tolkning är osäker: de finns inte bland resultaten."
+msgid "Periods over 10 hours of work in 24 with work between 01:00 and 04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perioder med över 10 timmars arbete under 24 med arbete kl. 01:00-04:00 UTC (möjligen nattarbete) bara när två arbetsdagar räknas ihop: {count}. Direktivet begränsar den dagliga arbetstiden under varje 24-timmarsperiod, så denna tolkning är osäker: de finns inte bland resultaten."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Perioderna listas i trädet under det här avsnittet."
@@ -3349,8 +3349,8 @@ msgstr "Tillgänglighet under perioden, inte räknad: {time}."
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Oregistrerad tid under arbetsdagar: {time}. Raster eller vila kan saknas."
 
-msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Arbetsdagar med arbete mellan 21:00 och 07:00 UTC men inte mellan 03:00 och 04:00, möjligen nattarbete, ej bedömda: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 01:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Arbetsdagar med arbete mellan 21:00 och 07:00 UTC men inte mellan 01:00 och 04:00, möjligen nattarbete, ej bedömda: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Överträdelser: {infringements} · Ska kontrolleras: {indeterminate}"
@@ -3405,3 +3405,9 @@ msgstr "  Återkallat certifikat"
 
 msgid "Revoked Certificates (built-in list)"
 msgstr "Återkallade certifikat (inbyggd lista)"
+
+msgid "This result depends on driving recorded as out of scope (OUT) being counted as work; the card does not say whether that time was work or rest."
+msgstr "Detta resultat beror på att körning som registrerats som utanför tillämpningsområdet (OUT) räknas som arbete; kortet säger inte om den tiden var arbete eller vila."
+
+msgid "Driving recorded as out of scope (OUT): {time}. It is counted as work only in the unfavourable reading; results that depend on it are To be checked."
+msgstr "Körning registrerad som utanför tillämpningsområdet (OUT): {time}. Den räknas som arbete endast i den ogynnsamma tolkningen; resultat som beror på detta är ”Ska kontrolleras”."

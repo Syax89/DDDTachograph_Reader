@@ -3293,8 +3293,8 @@ msgstr "{time} de muncă fără pauză înregistrată."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} de muncă în ziua de lucru cu {taken} de pauză (necesar {needed})."
 
-msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
-msgstr "{time} de muncă în 24 de ore care includ muncă între 03:00 și 04:00 UTC, care poate fi muncă de noapte (noaptea națională se stabilește după ora locală)."
+msgid "{time} of work within 24 hours that include work between 01:00 and 04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} de muncă în 24 de ore care includ muncă între 01:00 și 04:00 UTC, care poate fi muncă de noapte (noaptea națională se stabilește după ora locală)."
 
 msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
 msgstr "{time} de muncă în săptămână (limită absolută de 60 de ore, permisă doar dacă media pe 4 luni rămâne în 48 de ore)."
@@ -3326,8 +3326,8 @@ msgstr "Pentru unele săptămâni din perioadă nu există date."
 msgid "Over 10 h across 2 days ({count})"
 msgstr "Peste 10 h între două zile ({count})"
 
-msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Perioade cu peste 10 ore de muncă în 24 cu muncă între 03:00 și 04:00 UTC (posibil muncă de noapte) numai când două zile de lucru sunt numărate împreună: {count}. Directiva limitează timpul de lucru zilnic în fiecare perioadă de 24 de ore, deci această interpretare este nesigură: nu figurează printre rezultate."
+msgid "Periods over 10 hours of work in 24 with work between 01:00 and 04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perioade cu peste 10 ore de muncă în 24 cu muncă între 01:00 și 04:00 UTC (posibil muncă de noapte) numai când două zile de lucru sunt numărate împreună: {count}. Directiva limitează timpul de lucru zilnic în fiecare perioadă de 24 de ore, deci această interpretare este nesigură: nu figurează printre rezultate."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Perioadele sunt enumerate în arbore sub această secțiune."
@@ -3353,8 +3353,8 @@ msgstr "Disponibilitate în perioadă, nenumărată: {time}."
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Timp neînregistrat în zilele de lucru: {time}. Pot lipsi pauze sau odihnă."
 
-msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Zile cu muncă între 21:00 și 07:00 UTC, dar nu între 03:00 și 04:00, posibil muncă de noapte, neevaluate: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 01:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Zile cu muncă între 21:00 și 07:00 UTC, dar nu între 01:00 și 04:00, posibil muncă de noapte, neevaluate: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Încălcări: {infringements} · De verificat: {indeterminate}"
@@ -3409,3 +3409,9 @@ msgstr "  Certificat revocat"
 
 msgid "Revoked Certificates (built-in list)"
 msgstr "Certificate revocate (listă încorporată)"
+
+msgid "This result depends on driving recorded as out of scope (OUT) being counted as work; the card does not say whether that time was work or rest."
+msgstr "Acest rezultat depinde de faptul că conducerea înregistrată ca fiind în afara domeniului (OUT) este socotită drept muncă; cardul nu spune dacă acel timp a fost muncă sau repaus."
+
+msgid "Driving recorded as out of scope (OUT): {time}. It is counted as work only in the unfavourable reading; results that depend on it are To be checked."
+msgstr "Conducere înregistrată ca fiind în afara domeniului (OUT): {time}. Este socotită drept muncă numai în interpretarea nefavorabilă; rezultatele care depind de aceasta sunt „De verificat”."

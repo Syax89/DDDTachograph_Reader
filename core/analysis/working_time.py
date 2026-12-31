@@ -25,6 +25,11 @@ infringement)
 * **Working time** is driving and other work (DRIVE, WORK), as marked on the
   card. A period of availability (AVAILABLE) is not counted as working time
   (art. 3(a)-(b); national law or a collective agreement may say otherwise).
+* **Out-of-scope (OUT) driving.** Both readings read it out of scope for
+  Regulation (EC) No 561/2006. For this Directive the favourable reading takes
+  OUT driving as rest and the unfavourable one as work: a result that appears
+  only when OUT is counted as work is indeterminate ("To be checked"), never an
+  infringement.
 * **Break** is recorded rest (REST) of at least 15 min; parts are added up
   (art. 5(2): "subdivided into periods of at least 15 minutes each").
 * **A working day** is the work between two daily rests: a stretch with no work
@@ -41,13 +46,14 @@ infringement)
   start or end inside the day.
 * **Night (art. 3(h)-(i), art. 7).** Night time is a period of at least four
   hours between 00:00 and 07:00 whose hours national law fixes. Work that
-  touches 03:00-04:00 UTC is taken as night work. This is a reading: the
-  national night is set by the local clock, and at UTC+1 or UTC+2 that hour is
-  04:00-06:00 local, which not every admissible night period contains. Night
-  results stay To be checked. Work between 21:00 and 07:00 UTC that does not
-  touch 03:00-04:00 is only possibly night work (a note): the night is set by
-  the local clock, and in summer it is 22:00-05:00 UTC in Italy. The window
-  is the 00:00-07:00 local ones at UTC+0 to UTC+3 put together.
+  touches 01:00-04:00 UTC is taken as possible night work (it covers the
+  03:00-04:00 local hour at UTC+0 to UTC+2). This is a reading: the national
+  night is set by the local clock, and at other offsets that window does not
+  match every admissible night period. Night results stay To be checked, never
+  an infringement. Work between 21:00 and 07:00 UTC that does not touch
+  01:00-04:00 is only noted as possibly night work: the night is set by the
+  local clock, and in summer it is 22:00-05:00 UTC in Italy. The 21:00-07:00
+  window is the 00:00-07:00 local ones at UTC+0 to UTC+3 put together.
 * **10 hours (art. 7(1)).** A result is a working day whose own work is over
   10 h within 24 h that hold its own night work. The Directive limits the
   "daily" working time "in each 24 period", so whether 24 h that take in parts
@@ -93,7 +99,7 @@ AVERAGE_WEEK_MIN = 48 * 60
 REFERENCE_MONTHS = 4
 #: Seconds after 00:00 UTC of the hour taken as night work (a reading, see above), and of the
 #: widest night counted as possible: from 21:00 of the day before (hence below zero).
-CERTAIN_NIGHT = (3 * _HOUR, 4 * _HOUR)
+CERTAIN_NIGHT = (1 * _HOUR, 4 * _HOUR)
 POSSIBLE_NIGHT = (-3 * _HOUR, 7 * _HOUR)
 
 STATUS_INFRINGEMENT = r561.STATUS_INFRINGEMENT
@@ -121,6 +127,8 @@ REASONS = {
                          "and the program does not know which apply."),
     "week_derogation": "A collective agreement may set other limits.",
     "missing_weeks": "Some weeks of the period have no data.",
+    "out_of_scope": ("This result depends on driving recorded as out of scope (OUT) being counted as work; "
+                     "the card does not say whether that time was work or rest."),
 }
 
 NOT_ASSESSED = (
@@ -362,8 +370,8 @@ def _night(runs, days):
     alone = [period for day_runs in days for period in _over_ten_hours(day_runs)]
     found = [_finding(
         RULE_NIGHT, STATUS_INDETERMINATE, start, end, seconds // _MINUTE, NIGHT_WORK_DAY_MIN,
-        f"{r561.format_minutes(seconds // _MINUTE)} of work within 24 hours that include work at 03:00-04:00 UTC, "
-        "which may be night work (the national night is set by the local clock).",
+        f"{r561.format_minutes(seconds // _MINUTE)} of work within 24 hours that include work between "
+        "01:00 and 04:00 UTC, which may be night work (the national night is set by the local clock).",
         {"night_derogation"}) for start, end, seconds in alone]
     across = [{"start": r561.iso_utc(start), "end": r561.iso_utc(end), "measured": seconds // _MINUTE,
                "limit": NIGHT_WORK_DAY_MIN, "unit": "min"}
@@ -470,13 +478,10 @@ def _report(status, message, findings=(), **extra):
     }
 
 
-def analyse_days(days, conditions=None, *, generation=None) -> dict:
-    """Analyse one driver's day records (``results["activities"]`` of a card)."""
-    timeline = r561.build_timeline(days, conditions, generation)
-    if timeline is None:
-        return _report("no_data", "No dated activity record to analyse.")
-    segments = _Segments(timeline.segments)
-    runs = _work_runs(timeline.segments)
+def _evaluate_segments(timeline, raw_segments):
+    """All the findings, weeks and totals of one reading of the timeline."""
+    segments = _Segments(raw_segments)
+    runs = _work_runs(raw_segments)
     work = _Work(runs)
     findings = []
     night_days = possible_night_days = doubt_in_days = 0
@@ -512,21 +517,69 @@ def analyse_days(days, conditions=None, *, generation=None) -> dict:
         "night_work_days": night_days,
         "possible_night_work_days": possible_night_days,
     }
+    return findings, night_across, weeks, totals
+
+
+def _overlaps(a, b):
+    return a["start"] < b["end"] and b["start"] < a["end"]
+
+
+def _combine_readings(unfavourable, favourable):
+    """Keep a result only if it stands in both readings; otherwise mark it To be checked."""
+    out = []
+    for finding in unfavourable:
+        if any(other["rule"] == finding["rule"] and _overlaps(finding, other) for other in favourable):
+            out.append(finding)
+            continue
+        reasons = sorted(set(finding["reasons"]) | {"out_of_scope"})
+        out.append({**finding, "status": STATUS_INDETERMINATE, "reasons": reasons,
+                    "explanation": f"{finding['explanation'].rstrip()} {REASONS['out_of_scope']}"})
+    for finding in favourable:
+        if not any(other["rule"] == finding["rule"] and _overlaps(finding, other) for other in unfavourable):
+            reasons = sorted(set(finding["reasons"]) | {"out_of_scope"})
+            out.append({**finding, "status": STATUS_INDETERMINATE, "reasons": reasons,
+                        "explanation": f"{finding['explanation'].rstrip()} {REASONS['out_of_scope']}"})
+    order = list(RULES)
+    out.sort(key=lambda f: (f["start"], order.index(f["rule"]), f["end"]))
+    return out
+
+
+def analyse_days(days, conditions=None, *, generation=None) -> dict:
+    """Analyse one driver's day records (``results["activities"]`` of a card)."""
+    timeline = r561.build_timeline(days, conditions, generation)
+    if timeline is None:
+        return _report("no_data", "No dated activity record to analyse.")
+    raw = list(timeline.segments)
+    findings, night_across, weeks, totals = _evaluate_segments(timeline, raw)
+    out_intervals = [(s, e) for s, e, _certain in timeline.out_of_scope]
+    if out_intervals:
+        # Double reading as for Regulation (EC) No 561/2006: the favourable one reads
+        # OUT driving as rest, the other as work. A result that depends on that choice
+        # is To be checked, never an infringement.
+        favourable_segments = r561._merge(r561._relabel(raw, out_intervals, r561.DRIVE, r561.REST))
+        favourable, *_ = _evaluate_segments(timeline, favourable_segments)
+        findings = _combine_readings(findings, favourable)
+    out_min = sum(max(0, min(e, timeline.end) - max(s, timeline.start))
+                  for s, e, _certain in timeline.out_of_scope) // _MINUTE
+    totals = {**totals, "out_of_scope_min": out_min}
     notes = []
+    if out_min:
+        notes.append(("out_of_scope", "Driving recorded as out of scope (OUT) is counted as work only in "
+                                      "the unfavourable reading: results that depend on it are To be checked."))
     if totals["available_min"]:
         notes.append(("availability", f"{r561.format_minutes(totals['available_min'])} of availability are "
                                       "not counted as working time; national law or a collective agreement may say otherwise."))
     if totals["unrecorded_in_working_days_min"]:
         notes.append(("unrecorded", f"{r561.format_minutes(totals['unrecorded_in_working_days_min'])} of "
                                     "unrecorded time inside working days: breaks or rest may be missing."))
-    if possible_night_days:
-        notes.append(("possible_night", f"{possible_night_days} working day(s) with work between 21:00 and "
-                                        "07:00 UTC but not between 03:00 and 04:00: possibly night work, "
+    if totals["possible_night_work_days"]:
+        notes.append(("possible_night", f"{totals['possible_night_work_days']} working day(s) with work between 21:00 and "
+                                        "07:00 UTC but not between 01:00 and 04:00: possibly night work, "
                                         "not judged (the night is set by the local clock, and in summer "
                                         "it is 22:00-05:00 UTC in Italy)."))
     if night_across:
         notes.append(("night_across_days", f"{len(night_across)} period(s) over 10 hours of work in 24 "
-                      "with work at 03:00-04:00 UTC (possibly night work) appear only when two working "
+                      "with work between 01:00 and 04:00 UTC (possibly night work) appear only when two working "
                       "days are counted together. The "
                       "Directive limits the \"daily\" working time \"in each 24 period\" (art. 7(1)), "
                       "so this reading is uncertain: they are not listed among the results."))

@@ -3289,8 +3289,8 @@ msgstr "{time} de travail sans pause enregistrée."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} de travail dans la journée avec {taken} de pause ({needed} requis)."
 
-msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
-msgstr "{time} de travail sur 24 heures comprenant du travail entre 03:00 et 04:00 UTC, qui peut être du travail de nuit (la nuit nationale est fixée à l'heure locale)."
+msgid "{time} of work within 24 hours that include work between 01:00 and 04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} de travail sur 24 heures comprenant du travail entre 01:00 et 04:00 UTC, qui peut être du travail de nuit (la nuit nationale est fixée à l'heure locale)."
 
 msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
 msgstr "{time} de travail dans la semaine (limite absolue de 60 heures, admise seulement si la moyenne sur 4 mois reste dans les 48 heures)."
@@ -3322,8 +3322,8 @@ msgstr "Certaines semaines de la période n'ont pas de données."
 msgid "Over 10 h across 2 days ({count})"
 msgstr "Plus de 10 h sur 2 jours ({count})"
 
-msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Périodes dépassant 10 heures de travail sur 24 avec du travail entre 03:00 et 04:00 UTC (travail de nuit possible) seulement lorsque deux journées de travail sont comptées ensemble : {count}. La directive limite le temps de travail journalier par période de 24 heures ; cette lecture est donc incertaine : elles ne figurent pas parmi les résultats."
+msgid "Periods over 10 hours of work in 24 with work between 01:00 and 04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Périodes dépassant 10 heures de travail sur 24 avec du travail entre 01:00 et 04:00 UTC (travail de nuit possible) seulement lorsque deux journées de travail sont comptées ensemble : {count}. La directive limite le temps de travail journalier par période de 24 heures ; cette lecture est donc incertaine : elles ne figurent pas parmi les résultats."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Les périodes sont listées dans l’arborescence sous cette section."
@@ -3349,8 +3349,8 @@ msgstr "Disponibilité sur la période, non comptée : {time}."
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Temps non enregistré dans les journées de travail : {time}. Des pauses ou des repos peuvent manquer."
 
-msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Journées avec travail entre 21:00 et 07:00 UTC mais pas entre 03:00 et 04:00, travail de nuit possible, non jugées : {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 01:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Journées avec travail entre 21:00 et 07:00 UTC mais pas entre 01:00 et 04:00, travail de nuit possible, non jugées : {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Infractions : {infringements} · À vérifier : {indeterminate}"
@@ -3405,3 +3405,9 @@ msgstr "  Certificat révoqué"
 
 msgid "Revoked Certificates (built-in list)"
 msgstr "Certificats révoqués (liste intégrée)"
+
+msgid "This result depends on driving recorded as out of scope (OUT) being counted as work; the card does not say whether that time was work or rest."
+msgstr "Ce résultat dépend du fait que la conduite enregistrée hors champ (OUT) est comptée comme travail ; la carte n’indique pas si ce temps était du travail ou du repos."
+
+msgid "Driving recorded as out of scope (OUT): {time}. It is counted as work only in the unfavourable reading; results that depend on it are To be checked."
+msgstr "Conduite enregistrée hors champ (OUT) : {time}. Elle n’est comptée comme travail que dans la lecture défavorable ; les résultats qui en dépendent sont « À vérifier »."

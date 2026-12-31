@@ -3289,8 +3289,8 @@ msgstr "{time} работа без записана почивка."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} работа през работния ден с {taken} почивка (необходими {needed})."
 
-msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
-msgstr "{time} работа в рамките на 24 часа, включващи работа в 03:00-04:00 UTC, което може да е нощен труд (националната нощ се определя по местно време)."
+msgid "{time} of work within 24 hours that include work between 01:00 and 04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} работа в рамките на 24 часа, включващи работа в 01:00-04:00 UTC, което може да е нощен труд (националната нощ се определя по местно време)."
 
 msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
 msgstr "{time} работа в седмицата (абсолютна граница 60 часа, допустими само ако средното за 4 месеца остава до 48 часа)."
@@ -3322,8 +3322,8 @@ msgstr "За някои седмици от периода няма данни."
 msgid "Over 10 h across 2 days ({count})"
 msgstr "Над 10 ч през два дни ({count})"
 
-msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Периоди с над 10 часа работа в рамките на 24 с работа в 03:00-04:00 UTC (вероятен нощен труд) само когато два работни дни се броят заедно: {count}. Директивата ограничава дневното работно време във всеки 24-часов период, затова този прочит е несигурен: те не са сред резултатите."
+msgid "Periods over 10 hours of work in 24 with work between 01:00 and 04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Периоди с над 10 часа работа в рамките на 24 с работа в 01:00-04:00 UTC (вероятен нощен труд) само когато два работни дни се броят заедно: {count}. Директивата ограничава дневното работно време във всеки 24-часов период, затова този прочит е несигурен: те не са сред резултатите."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Периодите са изброени в дървото под този раздел."
@@ -3349,8 +3349,8 @@ msgstr "Време на разположение в периода, непреб
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Незаписано време в работните дни: {time}. Възможно е да липсват почивки или отдих."
 
-msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Дни с работа между 21:00 и 07:00 UTC, но не между 03:00 и 04:00, вероятен нощен труд, неоценени: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 01:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Дни с работа между 21:00 и 07:00 UTC, но не между 01:00 и 04:00, вероятен нощен труд, неоценени: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Нарушения: {infringements} · За проверка: {indeterminate}"
@@ -3405,3 +3405,9 @@ msgstr "  Оттеглен сертификат"
 
 msgid "Revoked Certificates (built-in list)"
 msgstr "Оттеглени сертификати (вграден списък)"
+
+msgid "This result depends on driving recorded as out of scope (OUT) being counted as work; the card does not say whether that time was work or rest."
+msgstr "Този резултат зависи от това управлението, записано извън обхвата (OUT), да се отчита като работа; картата не посочва дали това време е било работа или почивка."
+
+msgid "Driving recorded as out of scope (OUT): {time}. It is counted as work only in the unfavourable reading; results that depend on it are To be checked."
+msgstr "Управление, записано извън обхвата (OUT): {time}. Отчита се като работа само при неблагоприятния прочит; резултатите, които зависят от него, са „За проверка“."

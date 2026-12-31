@@ -85,7 +85,7 @@ def explanation(finding):
             work=_fmt_duration_minutes(finding["work_min"]), taken=measured,
             needed=_fmt_duration_minutes(finding["limit"]))
     elif rule == wt.RULE_NIGHT:
-        first = _("{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be "
+        first = _("{time} of work within 24 hours that include work between 01:00 and 04:00 UTC, which may be "
                   "night work (the national night is set by the local clock).").format(time=measured)
     elif rule == wt.RULE_WEEK:
         first = _("{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month "
@@ -110,6 +110,8 @@ def reason_text(code):
                               "(art. 8(1)), and the program does not know which apply."),
         "week_derogation": _("A collective agreement may set other limits."),
         "missing_weeks": _("Some weeks of the period have no data."),
+        "out_of_scope": _("This result depends on driving recorded as out of scope (OUT) being counted as "
+                          "work; the card does not say whether that time was work or rest."),
     }[code]
 
 
@@ -120,7 +122,7 @@ def night_title(report):
 
 def night_note(report):
     """The one note on the periods over 10 h only across two working days."""
-    return _("Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) "
+    return _("Periods over 10 hours of work in 24 with work between 01:00 and 04:00 UTC (possibly night work) "
              "only when two working days are counted together: {count}. The Directive limits daily "
              "working time in each 24-hour period, so this reading is uncertain: they are not among "
              "the results.").format(
@@ -160,8 +162,12 @@ def about(report):
         lines.append(_("Unrecorded time inside working days: {time}. Breaks or rest may be "
                        "missing.").format(
                            time=_fmt_duration_minutes(totals["unrecorded_in_working_days_min"])))
+    if totals.get("out_of_scope_min"):
+        lines.append(_("Driving recorded as out of scope (OUT): {time}. It is counted as work only in the "
+                       "unfavourable reading; results that depend on it are To be checked.").format(
+                           time=_fmt_duration_minutes(totals["out_of_scope_min"])))
     if totals["possible_night_work_days"]:
-        lines.append(_("Working days with work between 21:00 and 07:00 UTC but not between 03:00 and "
+        lines.append(_("Working days with work between 21:00 and 07:00 UTC but not between 01:00 and "
                        "04:00, possibly night work, not judged: {count}.").format(
                            count=totals["possible_night_work_days"]))
     return lines

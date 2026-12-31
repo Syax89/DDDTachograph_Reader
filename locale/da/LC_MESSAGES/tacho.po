@@ -3289,8 +3289,8 @@ msgstr "{time} arbejde uden registreret pause."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} arbejde på arbejdsdagen med {taken} pause ({needed} kræves)."
 
-msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
-msgstr "{time} arbejde inden for 24 timer med arbejde kl. 03:00-04:00 UTC, som kan være natarbejde (den nationale nat fastsættes efter lokal tid)."
+msgid "{time} of work within 24 hours that include work between 01:00 and 04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} arbejde inden for 24 timer med arbejde kl. 01:00-04:00 UTC, som kan være natarbejde (den nationale nat fastsættes efter lokal tid)."
 
 msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
 msgstr "{time} arbejde i ugen (absolut grænse 60 timer, kun tilladt, hvis gennemsnittet over 4 måneder holder sig inden for 48 timer)."
@@ -3322,8 +3322,8 @@ msgstr "Nogle uger i perioden har ingen data."
 msgid "Over 10 h across 2 days ({count})"
 msgstr "Over 10 t. fordelt på 2 dage ({count})"
 
-msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Perioder med over 10 timers arbejde inden for 24 med arbejde kl. 03:00-04:00 UTC (muligvis natarbejde), kun når to arbejdsdage lægges sammen: {count}. Direktivet begrænser den daglige arbejdstid i hver periode på 24 timer, så denne læsning er usikker: de er ikke blandt resultaterne."
+msgid "Periods over 10 hours of work in 24 with work between 01:00 and 04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Perioder med over 10 timers arbejde inden for 24 med arbejde kl. 01:00-04:00 UTC (muligvis natarbejde), kun når to arbejdsdage lægges sammen: {count}. Direktivet begrænser den daglige arbejdstid i hver periode på 24 timer, så denne læsning er usikker: de er ikke blandt resultaterne."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Perioderne er opført under dette afsnit i træet."
@@ -3349,8 +3349,8 @@ msgstr "Rådighed i perioden, ikke talt med: {time}."
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Ikke-registreret tid inden for arbejdsdage: {time}. Pauser eller hvile kan mangle."
 
-msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Arbejdsdage med arbejde mellem 21:00 og 07:00 UTC, men ikke mellem 03:00 og 04:00, muligvis natarbejde, ikke vurderet: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 01:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Arbejdsdage med arbejde mellem 21:00 og 07:00 UTC, men ikke mellem 01:00 og 04:00, muligvis natarbejde, ikke vurderet: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Overtrædelser: {infringements} · Skal kontrolleres: {indeterminate}"
@@ -3405,3 +3405,9 @@ msgstr "  Tilbagekaldt certifikat"
 
 msgid "Revoked Certificates (built-in list)"
 msgstr "Tilbagekaldte certifikater (indbygget liste)"
+
+msgid "This result depends on driving recorded as out of scope (OUT) being counted as work; the card does not say whether that time was work or rest."
+msgstr "Dette resultat afhænger af, at kørsel registreret uden for anvendelsesområdet (OUT) tælles som arbejde; kortet angiver ikke, om den tid var arbejde eller hvile."
+
+msgid "Driving recorded as out of scope (OUT): {time}. It is counted as work only in the unfavourable reading; results that depend on it are To be checked."
+msgstr "Kørsel registreret uden for anvendelsesområdet (OUT): {time}. Det tælles som arbejde kun i den ugunstige læsning; resultater, der afhænger af det, er “Skal kontrolleres”."
