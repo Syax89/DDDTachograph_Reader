@@ -870,39 +870,57 @@ class TachoParser:
 
     def _account_embedded_cards(self):
         """A card image relayed in a generation-2 VU download counts as signed
-        only when the card itself verified.
+        only when the card itself verified, and never lets the download read
+        better than the card does.
 
         ``verify_vu_download`` leaves a closed TREP 06 region out of the bytes no
         signature covers, because its EFs carry the card's own signatures
         (DDP_049/DDP_050). That holds only if those signatures were checked and
-        hold: the region's card is parsed as a card (``_decode_embedded_cards``),
-        and one that did not parse, did not read "Verified" or has an EF
-        signature that failed puts its bytes back among the unsigned ones, so
-        the download reads partial, never verified, while its data sit in the
-        result. (A region that does not close was never left out.)
+        hold: the region's card is parsed as a card (``_decode_embedded_cards``).
+
+        * A card that is only *Partial* (and has no failed EF) puts its bytes
+          back among the unsigned ones: the download reads partial.
+        * Any other region (a card that did not parse, did not close, has a
+          failed EF signature or is not verified in any way, and a bare
+          ``76 06`` with nothing behind it) makes the download unverified, as it
+          read before relayed cards were left out of the VU's own signatures.
         """
         sv = self.results.get("signature_verification") or {}
-        regions = [r for r in sv.get("card_regions") or [] if r.get("tlv_complete")]
+        regions = sv.get("card_regions") or []
         if not regions:
             return
         infos = {int(i.get("offset", 0)): i for i in
                  (self.results.get("metadata") or {}).get("vu_card_download_sections") or []}
-        bad = []
+        partial, rejected = [], []
         for region in regions:
-            info = infos.get(int(region["offset"])) or {}
+            start = int(region["offset"])
+            span = [start, start + int(region["bytes"])]
+            info = infos.get(start) or {}
+            check = str(info.get("integrity_check") or "")
+            parsed = region.get("tlv_complete") and info.get("plain_card_parse") == "ok"
             failed = int((info.get("ef_signatures") or {}).get("failed") or 0)
-            if not (info.get("plain_card_parse") == "ok" and not failed
-                    and str(info.get("integrity_check") or "").startswith("Verified")):
-                bad.append([int(region["offset"]),
-                            int(region["offset"]) + int(region["bytes"])])
-        if not bad:
+            if parsed and not failed and check.startswith("Verified"):
+                continue
+            if parsed and not failed and check.startswith("Partial"):
+                partial.append(span)
+            else:
+                rejected.append(span)
+        if not partial and not rejected:
             return
         from core.utils.coverage import merge_intervals
-        ranges = merge_intervals([tuple(r) for r in (sv.get("unsigned_ranges") or []) + bad])
-        sv["unsigned_ranges"] = [list(r) for r in ranges]
-        sv["unsigned_bytes"] = sum(end - start for start, end in ranges)
-        sv["embedded_cards_unverified"] = bad
-        if str(self.validation_status).startswith("Verified"):
+        ranges = merge_intervals([tuple(r) for r in (sv.get("unsigned_ranges") or [])
+                                  + [r for r in partial + rejected if r[0] < r[1]]])
+        if ranges:
+            sv["unsigned_ranges"] = [list(r) for r in ranges]
+            sv["unsigned_bytes"] = sum(end - start for start, end in ranges)
+        sv["embedded_cards_unverified"] = partial + rejected
+        status = str(self.validation_status)
+        if rejected:
+            sv["embedded_cards_rejected"] = rejected
+            if status.startswith(("Verified", "Partial")):
+                self.validation_status = (
+                    "Unverified (VU — a relayed card image is not verified)")
+        elif status.startswith("Verified"):
             self.validation_status = "Partial (VU — a relayed card image is not verified)"
 
     def _parse_card_bytes(self, chunk):
