@@ -516,10 +516,8 @@ class SignatureValidator:
 
         for cvc in cvc_roots:
             car, chr_ = cvc.get("car", ""), cvc.get("chr", "")
-            if not car:
-                continue
             reason = self._root_rejection(cvc, verification_time,
-                                          "link" if chr_ != car else "root")
+                                          "link" if chr_ and chr_ != car else "root")
             if reason:
                 _reject(cvc, reason)
                 continue
@@ -549,6 +547,7 @@ class SignatureValidator:
                     self.logger.warning(
                         "ERCA-2 link certificate %s→%s does not verify; ignored",
                         cvc["car"], cvc["chr"])
+                    _reject(cvc, "the link certificate is not signed by the root it names")
                     continue
                 result.setdefault(cvc["chr"], (pub, hash_algo))
                 self.logger.info("Registered G2 ERCA-2 link key (CHR=%s via CAR=%s, curve=%s)",
@@ -557,6 +556,7 @@ class SignatureValidator:
             self.logger.warning(
                 "ERCA-2 link certificate %s→%s has no trusted issuer; ignored",
                 cvc["car"], cvc["chr"])
+            _reject(cvc, "the link certificate has no trusted issuer")
 
     def _g2_erca_keys(self, verification_time=None):
         """Return a dict of CAR→(ECPublicKey, hash) for every G2 ERCA-2

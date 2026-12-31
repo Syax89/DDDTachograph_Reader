@@ -1437,6 +1437,9 @@ class TachoParser:
             self.results["certificate_revoked"] = revoked
         if profile_problems:
             self.results["certificate_profile_problems"] = profile_problems
+        if getattr(self.validator, "root_problems", None):
+            # Roots of certs/ left out while this file's chain was checked.
+            self.results["trust_store_problems"] = dict(self.validator.root_problems)
         # A generation-2 VU chain is checked by verify_vu_download, which
         # reports its roles and problems under signature_verification. Give
         # them the same top-level keys as a card chain, so one place says

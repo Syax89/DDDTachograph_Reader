@@ -103,8 +103,8 @@ def technical_reason(data):
     if data.get("certificate_revoked") or sv.get("certificate_revoked"):
         return "a certificate of the chain is on the list of revoked certificates"
     profile = data.get("certificate_profile_problems") or sv.get("certificate_profile_problems")
-    if profile:
-        return "a certificate of the chain lacks an element of its profile: " + "; ".join(profile)
+    profile_reason = ("a certificate of the chain lacks an element of its profile: "
+                      + "; ".join(profile)) if profile else ""
 
     if meta.get("is_vu") is True:
         if sv.get("embedded_cards_unverified"):
@@ -117,6 +117,8 @@ def technical_reason(data):
             return "Verification error"
         if sv.get("certificate_dates_invalid"):
             return "a certificate was not valid when the download was signed"
+        if profile_reason:
+            return profile_reason
         if sv_ok and meta.get("decoded_data_limit"):
             # The signatures check out over the raw bytes, but the data
             # shown stops where decoding stopped: never "verified" alone.
@@ -149,6 +151,8 @@ def technical_reason(data):
         return "EF signatures incomplete"
     if "Invalid" in integrity:
         return "Certificate chain invalid"
+    if profile_reason:
+        return profile_reason
     if "anchor" in integrity.lower() or "Missing ERCA" in integrity:
         return "Certificate chain not anchored to a trusted root"
     if "not trusted" in integrity:

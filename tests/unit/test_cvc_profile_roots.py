@@ -122,11 +122,14 @@ def test_another_profile_identifier_is_not_the_profile(which, cpi):
     assert integrity_verdict(result) == VERDICT_UNVERIFIED
 
 
-def test_a_missing_issuer_reference_is_still_a_broken_link():
-    """Without its CAR the card certificate names no issuer: the chain was
-    already broken (issuer check), it does not become a profile finding."""
-    _parser, result = parse_card(chain(card_omit=("car",)))
+def test_a_card_certificate_without_its_issuer_reference_is_not_verified():
+    """Without its CAR the card certificate names no issuer, and the issuer
+    check has nothing to compare: it is the profile that catches it."""
+    ids = chain(card_omit=("car",))
+    _parser, result = parse_card(ids)
     assert not result["metadata"]["integrity_check"].startswith("Verified")
+    assert any("issuer reference" in p for p in result["certificate_profile_problems"])
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
 
 
 def test_the_validator_reports_the_profile_problems_without_changing_its_result():
@@ -348,3 +351,42 @@ def test_the_download_report_is_unchanged_for_a_conforming_chain(tmp_path):
     report = verify_vu_download(data, erca_keys=keys)
     assert report["msca_to_vu"] and report["root_anchored"] and report["all_treps_valid"]
     assert "certificate_profile_problems" not in report
+
+
+# ── B4: what the program says about the roots it left out ────────────────────
+
+def test_a_card_file_reports_the_roots_left_out(tmp_path):
+    ids = chain()
+    other = _key()
+    bad_root = cert(ids["erca_key"], other, ROOT, ROOT, 13)
+    _parser, result = parse_card(ids, root=bad_root)
+    assert ROOT.hex() in result["trust_store_problems"]
+    assert not result["metadata"]["integrity_check"].startswith("Verified")
+
+
+def test_a_root_without_its_issuer_reference_is_listed(tmp_path):
+    key = _key()
+    validator = validator_with(cert(key, key, ROOT, ROOT, 13, omit=("car",)), tmp_path=tmp_path)
+    assert validator._g2_erca_keys() == {}
+    assert "issuer reference" in validator.root_problems[ROOT.hex()]
+
+
+def test_a_link_that_does_not_verify_or_has_no_issuer_is_listed(tmp_path):
+    first, second, stranger = _key(), _key(), _key()
+    root = cert(first, first, ROOT, ROOT, 13)
+    forged = cert(second, stranger, ROOT, b"EUROOT02", 13)
+    orphan = cert(second, stranger, b"NOSUCHCA", b"EUROOT03", 13)
+    validator = validator_with(root, forged, orphan, tmp_path=tmp_path)
+    keys = validator._g2_erca_keys()
+    assert ROOT.hex() in keys and b"EUROOT02".hex() not in keys
+    assert "not signed by the root it names" in validator.root_problems[b"EUROOT02".hex()]
+    assert "no trusted issuer" in validator.root_problems[b"EUROOT03".hex()]
+
+
+def test_a_profile_finding_does_not_hide_a_broken_chain_in_the_reason():
+    from app.integrity_findings import technical_reason
+    ids = chain(card_omit=("cpi",))
+    _parser, result = parse_card(ids)
+    assert technical_reason(result).startswith("a certificate of the chain lacks")
+    result["metadata"]["integrity_check"] = "Invalid Certificate Chain (the card certificate ...)"
+    assert technical_reason(result) == "Certificate chain invalid"
