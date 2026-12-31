@@ -93,7 +93,7 @@ _PDF_COVER_STATE_LABELS = frozenset({
     "Integrity", "Download completeness", "Missing mandatory sections",
     "Corrupted sections (data discarded)", "Structural walk",
     "Recovered data (low confidence)", "Parse warnings", "Decoder failures",
-    "Origin", "Note",
+    "Origin", "Note", "Revoked certificate",
 })
 #: The verifiers' own summaries ("All 9 EF signature(s) FAILED" also counts a
 #: signature that is missing): technical details of the appendix, next to the

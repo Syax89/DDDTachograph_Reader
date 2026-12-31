@@ -2671,8 +2671,8 @@ msgstr "Nekateri podatki se ne ujemajo s svojim digitalnim podpisom: morda so bi
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Nekaterih digitalnih podpisov ni bilo mogoče preveriti, zato ta program ne more potrditi, da so podatki verodostojni."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "To je tehnično preverjanje tega programa, ne uradno ali pravno preverjanje. Preklic potrdil se ne preverja."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "To je tehnično preverjanje tega programa, ne uradno ali pravno preverjanje. Preklic potrdil se preverja samo glede na seznam, vgrajen v to različico programa, ki je lahko zastarel."
 
 msgid "Technical detail: {detail}"
 msgstr "Tehnična podrobnost: {detail}"
@@ -2823,8 +2823,8 @@ msgid "Signatures verified"
 msgstr "Podpisi preverjeni"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Tehnično preverjanje, ne uradno preverjanje; preklic potrdil se ne preverja."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Tehnično preverjanje, ne uradno preverjanje; preklic potrdil se preverja samo glede na seznam, vgrajen v to različico."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Uredba 561/2006 + 165/2014"
@@ -3401,3 +3401,15 @@ msgstr "Nezabeleženo"
 
 msgid "Weekly average, 4 months"
 msgstr "Tedensko povprečje, 4 meseci"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Potrdilo v verigi podpisa je na seznamu preklicanih potrdil, vgrajenem v ta program. Preklicano potrdilo samo po sebi ne pomeni, da so podatki lažni, program pa ne pozna datuma preklica, zato ne more reči, ali je bila datoteka podpisana pred njim ali po njem."
+
+msgid "Revoked certificate"
+msgstr "Preklicano potrdilo"
+
+msgid "  Revoked certificate"
+msgstr "  Preklicano potrdilo"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Preklicana potrdila (vgrajeni seznam)"

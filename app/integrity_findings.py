@@ -15,6 +15,7 @@ the compliance review (DDD Normativa); a change of wording goes through them.
 """
 from app.gui_text import _envelope_notice, _header_notice, _integrity_bullets
 from app.i18n import _
+from core.crypto.revocation import describe as describe_revoked
 from core.utils.decode_budget import describe as describe_decoded_data_limit, limit_name
 from core.utils.report_format import (
     VERDICT_PARTIAL,
@@ -25,6 +26,12 @@ from core.utils.report_format import (
 KIND_INCOMPLETE = "incomplete"
 KIND_MISMATCH = "mismatch"
 KIND_UNCHECKED = "unchecked"
+#: A certificate of the chain is on the list of revoked certificates built into
+#: the program. It is never a category of its own: the file is *not all
+#: signatures checked* (the signatures cannot be placed before or after a
+#: revocation whose date nobody publishes), and this kind adds its own plain
+#: sentence to the window.
+KIND_REVOKED = "revoked"
 
 #: The four signature verdicts. Three are the kinds of problem; "verified"
 #: means none of them was found.
@@ -49,9 +56,11 @@ CATEGORY_LABELS = {
 
 #: The fixed note next to the verdict in File Info and in the PDF. The short
 #: form of the scope sentence of the integrity window. "Certificate revocation",
-#: never "revocation" alone, which reads as the withdrawal of a driver card.
+#: never "revocation" alone, which reads as the withdrawal of a driver card. The
+#: program carries the list of revoked certificates the JRC published when this
+#: version was made (core.crypto.revocation); it looks nothing up on the network.
 SCOPE_NOTE = ("Technical check, not an official verification; certificate "
-              "revocation not checked.")
+              "revocation checked only against the list built into this version.")
 
 
 def category_label(category):
@@ -90,6 +99,9 @@ def technical_reason(data):
     integrity = meta.get("integrity_check", "")
     efv = data.get("ef_signature_verification") or {}
     sv = data.get("signature_verification") or {}
+
+    if data.get("certificate_revoked") or sv.get("certificate_revoked"):
+        return "a certificate of the chain is on the list of revoked certificates"
 
     if meta.get("is_vu") is True:
         sv_ok = sv.get("all_treps_valid") is True
@@ -290,6 +302,19 @@ def integrity_findings(data):
         kinds.add(KIND_INCOMPLETE)
         warnings.append(
             f"• {decoder_failures} decoder(s) failed during parsing")
+
+    revoked = data.get("certificate_revoked") or sv.get("certificate_revoked") or []
+    if revoked:
+        kinds.update({KIND_UNCHECKED, KIND_REVOKED})
+        read_on = next((m.get("list_read_on") for m in revoked if m.get("list_read_on")), "")
+        warnings.append(
+            "• Certificate revocation: "
+            + "; ".join(describe_revoked(match) for match in revoked)
+            + " is on the list of revoked certificates built into this version"
+            + (f" (JRC site, read {read_on})" if read_on else "")
+            + ". The list gives no date of revocation, so the program cannot tell"
+            " whether the file was signed before or after it; the signatures"
+            " are not shown to be wrong")
 
     integrity = meta.get("integrity_check", "")
     if "Error" in integrity:

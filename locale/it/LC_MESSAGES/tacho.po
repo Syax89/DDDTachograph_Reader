@@ -2663,8 +2663,8 @@ msgstr "Alcuni dati non corrispondono alla loro firma digitale: potrebbero esser
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Alcune firme digitali non sono state controllate, quindi questo programma non può confermare che i dati siano autentici."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Si tratta di un controllo tecnico effettuato da questo programma, non di una verifica ufficiale o legale. La revoca dei certificati non viene controllata."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Si tratta di un controllo tecnico effettuato da questo programma, non di una verifica ufficiale o legale. La revoca dei certificati viene controllata solo in base all'elenco incorporato in questa versione del programma, che potrebbe non essere aggiornato."
 
 msgid "Technical detail: {detail}"
 msgstr "Dettaglio tecnico: {detail}"
@@ -2815,8 +2815,8 @@ msgid "Signatures verified"
 msgstr "Firme verificate"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Controllo tecnico, non verifica ufficiale; revoca dei certificati non controllata."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Controllo tecnico, non verifica ufficiale; revoca dei certificati controllata solo in base all'elenco incorporato in questa versione."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Reg. 561/2006 + 165/2014"
@@ -3393,3 +3393,15 @@ msgstr "Non registrato"
 
 msgid "Weekly average, 4 months"
 msgstr "Media settimanale, 4 mesi"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Un certificato della catena di firma è nell'elenco dei certificati revocati incorporato in questo programma. Un certificato revocato di per sé non significa che i dati siano falsi, e il programma non conosce la data della revoca, quindi non può dire se il file sia stato firmato prima o dopo."
+
+msgid "Revoked certificate"
+msgstr "Certificato revocato"
+
+msgid "  Revoked certificate"
+msgstr "  Certificato revocato"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Certificati revocati (elenco incorporato)"

@@ -2675,8 +2675,8 @@ msgstr "Ní mheaitseálann roinnt sonraí a síniú digiteach: d'fhéadfadh gur 
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Níorbh fhéidir roinnt sínithe digiteacha a sheiceáil, mar sin ní féidir leis an ríomhchlár seo a dheimhniú go bhfuil na sonraí barántúil."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Is seiceáil theicniúil é seo a dhéanann an ríomhchlár seo, ní fíorú oifigiúil ná dlíthiúil. Ní sheiceáiltear cúlghairm teastas."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Is seiceáil theicniúil é seo a dhéanann an ríomhchlár seo, ní fíorú oifigiúil ná dlíthiúil. Ní sheiceáiltear cúlghairm teastas ach i gcoinne an liosta atá ionsuite sa leagan seo den ríomhchlár, agus d'fhéadfadh sé a bheith as dáta."
 
 msgid "Technical detail: {detail}"
 msgstr "Sonra teicniúil: {detail}"
@@ -2827,8 +2827,8 @@ msgid "Signatures verified"
 msgstr "Fíoraíodh na sínithe"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Seiceáil theicniúil, ní fíorú oifigiúil; ní sheiceáiltear cúlghairm teastas."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Seiceáil theicniúil, ní fíorú oifigiúil; ní sheiceáiltear cúlghairm teastas ach i gcoinne an liosta atá ionsuite sa leagan seo."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Rial. 561/2006 + 165/2014"
@@ -3405,3 +3405,15 @@ msgstr "Neamhthaifeadta"
 
 msgid "Weekly average, 4 months"
 msgstr "Meán seachtaine, 4 mhí"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Tá teastas i slabhra an tsínithe ar an liosta teastas cúlghairthe atá ionsuite sa ríomhchlár seo. Ní chiallaíonn teastas cúlghairthe ann féin go bhfuil na sonraí bréagach, agus níl dáta na cúlghairme ar eolas ag an ríomhchlár, mar sin ní féidir leis a rá ar sínníodh an comhad roimhe nó ina dhiaidh."
+
+msgid "Revoked certificate"
+msgstr "Teastas cúlghairthe"
+
+msgid "  Revoked certificate"
+msgstr "  Teastas cúlghairthe"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Teastais chúlghairthe (liosta ionsuite)"

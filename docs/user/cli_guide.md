@@ -487,6 +487,14 @@ DDD/broken.ddd  -                -     -              -  no tachograph structure
 counts the distinct days with activity records. `-q` holds back the summaries,
 the file lists and the table; errors still reach standard error.
 
+A file whose signature chain passes through a certificate on the program's
+built-in list of revoked certificates is `unverified`, never `verified`. With
+`--summary` a *Revoked certificate* line names it and the day the list was read;
+the JSON has the matches under `certificate_revoked`. The exports carry the same
+sentence as a *Revoked certificate* row of the summary. The JRC gives no date of
+revocation, so this does not by itself show the data to be false (see the GUI
+guide, *Revoked certificates*).
+
 **Errors.** One bad input never stops the batch: it is reported, gets its row in
 the table, and the next input is processed. The exit code is `1` if any input
 failed (missing, unparsable, not a tachograph download, an export failed, or an

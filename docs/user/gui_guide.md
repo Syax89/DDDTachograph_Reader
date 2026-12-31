@@ -114,8 +114,8 @@ single page of labelled rows, in this order:
 | **Totals** | Drive, Work, Rest, Available, Unknown and Total in `h:mm`, plus days with activity |
 
 A one-line note under the title of the Summary says what the verdict is: a
-technical check, not an official verification, and certificate revocation is not
-checked.
+technical check, not an official verification, and certificate revocation is
+checked only against the list built into this version of the program.
 
 The block order is deliberate: a warning can never sit below the fold of a small
 window. Section headers carry an icon, and a value wider than the panel is
@@ -144,7 +144,14 @@ Possible signature outcomes include **Verified**, **Verified (VU Chain)**, a **P
 
 The top label, the Integrity row of the Summary and File Info, the overview's Status row and the PDF, Excel and CSV reports all give the verdict in the same four words: **Signatures verified**, **Not all signatures checked** (a signature could not be checked, or the certificates could not be confirmed — for example not trusted, invalid or expired at the time of the download — or some data is outside every signature), **Data incomplete** (part of the file could not be read or is missing) or **Signature mismatch** (a signature was computed and does not match). The detailed outcomes above stay available in File Info and the reports.
 
-Wherever the program shows this verdict or a signature result in detail — the Summary, File Info, the Security sections of the tree, the SIGNATURES block of the Driver / Cardholder page and the details popup — it also says what the check is: a **technical check, not an official verification; certificate revocation is not checked**. The verdict never claims more than was checked.
+Wherever the program shows this verdict or a signature result in detail — the Summary, File Info, the Security sections of the tree, the SIGNATURES block of the Driver / Cardholder page and the details popup — it also says what the check is: a **technical check, not an official verification; certificate revocation checked only against the list built into this version**. The verdict never claims more than was checked.
+
+**Revoked certificates.** The program works offline, so it cannot ask whether a certificate has been revoked. The European Commission's JRC publishes the status of the ERCA's certificates on its web site only (there is no revocation list to download and no online service); the program carries a copy of what the JRC marked as revoked on the day the copy was made, and renews it with every release. If a certificate in the signature chain of a file is on that list, the file is shown as **Not all signatures checked**, never as verified, and the window, File Info (row *Revoked certificate*), the *Security & Certificates* section, the PDF, Excel and CSV reports and the command line (`--summary`, JSON) say which certificate it is and the day the list was read. What this means, and what it does not:
+
+- A revoked certificate does **not** by itself mean that the data is false or altered, and the signatures are not shown to be wrong: the results of each signature stay as they are.
+- The JRC publishes no date of revocation, so the program cannot tell whether the file was signed before or after it. That is why it cannot call the file verified.
+- The list is as old as the program: a certificate revoked after the day the list was read is not known to it. The JRC site (<https://dtc.jrc.ec.europa.eu/>) is the place to check.
+- Today the list names three first-generation certificates (one Slovenian and two Dutch authority certificates); no second-generation certificate is marked revoked.
 
 A note is not a warning. Two facts about the *form* of a file appear in the same banner without turning it into a problem: a card image downloaded through the vehicle unit (the two leading bytes are the transfer header the saving tool kept — see [Download Completeness](#download-completeness--corrupted-files)), and a card whose first record is not the record a standard download starts with. A file whose only findings are such notes shows a neutral **{count} note — click for details** banner (plural **{count} notes — click for details**) with a document icon; the dialog then states the form of the file and how many of its signatures could not be verified. It never says the file is complete or authentic.
 

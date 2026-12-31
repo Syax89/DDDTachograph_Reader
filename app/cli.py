@@ -555,6 +555,12 @@ def print_summary(data, file=None):
 
     # Signature
     print(f"Integrity: {meta.get('integrity_check', 'N/D')}", file=out)
+    # A certificate of the chain is on the list of revoked certificates built
+    # into the program: the same sentence as the exports' "Revoked certificate".
+    from core.utils.report_format import revoked_certificate_text
+    revoked = revoked_certificate_text(data)
+    if revoked:
+        print(f"Revoked certificate: {revoked}", file=out)
     # C01: the same disclosure as the exports' "Trusted roots" row. The CLI
     # never injects roots; only a result parsed with test roots carries it.
     if meta.get("trust_roots") == "injected":

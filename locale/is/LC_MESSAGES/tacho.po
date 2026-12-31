@@ -2663,8 +2663,8 @@ msgstr "Sum gögn passa ekki við stafræna undirskrift sína: þeim gæti hafa 
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Ekki tókst að athuga sumar stafrænar undirskriftir, svo þetta forrit getur ekki staðfest að gögnin séu ósvikin."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Þetta er tæknileg athugun sem þetta forrit gerir, ekki opinber eða lagaleg sannprófun. Afturköllun skírteina er ekki athuguð."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Þetta er tæknileg athugun sem þetta forrit gerir, ekki opinber eða lagaleg sannprófun. Afturköllun skírteina er aðeins athuguð gegn listanum sem er innbyggður í þessa útgáfu forritsins og getur verið úreltur."
 
 msgid "Technical detail: {detail}"
 msgstr "Tæknileg nánari lýsing: {detail}"
@@ -2815,8 +2815,8 @@ msgid "Signatures verified"
 msgstr "Undirskriftir staðfestar"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Tæknileg athugun, ekki opinber sannprófun; afturköllun skírteina er ekki athuguð."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Tæknileg athugun, ekki opinber sannprófun; afturköllun skírteina er aðeins athuguð gegn listanum sem er innbyggður í þessa útgáfu."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Rg. 561/2006 + 165/2014"
@@ -3393,3 +3393,15 @@ msgstr "Óskráð"
 
 msgid "Weekly average, 4 months"
 msgstr "Vikumeðaltal, 4 mánuðir"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Skírteini í undirskriftarkeðjunni er á listanum yfir afturkölluð skírteini sem er innbyggður í þetta forrit. Afturkallað skírteini þýðir eitt og sér ekki að gögnin séu fölsk, og forritið veit ekki hvenær afturköllunin átti sér stað og getur því ekki sagt hvort skráin var undirrituð fyrir eða eftir hana."
+
+msgid "Revoked certificate"
+msgstr "Afturkallað skírteini"
+
+msgid "  Revoked certificate"
+msgstr "  Afturkallað skírteini"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Afturkölluð skírteini (innbyggður listi)"

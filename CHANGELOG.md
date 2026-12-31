@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+**Certificate revocation**
+- The program now carries the list of certificates the JRC publishes as revoked (`certs/revoked_certificates.json`: three first-generation certificates, one Slovenian and two Dutch authority certificates, as read from the JRC site on 2026-12-31; none of the second generation). It looks nothing up while running, and the list is renewed at every release (`scripts/update_revoked_certificates.py`, checklist in `docs/developer/release-checklist.md`).
+- A file whose signature chain passes through one of them is now shown as *Not all signatures checked* instead of verified, with the certificate named and the day the list was read: in the window (plain sentence, File Info row *Revoked certificate*, Security & Certificates), in the PDF, Excel and CSV reports, in `--summary` and in the JSON (`certificate_revoked`). It is **not** called a mismatch or corrupt: the JRC gives no date of revocation, so a revoked certificate does not by itself show the data to be false, and the program cannot tell whether the file was signed before or after the revocation. The result of each signature is unchanged.
+- The note «certificate revocation not checked» now says that revocation is checked only against the list built into this version (all 34 languages; the new sentences are machine-assisted drafts, native review welcome).
+
 **Tests**
 - The synthetic test certificates (generation 2) now carry the Certificate Profile Identifier (`5F 29`, value `00`) as the first element of the body, with the other elements in the order of Table 4, as Annex 1C Appendix 11 requires (CSM_136, CSM_137). The four generation-2 and 2.2 C01 samples and their test roots are re-signed with them; only the certificate and signature records change. The reader is unchanged: it reads fields by tag.
 

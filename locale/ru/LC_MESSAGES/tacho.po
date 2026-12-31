@@ -2667,8 +2667,8 @@ msgstr "Некоторые данные не соответствуют свое
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Некоторые цифровые подписи не удалось проверить, поэтому программа не может подтвердить подлинность данных."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Это техническая проверка, выполненная этой программой, а не официальная или юридическая проверка. Отзыв сертификатов не проверяется."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Это техническая проверка, выполненная этой программой, а не официальная или юридическая проверка. Отзыв сертификатов проверяется только по списку, встроенному в эту версию программы, который может быть устаревшим."
 
 msgid "Technical detail: {detail}"
 msgstr "Технические сведения: {detail}"
@@ -2819,8 +2819,8 @@ msgid "Signatures verified"
 msgstr "Подписи проверены"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Техническая проверка, а не официальная; отзыв сертификатов не проверяется."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Техническая проверка, а не официальная; отзыв сертификатов проверяется только по списку, встроенному в эту версию."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Регл. 561/2006 + 165/2014"
@@ -3397,3 +3397,15 @@ msgstr "Не зарегистрировано"
 
 msgid "Weekly average, 4 months"
 msgstr "Среднее за неделю, 4 мес."
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Сертификат в цепочке подписи значится в списке отозванных сертификатов, встроенном в эту программу. Отозванный сертификат сам по себе не означает, что данные ложные, а программа не знает даты отзыва, поэтому не может сказать, был ли файл подписан до него или после."
+
+msgid "Revoked certificate"
+msgstr "Отозванный сертификат"
+
+msgid "  Revoked certificate"
+msgstr "  Отозванный сертификат"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Отозванные сертификаты (встроенный список)"

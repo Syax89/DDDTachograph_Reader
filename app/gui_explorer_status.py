@@ -46,6 +46,7 @@ from app.integrity_findings import (
     CATEGORY_UNCHECKED,
     KIND_INCOMPLETE,
     KIND_MISMATCH,
+    KIND_REVOKED,
     KIND_UNCHECKED,
     category_label,
     integrity_findings,
@@ -58,6 +59,7 @@ from app.integrity_findings import (
 _KIND_INCOMPLETE = KIND_INCOMPLETE
 _KIND_MISMATCH = KIND_MISMATCH
 _KIND_UNCHECKED = KIND_UNCHECKED
+_KIND_REVOKED = KIND_REVOKED
 
 
 def _integrity_message(header, kinds, bullets):
@@ -84,9 +86,18 @@ def _integrity_message(header, kinds, bullets):
     if _KIND_UNCHECKED in kinds:
         plain.append(_("Some digital signatures could not be checked, so this "
                        "reader cannot confirm that the data is authentic."))
+    if _KIND_REVOKED in kinds:
+        plain.append(_("A certificate in the signature chain is on the list of "
+                       "revoked certificates built into this program. A revoked "
+                       "certificate does not by itself mean that the data is "
+                       "false, and the program does not know the date of the "
+                       "revocation, so it cannot tell whether the file was "
+                       "signed before or after it."))
     parts = plain + [
         _("This is a technical check made by this program, not an official or "
-          "legal verification. Certificate revocation is not checked."),
+          "legal verification. Certificate revocation is checked only against "
+          "the list built into this version of the program, which may be out "
+          "of date."),
         _("Technical details:") + "\n" + "\n".join(bullets),
     ]
     return header + "\n\n".join(parts)

@@ -48,7 +48,11 @@ In scope:
 
 Out of scope:
 
-- Certificate revocation: the reader works offline and does not check it.
+- Certificate revocation beyond the built-in list: the reader works offline. It
+  carries a copy of the certificates the JRC publishes as revoked (read on the
+  date the file `certs/revoked_certificates.json` states, renewed at every
+  release) and looks nothing up; a certificate revoked after that date is not
+  known to it.
 - Legal interpretation of the results: the reader performs a technical check;
   it does not constitute an official verification and is not type-approved
   control software.

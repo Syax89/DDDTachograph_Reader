@@ -103,6 +103,7 @@ a = Analysis(
         'app.geo_export',
         'cryptography',
         'core.crypto.chain_rules',
+        'core.crypto.revocation',
         'core.crypto.signature',
         'core.crypto.vu_signature',
         'core.crypto.ef_signature',

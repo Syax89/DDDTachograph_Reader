@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "source": {
+    "name": "European Commission, Joint Research Centre (JRC), Digital Tachograph: public key certificates issued by the ERCA",
+    "pages": {
+      "G1": "https://dtc.jrc.ec.europa.eu/dtc_public_key_certificates_dt.php.html",
+      "G2": "https://dtc.jrc.ec.europa.eu/dtc_public_key_certificates_st.php.html"
+    },
+    "read_on": "2026-12-31",
+    "how": "Rows of the tables marked as revoked (class certificateRevoked). The reference is the Certificate Holder Reference (key identifier, 8 bytes) in the Certificate column; sha1 is the SHA-1(C) column, the SHA-1 of the whole certificate as the JRC publishes it (194 bytes for generation 1); the generation 2 page gives sha256 (SHA-2(C)) instead. reference_shared marks a reference that another certificate of the same page also carries: the hash then decides.",
+    "end_of_validity": "The date is the table's End of Validity column. It is not the date of revocation: the JRC pages do not give one.",
+    "policy": "ERCA Generation 2 Certificate Policy v1.0, sections 4.1.10 and 7.2: no CRL and no OCSP; the status is published on the JRC site and whoever relies on a certificate has to check it there."
+  },
+  "generations": {
+    "G1": [
+      {
+        "reference": "2E534C4F00FFFF02",
+        "sha1": "EB5A3F4F74D1CD41F08A2ADE5B8DB8DD9CE22154",
+        "country": "Slovenia",
+        "equipment": "TC.C",
+        "end_of_validity": "2015-04-11"
+      },
+      {
+        "reference": "264E4C2000FFFF01",
+        "sha1": "6B3E82FCAD178ADFE582EDCC44F74A9E78050134",
+        "country": "Netherlands",
+        "equipment": "TC.C",
+        "end_of_validity": "2011-12-17"
+      },
+      {
+        "reference": "264E4C2001FFFF01",
+        "sha1": "6B54E6A90F601CD4E4C14C912EEB3B88912D634A",
+        "country": "Netherlands",
+        "equipment": "TC.C",
+        "end_of_validity": "2011-12-17"
+      }
+    ],
+    "G2": []
+  }
+}

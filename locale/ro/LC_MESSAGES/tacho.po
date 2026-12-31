@@ -2667,8 +2667,8 @@ msgstr "Unele date nu corespund semnăturii lor digitale: este posibil să fi fo
 msgid "Some digital signatures could not be checked, so this reader cannot confirm that the data is authentic."
 msgstr "Unele semnături digitale nu au putut fi verificate, așa că acest program nu poate confirma că datele sunt autentice."
 
-msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is not checked."
-msgstr "Aceasta este o verificare tehnică făcută de acest program, nu o verificare oficială sau juridică. Revocarea certificatelor nu este verificată."
+msgid "This is a technical check made by this program, not an official or legal verification. Certificate revocation is checked only against the list built into this version of the program, which may be out of date."
+msgstr "Aceasta este o verificare tehnică făcută de acest program, nu o verificare oficială sau juridică. Revocarea certificatelor este verificată doar după lista încorporată în această versiune a programului, care poate fi depășită."
 
 msgid "Technical detail: {detail}"
 msgstr "Detaliu tehnic: {detail}"
@@ -2819,8 +2819,8 @@ msgid "Signatures verified"
 msgstr "Semnături verificate"
 
 
-msgid "Technical check, not an official verification; certificate revocation not checked."
-msgstr "Verificare tehnică, nu verificare oficială; revocarea certificatelor nu este verificată."
+msgid "Technical check, not an official verification; certificate revocation checked only against the list built into this version."
+msgstr "Verificare tehnică, nu verificare oficială; revocarea certificatelor este verificată doar după lista încorporată în această versiune."
 
 msgid "Reg. 561/2006 + 165/2014"
 msgstr "Reg. 561/2006 + 165/2014"
@@ -3397,3 +3397,15 @@ msgstr "Neînregistrat"
 
 msgid "Weekly average, 4 months"
 msgstr "Medie săptămânală, 4 luni"
+
+msgid "A certificate in the signature chain is on the list of revoked certificates built into this program. A revoked certificate does not by itself mean that the data is false, and the program does not know the date of the revocation, so it cannot tell whether the file was signed before or after it."
+msgstr "Un certificat din lanțul semnăturii se află pe lista certificatelor revocate încorporată în acest program. Un certificat revocat nu înseamnă în sine că datele sunt false, iar programul nu cunoaște data revocării, deci nu poate spune dacă fișierul a fost semnat înainte sau după."
+
+msgid "Revoked certificate"
+msgstr "Certificat revocat"
+
+msgid "  Revoked certificate"
+msgstr "  Certificat revocat"
+
+msgid "Revoked Certificates (built-in list)"
+msgstr "Certificate revocate (listă încorporată)"
