@@ -123,3 +123,29 @@ def test_the_window_names_the_unverified_relayed_card(identity):
     result = _parse(identity, _download(identity, _card(identity["erca_key"], tamper=True)))
     assert technical_reason(result) == \
         "a card image relayed through the vehicle unit is not verified"
+
+
+def test_an_unverified_relayed_card_does_not_hide_a_failed_vu_signature(identity):
+    from app.integrity_findings import technical_reason
+    result = _parse(identity, _download(identity, _card(identity["erca_key"], tamper=True)))
+    result["signature_verification"]["all_treps_valid"] = False
+    assert technical_reason(result) != \
+        "a card image relayed through the vehicle unit is not verified"
+
+
+def test_the_summary_says_the_relayed_card_is_not_verified(identity):
+    result = _parse(identity, _download(identity, _card(identity["erca_key"], tamper=True)))
+    sv = result["signature_verification"]
+    assert f"{sv['unsigned_bytes']} unsigned byte(s)" in sv["summary"]
+    assert "relayed through the VU is not verified" in sv["summary"]
+    ok = _parse(identity, _download(identity, _card(identity["erca_key"])))
+    assert "unsigned" not in ok["signature_verification"]["summary"]
+
+
+def test_the_summary_counts_unsigned_bytes_once(identity):
+    junk = bytes(range(1, 40))
+    data = _download(identity, _card(identity["erca_key"], tamper=True)) + junk
+    result = _parse(identity, data)
+    summary = result["signature_verification"]["summary"]
+    assert summary.count("unsigned byte(s) outside signed sections") == 1
+    assert f"{result['signature_verification']['unsigned_bytes']} unsigned byte(s)" in summary
