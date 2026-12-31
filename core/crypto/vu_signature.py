@@ -29,7 +29,7 @@ from core.crypto.chain_rules import (
     authority_problem, expected_roles, issuer_problem, judge_undated, role_problem, role_report)
 from core.utils.logger import get_logger
 from core.parser.vu_dispatcher import (
-    TREP_DOWNLOAD_INTERFACE, TREP_SECTIONS, iter_vu_sections)
+    TREP_CARD_DOWNLOAD, TREP_DOWNLOAD_INTERFACE, TREP_SECTIONS, iter_vu_sections)
 from core.utils.coverage import merge_intervals
 from core.utils.constants import (
     CVC_EFFECTIVE_DATE_TAG,
@@ -376,6 +376,13 @@ def _unsigned_gaps(data, sections):
             # signature covers it: it is a recognised transfer, not payload
             # riding along outside every section.
             end = start + 2 + len(sec["interface"])
+        card = sec.get("card_tlv")
+        if card and card.get("tlv_complete"):
+            # A relayed card image whose EF stream closes: its bytes belong to
+            # the card, which carries its own signatures and is verified as a
+            # card. An image that does not close stays uncovered: nobody
+            # verifies it.
+            end = max(end, int(card["offset"]) + int(card["bytes"]))
         for (*_, rec_end) in sec["records"]:
             if rec_end > end:
                 end = rec_end
@@ -410,7 +417,8 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
         "msca_to_vu": bool,          # VU cert signed by MSCA
         "root_anchored": bool,       # MSCA cert verified against an ERCA root key
          "treps": [{"trep", "section", "signature_valid", "reason"}],
-         "all_treps_valid": bool,
+         "all_treps_valid": bool,     # over the sections the VU signs (see below)
+         "card_regions": [{"offset", "bytes", "tlv_complete"}], # TREP 06, if any
          "unsigned_bytes": int,       # only when bytes sit outside every section
          "unsigned_ranges": [[s, e]], # byte ranges covered by no signature
          "certificate_temporal_validity": {"msca": ..., "vu": ...},
@@ -419,6 +427,15 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
                                       # certificates names one of the chain's
          "summary": str,
        }
+
+    A TREP 06 section (a card image relayed through the VU, DDP_049/DDP_050) is
+    not a VU-signed section: it has no SignatureRecordArray of the VU and its
+    EFs carry the card's own signatures. It is listed in ``treps`` with
+    ``signature_valid`` None and left out of ``all_treps_valid``; when its EF
+    stream closes (``tlv_complete``) its bytes are not counted as unsigned, and
+    the caller must then account for the card's own verdict (``app.engine``).
+    A download of nothing but card images has no VU signature to speak of:
+    ``all_treps_valid`` stays False.
 
     Certificate dates are reported at ``verification_time`` when supplied;
     they never alter the cryptographic chain-link or TREP signature results.
@@ -513,6 +530,23 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
         # present unsigned payload data as authenticated.
         all_valid = True
         for sec in sections:
+            if sec["trep"] == TREP_CARD_DOWNLOAD:
+                # DDP_049/DDP_050: the card's data is relayed, and it keeps the
+                # signatures of its own EFs (checked as a card, app.engine). It
+                # has no VU SignatureRecordArray, so it is neither a missing
+                # signature nor a signed one.
+                card = sec.get("card_tlv") or {}
+                report["treps"].append({
+                    "trep": f"0x{sec['trep']:02X}",
+                    "section": TREP_SECTIONS.get(sec["trep"], f"TREP 0x{sec['trep']:02X}"),
+                    "signature_valid": None,
+                    "reason": "card data forwarded in the VU transfer",
+                })
+                report.setdefault("card_regions", []).append({
+                    "offset": int(card.get("offset", 0)),
+                    "bytes": int(card.get("bytes", 0)),
+                    "tlv_complete": bool(card.get("tlv_complete"))})
+                continue
             if sec["trep"] == TREP_DOWNLOAD_INTERFACE:
                 # DDP_028a defines the download-interface transfer as the SID +
                 # TREP 00 + the two DownloadInterfaceVersion octets: it has no
@@ -588,7 +622,9 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
                 entry["reason"] = unchecked
             report["treps"].append(entry)
 
-        report["all_treps_valid"] = bool(report["treps"]) and all_valid
+        # Only the sections the VU signs count: a card region has no verdict here.
+        signable = [t for t in report["treps"] if t["signature_valid"] is not None]
+        report["all_treps_valid"] = bool(signable) and all_valid
 
         # Certificate dates never change the chain-link or TREP results above,
         # but a VU/MSCA certificate that was expired (or not yet valid) when
@@ -629,8 +665,8 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
             chain += " (" + "; ".join(report["chain_problems"]) + ")"
         report["summary"] = (
             f"MSCA→VU: {chain}; "
-            f"TREP signatures: {sum(t['signature_valid'] for t in report['treps'])}/"
-            f"{len(report['treps'])} valid; {anchor}"
+            f"TREP signatures: {sum(t['signature_valid'] is True for t in signable)}/"
+            f"{len(signable)} valid; {anchor}"
         )
         if unsigned:
             report["summary"] += (
