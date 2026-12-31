@@ -1,5 +1,6 @@
 """Main parser entry point for DDD tachograph files. Provides TachoParser with generation detection, deterministic parsing, and post-processing (dedup, signature validation)."""
 import os
+import re
 import json
 import mmap
 import warnings
@@ -914,6 +915,13 @@ class TachoParser:
             sv["unsigned_ranges"] = [list(r) for r in ranges]
             sv["unsigned_bytes"] = sum(end - start for start, end in ranges)
         sv["embedded_cards_unverified"] = partial + rejected
+        # The count the verifier already gave is replaced by the new total (a
+        # bare marker leaves no unsigned byte: there is then none to count).
+        summary = re.sub(r"; \d+ unsigned byte\(s\) outside signed sections", "",
+                         str(sv.get("summary") or ""))
+        if sv.get("unsigned_bytes"):
+            summary += f"; {sv['unsigned_bytes']} unsigned byte(s) outside signed sections"
+        sv["summary"] = summary + " (a card image relayed through the VU is not verified)"
         status = str(self.validation_status)
         if rejected:
             sv["embedded_cards_rejected"] = rejected
