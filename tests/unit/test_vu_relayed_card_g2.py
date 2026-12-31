@@ -20,7 +20,7 @@ from app.engine import TachoParser
 from core.crypto.signature import SignatureValidator
 from core.crypto.vu_signature import verify_vu_download
 from core.utils.report_format import (
-    VERDICT_PARTIAL, VERDICT_UNVERIFIED, VERDICT_VERIFIED, integrity_verdict)
+    VERDICT_UNVERIFIED, VERDICT_VERIFIED, integrity_verdict)
 from tests.unit import card_crypto as C
 from tests.unit import vu_crypto as V
 
@@ -90,15 +90,49 @@ def test_a_relayed_card_with_a_failed_ef_signature_is_not_verified(identity):
     # The VU's own signatures hold; the card's do not, and its bytes are not signed.
     assert sv["all_treps_valid"] is True and sv["msca_to_vu"] is True
     assert sv["embedded_cards_unverified"] and sv["unsigned_bytes"] > 0
-    assert result["metadata"]["integrity_check"].startswith("Partial (VU")
-    assert integrity_verdict(result) == VERDICT_PARTIAL
+    # A card whose own signatures fail is no better than before relayed cards
+    # were left out of the VU's own signatures: unverified, not partial.
+    assert sv["embedded_cards_rejected"]
+    assert result["metadata"]["integrity_check"].startswith("Unverified (VU")
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
 
 
 def test_a_relayed_card_under_another_root_is_not_verified(identity):
     stranger = ec.generate_private_key(ec.SECP256R1())
     result = _parse(identity, _download(identity, _card(stranger)))
     assert result["signature_verification"]["embedded_cards_unverified"]
-    assert integrity_verdict(result) == VERDICT_PARTIAL
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
+
+
+def test_a_bare_card_marker_with_nothing_behind_it_is_not_verified(identity):
+    """No unsigned byte is left, yet a card that was never there is not verified."""
+    result = _parse(identity, _download(identity, b""))
+    assert result["signature_verification"]["embedded_cards_rejected"]
+    assert result["metadata"]["integrity_check"].startswith("Unverified (VU")
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
+
+
+def test_two_valid_relayed_cards_read_verified(identity):
+    card = _card(identity["erca_key"])
+    result = _parse(identity, _download(identity, card + b"\x76\x06" + card))
+    assert len(result["metadata"]["embedded_card_verdicts"]) == 2
+    assert result["metadata"]["integrity_check"] == "Verified (VU Chain)"
+    assert integrity_verdict(result) == VERDICT_VERIFIED
+
+
+def test_one_damaged_relayed_card_among_two_is_not_verified(identity):
+    good = _card(identity["erca_key"])
+    bad = _card(identity["erca_key"], tamper=True)
+    result = _parse(identity, _download(identity, good + b"\x76\x06" + bad))
+    assert result["metadata"]["integrity_check"].startswith("Unverified (VU")
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
+
+
+def test_a_relayed_card_followed_by_stray_bytes_is_not_verified(identity):
+    card = _card(identity["erca_key"])
+    result = _parse(identity, _download(identity, card + b"\xff\xff\xff\xff"))
+    assert result["metadata"]["integrity_check"].startswith("Unverified (VU")
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
 
 
 def test_a_relayed_card_that_does_not_close_stays_among_the_unsigned_bytes(identity):
@@ -107,8 +141,7 @@ def test_a_relayed_card_that_does_not_close_stays_among_the_unsigned_bytes(ident
     assert report["card_regions"][0]["tlv_complete"] is False
     assert report["unsigned_bytes"] >= len(junk)
     result = _parse(identity, _download(identity, junk))
-    assert integrity_verdict(result) in (VERDICT_PARTIAL, VERDICT_UNVERIFIED)
-    assert integrity_verdict(result) != VERDICT_VERIFIED
+    assert integrity_verdict(result) == VERDICT_UNVERIFIED
 
 
 def test_the_verifier_alone_does_not_count_a_closed_card_as_unsigned(identity):
