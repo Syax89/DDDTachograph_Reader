@@ -37,6 +37,19 @@ def tlv(tag, value):
     return bytes(tag) + length + value
 
 
+def default_cha(chr_):
+    """The generation-2 CHA a test certificate of holder reference *chr_* states,
+    by the naming the tests use: a ROOT is the European root CA (13), an MSCA
+    or MSSCA a Member State CA (14), a CARD a driver card signing key (17), a VU
+    a vehicle unit signing key (19). ``None`` for any other reference."""
+    chr_ = bytes(chr_)
+    for marker, role in ((b"ROOT", 13), (b"MSCA", 14), (b"MSSCA", 14),
+                         (b"CARD", 17), (b"VU", 19)):
+        if marker in chr_:
+            return bytes.fromhex("FF534D524454") + bytes([role])
+    return None
+
+
 def cvc(private_key, signer_key, car, chr_, cha=None):
     """Build a real CVC (0x7F21) certificate signed by ``signer_key``.
 
@@ -126,8 +139,9 @@ def new_cvc_identity(msca_signer, *, root_chr=b"EUROOT01"):
     signer = msca_key if msca_signer is None else msca_signer
     msca_chr = b"MSSCA001"
     msca_car = msca_chr if msca_signer is None else root_chr
-    msca_cert = cvc(msca_key, signer, msca_car, msca_chr)
-    card_cert = cvc(card_key, msca_key, msca_chr, b"EUOCARD1")
+    # Every certificate states its role (CHA): the chain a real file has.
+    msca_cert = cvc(msca_key, signer, msca_car, msca_chr, G2_AID + b"\x0e")
+    card_cert = cvc(card_key, msca_key, msca_chr, b"EUOCARD1", G2_AID + b"\x11")
     return {
         "card_key": card_key,
         "msca_key": msca_key,
@@ -139,7 +153,7 @@ def new_cvc_identity(msca_signer, *, root_chr=b"EUROOT01"):
 def trusted_root_and_msca():
     """Real ERCA→MSCA→Card CVC chain rooted at a synthetic-but-genuine ERCA key."""
     erca_key = ec.generate_private_key(ec.SECP256R1())
-    erca_cert = cvc(erca_key, erca_key, b"EUROOT01", b"EUROOT01")
+    erca_cert = cvc(erca_key, erca_key, b"EUROOT01", b"EUROOT01", G2_AID + b"\x0d")
     identity = new_cvc_identity(erca_key)
     return erca_cert, identity
 

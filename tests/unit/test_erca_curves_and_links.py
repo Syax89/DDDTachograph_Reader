@@ -24,6 +24,7 @@ from core.crypto.signature import SignatureValidator
 from core.crypto.vu_signature import cvc_public_key, parse_cvc, verify_cvc_chain_link
 from core.decoders.cert import _CVC_CURVE_NAMES
 from core.utils.constants import EC_CURVE_OIDS
+from tests.unit.card_crypto import CPI, default_cha
 
 # OID DER bodies as the cryptography library encodes them (SubjectPublicKeyInfo).
 CURVES = {
@@ -55,10 +56,13 @@ def _cvc(subject_key, subject_curve, signer_key, signer_curve, car, chr_):
     oid = CURVES[subject_curve][2]
     point = subject_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
-    body = tlv(b"\x42", car) + tlv(b"\x5f\x20", chr_)
+    cha = default_cha(chr_)
+    # Table 4 order: CPI, CAR, CHA, PK, CHR, CEfD, CExD.
+    body = CPI + tlv(b"\x42", car) + (tlv(b"\x5f\x4c", cha) if cha else b"")
+    body += tlv(b"\x7f\x49", tlv(b"\x06", bytes.fromhex(oid)) + tlv(b"\x86", point))
+    body += tlv(b"\x5f\x20", chr_)
     body += tlv(b"\x5f\x25", (1600000000).to_bytes(4, "big"))
     body += tlv(b"\x5f\x24", (2000000000).to_bytes(4, "big"))
-    body += tlv(b"\x7f\x49", tlv(b"\x06", bytes.fromhex(oid)) + tlv(b"\x86", point))
     body_tlv = tlv(b"\x7f\x4e", body)
     _, hash_cls, _, size = CURVES[signer_curve]
     r, s = utils.decode_dss_signature(signer_key.sign(body_tlv, ec.ECDSA(hash_cls())))

@@ -23,3 +23,13 @@ ERCA link certificates (old root -> new root, CVC 0x7F21) can be placed here
 as .bin files next to the root they chain from. A link is trusted only when
 its signature verifies under a root already in this directory; its key is then
 registered under the new root's reference (CHR).
+
+A CVC (0x7F21) placed here is trusted as a root only if it is one: it has the
+card certificate profile (profile identifier 00, CAR, CHA, CHR, effective and
+expiry dates), its CHA states the European root CA (equipment type 13), a root
+is signed by its own key, and it is valid when the file being checked was
+signed (the date in the file, not today's). The ones that are not are left out
+and listed in the file's "trust_store_problems". The ERCA Gen2 root shipped in
+this directory meets this (and the 250 Member State CA certificates the JRC
+publishes all carry the profile elements). A raw EC point or a
+SubjectPublicKeyInfo has none of these fields and is used as before.

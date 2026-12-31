@@ -23,6 +23,23 @@ is the certificate the chain claims it is:
   Member State"). Generation 1 has no signing/MA split: a card states 1 to 5,
   a vehicle unit 6.
 
+**Profile (B2).** A generation-2 certificate is a card verifiable certificate
+of one profile (Annex IC Appendix 11, CSM_136 Table 4, CSM_137): the Certificate
+Profile Identifier ('5F29', value '00'), the issuer reference (CAR), the holder
+authorisation (CHA), the holder reference (CHR), the effective date (CEfD) and
+the expiry date (CExD) are all mandatory. The 250 generation-2 authority
+certificates the JRC publishes (read 2026-12-31) all carry every one of them.
+A certificate missing one, or with another profile identifier, is not a
+certificate of that profile: the chain is reported, not verified. (A CHA that
+is there but states no role is a different case, handled below.)
+
+**Roots (B4).** A generation-2 root or link certificate in the program's
+``certs/`` states the European root CA role (equipment type 13, CSM_139/140),
+a root is signed by its own key (CSM_54), and the certificate is valid at the
+time the download was signed (CSM_234). These apply to CVC roots only: a raw
+EC point or a SubjectPublicKeyInfo, which the README allows, has none of these
+fields.
+
 A CHA without the tachograph application ID states no role: real certificates
 always carry it (only an ERCA or an MSCA can issue one, and Appendix 11 makes
 the CHA mandatory), so such a certificate is reported, not rejected. A CHA that
@@ -118,6 +135,49 @@ def issuer_problem(child_car, parent_chr, label: str, issuer: str) -> Optional[s
         return None
     return (f"the {label} certificate names issuer {car.hex().upper()}, "
             f"not the {issuer} certificate it was verified with ({chr_.hex().upper()})")
+
+
+#: Equipment type of the European root CA (Appendix 1, 2.67).
+ERCA_ROLE = 13
+
+#: The mandatory body elements of a generation-2 certificate (Table 4), by the
+#: key ``core.crypto.vu_signature.parse_cvc`` gives them and their name.
+CVC_MANDATORY = (("car", "issuer reference (CAR)"), ("cha", "holder authorisation (CHA)"),
+                 ("chr", "holder reference (CHR)"), ("effective_date", "effective date"),
+                 ("expiration_date", "expiry date"))
+
+
+def cvc_profile_problems(cvc, label: str) -> list:
+    """What a parsed generation-2 certificate lacks of its profile (CSM_136/137).
+
+    Empty when the Certificate Profile Identifier is '00' and the issuer
+    reference, holder authorisation, holder reference and both dates are there.
+    """
+    cvc = cvc or {}
+    problems = []
+    cpi = cvc.get("cpi")
+    if not cpi:
+        problems.append(f"the {label} certificate has no profile identifier (CPI)")
+    elif _bytes(cpi) != b"\x00":
+        problems.append(f"the {label} certificate's profile identifier is "
+                        f"{_bytes(cpi).hex().upper()}, not 00")
+    for key, name in CVC_MANDATORY:
+        if not cvc.get(key):
+            problems.append(f"the {label} certificate has no {name}")
+    return problems
+
+
+def root_problems(cvc, label: str = "root") -> list:
+    """Why a generation-2 certificate of ``certs/`` cannot be a root or link:
+    its profile problems and, when it states a role, one that is not the
+    European root CA (a role it does not state is already a profile problem)."""
+    problems = cvc_profile_problems(cvc, label)
+    role = stated_role((cvc or {}).get("cha"), 2)
+    if (cvc or {}).get("cha") and role != ERCA_ROLE:
+        problems.append(f"the {label} certificate is for "
+                        + (_role_name(role) if role is not None else "no stated role")
+                        + ", not the European root CA")
+    return problems
 
 
 def role_report(cha, generation: int) -> str:

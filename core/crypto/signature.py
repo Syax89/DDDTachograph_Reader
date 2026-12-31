@@ -7,8 +7,9 @@ import datetime
 import logging
 import os
 
+from core.crypto import chain_rules
 from core.crypto.chain_rules import (
-    authority_problem, expected_roles, g1_clear_car_problem, g1_fields, issuer_problem,
+    authority_problem, cvc_profile_problems, expected_roles, g1_clear_car_problem, g1_fields, issuer_problem,
     judge_undated, role_problem, role_report)
 from core.crypto import revocation
 from core.utils.constants import looks_like_g2_certificate
@@ -64,6 +65,11 @@ class SignatureValidator:
         #: certificates names (core.crypto.revocation); a match never changes
         #: the chain's own result, the caller decides what it means.
         self.last_chain_revoked = []
+        #: Profile problems of the certificates of the last chain (B2): a
+        #: certificate missing a mandatory element is reported, not rejected.
+        self.last_chain_profile_problems = []
+        #: Roots of ``certs/`` that were not trusted, by CHR, and why (B4).
+        self.root_problems = {}
         # The program's own list, whatever folder of roots is trusted: a test
         # or an embedding that replaces the roots does not drop the revocations.
         self.revocation_list = revocation_list or revocation.default_list()
@@ -383,6 +389,7 @@ class SignatureValidator:
         self.last_chain_temporal_validity = {}
         self.last_chain_generation = None
         self.last_chain_problems = []
+        self.last_chain_profile_problems = []
         self.last_chain_roles = {}
         self._chain_holder = holder
         if not card_cert_raw or not msca_cert_raw:
@@ -410,6 +417,7 @@ class SignatureValidator:
                 card_cert_raw, msca_cert_raw, verification_time)
             if g1_result[0] is True:
                 self.last_chain_generation = "G1"
+                self.last_chain_profile_problems = []
                 return g1_result
             self.last_chain_generation = "G2"
             return result
@@ -463,8 +471,30 @@ class SignatureValidator:
                 self.logger.debug("Invalid raw ERCA PK material: %s", exc)
         return keys
 
-    def _register_cvc_roots(self, cvc_roots, result):
+    def _root_rejection(self, cvc, verification_time, label):
+        """Why a generation-2 CVC of ``certs/`` cannot be a root or link, or
+        ``None`` (B2/B4): a profile it does not have, a role other than the
+        European root CA, or validity that does not cover the time the file
+        was signed. Undated files only lose a root that has not started yet
+        (:func:`cvc_temporal_status`)."""
+        from core.crypto.vu_signature import cvc_temporal_status
+        problems = chain_rules.root_problems(cvc, label)
+        validity = cvc_temporal_status(cvc, verification_time)
+        if validity["status"] in ("expired", "not_yet_valid"):
+            problems.append(
+                f"the {label} certificate is "
+                + ("past its expiry date" if validity["status"] == "expired"
+                   else "not yet valid") + " at the time of the file")
+        return "; ".join(problems) or None
+
+    def _register_cvc_roots(self, cvc_roots, result, verification_time=None):
         """Register ERCA-2 CVC keys under the CHR they certify.
+
+        Only a certificate that is what a root is is registered (B2/B4): it
+        has the card certificate profile and states the European root CA role,
+        it is valid when the file was signed, and a root verifies under its
+        own key (a link certificate under a root already trusted). The
+        ones that are not are listed in ``self.root_problems`` by their CHR.
 
         A self-signed root (CAR == CHR) is registered under its own reference.
         A link certificate (e.g. ERCA (1) → ERCA (2), Annex 1C Appendix 11
@@ -478,15 +508,29 @@ class SignatureValidator:
         """
         from core.crypto.vu_signature import cvc_public_key, verify_cvc_chain_link
         pending = []
+
+        def _reject(cvc, reason):
+            key = cvc.get("chr") or cvc.get("car") or "?"
+            self.root_problems[key] = reason
+            self.logger.warning("Root certificate %s not trusted: %s", key, reason)
+
         for cvc in cvc_roots:
             car, chr_ = cvc.get("car", ""), cvc.get("chr", "")
             if not car:
+                continue
+            reason = self._root_rejection(cvc, verification_time,
+                                          "link" if chr_ != car else "root")
+            if reason:
+                _reject(cvc, reason)
                 continue
             if chr_ and chr_ != car:
                 pending.append(cvc)
                 continue
             pub, hash_algo = cvc_public_key(cvc)
             if pub is None:
+                continue
+            if not verify_cvc_chain_link(cvc, pub, hash_algo):
+                _reject(cvc, "the root certificate is not signed by its own key")
                 continue
             result[car] = (pub, hash_algo)
             self.logger.info("Registered G2 ERCA-2 CVC key (CAR=%s, curve=%s)",
@@ -514,9 +558,12 @@ class SignatureValidator:
                 "ERCA-2 link certificate %s→%s has no trusted issuer; ignored",
                 cvc["car"], cvc["chr"])
 
-    def _g2_erca_keys(self):
+    def _g2_erca_keys(self, verification_time=None):
         """Return a dict of CAR→(ECPublicKey, hash) for every G2 ERCA-2
         root key found in the loaded root material.
+
+        ``verification_time`` is when the file was signed: a CVC root or link
+        that is not valid then is left out (see :meth:`_register_cvc_roots`).
 
         Accepts:
           - An X.509 certificate (e.g. a DER/PEM CA certificate): its public
@@ -551,6 +598,7 @@ class SignatureValidator:
 
         result = {}
         cvc_roots = []
+        self.root_problems = {}
         for material in self.root_certificates.values():
             if isinstance(material, x509.Certificate):
                 # ``_load_root_certificates`` keeps a DER/PEM X.509 certificate
@@ -589,7 +637,7 @@ class SignatureValidator:
                     result[f"{car}:{curve.name}"] = (pub, _hash_for(curve.key_size))
                     self.logger.info("Registered G2 ERCA-2 raw key (synthetic CAR=%s, curve=%s)",
                                    car, curve.name)
-        self._register_cvc_roots(cvc_roots, result)
+        self._register_cvc_roots(cvc_roots, result, verification_time)
         return result
 
     def _g1_recover_key(self, cert_raw, parent_pubkey, parent_label=""):
@@ -815,6 +863,14 @@ class SignatureValidator:
             self.logger.warning("G2 CVC: could not extract public keys")
             return False, None
 
+        # The profile of the two certificates (B2): one that lacks a mandatory
+        # element is reported, the signature results stay what they are.
+        self.last_chain_profile_problems = (
+            cvc_profile_problems(msca_cvc, "MSCA") + cvc_profile_problems(card_cvc, "card"))
+        if self.last_chain_profile_problems:
+            self.logger.warning("G2 CVC certificate profile: %s",
+                                "; ".join(self.last_chain_profile_problems))
+
         # Issuer reference and role at each link (core.crypto.chain_rules):
         # checked before the signature, a valid signature does not make a
         # certificate of another role or issuer the one the chain claims.
@@ -845,7 +901,7 @@ class SignatureValidator:
         # the VU download verifier does: the key registered under the MSCA's
         # CAR decides; keys without a real CAR are tried only when no key
         # carries it (core.crypto.vu_signature.anchor_msca).
-        erca_keys = self._g2_erca_keys() or {}
+        erca_keys = self._g2_erca_keys(verification_time) or {}
         if not erca_keys:
             self.logger.warning("G2 CVC chain unanchored: no ERCA root key available")
             return "Partial — MSCA→Card verified (no ERCA root)", None
