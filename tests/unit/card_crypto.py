@@ -67,9 +67,10 @@ def cvc_pad(private_key, signer_key, car, chr_, pad=5):
     TLV, so the certificate is exactly 194 bytes (the generation-1 length).
 
     Deliberately off-profile: no CPI and not in Table 4 order. With the CPI
-    (4 bytes) the body would cross 127 bytes (long-form length, +1) and 194
-    would need a 1-byte filler, which no TLV can be; the tests that use it
-    (size gate, CardMA shapes) need the exact length, not the profile."""
+    (4 bytes) and no filler the certificate is 193 bytes; 194 would need a
+    1-byte filler, which no TLV can be (two bytes at least), and a non-minimal
+    length would break CSM_135. The tests that use it (size gate, CardMA
+    shapes) need the exact length, not the profile."""
     point = private_key.public_key().public_bytes(
         serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
     public_key = tlv(b"\x06", bytes.fromhex(P256_OID)) + tlv(b"\x86", point)
