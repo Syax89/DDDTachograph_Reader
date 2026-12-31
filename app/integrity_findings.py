@@ -104,8 +104,6 @@ def technical_reason(data):
         return "a certificate of the chain is on the list of revoked certificates"
 
     if meta.get("is_vu") is True:
-        if sv.get("embedded_cards_unverified"):
-            return "a card image relayed through the vehicle unit is not verified"
         sv_ok = sv.get("all_treps_valid") is True
         vu_chain_ok = sv.get("msca_to_vu") is True
         if integrity.startswith("Invalid Certificate Chain"):
@@ -114,6 +112,8 @@ def technical_reason(data):
             return "Verification error"
         if sv.get("certificate_dates_invalid"):
             return "a certificate was not valid when the download was signed"
+        if sv.get("forwarded_cards_unverified"):
+            return "a card relayed in the download was not verified"
         if sv_ok and meta.get("decoded_data_limit"):
             # The signatures check out over the raw bytes, but the data
             # shown stops where decoding stopped: never "verified" alone.

@@ -228,6 +228,10 @@ def _integrity_verdict(result):
             # the download cannot be placed before it: the signatures may
             # hold, but they do not authenticate the download.
             return VERDICT_UNVERIFIED
+        if sv.get("forwarded_cards_unverified"):
+            # A card image relayed in the transfer is signed by no VU key; its
+            # own EF signatures are the only proof, and they did not hold.
+            return VERDICT_UNVERIFIED
         if sv.get("all_treps_valid") and sv.get("msca_to_vu") and sv.get("root_anchored"):
             # Bytes outside every signed section are covered by no signature:
             # the download is authenticated only in part, however well every

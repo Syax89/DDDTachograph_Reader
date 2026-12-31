@@ -55,6 +55,10 @@ _CURVES = {
 _CERT_RECORD_TYPES = (0x04, 0x0F)
 _SIGNATURE_RECORD = 0x08
 
+#: ``reason`` of the TREP 06 entry: card data relayed in the VU transfer, which
+#: the VU does not sign (the card's own EF signatures do).
+FORWARDED_CARD_REASON = "card data forwarded in the VU transfer"
+
 # ``reason`` of a TREP entry whose signature could not be checked at all
 # (signature_valid stays False, so the download is never verified).
 VU_KEY_UNAVAILABLE = "VU public key not available"
@@ -376,13 +380,6 @@ def _unsigned_gaps(data, sections):
             # signature covers it: it is a recognised transfer, not payload
             # riding along outside every section.
             end = start + 2 + len(sec["interface"])
-        card = sec.get("card_tlv")
-        if card and card.get("tlv_complete"):
-            # A relayed card image whose EF stream closes: its bytes belong to
-            # the card, which carries its own signatures and is verified as a
-            # card. An image that does not close stays uncovered: nobody
-            # verifies it.
-            end = max(end, int(card["offset"]) + int(card["bytes"]))
         for (*_, rec_end) in sec["records"]:
             if rec_end > end:
                 end = rec_end
@@ -407,6 +404,50 @@ def _unsigned_gaps(data, sections):
     return [(s, e) for s, e in gaps if not _is_download_trailer(s, e)]
 
 
+def settle_forwarded_cards(report, cleared):
+    """Take the bytes of fully verified relayed cards out of the unsigned bytes.
+
+    ``verify_vu_download`` cannot tell whether a card image relayed in the
+    transfer (TREP 06) is sound: the card has its own EF signatures and chain,
+    checked later by the plain-card pipeline. The region's bytes therefore stay
+    in ``unsigned_ranges`` until that verdict is in. *cleared* lists the
+    ``[start, end]`` ranges of the regions whose card came out ``Verified`` with
+    every EF signature checked; they are removed here, and the report's
+    ``unsigned_bytes``, ``unsigned_ranges`` and ``summary`` follow. A region
+    that is not listed (damaged, partly unsigned, not parsed, or whose framing
+    did not close) keeps the download partial.
+
+    Returns True when the report no longer has unsigned bytes.
+    """
+    ranges = [tuple(r) for r in report.get("unsigned_ranges") or []]
+    if not ranges or not cleared:
+        return not ranges
+    allowed = {tuple(r) for r in report.get("forwarded_card_ranges") or []}
+    # An empty range clears nothing (and would split a range in two).
+    cut = [tuple(r) for r in cleared if tuple(r) in allowed and r[0] < r[1]]
+    left = []
+    for start, end in ranges:
+        pieces = [(start, end)]
+        for c_start, c_end in cut:
+            pieces = [(a, b) for p_start, p_end in pieces
+                      for a, b in ((p_start, min(p_end, c_start)),
+                                   (max(p_start, c_end), p_end)) if a < b]
+        left.extend(pieces)
+    summary = report.get("summary") or ""
+    old = f"; {report.get('unsigned_bytes', 0)} unsigned byte(s) outside signed sections"
+    summary = summary.replace(old, "")
+    if left:
+        report["unsigned_ranges"] = [[a, b] for a, b in left]
+        report["unsigned_bytes"] = sum(b - a for a, b in left)
+        summary += (f"; {report['unsigned_bytes']} unsigned byte(s) "
+                    "outside signed sections")
+    else:
+        report.pop("unsigned_ranges", None)
+        report.pop("unsigned_bytes", None)
+    report["summary"] = summary
+    return not left
+
+
 def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
                        revocation_list=None):
     """Verify the cryptographic integrity of a Gen2/Gen2.2 VU download.
@@ -417,8 +458,7 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
         "msca_to_vu": bool,          # VU cert signed by MSCA
         "root_anchored": bool,       # MSCA cert verified against an ERCA root key
          "treps": [{"trep", "section", "signature_valid", "reason"}],
-         "all_treps_valid": bool,     # over the sections the VU signs (see below)
-         "card_regions": [{"offset", "bytes", "tlv_complete"}], # TREP 06, if any
+         "all_treps_valid": bool,
          "unsigned_bytes": int,       # only when bytes sit outside every section
          "unsigned_ranges": [[s, e]], # byte ranges covered by no signature
          "certificate_temporal_validity": {"msca": ..., "vu": ...},
@@ -427,15 +467,6 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
                                       # certificates names one of the chain's
          "summary": str,
        }
-
-    A TREP 06 section (a card image relayed through the VU, DDP_049/DDP_050) is
-    not a VU-signed section: it has no SignatureRecordArray of the VU and its
-    EFs carry the card's own signatures. It is listed in ``treps`` with
-    ``signature_valid`` None and left out of ``all_treps_valid``; when its EF
-    stream closes (``tlv_complete``) its bytes are not counted as unsigned, and
-    the caller must then account for the card's own verdict (``app.engine``).
-    A download of nothing but card images has no VU signature to speak of:
-    ``all_treps_valid`` stays False.
 
     Certificate dates are reported at ``verification_time`` when supplied;
     they never alter the cryptographic chain-link or TREP signature results.
@@ -530,22 +561,23 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
         # present unsigned payload data as authenticated.
         all_valid = True
         for sec in sections:
-            if sec["trep"] == TREP_CARD_DOWNLOAD:
-                # DDP_049/DDP_050: the card's data is relayed, and it keeps the
-                # signatures of its own EFs (checked as a card, app.engine). It
-                # has no VU SignatureRecordArray, so it is neither a missing
-                # signature nor a signed one.
-                card = sec.get("card_tlv") or {}
+            if sec["trep"] == TREP_CARD_DOWNLOAD and sec.get("card_tlv"):
+                # A card image relayed in the transfer (DDP_049, DDP_050): the
+                # card carries its own EF signatures, so the region is neither
+                # a VU section payload nor a missing VU signature. Counting it
+                # as one made a valid download read "not all signatures
+                # checked". The generation-1 verifier treats it the same way.
+                # Its bytes stay unsigned here: only the card's own verdict
+                # can authenticate them (see ``settle_forwarded_cards``).
                 report["treps"].append({
                     "trep": f"0x{sec['trep']:02X}",
                     "section": TREP_SECTIONS.get(sec["trep"], f"TREP 0x{sec['trep']:02X}"),
                     "signature_valid": None,
-                    "reason": "card data forwarded in the VU transfer",
+                    "reason": FORWARDED_CARD_REASON,
                 })
-                report.setdefault("card_regions", []).append({
-                    "offset": int(card.get("offset", 0)),
-                    "bytes": int(card.get("bytes", 0)),
-                    "tlv_complete": bool(card.get("tlv_complete"))})
+                start = sec["card_tlv"]["offset"]
+                report.setdefault("forwarded_card_ranges", []).append(
+                    [start, min(start + int(sec["card_tlv"]["bytes"]), len(data))])
                 continue
             if sec["trep"] == TREP_DOWNLOAD_INTERFACE:
                 # DDP_028a defines the download-interface transfer as the SID +
@@ -622,7 +654,8 @@ def verify_vu_download(raw_data, erca_keys=None, verification_time=None,
                 entry["reason"] = unchecked
             report["treps"].append(entry)
 
-        # Only the sections the VU signs count: a card region has no verdict here.
+        # Only the sections a VU signs count: a download made of a relayed card
+        # alone has no VU signature to be valid.
         signable = [t for t in report["treps"] if t["signature_valid"] is not None]
         report["all_treps_valid"] = bool(signable) and all_valid
 

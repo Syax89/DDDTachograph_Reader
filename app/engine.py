@@ -290,7 +290,6 @@ class TachoParser:
             self._run_phase("g1_vu_signatures", self._verify_g1_vu_signatures)
             ef_phase_ok = self._run_phase("ef_signatures", self._verify_ef_signatures)
             self._run_phase("embedded_cards", self._decode_embedded_cards)
-            self._run_phase("embedded_cards_verdict", self._account_embedded_cards)
             # The certificate chain authenticates the card key, not the EF
             # payloads, so EF verification must be folded into the overall
             # verdict before it is published (an EF failure must not keep the
@@ -865,43 +864,55 @@ class TachoParser:
                     "trep": "0x06", "status": "card_ef_signature_invalid",
                     "detail": f"{failed} EF signature(s) failed in the embedded card",
                     "missing_bytes": 0, "trailing_bytes": 0})
+        self._settle_forwarded_cards(regions)
 
-    def _account_embedded_cards(self):
-        """A card image relayed in a generation-2 VU download counts as signed
-        only when the card itself verified.
+    def _settle_forwarded_cards(self, regions):
+        """Let a fully verified relayed card stop counting as unsigned bytes.
 
-        ``verify_vu_download`` leaves a closed TREP 06 region out of the bytes no
-        signature covers, because its EFs carry the card's own signatures
-        (DDP_049/DDP_050). That holds only if those signatures were checked and
-        hold: the region's card is parsed as a card (``_decode_embedded_cards``),
-        and one that did not parse, did not read "Verified" or has an EF
-        signature that failed puts its bytes back among the unsigned ones, so
-        the download reads partial, never verified, while its data sit in the
-        result. (A region that does not close was never left out.)
+        The VU signs none of the bytes of a card image relayed in the transfer
+        (TREP 06); the card's own EF signatures do. A relayed card whose plain-
+        card verdict is ``Verified`` (every EF signature checked, no byte outside
+        the signed EFs, chain anchored) therefore authenticates its region, and a
+        download whose every VU section verified then reads like any other
+        verified one.
+
+        Anything less never improves on what the download read before this
+        step: a relayed card that is only ``Partial`` leaves its bytes unsigned
+        and the download partial; one that is damaged, untrusted, not parsed or
+        whose framing did not close makes the download unverified.
         """
         sv = self.results.get("signature_verification") or {}
-        regions = [r for r in sv.get("card_regions") or [] if r.get("tlv_complete")]
-        if not regions:
+        if not self.is_vu or not sv.get("forwarded_card_ranges"):
             return
-        infos = {int(i.get("offset", 0)): i for i in
-                 (self.results.get("metadata") or {}).get("vu_card_download_sections") or []}
-        bad = []
-        for region in regions:
-            info = infos.get(int(region["offset"])) or {}
-            failed = int((info.get("ef_signatures") or {}).get("failed") or 0)
-            if not (info.get("plain_card_parse") == "ok" and not failed
-                    and str(info.get("integrity_check") or "").startswith("Verified")):
-                bad.append([int(region["offset"]),
-                            int(region["offset"]) + int(region["bytes"])])
-        if not bad:
-            return
-        from core.utils.coverage import merge_intervals
-        ranges = merge_intervals([tuple(r) for r in (sv.get("unsigned_ranges") or []) + bad])
-        sv["unsigned_ranges"] = [list(r) for r in ranges]
-        sv["unsigned_bytes"] = sum(end - start for start, end in ranges)
-        sv["embedded_cards_unverified"] = bad
-        if str(self.validation_status).startswith("Verified"):
-            self.validation_status = "Partial (VU — a relayed card image is not verified)"
+        cleared, unverified = [], []
+        known = {(int(i.get("offset", 0)), int(i.get("bytes", 0))) for i in regions}
+        for info in regions:
+            ef = info.get("ef_signatures") or {}
+            check = str(info.get("integrity_check") or "")
+            start = int(info.get("offset", 0))
+            if (info.get("tlv_complete") and info.get("plain_card_parse") == "ok"
+                    and check.startswith("Verified")
+                    and not ef.get("failed") and ef.get("total")
+                    and ef.get("verified") == ef.get("total")):
+                cleared.append([start, start + int(info.get("bytes", 0))])
+            elif not (info.get("tlv_complete") and info.get("plain_card_parse") == "ok"
+                      and check.startswith("Partial") and not ef.get("failed")):
+                unverified.append(f"0x{start:08X}")
+        # A relayed card region the walker did not report is not vouched for.
+        for start, end in sv["forwarded_card_ranges"]:
+            if (start, end - start) not in known:
+                unverified.append(f"0x{start:08X}")
+        from core.crypto.vu_signature import settle_forwarded_cards
+        settled = settle_forwarded_cards(sv, cleared)
+        status = str(self.validation_status)
+        if unverified:
+            sv["forwarded_cards_unverified"] = sorted(set(unverified))
+            if status.startswith(("Verified", "Partial")):
+                self.validation_status = (
+                    "Unverified (VU — a card relayed in the download is not verified)")
+        elif (settled and status.startswith("Partial (VU — unsigned bytes outside")
+              and sv.get("all_treps_valid") and sv.get("root_anchored")):
+            self.validation_status = "Verified (VU Chain)"
 
     def _parse_card_bytes(self, chunk):
         """Parse a card image held in memory through the plain card pipeline.
