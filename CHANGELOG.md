@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+**Working time: OUT double reading and night window (audit 31/12/2026: D1, N2)**
+- D1: driving recorded as out of scope (OUT) is now read both ways in the working-time section, as in Regulation (EC) No 561/2006: the favourable reading takes it as rest, the other as work. A result that appears only when OUT is counted as work (for example a break infringement) is now *To be checked*, never an infringement; results proven by the other work stand. The panel and the notes say so when OUT is present.
+- N2: work between 01:00 and 04:00 UTC (which includes the 03:00–04:00 local hour at UTC+0 to UTC+2) is now taken as possible night work for the 10-hour check, always *To be checked*, never an infringement. Notes, guides and the 34 languages updated (01:00–04:00 instead of 03:00–04:00); a 2 h shift at 02:00–03:00 UTC is no longer a silent no-result.
+
 **561 compensation (audit 31/12/2026: C1, N1)**
 - C1: after two consecutive reduced weekly rests (art. 8(6), third subparagraph; art. 8(6b), second subparagraph), the compensation must now precede the next weekly rest: a rest taken after it no longer makes the reductions up (attached to the next weekly rest as one block is still accepted).
 - N1: a closed rest of 24–44 h that shares its week with a regular weekly rest (in either order) and falls within the window of an earlier reduction is no longer treated as a reduced weekly rest of its own: it can make that earlier reduction up (art. 8(6b)-(7)). Without this, a compliant 24 h reduction + 45 h regular rest + 30 h compensation gave two infringements. The shortfall message no longer says "None is recorded in time" when a rest exists in the window but is too short.

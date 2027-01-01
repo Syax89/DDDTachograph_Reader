@@ -3283,8 +3283,8 @@ msgstr "{time} työtä ilman kirjattua taukoa."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} työtä työpäivässä ja {taken} taukoa (tarvitaan {needed})."
 
-msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
-msgstr "{time} työtä 24 tunnissa, johon sisältyy työtä klo 03:00–04:00 UTC, mikä voi olla yötyötä (kansallinen yö määräytyy paikallisen ajan mukaan)."
+msgid "{time} of work within 24 hours that include work between 01:00 and 04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} työtä 24 tunnissa, johon sisältyy työtä klo 01:00–04:00 UTC, mikä voi olla yötyötä (kansallinen yö määräytyy paikallisen ajan mukaan)."
 
 msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
 msgstr "{time} työtä viikossa (ehdoton raja 60 tuntia, sallittu vain, jos 4 kuukauden keskiarvo pysyy enintään 48 tunnissa)."
@@ -3316,8 +3316,8 @@ msgstr "Joiltakin jakson viikoilta ei ole tietoja."
 msgid "Over 10 h across 2 days ({count})"
 msgstr "Yli 10 h kahden päivän yli ({count})"
 
-msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Jaksot, joissa klo 03:00–04:00 UTC tehdyn työn (mahdollisesti yötyötä) yhteydessä työtä on yli 10 tuntia 24 tunnissa vain, kun kaksi työpäivää lasketaan yhteen: {count}. Direktiivi rajoittaa päivittäistä työaikaa kullakin 24 tunnin jaksolla, joten tämä tulkinta on epävarma: ne eivät ole tulosten joukossa."
+msgid "Periods over 10 hours of work in 24 with work between 01:00 and 04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Jaksot, joissa klo 01:00–04:00 UTC tehdyn työn (mahdollisesti yötyötä) yhteydessä työtä on yli 10 tuntia 24 tunnissa vain, kun kaksi työpäivää lasketaan yhteen: {count}. Direktiivi rajoittaa päivittäistä työaikaa kullakin 24 tunnin jaksolla, joten tämä tulkinta on epävarma: ne eivät ole tulosten joukossa."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Jaksot on lueteltu puussa tämän osion alla."
@@ -3343,8 +3343,8 @@ msgstr "Valmiusaika jaksolla, ei laskettu: {time}."
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Kirjaamaton aika työpäivien sisällä: {time}. Taukoja tai lepoa voi puuttua."
 
-msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Työpäivät, joissa työtä klo 21:00–07:00 UTC mutta ei klo 03:00–04:00, mahdollisesti yötyötä, ei arvioitu: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 01:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Työpäivät, joissa työtä klo 21:00–07:00 UTC mutta ei klo 01:00–04:00, mahdollisesti yötyötä, ei arvioitu: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Rikkomukset: {infringements} · Tarkistettava: {indeterminate}"
@@ -3399,3 +3399,9 @@ msgstr "  Peruutettu varmenne"
 
 msgid "Revoked Certificates (built-in list)"
 msgstr "Peruutetut varmenteet (sisäänrakennettu luettelo)"
+
+msgid "This result depends on driving recorded as out of scope (OUT) being counted as work; the card does not say whether that time was work or rest."
+msgstr "Tämä tulos riippuu siitä, että asetuksen soveltamisalan ulkopuolella (OUT) tallennettu ajo lasketaan työksi; kortista ei näy, oliko tuo aika työtä vai lepoa."
+
+msgid "Driving recorded as out of scope (OUT): {time}. It is counted as work only in the unfavourable reading; results that depend on it are To be checked."
+msgstr "Ajo asetuksen soveltamisalan ulkopuolella (OUT): {time}. Se lasketaan työksi vain epäedullisessa tulkinnassa; tulokset, jotka siitä riippuvat, ovat ”Tarkistettava”."

@@ -3287,8 +3287,8 @@ msgstr "{time} pracy bez zarejestrowanej przerwy."
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} pracy w dniu pracy i {taken} przerwy (wymagane {needed})."
 
-msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
-msgstr "{time} pracy w ciągu 24 godzin obejmujących pracę o 03:00-04:00 UTC, która może być pracą w nocy (porę nocną określa prawo krajowe według czasu lokalnego)."
+msgid "{time} of work within 24 hours that include work between 01:00 and 04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} pracy w ciągu 24 godzin obejmujących pracę o 01:00-04:00 UTC, która może być pracą w nocy (porę nocną określa prawo krajowe według czasu lokalnego)."
 
 msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
 msgstr "{time} pracy w tygodniu (bezwzględny limit 60 godzin, dozwolony tylko wtedy, gdy średnia z 4 miesięcy nie przekracza 48 godzin)."
@@ -3320,8 +3320,8 @@ msgstr "Dla niektórych tygodni okresu brak danych."
 msgid "Over 10 h across 2 days ({count})"
 msgstr "Ponad 10 h na przełomie 2 dni ({count})"
 
-msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Okresy, w których przy pracy o 03:00-04:00 UTC (możliwa praca w nocy) praca przekracza 10 godzin w ciągu 24 tylko po zliczeniu razem dwóch dni pracy: {count}. Dyrektywa ogranicza dobowy czas pracy w każdym okresie 24 godzin, więc ta wykładnia jest niepewna: nie ma ich wśród wyników."
+msgid "Periods over 10 hours of work in 24 with work between 01:00 and 04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Okresy, w których przy pracy o 01:00-04:00 UTC (możliwa praca w nocy) praca przekracza 10 godzin w ciągu 24 tylko po zliczeniu razem dwóch dni pracy: {count}. Dyrektywa ogranicza dobowy czas pracy w każdym okresie 24 godzin, więc ta wykładnia jest niepewna: nie ma ich wśród wyników."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Okresy są wymienione w drzewie pod tą sekcją."
@@ -3347,8 +3347,8 @@ msgstr "Dyspozycyjność w okresie, nieliczona: {time}."
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Czas niezarejestrowany w dniach pracy: {time}. Może brakować przerw lub odpoczynku."
 
-msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Dni z pracą między 21:00 a 07:00 UTC, ale nie między 03:00 a 04:00, możliwa praca w nocy, nieocenione: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 01:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Dni z pracą między 21:00 a 07:00 UTC, ale nie między 01:00 a 04:00, możliwa praca w nocy, nieocenione: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Naruszenia: {infringements} · Do sprawdzenia: {indeterminate}"
@@ -3403,3 +3403,9 @@ msgstr "  Unieważniony certyfikat"
 
 msgid "Revoked Certificates (built-in list)"
 msgstr "Unieważnione certyfikaty (lista wbudowana)"
+
+msgid "This result depends on driving recorded as out of scope (OUT) being counted as work; the card does not say whether that time was work or rest."
+msgstr "Ten wynik zależy od tego, czy jazda zarejestrowana jako poza zakresem (OUT) zostanie policzona jako praca; karta nie mówi, czy ten czas był pracą, czy odpoczynkiem."
+
+msgid "Driving recorded as out of scope (OUT): {time}. It is counted as work only in the unfavourable reading; results that depend on it are To be checked."
+msgstr "Jazda zarejestrowana jako poza zakresem (OUT): {time}. Jest liczona jako praca tylko w niekorzystnej wykładni; wyniki, które od tego zależą, mają status „Do sprawdzenia”."

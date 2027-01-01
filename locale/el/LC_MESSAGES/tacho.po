@@ -3283,8 +3283,8 @@ msgstr "{time} εργασίας χωρίς καταγεγραμμένο διάλ
 msgid "{work} of work in the working day with {taken} of break ({needed} needed)."
 msgstr "{work} εργασίας στην εργάσιμη ημέρα με {taken} διάλειμμα (απαιτούνται {needed})."
 
-msgid "{time} of work within 24 hours that include work at 03:00-04:00 UTC, which may be night work (the national night is set by the local clock)."
-msgstr "{time} εργασίας μέσα σε 24 ώρες που περιλαμβάνουν εργασία στις 03:00-04:00 UTC, η οποία μπορεί να είναι νυχτερινή εργασία (η εθνική νύχτα ορίζεται με την τοπική ώρα)."
+msgid "{time} of work within 24 hours that include work between 01:00 and 04:00 UTC, which may be night work (the national night is set by the local clock)."
+msgstr "{time} εργασίας μέσα σε 24 ώρες που περιλαμβάνουν εργασία στις 01:00-04:00 UTC, η οποία μπορεί να είναι νυχτερινή εργασία (η εθνική νύχτα ορίζεται με την τοπική ώρα)."
 
 msgid "{time} of work in the week (absolute limit 60 hours, allowed only if the 4-month average stays within 48 hours)."
 msgstr "{time} εργασίας στην εβδομάδα (απόλυτο όριο 60 ώρες, επιτρεπτό μόνο αν ο μέσος όρος 4 μηνών δεν υπερβαίνει τις 48 ώρες)."
@@ -3316,8 +3316,8 @@ msgstr "Για ορισμένες εβδομάδες της περιόδου δ�
 msgid "Over 10 h across 2 days ({count})"
 msgstr "10+ ώρ. μεταξύ 2 ημερών ({count})"
 
-msgid "Periods over 10 hours of work in 24 with work at 03:00-04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
-msgstr "Περίοδοι με πάνω από 10 ώρες εργασίας σε 24 με εργασία στις 03:00-04:00 UTC (πιθανή νυχτερινή εργασία) μόνο όταν δύο εργάσιμες ημέρες μετρώνται μαζί: {count}. Η οδηγία περιορίζει τον ημερήσιο χρόνο εργασίας σε κάθε περίοδο 24 ωρών, άρα αυτή η ανάγνωση είναι αβέβαιη: δεν περιλαμβάνονται στα αποτελέσματα."
+msgid "Periods over 10 hours of work in 24 with work between 01:00 and 04:00 UTC (possibly night work) only when two working days are counted together: {count}. The Directive limits daily working time in each 24-hour period, so this reading is uncertain: they are not among the results."
+msgstr "Περίοδοι με πάνω από 10 ώρες εργασίας σε 24 με εργασία στις 01:00-04:00 UTC (πιθανή νυχτερινή εργασία) μόνο όταν δύο εργάσιμες ημέρες μετρώνται μαζί: {count}. Η οδηγία περιορίζει τον ημερήσιο χρόνο εργασίας σε κάθε περίοδο 24 ωρών, άρα αυτή η ανάγνωση είναι αβέβαιη: δεν περιλαμβάνονται στα αποτελέσματα."
 
 msgid "The periods are listed under this section in the tree."
 msgstr "Οι περίοδοι αναγράφονται στο δέντρο κάτω από αυτή την ενότητα."
@@ -3343,8 +3343,8 @@ msgstr "Διαθεσιμότητα στην περίοδο, δεν μετρήθ�
 msgid "Unrecorded time inside working days: {time}. Breaks or rest may be missing."
 msgstr "Μη καταγεγραμμένος χρόνος μέσα στις εργάσιμες ημέρες: {time}. Μπορεί να λείπουν διαλείμματα ή ανάπαυση."
 
-msgid "Working days with work between 21:00 and 07:00 UTC but not between 03:00 and 04:00, possibly night work, not judged: {count}."
-msgstr "Ημέρες με εργασία μεταξύ 21:00 και 07:00 UTC αλλά όχι μεταξύ 03:00 και 04:00, πιθανή νυχτερινή εργασία, δεν κρίθηκαν: {count}."
+msgid "Working days with work between 21:00 and 07:00 UTC but not between 01:00 and 04:00, possibly night work, not judged: {count}."
+msgstr "Ημέρες με εργασία μεταξύ 21:00 και 07:00 UTC αλλά όχι μεταξύ 01:00 και 04:00, πιθανή νυχτερινή εργασία, δεν κρίθηκαν: {count}."
 
 msgid "Infringements: {infringements} · To be checked: {indeterminate}"
 msgstr "Παραβάσεις: {infringements} · Προς έλεγχο: {indeterminate}"
@@ -3399,3 +3399,9 @@ msgstr "  Ανακληθέν πιστοποιητικό"
 
 msgid "Revoked Certificates (built-in list)"
 msgstr "Ανακληθέντα πιστοποιητικά (ενσωματωμένος κατάλογος)"
+
+msgid "This result depends on driving recorded as out of scope (OUT) being counted as work; the card does not say whether that time was work or rest."
+msgstr "Αυτό το αποτέλεσμα εξαρτάται από το ότι η οδήγηση που καταγράφεται εκτός πεδίου εφαρμογής (OUT) λογίζεται ως εργασία· η κάρτα δεν αναφέρει αν αυτός ο χρόνος ήταν εργασία ή ανάπαυση."
+
+msgid "Driving recorded as out of scope (OUT): {time}. It is counted as work only in the unfavourable reading; results that depend on it are To be checked."
+msgstr "Οδήγηση που καταγράφεται εκτός πεδίου εφαρμογής (OUT): {time}. Λογίζεται ως εργασία μόνο στη δυσμενή ανάγνωση· τα αποτελέσματα που εξαρτώνται από αυτήν είναι «Προς έλεγχο»."

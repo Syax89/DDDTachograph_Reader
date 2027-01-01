@@ -7,7 +7,7 @@ from datetime import timedelta
 import pytest
 
 from core.analysis import working_time as wt
-from tests.unit.test_regulation_561 import MONDAY, make_days
+from tests.unit.test_regulation_561 import MONDAY, OUT_BEGIN, OUT_END, condition, make_days
 
 INF, CHECK = wt.STATUS_INFRINGEMENT, wt.STATUS_INDETERMINATE
 DAY = 1440
@@ -52,7 +52,7 @@ TEN_HOURS = [("WORK", 300), ("REST", 45), ("WORK", 300)]
 
 # ── The specification's cases ────────────────────────────────────────────────
 def test_t1_late_shift_is_only_possibly_night_work():
-    report = run(at("22:00"), ("WORK", 240))
+    report = run(at("21:00"), ("WORK", 240))
     assert report["findings"] == []
     assert report["totals"]["possible_night_work_days"] == 1
     assert report["totals"]["night_work_days"] == 0
@@ -85,7 +85,7 @@ def test_t5_night_work_over_ten_hours_is_to_be_checked():
     assert (night["measured"], night["limit"]) == (610, 600)
     assert night["reasons"] == ["night_derogation"]
     assert "derogate" in night["explanation"]
-    assert "work at 03:00-04:00 UTC, which may be night work" in night["explanation"]
+    assert "work between 01:00 and 04:00 UTC, which may be night work" in night["explanation"]
 
 
 def test_t6_two_parts_of_fifteen_minutes_add_up():
@@ -157,10 +157,11 @@ def test_t14_midnight_does_not_reset_the_work():
     assert results(report) == [(wt.RULE_BREAKS, INF), (wt.RULE_CONSECUTIVE, INF)]
 
 
-def test_t15_work_before_three_is_only_possibly_night_work():
+def test_t15_work_inside_the_night_window_counts_as_night_work():
     report = run(at("02:30"), ("WORK", 30))
     assert report["findings"] == []
-    assert (report["totals"]["possible_night_work_days"], report["totals"]["night_work_days"]) == (1, 0)
+    assert (report["totals"]["possible_night_work_days"], report["totals"]["night_work_days"]) == (0, 1)
+    assert "possible_night" not in codes(report)
 
 
 @pytest.mark.parametrize("start, minutes, possible", [
@@ -190,8 +191,8 @@ def test_possible_night_from_sunday_into_monday_is_one_day():
 
 
 def test_the_possible_night_adds_no_result():
-    # Over 10 h of work that touches 21:00-03:00 only: a note, never a night result.
-    report = run(at("14:00"), ("WORK", 300), ("REST", 45), ("WORK", 320))
+    # Over 10 h of work that touches 21:00-00:05 only: a note, never a night result.
+    report = run(at("13:00"), ("WORK", 300), ("REST", 45), ("WORK", 320))
     assert report["totals"]["possible_night_work_days"] == 1
     assert [f for f in report["findings"] if f["rule"] == wt.RULE_NIGHT] == []
     assert report["night_across_days"] == []
@@ -249,6 +250,73 @@ def test_data_that_start_inside_the_day_leave_the_break_total_open():
 
 def test_a_rest_shorter_than_nine_hours_joins_the_days_and_counts_as_break():
     assert run(at("06:00"), ("WORK", 330), ("REST", 480), ("WORK", 330))["findings"] == []
+
+
+def test_n2_work_at_02_03_utc_is_night_work_to_be_checked():
+    # 03:00-04:00 local at UTC+1 (Italy, winter) is 02:00-03:00 UTC: an 11 h working day
+    # that includes it must produce the night result (To be checked), not nothing.
+    report = run(at("18:00"), *TEN_HOURS[:1], ("REST", 45), ("WORK", 120), ("WORK", 240), ("WORK", 30))
+    assert (wt.RULE_NIGHT, CHECK) in results(report)
+    assert report["totals"]["night_work_days"] == 1
+    assert all(f["status"] == CHECK for f in report["findings"] if f["rule"] == wt.RULE_NIGHT)
+
+
+def test_d1_out_driving_alone_never_gives_an_infringement():
+    # 01:00-08:00 recorded as out-of-scope driving (OUT): counted as work in the
+    # unfavourable reading (7 h without a break), as rest in the favourable one: the
+    # result is To be checked, never an infringement.
+    days = make_days([("REST", DAY), ("REST", 60), ("DRIVE", 420), ("REST", 45), ("DRIVE", 120)],
+                     start=MONDAY - timedelta(days=1))
+    conditions = [condition(60, OUT_BEGIN), condition(480, OUT_END)]
+    report = wt.analyse_days(days, conditions)
+    assert ("consecutive_work", CHECK) in results(report)
+    assert report["summary"]["infringements"] == 0
+    finding = next(f for f in report["findings"] if f["rule"] == wt.RULE_CONSECUTIVE)
+    assert "out_of_scope" in finding["reasons"]
+    assert report["totals"]["out_of_scope_min"] == 420
+    assert "out_of_scope" in codes(report)
+
+
+def test_d1_out_driving_plus_proven_work_still_stands_as_infringement():
+    # Two hours of OUT driving then seven hours of work without a break: the seven
+    # hours stand in both readings, so the infringement remains.
+    days = make_days([("REST", DAY), ("DRIVE", 120), ("WORK", 420), ("REST", 60)],
+                     start=MONDAY - timedelta(days=1))
+    conditions = [condition(0, OUT_BEGIN), condition(120, OUT_END)]
+    report = wt.analyse_days(days, conditions)
+    assert ("consecutive_work", INF) in results(report)
+    assert report["summary"]["infringements"] >= 1
+    assert report["totals"]["out_of_scope_min"] == 120
+    consecutive, = [f for f in report["findings"] if f["rule"] == wt.RULE_CONSECUTIVE]
+    assert (consecutive["start"], consecutive["measured"]) == ("2024-01-01T02:00Z", 420)
+    breaks, = [f for f in report["findings"] if f["rule"] == wt.RULE_BREAKS]
+    assert (breaks["start"], breaks["work_min"], breaks["limit"]) == ("2024-01-01T02:00Z", 420, 30)
+
+
+def test_d1_out_between_two_proven_stretches_keeps_both_separate():
+    days = make_days([("REST", DAY), ("WORK", 420), ("DRIVE", 540), ("WORK", 420), ("REST", DAY)],
+                     start=MONDAY - timedelta(days=1))
+    report = wt.analyse_days(days, [condition(420, OUT_BEGIN), condition(960, OUT_END)])
+    for rule in (wt.RULE_CONSECUTIVE, wt.RULE_BREAKS):
+        findings = [f for f in report["findings"] if f["rule"] == rule]
+        assert [(f["status"], f["start"], f["end"]) for f in findings] == [
+            (INF, "2024-01-01T00:00Z", "2024-01-01T07:00Z"),
+            (INF, "2024-01-01T16:00Z", "2024-01-01T23:00Z")]
+        if rule == wt.RULE_CONSECUTIVE:
+            assert [f["measured"] for f in findings] == [420, 420]
+        else:
+            assert [(f["work_min"], f["limit"]) for f in findings] == [(420, 30), (420, 30)]
+    night, = [f for f in report["findings"] if f["rule"] == wt.RULE_NIGHT]
+    assert night["status"] == CHECK and "out_of_scope" in night["reasons"]
+
+
+def test_d1_out_at_the_data_edge_cannot_make_a_doubtful_break_total_certain():
+    # Only the favourable reading closes the day at the start of the data.
+    days = make_days([("DRIVE", 540), ("WORK", 420), ("REST", DAY)])
+    report = wt.analyse_days(days, [condition(0, OUT_BEGIN), condition(540, OUT_END)])
+    breaks, = [f for f in report["findings"] if f["rule"] == wt.RULE_BREAKS]
+    assert breaks["status"] == CHECK and "out_of_scope" in breaks["reasons"]
+    assert breaks["work_min"] == 420
 
 
 # ── 10 hours: one working day is a result; two counted together are only noted ──
