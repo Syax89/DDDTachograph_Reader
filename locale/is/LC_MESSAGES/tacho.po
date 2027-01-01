@@ -2735,12 +2735,6 @@ msgstr "Tveir skertir vikulegir hvíldartímar í röð (alþjóðlegir vöruflu
 msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
 msgstr "Leyfðir þegar þeir hefjast utan bæði staðfesturíkis vinnuveitandans og búsetulands ökumannsins; kortið skráir ekki þær aðstæður. Fjögurra vikna skilyrðið (fjórir vikulegir hvíldartímar, þar af tveir reglulegir) er athugað."
 
-msgid "Compensation of reduced weekly rests."
-msgstr "Uppbót fyrir skerta vikulega hvíldartíma."
-
-msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Ekki er athugað hvort hver skerðing var bætt upp í einu lagi fyrir lok þriðju viku þar á eftir og tengd hvíldartíma sem er a.m.k. 9 klst."
-
 msgid "Where the rest is taken."
 msgstr "Hvar hvíldin er tekin."
 
@@ -2995,8 +2989,8 @@ msgstr "Í tilfallandi farþegaflutningum má skipta hléinu í tvö hlé, hvort
 msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
 msgstr "Í einni tilfallandi farþegaflutningaþjónustu sem varir a.m.k. 6 samfelld 24 klukkustunda tímabil má taka daglegan hvíldartíma innan 25 klukkustunda í stað 24, einu sinni (tvisvar í þjónustu sem varir a.m.k. 8 samfelld 24 klukkustunda tímabil), ef akstur þann dag er ekki meiri en 7 klst. (frá 22. maí 2024). Kortið skráir hvorki tegund þjónustunnar né lengd hennar."
 
-msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
-msgstr "Í alþjóðlegum vöruflutningum má taka tvo skerta vikulega hvíldartíma í röð ef þeir hefjast utan bæði staðfesturíkis vinnuveitandans og búsetulands ökumannsins; ekkert fjögurra vikna tímabil í skránni brýtur gegn fjögurra vikna skilyrðinu. Kortið skráir hvorki hvar hvíldirnar voru teknar né tegund flutninga og uppbót fyrir skerðingarnar er ekki athuguð."
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport; compensation is assessed separately."
+msgstr "Í alþjóðlegum vöruflutningum má taka tvo skerta vikulega hvíldartíma í röð ef þeir hefjast utan bæði staðfesturíkis vinnuveitandans og búsetulands ökumannsins; ekkert fjögurra vikna tímabil í skránni brýtur gegn fjögurra vikna skilyrðinu. Kortið skráir hvorki hvar hvíldirnar voru teknar né tegund flutninga; uppbót fyrir skerðingarnar er metin sérstaklega."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
 msgstr "Í einni tilfallandi farþegaflutningaþjónustu má fresta vikulegum hvíldartíma um allt að 12 samfelld 24 klukkustunda tímabil eftir reglulegan vikulegan hvíldartíma, með skilyrðum sem kortið skráir ekki."
@@ -3220,14 +3214,14 @@ msgstr "land við upphaf vinnudags"
 msgid "Card out, time not entered."
 msgstr "Kort fjarlægt, tími ekki færður inn."
 
-msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
-msgstr "Tímabil þar sem kortið var fjarlægt og engin handvirk færsla (34. gr. 3. mgr. reglugerðar (ESB) nr. 165/2014): {count}. Gögn af kortinu, ekki brot: þau eru ekki talin með niðurstöðunum. Kortið sýnir ekki hvað ökumaðurinn gerði; það er hvorki lesið sem hvíld né hlé."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did: the gap is not proof of rest or of a break, but the unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”."
+msgstr "Tímabil þar sem kortið var fjarlægt og engin handvirk færsla (34. gr. 3. mgr. reglugerðar (ESB) nr. 165/2014): {count}. Gögn af kortinu, ekki brot: þau eru ekki talin með niðurstöðunum. Kortið sýnir ekki hvað ökumaðurinn gerði: eyðan er ekki sönnun um hvíld né hlé, en óskráður tími er lesinn eins og hvert annað óskráð tímabil, svo hagstæður lestur tekur hana sem hvíld og getur breytt broti í „Þarf að athuga“."
 
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): kortið var fjarlægt í {total}, {entered} eru ekki þakin með handvirkri færslu."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
-msgstr "Þegar kortið var utan ökurita og handvirk færsla nær ekki yfir tímann, eða aðeins að hluta (34. gr. 3. mgr. reglugerðar (ESB) nr. 165/2014, frá 2. mars 2015), gæti færsla hafa verið áskilin. Forritið sýnir eyðuna aðeins sem athugasemd, aldrei sem brot og ekki meðal niðurstaðna, því kortið sýnir ekki hvað ökumaðurinn gerði. Það les hana hvorki sem hvíld né hlé og beitir engum vikmörkum. Kortið sýnir fjarlægingarnar, ekki heimildina fyrir þeim (34. gr. 1. mgr.); akstur án korts og gögn ökutækisbúnaðar eru ekki metin."
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. The gap is not proof of rest or of a break, and no tolerance is applied; its unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Þegar kortið var utan ökurita og handvirk færsla nær ekki yfir tímann, eða aðeins að hluta (34. gr. 3. mgr. reglugerðar (ESB) nr. 165/2014, frá 2. mars 2015), gæti færsla hafa verið áskilin. Forritið sýnir eyðuna aðeins sem athugasemd, aldrei sem brot og ekki meðal niðurstaðna, því kortið sýnir ekki hvað ökumaðurinn gerði. Eyðan er ekki sönnun um hvíld né hlé og engum vikmörkum er beitt; óskráður tími hennar er lesinn eins og hvert annað óskráð tímabil, svo hagstæður lestur tekur hana sem hvíld og getur breytt broti í „Þarf að athuga“. Kortið sýnir fjarlægingarnar, ekki heimildina fyrir þeim (34. gr. 1. mgr.); akstur án korts og gögn ökutækisbúnaðar eru ekki metin."
 
 msgid "Card out, no manual entry (art. 34(3)): {count}."
 msgstr "Kort tekið úr án handvirkrar færslu (34. gr. 3. mgr.): {count}."

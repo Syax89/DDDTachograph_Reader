@@ -252,11 +252,12 @@ class TestReport:
 
     def test_the_gap_is_listed_as_not_assessed_in_part(self):
         item = next(i for i in NOT_MODELLED if "Art. 34(3)" in i)
-        assert "not a finding" in item and "never read as rest or break" in item
+        assert "not a finding" in item and "not proof of rest or break" in item
         assert "The authorisation for a withdrawal" in item and "the withdrawal itself is" in item
         assert "authorised to make" not in item
 
 
 def test_the_note_never_reads_the_gap_as_rest():
     assert "not an infringement" in r561.CARD_GAP_NOTE
-    assert "never read as rest or as a break" in r561.CARD_GAP_NOTE
+    assert "not proof of rest or a break" in r561.CARD_GAP_NOTE
+    assert "read as rest in the favourable reading" in r561.CARD_GAP_NOTE

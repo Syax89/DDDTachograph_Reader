@@ -25,7 +25,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from core.crypto.signature import SignatureValidator
 from core.crypto.vu_signature import (
     anchor_msca, is_synthetic_car, parse_cvc, verify_vu_download)
-from tests.unit.card_crypto import cvc
+from tests.unit.card_crypto import cvc, default_cha
 from tests.unit.test_batch15_root_message import _raw_sig, _record
 from tests.unit.test_erca_curves_and_links import _cvc, _key as _curve_key
 
@@ -41,7 +41,7 @@ def _key():
 
 def _root(key, chr_):
     """A self-signed root CVC (CAR == CHR)."""
-    return cvc(key, key, chr_, chr_)
+    return cvc(key, key, chr_, chr_, default_cha(b"ROOT"))
 
 
 def _point(key):
@@ -57,7 +57,7 @@ def _spki_der(key):
 def _msca(root_key, car):
     """An MSCA key and certificate naming ``car``, signed by ``root_key``."""
     msca_key = _key()
-    return msca_key, cvc(msca_key, root_key, car, b"MSCA0001")
+    return msca_key, cvc(msca_key, root_key, car, b"MSCA0001", default_cha(b"MSCA"))
 
 
 def _trust_store(files):
@@ -71,7 +71,7 @@ def _trust_store(files):
 
 def _card_status(files, root_key, car):
     msca_key, msca = _msca(root_key, car)
-    card = cvc(_key(), msca_key, b"MSCA0001", b"CARD0001")
+    card = cvc(_key(), msca_key, b"MSCA0001", b"CARD0001", default_cha(b"CARD"))
     tmp, validator = _trust_store(files)
     with tmp:
         return validator._validate_g2_cvc_chain(card, msca)[0]
@@ -80,7 +80,7 @@ def _card_status(files, root_key, car):
 def _vu_report(files, root_key, car):
     msca_key, msca = _msca(root_key, car)
     vu_key = _key()
-    vu = cvc(vu_key, msca_key, b"MSCA0001", b"VU000001")
+    vu = cvc(vu_key, msca_key, b"MSCA0001", b"VU000001", default_cha(b"VU"))
     data_record = _record(0x02, b"DOWNLOAD-DATA-RECORD-0123456789")
     data = (b"\x76\x21" + _record(0x04, msca) + _record(0x0F, vu) + data_record
             + _record(0x08, _raw_sig(vu_key, data_record)))

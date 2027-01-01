@@ -2735,12 +2735,6 @@ msgstr "Två reducerade veckovilor i följd (internationella transporter av gods
 msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
 msgstr "Tillåtna när de inleds utanför både den medlemsstat där arbetsgivaren är etablerad och det land där förarens bostad ligger; kortet registrerar inte detta sammanhang. Villkoret om fyra veckor (fyra veckovilor, varav två normala) kontrolleras."
 
-msgid "Compensation of reduced weekly rests."
-msgstr "Kompensation för reducerade veckovilor."
-
-msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Om varje reducering har kompenserats sammanhängande före utgången av den tredje veckan därefter och tillsammans med en vila på minst 9 h kontrolleras inte."
-
 msgid "Where the rest is taken."
 msgstr "Var vilan tas."
 
@@ -2995,8 +2989,8 @@ msgstr "Vid tillfällig persontrafik får rasten delas upp i två raster på min
 msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
 msgstr "Vid en enstaka tillfällig persontrafik som omfattar minst 6 på varandra följande 24-timmarsperioder får dygnsvilan tas inom 25 timmar i stället för 24, en gång (två gånger vid trafik som omfattar minst 8 på varandra följande 24-timmarsperioder), om körtiden den dagen är högst 7 h (från och med den 22 maj 2024). Kortet registrerar inte typen av trafik eller dess längd."
 
-msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
-msgstr "Vid internationella godstransporter får två reducerade veckovilor i följd tas om de inleds utanför både den medlemsstat där arbetsgivaren är etablerad och det land där förarens bostad ligger; ingen fyraveckorsperiod i filen bryter mot villkoret om fyra veckor. Kortet registrerar inte var vilorna togs eller typen av transport, och kompensationen för reduceringarna kontrolleras inte."
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport; compensation is assessed separately."
+msgstr "Vid internationella godstransporter får två reducerade veckovilor i följd tas om de inleds utanför både den medlemsstat där arbetsgivaren är etablerad och det land där förarens bostad ligger; ingen fyraveckorsperiod i filen bryter mot villkoret om fyra veckor. Kortet registrerar inte var vilorna togs eller typen av transport; kompensationen för reduceringarna bedöms separat."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
 msgstr "Vid en enstaka tillfällig persontrafik får veckovilan skjutas upp i upp till 12 på varandra följande 24-timmarsperioder efter en normal veckovila, på villkor som kortet inte registrerar."
@@ -3220,14 +3214,14 @@ msgstr "land vid arbetsdagens början"
 msgid "Card out, time not entered."
 msgstr "Kort uttaget, tid inte inmatad."
 
-msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
-msgstr "Perioder med kortet uttaget och utan manuell inmatning (art. 34.3 i förordning (EU) nr 165/2014): {count}. Uppgift från kortet, inte en överträdelse: de räknas inte bland resultaten. Kortet visar inte vad föraren gjorde; det läses varken som vila eller som rast."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did: the gap is not proof of rest or of a break, but the unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”."
+msgstr "Perioder med kortet uttaget och utan manuell inmatning (art. 34.3 i förordning (EU) nr 165/2014): {count}. Uppgift från kortet, inte en överträdelse: de räknas inte bland resultaten. Kortet visar inte vad föraren gjorde: luckan utgör inte bevis för vila eller rast, men den oregistrerade tiden läses som vilken oregistrerad period som helst, så den gynnsamma tolkningen tar den som vila och kan förvandla en överträdelse till ”Ska kontrolleras”."
 
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): kortet var uttaget i {total}, {entered} täcks inte av en manuell inmatning."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
-msgstr "När kortet var utanför färdskrivaren och en manuell inmatning inte täcker tiden eller bara delvis (art. 34.3 i förordning (EU) nr 165/2014, från den 2 mars 2015), kan en inmatning ha varit påkrävd. Programmet visar luckan bara som en anmärkning, aldrig som en överträdelse och inte bland resultaten, eftersom kortet inte visar vad föraren gjorde. Den läses varken som vila eller som rast, och ingen tolerans tillämpas. Kortet visar uttagen, inte tillståndet för dem (art. 34.1); körning utan kort och data från fordonsenheten bedöms inte."
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. The gap is not proof of rest or of a break, and no tolerance is applied; its unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "När kortet var utanför färdskrivaren och en manuell inmatning inte täcker tiden eller bara delvis (art. 34.3 i förordning (EU) nr 165/2014, från den 2 mars 2015), kan en inmatning ha varit påkrävd. Programmet visar luckan bara som en anmärkning, aldrig som en överträdelse och inte bland resultaten, eftersom kortet inte visar vad föraren gjorde. Luckan utgör inte bevis för vila eller rast och ingen tolerans tillämpas; dess oregistrerade tid läses som vilken oregistrerad period som helst, så den gynnsamma tolkningen tar den som vila och kan förvandla en överträdelse till ”Ska kontrolleras”. Kortet visar uttagen, inte tillståndet för dem (art. 34.1); körning utan kort och data från fordonsenheten bedöms inte."
 
 msgid "Card out, no manual entry (art. 34(3)): {count}."
 msgstr "Kort uttaget utan manuell inmatning (art. 34.3): {count}."

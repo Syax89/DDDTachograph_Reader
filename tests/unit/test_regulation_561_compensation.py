@@ -149,18 +149,80 @@ class TestCompensation:
         (finding,) = _comp(_report([REDUCED_30, (10 * DAY, 45 * 60)]))
         assert finding["status"] == STATUS_INFRINGEMENT
 
+    def test_n1_a_compensation_rest_after_the_regular_rest_makes_up_an_earlier_reduction(self):
+        # Week 0: 24 h reduced (owes 21 h). Week 1: regular 45 h (Mon 8 Jan), then a 30 h
+        # rest (Thu 11 Jan): 9 h attached plus 21 h free, the compensation of the reduction.
+        rests = [(2 * DAY, 24 * 60), (7 * DAY, 45 * 60), (10 * DAY, 30 * 60),
+                 (14 * DAY, 45 * 60), (21 * DAY, 45 * 60), (28 * DAY, 45 * 60)]
+        for transport in (None, "goods"):
+            report = _report(rests, end=42 * DAY, transport=transport)
+            assert _comp(report) == []
+            assert _assessed(report) == 1
+        # Without the 30 h rest the reduction is an infringement; a 66 h rest covers it too.
+        without = [rests[0], rests[1], rests[3], rests[4], rests[5]]
+        (finding,) = _comp(_report(without, end=42 * DAY))
+        assert finding["start"] == "2024-01-03T00:00Z"
+        longer = [rests[0], rests[1], (10 * DAY, 66 * 60), (18 * DAY, 45 * 60),
+                  (25 * DAY, 45 * 60), (32 * DAY, 45 * 60)]
+        assert _comp(_report(longer, end=42 * DAY)) == []
+
+    def test_n1_compensation_can_precede_the_regular_rest_in_the_same_week(self):
+        rests = [(2 * DAY, 24 * 60), (7 * DAY, 30 * 60), (11 * DAY, 45 * 60)]
+        report = _report(rests, end=42 * DAY)
+        assert _comp(report) == []
+        assert _assessed(report) == 1
+
+    def test_c1_a_shorter_block_before_the_regular_rest_can_cover_both_reductions(self):
+        # The 30 h block has 21 h free for the two 9 h debts. The 45 h rest covers week 2.
+        rests = [(DAY + 360, 36 * 60), (8 * DAY + 360, 36 * 60),
+                 (14 * DAY, 30 * 60), (15 * DAY + 720, 45 * 60),
+                 (21 * DAY, 45 * 60), (28 * DAY, 45 * 60)]
+        report = _report(rests, end=42 * DAY, transport="goods")
+        assert _comp(report) == []
+        assert _assessed(report) == 2
+
+    def test_n1_the_message_says_when_a_rest_exists_but_is_too_short(self):
+        # 30 h reduced (owes 15 h); a 20 h rest in its window gives 11 h beyond 9 h: too little.
+        report = _report([REDUCED_30, (10 * DAY, 20 * 60)])
+        (finding,) = _comp(report)
+        assert finding["status"] == STATUS_INFRINGEMENT
+        assert "None is recorded in time." not in finding["explanation"]
+        assert "No rest recorded in time holds enough free hours." in finding["explanation"]
+
+    def test_c1_two_consecutive_reduced_rests_need_compensation_before_the_next_weekly_rest(self):
+        # Two consecutive reduced rests (36 h each, 9 h owed each): the next weekly rest
+        # (Mon 15 Jan) must be preceded by the compensation. Before it: compliant. After it
+        # (63 h on 18 Jan): too late.
+        base = [(1 * DAY, 36 * 60), (8 * DAY, 36 * 60)]
+        before = base + [(10 * DAY, 63 * 60), (14 * DAY, 45 * 60), (21 * DAY, 45 * 60), (28 * DAY, 45 * 60)]
+        after = base + [(14 * DAY, 45 * 60), (17 * DAY, 63 * 60), (21 * DAY, 45 * 60), (28 * DAY, 45 * 60)]
+        for transport in ("goods", None):
+            assert _comp(_report(before, end=42 * DAY, transport=transport)) == []
+            report = _report(after, end=42 * DAY, transport=transport)
+            assert statuses(report, RULE_REST_COMPENSATION) == [
+                STATUS_INDETERMINATE, STATUS_INDETERMINATE]
+            assert _comp(report, STATUS_INFRINGEMENT) == []
+
 
 class TestCompensationMatching:
+    def test_n1_week_covered_by_a_later_extended_rest_needs_no_second_reduction(self):
+        # The 24 h rest can cover the first debt. The same week also holds a 66 h rest.
+        for extra in ([], [(17 * DAY, 20 * 60)]):
+            report = _report([(2 * DAY, 36 * 60), (9 * DAY, 24 * 60), (11 * DAY, 66 * 60)] + extra)
+            assert _comp(report) == []
+            assert _assessed(report) == 1
+
     def test_i_the_order_of_rests_does_not_decide_which_reduction_is_made_up(self):
         # A (36 h, owes 9 h) comes first; B (24 h, owes 21 h) is the second reduction.
+        # Keep X in week 2 so B is the only weekly rest of week 1.
         # X (66 h, gives 21 h) is the first rest A could take; Y (20 h, gives 11 h) fits
         # A only. Taking X for A leaves B short; the matching gives Y to A and X to B.
-        report = _report([(2 * DAY, 36 * 60), (9 * DAY, 24 * 60), (11 * DAY, 66 * 60), (17 * DAY, 20 * 60)])
+        report = _report([(2 * DAY, 36 * 60), (9 * DAY, 24 * 60), (14 * DAY, 66 * 60), (17 * DAY, 20 * 60)])
         assert _comp(report) == []
         assert _assessed(report) == 2
 
     def test_i_an_unmatched_reduction_is_still_reported_when_there_are_too_few_rests(self):
-        report = _report([(2 * DAY, 36 * 60), (9 * DAY, 24 * 60), (11 * DAY, 66 * 60)])
+        report = _report([(2 * DAY, 36 * 60), (9 * DAY, 24 * 60), (14 * DAY, 66 * 60)])
         (finding,) = _comp(report, STATUS_INFRINGEMENT)
         assert finding["start"] == "2024-01-10T00:00Z"
 

@@ -2735,12 +2735,6 @@ msgstr "Dy pushime javore të reduktuara radhazi (transport ndërkombëtar mallr
 msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
 msgstr "Lejohen kur fillojnë jashtë si Shtetit Anëtar ku është themeluar punëdhënësi, ashtu edhe vendit të banimit të drejtuesit; karta nuk e regjistron këtë kontekst. Kushti i katër javëve (katër pushime javore, dy prej tyre të rregullta) kontrollohet."
 
-msgid "Compensation of reduced weekly rests."
-msgstr "Kompensimi i pushimeve javore të reduktuara."
-
-msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Nuk kontrollohet nëse çdo reduktim është kompensuar në një bllok të vetëm deri në fund të javës së tretë pasuese dhe është bashkuar me një pushim prej të paktën 9 orësh."
-
 msgid "Where the rest is taken."
 msgstr "Ku bëhet pushimi."
 
@@ -2995,8 +2989,8 @@ msgstr "Në një shërbim të rastit për pasagjerë, pauza mund të ndahet në 
 msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
 msgstr "Në një shërbim të vetëm të rastit për pasagjerë prej të paktën 6 periudhash të njëpasnjëshme 24-orëshe, pushimi ditor mund të bëhet brenda 25 orëve në vend të 24, një herë (dy herë në një shërbim prej të paktën 8 periudhash të njëpasnjëshme 24-orëshe), kur drejtimi i asaj dite nuk i kalon 7 orë (nga 22 maji 2024). Karta nuk regjistron llojin e shërbimit as kohëzgjatjen e tij."
 
-msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
-msgstr "Në transportin ndërkombëtar të mallrave mund të bëhen dy pushime javore të reduktuara radhazi, nëse fillojnë jashtë si Shtetit Anëtar ku është themeluar punëdhënësi, ashtu edhe vendit të banimit të drejtuesit; asnjë periudhë katërjavore në skedar nuk e shkel kushtin e katër javëve. Karta nuk regjistron se ku janë bërë pushimet as llojin e transportit, dhe kompensimi i reduktimeve nuk kontrollohet."
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport; compensation is assessed separately."
+msgstr "Në transportin ndërkombëtar të mallrave mund të bëhen dy pushime javore të reduktuara radhazi, nëse fillojnë jashtë si Shtetit Anëtar ku është themeluar punëdhënësi, ashtu edhe vendit të banimit të drejtuesit; asnjë periudhë katërjavore në skedar nuk e shkel kushtin e katër javëve. Karta nuk regjistron se ku janë bërë pushimet as llojin e transportit; kompensimi i reduktimeve vlerësohet veçmas."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
 msgstr "Në një shërbim të vetëm të rastit për pasagjerë, pushimi javor mund të shtyhet deri në 12 periudha të njëpasnjëshme 24-orëshe pas një pushimi javor të rregullt, me kushte që karta nuk i regjistron."
@@ -3220,14 +3214,14 @@ msgstr "shteti në fillim të ditës së punës"
 msgid "Card out, time not entered."
 msgstr "Karta e hequr, koha nuk është regjistruar."
 
-msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
-msgstr "Periudha me kartën e hequr dhe pa regjistrim manual (neni 34, paragrafi 3, i Rregullores (BE) nr. 165/2014): {count}. Të dhëna të kartës, jo shkelje: nuk numërohen ndër rezultatet. Karta nuk tregon çfarë bëri shoferi; nuk lexohet as si pushim as si pauzë."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did: the gap is not proof of rest or of a break, but the unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”."
+msgstr "Periudha me kartën e hequr dhe pa regjistrim manual (neni 34, paragrafi 3, i Rregullores (BE) nr. 165/2014): {count}. Të dhëna të kartës, jo shkelje: nuk numërohen ndër rezultatet. Karta nuk tregon çfarë bëri shoferi: boshllëku nuk është provë pushimi apo pauze, por koha e tij e paregjistruar lexohet si çdo periudhë e paregjistruar, kështu që leximi i favorshëm e konsideron pushim dhe mund ta kthejë një shkelje në «Për verifikim»."
 
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): karta ishte e hequr për {total}, {entered} nuk mbulohen nga një regjistrim manual."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
-msgstr "Kur karta ishte jashtë tahografit dhe një regjistrim manual nuk e mbulon atë kohë, ose e mbulon vetëm pjesërisht (neni 34, paragrafi 3, i Rregullores (BE) nr. 165/2014, nga 2 marsi 2015), mund të ketë qenë i detyrueshëm një regjistrim. Programi e shfaq boshllëkun vetëm si shënim, kurrë si shkelje dhe jo ndër rezultatet, sepse karta nuk tregon çfarë bëri shoferi. Nuk e lexon as si pushim as si pauzë dhe nuk zbaton asnjë tolerancë. Karta tregon heqjet, jo autorizimin për to (neni 34, paragrafi 1); drejtimi pa kartë dhe të dhënat e njësisë së automjetit nuk vlerësohen."
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. The gap is not proof of rest or of a break, and no tolerance is applied; its unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Kur karta ishte jashtë tahografit dhe një regjistrim manual nuk e mbulon atë kohë, ose e mbulon vetëm pjesërisht (neni 34, paragrafi 3, i Rregullores (BE) nr. 165/2014, nga 2 marsi 2015), mund të ketë qenë i detyrueshëm një regjistrim. Programi e shfaq boshllëkun vetëm si shënim, kurrë si shkelje dhe jo ndër rezultatet, sepse karta nuk tregon çfarë bëri shoferi. Boshllëku nuk është provë pushimi apo pauze dhe nuk zbatohet asnjë tolerancë; koha e tij e paregjistruar lexohet si çdo periudhë e paregjistruar, kështu që leximi i favorshëm e konsideron pushim dhe mund ta kthejë një shkelje në «Për verifikim». Karta tregon heqjet, jo autorizimin për to (neni 34, paragrafi 1); drejtimi pa kartë dhe të dhënat e njësisë së automjetit nuk vlerësohen."
 
 msgid "Card out, no manual entry (art. 34(3)): {count}."
 msgstr "Karta e hequr pa hyrje manuale (neni 34, par. 3): {count}."

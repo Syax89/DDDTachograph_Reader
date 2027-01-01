@@ -2735,12 +2735,6 @@ msgstr "To på hinanden følgende reducerede ugentlige hviletider (international
 msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
 msgstr "Tilladt, når de begynder uden for både arbejdsgiverens etableringsmedlemsstat og førerens bopælsland; kortet registrerer ikke denne sammenhæng. Betingelsen om fire uger (fire ugentlige hviletider, heraf to regulære) kontrolleres."
 
-msgid "Compensation of reduced weekly rests."
-msgstr "Kompensation for reducerede ugentlige hviletider."
-
-msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Om hver reduktion er kompenseret samlet inden udgangen af den tredje følgende uge og i forlængelse af en hviletid på mindst 9 t, kontrolleres ikke."
-
 msgid "Where the rest is taken."
 msgstr "Hvor hvilen afholdes."
 
@@ -2995,8 +2989,8 @@ msgstr "Ved lejlighedsvis kørsel med personer må pausen deles op i to pauser p
 msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
 msgstr "Ved én enkelt lejlighedsvis kørsel med personer på mindst 6 på hinanden følgende 24-timersperioder må den daglige hviletid afholdes inden for 25 timer i stedet for 24, én gang (to gange ved en kørsel på mindst 8 på hinanden følgende 24-timersperioder), når den pågældende dags køretid er højst 7 timer (fra den 22. maj 2024). Kortet registrerer ikke kørslens art eller varighed."
 
-msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
-msgstr "Ved international godstransport må der afholdes to reducerede ugentlige hviletider i træk, hvis de begynder uden for både arbejdsgiverens etableringsmedlemsstat og førerens bopælsland; ingen firugersperiode i filen overtræder betingelsen om fire uger. Kortet registrerer ikke, hvor hviletiderne blev afholdt, eller transportens art, og kompensationen for reduktionerne kontrolleres ikke."
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport; compensation is assessed separately."
+msgstr "Ved international godstransport må der afholdes to reducerede ugentlige hviletider i træk, hvis de begynder uden for både arbejdsgiverens etableringsmedlemsstat og førerens bopælsland; ingen firugersperiode i filen overtræder betingelsen om fire uger. Kortet registrerer ikke, hvor hviletiderne blev afholdt, eller transportens art; kompensationen for reduktionerne vurderes særskilt."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
 msgstr "Ved én enkelt lejlighedsvis kørsel med personer må den ugentlige hviletid udskydes i op til 12 på hinanden følgende 24-timersperioder efter en regulær ugentlig hviletid, på betingelser, som kortet ikke registrerer."
@@ -3220,14 +3214,14 @@ msgstr "land ved arbejdsdagens start"
 msgid "Card out, time not entered."
 msgstr "Kort fjernet, tid ikke indtastet."
 
-msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
-msgstr "Perioder med kortet fjernet og uden manuel indtastning (art. 34, stk. 3, forordning (EU) nr. 165/2014): {count}. Oplysning fra kortet, ikke en overtrædelse: de tælles ikke med blandt resultaterne. Kortet viser ikke, hvad føreren lavede; det læses hverken som hvile eller som pause."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did: the gap is not proof of rest or of a break, but the unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”."
+msgstr "Perioder med kortet fjernet og uden manuel indtastning (art. 34, stk. 3, forordning (EU) nr. 165/2014): {count}. Oplysning fra kortet, ikke en overtrædelse: de tælles ikke med blandt resultaterne. Kortet viser ikke, hvad føreren lavede: hullet er ikke bevis for hvile eller pause, men dets ikke-registrerede tid læses som enhver ikke-registreret periode, så den i den gunstige læsning regnes som hvile og kan gøre en overtrædelse til »Skal kontrolleres«."
 
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): kortet var fjernet i {total}, {entered} er ikke dækket af en manuel indtastning."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
-msgstr "Når kortet var ude af fartskriveren, og en manuel indtastning ikke dækker tiden eller kun delvist (art. 34, stk. 3, forordning (EU) nr. 165/2014, fra 2. marts 2015), kunne en indtastning have været påkrævet. Programmet viser hullet kun som en note, aldrig som en overtrædelse og ikke blandt resultaterne, fordi kortet ikke viser, hvad føreren lavede. Det læses hverken som hvile eller som pause, og der anvendes ingen tolerance. Kortet viser udtagningerne, ikke tilladelsen til dem (art. 34, stk. 1); kørsel uden kort og data fra køretøjsenheden vurderes ikke."
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. The gap is not proof of rest or of a break, and no tolerance is applied; its unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Når kortet var ude af fartskriveren, og en manuel indtastning ikke dækker tiden eller kun delvist (art. 34, stk. 3, forordning (EU) nr. 165/2014, fra 2. marts 2015), kunne en indtastning have været påkrævet. Programmet viser hullet kun som en note, aldrig som en overtrædelse og ikke blandt resultaterne, fordi kortet ikke viser, hvad føreren lavede. Hullet er ikke bevis for hvile eller pause, og der anvendes ingen tolerance; dets ikke-registrerede tid læses som enhver ikke-registreret periode, så den i den gunstige læsning regnes som hvile og kan gøre en overtrædelse til »Skal kontrolleres«. Kortet viser udtagningerne, ikke tilladelsen til dem (art. 34, stk. 1); kørsel uden kort og data fra køretøjsenheden vurderes ikke."
 
 msgid "Card out, no manual entry (art. 34(3)): {count}."
 msgstr "Kort taget ud uden manuel indtastning (art. 34, stk. 3): {count}."

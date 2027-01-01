@@ -2739,12 +2739,6 @@ msgstr "Два сокращённых еженедельных отдыха по
 msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
 msgstr "Допускаются, если они начинаются за пределами как государства-члена, в котором учреждён работодатель, так и страны проживания водителя; карта не записывает этот контекст. Условие четырёх недель (четыре еженедельных отдыха, два из них регулярные) проверяется."
 
-msgid "Compensation of reduced weekly rests."
-msgstr "Компенсация сокращённых еженедельных отдыхов."
-
-msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Не проверяется, было ли каждое сокращение компенсировано единым блоком до конца третьей последующей недели и присоединено к отдыху продолжительностью не менее 9 ч."
-
 msgid "Where the rest is taken."
 msgstr "Где проводится отдых."
 
@@ -2999,8 +2993,8 @@ msgstr "При нерегулярной пассажирской перевоз�
 msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
 msgstr "В рамках одной нерегулярной пассажирской перевозки продолжительностью не менее 6 последовательных 24-часовых периодов ежедневный отдых может быть использован в течение 25 часов вместо 24 один раз (два раза при перевозке продолжительностью не менее 8 последовательных 24-часовых периодов), если вождение в этот день составляет не более 7 часов (с 22 мая 2024 г.). Карта не записывает ни вид перевозки, ни её продолжительность."
 
-msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
-msgstr "В международных грузовых перевозках допускаются два сокращённых еженедельных отдыха подряд, если они начинаются за пределами как государства-члена, в котором учреждён работодатель, так и страны проживания водителя; ни один четырёхнедельный период в файле не нарушает условие четырёх недель. Карта не записывает ни где проводились отдыхи, ни вид перевозки, а компенсация сокращений не проверяется."
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport; compensation is assessed separately."
+msgstr "В международных грузовых перевозках допускаются два сокращённых еженедельных отдыха подряд, если они начинаются за пределами как государства-члена, в котором учреждён работодатель, так и страны проживания водителя; ни один четырёхнедельный период в файле не нарушает условие четырёх недель. Карта не записывает ни где проводились отдыхи, ни вид перевозки; компенсация сокращений оценивается отдельно."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
 msgstr "В рамках одной нерегулярной пассажирской перевозки еженедельный отдых может быть отложен на срок до 12 последовательных 24-часовых периодов после регулярного еженедельного отдыха при условиях, которые карта не записывает."
@@ -3224,14 +3218,14 @@ msgstr "страна в начале рабочего дня"
 msgid "Card out, time not entered."
 msgstr "Карта извлечена, время не внесено."
 
-msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
-msgstr "Периоды с извлечённой картой и без ручной записи (ст. 34, п. 3 Регламента (ЕС) № 165/2014): {count}. Данные карты, а не нарушение: они не входят в число результатов. Карта не показывает, что делал водитель; это не читается как отдых или перерыв."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did: the gap is not proof of rest or of a break, but the unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”."
+msgstr "Периоды с извлечённой картой и без ручной записи (ст. 34, п. 3 Регламента (ЕС) № 165/2014): {count}. Данные карты, а не нарушение: они не входят в число результатов. Карта не показывает, что делал водитель: пропуск не является доказательством отдыха или перерыва, но его незаписанное время читается как любой незаписанный период, поэтому при благоприятном прочтении оно считается отдыхом и может превратить нарушение в «Требует проверки»."
 
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): карта была извлечена на {total}, {entered} не покрыты ручной записью."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
-msgstr "Если карта была вне тахографа, а ручная запись не покрывает это время или покрывает его лишь частично (ст. 34, п. 3 Регламента (ЕС) № 165/2014, с 2 марта 2015 г.), запись могла быть необходима. Программа показывает пропуск только как примечание, никогда как нарушение и не среди результатов, потому что карта не показывает, что делал водитель. Она не читает его как отдых или перерыв и не применяет никакого допуска. Карта показывает извлечения, но не разрешение на них (ст. 34, п. 1); вождение без карты и данные бортового устройства не оцениваются."
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. The gap is not proof of rest or of a break, and no tolerance is applied; its unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Если карта была вне тахографа, а ручная запись не покрывает это время или покрывает его лишь частично (ст. 34, п. 3 Регламента (ЕС) № 165/2014, с 2 марта 2015 г.), запись могла быть необходима. Программа показывает пропуск только как примечание, никогда как нарушение и не среди результатов, потому что карта не показывает, что делал водитель. Пропуск не является доказательством отдыха или перерыва, и не применяется никакой допуск; его незаписанное время читается как любой незаписанный период, поэтому при благоприятном прочтении оно считается отдыхом и может превратить нарушение в «Требует проверки». Карта показывает извлечения, но не разрешение на них (ст. 34, п. 1); вождение без карты и данные бортового устройства не оцениваются."
 
 msgid "Card out, no manual entry (art. 34(3)): {count}."
 msgstr "Карта извлечена без ручного ввода (ст. 34, п. 3): {count}."

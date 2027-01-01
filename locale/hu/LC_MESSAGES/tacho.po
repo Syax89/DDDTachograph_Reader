@@ -2735,12 +2735,6 @@ msgstr "Két egymást követő csökkentett heti pihenőidő (nemzetközi árufu
 msgid "Allowed when they start outside both the employer's Member State of establishment and the country of the driver's residence; the card does not record that context. The four-week condition (four weekly rests, two of them regular) is checked."
 msgstr "Akkor megengedettek, ha a munkáltató székhelye szerinti tagállamon és a járművezető lakóhelye szerinti országon kívül kezdődnek; a kártya ezt a körülményt nem rögzíti. A négyhetes feltétel (négy heti pihenőidő, ebből kettő rendszeres) ellenőrzésre kerül."
 
-msgid "Compensation of reduced weekly rests."
-msgstr "A csökkentett heti pihenőidők kompenzálása."
-
-msgid "Whether each reduction was made up en bloc by the end of the third following week, and attached to a rest of at least 9 h, is not checked."
-msgstr "Nincs ellenőrizve, hogy az egyes csökkentéseket egészben kompenzálták-e a harmadik következő hét végéig, és hogy azokat legalább 9 h időtartamú pihenőhöz kapcsolták-e."
-
 msgid "Where the rest is taken."
 msgstr "Hol tartják a pihenőt."
 
@@ -2995,8 +2989,8 @@ msgstr "Különjárati személyszállítás esetén a szünet két, egyenként l
 msgid "In a single occasional passenger service of at least 6 consecutive 24-hour periods the daily rest may be taken within 25 hours instead of 24, once (twice in a service of at least 8 consecutive 24-hour periods), when that day's driving is at most 7 h (from 22 May 2024). The card does not record the kind of service or its length."
 msgstr "Egynemű, legalább 6 egymást követő 24 órás időszakig tartó különjárati személyszállítás során a napi pihenőidő 24 helyett 25 órán belül is kivehető, egy alkalommal (legalább 8 egymást követő 24 órás időszakig tartó szolgáltatás esetén két alkalommal), ha az adott napi vezetés legfeljebb 7 h (2024. május 22-től). A kártya nem rögzíti a szolgáltatás jellegét és időtartamát."
 
-msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport, and the compensation of the reductions is not checked."
-msgstr "Nemzetközi árufuvarozásban két egymást követő csökkentett heti pihenőidő tartható, ha azok a munkáltató székhelye szerinti tagállamon és a járművezető lakóhelye szerinti országon kívül kezdődnek; a fájlban egyetlen négyhetes időszak sem sérti a négyhetes feltételt. A kártya nem rögzíti, hol tartották a pihenőket, sem a fuvarozás jellegét, és a csökkentések kompenzálása nincs ellenőrizve."
+msgid "In international goods transport two reduced weekly rests in a row may be taken if they start outside both the employer's Member State of establishment and the country of the driver's residence; no four-week window in the file fails the four-week condition. The card does not record where the rests were taken or the kind of transport; compensation is assessed separately."
+msgstr "Nemzetközi árufuvarozásban két egymást követő csökkentett heti pihenőidő tartható, ha azok a munkáltató székhelye szerinti tagállamon és a járművezető lakóhelye szerinti országon kívül kezdődnek; a fájlban egyetlen négyhetes időszak sem sérti a négyhetes feltételt. A kártya nem rögzíti, hol tartották a pihenőket, sem a fuvarozás jellegét; a csökkentések kompenzálását külön értékelik."
 
 msgid "In a single occasional passenger service the weekly rest may be postponed for up to 12 consecutive 24-hour periods after a regular weekly rest, under conditions the card does not record."
 msgstr "Egynemű különjárati személyszállítás során a heti pihenőidő egy rendszeres heti pihenőidőt követően legfeljebb 12 egymást követő 24 órás időszakkal elhalasztható, olyan feltételekkel, amelyeket a kártya nem rögzít."
@@ -3220,14 +3214,14 @@ msgstr "ország a munkanap elején"
 msgid "Card out, time not entered."
 msgstr "Kártya kivéve, az idő nincs bejegyezve."
 
-msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did; it is not read as rest or as a break."
-msgstr "A kártya kivételével járó, kézi bejegyzés nélküli időszakok (a 165/2014/EU rendelet 34. cikkének (3) bekezdése): {count}. A kártya adata, nem szabálysértés: nem számítanak bele az eredmények közé. A kártya nem mutatja, mit csinált a járművezető; ezt nem olvassa pihenőidőnek vagy szünetnek."
+msgid "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No 165/2014): {count}. Data of the card, not an infringement: they are not counted among the results. The card does not show what the driver did: the gap is not proof of rest or of a break, but the unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”."
+msgstr "A kártya kivételével járó, kézi bejegyzés nélküli időszakok (a 165/2014/EU rendelet 34. cikkének (3) bekezdése): {count}. A kártya adata, nem szabálysértés: nem számítanak bele az eredmények közé. A kártya nem mutatja, mit csinált a járművezető: a hiány nem bizonyíték pihenőidőre vagy szünetre, de a nem rögzített idő ugyanúgy olvasandó, mint bármely nem rögzített időszak, így a kedvező olvasat pihenőidőnek veszi, és egy szabálysértést „Ellenőrizendő” jelöléssé alakíthat."
 
 msgid "{start} → {end} (UTC): card out for {total}, {entered} not covered by a manual entry."
 msgstr "{start} → {end} (UTC): a kártya {total} ideig ki volt véve, ebből {entered} nincs kézi bejegyzéssel fedve."
 
-msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. It does not read the gap as rest or as a break, and applies no tolerance. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
-msgstr "Ha a kártya a menetíró készüléken kívül volt, és kézi bejegyzés nem fedi ezt az időt, vagy csak részben (a 165/2014/EU rendelet 34. cikkének (3) bekezdése, 2015. március 2-től), bejegyzés lehetett esedékes. A program a hiányt csak megjegyzésként mutatja, soha nem szabálysértésként és nem az eredmények között, mert a kártya nem mutatja, mit csinált a járművezető. Nem olvassa pihenőidőnek vagy szünetnek, és nem alkalmaz tűrést. A kártya a kivételeket mutatja, nem az engedélyüket (34. cikk (1) bekezdés); a kártya nélküli vezetést és a járműegység adatait nem értékeli."
+msgid "When the card was out of the tachograph and a manual entry covers none or only part of that time (art. 34(3) of Regulation (EU) No 165/2014, from 2 March 2015), an entry may have been due. The program shows the gap only as a note, never as an infringement and not among the results, because the card does not show what the driver did. The gap is not proof of rest or of a break, and no tolerance is applied; its unrecorded time is read like any unrecorded period, so the favourable reading takes it as rest and can turn an infringement into “To be checked”. The card shows the withdrawals but not the authorisation for them (art. 34(1)); driving without a card and vehicle-unit data are not assessed."
+msgstr "Ha a kártya a menetíró készüléken kívül volt, és kézi bejegyzés nem fedi ezt az időt, vagy csak részben (a 165/2014/EU rendelet 34. cikkének (3) bekezdése, 2015. március 2-től), bejegyzés lehetett esedékes. A program a hiányt csak megjegyzésként mutatja, soha nem szabálysértésként és nem az eredmények között, mert a kártya nem mutatja, mit csinált a járművezető. A hiány nem bizonyíték pihenőidőre vagy szünetre, és semmilyen tűrést nem alkalmazunk; a hiány nem rögzített ideje ugyanúgy olvasandó, mint bármely nem rögzített időszak, így a kedvező olvasat pihenőidőnek veszi, és egy szabálysértést „Ellenőrizendő” jelöléssé alakíthat. A kártya a kivételeket mutatja, nem az engedélyüket (34. cikk (1) bekezdés); a kártya nélküli vezetést és a járműegység adatait nem értékeli."
 
 msgid "Card out, no manual entry (art. 34(3)): {count}."
 msgstr "Kivett kártya kézi bejegyzés nélkül (34. cikk (3) bekezdés): {count}."
