@@ -1,4 +1,16 @@
-## [Unreleased]
+## [2.12.2] - 2027-01-01
+
+<!-- release-notes:start -->
+**Corrections to checks and texts**
+- Driving and rest times (Reg. 561/2006): the check of the compensation for reduced weekly rests is corrected. After two reduced weekly rests in a row the compensation must come before the next weekly rest; and a compliant sequence (a reduced rest, a regular rest, then the compensation) is no longer shown as two infringements. Texts that said compensation is not checked are corrected, in all languages.
+- Working time (Directive 2002/15/EC): driving recorded as "out of scope" is now read both ways. A result that appears only when it is counted as work is *To be checked*, never an infringement. Possible night work is now looked for between 01:00 and 04:00 UTC.
+- Signatures: a generation 2 certificate that lacks a mandatory element is no longer read as verified, and a certificate placed in the `certs` folder is trusted as a root only if it really is one. A vehicle-unit download that contains a relayed card image no longer reads *Not all signatures checked* for that reason alone.
+- Revoked certificates: the program now carries the list of certificates the JRC publishes as revoked (read on 2027-01-01: three of the first generation, none of the second). A file whose chain passes through one of them is shown as *Not all signatures checked*, not as false or corrupt. The program looks nothing up while running.
+
+These changes were checked with test files built for the purpose, not with new real downloads. Results are indicative and have no legal value. The new and corrected texts in the other languages are machine-assisted drafts.
+
+[Full changelog](https://github.com/Syax89/DDDTachograph_Reader/blob/v2.12.2/CHANGELOG.md).
+<!-- release-notes:end -->
 
 **Working time: OUT double reading and night window (audit 31/12/2026: D1, N2)**
 - D1: driving recorded as out of scope (OUT) is now read both ways in the working-time section, as in Regulation (EC) No 561/2006: the favourable reading takes it as rest, the other as work. A result that appears only when OUT is counted as work (for example a break infringement) is now *To be checked*, never an infringement; results proven by the other work stand. The panel and the notes say so when OUT is present.
@@ -17,7 +29,7 @@
 - A CVC placed in `certs/` is trusted as a root only if it states the European root CA role, is signed by its own key (a root) or by a root already trusted (a link), and is valid at the time the file was signed (the date in the file, never today's clock; a file without a date loses only a root that has not started yet). The roots left out are listed in `trust_store_problems`. A raw EC point, a SubjectPublicKeyInfo and the root shipped with the program work as before (`certs/README.txt`).
 
 **Certificate revocation**
-- The program now carries the list of certificates the JRC publishes as revoked (`certs/revoked_certificates.json`: three first-generation certificates, one Slovenian and two Dutch authority certificates, as read from the JRC site on 2026-12-31; none of the second generation). It looks nothing up while running, and the list is renewed at every release (`scripts/update_revoked_certificates.py`, checklist in `docs/developer/release-checklist.md`).
+- The program now carries the list of certificates the JRC publishes as revoked (`certs/revoked_certificates.json`: three first-generation certificates, one Slovenian and two Dutch authority certificates, as read from the JRC site on 2027-01-01; none of the second generation). It looks nothing up while running, and the list is renewed at every release (`scripts/update_revoked_certificates.py`, checklist in `docs/developer/release-checklist.md`).
 - A file whose signature chain passes through one of them is now shown as *Not all signatures checked* instead of verified, with the certificate named and the day the list was read: in the window (plain sentence, File Info row *Revoked certificate*, Security & Certificates), in the PDF, Excel and CSV reports, in `--summary` and in the JSON (`certificate_revoked`). It is **not** called a mismatch or corrupt: the JRC gives no date of revocation, so a revoked certificate does not by itself show the data to be false, and the program cannot tell whether the file was signed before or after the revocation. The result of each signature is unchanged.
 - The note «certificate revocation not checked» now says that revocation is checked only against the list built into this version (all 34 languages; the new sentences are machine-assisted drafts, native review welcome).
 
