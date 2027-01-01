@@ -1,5 +1,6 @@
 """Main parser entry point for DDD tachograph files. Provides TachoParser with generation detection, deterministic parsing, and post-processing (dedup, signature validation)."""
 import os
+import re
 import json
 import mmap
 import warnings
@@ -290,6 +291,7 @@ class TachoParser:
             self._run_phase("g1_vu_signatures", self._verify_g1_vu_signatures)
             ef_phase_ok = self._run_phase("ef_signatures", self._verify_ef_signatures)
             self._run_phase("embedded_cards", self._decode_embedded_cards)
+            self._run_phase("embedded_cards_verdict", self._account_embedded_cards)
             # The certificate chain authenticates the card key, not the EF
             # payloads, so EF verification must be folded into the overall
             # verdict before it is published (an EF failure must not keep the
@@ -713,7 +715,9 @@ class TachoParser:
             try:
                 from core.crypto.vu_signature import (
                     verify_vu_download, decode_vu_certificates)
-                erca_keys = self.validator._g2_erca_keys() or None
+                erca_keys = self.validator._g2_erca_keys(self._signature_timestamp()) or None
+                if getattr(self.validator, "root_problems", None):
+                    self.results["trust_store_problems"] = dict(self.validator.root_problems)
                 self.results["signature_verification"] = verify_vu_download(
                     self.raw_data, erca_keys=erca_keys,
                     verification_time=self._signature_timestamp(),
@@ -864,6 +868,68 @@ class TachoParser:
                     "trep": "0x06", "status": "card_ef_signature_invalid",
                     "detail": f"{failed} EF signature(s) failed in the embedded card",
                     "missing_bytes": 0, "trailing_bytes": 0})
+
+    def _account_embedded_cards(self):
+        """A card image relayed in a generation-2 VU download counts as signed
+        only when the card itself verified, and never lets the download read
+        better than the card does.
+
+        ``verify_vu_download`` leaves a closed TREP 06 region out of the bytes no
+        signature covers, because its EFs carry the card's own signatures
+        (DDP_049/DDP_050). That holds only if those signatures were checked and
+        hold: the region's card is parsed as a card (``_decode_embedded_cards``).
+
+        * A card that is only *Partial* (and has no failed EF) puts its bytes
+          back among the unsigned ones: the download reads partial.
+        * Any other region (a card that did not parse, did not close, has a
+          failed EF signature or is not verified in any way, and a bare
+          ``76 06`` with nothing behind it) makes the download unverified, as it
+          read before relayed cards were left out of the VU's own signatures.
+        """
+        sv = self.results.get("signature_verification") or {}
+        regions = sv.get("card_regions") or []
+        if not regions:
+            return
+        infos = {int(i.get("offset", 0)): i for i in
+                 (self.results.get("metadata") or {}).get("vu_card_download_sections") or []}
+        partial, rejected = [], []
+        for region in regions:
+            start = int(region["offset"])
+            span = [start, start + int(region["bytes"])]
+            info = infos.get(start) or {}
+            check = str(info.get("integrity_check") or "")
+            parsed = region.get("tlv_complete") and info.get("plain_card_parse") == "ok"
+            failed = int((info.get("ef_signatures") or {}).get("failed") or 0)
+            if parsed and not failed and check.startswith("Verified"):
+                continue
+            if parsed and not failed and check.startswith("Partial"):
+                partial.append(span)
+            else:
+                rejected.append(span)
+        if not partial and not rejected:
+            return
+        from core.utils.coverage import merge_intervals
+        ranges = merge_intervals([tuple(r) for r in (sv.get("unsigned_ranges") or [])
+                                  + [r for r in partial + rejected if r[0] < r[1]]])
+        if ranges:
+            sv["unsigned_ranges"] = [list(r) for r in ranges]
+            sv["unsigned_bytes"] = sum(end - start for start, end in ranges)
+        sv["embedded_cards_unverified"] = partial + rejected
+        # The count the verifier already gave is replaced by the new total (a
+        # bare marker leaves no unsigned byte: there is then none to count).
+        summary = re.sub(r"; \d+ unsigned byte\(s\) outside signed sections", "",
+                         str(sv.get("summary") or ""))
+        if sv.get("unsigned_bytes"):
+            summary += f"; {sv['unsigned_bytes']} unsigned byte(s) outside signed sections"
+        sv["summary"] = summary + " (a card image relayed through the VU is not verified)"
+        status = str(self.validation_status)
+        if rejected:
+            sv["embedded_cards_rejected"] = rejected
+            if status.startswith(("Verified", "Partial")):
+                self.validation_status = (
+                    "Unverified (VU — a relayed card image is not verified)")
+        elif status.startswith("Verified"):
+            self.validation_status = "Partial (VU — a relayed card image is not verified)"
 
     def _parse_card_bytes(self, chunk):
         """Parse a card image held in memory through the plain card pipeline.
@@ -1265,6 +1331,9 @@ class TachoParser:
         # Certificates of those chains that the built-in list of revoked
         # certificates names (core.crypto.revocation).
         chain_revoked = []
+        # Mandatory elements of the profile that a certificate of a chain
+        # lacks (core.crypto.chain_rules.cvc_profile_problems).
+        chain_profile = []
         if self.card_cert_raw and self.msca_cert_raw:
             # The last certificates seen in the file may be the G2 copies; a
             # file can also carry distinct G1 (194-byte) certificates whose
@@ -1284,6 +1353,7 @@ class TachoParser:
             chain_roles.update(getattr(self.validator, "last_chain_roles", None) or {})
             chain_problems.extend(getattr(self.validator, "last_chain_problems", None) or [])
             chain_revoked.extend(getattr(self.validator, "last_chain_revoked", None) or [])
+            chain_profile.extend(getattr(self.validator, "last_chain_profile_problems", None) or [])
 
             if self.card_cert_g1 and self.msca_cert_g1 and \
                     (self.card_cert_g1 != self.card_cert_raw
@@ -1303,6 +1373,7 @@ class TachoParser:
                     "G1 chain: " + problem for problem in
                     getattr(self.validator, "last_chain_problems", None) or [])
                 chain_revoked.extend(getattr(self.validator, "last_chain_revoked", None) or [])
+                chain_profile.extend(getattr(self.validator, "last_chain_profile_problems", None) or [])
                 # Keep the temporal status already reported by the G2 chain;
                 # the G1 path does not populate it.
                 for key, value in self.validator.last_chain_temporal_validity.items():
@@ -1331,6 +1402,7 @@ class TachoParser:
             chain_roles.update(getattr(self.validator, "last_chain_roles", None) or {})
             chain_problems.extend(getattr(self.validator, "last_chain_problems", None) or [])
             chain_revoked.extend(getattr(self.validator, "last_chain_revoked", None) or [])
+            chain_profile.extend(getattr(self.validator, "last_chain_profile_problems", None) or [])
 
         # A certificate of a chain is on the built-in list of revoked
         # certificates. The JRC gives no date of revocation, so the file cannot
@@ -1345,6 +1417,19 @@ class TachoParser:
                 revoked.append(match)
         if status is True and revoked:
             status = "Revoked certificate in chain"
+            chain_trust = {gen: False for gen in chain_trust}
+
+        # A certificate of a chain lacks an element its profile makes
+        # mandatory (CSM_136/137: profile identifier, CAR, CHA, CHR, dates).
+        # Real certificates carry them all, so the file is not shown wrong:
+        # its signatures stay as they are, but a certificate that is not of
+        # the profile cannot make the file "verified".
+        profile_problems = []
+        for problem in chain_profile:
+            if problem not in profile_problems:
+                profile_problems.append(problem)
+        if status is True and profile_problems:
+            status = "Certificate profile not met"
             chain_trust = {gen: False for gen in chain_trust}
 
         # Certificate dates are judged at the moment the download was signed
@@ -1376,6 +1461,11 @@ class TachoParser:
             self.results["certificate_chain_problems"] = chain_problems
         if revoked:
             self.results["certificate_revoked"] = revoked
+        if profile_problems:
+            self.results["certificate_profile_problems"] = profile_problems
+        if getattr(self.validator, "root_problems", None):
+            # Roots of certs/ left out while this file's chain was checked.
+            self.results["trust_store_problems"] = dict(self.validator.root_problems)
         # A generation-2 VU chain is checked by verify_vu_download, which
         # reports its roles and problems under signature_verification. Give
         # them the same top-level keys as a card chain, so one place says
@@ -1388,6 +1478,9 @@ class TachoParser:
                 self.results["certificate_chain_problems"] = list(sv["chain_problems"])
         if self.is_vu and sv.get("certificate_revoked"):
             self.results["certificate_revoked"] = list(sv["certificate_revoked"])
+        if self.is_vu and sv.get("certificate_profile_problems"):
+            self.results["certificate_profile_problems"] = list(
+                sv["certificate_profile_problems"])
 
         if status is True:
             self.validation_status = "Verified"
@@ -1409,6 +1502,10 @@ class TachoParser:
             self.validation_status = (
                 "Unverified (certificate on the list of revoked certificates: "
                 + "; ".join(revocation.describe(match) for match in revoked) + ")")
+            self.card_public_key = pubkey
+        elif status == "Certificate profile not met":
+            self.validation_status = (
+                "Unverified (certificate profile: " + "; ".join(profile_problems) + ")")
             self.card_public_key = pubkey
         elif status == "Expired at download time":
             self.validation_status = (
@@ -1448,6 +1545,12 @@ class TachoParser:
                         "Unverified (certificate on the list of revoked certificates: "
                         + "; ".join(revocation.describe(match)
                                     for match in sv["certificate_revoked"]) + ")")
+                elif sv.get("certificate_profile_problems"):
+                    # Signatures hold, but a certificate of the chain lacks an
+                    # element of its profile: see the card path above.
+                    self.validation_status = (
+                        "Unverified (certificate profile: "
+                        + "; ".join(sv["certificate_profile_problems"]) + ")")
                 elif sv.get("certificate_dates_invalid"):
                     # Signatures hold, but the VU/MSCA certificate was not
                     # valid when the download was signed.
@@ -1638,7 +1741,7 @@ class TachoParser:
             return out
         out.update({"car": cvc.get("car"), "chr": cvc.get("chr")})
         try:
-            issuer = self.validator._g2_erca_keys().get(cvc["car"])
+            issuer = self.validator._g2_erca_keys(self._signature_timestamp()).get(cvc["car"])
         except Exception:
             issuer = None
         if issuer is None:
@@ -1827,6 +1930,9 @@ class TachoParser:
         expired_roles = getattr(self, "_expired_certificate_roles", None) or []
         if expired_roles:
             report["certificate_dates_invalid"] = list(expired_roles)
+        if self.results.get("certificate_profile_problems"):
+            report["certificate_profile_problems"] = list(
+                self.results["certificate_profile_problems"])
         if self.results.get("certificate_revoked"):
             # A certificate of the chain is on the list of revoked
             # certificates: the verdict is "unverified", as for dates.
