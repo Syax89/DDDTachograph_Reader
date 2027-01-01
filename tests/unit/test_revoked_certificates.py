@@ -38,7 +38,7 @@ from core.utils.report_format import (
 from tests.unit import card_crypto as C
 from tests.unit import vu_crypto as V
 
-#: The three Gen1 certificates the JRC page marked as revoked on 2026-12-31.
+#: The three Gen1 certificates the JRC page marked as revoked on 2027-01-01.
 SLOVENIA = "2E534C4F00FFFF02"
 NETHERLANDS_0 = "264E4C2000FFFF01"
 NETHERLANDS_1 = "264E4C2001FFFF01"
@@ -48,10 +48,10 @@ NETHERLANDS_EXPIRED = "264E4C2002FFFF01"
 
 # ── the list shipped with the program ────────────────────────────────────────
 
-def test_the_shipped_list_names_what_the_jrc_page_marked_revoked_on_2026_12_31():
+def test_the_shipped_list_names_what_the_jrc_page_marked_revoked_on_2027_01_01():
     shipped = revocation.load()
     assert shipped.available
-    assert shipped.read_on == "2026-12-31"
+    assert shipped.read_on == "2027-01-01"
     assert {e["reference"] for e in shipped.entries["G1"]} == {
         SLOVENIA, NETHERLANDS_0, NETHERLANDS_1}
     # No generation-2 certificate was marked revoked that day.
@@ -98,7 +98,7 @@ def test_a_reference_is_matched_in_any_case_and_only_in_its_generation():
     hit = shipped.find("G1", references=[("MSCA certificate", bytes.fromhex(SLOVENIA))])
     assert [h["reference"] for h in hit] == [SLOVENIA]
     assert hit[0]["matched_by"] == "reference" and hit[0]["country"] == "Slovenia"
-    assert hit[0]["list_read_on"] == "2026-12-31"
+    assert hit[0]["list_read_on"] == "2027-01-01"
     assert shipped.find("G1", references=[("x", SLOVENIA.lower())])
     assert shipped.find("G2", references=[("x", bytes.fromhex(SLOVENIA))]) == []
     # The expired (not revoked) neighbour and nothing at all are not matched.
@@ -274,7 +274,7 @@ def test_a_card_under_a_revoked_certificate_keeps_its_signature_results(revoked_
     assert efv["untrusted_generations"] == ["G1"]
     [match] = revoked_card["certificate_revoked"]
     assert match["reference"] == NETHERLANDS_0 and match["country"] == "Netherlands"
-    assert match["list_read_on"] == "2026-12-31"
+    assert match["list_read_on"] == "2027-01-01"
     assert match["end_of_validity"] == "2011-12-17"
 
 
@@ -293,7 +293,7 @@ def test_the_window_says_so_in_its_own_words_and_never_says_altered(revoked_card
     assert KIND_REVOKED in kinds and "mismatch" not in kinds
     bullet = next(w for w in warnings if "Certificate revocation" in w)
     assert "Netherlands" in bullet and NETHERLANDS_0 in bullet
-    assert "read 2026-12-31" in bullet
+    assert "read 2027-01-01" in bullet
     assert "no date of revocation" in bullet and "not shown to be wrong" in bullet
     message = _integrity_message("", kinds, warnings)
     assert "is on the list of revoked certificates built into this program" in message
@@ -553,7 +553,7 @@ def test_the_cli_summary_names_the_revoked_certificate(revoked_card, clean_ident
     text = out.getvalue()
     assert "Integrity: Unverified (certificate on the list of revoked certificates:" in text
     line = next(row for row in text.splitlines() if row.startswith("Revoked certificate:"))
-    assert "Netherlands" in line and NETHERLANDS_0 in line and "read 2026-12-31" in line
+    assert "Netherlands" in line and NETHERLANDS_0 in line and "read 2027-01-01" in line
     clean = io.StringIO()
     print_summary(_parse_card(clean_identity), file=clean)
     assert "Revoked certificate" not in clean.getvalue()

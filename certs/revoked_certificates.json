@@ -6,7 +6,7 @@
       "G1": "https://dtc.jrc.ec.europa.eu/dtc_public_key_certificates_dt.php.html",
       "G2": "https://dtc.jrc.ec.europa.eu/dtc_public_key_certificates_st.php.html"
     },
-    "read_on": "2026-12-31",
+    "read_on": "2027-01-01",
     "how": "Rows of the tables marked as revoked (class certificateRevoked). The reference is the Certificate Holder Reference (key identifier, 8 bytes) in the Certificate column; sha1 is the SHA-1(C) column, the SHA-1 of the whole certificate as the JRC publishes it (194 bytes for generation 1); the generation 2 page gives sha256 (SHA-2(C)) instead. reference_shared marks a reference that another certificate of the same page also carries: the hash then decides.",
     "end_of_validity": "The date is the table's End of Validity column. It is not the date of revocation: the JRC pages do not give one.",
     "policy": "ERCA Generation 2 Certificate Policy v1.0, sections 4.1.10 and 7.2: no CRL and no OCSP; the status is published on the JRC site and whoever relies on a certificate has to check it there."
