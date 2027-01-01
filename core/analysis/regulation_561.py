@@ -183,10 +183,12 @@ Time away from the vehicle
 Art. 34(3) of the same Regulation is read by :mod:`core.analysis.card_gaps`: the
 card proves only a *gap*, the time between a withdrawal and the next insertion
 that no manual entry covers. That is a fact about the card, not a result: it is
-not a finding, is in no count of infringements or "to be checked" results and
-does not change the verdict. The report gives it apart, as ``card_gaps`` (see
-:func:`_card_gaps`): the number of such periods, and one ``{"kind": "gap", ...}``
-item for each. It is never read as rest or break.
+not a finding and is in no count of infringements or "to be checked" results.
+The report gives it apart, as ``card_gaps`` (see :func:`_card_gaps`): the number
+of such periods, and one ``{"kind": "gap", ...}`` item for each. The unrecorded
+time is read like any UNKNOWN period in the two readings: the favourable one
+takes it as rest, so the gap can turn an infringement into a result to be
+checked, never into an infringement.
 
 :data:`NOT_MODELLED` lists every provision left out.
 """
@@ -403,8 +405,11 @@ NOT_MODELLED = (
     "entered by hand: the card proves only a gap, the time between a withdrawal "
     "and the next insertion that no manual entry covers, and what the driver did "
     "in it is not on the card. Such a gap is given apart, as information "
-    "(``card_gaps``): it is not a finding, it is in no count and does not change "
-    "the verdict, and it is never read as rest or break; no tolerance is applied. "
+    "(``card_gaps``): it is not a finding and it is in no count. The card does not "
+    "show what the driver did: the gap is not proof of rest or break, but the "
+    "unrecorded time is read like any UNKNOWN period (the favourable reading takes "
+    "it as rest), so it can turn an infringement into a result to be checked, "
+    "never into an infringement; no tolerance is applied. "
     "The authorisation for a withdrawal (art. 34(1)) is not on the card; the "
     "withdrawal itself is. Only a gap whose withdrawal and next insertion are both "
     "on the card, and which does not reach into a stretch left out of the "
@@ -2837,8 +2842,9 @@ def _place_findings(timeline, downloads):
 CARD_GAP_NOTE = (
     "Periods with the card out and no manual entry (art. 34(3) of Regulation (EU) No "
     "165/2014): data of the card, not an infringement. They are not counted among the "
-    "results and do not change the verdict; the card does not show what the driver did, "
-    "which is never read as rest or as a break.")
+    "results; the card does not show what the driver did, so the gap is not proof of "
+    "rest or a break. Its unrecorded time is read as rest in the favourable reading, "
+    "so it can turn an infringement into To be checked.")
 
 
 def _card_gaps(timeline):

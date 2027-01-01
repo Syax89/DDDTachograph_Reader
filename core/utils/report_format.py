@@ -222,11 +222,20 @@ def _integrity_verdict(result):
             # download was signed: the signatures may hold, but the download is
             # not authenticated by a certificate valid at that moment.
             return VERDICT_UNVERIFIED
+        if sv.get("certificate_profile_problems"):
+            # A certificate in the chain lacks an element of its profile: the
+            # signatures may hold, but it is not a certificate of that profile.
+            return VERDICT_UNVERIFIED
         if sv.get("certificate_revoked"):
             # A certificate in the chain is on the list of revoked certificates
             # built into the program. The JRC gives no date of revocation, so
             # the download cannot be placed before it: the signatures may
             # hold, but they do not authenticate the download.
+            return VERDICT_UNVERIFIED
+        if sv.get("embedded_cards_rejected"):
+            # A card image relayed in the transfer is signed by no VU key; its
+            # own EF signatures are the only proof, and they did not hold (or the
+            # image did not close): never better than unverified.
             return VERDICT_UNVERIFIED
         if sv.get("all_treps_valid") and sv.get("msca_to_vu") and sv.get("root_anchored"):
             # Bytes outside every signed section are covered by no signature:
