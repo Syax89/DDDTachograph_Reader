@@ -526,19 +526,28 @@ def _overlaps(a, b):
 
 def _combine_readings(unfavourable, favourable):
     """Keep a result only if it stands in both readings; otherwise mark it To be checked."""
-    out = []
-    for finding in unfavourable:
-        if any(other["rule"] == finding["rule"] and _overlaps(finding, other) for other in favourable):
-            out.append(finding)
-            continue
+    def matches(finding, others):
+        return [other for other in others
+                if other["rule"] == finding["rule"] and _overlaps(finding, other)]
+
+    def uncertain(finding):
         reasons = sorted(set(finding["reasons"]) | {"out_of_scope"})
-        out.append({**finding, "status": STATUS_INDETERMINATE, "reasons": reasons,
-                    "explanation": f"{finding['explanation'].rstrip()} {REASONS['out_of_scope']}"})
+        return {**finding, "status": STATUS_INDETERMINATE, "reasons": reasons,
+                "explanation": f"{finding['explanation'].rstrip()} {REASONS['out_of_scope']}"}
+
+    # OUT can join two stretches or whole days. Keep each proven stretch with its
+    # own times and measurements, even if they overlap a single longer finding.
+    out = []
     for finding in favourable:
-        if not any(other["rule"] == finding["rule"] and _overlaps(finding, other) for other in unfavourable):
-            reasons = sorted(set(finding["reasons"]) | {"out_of_scope"})
-            out.append({**finding, "status": STATUS_INDETERMINATE, "reasons": reasons,
-                        "explanation": f"{finding['explanation'].rstrip()} {REASONS['out_of_scope']}"})
+        overlapping = matches(finding, unfavourable)
+        if overlapping and (finding["status"] != STATUS_INFRINGEMENT
+                            or any(other["status"] == STATUS_INFRINGEMENT for other in overlapping)):
+            out.append(finding)
+        else:
+            out.append(uncertain(finding))
+    for finding in unfavourable:
+        if not matches(finding, favourable):
+            out.append(uncertain(finding))
     order = list(RULES)
     out.sort(key=lambda f: (f["start"], order.index(f["rule"]), f["end"]))
     return out

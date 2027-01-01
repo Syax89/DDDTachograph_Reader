@@ -319,7 +319,9 @@ cannot make a false infringement; these are the program's inferences):
   here are in UTC and differ from local time by up to 3 hours.
 - **Out-of-scope (OUT) driving**: counted as work only in the unfavourable
   reading; a result that depends on it is **To be checked**, never an
-  infringement.
+  infringement. Confirmed findings use only proven work, even if OUT driving
+  joins two separate stretches in the other reading. The summary totals and
+  weekly table include OUT driving (the unfavourable reading).
 - **10 hours with night work**: a result is a working day whose own work is over
   10 hours within 24 hours that hold its own night work. Art. 7(1)
   ([CELEX:32002L0015](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0015))

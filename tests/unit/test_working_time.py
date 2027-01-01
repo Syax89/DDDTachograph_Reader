@@ -287,6 +287,36 @@ def test_d1_out_driving_plus_proven_work_still_stands_as_infringement():
     assert ("consecutive_work", INF) in results(report)
     assert report["summary"]["infringements"] >= 1
     assert report["totals"]["out_of_scope_min"] == 120
+    consecutive, = [f for f in report["findings"] if f["rule"] == wt.RULE_CONSECUTIVE]
+    assert (consecutive["start"], consecutive["measured"]) == ("2024-01-01T02:00Z", 420)
+    breaks, = [f for f in report["findings"] if f["rule"] == wt.RULE_BREAKS]
+    assert (breaks["start"], breaks["work_min"], breaks["limit"]) == ("2024-01-01T02:00Z", 420, 30)
+
+
+def test_d1_out_between_two_proven_stretches_keeps_both_separate():
+    days = make_days([("REST", DAY), ("WORK", 420), ("DRIVE", 540), ("WORK", 420), ("REST", DAY)],
+                     start=MONDAY - timedelta(days=1))
+    report = wt.analyse_days(days, [condition(420, OUT_BEGIN), condition(960, OUT_END)])
+    for rule in (wt.RULE_CONSECUTIVE, wt.RULE_BREAKS):
+        findings = [f for f in report["findings"] if f["rule"] == rule]
+        assert [(f["status"], f["start"], f["end"]) for f in findings] == [
+            (INF, "2024-01-01T00:00Z", "2024-01-01T07:00Z"),
+            (INF, "2024-01-01T16:00Z", "2024-01-01T23:00Z")]
+        if rule == wt.RULE_CONSECUTIVE:
+            assert [f["measured"] for f in findings] == [420, 420]
+        else:
+            assert [(f["work_min"], f["limit"]) for f in findings] == [(420, 30), (420, 30)]
+    night, = [f for f in report["findings"] if f["rule"] == wt.RULE_NIGHT]
+    assert night["status"] == CHECK and "out_of_scope" in night["reasons"]
+
+
+def test_d1_out_at_the_data_edge_cannot_make_a_doubtful_break_total_certain():
+    # Only the favourable reading closes the day at the start of the data.
+    days = make_days([("DRIVE", 540), ("WORK", 420), ("REST", DAY)])
+    report = wt.analyse_days(days, [condition(0, OUT_BEGIN), condition(540, OUT_END)])
+    breaks, = [f for f in report["findings"] if f["rule"] == wt.RULE_BREAKS]
+    assert breaks["status"] == CHECK and "out_of_scope" in breaks["reasons"]
+    assert breaks["work_min"] == 420
 
 
 # ── 10 hours: one working day is a result; two counted together are only noted ──
