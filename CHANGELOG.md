@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+**561 texts (audit 31/12/2026: C2, C3)**
+- The window no longer lists the compensation of reduced weekly rests among the points it does not assess, nor says that it is not checked: compensation is checked (Regulation (EC) No 561/2006, art. 8(6b)-(7)); the explanation of two reduced weekly rests in a row says that compensation is assessed separately (all 34 languages).
+- The card-out note and guides no longer say that the gap is never read as rest or as a break, or that it never changes the outcome: the gap itself is information and not a finding, but its unrecorded time is read like any unrecorded period (the favourable reading takes it as rest), so it can turn an infringement into To be checked, never into an infringement.
+
 **Certificate checks (generation 2)**
 - A card or vehicle-unit certificate that lacks an element the certificate profile makes mandatory (profile identifier `00`, issuer reference, holder authorisation, holder reference, effective and expiry dates; Annex 1C Appendix 11, CSM_136/137) is no longer read as verified: the file is shown as *Not all signatures checked*, with what is missing (`certificate_profile_problems`). It is not called a mismatch or corrupt, and the result of each signature is unchanged. The 250 authority certificates the JRC publishes all carry every element, so real files are not affected.
 - A CVC placed in `certs/` is trusted as a root only if it states the European root CA role, is signed by its own key (a root) or by a root already trusted (a link), and is valid at the time the file was signed (the date in the file, never today's clock; a file without a date loses only a root that has not started yet). The roots left out are listed in `trust_store_problems`. A raw EC point, a SubjectPublicKeyInfo and the root shipped with the program work as before (`certs/README.txt`).
