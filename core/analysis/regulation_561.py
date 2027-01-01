@@ -357,9 +357,9 @@ NOT_MODELLED = (
     "the regular weekly rest, and a closed rest under 45 h that makes a reduction "
     "up is no weekly rest of the two-week rule, so the same hours never count twice. "
     "One rest may make up several reductions, each with hours of its own. "
-    "A closed rest of 24-44 h that follows the regular weekly rest of its week "
-    "and falls within the window of an earlier reduction is read as a possible "
-    "compensation for that reduction, not as a reduced weekly rest of its own. "
+    "A closed rest of 24-44 h within the window of an earlier reduction may make "
+    "that reduction up if its week also contains a regular weekly rest, in either "
+    "order. In this case it does not create a new compensation obligation. "
     "The card does not say which rest a week counts, so the choice is read from the "
     "record alone.",
     "The derogations the card cannot prove or disprove (art. 8(6) two consecutive "
@@ -1864,21 +1864,18 @@ def _compensation_demands(runs, weeks, t0):
         chosen = (max(before, key=lambda run: run.start) if before
                   else min(items, key=lambda run: run.start))
         required.add(chosen.start)
-    # A closed rest of 24-44 h that follows the regular weekly rest of its week (45 h
-    # or more) and lies in the window of an earlier reduction is not a reduced weekly
-    # rest of its own: it may be the rest that makes the earlier reduction up.
-    regular_from: dict[int, int] = {}
-    for run in weekly:
-        if (not run.open_start and not run.open_end
-                and run.length >= _COMPENSATION_FULL_MIN * 60):
-            week = counted[run.start]
-            regular_from[week] = min(regular_from.get(week, run.start), run.start)
+    # A regular rest covers its week whether it comes before or after a shorter
+    # rest that may compensate an earlier reduction.
+    regular_weeks = {
+        counted[run.start] for run in weekly
+        if not run.open_start and not run.open_end and run.length >= _COMPENSATION_FULL_MIN * 60
+    }
     by_start = {run.start: run for run in weekly}
     kept: set[int] = set()
     for start in sorted(required):
         run = by_start[start]
         week = counted[start]
-        if week in regular_from and run.start > regular_from[week]:
+        if week in regular_weeks:
             covers = False
             for earlier in sorted(kept):
                 prev = by_start[earlier]

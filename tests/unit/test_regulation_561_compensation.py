@@ -166,6 +166,21 @@ class TestCompensation:
                   (25 * DAY, 45 * 60), (32 * DAY, 45 * 60)]
         assert _comp(_report(longer, end=42 * DAY)) == []
 
+    def test_n1_compensation_can_precede_the_regular_rest_in_the_same_week(self):
+        rests = [(2 * DAY, 24 * 60), (7 * DAY, 30 * 60), (11 * DAY, 45 * 60)]
+        report = _report(rests, end=42 * DAY)
+        assert _comp(report) == []
+        assert _assessed(report) == 1
+
+    def test_c1_a_shorter_block_before_the_regular_rest_can_cover_both_reductions(self):
+        # The 30 h block has 21 h free for the two 9 h debts. The 45 h rest covers week 2.
+        rests = [(DAY + 360, 36 * 60), (8 * DAY + 360, 36 * 60),
+                 (14 * DAY, 30 * 60), (15 * DAY + 720, 45 * 60),
+                 (21 * DAY, 45 * 60), (28 * DAY, 45 * 60)]
+        report = _report(rests, end=42 * DAY, transport="goods")
+        assert _comp(report) == []
+        assert _assessed(report) == 2
+
     def test_n1_the_message_says_when_a_rest_exists_but_is_too_short(self):
         # 30 h reduced (owes 15 h); a 20 h rest in its window gives 11 h beyond 9 h: too little.
         report = _report([REDUCED_30, (10 * DAY, 20 * 60)])
@@ -190,16 +205,24 @@ class TestCompensation:
 
 
 class TestCompensationMatching:
+    def test_n1_week_covered_by_a_later_extended_rest_needs_no_second_reduction(self):
+        # The 24 h rest can cover the first debt. The same week also holds a 66 h rest.
+        for extra in ([], [(17 * DAY, 20 * 60)]):
+            report = _report([(2 * DAY, 36 * 60), (9 * DAY, 24 * 60), (11 * DAY, 66 * 60)] + extra)
+            assert _comp(report) == []
+            assert _assessed(report) == 1
+
     def test_i_the_order_of_rests_does_not_decide_which_reduction_is_made_up(self):
         # A (36 h, owes 9 h) comes first; B (24 h, owes 21 h) is the second reduction.
+        # Keep X in week 2 so B is the only weekly rest of week 1.
         # X (66 h, gives 21 h) is the first rest A could take; Y (20 h, gives 11 h) fits
         # A only. Taking X for A leaves B short; the matching gives Y to A and X to B.
-        report = _report([(2 * DAY, 36 * 60), (9 * DAY, 24 * 60), (11 * DAY, 66 * 60), (17 * DAY, 20 * 60)])
+        report = _report([(2 * DAY, 36 * 60), (9 * DAY, 24 * 60), (14 * DAY, 66 * 60), (17 * DAY, 20 * 60)])
         assert _comp(report) == []
         assert _assessed(report) == 2
 
     def test_i_an_unmatched_reduction_is_still_reported_when_there_are_too_few_rests(self):
-        report = _report([(2 * DAY, 36 * 60), (9 * DAY, 24 * 60), (11 * DAY, 66 * 60)])
+        report = _report([(2 * DAY, 36 * 60), (9 * DAY, 24 * 60), (14 * DAY, 66 * 60)])
         (finding,) = _comp(report, STATUS_INFRINGEMENT)
         assert finding["start"] == "2024-01-10T00:00Z"
 
