@@ -359,6 +359,9 @@ NOT_MODELLED = (
     "the regular weekly rest, and a closed rest under 45 h that makes a reduction "
     "up is no weekly rest of the two-week rule, so the same hours never count twice. "
     "One rest may make up several reductions, each with hours of its own. "
+    "A closed rest of 24-44 h within the window of an earlier reduction may make "
+    "that reduction up if its week also contains a regular weekly rest, in either "
+    "order. In this case it does not create a new compensation obligation. "
     "The card does not say which rest a week counts, so the choice is read from the "
     "record alone.",
     "The derogations the card cannot prove or disprove (art. 8(6) two consecutive "
@@ -1866,7 +1869,31 @@ def _compensation_demands(runs, weeks, t0):
         chosen = (max(before, key=lambda run: run.start) if before
                   else min(items, key=lambda run: run.start))
         required.add(chosen.start)
-    return required
+    # A regular rest covers its week whether it comes before or after a shorter
+    # rest that may compensate an earlier reduction.
+    regular_weeks = {
+        counted[run.start] for run in weekly
+        if not run.open_start and not run.open_end and run.length >= _COMPENSATION_FULL_MIN * 60
+    }
+    by_start = {run.start: run for run in weekly}
+    kept: set[int] = set()
+    for start in sorted(required):
+        run = by_start[start]
+        week = counted[start]
+        if week in regular_weeks:
+            covers = False
+            for earlier in sorted(kept):
+                prev = by_start[earlier]
+                if run.start < prev.end:
+                    continue
+                last = min(len(weeks) - 1, weeks.locate(prev.end - 1))
+                if last >= 0 and run.end <= weeks.after(last, COMPENSATION_WEEKS + 1):
+                    covers = True
+                    break
+            if covers:
+                continue
+        kept.add(start)
+    return kept
 
 
 def _rest_compensation(runs, t0, t1, transport=None, zone=_UTC):
@@ -1906,10 +1933,35 @@ def _rest_compensation(runs, t0, t1, transport=None, zone=_UTC):
     def owed(i):
         return _COMPENSATION_FULL_MIN * 60 - runs[i].length
 
+    def pair_last_start(i):
+        """Start of the last rest of the consecutive required reduced pair holding run i."""
+        for step in (-1, 1):
+            j = i + step
+            while 0 <= j < len(runs) and not (runs[j].open_start or runs[j].open_end
+                                              or runs[j].length >= REDUCED_WEEKLY_REST_MIN * 60):
+                j += step
+            if (0 <= j < len(runs) and runs[j].start in required
+                    and _reduced_weekly(runs[j])):
+                return max(runs[i].start, runs[j].start)
+        return None
+
     def window(d):
         i, deadline, _ = demands[d]
+        limit = deadline
+        pair_last = None
+        if (transport != TRANSPORT_PASSENGER
+                and not _four_weeks_fail(weekly, weeks, t0, t1, weeks.locate(runs[i].start))):
+            pair_last = pair_last_start(i)
+        if pair_last is not None:
+            # Art. 8(6b), second subparagraph: after two consecutive reduced weekly rests
+            # the next weekly rest must be preceded by the compensation (attached to it, as
+            # one block, is also preceding it: its start is the next weekly rest's start).
+            next_weekly = next((w.start for w in weekly if w.start > pair_last), None)
+            if next_weekly is not None:
+                limit = min(limit, next_weekly)
         return [k for k in range(i + 1, len(runs))
-                if runs[k].start >= runs[i].end and runs[k].end <= deadline and k not in demand_idx]
+                if runs[k].start >= runs[i].end and runs[k].end <= deadline
+                and runs[k].start <= limit and k not in demand_idx]
 
     owed_by = [owed(i) for i, _, _ in demands]
     windows = [window(d) for d in range(len(demands))]
@@ -1935,12 +1987,18 @@ def _rest_compensation(runs, t0, t1, transport=None, zone=_UTC):
                 and not _four_weeks_fail(weekly, weeks, t0, t1, weeks.locate(run.start))):
             why = _WHY_TWO_REDUCED
         owed_min = owed(i) // 60
+        if not windows[d]:
+            tail = "None is recorded in time."
+        elif any(_compensation_hours(runs[k]) > 0 for k in windows[d]):
+            tail = "No rest recorded in time holds enough free hours."
+        else:
+            tail = "No rest recorded in time is long enough to make it up."
         detail = (f"Reduced weekly rest of {format_minutes(run.length // 60)} is {format_minutes(owed_min)} "
                   f"short of 45 h; it must be made up en bloc by a rest of at least "
                   f"{format_minutes(owed_min + COMPENSATION_ATTACH_MIN)} (a rest of 45 h or more gives only "
                   f"the hours beyond 45 h, and hours already making up another reduction do not count), "
                   f"taken before the end of the third week after the week starting "
-                  f"{zone.label(weeks[last])}. None is recorded in time.")
+                  f"{zone.label(weeks[last])}. {tail}")
         found.append(_Raw(RULE_REST_COMPENSATION, run.start, deadline,
                           int(best // 60), owed_min + COMPENSATION_ATTACH_MIN,
                           "minutes", detail, why))

@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+**561 compensation (audit 31/12/2026: C1, N1)**
+- C1: after two consecutive reduced weekly rests (art. 8(6), third subparagraph; art. 8(6b), second subparagraph), the compensation must now precede the next weekly rest: a rest taken after it no longer makes the reductions up (attached to the next weekly rest as one block is still accepted).
+- N1: a closed rest of 24–44 h that shares its week with a regular weekly rest (in either order) and falls within the window of an earlier reduction is no longer treated as a reduced weekly rest of its own: it can make that earlier reduction up (art. 8(6b)-(7)). Without this, a compliant 24 h reduction + 45 h regular rest + 30 h compensation gave two infringements. The shortfall message no longer says "None is recorded in time" when a rest exists in the window but is too short.
+
 **561 texts (audit 31/12/2026: C2, C3)**
 - The window no longer lists the compensation of reduced weekly rests among the points it does not assess, nor says that it is not checked: compensation is checked (Regulation (EC) No 561/2006, art. 8(6b)-(7)); the explanation of two reduced weekly rests in a row says that compensation is assessed separately (all 34 languages).
 - The card-out note and guides no longer say that the gap is never read as rest or as a break, or that it never changes the outcome: the gap itself is information and not a finding, but its unrecorded time is read like any unrecorded period (the favourable reading takes it as rest), so it can turn an infringement into To be checked, never into an infringement.
